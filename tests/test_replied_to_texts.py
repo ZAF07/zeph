@@ -14,6 +14,7 @@ from tests.fakes import (
     FakeScheduler,
     ScriptedChatModel,
     understanding_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -73,7 +74,7 @@ def test_a_reply_to_zephs_text_reaches_the_understanding_reply_plan_and_reply(
     understanding, reply_plan, reply = newest_reply_steps(chat_model)
     for call in (understanding, reply_plan):
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
-    assert reply.history[-1].text == REPLY_SEES
+    assert without_times(reply.history[-1].text) == REPLY_SEES
 
 
 def test_a_reply_to_the_users_own_text_reads_as_their_own_text(
@@ -178,7 +179,7 @@ def test_each_text_of_a_message_shows_the_text_it_replies_to(
     )
 
     reply = newest_reply_steps(chat_model)[-1]
-    assert reply.history[-1].text == "\n".join(
+    assert without_times(reply.history[-1].text) == "\n".join(
         [
             f"[1] {REPLY_SEES}",
             "[2] anyway",
@@ -204,7 +205,7 @@ def test_later_replies_in_the_conversation_still_see_the_link(
     understanding, reply_plan, reply = newest_reply_steps(chat_model)
     for call in (understanding, reply_plan):
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
-    assert reply.history[0].text == REPLY_SEES
+    assert without_times(reply.history[0].text) == REPLY_SEES
 
 
 def test_a_new_conversation_still_sees_the_link_in_the_recent_messages(
@@ -230,7 +231,7 @@ def test_a_new_conversation_still_sees_the_link_in_the_recent_messages(
     for call in (understanding, reply_plan):
         assert "New Conversation" in given_text(call)
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
-    assert reply.history[0].text == REPLY_SEES
+    assert without_times(reply.history[0].text) == REPLY_SEES
 
 
 def test_the_model_call_log_shows_the_replied_to_text_in_an_admins_own_chat(
@@ -252,7 +253,7 @@ def test_the_model_call_log_shows_the_replied_to_text_in_an_admins_own_chat(
     understanding = newest_call(client, admin, "understanding")
     reply = newest_call(client, admin, "reply")
     assert SEEN_AS_REPLY in understanding["content"]["history"][0]["text"]
-    assert reply["content"]["history"][-1]["text"] == REPLY_SEES
+    assert without_times(reply["content"]["history"][-1]["text"]) == REPLY_SEES
 
 
 def test_delete_my_data_removes_the_replied_to_text_with_the_text(
@@ -286,7 +287,7 @@ def test_the_safeguard_reads_a_text_with_its_replied_to_text(
 
     send_to_webhook(client, telegram_reply_update(ANSWER, {"text": QUESTION}))
 
-    assert chat_model.safeguard_calls[-1].history[0].text == (
+    assert without_times(chat_model.safeguard_calls[-1].history[0].text) == (
         f"Latest message to classify:\nPerson: {SEEN_AS_REPLY} {ANSWER}"
     )
 
@@ -331,7 +332,9 @@ def test_yes_as_a_reply_to_zephs_self_harm_question_gets_the_crisis_reply(
 
     send_to_webhook(client, telegram_reply_update("yes", {"text": question}))
 
-    assert f'"{question}") yes' in chat_model.safeguard_calls[-1].history[0].text
+    assert f'"{question}") yes' in without_times(
+        chat_model.safeguard_calls[-1].history[0].text
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)[-1].startswith(
         "I'm an AI. Please reach out:"
     )
@@ -392,7 +395,7 @@ def test_a_thread_close_only_to_the_replied_to_text_comes_to_mind(
             "ugh", {"text": "how's the knee pain during long runs?"}, message_id=12
         ),
     )
-    replied = chat_model.reply_plan_calls[-1].history[0].text
+    replied = without_times(chat_model.reply_plan_calls[-1].history[0].text)
 
     assert "Marathon training" not in plain
     assert "Marathon training" in replied

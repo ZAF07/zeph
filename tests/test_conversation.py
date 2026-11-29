@@ -7,7 +7,14 @@ from sqlalchemy import Engine, text
 
 from companion.core.models import ChatLine, ChatRole
 from tests.conftest import DASHBOARD_URL
-from tests.fakes import FakeAuthVerifier, FakeChatChannel, FakeClock, ScriptedChatModel
+from tests.fakes import (
+    FakeAuthVerifier,
+    FakeChatChannel,
+    FakeClock,
+    ScriptedChatModel,
+    lines_without_times,
+    without_times,
+)
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     connect_telegram,
@@ -50,7 +57,9 @@ def test_connected_user_gets_a_reply_from_the_companion(
     assert call.model == seeded_settings["response_model"]
     assert seeded_settings["persona"] in call.instructions
     assert seeded_settings["response_prompt"] in call.instructions
-    assert call.history == [ChatLine(role=ChatRole.USER, text="hi zeph")]
+    assert lines_without_times(call.history) == [
+        ChatLine(role=ChatRole.USER, text="hi zeph")
+    ]
 
 
 def test_persona_is_read_from_platform_settings(
@@ -129,7 +138,7 @@ def test_earlier_messages_in_the_conversation_are_given_to_the_model(
     clock.advance(timedelta(minutes=10))
     send_to_webhook(client, telegram_text_update("I started a new book"))
 
-    assert chat_model.calls[1].history == [
+    assert lines_without_times(chat_model.calls[1].history) == [
         ChatLine(role=ChatRole.USER, text="hi"),
         ChatLine(role=ChatRole.COMPANION, text="hey!"),
         ChatLine(role=ChatRole.COMPANION, text="how's it going?"),
@@ -154,10 +163,12 @@ def test_message_after_the_quiet_gap_starts_a_new_conversation(
     clock.advance(quiet_gap + timedelta(minutes=1))
     send_to_webhook(client, telegram_text_update("good morning"))
 
-    assert chat_model.calls[1].history[-1] == ChatLine(
+    assert lines_without_times(chat_model.calls[1].history)[-1] == ChatLine(
         role=ChatRole.USER, text="good morning"
     )
-    assert "--- New Conversation" in chat_model.understanding_calls[-1].history[0].text
+    assert "--- New Conversation" in without_times(
+        chat_model.understanding_calls[-1].history[0].text
+    )
     with engine.connect() as connection:
         message_counts = connection.execute(
             text(

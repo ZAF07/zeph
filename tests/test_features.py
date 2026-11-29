@@ -18,6 +18,7 @@ from tests.fakes import (
     ScriptedChatModel,
     ToolCall,
     reply_plan_answer,
+    without_times,
 )
 from tests.knowledge_helpers import upload_document
 from tests.telegram_helpers import (
@@ -599,7 +600,7 @@ def test_with_stickers_off_for_one_user_their_stickers_still_read_as_emoji(
     [maya_call] = chat_model.calls
     owner_call = owner_reply_call(client, chat_model, "I went for my first run!")
 
-    assert maya_call.history[-1].text == "[sticker: 😂]"
+    assert without_times(maya_call.history[-1].text) == "[sticker: 😂]"
     assert sticker_tool_names(maya_call) == []
     assert unavailable_note(seeded_settings, "Stickers") in maya_call.instructions
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["haha"]

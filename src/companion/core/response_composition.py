@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from uuid import UUID
 
 from companion.core.features import FeatureService
+from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -38,13 +39,21 @@ from companion.core.reply_tools import (
     ReplyOffer,
     ReplyToolProvider,
 )
-from companion.core.transcripts import readable_content
+from companion.core.transcripts import readable_content, time_stamp
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
 BLANK_LINE = re.compile(r"\n\s*\n")
 REPLY_TO_TEXT_MARKER = re.compile(r"^\[\s*re\s*(\d+)\s*\]\s*", re.IGNORECASE)
+TIME_STAMP = re.compile(r"^\[\d{1,2} [A-Za-z]{3} \d{4} \d{2}:\d{2}\]\s*", re.MULTILINE)
+TIME_NOW_NOTE = (
+    "Time where they are now: {time_now}. Every message in the conversation "
+    "starts with when it was sent, in square brackets, e.g. [9 Nov 2026 "
+    "17:02]. Use those times to know how long ago things were said and what "
+    "time of day it is for them. They are for you only: never write one in "
+    "your reply."
+)
 MOST_REPLIES_TO_TEXTS = 2
 PRIORITY_ORDER = (
     "Everything below is in order of priority. When two things clash, the "
@@ -141,13 +150,16 @@ class ComposedReply:
 def split_into_messages(reply: str) -> list[str]:
     """Split a reply into short messages wherever there is a blank line.
 
+    A time stamp the model copied from the chat history, at the start of a
+    line, is taken out, so one never reaches a User.
+
     Args:
         reply: The reply text from the chat model.
 
     Returns:
         The non-empty messages, in order.
     """
-    parts = (part.strip() for part in BLANK_LINE.split(reply))
+    parts = (TIME_STAMP.sub("", part).strip() for part in BLANK_LINE.split(reply))
     return [part for part in parts if part]
 
 
@@ -194,19 +206,21 @@ def numbered_message_line(
 ) -> ChatLine:
     """Write the Message being answered as one line, its texts numbered.
 
-    A Message of one text is written as it is, with no number.
+    A Message of one text is written with no number. Every text starts
+    with when it was sent.
 
     Args:
         message_texts: The Message's texts, oldest first.
-        time_zone: The User's IANA time zone, for when a Replied-to Text was
-            sent.
+        time_zone: The User's IANA time zone, for when each text and a
+            Replied-to Text were sent.
 
     Returns:
         The User's line, with each text on its own line after its number,
-        e.g. "[1] work was rough".
+        e.g. "[1] [12 Nov 2026 00:10] work was rough".
     """
     contents = [
-        readable_content(text, time_zone, read_by_companion=True)
+        f"{time_stamp(text, time_zone)} "
+        f"{readable_content(text, time_zone, read_by_companion=True)}"
         for text in message_texts
     ]
     if len(contents) == 1:
@@ -223,14 +237,16 @@ def write_instructions(
     guidance: str,
     memory: str,
     optional_extras: Sequence[str],
+    time_now: str,
 ) -> ReplyInstructions:
     """Write the reply's instructions in their priority order.
 
     The voice and response prompt come first, then the priority order with
-    its clash rule, then one section per level that has something in it.
-    The "what they just asked" section always tells the reply to answer a
-    direct question first. Everything before the first section is the fixed
-    part; the sections are the part for this message.
+    its clash rule, then the time where the User is now, then one section
+    per level that has something in it. The "what they just asked" section
+    always tells the reply to answer a direct question first. Everything
+    before the time is the fixed part; the time and the sections are the
+    part for this message.
 
     Args:
         voice: The Persona.
@@ -242,6 +258,8 @@ def write_instructions(
         memory: The User Memory that matters; "" if none.
         optional_extras: The extras the reply may leave out, e.g. a
             Woven-in Check-in or Knowledge passages.
+        time_now: The time where the User is now, e.g. "Wednesday 11 Nov
+            2026, 17:00".
 
     Returns:
         The instructions, in their fixed part and their part for this message.
@@ -254,7 +272,7 @@ def write_instructions(
         (OPTIONAL_EXTRAS_HEADING, list(optional_extras)),
     )
     fixed_parts = (voice, response_prompt, PRIORITY_ORDER)
-    filled_levels = []
+    filled_levels = [TIME_NOW_NOTE.format(time_now=time_now)]
     for heading, sections in levels:
         filled = [section for section in sections if section]
         if filled:
@@ -269,6 +287,7 @@ def to_chat_history(
     messages: list[ConversationMessage],
     time_zone: str | None,
     read_by_companion: bool = False,
+    with_times: bool = False,
 ) -> list[ChatLine]:
     """Turn a Conversation's saved messages into history for the chat model.
 
@@ -278,10 +297,12 @@ def to_chat_history(
 
     Args:
         messages: The messages, oldest first.
-        time_zone: The User's IANA time zone, for when a Replied-to Text was
-            sent; UTC if they have none.
+        time_zone: The User's IANA time zone, for when a message or a
+            Replied-to Text was sent; UTC if they have none.
         read_by_companion: True when the Companion itself reads the
             history, so a Replied-to Text it sent is "your" text.
+        with_times: True to start every message with when it was sent,
+            e.g. "[12 Nov 2026 00:10] hi".
 
     Returns:
         One line per Message or Companion message, saying who said it.
@@ -290,6 +311,8 @@ def to_chat_history(
     previous: ConversationMessage | None = None
     for message in messages:
         content = readable_content(message, time_zone, read_by_companion)
+        if with_times:
+            content = f"{time_stamp(message, time_zone)} {content}"
         if message.direction == MessageDirection.OUTGOING:
             history.append(ChatLine(role=ChatRole.COMPANION, text=content))
         elif (
@@ -418,11 +441,12 @@ class ResponseComposer:
                 *(offer.instructions for offer in optional_offers),
                 knowledge,
             ),
+            time_now=format_local_time(snapshot.local_now),
         )
         offers += optional_offers
         earlier, message_texts = split_off_latest_message(recent)
         history = to_chat_history(
-            earlier, snapshot.user.time_zone, read_by_companion=True
+            earlier, snapshot.user.time_zone, read_by_companion=True, with_times=True
         )
         if message_texts:
             history.append(

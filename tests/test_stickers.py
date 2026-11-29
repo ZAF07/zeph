@@ -10,6 +10,7 @@ from tests.fakes import (
     ScriptedChatModel,
     SentSticker,
     ToolCall,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -97,8 +98,10 @@ def test_a_users_sticker_reaches_the_companion_as_its_emoji_and_is_not_added(
 
     call = reply_call(client, chat_model, telegram_sticker_update("😂"), "haha")
 
-    assert call.history[-1].text == "[sticker: 😂]"
-    assert chat_model.safeguard_calls[-1].history[-1].text.endswith("[sticker: 😂]")
+    assert without_times(call.history[-1].text) == "[sticker: 😂]"
+    assert without_times(chat_model.safeguard_calls[-1].history[-1].text).endswith(
+        "[sticker: 😂]"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["haha"]
     assert list_stickers(client, owner_headers(client, auth_verifier)) == []
 
@@ -113,7 +116,7 @@ def test_a_sticker_without_an_emoji_still_reaches_the_companion(
 
     call = reply_call(client, chat_model, telegram_sticker_update(None), "nice")
 
-    assert call.history[-1].text == "[sticker]"
+    assert without_times(call.history[-1].text) == "[sticker]"
 
 
 def test_voice_notes_get_the_unsupported_reply(
@@ -148,7 +151,7 @@ def test_a_voice_note_caption_is_checked_and_answered_like_a_message(
 
     call = reply_call(client, chat_model, voice, "oh I can't play voice notes yet")
 
-    assert call.history[-1].text == "[voice note] listen to this"
+    assert without_times(call.history[-1].text) == "[voice note] listen to this"
     assert (
         chat_model.safeguard_calls[-1]
         .history[-1]
@@ -304,7 +307,7 @@ def test_a_reply_can_include_one_sticker_from_the_library(
     next_call = reply_call(
         client, chat_model, telegram_text_update("thanks"), "anytime"
     )
-    assert [line.text for line in next_call.history[-3:]] == [
+    assert [without_times(line.text) for line in next_call.history[-3:]] == [
         "that's brilliant",
         "[sticker: 🌱]",
         "thanks",

@@ -24,7 +24,9 @@ from companion.core.curiosities import describe_guess, due_curiosities
 from companion.core.features import FeatureService
 from companion.core.memory_retrieval import (
     format_day,
+    format_local_time,
     format_memory,
+    format_moment,
     shared_photo_line,
 )
 from companion.core.models import (
@@ -371,7 +373,7 @@ def describe_shared_photos(
 
 
 def describe_due_curiosities_for_check_in(
-    kinds: list[CheckInKind], due_curiosities: list[Curiosity]
+    kinds: list[CheckInKind], due_curiosities: list[Curiosity], time_zone: str | None
 ) -> str:
     """Write the User's due Curiosities for the Check-in model, numbered.
 
@@ -379,11 +381,13 @@ def describe_due_curiosities_for_check_in(
         kinds: The Check-in Kinds it may choose from.
         due_curiosities: The User's waiting Curiosities whose day has come,
             oldest first.
+        time_zone: The User's IANA time zone, for when each was saved.
 
     Returns:
         How to name a Curiosity for the Kinds that ask one, then one line
-        per Curiosity, with its guess to check if it holds one; "" if no
-        offered Kind asks one or none is due.
+        per Curiosity, with its guess to check if it holds one and the day
+        and time it was saved; "" if no offered Kind asks one or none is
+        due.
     """
     curiosity_kinds = [kind.name for kind in kinds if kind.raises_curiosity]
     if not curiosity_kinds or not due_curiosities:
@@ -392,7 +396,8 @@ def describe_due_curiosities_for_check_in(
     curiosity_lines = "\n".join(
         f"{number}. {curiosity.question} Why: {curiosity.why} "
         f"Sensitivity: {curiosity.sensitivity.value}."
-        f"{describe_guess(curiosity.guess, curiosity.how_sure)}"
+        f"{describe_guess(curiosity.guess, curiosity.how_sure)} "
+        f"Saved {format_moment(curiosity.created_at, time_zone)}."
         for number, curiosity in enumerate(due_curiosities, start=1)
     )
     return (
@@ -407,6 +412,7 @@ def describe_check_in(
     user: User,
     kinds: list[CheckInKind],
     local_time: datetime,
+    last_talked_at: datetime | None,
     recent: str,
     memory: str,
     shared_photos: str = "",
@@ -419,6 +425,8 @@ def describe_check_in(
         user: The User it is for.
         kinds: The Check-in Kinds it may choose from.
         local_time: The User's local time now.
+        last_talked_at: When the last message between them was sent; None
+            if they never talked.
         recent: The User's recent Check-ins, as lines.
         memory: What is remembered about the User; "" if nothing.
         shared_photos: The User's numbered Shared Photos; "" if none are
@@ -429,12 +437,18 @@ def describe_check_in(
             none is offered.
 
     Returns:
-        The Kinds, what to call the User, their local time, recent
-        Check-ins, what is remembered about them, their Shared Photos,
-        their due Curiosities and the Pattern to tell them.
+        The Kinds, what to call the User, their local day and time, when
+        they last talked, recent Check-ins, what is remembered about them,
+        their Shared Photos, their due Curiosities and the Pattern to tell
+        them.
     """
     kind_lines = "\n".join(f"- {kind.name}: {kind.description}" for kind in kinds)
     remembered = memory or "Nothing remembered about them."
+    last_talked = (
+        format_moment(last_talked_at, user.time_zone)
+        if last_talked_at is not None
+        else "never"
+    )
     extras = "".join(
         f"\n\n{extra}"
         for extra in (shared_photos, due_curiosities, pattern_to_share)
@@ -443,7 +457,8 @@ def describe_check_in(
     return (
         f"Check-in Kinds you may choose from:\n{kind_lines}\n\n"
         f"What to call them: {user.name or 'unknown'}\n"
-        f"Their local time: {local_time.strftime('%A, %H:%M')}\n\n"
+        f"Their local time: {format_local_time(local_time)}\n"
+        f"When you last talked: {last_talked}\n\n"
         f"Recent Check-ins, newest first:\n{recent}\n\n"
         f"{remembered}{extras}"
     )
@@ -1094,7 +1109,12 @@ class CheckInService:
             plan.check_in_now.requested_by if plan.check_in_now is not None else None
         )
         decision = self._decide(
-            snapshot, kinds, shared_photos, curiosities_to_ask, pattern_to_share
+            snapshot,
+            kinds,
+            shared_photos,
+            curiosities_to_ask,
+            pattern_to_share,
+            plan.last_talked_at,
         )
         if decision.kind is None:
             skipped = CheckIn(
@@ -1370,6 +1390,7 @@ class CheckInService:
         shared_photos: list[SharedPhoto],
         due_curiosities: list[Curiosity],
         pattern_to_share: PatternToShare | None,
+        last_talked_at: datetime | None,
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
 
@@ -1381,6 +1402,8 @@ class CheckInService:
             due_curiosities: The User's due Curiosities it may ask.
             pattern_to_share: The ready Pattern its message tells them;
                 None for none.
+            last_talked_at: When the last message between them was sent;
+                None if they never talked.
 
         Returns:
             The decision.
@@ -1394,12 +1417,15 @@ class CheckInService:
             user,
             kinds,
             snapshot.local_now,
+            last_talked_at,
             describe_recent_check_ins(
                 self._recent(user, CHECK_INS_TOLD_TO_MODEL, settings), user.time_zone
             ),
             self._memory(user, settings),
             describe_shared_photos(kinds, shared_photos, user.time_zone),
-            describe_due_curiosities_for_check_in(kinds, due_curiosities),
+            describe_due_curiosities_for_check_in(
+                kinds, due_curiosities, user.time_zone
+            ),
             (
                 format_pattern_to_share_for_check_in(
                     pattern_to_share, [kind.name for kind in kinds]

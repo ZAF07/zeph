@@ -16,7 +16,11 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.timing import users_today
-from companion.core.transcripts import readable_content, to_transcript_lines
+from companion.core.transcripts import (
+    readable_content,
+    time_stamp,
+    to_transcript_lines,
+)
 
 
 @dataclass(frozen=True)
@@ -125,14 +129,18 @@ def to_recent_transcript(
             started.
 
     Returns:
-        One "Person: ..." or "Companion: ..." line per message, with a line
-        before each later Conversation saying when it started.
+        One "[12 Nov 2026 00:10] Person: ..." or "... Companion: ..." line
+        per message, starting with when it was sent, with a line before each
+        later Conversation saying when it started.
     """
     lines = []
     for number, message in enumerate(messages):
         if number and starts_new_conversation(messages[number - 1], message):
             lines.append(new_conversation_line(message, time_zone))
-        lines.append(to_transcript_lines([message], time_zone))
+        lines.append(
+            f"{time_stamp(message, time_zone)} "
+            f"{to_transcript_lines([message], time_zone)}"
+        )
     return "\n".join(lines)
 
 
@@ -161,11 +169,16 @@ def describe_recent_messages(recent: RecentMessages, time_zone: str | None) -> s
     Returns:
         The Day Summaries standing in, if any, then the earlier messages
         across Conversations, then the latest Message, with a line before it
-        when it started a new Conversation.
+        when it started a new Conversation. Every message starts with when
+        it was sent.
     """
     earlier, latest = split_off_latest_message(recent)
     transcript = to_recent_transcript(earlier, time_zone) or "Nothing yet."
-    latest_text = "\n".join(readable_content(message, time_zone) for message in latest)
+    latest_text = "\n".join(
+        f"{time_stamp(message, time_zone)} Person: "
+        f"{readable_content(message, time_zone)}"
+        for message in latest
+    )
     latest_heading = (
         f"{new_conversation_line(latest[0], time_zone)}\nLatest message:"
         if earlier and latest and starts_new_conversation(earlier[-1], latest[0])
@@ -174,7 +187,7 @@ def describe_recent_messages(recent: RecentMessages, time_zone: str | None) -> s
     parts = [
         describe_stand_ins(recent.stand_ins),
         f"Earlier messages, across Conversations:\n{transcript}",
-        f"{latest_heading}\nPerson: {latest_text}",
+        f"{latest_heading}\n{latest_text}",
     ]
     return "\n\n".join(part for part in parts if part)
 
