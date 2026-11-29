@@ -138,6 +138,8 @@ class AskModel:
         next_due_if_skipped: Their next due time if it is skipped.
         check_in_now: The Admin's Check in Now it is for; None for a
             scheduled one.
+        last_talked_at: When the last message between them was sent; None
+            if they never talked.
     """
 
     kinds: tuple[CheckInKind, ...]
@@ -145,9 +147,24 @@ class AskModel:
     next_due_if_sent: datetime
     next_due_if_skipped: datetime
     check_in_now: CheckInNowRequest | None = None
+    last_talked_at: datetime | None = None
 
 
 CheckInPlan = HoldBack | SkipForDailyLimit | AskAboutFewer | AskModel
+
+
+def last_talked_at(facts: CheckInFacts) -> datetime | None:
+    """Say when the last message between a User and the Companion was sent.
+
+    Args:
+        facts: What is known about the User.
+
+    Returns:
+        The time of their newest Conversation's last message; None if they
+        never talked.
+    """
+    conversation = facts.latest_conversation
+    return conversation.last_message_at if conversation is not None else None
 
 
 def decide_check_in(
@@ -217,6 +234,7 @@ def decide_check_in(
         next_due_if_skipped=next_due_after_decision(
             previous_due_at, facts.last_sent_at, gap, now
         ),
+        last_talked_at=last_talked_at(facts),
     )
 
 
@@ -263,6 +281,7 @@ def decide_check_in_now(
         next_due_if_sent=next_due_at,
         next_due_if_skipped=next_due_at,
         check_in_now=check_in_now,
+        last_talked_at=last_talked_at(facts),
     )
 
 

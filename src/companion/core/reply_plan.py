@@ -28,7 +28,11 @@ from companion.core.life_threads import (
     format_threads_for_reply,
     format_threads_left_alone,
 )
-from companion.core.memory_retrieval import SavedMemory, summary_line
+from companion.core.memory_retrieval import (
+    SavedMemory,
+    format_local_time,
+    summary_line,
+)
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     BringUpWay,
@@ -91,7 +95,6 @@ from companion.core.recent_messages import RecentMessages, describe_recent_messa
 from companion.core.reply_tools import ReplyGuidance
 from companion.core.understanding import (
     describe_understanding,
-    format_local_time,
     newest_incoming_message_id,
     read_form_text,
     read_text_list,

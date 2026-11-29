@@ -37,6 +37,33 @@ PHOTO_TOKENS_OUT = 80
 FAKE_PHOTO = PhotoImage(content=b"fake-jpeg-bytes", media_type="image/jpeg")
 
 
+TIME_STAMP = re.compile(r"\[\d{1,2} [A-Za-z]{3} \d{4} \d{2}:\d{2}\] ")
+
+
+def without_times(text: str) -> str:
+    """Take out the time each message starts with in what a model was given.
+
+    Args:
+        text: The text, e.g. "[14 Nov 2026 09:00] hi".
+
+    Returns:
+        The text with no time stamps, e.g. "hi".
+    """
+    return TIME_STAMP.sub("", text)
+
+
+def lines_without_times(history: Sequence[ChatLine]) -> list[ChatLine]:
+    """Take out the time each message starts with in a model's chat history.
+
+    Args:
+        history: The chat history a model was given.
+
+    Returns:
+        The same lines with no time stamps.
+    """
+    return [ChatLine(role=line.role, text=without_times(line.text)) for line in history]
+
+
 @dataclass(frozen=True)
 class SentText:
     """A text message the fake chat channel was asked to send."""

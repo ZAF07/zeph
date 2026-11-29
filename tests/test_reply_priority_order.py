@@ -66,6 +66,7 @@ def test_the_sections_come_in_priority_order_with_the_clash_rule_once() -> None:
             guidance="Lead with a real read.",
             memory="They work at a bank.",
             optional_extras=["A Check-in is due."],
+            time_now="Sunday 29 Nov 2026, 12:00",
         )
     )
 
@@ -99,12 +100,14 @@ def test_the_fixed_part_ends_before_the_first_section() -> None:
         guidance="Lead with a real read.",
         memory="They work at a bank.",
         optional_extras=["A Check-in is due."],
+        time_now="Sunday 29 Nov 2026, 12:00",
     )
 
     assert instructions.fixed == (
         f"You are Zeph.\n\nReply in short texts.\n\n{PRIORITY_ORDER}"
     )
-    assert instructions.for_this_message.startswith(BOUNDARIES_HEADING)
+    assert instructions.for_this_message.startswith("Time where they are now:")
+    assert BOUNDARIES_HEADING in instructions.for_this_message
 
 
 def test_the_fixed_part_is_the_same_whatever_the_message_needs() -> None:
@@ -116,6 +119,7 @@ def test_the_fixed_part_is_the_same_whatever_the_message_needs() -> None:
         guidance="Lead with a real read.",
         memory="They work at a bank.",
         optional_extras=["A Check-in is due."],
+        time_now="Sunday 29 Nov 2026, 12:00",
     )
     bare = write_instructions(
         voice="You are Zeph.",
@@ -125,6 +129,7 @@ def test_the_fixed_part_is_the_same_whatever_the_message_needs() -> None:
         guidance="",
         memory="",
         optional_extras=[],
+        time_now="Monday 30 Nov 2026, 09:00",
     )
 
     assert full.fixed == bare.fixed
@@ -140,6 +145,7 @@ def test_a_level_with_nothing_in_it_is_left_out_but_the_question_rule_stays() ->
             guidance="",
             memory="",
             optional_extras=["", ""],
+            time_now="Sunday 29 Nov 2026, 12:00",
         )
     )
 
@@ -176,7 +182,9 @@ def test_the_composer_puts_each_input_at_its_level(engine: Engine) -> None:
 
     [call] = chat_model.calls
     assert call.fixed_instructions.endswith(PRIORITY_ORDER)
-    assert call.message_instructions.startswith(BOUNDARIES_HEADING)
+    assert call.message_instructions.startswith(
+        "Time where they are now: Saturday 14 Nov 2026, 09:00."
+    )
     order = positions(
         call.instructions,
         "They cancelled deleting their data.",

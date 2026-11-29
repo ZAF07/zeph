@@ -18,6 +18,7 @@ from tests.fakes import (
     ScriptedChatModel,
     reply_plan_answer,
     understanding_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -490,7 +491,7 @@ def test_the_users_next_message_counts_as_the_woven_in_check_ins_reply(
     send_to_webhook(client, telegram_text_update("it went great"))
 
     assert recent_check_ins(client, headers)[0]["status"] == "replied"
-    assert [line.text for line in chat_model.calls[-1].history] == [
+    assert [without_times(line.text) for line in chat_model.calls[-1].history] == [
         "just got back from a run",
         "oh nice!",
         "now making a big salad",

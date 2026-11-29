@@ -1,4 +1,4 @@
-from companion.core.memory_retrieval import format_day
+from companion.core.memory_retrieval import format_day, format_moment
 from companion.core.models import (
     ConversationMessage,
     MessageDirection,
@@ -65,6 +65,19 @@ def readable_content(
         return message.content
     note = replied_to_note(message.replied_to, time_zone, read_by_companion)
     return f"{note} {message.content}"
+
+
+def time_stamp(message: ConversationMessage, time_zone: str | None) -> str:
+    """Write when a saved message was sent, to go before it.
+
+    Args:
+        message: The saved message.
+        time_zone: The User's IANA time zone; UTC if they have none.
+
+    Returns:
+        E.g. "[12 Nov 2026 00:10]".
+    """
+    return f"[{format_moment(message.sent_at, time_zone)}]"
 
 
 def to_transcript_lines(

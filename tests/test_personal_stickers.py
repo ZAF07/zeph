@@ -24,6 +24,7 @@ from tests.fakes import (
     ScriptedChatModel,
     SentSticker,
     ToolCall,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -184,7 +185,7 @@ def test_stickers_with_a_clear_meaning_are_kept_with_a_note_when_a_conversation_
     )
 
     [keeping_call] = chat_model.sticker_keeping_calls
-    given = keeping_call.history[-1].text
+    given = without_times(keeping_call.history[-1].text)
     assert "[1] 😂" in given
     assert "[2] 🫠" in given
     assert "Person: I dropped my toast butter side down" in given
@@ -269,7 +270,7 @@ def test_sending_a_kept_sticker_again_can_sharpen_its_note(
         chat_model, clock, scheduler, seeded_settings, keeping_answer((1, sharper))
     )
 
-    given = chat_model.sticker_keeping_calls[-1].history[-1].text
+    given = without_times(chat_model.sticker_keeping_calls[-1].history[-1].text)
     assert "[1] 😂 (kept already: Laughing)" in given
     [kept] = personal_stickers(client, maya_headers(auth_verifier))
     assert kept["note"] == sharper
@@ -543,7 +544,7 @@ def test_a_reply_can_be_just_one_of_the_users_own_stickers(
     next_call = sticker_reply_call(
         client, chat_model, telegram_text_update("haha"), "ok"
     )
-    assert next_call.history[-2].text == "[sticker: 😂]"
+    assert without_times(next_call.history[-2].text) == "[sticker: 😂]"
 
 
 def test_the_crisis_reply_never_includes_one_of_the_users_own_stickers(

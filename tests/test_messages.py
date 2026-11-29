@@ -11,6 +11,7 @@ from tests.fakes import (
     FakeTimer,
     FakeUserWorkQueue,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -49,7 +50,7 @@ def test_texts_sent_in_a_row_get_one_reply_that_sees_them_as_one_message(
     timer.end_message_waits()
     [reply_call] = chat_model.calls
     assert (
-        reply_call.history[-1].text
+        without_times(reply_call.history[-1].text)
         == "[1] hey\n[2] rough day\n[3] my boss yelled at me"
     )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["oh no, what happened?"]
@@ -66,7 +67,7 @@ def test_the_safeguard_checks_each_text_as_it_arrives_without_waiting(
     post_texts(client, "hey", "rough day")
 
     assert len(chat_model.safeguard_calls) == 2
-    assert "rough day" in chat_model.safeguard_calls[-1].history[-1].text
+    assert "rough day" in without_times(chat_model.safeguard_calls[-1].history[-1].text)
 
 
 def test_a_text_after_the_wait_starts_a_new_message(
@@ -82,7 +83,7 @@ def test_a_text_after_the_wait_starts_a_new_message(
     send_to_webhook(client, telegram_text_update("guess what"))
 
     assert len(chat_model.calls) == 2
-    assert chat_model.calls[-1].history[-1].text == "guess what"
+    assert without_times(chat_model.calls[-1].history[-1].text) == "guess what"
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
         "hi you",
         "ha, tell me more",
@@ -166,7 +167,9 @@ def test_a_text_and_an_album_sent_together_get_one_reply(
     timer.end_message_waits()
 
     [reply_call] = chat_model.calls
-    assert reply_call.history[-1].text.startswith("[1] look where i am\n[2] [photo 1:")
+    assert without_times(reply_call.history[-1].text).startswith(
+        "[1] look where i am\n[2] [photo 1:"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["what a view"]
 
 
@@ -186,8 +189,8 @@ def test_a_text_sent_while_a_reply_is_written_starts_it_over_with_every_text(
     timer.end_message_waits()
 
     dropped_call, second_call = chat_model.calls
-    assert dropped_call.history[-1].text == "one"
-    assert second_call.history[-1].text == "[1] one\n[2] two"
+    assert without_times(dropped_call.history[-1].text) == "one"
+    assert without_times(second_call.history[-1].text) == "[1] one\n[2] two"
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["second reply"]
 
 
@@ -210,7 +213,9 @@ def test_an_album_photo_sent_while_a_reply_is_written_starts_it_over(
     timer.end_message_waits()
 
     _, second_call = chat_model.calls
-    assert second_call.history[-1].text.startswith("[1] look where i am\n[2] [photo:")
+    assert without_times(second_call.history[-1].text).startswith(
+        "[1] look where i am\n[2] [photo:"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["what a view"]
 
 
@@ -258,8 +263,8 @@ def test_a_text_sent_after_part_of_a_reply_went_out_starts_the_next_message(
     timer.end_message_waits()
 
     first_call, second_call = chat_model.calls
-    assert first_call.history[-1].text == "one"
-    assert any("two" in line.text for line in second_call.history)
+    assert without_times(first_call.history[-1].text) == "one"
+    assert any("two" in without_times(line.text) for line in second_call.history)
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
         "first part",
         "second part",
@@ -327,7 +332,7 @@ def test_the_wait_ending_while_a_text_is_checked_leaves_it_in_the_same_message(
     timer.end_message_waits()
 
     [reply_call] = chat_model.calls
-    assert reply_call.history[-1].text == "[1] hey\n[2] rough day"
+    assert without_times(reply_call.history[-1].text) == "[1] hey\n[2] rough day"
 
 
 def test_the_webhook_returns_before_the_text_is_checked_or_answered(
@@ -382,7 +387,9 @@ def test_a_burst_of_texts_sent_during_a_reply_gets_one_reply_afterwards_in_order
 
     _, burst_call = chat_model.calls
     users_words = "\n".join(
-        line.text for line in burst_call.history if line.role == ChatRole.USER
+        without_times(line.text)
+        for line in burst_call.history
+        if line.role == ChatRole.USER
     )
     assert users_words.endswith("wait\nactually\nit got worse\nmy boss\nlol")
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
@@ -412,7 +419,7 @@ def test_a_text_waiting_its_turn_when_the_wait_ends_joins_the_same_message(
     timer.end_message_waits()
 
     [reply_call] = chat_model.calls
-    assert reply_call.history[-1].text == "[1] one\n[2] two"
+    assert without_times(reply_call.history[-1].text) == "[1] one\n[2] two"
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["oh no, why?"]
 
 

@@ -3,7 +3,13 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from tests.conftest import CompanionTestClient
-from tests.fakes import FakeAuthVerifier, FakeChatChannel, ScriptedChatModel, SentText
+from tests.fakes import (
+    FakeAuthVerifier,
+    FakeChatChannel,
+    ScriptedChatModel,
+    SentText,
+    without_times,
+)
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     connect_telegram,
@@ -57,7 +63,7 @@ def test_the_reply_sees_the_messages_texts_numbered(
 
     send_three_threads(client)
 
-    assert chat_model.calls[-1].history[-1].text == (
+    assert without_times(chat_model.calls[-1].history[-1].text) == (
         f"[1] {WORK}\n[2] {MUM}\n[3] {CAT}"
     )
 
@@ -75,7 +81,7 @@ def test_a_numbered_text_keeps_what_it_replies_to(
 
     send_to_webhook(client, reply)
 
-    assert chat_model.calls[-1].history[-1].text == (
+    assert without_times(chat_model.calls[-1].history[-1].text) == (
         f"[1] {WORK}\n"
         '[2] (replying to your text from 3 Nov 2025, "told your mum?") not yet'
     )
@@ -92,7 +98,7 @@ def test_a_single_text_message_is_not_numbered(
 
     send_to_webhook(client, telegram_text_update(WORK, message_id=101))
 
-    assert chat_model.calls[-1].history[-1].text == WORK
+    assert without_times(chat_model.calls[-1].history[-1].text) == WORK
 
 
 def test_a_marker_naming_no_text_of_the_message_is_dropped(

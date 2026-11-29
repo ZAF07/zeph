@@ -14,6 +14,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     auth_headers,
@@ -163,7 +164,7 @@ def test_a_changed_fact_updates_the_old_memory_item_instead_of_adding_one(
     assert memory_contents(client, headers) == {
         "Life details": ["Works in product design"]
     }
-    second_call = chat_model.processing_calls[1].history[0].text
+    second_call = without_times(chat_model.processing_calls[1].history[0].text)
     assert "[1] (Life details) Works as a teacher" in second_call
     assert "Person: I quit teaching, I'm in product design now" in second_call
 
@@ -235,8 +236,10 @@ def test_a_message_after_a_conversation_ended_starts_a_new_one(
         processing_answer(summary="Came back."),
     )
 
-    assert chat_model.calls[1].history[-1].text == "back again"
-    assert "--- New Conversation" in chat_model.understanding_calls[-1].history[0].text
+    assert without_times(chat_model.calls[1].history[-1].text) == "back again"
+    assert "--- New Conversation" in without_times(
+        chat_model.understanding_calls[-1].history[0].text
+    )
     summaries = client.get("/api/day-summaries", headers=headers).json()
     assert [entry["summary"] for entry in summaries["summaries"]] == ["Came back."]
 
@@ -421,9 +424,9 @@ def test_a_message_caught_by_the_tick_joins_a_new_conversation(
     scheduler.tick()
 
     first_processed, second_processed = chat_model.processing_calls
-    assert "my boss yelled at me" not in first_processed.history[0].text
-    assert "my boss yelled at me" in second_processed.history[0].text
-    assert "oh no, what happened?" in second_processed.history[0].text
+    assert "my boss yelled at me" not in without_times(first_processed.history[0].text)
+    assert "my boss yelled at me" in without_times(second_processed.history[0].text)
+    assert "oh no, what happened?" in without_times(second_processed.history[0].text)
     summaries = client.get("/api/day-summaries", headers=headers).json()
     assert [entry["summary"] for entry in summaries["summaries"]] == [
         "Boss yelled at them."
