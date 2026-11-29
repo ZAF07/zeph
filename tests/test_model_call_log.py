@@ -29,6 +29,7 @@ from tests.fakes import (
     ToolCall,
     reply_plan_answer,
     understanding_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -153,7 +154,9 @@ def test_an_admins_own_message_keeps_full_content_with_tool_calls(
     reply = open_trace(client, admin, trace["trace_id"])["calls"][-2]
     content = reply["content"]
     assert content["instructions"]
-    assert content["history"][-1] == {"role": "user", "text": SECRET_WORDS}
+    newest = content["history"][-1]
+    assert newest["role"] == "user"
+    assert without_times(newest["text"]) == SECRET_WORDS
     assert "web_search" in [tool["name"] for tool in content["tools_offered"]]
     [tool_call] = content["tool_calls"]
     assert tool_call["name"] == "web_search"

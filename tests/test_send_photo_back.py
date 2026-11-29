@@ -18,6 +18,7 @@ from tests.fakes import (
     ToolCall,
     reply_plan_answer,
     understanding_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -120,7 +121,9 @@ def test_a_relevant_shared_photo_reaches_the_reply_and_can_be_sent_back(
 
     [reply_plan_call] = chat_model.reply_plan_calls
     group_description = seeded_settings["shared_photos_memory_description"]
-    assert f"- Shared Photos: {group_description}" in reply_plan_call.history[0].text
+    assert f"- Shared Photos: {group_description}" in without_times(
+        reply_plan_call.history[0].text
+    )
     assert CAT in call.instructions
     assert CAT_NOTE in call.instructions
     [tool] = send_photo_tools(call)
@@ -133,7 +136,7 @@ def test_a_relevant_shared_photo_reaches_the_reply_and_can_be_sent_back(
     next_call = reply_call(
         client, chat_model, telegram_text_update("haha yes"), "so cute"
     )
-    assert [line.text for line in next_call.history[-3:]] == [
+    assert [without_times(line.text) for line in next_call.history[-3:]] == [
         "classic Miso, remember this sleepy face?",
         sent_shared_photo_text(CAT),
         "haha yes",
@@ -341,7 +344,9 @@ def test_when_telegram_refuses_the_photo_the_text_still_goes_out_and_it_is_logge
     assert chat_channel.sent_photos == []
     assert "Could not send a Shared Photo" in caplog.text
     next_call = reply_call(client, chat_model, telegram_text_update("lol"), "ha")
-    assert sent_shared_photo_text(CAT) not in [line.text for line in next_call.history]
+    assert sent_shared_photo_text(CAT) not in [
+        without_times(line.text) for line in next_call.history
+    ]
 
 
 def test_the_tool_description_says_to_use_it_rarely_and_never_when_struggling(
@@ -378,7 +383,7 @@ def test_edited_send_photo_settings_are_used_and_show_on_the_prompts_page(
     [tool] = send_photo_tools(call)
     assert tool.description.startswith(edited_tool)
     assert f"- Shared Photos: {edited_group}" in (
-        chat_model.reply_plan_calls[0].history[0].text
+        without_times(chat_model.reply_plan_calls[0].history[0].text)
     )
     services = client.get("/api/admin/core-services", headers=admin).json()
     extra_prompts = {

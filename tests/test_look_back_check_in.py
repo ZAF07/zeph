@@ -21,6 +21,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -140,7 +141,7 @@ def test_a_reply_to_a_look_back_check_in_has_the_photo_in_its_history(
     send_to_webhook(client, telegram_text_update("it's huge now!"))
 
     reply_call = chat_model.calls[-1]
-    assert [line.text for line in reply_call.history] == [
+    assert [without_times(line.text) for line in reply_call.history] == [
         "how's this one doing?",
         "[You sent them back their own photo with the send_photo tool. "
         f"It shows: {MONSTERA}]",
@@ -319,7 +320,7 @@ def test_a_failed_photo_send_still_sends_the_message_and_logs_the_error(
     clock.advance(timedelta(hours=2))
     chat_model.script("nice!")
     send_to_webhook(client, telegram_text_update("it's huge now!"))
-    assert [line.text for line in chat_model.calls[-1].history] == [
+    assert [without_times(line.text) for line in chat_model.calls[-1].history] == [
         "how's the monstera?",
         "it's huge now!",
     ]

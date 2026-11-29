@@ -123,6 +123,31 @@ def format_time(moment: datetime, time_zone: str | None) -> str:
     return f"{local:%H:%M}"
 
 
+def format_moment(moment: datetime, time_zone: str | None) -> str:
+    """Write a day and time like "9 Nov 2026 17:02" in the User's time zone.
+
+    Args:
+        moment: The moment.
+        time_zone: The User's IANA time zone, if known; UTC otherwise.
+
+    Returns:
+        The day and the time of day.
+    """
+    return f"{format_day(moment, time_zone)} {format_time(moment, time_zone)}"
+
+
+def format_local_time(local_now: datetime) -> str:
+    """Write the weekday, day and time, e.g. "Wednesday 11 Nov 2026, 17:00".
+
+    Args:
+        local_now: The time where the User lives.
+
+    Returns:
+        The time.
+    """
+    return f"{local_now:%A} {format_day(local_now, None)}, {local_now:%H:%M}"
+
+
 def summary_line(summary: DaySummary) -> str:
     """Write one Day Summary as the reply's memory section lists it.
 

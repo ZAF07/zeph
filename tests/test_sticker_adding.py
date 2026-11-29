@@ -11,6 +11,7 @@ from tests.fakes import (
     ScriptedChatModel,
     SentReaction,
     ToolCall,
+    without_times,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -106,7 +107,7 @@ def test_an_admins_sticker_outside_adding_mode_is_answered_like_any_users(
     assert send_to_webhook(client, owner_sticker("😂", "laugh")) == 200
 
     [call] = chat_model.calls
-    assert call.history[-1].text == "[sticker: 😂]"
+    assert without_times(call.history[-1].text) == "[sticker: 😂]"
     assert chat_channel.texts_sent_to(OWNER_TELEGRAM_USER_ID) == ["haha love it"]
     assert list_stickers(client, admin) == []
 
@@ -199,14 +200,14 @@ def test_a_message_that_isnt_a_sticker_ends_adding_mode_with_a_summary_first(
         "Lovely ones!",
     ]
     [call] = chat_model.calls
-    assert [line.text for line in call.history[-2:]] == [
+    assert [without_times(line.text) for line in call.history[-2:]] == [
         summary(seeded_settings, "Added 2 stickers (1 was already there)."),
         "that's all",
     ]
 
     chat_model.script("ha")
     send_to_webhook(client, owner_sticker("😂", "laugh"))
-    assert chat_model.calls[-1].history[-1].text == "[sticker: 😂]"
+    assert without_times(chat_model.calls[-1].history[-1].text) == "[sticker: 😂]"
 
 
 def test_in_whole_sets_mode_a_sticker_adds_its_set_once_and_keeps_notes(
@@ -280,7 +281,7 @@ def test_adding_mode_ends_after_the_quiet_gap_with_a_summary(
     ]
     chat_model.script("ha")
     send_to_webhook(client, owner_sticker("😂", "laugh"))
-    assert chat_model.calls[-1].history[-1].text == "[sticker: 😂]"
+    assert without_times(chat_model.calls[-1].history[-1].text) == "[sticker: 😂]"
 
 
 def test_adding_mode_with_nothing_sent_ends_quietly(
@@ -366,7 +367,9 @@ def test_add_this_from_a_user_who_isnt_an_admin_is_just_chat(
 
     send_to_webhook(client, telegram_reply_to_sticker_update("add this", WAVE))
 
-    assert chat_model.calls[-1].history[-1].text == (f"{REPLIED_TO_WAVE} add this")
+    assert without_times(chat_model.calls[-1].history[-1].text) == (
+        f"{REPLIED_TO_WAVE} add this"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["Add it where? 😄"]
     assert list_stickers(client, owner_headers(client, auth_verifier)) == []
 
@@ -387,7 +390,7 @@ def test_other_replies_to_a_sticker_are_just_chat_for_admins(
         ),
     )
 
-    assert chat_model.calls[-1].history[-1].text == (
+    assert without_times(chat_model.calls[-1].history[-1].text) == (
         f"{REPLIED_TO_WAVE} this one is so cute"
     )
     assert list_stickers(client, admin) == []
@@ -427,4 +430,4 @@ def test_an_unknown_choice_starts_nothing(
 
     send_to_webhook(client, owner_sticker("😂", "laugh"))
 
-    assert chat_model.calls[-1].history[-1].text == "[sticker: 😂]"
+    assert without_times(chat_model.calls[-1].history[-1].text) == "[sticker: 😂]"

@@ -19,7 +19,7 @@ from companion.core.life_threads import (
     incoming_texts,
     read_text,
 )
-from companion.core.memory_retrieval import format_day
+from companion.core.memory_retrieval import format_moment
 from companion.core.models import (
     AIMS_WRITTEN_BY_CODE,
     BringUpWay,
@@ -290,11 +290,12 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
 
     Args:
         due: The Curiosities it may bring up, and how many it still may.
-        time_zone: The User's IANA time zone, for the days.
+        time_zone: The User's IANA time zone, for when each was saved.
 
     Returns:
         How many were raised of the most allowed and how many this reply may
-        ask, then one line per Curiosity, with its guess if it holds one;
+        ask, then one line per Curiosity, with its guess if it holds one
+        and the day and time it was saved;
         "None." if none is offered.
     """
     lines = [
@@ -302,7 +303,7 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         f"Aim: {AIM_WORDS[item.curiosity.aim]}. "
         f"Sensitivity: {item.curiosity.sensitivity.value}."
         f"{describe_guess(item.curiosity.guess, item.curiosity.how_sure)} "
-        f"Saved {format_day(item.curiosity.created_at, time_zone)}."
+        f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
     ]
     return (

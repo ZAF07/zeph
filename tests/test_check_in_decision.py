@@ -306,7 +306,7 @@ ASK_MODEL = AskModel(
         pytest.param(
             facts(latest_conversation=conversation(NOW - QUIET_GAP)),
             NOW,
-            ASK_MODEL,
+            replace(ASK_MODEL, last_talked_at=NOW - QUIET_GAP),
             id="the quiet gap has passed",
         ),
         pytest.param(
@@ -314,7 +314,7 @@ ASK_MODEL = AskModel(
                 latest_conversation=conversation(NOW - timedelta(minutes=5), ended=True)
             ),
             NOW,
-            ASK_MODEL,
+            replace(ASK_MODEL, last_talked_at=NOW - timedelta(minutes=5)),
             id="the Conversation was ended",
         ),
         pytest.param(

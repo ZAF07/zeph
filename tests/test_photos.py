@@ -19,6 +19,7 @@ from tests.fakes import (
     FakeTimer,
     ScriptedChatModel,
     ToolCall,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -54,7 +55,7 @@ def send_photo_and_reply(
     """Send a photo update and return the newest message the reply was given."""
     chat_model.script(reply)
     assert send_to_webhook(client, update) == 200
-    return chat_model.calls[-1].history[-1].text
+    return without_times(chat_model.calls[-1].history[-1].text)
 
 
 def send_album(
@@ -79,7 +80,7 @@ def send_album(
         assert post_to_webhook(client, update) == 200
     chat_model.script(reply)
     timer.run_waiting()
-    return chat_model.calls[-1].history[-1].text
+    return without_times(chat_model.calls[-1].history[-1].text)
 
 
 def ask_about_photo_tools(call: ChatModelCall) -> list[Any]:
@@ -117,7 +118,9 @@ def test_a_photo_with_a_caption_reaches_the_reply_and_safeguard_as_its_descripti
     )
 
     assert newest_message == f"[photo: {CAT}] meet Biscuit"
-    assert chat_model.safeguard_calls[-1].history[-1].text.endswith(newest_message)
+    assert without_times(chat_model.safeguard_calls[-1].history[-1].text).endswith(
+        newest_message
+    )
     [look] = photo_viewer.calls
     assert look.photo == cat_photo
     assert look.model == seeded_settings["photo_model"]
@@ -328,7 +331,9 @@ def test_a_worrying_photo_with_no_caption_gets_the_crisis_reply(
 
     assert send_to_webhook(client, telegram_photo_update()) == 200
 
-    assert goodbye_note in chat_model.safeguard_calls[-1].history[-1].text
+    assert goodbye_note in without_times(
+        chat_model.safeguard_calls[-1].history[-1].text
+    )
     [crisis_reply] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
     assert crisis_reply.startswith("I'm an AI. Please reach out:")
     assert chat_model.calls == []
@@ -576,7 +581,9 @@ def test_an_album_gets_one_reply_that_covers_every_photo_with_the_caption(
     assert newest_message == (
         f"[photo 1: {DOG}] [photo 2: {BIRD}] [photo 3: {FOX}] our trip"
     )
-    assert chat_model.safeguard_calls[-1].history[-1].text.endswith(newest_message)
+    assert without_times(chat_model.safeguard_calls[-1].history[-1].text).endswith(
+        newest_message
+    )
     assert len(chat_model.calls) == 1
     assert chat_channel.downloaded_photos == [
         "file-photo-1",
@@ -710,8 +717,8 @@ def test_two_albums_sent_together_are_one_message_with_one_reply(
     timer.run_waiting()
 
     [reply_call] = chat_model.calls
-    assert DOG in reply_call.history[-1].text
-    assert BIRD in reply_call.history[-1].text
+    assert DOG in without_times(reply_call.history[-1].text)
+    assert BIRD in without_times(reply_call.history[-1].text)
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["nice dog and bird"]
 
 
@@ -780,7 +787,10 @@ def test_a_video_in_an_album_joins_the_one_reply_and_its_caption_is_kept(
 
     timer.run_waiting()
 
-    assert chat_model.calls[-1].history[-1].text == f"[photo: {DOG}] [video] our trip"
+    assert (
+        without_times(chat_model.calls[-1].history[-1].text)
+        == f"[photo: {DOG}] [video] our trip"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["lovely"]
 
 
@@ -818,7 +828,10 @@ def test_an_album_of_videos_with_a_caption_gets_one_reply_to_the_caption(
 
     timer.run_waiting()
 
-    assert chat_model.calls[-1].history[-1].text == "[video] [video] our trip"
+    assert (
+        without_times(chat_model.calls[-1].history[-1].text)
+        == "[video] [video] our trip"
+    )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["sounds fun"]
 
 

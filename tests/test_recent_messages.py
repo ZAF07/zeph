@@ -15,6 +15,7 @@ from tests.fakes import (
     ScriptedChatModel,
     ToolCall,
     reply_plan_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -35,7 +36,7 @@ TEXT_LATER = "as I was saying, the movers cancelled"
 
 def given_text(call: ChatModelCall) -> str:
     """Everything a model call was given: its instructions and every line."""
-    lines = "\n".join(line.text for line in call.history)
+    lines = "\n".join(without_times(line.text) for line in call.history)
     return f"{call.instructions}\n{lines}"
 
 
@@ -92,7 +93,7 @@ def test_a_new_conversation_20_minutes_later_sees_the_previous_ones_messages(
         assert f"Person: {EARLIER_TEXT}" in given_text(call)
         assert "Companion: mm, I hear you" in given_text(call)
         assert "New Conversation" in given_text(call)
-    assert [line.text for line in reply.history] == [
+    assert [without_times(line.text) for line in reply.history] == [
         EARLIER_TEXT,
         "mm, I hear you",
         TEXT_LATER,
@@ -194,7 +195,7 @@ def test_past_the_cap_the_oldest_messages_are_replaced_by_their_day_summary(
     for call in (understanding, reply_plan, reply):
         assert EARLIER_TEXT not in given_text(call)
         assert "Planning a move on Saturday." in given_text(call)
-    assert [line.text for line in reply.history] == [
+    assert [without_times(line.text) for line in reply.history] == [
         "mm, I hear you",
         "ugh",
         "what happened?",
@@ -379,7 +380,9 @@ def test_texts_left_unanswered_in_the_last_conversation_are_not_the_latest_messa
         assert EARLIER_TEXT in earlier
         assert "--- New Conversation" in earlier
         assert EARLIER_TEXT not in latest
-    assert [line.text for line in reply.history if line.role.value == "user"] == [
+    assert [
+        without_times(line.text) for line in reply.history if line.role.value == "user"
+    ] == [
         EARLIER_TEXT,
         TEXT_LATER,
     ]

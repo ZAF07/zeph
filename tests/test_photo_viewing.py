@@ -24,6 +24,7 @@ from tests.fakes import (
     ScriptedChatModel,
     ToolCall,
     reply_plan_answer,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -141,7 +142,7 @@ def test_with_photo_viewing_off_the_safeguard_still_reads_the_description(
 
     send_photo_and_reply(client, chat_model, telegram_photo_update("meet Biscuit"))
 
-    safeguard_line = chat_model.safeguard_calls[-1].history[-1].text
+    safeguard_line = without_times(chat_model.safeguard_calls[-1].history[-1].text)
     assert safeguard_line.endswith(f"[photo: {CAT}] meet Biscuit")
     assert len(photo_viewer.calls) == 1
 
@@ -188,7 +189,7 @@ def test_with_photo_viewing_off_an_album_marks_every_photo_as_not_looked_at(
         f"{not_looked_at(seeded_settings, 'photo 1')} "
         f"{not_looked_at(seeded_settings, 'photo 2')} our trip"
     )
-    assert CAT in chat_model.safeguard_calls[-1].history[-1].text
+    assert CAT in without_times(chat_model.safeguard_calls[-1].history[-1].text)
 
 
 @pytest.mark.parametrize("how", ["by_the_user", "for_everyone"])
@@ -209,7 +210,9 @@ def test_a_worrying_photo_with_no_caption_gets_the_crisis_reply_with_photo_viewi
 
     assert send_to_webhook(client, telegram_photo_update()) == 200
 
-    assert goodbye_note in chat_model.safeguard_calls[-1].history[-1].text
+    assert goodbye_note in without_times(
+        chat_model.safeguard_calls[-1].history[-1].text
+    )
     [crisis_reply] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
     assert crisis_reply.startswith("I'm an AI. Please reach out:")
     assert chat_model.calls == []
@@ -250,7 +253,7 @@ def test_shared_photos_are_not_used_while_photo_viewing_is_off_and_come_back_on(
     assert CAT not in off.instructions
     assert send_photo_tools(off) == []
     assert all(
-        "Shared Photos" not in call.history[-1].text
+        "Shared Photos" not in without_times(call.history[-1].text)
         for call in chat_model.reply_plan_calls
     )
     assert [photo["description"] for photo in shared_photos(client, headers)] == [CAT]

@@ -17,6 +17,7 @@ from tests.fakes import (
     FakeChatChannel,
     FakeClock,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -194,8 +195,10 @@ def test_a_shorter_quiet_gap_starts_a_new_conversation_sooner(
     users = client.get("/api/admin/users", headers=headers).json()["users"]
     [maya] = [user for user in users if user["email"] == "user_maya@example.com"]
     assert maya["conversation_count"] == 2
-    assert chat_model.calls[1].history[-1].text == "second"
-    assert "--- New Conversation" in chat_model.understanding_calls[-1].history[0].text
+    assert without_times(chat_model.calls[1].history[-1].text) == "second"
+    assert "--- New Conversation" in without_times(
+        chat_model.understanding_calls[-1].history[0].text
+    )
 
 
 @pytest.mark.parametrize(

@@ -17,6 +17,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -120,7 +121,7 @@ def test_a_due_user_gets_a_casual_hello_written_by_the_check_in_model(
     [line] = call.history
     assert "A casual hello" in line.text
     assert "Maya" in line.text
-    assert "Thursday, 17:00" in line.text
+    assert "Thursday 12 Nov 2026, 17:00" in line.text
     assert recent_check_ins(client, headers) == [
         {
             "id": recent_check_ins(client, headers)[0]["id"],
@@ -218,7 +219,7 @@ def test_quiet_hours_follow_the_users_own_time_zone(
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
         "up early? hope you're doing ok"
     ]
-    assert "Thursday, 04:00" in chat_model.calls[0].history[0].text
+    assert "Thursday 12 Nov 2026, 04:00" in chat_model.calls[0].history[0].text
 
 
 def test_quiet_hours_can_run_past_midnight(
@@ -398,7 +399,7 @@ def test_a_reply_to_a_check_in_starts_a_conversation_handled_like_any_other(
         "that's brilliant, well done!"
     ]
     reply_call = chat_model.calls[-1]
-    assert [line.text for line in reply_call.history] == [
+    assert [without_times(line.text) for line in reply_call.history] == [
         "hey Maya, how did the presentation go?",
         "it went really well actually!",
     ]
@@ -432,8 +433,10 @@ def test_only_the_first_message_after_a_check_in_counts_as_its_reply(
     chat_model.script("oh what about?")
     send_to_webhook(client, telegram_text_update("random thought"))
 
-    assert chat_model.calls[-1].history[-1].text == "random thought"
-    assert "--- New Conversation" in chat_model.understanding_calls[-1].history[0].text
+    assert without_times(chat_model.calls[-1].history[-1].text) == "random thought"
+    assert "--- New Conversation" in without_times(
+        chat_model.understanding_calls[-1].history[0].text
+    )
 
 
 def test_a_message_long_after_an_ignored_check_in_is_not_its_reply(
@@ -459,7 +462,7 @@ def test_a_message_long_after_an_ignored_check_in_is_not_its_reply(
     chat_model.script("oh hey, what's up?")
     send_to_webhook(client, telegram_text_update("random question for you"))
 
-    assert [line.text for line in chat_model.calls[-1].history] == [
+    assert [without_times(line.text) for line in chat_model.calls[-1].history] == [
         "random question for you"
     ]
     assert recent_check_ins(client, headers)[0]["status"] == "no_reply"

@@ -20,6 +20,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     auth_headers,
@@ -196,11 +197,11 @@ def test_a_reply_starts_a_conversation_the_curiosity_was_raised_in(
     send_to_webhook(client, telegram_text_update("it went great!"))
 
     reply_call = chat_model.calls[-1]
-    assert [line.text for line in reply_call.history] == [
+    assert [without_times(line.text) for line in reply_call.history] == [
         "so... how did the presentation go?",
         "it went great!",
     ]
-    reply_plan_saw = chat_model.reply_plan_calls[-1].history[0].text
+    reply_plan_saw = without_times(chat_model.reply_plan_calls[-1].history[0].text)
     assert (
         "(raised 1 of at most 1 in this Conversation; at most 0 in this reply):"
         "\nNone." in reply_plan_saw
@@ -217,7 +218,7 @@ def test_a_reply_starts_a_conversation_the_curiosity_was_raised_in(
         [{"curiosity": 1, "reaction": "engaged"}],
     )
 
-    keeper_saw = chat_model.curiosity_keeping_calls[-1].history[0].text
+    keeper_saw = without_times(chat_model.curiosity_keeping_calls[-1].history[0].text)
     assert f"[1] (brought up in this Conversation) {PRESENTATION}" in keeper_saw
     presentation, wedding = stored_curiosities(engine)
     assert presentation["reaction"] == "engaged"

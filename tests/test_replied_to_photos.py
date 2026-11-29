@@ -15,6 +15,7 @@ from tests.fakes import (
     FakePhotoViewer,
     FakeScheduler,
     ScriptedChatModel,
+    without_times,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -70,9 +71,11 @@ def test_a_reply_to_a_photo_gets_its_description_in_the_understanding_plan_and_r
     understanding, reply_plan, reply = newest_reply_steps(chat_model)
     for call in (understanding, reply_plan):
         assert f"Person: {SEEN_PHOTO}" in given_text(call)
-    assert reply.history[-1].text == SEEN_PHOTO
+    assert without_times(reply.history[-1].text) == SEEN_PHOTO
     assert chat_channel.downloaded_photos == ["file-old-cat"]
-    assert chat_model.safeguard_calls[-1].history[0].text.endswith(SEEN_PHOTO)
+    assert without_times(chat_model.safeguard_calls[-1].history[0].text).endswith(
+        SEEN_PHOTO
+    )
 
 
 def test_the_look_uses_the_photo_model_and_description_prompt(
@@ -112,7 +115,7 @@ def test_the_description_is_kept_so_later_replies_still_see_it(
     assert kept["photo_note"] == f"[photo: {CAT}]"
     assert "photo" not in kept
     reply = newest_reply_steps(chat_model)[-1]
-    assert any(line.text == SEEN_PHOTO for line in reply.history)
+    assert any(without_times(line.text) == SEEN_PHOTO for line in reply.history)
     assert len(photo_viewer.calls) == 1
 
 
@@ -132,13 +135,15 @@ def test_with_photo_viewing_off_only_the_safeguard_reads_the_description(
 
     send_to_webhook(client, telegram_reply_to_photo_update("so cute", "my cat"))
 
-    assert chat_model.safeguard_calls[-1].history[0].text.endswith(SEEN_PHOTO)
+    assert without_times(chat_model.safeguard_calls[-1].history[0].text).endswith(
+        SEEN_PHOTO
+    )
     off = f'{REPLIED_PHOTO}, "my cat", {not_looked_at(seeded_settings)}) so cute'
     understanding, reply_plan, reply = newest_reply_steps(chat_model)
     for call in (understanding, reply_plan):
         assert f"Person: {off}" in given_text(call)
         assert CAT not in given_text(call)
-    assert reply.history[-1].text == off
+    assert without_times(reply.history[-1].text) == off
     assert CAT not in str(saved_replied_to(engine))
 
 
@@ -178,7 +183,7 @@ def test_a_photo_that_cant_be_looked_at_falls_back_to_the_caption(
     send_to_webhook(client, telegram_reply_to_photo_update("so cute"))
 
     reply = newest_reply_steps(chat_model)[-1]
-    assert reply.history[-1].text == f"{REPLIED_PHOTO}) so cute"
+    assert without_times(reply.history[-1].text) == f"{REPLIED_PHOTO}) so cute"
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["aw"]
 
 
@@ -205,7 +210,7 @@ def test_an_image_file_too_big_to_download_is_not_looked_at(
     assert chat_channel.downloaded_photos == []
     assert photo_viewer.calls == []
     reply = newest_reply_steps(chat_model)[-1]
-    assert reply.history[-1].text == f"{REPLIED_PHOTO}) this one"
+    assert without_times(reply.history[-1].text) == f"{REPLIED_PHOTO}) this one"
 
 
 def test_a_reply_to_a_text_or_sticker_looks_at_no_photo(
@@ -264,7 +269,7 @@ def test_the_look_shows_in_the_model_call_log_with_the_understanding_and_reply(
     understanding = newest_call(client, admin, "understanding")
     reply = newest_call(client, admin, "reply")
     assert f"[photo: {CAT}]" in understanding["content"]["history"][0]["text"]
-    assert reply["content"]["history"][-1]["text"] == SEEN_PHOTO
+    assert without_times(reply["content"]["history"][-1]["text"]) == SEEN_PHOTO
 
 
 def test_delete_my_data_removes_the_description_with_the_text(

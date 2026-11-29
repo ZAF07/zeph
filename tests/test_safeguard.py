@@ -5,7 +5,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, inspect, text
 
 from companion.core.models import ChatLine, ChatRole
-from tests.fakes import FakeAuthVerifier, FakeChatChannel, ScriptedChatModel
+from tests.fakes import (
+    FakeAuthVerifier,
+    FakeChatChannel,
+    ScriptedChatModel,
+    lines_without_times,
+)
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     auth_headers,
@@ -298,7 +303,7 @@ def test_the_crisis_reply_is_part_of_the_conversation_that_follows(
     send_to_webhook(client, telegram_text_update("ok i called them"))
 
     [call] = chat_model.calls
-    assert call.history == [
+    assert lines_without_times(call.history) == [
         ChatLine(role=ChatRole.USER, text="i want to end it"),
         ChatLine(
             role=ChatRole.COMPANION,

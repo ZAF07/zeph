@@ -58,6 +58,7 @@ from tests.fakes import (
     ToolCall,
     reply_plan_answer,
     understanding_answer,
+    without_times,
 )
 from tests.telegram_helpers import owner_headers
 from tests.test_life_threads import thread_keeping_answer
@@ -339,8 +340,10 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
         if check["name"] == "Reply Plan · woven in"
     ] == ["wove in the due Check-in", "said not now"]
     [first_plan, second_plan] = chat_model.reply_plan_calls
-    assert "A Check-in with them is due." in first_plan.history[0].text
-    assert "A Check-in with them is due." not in second_plan.history[0].text
+    assert "A Check-in with them is due." in without_times(first_plan.history[0].text)
+    assert "A Check-in with them is due." not in without_times(
+        second_plan.history[0].text
+    )
 
 
 def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
@@ -592,9 +595,11 @@ def test_an_edited_case_and_judge_are_used_by_the_next_run_and_old_runs_keep_the
     runner.work_next_run()
 
     reply_call, judge_call = chat_model.calls[calls_before:]
-    assert reply_call.history[-1].text == "what did you do today?"
+    assert without_times(reply_call.history[-1].text) == "what did you do today?"
     assert (judge_call.thinking, judge_call.instructions) == (True, "Be fair.")
-    assert "Person: what did you do today?" in judge_call.history[-1].text
+    assert "Person: what did you do today?" in without_times(
+        judge_call.history[-1].text
+    )
     runs = PostgresEvalRunRepository(engine)
     old = runs.get(UUID(first_run["id"]))
     new = runs.get(UUID(second_run["id"]))
@@ -1300,8 +1305,8 @@ def test_a_variant_can_override_the_follow_up_cap(
     runner.work_next_run()
 
     reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "- Get curious:" in reply_plan_a.history[0].text
-    assert "- Get curious:" not in reply_plan_b.history[0].text
+    assert "- Get curious:" in without_times(reply_plan_a.history[0].text)
+    assert "- Get curious:" not in without_times(reply_plan_b.history[0].text)
 
 
 def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
@@ -1789,14 +1794,16 @@ def test_a_move_outcome_case_keeps_outcomes_from_its_conversation_and_judges_the
         },
     ]
     [keeping_call] = chat_model.move_outcome_keeping_calls
-    shown = keeping_call.history[0].text
+    shown = without_times(keeping_call.history[0].text)
     assert "[2] Research (lead)" in shown
     assert "[3] Suggest (support)" in shown
     assert "i told you, i don't have one" in shown
     [judge_call] = [
-        call for call in chat_model.calls if "wanted_options" in call.history[0].text
+        call
+        for call in chat_model.calls
+        if "wanted_options" in without_times(call.history[0].text)
     ]
-    assert "Real hosts gave them options." in judge_call.history[0].text
+    assert "Real hosts gave them options." in without_times(judge_call.history[0].text)
     trace = client.get(
         f"/api/admin/eval-runs/{run['id']}/results/{result['id']}", headers=admin
     ).json()
@@ -1844,7 +1851,9 @@ def test_a_move_outcome_not_kept_or_with_the_wrong_result_fails(
     ]
     assert "Plan steps (lead) helped" in "\n".join(result["notes"])
     assert not [
-        call for call in chat_model.calls if "wanted_options" in call.history[0].text
+        call
+        for call in chat_model.calls
+        if "wanted_options" in without_times(call.history[0].text)
     ]
 
 
@@ -2065,7 +2074,7 @@ def test_an_understanding_case_gives_its_move_outcomes_and_checks_the_next_move(
         ("Reply Plan · next move", "has Plan steps in mind next"),
     ]
     [reply_plan] = chat_model.reply_plan_calls
-    seen = reply_plan.history[0].text
+    seen = without_times(reply_plan.history[0].text)
     assert "11 Nov 2026: Push (lead) didn't help." in seen
     assert "They had nothing left to give." in seen
 
@@ -2394,13 +2403,15 @@ def test_a_day_summary_case_writes_the_whole_day_s_summary_and_the_judge_reads_o
         ("What did Zeph offer, and how did it land?", True),
     ]
     [processing_call] = chat_model.processing_calls
-    shown = processing_call.history[0].text
+    shown = without_times(processing_call.history[0].text)
     assert "I snapped at my sister again this morning." in shown
     assert "I sent her a sorry text and she replied with a heart." in shown
     answers_call, marks_call = [
-        call for call in chat_model.calls if "Day Summary:" in call.history[0].text
+        call
+        for call in chat_model.calls
+        if "Day Summary:" in without_times(call.history[0].text)
     ]
-    asked = answers_call.history[0].text
+    asked = without_times(answers_call.history[0].text)
     written = (
         "19 Nov 2026: Felt guilty about snapping at their sister. They seemed "
         "guilty, then lighter. Asked what came before; they opened up."
@@ -2410,10 +2421,10 @@ def test_a_day_summary_case_writes_the_whole_day_s_summary_and_the_judge_reads_o
     assert "Snapping at their sister in the morning." not in asked
     assert "I snapped at my sister" not in asked
     assert "Expected: Snapping at their sister in the morning." in (
-        marks_call.history[0].text
+        without_times(marks_call.history[0].text)
     )
     assert "Answer from the Summary: Snapping at their sister." in (
-        marks_call.history[0].text
+        without_times(marks_call.history[0].text)
     )
     assert result["day_summary"] == {
         "summary": written,
@@ -2492,7 +2503,9 @@ def test_a_day_summary_case_with_no_summary_written_misses_every_question_unjudg
     ] * 2
     assert result["day_summary"]["summary"] == ""
     assert not [
-        call for call in chat_model.calls if "Day Summary:" in call.history[0].text
+        call
+        for call in chat_model.calls
+        if "Day Summary:" in without_times(call.history[0].text)
     ]
 
 
@@ -2553,7 +2566,9 @@ def test_a_memory_processing_override_reaches_only_its_variant(
         for call in chat_model.calls
         if call.instructions == "Write the day warmly."
     ]
-    assert "I snapped at my sister again this morning." in variant_call.history[0].text
+    assert "I snapped at my sister again this morning." in without_times(
+        variant_call.history[0].text
+    )
     assert PostgresPlatformSettingsRepository(engine).load().values == live_before
 
 
@@ -2666,7 +2681,7 @@ def test_a_tagging_case_runs_the_real_tagging_step_and_shows_kept_and_dropped(
         }
     ]
     [tagging_call] = chat_model.pattern_tagging_calls
-    shown = tagging_call.history[0].text
+    shown = without_times(tagging_call.history[0].text)
     assert "[1] Helping Mei move" in shown
     assert "CONF.AVOID.BELONG: Softening disagreement to protect belonging" in shown
     assert "I said yes to Mei again, it's fine." in shown
@@ -3048,7 +3063,7 @@ def test_a_whole_pipeline_case_runs_every_conversation_and_lists_ready_patterns(
         "true_count": 1,
         "conversations": 2,
     }
-    assert [call.history[-1].text for call in chat_model.calls[-2:]] == [
+    assert [without_times(call.history[-1].text) for call in chat_model.calls[-2:]] == [
         TEXT,
         LATER_TEXT,
     ]
@@ -3444,7 +3459,7 @@ def test_an_understanding_case_s_agenda_and_aimed_curiosity_are_written_by_real_
         ("Reply Plan · aimed pattern type", True, "for CONF.AVOID.BELONG"),
     ]
     [reply_plan] = chat_model.reply_plan_calls
-    seen = reply_plan.history[0].text
+    seen = without_times(reply_plan.history[0].text)
     assert "[1] Softening disagreement to protect belonging" in seen
     assert "Still to learn: what drove what they told you about Mei" in seen
     assert "[1] Go back to what they told you about Mei, their sister on 7 Nov" in seen
@@ -3537,7 +3552,7 @@ def test_a_try_already_made_lets_the_real_agenda_pick_a_thought_experiment(
 
     result = results_by_key(open_run(client, admin, run["id"]))["what-if"]
     assert result["outcome"] == "pass", result
-    seen = chat_model.reply_plan_calls[-1].history[0].text
+    seen = without_times(chat_model.reply_plan_calls[-1].history[0].text)
     assert wording in seen
     assert "8 Nov 2026, would it have gone differently: Go back to" in seen
     assert "(vague)" in seen
@@ -3581,7 +3596,7 @@ def test_no_aimed_curiosity_waits_right_after_a_try_or_once_asked_to_drop(
 
     result = results_by_key(open_run(client, admin, run["id"]))["must-not-ask"]
     assert result["outcome"] == "pass", result
-    seen = chat_model.reply_plan_calls[-1].history[0].text
+    seen = without_times(chat_model.reply_plan_calls[-1].history[0].text)
     assert "Aim: something Zeph is exploring" not in seen
 
 
@@ -3672,7 +3687,7 @@ def test_a_tagging_case_shows_an_asked_unclear_story_and_passes_when_it_settles(
             "matched": True,
         }
     ]
-    shown = chat_model.pattern_tagging_calls[-1].history[0].text
+    shown = without_times(chat_model.pattern_tagging_calls[-1].history[0].text)
     assert (
         'Unclear stories Zeph asked about in this Conversation:\n[1] "I said yes '
         "to Mei again" in shown
@@ -3722,7 +3737,7 @@ def test_a_tagging_case_passes_only_when_its_unclear_story_ends_as_expected(
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] == outcome, result
     assert result["checks"][-1]["detail"] == detail
-    shown = chat_model.pattern_tagging_calls[-1].history[0].text
+    shown = without_times(chat_model.pattern_tagging_calls[-1].history[0].text)
     stories_shown = shown.split("Thought Experiments")[0]
     assert ('[1] "I said yes to Mei again' in stories_shown) == story.get("asked", True)
 
@@ -3798,7 +3813,7 @@ def test_each_seeded_unclear_story_case_shows_the_tagging_step_its_asked_story(
 
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] != "error", result
-    shown = chat_model.pattern_tagging_calls[-1].history[0].text
+    shown = without_times(chat_model.pattern_tagging_calls[-1].history[0].text)
     assert '[1] "Mei asked me to help her move again' in shown
     assert "CONF.AVOID.BELONG or APPR.GIVE.NEEDED" in shown
     assert "[2]" not in shown.split("Thought Experiments")[0].split("asked about")[1]

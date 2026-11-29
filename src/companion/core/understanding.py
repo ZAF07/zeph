@@ -1,11 +1,10 @@
 import json
 import logging
 from collections.abc import Sequence
-from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.memory_retrieval import format_day
+from companion.core.memory_retrieval import format_local_time
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     ChatLine,
@@ -31,18 +30,6 @@ from companion.core.recent_messages import RecentMessages, describe_recent_messa
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
-
-
-def format_local_time(local_now: datetime) -> str:
-    """Write the weekday, day and time, e.g. "Wednesday 11 Nov 2026, 17:00".
-
-    Args:
-        local_now: The time where the User lives.
-
-    Returns:
-        The time.
-    """
-    return f"{local_now:%A} {format_day(local_now, None)}, {local_now:%H:%M}"
 
 
 def describe_said_read_unclear(label: str, value: SaidReadUnclear) -> str:
