@@ -1785,14 +1785,42 @@ def needs_for(
     )
 
 
+def explorations_with_a_place(
+    ranked: Sequence[Exploration], size: int
+) -> list[Exploration]:
+    """Pick the Explorations that get a place on the Agenda.
+
+    Args:
+        ranked: The Explorations that may have a place, in rank order.
+        size: The Admin-set Agenda size.
+
+    Returns:
+        The highest-ranked part of life, in a place kept for it besides the
+        Agenda size, then the highest-ranked others, up to the size.
+    """
+    kept_part_of_life = next(
+        (
+            exploration
+            for exploration in ranked
+            if exploration.kind == ExplorationKind.PART_OF_LIFE
+        ),
+        None,
+    )
+    others = [
+        exploration for exploration in ranked if exploration is not kept_part_of_life
+    ]
+    return [*([kept_part_of_life] if kept_part_of_life else []), *others[:size]]
+
+
 def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
     """Keep a User's Agenda when a Conversation ends, and write what to ask next.
 
     Judges the tries asked, gives each noticed or suspected Pattern an
-    Exploration, rests, wakes and stops Explorations, gives the
-    highest-ranked ones a place on the Agenda (suspected before noticed),
-    fills the places left free with parts of life and unmatched Patterns
-    (ADR-0035), closes the waiting aimed Curiosities no longer wanted, and
+    Exploration, rests, wakes and stops Explorations, keeps one place for
+    the highest-ranked part of life besides the Agenda size,
+    gives the highest-ranked others a place (suspected before noticed),
+    fills the places left free with unmatched Patterns and other parts of
+    life (ADR-0035), closes the waiting aimed Curiosities no longer wanted, and
     writes the next aimed Curiosity for each active Exploration with none
     waiting that wasn't tried in this Conversation. New aimed Curiosities
     are written in rank order, so they are offered in that order. A new
@@ -1871,7 +1899,10 @@ def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
         agenda.unmatched,
     )
     rank_by_id = {exploration.id: rank for rank, exploration in enumerate(ranked)}
-    active_ids = {exploration.id for exploration in ranked[: numbers.size]}
+    active_ids = {
+        exploration.id
+        for exploration in explorations_with_a_place(ranked, numbers.size)
+    }
     placed = [
         with_place(exploration, exploration.id in active_ids, now)
         for exploration in stepped

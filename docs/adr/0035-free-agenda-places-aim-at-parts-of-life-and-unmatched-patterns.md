@@ -1,6 +1,6 @@
 # Free Agenda places aim at parts of life and unmatched Patterns
 
-Status: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 05. Builds on ADR-0034; extends ADR-0024.
+Status: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 05. Amended the same day (issue 07): one place is always kept for a part of life, see below. Builds on ADR-0034; extends ADR-0024.
 
 The Agenda only held Explorations of Patterns of a Pattern Type. A new User has none, and a User whose stories are all about one part of life only gets questions about that part. When a chat was practical (van electrics), Zeph never turned toward the person, so tagging had nothing to work with. Meanwhile unmatched Patterns ("chooses the hardest version of things") were real signals that only shaped the Read.
 
@@ -15,6 +15,10 @@ We now fill free Agenda places with two more kinds of aim, so Zeph still digs wh
 - **Asked last, never in a Check-in.** Their aimed Curiosities come after every other Curiosity code wrote (a Prediction follow-up or a Pattern's aimed question first), and a Check-in never asks one: starting a Conversation with one would be a topic jump.
 - **Only stored when placed.** A part-of-life or unmatched aim is stored as an Exploration only once it gets a place, so Users don't collect rows for every area.
 
+## Amendment: one place is always kept for a part of life (issue 07, 1 Dec 2026)
+
+With part-of-life aims only in free places, a User whose Agenda size is filled by Patterns (the owner on prod has three noticed Patterns and an Agenda size of 3) never got one, so Zeph only asked about what its Patterns already covered and stopped getting to know the rest of their life. The owner decided that **besides the Agenda size, one more place always goes to a part-of-life aim**: the part of life with the fewest Observations, picked as above. Patterns keep every place they had. Unmatched Patterns and the other parts of life still take only places Patterns leave free within the Agenda size. If every part of life is resting or stopped, the kept place stays empty. Zeph still asks at most the Admin-set number of Curiosities per Conversation, so it doesn't ask more often. Rejected: taking the kept place out of the Agenda size, which would push a Pattern off the Agenda; and only raising the Agenda size, which leaves the gap for anyone with as many Patterns as places.
+
 ## Considered Options
 
 - **A part of life from Life Threads.** Rejected: Life Threads have no part-of-life field, and adding one is a schema and prompt change for no gain over the catalog's Pattern Areas.
@@ -27,5 +31,5 @@ We now fill free Agenda places with two more kinds of aim, so Zeph still digs wh
 - An Exploration no longer always has a Pattern: a part-of-life one has a Pattern Area instead, and an unmatched one points at the unmatched Pattern (deleting it deletes the Exploration).
 - An Exploration has a new state, stopped, used only by these two kinds.
 - `pattern_keeping_prompt` asks for a situation for every unmatched Pattern it starts and for every one marked as needing one; it reloads from the seed only where no Admin edited it.
-- With the starting Agenda size of 3, a User with three Patterns of a Pattern Type gets no free-place aims until one rests or closes.
+- With the starting Agenda size of 3, a User with three Patterns of a Pattern Type gets no unmatched-Pattern aims until one rests or closes; since issue 07 they still get a part-of-life aim in its kept place.
 - Whether a reply turns a practical chat toward the person without jumping topics, and asks an unmatched aim without hinting at the Pattern, is checked by drafted Eval cases, not by code.
