@@ -64,4 +64,4 @@ Not yet reproduced locally.
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <to be filled in>
+- Commit: c94d94f3 (Pattern pipeline issue 45: Pattern noticing works for every User while it is on)
