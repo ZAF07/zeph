@@ -12,6 +12,7 @@ from companion.core.models import (
     CuriosityAim,
     CuriosityState,
     EvidenceKind,
+    ExplorationNeed,
     PatternState,
 )
 from tests.fakes import (
@@ -28,6 +29,7 @@ from tests.test_explorations import (
     end_now,
     suspect_belonging,
     talk,
+    tries_of,
     turn_exploring_on,
 )
 from tests.test_moves_migration import downgrade_to
@@ -90,8 +92,11 @@ def answer_the_starter(
     seeded_settings: dict[str, Any],
     answer: str,
     about: str,
+    number: int = 1,
 ) -> list[str]:
     """Have the next day's Conversation ask the waiting starter and tag its answer.
+
+    The starter is picked by its number among the due Curiosities.
 
     Returns:
         What the Reply Plan was given on each of the two replies.
@@ -103,7 +108,7 @@ def answer_the_starter(
         clock,
         "hey",
         need="Think it through",
-        bring_up=[{"curiosity": 1, "how": "weave"}],
+        bring_up=[{"curiosity": number, "how": "weave"}],
     )
     answered = talk(client, chat_model, clock, answer, curiosity_taken="engaged")
     end_now(
@@ -177,8 +182,12 @@ def test_a_new_user_is_put_one_starter_a_conversation_and_answers_are_weak_evide
     )
     assert NO_ONE_MINDS in second.question
     assert listed(client, admin)["thought_experiments"][0]["asked_count"] == 1
+    [aimed] = aimed_of(client.engine, user_id)
+    assert aimed.state == CuriosityState.WAITING
+    [attempt] = tries_of(client.engine, user_id)
+    assert attempt.need == ExplorationNeed.SECOND_SITUATION
 
-    answer_the_starter(
+    asked_second, _ = answer_the_starter(
         client,
         chat_model,
         clock,
@@ -186,6 +195,7 @@ def test_a_new_user_is_put_one_starter_a_conversation_and_answers_are_weak_evide
         seeded_settings,
         EXTRA_TASK_ANSWER,
         "a colleague",
+        number=2,
     )
 
     answers = observations_of(client.engine, user_id)
@@ -195,8 +205,8 @@ def test_a_new_user_is_put_one_starter_a_conversation_and_answers_are_weak_evide
     ]
     [pattern] = patterns_of(client.engine, user_id)
     assert (pattern.pattern_type_id, pattern.state) == (BELONG, PatternState.NOTICED)
+    assert f'[2] {PUT_A_STARTER} "' in asked_second
     assert familiarity_of_maya(client, auth_verifier) == "new"
-    assert aimed_of(client.engine, user_id) == []
 
 
 def test_starters_stop_and_the_agenda_takes_over_once_zeph_is_getting_to_know_them(

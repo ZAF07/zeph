@@ -89,6 +89,11 @@ STATE_APPROACHES = (
     ExplorationApproach.STORY_FOLLOW_UP,
     ExplorationApproach.NOTICE_THIS_WEEK,
 )
+SECOND_SITUATION_APPROACHES = (
+    ExplorationApproach.STORY_FOLLOW_UP,
+    ExplorationApproach.NOTICE_THIS_WEEK,
+)
+EXPLORABLE_STATES = frozenset({PatternState.SUSPECTED, PatternState.NOTICED})
 APPROACH_ORDER_BY_DIRECTNESS: Mapping[Directness, tuple[ExplorationApproach, ...]] = {
     Directness.GENTLE: (
         ExplorationApproach.STORY_FOLLOW_UP,
@@ -191,6 +196,10 @@ CONDITION_WORDS: Mapping[tuple[Condition, str], tuple[str, str]] = {
 STATE_OPENLY = (
     "Ask openly, and name no mood or state yourself: let them say how they were."
 )
+OWN_WORDS = (
+    "Ask it in your own words, out of interest in them: never link it to that "
+    'story as a pattern or say they "tend to" do this.'
+)
 OTHER_PEOPLE = (
     (Relationship.FRIEND, "a friend"),
     (Relationship.COLLEAGUE, "a colleague"),
@@ -217,8 +226,9 @@ class OpenNeed:
     Attributes:
         need: The kind of need.
         observation: The Observation it is about: the unclear one, or the
-            story a counter-test or a missing Condition starts from; None
-            otherwise, and always None for the state going in.
+            story a counter-test, a second situation or a missing Condition
+            starts from; None otherwise, and always None for the state going
+            in.
         condition: The Condition whose stories are one-sided; None otherwise.
         value: The value of it not seen yet, which is what to learn; None
             otherwise.
@@ -421,26 +431,56 @@ def missing_condition_need(
     )
 
 
+def second_situation_need(observations: Sequence[Observation]) -> OpenNeed:
+    """Ask for a story from another part of life than the one heard so far.
+
+    Args:
+        observations: The Observations of a noticed Pattern.
+
+    Returns:
+        The need, starting from the newest story for the Pattern, or the
+        newest story of any kind when none is for it.
+    """
+    stories = newest_first(observations)
+    stories_for_it = [
+        observation
+        for observation in stories
+        if observation.direction == ObservationDirection.FOR
+    ]
+    candidates = stories_for_it or stories
+    return OpenNeed(
+        ExplorationNeed.SECOND_SITUATION,
+        observation=candidates[0] if candidates else None,
+    )
+
+
 def open_needs(
     observations: Sequence[Observation],
     tries: Sequence[ExplorationTry],
     one_sided_stories: int,
+    pattern_state: PatternState,
 ) -> list[OpenNeed]:
     """Work out what an Exploration still needs to learn from its Observations.
 
-    Unclear stories come first, newest first; then a counter-test, open
-    until an Observation against comes or a counter-test try was useful;
-    then a missing Condition: one value not seen yet of the Condition the
+    For a noticed Pattern, a second situation comes first: a story from
+    another part of their life. For a suspected one, unclear stories come
+    first, newest first, then a counter-test, open until an Observation
+    against comes or a counter-test try was useful. For both, a missing
+    Condition comes last: one value not seen yet of the Condition the
     stories so far are most one-sided on.
 
     Args:
         observations: The Observations of its Pattern.
         tries: Its tries.
         one_sided_stories: The Admin-set number of stories to be one-sided.
+        pattern_state: The state of its Pattern.
 
     Returns:
         The open needs, in the order they are worked on.
     """
+    missing = missing_condition_need(observations, tries, one_sided_stories)
+    if pattern_state == PatternState.NOTICED:
+        return [second_situation_need(observations), *([missing] if missing else [])]
     needs = [
         OpenNeed(ExplorationNeed.UNCLEAR, observation=observation)
         for observation in newest_first(observations)
@@ -458,7 +498,6 @@ def open_needs(
                 observation=stories[0] if stories else None,
             )
         )
-    missing = missing_condition_need(observations, tries, one_sided_stories)
     if missing is not None:
         needs.append(missing)
     return needs
@@ -467,8 +506,8 @@ def open_needs(
 def aims_at(attempt: ExplorationTry, need: OpenNeed) -> bool:
     """Say whether a try aimed at this very need.
 
-    A counter-test is one need whichever story it starts from, and so is a
-    missing Condition's value.
+    A counter-test is one need whichever story it starts from, and so are a
+    second situation and a missing Condition's value.
 
     Args:
         attempt: The try.
@@ -480,7 +519,7 @@ def aims_at(attempt: ExplorationTry, need: OpenNeed) -> bool:
     """
     if attempt.need != need.need:
         return False
-    if need.need == ExplorationNeed.COUNTER_TEST:
+    if need.need in (ExplorationNeed.COUNTER_TEST, ExplorationNeed.SECOND_SITUATION):
         return True
     if need.need == ExplorationNeed.MISSING_CONDITION:
         return (attempt.condition, attempt.condition_value) == (
@@ -538,10 +577,14 @@ def approaches_for(
         for direct, and never that one for gentle. A missing Condition never
         gets a Thought Experiment, and the state going in never a "would it
         have gone differently if" either, whatever the directness, since
-        that would name a state before the User has.
+        that would name a state before the User has. A second situation is
+        asked for only by story follow-up and "notice", since an answer to
+        "what if" never counts as a situation.
     """
     allowed: tuple[ExplorationApproach, ...]
-    if need.need != ExplorationNeed.MISSING_CONDITION:
+    if need.need == ExplorationNeed.SECOND_SITUATION:
+        allowed = SECOND_SITUATION_APPROACHES
+    elif need.need != ExplorationNeed.MISSING_CONDITION:
         allowed = APPROACHES
     elif need.condition == Condition.STATE_GOING_IN:
         allowed = STATE_APPROACHES
@@ -668,21 +711,40 @@ def tries_with_nothing(
     return count
 
 
+def suspected_pattern_ids(patterns: Iterable[CatalogPattern]) -> set[UUID]:
+    """Name the suspected Patterns, which rank first for a place on the Agenda.
+
+    Args:
+        patterns: A User's Patterns of Pattern Types.
+
+    Returns:
+        The IDs of those that are suspected.
+    """
+    return {
+        pattern.id for pattern in patterns if pattern.state == PatternState.SUSPECTED
+    }
+
+
 def rank_explorations(
-    explorations: Sequence[Exploration], scores: Mapping[str, PatternScore]
+    explorations: Sequence[Exploration],
+    scores: Mapping[str, PatternScore],
+    suspected_pattern_ids: Set[UUID],
 ) -> list[Exploration]:
     """Rank Explorations for a place on the Agenda.
 
     Args:
         explorations: The Explorations that may have a place.
         scores: Each Pattern's score, by Pattern Type ID.
+        suspected_pattern_ids: The IDs of the User's suspected Patterns.
 
     Returns:
-        Them, highest score first, then oldest first.
+        Them, those of suspected Patterns before those of noticed ones, then
+        highest score first, then oldest first.
     """
     return sorted(
         explorations,
         key=lambda exploration: (
+            exploration.pattern_id not in suspected_pattern_ids,
             -scores[exploration.pattern_type_id].points
             if exploration.pattern_type_id in scores
             else 0.0,
@@ -786,6 +848,48 @@ def condition_question(
     )
 
 
+def away_from_story(need: OpenNeed) -> str:
+    """Point away from the story a second-situation need starts from.
+
+    Args:
+        need: The second-situation need.
+
+    Returns:
+        E.g. " than what they told you about their sister on 3 Nov 2026 (…)";
+        "" when it starts from no story.
+    """
+    return f" than {describe_story(need.observation)}" if need.observation else ""
+
+
+def second_situation_question(
+    need: OpenNeed, approach: ExplorationApproach, moment: str
+) -> tuple[str, str]:
+    """Write the question and why for another story, from another part of life.
+
+    Args:
+        need: The second-situation need.
+        approach: Its Approach: story follow-up or "notice".
+        moment: The Pattern Type's situation, as "a moment like this: …".
+
+    Returns:
+        The question, as a plain instruction, and why Zeph wonders. It asks
+        in Zeph's own words, never as something they tend to do.
+    """
+    why = "Zeph has heard about this once and wonders how it goes elsewhere."
+    away_from = away_from_story(need)
+    if approach == ExplorationApproach.NOTICE_THIS_WEEK:
+        return (
+            f"Ask them, lightly, to notice this week {moment}, in another part "
+            f"of their life{away_from}, and what they do then. {OWN_WORDS}",
+            why,
+        )
+    return (
+        f"Ask about a time from another part of their life{away_from}, "
+        f"{moment}. What happened, and what did they do? {OWN_WORDS}",
+        why,
+    )
+
+
 def aimed_question(
     need: OpenNeed, approach: ExplorationApproach, pattern_type: PatternType
 ) -> tuple[str, str]:
@@ -823,6 +927,8 @@ def aimed_question(
         )
     if need.need == ExplorationNeed.MISSING_CONDITION:
         return condition_question(need, approach, moment)
+    if need.need == ExplorationNeed.SECOND_SITUATION:
+        return second_situation_question(need, approach, moment)
     why = "To learn when it doesn't happen, not only when it does."
     if approach == ExplorationApproach.STORY_FOLLOW_UP:
         if need.observation is not None:
@@ -881,7 +987,7 @@ def not_before_after(
 
 
 def new_exploration(pattern: CatalogPattern, now: datetime) -> Exploration:
-    """Start an Exploration for a suspected Pattern.
+    """Start an Exploration for a noticed or suspected Pattern.
 
     Args:
         pattern: The Pattern.
@@ -1084,11 +1190,13 @@ def with_place(exploration: Exploration, on_agenda: bool, now: datetime) -> Expl
 def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
     """Keep a User's Agenda when a Conversation ends, and write what to ask next.
 
-    Judges the tries asked, gives each suspected Pattern an Exploration,
-    rests and wakes Explorations, gives the highest-ranked suspected ones a
-    place on the Agenda, closes the waiting aimed Curiosities no longer
-    wanted, and writes the next aimed Curiosity for each active Exploration
-    with none waiting that wasn't tried in this Conversation.
+    Judges the tries asked, gives each noticed or suspected Pattern an
+    Exploration, rests and wakes Explorations, gives the highest-ranked
+    ones a place on the Agenda (suspected before noticed), closes the
+    waiting aimed Curiosities no longer wanted, and writes the next aimed
+    Curiosity for each active Exploration with none waiting that wasn't
+    tried in this Conversation. New aimed Curiosities are written in rank
+    order, so they are offered in that order.
 
     Args:
         agenda: What the Agenda is kept from.
@@ -1109,7 +1217,7 @@ def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
     added = [
         new_exploration(pattern, now)
         for pattern in agenda.patterns
-        if pattern.state == PatternState.SUSPECTED and pattern.id not in explored
+        if pattern.state in EXPLORABLE_STATES and pattern.id not in explored
     ]
     explorations = [*agenda.explorations, *added]
     judged = judge_tries(
@@ -1145,14 +1253,13 @@ def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
         for exploration in stepped
         if exploration.state != ExplorationState.RESTING
         and exploration.pattern_id in patterns
-        and patterns[exploration.pattern_id].state == PatternState.SUSPECTED
+        and patterns[exploration.pattern_id].state in EXPLORABLE_STATES
     ]
-    active_ids = {
-        exploration.id
-        for exploration in rank_explorations(may_have_a_place, agenda.scores)[
-            : numbers.size
-        ]
-    }
+    ranked = rank_explorations(
+        may_have_a_place, agenda.scores, suspected_pattern_ids(agenda.patterns)
+    )
+    rank_by_id = {exploration.id: rank for rank, exploration in enumerate(ranked)}
+    active_ids = {exploration.id for exploration in ranked[: numbers.size]}
     placed = [
         with_place(exploration, exploration.id in active_ids, now)
         for exploration in stepped
@@ -1160,9 +1267,17 @@ def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
     before = {exploration.id: exploration for exploration in agenda.explorations}
     next_tries = [
         next_try_for(
-            exploration, tries_of(exploration, tries), asked_at, agenda, numbers
+            exploration,
+            patterns.get(exploration.pattern_id),
+            tries_of(exploration, tries),
+            asked_at,
+            agenda,
+            numbers,
         )
-        for exploration in placed
+        for exploration in sorted(
+            placed,
+            key=lambda exploration: rank_by_id.get(exploration.id, len(ranked)),
+        )
     ]
     return AgendaChanges(
         added=[exploration for exploration in placed if exploration.id not in before],
@@ -1182,6 +1297,7 @@ def plan_agenda(agenda: AgendaInput, numbers: AgendaNumbers) -> AgendaChanges:
 
 def next_try_for(
     exploration: Exploration,
+    pattern: CatalogPattern | None,
     its_tries: Sequence[ExplorationTry],
     asked_at: Mapping[UUID, datetime],
     agenda: AgendaInput,
@@ -1196,6 +1312,7 @@ def next_try_for(
 
     Args:
         exploration: The Exploration, in its new state.
+        pattern: Its Pattern; None if it is gone, and then it has no needs.
         its_tries: Its tries, judged.
         asked_at: When each asked try's Curiosity was asked, by Curiosity ID.
         agenda: What the Agenda is kept from.
@@ -1212,10 +1329,15 @@ def next_try_for(
     }
     waiting = [attempt for attempt in its_tries if attempt.curiosity_id in waiting_ids]
     pattern_type = agenda.pattern_types.get(exploration.pattern_type_id)
-    needs = open_needs(
-        observations_of(exploration.pattern_type_id, agenda.observations),
-        its_tries,
-        numbers.one_sided_stories,
+    needs = (
+        open_needs(
+            observations_of(exploration.pattern_type_id, agenda.observations),
+            its_tries,
+            numbers.one_sided_stories,
+            pattern.state,
+        )
+        if pattern is not None
+        else []
     )
     top = needs[0] if needs else None
     if (
@@ -1502,6 +1624,11 @@ def describe_need(need: OpenNeed) -> str:
     """
     if need.need == ExplorationNeed.UNCLEAR and need.observation is not None:
         return f"what drove {describe_story(need.observation)}, still unclear"
+    if need.need == ExplorationNeed.SECOND_SITUATION:
+        return (
+            f"a story from another part of their life{away_from_story(need)}, "
+            "not heard yet"
+        )
     if need.condition == Condition.STATE_GOING_IN:
         return (
             "how they were doing going into it, asked openly and never naming "
@@ -1639,6 +1766,10 @@ class AgendaReader:
             return []
         catalog = self._pattern_catalog.catalog()
         pattern_types = {entry.pattern_type.id: entry.pattern_type for entry in catalog}
+        patterns = {
+            pattern.id: pattern
+            for pattern in self._repositories.patterns.list_of_pattern_types(user_id)
+        }
         observations = self._repositories.observations.list_for_user(user_id)
         tries = self._repositories.explorations.list_tries(user_id)
         aimed = {
@@ -1664,7 +1795,10 @@ class AgendaReader:
                         observations_of(exploration.pattern_type_id, observations),
                         tries_of(exploration, tries),
                         snapshot.settings.get(CONDITION_ONE_SIDED_STORIES),
+                        patterns[exploration.pattern_id].state,
                     )
+                    if exploration.pattern_id in patterns
+                    else ()
                 ),
                 earlier_tries=tuple(
                     AskedTry(aimed[attempt.curiosity_id], attempt)
@@ -1673,6 +1807,8 @@ class AgendaReader:
                     )
                 ),
             )
-            for exploration in rank_explorations(active, scores)
+            for exploration in rank_explorations(
+                active, scores, suspected_pattern_ids(patterns.values())
+            )
             if exploration.pattern_type_id in pattern_types
         ]

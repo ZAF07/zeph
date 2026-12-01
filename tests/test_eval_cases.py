@@ -368,7 +368,7 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             EvalName.UNDERSTANDING,
             {"messages": [{"text": "hi", "expect": {"aimed_raised": True}}]},
             "messages.0.expect.aimed_raised",
-            "Needs a suspected Pattern in the made-up User Memory.",
+            "Needs a noticed or suspected Pattern in the made-up User Memory.",
         ),
         (
             EvalName.UNDERSTANDING,

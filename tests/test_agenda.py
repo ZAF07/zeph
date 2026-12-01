@@ -268,9 +268,10 @@ def needs_of(
     observations: list[Observation],
     tries: list[ExplorationTry] | None = None,
     one_sided_stories: int = 2,
+    state: PatternState = PatternState.SUSPECTED,
 ) -> list[OpenNeed]:
-    """The open needs of a Pattern with these Observations and tries."""
-    return open_needs(observations, tries or [], one_sided_stories)
+    """The open needs of a Pattern in a state with these Observations and tries."""
+    return open_needs(observations, tries or [], one_sided_stories, state)
 
 
 def group_story(days_ago: int = 0, **changes: Any) -> Observation:
@@ -591,7 +592,9 @@ def test_explorations_rank_by_score_then_oldest() -> None:
         WORTH: PatternScore(points=300, situations=3),
     }
 
-    assert rank_explorations([low, high_new, high_old], scores) == [
+    suspected_ids = {low.pattern_id, high_new.pattern_id, high_old.pattern_id}
+
+    assert rank_explorations([low, high_new, high_old], scores, suspected_ids) == [
         high_old,
         high_new,
         low,
@@ -600,10 +603,9 @@ def test_explorations_rank_by_score_then_oldest() -> None:
 
 def test_a_suspected_pattern_gets_an_exploration_and_an_aimed_curiosity() -> None:
     suspected = pattern()
-    noticed = pattern(PatternState.NOTICED, WORTH)
     story = observation(second=WORTH, days_ago=3)
 
-    planned = keep([suspected, noticed], [story])
+    planned = keep([suspected], [story])
 
     [added] = planned.added
     assert (added.pattern_id, added.state) == (suspected.id, ExplorationState.ACTIVE)
@@ -839,14 +841,12 @@ def test_a_resting_exploration_wakes_only_on_a_new_observation() -> None:
     assert len(woken.new_curiosities) == 1
 
 
-def test_an_exploration_whose_pattern_is_no_longer_suspected_leaves_the_agenda() -> (
-    None
-):
-    noticed = pattern(PatternState.NOTICED)
-    its = exploration(noticed)
+def test_an_exploration_whose_pattern_is_closed_leaves_the_agenda() -> None:
+    closed = pattern(PatternState.CLOSED)
+    its = exploration(closed)
     waiting = asked(its, state=CuriosityState.WAITING)
 
-    planned = keep([noticed], [observation()], [its], [waiting])
+    planned = keep([closed], [observation()], [its], [waiting])
 
     [changed] = planned.changed
     assert changed.state == ExplorationState.WAITING
@@ -872,6 +872,8 @@ CONDITION_NEEDS = [
         OpenNeed(ExplorationNeed.UNCLEAR, observation=observation()),
         OpenNeed(ExplorationNeed.COUNTER_TEST, observation=observation()),
         OpenNeed(ExplorationNeed.COUNTER_TEST),
+        OpenNeed(ExplorationNeed.SECOND_SITUATION, observation=observation()),
+        OpenNeed(ExplorationNeed.SECOND_SITUATION),
         *CONDITION_NEEDS,
     ],
 )
@@ -1517,3 +1519,184 @@ def test_asked_to_drop_rests_it_at_once_whatever_the_directness() -> None:
     )
 
     assert [changed.state for changed in planned.changed] == [ExplorationState.RESTING]
+
+
+SECOND_SITUATION = OpenNeed(ExplorationNeed.SECOND_SITUATION)
+
+
+def test_a_noticed_patterns_first_need_is_a_second_situation() -> None:
+    older = observation(days_ago=6, second=WORTH)
+    newer = observation(days_ago=2)
+
+    needs = needs_of([older, newer], state=PatternState.NOTICED)
+
+    assert needs[0] == OpenNeed(ExplorationNeed.SECOND_SITUATION, observation=newer)
+    assert ExplorationNeed.UNCLEAR not in [need.need for need in needs]
+    assert ExplorationNeed.COUNTER_TEST not in [need.need for need in needs]
+
+
+def test_a_missing_condition_is_a_need_for_noticed_and_suspected_patterns() -> None:
+    stories = [group_story(1), group_story(2)]
+
+    noticed = needs_of(stories, state=PatternState.NOTICED)
+    suspected = needs_of(stories, state=PatternState.SUSPECTED)
+
+    assert [need.need for need in noticed] == [
+        ExplorationNeed.SECOND_SITUATION,
+        ExplorationNeed.MISSING_CONDITION,
+    ]
+    assert (
+        missing(noticed) == missing(suspected) == [(Condition.AUDIENCE, "one-to-one")]
+    )
+
+
+def test_a_suspected_pattern_is_never_asked_for_a_second_situation() -> None:
+    needs = needs_of([observation()], state=PatternState.SUSPECTED)
+
+    assert ExplorationNeed.SECOND_SITUATION not in [need.need for need in needs]
+
+
+@pytest.mark.parametrize("directness", list(Directness))
+def test_a_second_situation_is_asked_for_by_a_real_story_never_a_what_if(
+    directness: Directness,
+) -> None:
+    assert approaches_for(SECOND_SITUATION, directness) == (STORY, NOTICE)
+
+
+def test_a_noticed_pattern_gets_an_exploration_asking_for_another_story() -> None:
+    noticed = pattern(PatternState.NOTICED)
+    story = observation(days_ago=3)
+
+    planned = keep([noticed], [story])
+
+    [added] = planned.added
+    assert (added.pattern_id, added.state) == (noticed.id, ExplorationState.ACTIVE)
+    [curiosity] = planned.new_curiosities
+    assert curiosity.aim == CuriosityAim.EXPLORATION
+    assert curiosity.source_observation_id == story.id
+    assert "another part of their life" in curiosity.question
+    assert "their sister on 21 Nov 2026" in curiosity.question
+    belong = PATTERN_TYPES[BELONG]
+    assert belong.name not in curiosity.question + curiosity.why
+    assert "I said yes again" not in curiosity.question + curiosity.why
+    [attempt] = planned.new_tries
+    assert (attempt.need, attempt.approach, attempt.observation_id) == (
+        ExplorationNeed.SECOND_SITUATION,
+        ExplorationApproach.STORY_FOLLOW_UP,
+        story.id,
+    )
+
+
+def test_suspected_patterns_rank_before_noticed_ones_whatever_the_score() -> None:
+    noticed_high = exploration(pattern(PatternState.NOTICED, BELONG), days_old=40)
+    suspected_low = exploration(pattern(pattern_type=PLAN), days_old=2)
+    suspected_high = exploration(pattern(pattern_type=WORTH), days_old=2)
+    scores = {
+        BELONG: PatternScore(points=90, situations=1),
+        PLAN: PatternScore(points=100, situations=2),
+        WORTH: PatternScore(points=300, situations=2),
+    }
+    suspected_ids = {suspected_low.pattern_id, suspected_high.pattern_id}
+
+    ranked = rank_explorations(
+        [noticed_high, suspected_low, suspected_high], scores, suspected_ids
+    )
+
+    assert ranked == [suspected_high, suspected_low, noticed_high]
+
+
+def test_a_noticed_pattern_gets_a_place_only_when_one_is_free() -> None:
+    suspected = [pattern(pattern_type=kind) for kind in (WORTH, PLAN)]
+    noticed = pattern(PatternState.NOTICED, BELONG)
+    scores = {
+        BELONG: PatternScore(points=90, situations=1),
+        WORTH: PatternScore(points=100, situations=2),
+        PLAN: PatternScore(points=100, situations=2),
+    }
+    observations = [observation(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)]
+
+    full = keep(
+        [*suspected, noticed],
+        observations,
+        scores=scores,
+        numbers=replace(NUMBERS, size=2),
+    )
+    free = keep([*suspected, noticed], observations, scores=scores)
+
+    def state_of(planned: AgendaChanges) -> ExplorationState:
+        return next(
+            item.state for item in planned.added if item.pattern_id == noticed.id
+        )
+
+    assert state_of(full) == ExplorationState.WAITING
+    assert state_of(free) == ExplorationState.ACTIVE
+
+
+def test_a_pattern_back_to_noticed_swaps_its_waiting_question_for_another_story() -> (
+    None
+):
+    noticed = pattern(PatternState.NOTICED)
+    its = exploration(noticed)
+    waiting = asked(its, state=CuriosityState.WAITING)
+
+    planned = keep([noticed], [observation()], [its], [waiting])
+
+    assert planned.closed_curiosity_ids == [waiting[0].id]
+    [attempt] = planned.new_tries
+    assert attempt.need == ExplorationNeed.SECOND_SITUATION
+
+
+def test_a_second_situation_try_with_nothing_moves_to_notice_after_the_wait() -> None:
+    noticed = pattern(PatternState.NOTICED)
+    its = exploration(noticed)
+    story = observation(days_ago=10)
+    vague = asked(
+        its, need=ExplorationNeed.SECOND_SITUATION, aimed_at=story, days_ago=2
+    )
+
+    planned = keep([noticed], [story], [its], [vague])
+
+    [attempt] = planned.new_tries
+    assert attempt.approach == ExplorationApproach.NOTICE_THIS_WEEK
+    [curiosity] = planned.new_curiosities
+    assert curiosity.not_before == date(2026, 11, 25)
+    assert "notice this week" in curiosity.question
+
+
+def test_new_evidence_makes_a_second_situation_try_useful() -> None:
+    noticed = pattern(PatternState.NOTICED)
+    its = exploration(noticed)
+    story = observation(days_ago=10)
+    another = observation(conversation_id=ENDED)
+    tried = asked(
+        its,
+        need=ExplorationNeed.SECOND_SITUATION,
+        aimed_at=story,
+        conversation_id=ENDED,
+        days_ago=0,
+        outcome=None,
+    )
+
+    planned = keep([noticed], [story, another], [its], [tried])
+
+    [judged] = planned.judged
+    assert judged.outcome == TryOutcome.USEFUL
+
+
+def test_new_aimed_curiosities_are_written_in_agenda_rank_order() -> None:
+    noticed = pattern(PatternState.NOTICED, WORTH)
+    suspected = pattern(pattern_type=BELONG)
+    scores = {
+        WORTH: PatternScore(points=90, situations=1),
+        BELONG: PatternScore(points=100, situations=2),
+    }
+    observations = [observation(pattern_type=kind) for kind in (WORTH, BELONG)]
+
+    planned = keep([noticed, suspected], observations, scores=scores)
+
+    exploration_of = {item.id: item.pattern_type_id for item in planned.added}
+    assert [
+        exploration_of[curiosity.exploration_id]
+        for curiosity in planned.new_curiosities
+        if curiosity.exploration_id is not None
+    ] == [BELONG, WORTH]

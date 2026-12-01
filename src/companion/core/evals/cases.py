@@ -1280,8 +1280,8 @@ def require_agenda_checkable(case: UnderstandingCase) -> None:
         if not case.memory.patterns:
             problems.update(
                 {
-                    f"{expect_path}.{name}": "Needs a suspected Pattern in the "
-                    "made-up User Memory."
+                    f"{expect_path}.{name}": "Needs a noticed or suspected "
+                    "Pattern in the made-up User Memory."
                     for name in AGENDA_EXPECTATIONS
                     if getattr(expect, name) not in (None, "")
                 }

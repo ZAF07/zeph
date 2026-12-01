@@ -1075,6 +1075,7 @@ EXPLORATION_NEED_OPTIONS = [
     ChoiceOption("unclear", "An unclear story"),
     ChoiceOption("counter_test", "A counter-test"),
     ChoiceOption("missing_condition", "A missing Condition"),
+    ChoiceOption("second_situation", "A second situation"),
 ]
 
 STORY_FOLLOW_UP_OPTION = ChoiceOption("story_follow_up", "Story follow-up")
@@ -1085,13 +1086,13 @@ NOTICE_THIS_WEEK_OPTION = ChoiceOption("notice_this_week", "Notice this week")
 
 MADE_UP_PATTERNS_FIELD = group_list_field(
     "patterns",
-    "Suspected Patterns",
-    "Patterns Zeph suspects of the User. With any, the User has Pattern "
-    "noticing and Pattern exploring on. These are saved as real rows, then "
-    "the real Agenda code writes the Agenda and the aimed Curiosity. A "
-    "Pattern that isn't suspected from its Observations makes the case an "
-    "Error.",
-    "Suspected Pattern",
+    "Noticed or suspected Patterns",
+    "Patterns Zeph notices or suspects of the User. With any, the User has "
+    "Pattern noticing and Pattern exploring on. These are saved as real rows, "
+    "then the real Agenda code writes the Agenda and the aimed Curiosity. A "
+    "Pattern that isn't noticed or suspected from its Observations makes the "
+    "case an Error.",
+    "Pattern",
     [
         text_field(
             "pattern_type",
@@ -1103,7 +1104,7 @@ MADE_UP_PATTERNS_FIELD = group_list_field(
             "Observations",
             "Its evidence. To be suspected it needs enough points in at least "
             "two situations (two Life Threads, or two people and parts of "
-            "life).",
+            "life); with less it is noticed.",
             "Observation",
             MADE_UP_OBSERVATION_FIELDS,
             required=True,
@@ -1451,8 +1452,8 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "agenda_shown",
             "Shown the Agenda",
             "Reply Plan: whether it must be shown the Agenda, with something "
-            "an Exploration still needs to learn. Needs a suspected Pattern "
-            "in the memory.",
+            "an Exploration still needs to learn. Needs a noticed or "
+            "suspected Pattern in the memory.",
         ),
         yes_no_unchecked_field(
             "aimed_raised",

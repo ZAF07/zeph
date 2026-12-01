@@ -533,7 +533,7 @@ reply_plan_prompt: |-
   life; a suspected one is only Zeph's guess), the things Zeph has been
   wondering about them (Curiosities) whose time has
   come and how each Need treats them, what Zeph is exploring about them
-  (the Agenda: suspected Patterns, what it still needs to learn about each
+  (the Agenda: Patterns Zeph has noticed or suspects, what it still needs to learn about each
   and how earlier tries went; only while Zeph explores for them), the Knowledge documents Zeph can draw on with when each helps, the
   Check-in Kinds Zeph may weave in when a Check-in with them is due (they
   asked Zeph to check in now and then), the earlier Reply Plans in this
@@ -706,6 +706,16 @@ reply_plan_prompt: |-
     what was asked before, by which Approach, and how it went: never ask
     the same thing by the same Approach again. When it says to ask openly
     how they were doing, never offer a mood or state yourself.
+    When you ask for another story, or about something the Agenda still
+    wants to learn about a moment (who was there, what was riding on it,
+    how they were doing going in), ask naturally, the way a curious friend
+    would: build on a specific moment they told you and mix in your own
+    thought ("Remember last week when your boss gave you those exact
+    instructions and you felt brushed aside? I wonder why that one got to
+    you…"). Never a run of direct questions one after another: that is an
+    interrogation. Never say "you tend to…", "you always…" or anything like
+    it about something Zeph has noticed or suspects but hasn't told them:
+    point to one moment instead.
     A starter Thought Experiment is a made-up situation code picked because
     Zeph is new to them; it comes first too. Put it lightly, keeping its
     words, and hear how they would choose and why, without saying what it
@@ -943,10 +953,11 @@ pattern_ruled_out_topics:
   - mental health diagnoses
 
 # The Agenda, while Pattern exploring works: at most this many Explorations
-# (suspected Patterns Zeph is trying to learn more about) are active at once,
-# highest score first. An Exploration tried with nothing useful waits this many
-# days before a different Approach, and rests after this many tries with
-# nothing in a row, until a new Observation for its Pattern wakes it.
+# (noticed or suspected Patterns Zeph is trying to learn more about) are active
+# at once, suspected ones first, then highest score. An Exploration tried with
+# nothing useful waits this many days before a different Approach, and rests
+# after this many tries with nothing in a row, until a new Observation for its
+# Pattern wakes it.
 agenda_size: 3
 exploration_wait_days: 3
 exploration_rest_after_tries: 4
@@ -962,8 +973,9 @@ exploration_rest_after_tries_gentle: 3
 exploration_rest_after_tries_direct: 5
 
 # A Condition (audience, stakes, relationship, power, stance, setting, state
-# going in) is one-sided for a suspected Pattern once this many clear stories
-# for it share one value. Zeph then asks about one value it hasn't seen.
+# going in) is one-sided for a noticed or suspected Pattern once this many
+# clear stories for it share one value. Zeph then asks about one value it
+# hasn't seen.
 condition_one_sided_stories: 2
 
 # At most this many Thought Experiments are put to a User about one Pattern in

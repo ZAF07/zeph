@@ -1753,9 +1753,10 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=20,
         hint=(
-            "How many of a User's suspected Patterns Zeph explores at once, "
-            "highest score first, while Pattern exploring works. Each gets an "
-            "aimed Curiosity when a Conversation ends."
+            "How many of a User's noticed or suspected Patterns Zeph explores "
+            "at once, suspected ones first, then highest score, while Pattern "
+            "exploring works. Each gets an aimed Curiosity when a Conversation "
+            "ends."
         ),
     ),
     EditableSetting(
@@ -1837,7 +1838,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Zeph asks about a Condition (who was there, the stakes, the "
             "setting and so on) only once this many clear stories for a "
-            "suspected Pattern share one value of it, and another value was "
+            "noticed or suspected Pattern share one value of it, and another value was "
             "never seen. Higher means Zeph asks about Conditions later."
         ),
     ),

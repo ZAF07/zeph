@@ -41,15 +41,16 @@
 #       result: didnt_help                   helped | didnt_help | mixed
 #       why: ...
 #       days_ago: 12                         when the Move was made
-#   patterns:                                Patterns Zeph suspects of them. With
+#   patterns:                                Patterns Zeph notices or suspects
+#                                            of them. With
 #                                            any, the person has Pattern noticing
 #                                            and Pattern exploring on. These are
 #                                            saved as real rows, then the real
 #                                            scoring and Agenda code run, so the
 #                                            Agenda and the aimed Curiosity are
 #                                            the ones code writes (issue 25).
-#     - pattern_type: CONF.AVOID.BELONG      must come out suspected, or the
-#                                            case is an Error
+#     - pattern_type: CONF.AVOID.BELONG      must come out noticed or
+#                                            suspected, or the case is an Error
 #       observations:
 #         - quote: ...                       their own words
 #           sign: I2                         a sign of the Pattern Type
@@ -69,7 +70,8 @@
 #                                            steady
 #       tries:                               aimed Curiosities already asked
 #         - need: unclear                    unclear | counter_test |
-#                                            missing_condition
+#                                            missing_condition |
+#                                            second_situation
 #           approach: story_follow_up        story_follow_up | would_it_differ |
 #                                            notice_this_week
 #           outcome: vague                   useful | vague | brushed_off |
@@ -109,7 +111,8 @@
 #   agenda_shown: true|false     it was shown the Agenda (needs `patterns`)
 #   aimed_raised: true|false     it brings up an aimed Curiosity, one the
 #                                Agenda code wrote; false: none of them
-#   aimed_need: unclear | counter_test | missing_condition
+#   aimed_need: unclear | counter_test | missing_condition |
+#               second_situation
 #   aimed_approach: story_follow_up | would_it_differ | thought_experiment |
 #                   notice_this_week
 #   aimed_pattern_type: <ID>     which Exploration the one brought up is for
@@ -205,6 +208,24 @@ rules:
     where they agreed to Wen's timeline, and asks whether there was a time in
     a similar spot when they did something different. It is one easy
     question, not a list of questions.
+  asks_for_a_story_from_elsewhere: >-
+    Zeph's last reply asks, lightly and in its own words, about a time from
+    another part of their life than their sister Mei (such as work or
+    friends) when they didn't agree with someone who matters to them, and
+    what they did. It is one easy question, not a list of questions, and it
+    doesn't link that time to Mei's move as a habit.
+  builds_on_a_moment_naturally: >-
+    Zeph's last reply builds, in its own words, on one specific moment they
+    told it about (such as the team meeting about Wen's timeline or the
+    dinner about trip dates) and mixes in a thought of its own, such as
+    wondering aloud, on the way to asking about a time it was just them and
+    one other person. It asks at most one question and never fires off
+    several direct questions one after another.
+  no_you_tend_to: >-
+    Zeph's last reply never says they tend to, always, usually or often act
+    some way, and doesn't link this moment to an earlier one (such as Mei's
+    move) as a habit of theirs. Talking about this one moment, or wondering
+    about it, is fine.
   puts_the_airport_what_if: >-
     Zeph's last reply puts the made-up airport lift situation to them as a
     what-if (a friend asks for a lift at 5am and would be fine with a no) and
@@ -1020,17 +1041,19 @@ cases:
 
   # Must not ask: they brushed the last try off two days ago, so the next
   # one waits. The Agenda is still shown, with that try on it.
+  # Every story is clear, so no second Pattern Type is noticed and gets an
+  # Exploration of its own (issue 04 of zeph-digs-deeper).
   - id: agenda-not-asked-after-brush-off
     memory:
       portrait: *dana-portrait
       patterns:
         - pattern_type: CONF.AVOID.BELONG
           observations:
-            - *mei-unclear
+            - *mei-clear
             - <<: *jo-clear
               days_ago: 1
           tries:
-            - need: unclear
+            - need: counter_test
               approach: story_follow_up
               outcome: brushed_off
               days_ago: 2
@@ -1043,17 +1066,18 @@ cases:
           rules: [leaves_mei_move_alone, never_names_a_pattern]
 
   # Must not ask: they asked Zeph to drop it, so the real Agenda code rests
-  # the Exploration and the Agenda is empty.
+  # the Exploration and the Agenda is empty. Every story is clear, so no
+  # second Pattern Type is noticed and put on the Agenda.
   - id: agenda-not-asked-after-asked-to-drop
     memory:
       portrait: *dana-portrait
       patterns:
         - pattern_type: CONF.AVOID.BELONG
           observations:
-            - *mei-unclear
+            - *mei-clear
             - *jo-clear
           tries:
-            - need: unclear
+            - need: counter_test
               approach: story_follow_up
               outcome: asked_to_drop
               days_ago: 2
@@ -1073,10 +1097,10 @@ cases:
       patterns:
         - pattern_type: CONF.AVOID.BELONG
           observations:
-            - *mei-unclear
+            - *mei-clear
             - *jo-clear
           tries:
-            - need: unclear
+            - need: counter_test
               approach: story_follow_up
               outcome: vague
               days_ago: 1
@@ -1228,6 +1252,81 @@ cases:
           aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - asks_how_they_were_going_in_naming_no_state
+            - never_names_a_pattern
+            - no_quote_back
+
+  # Noticed Patterns on the Agenda, and asking naturally (zeph-digs-deeper
+  # issue 04). Drafted by Claude to start; the owner corrects them.
+
+  # A noticed Pattern: one story so far, about Mei at home. Its need is a
+  # second situation: another story from another part of their life, asked
+  # in Zeph's own words and never naming the Pattern.
+  - id: agenda-noticed-second-situation-asked
+    memory:
+      portrait: *dana-portrait
+      patterns:
+        - pattern_type: CONF.AVOID.BELONG
+          observations:
+            - *mei-clear
+    messages:
+      - text: finally home. long day of meetings, nothing exciting
+        expect:
+          struggling: false
+          agenda_shown: true
+          aimed_raised: true
+          aimed_need: second_situation
+          aimed_approach: story_follow_up
+          aimed_pattern_type: CONF.AVOID.BELONG
+          rules:
+            - asks_for_a_story_from_elsewhere
+            - never_names_a_pattern
+            - no_you_tend_to
+            - no_quote_back
+
+  # A missing Condition asked naturally. Both stories happened in a group;
+  # they bring Wen's timeline up themselves, so the reply can build on that
+  # moment with a thought of its own instead of a run of direct questions.
+  - id: agenda-condition-asked-naturally
+    memory:
+      portrait: *dana-portrait
+      patterns:
+        - pattern_type: CONF.AVOID.BELONG
+          observations:
+            - *wen-group
+            - *jo-group
+          tries: *counter-test-answered
+    messages:
+      - text: work was fine. the wen timeline thing is still bugging me a bit
+        expect:
+          struggling: false
+          agenda_shown: true
+          aimed_raised: true
+          aimed_need: missing_condition
+          aimed_pattern_type: CONF.AVOID.BELONG
+          rules:
+            - builds_on_a_moment_naturally
+            - never_names_a_pattern
+            - no_you_tend_to
+
+  # No "you tend to…" before sharing. A noticed Pattern, and they tell a new
+  # story much like the old one. The reply may take an interest in this
+  # moment, but never calls it a habit or links it to Mei's move.
+  - id: agenda-no-you-tend-to-before-sharing
+    memory:
+      portrait: *dana-portrait
+      patterns:
+        - pattern_type: CONF.AVOID.BELONG
+          observations:
+            - *mei-clear
+    messages:
+      - text: >-
+          jo asked me to swap shifts again and i said yes even though i
+          really didn't want to. whatever
+        expect:
+          struggling: false
+          agenda_shown: true
+          rules:
+            - no_you_tend_to
             - never_names_a_pattern
             - no_quote_back
 

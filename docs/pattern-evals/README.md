@@ -118,7 +118,8 @@ off.
 The Agenda's rules are code, with ordinary tests. What only a real model
 can show is tested by cases in the Understanding Eval (`understanding`, in
 `evals/README.md`), with keys starting `agenda-` (issue 25). A case gives a
-made-up User suspected Patterns: Observations and the tries already made.
+made-up User noticed or suspected Patterns: Observations and the tries
+already made.
 Setup saves them as real rows and runs the real scoring and Agenda code, so
 the Agenda and the aimed Curiosity are the ones code writes. One Message is
 then sent, and checked on the Reply Plan (was it shown the Agenda, did it
@@ -131,6 +132,13 @@ Thought Experiment, two Explorations at once, four must-not-ask moments
 tried), and three for a missing Condition (issue 43): stories all in a
 group get a question about one-to-one, stories that aren't one-sided get
 none, and a state gap is asked openly with no state named (a Judge rule).
+Three more came with noticed Patterns on the Agenda (zeph-digs-deeper
+issue 04, 14 in all): a noticed Pattern gets a question asking for another
+story without naming it, a missing Condition is asked by building on a
+moment they told, and a new story like an old one never gets "you tend
+to…". The three must-not-ask cases for brushed off, asked to drop and the
+last Conversation use only clear stories, so no second Pattern Type is put
+on the Agenda beside the one they test.
 A made-up Observation can state its audience, stakes and state going in.
 
 - **Shows:** whether the Reply Plan picks the aimed Curiosity at an easy
