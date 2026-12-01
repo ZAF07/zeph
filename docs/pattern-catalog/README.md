@@ -176,7 +176,7 @@ Type. Where one does, the Conversations behind its evidence that Message
 Retention still keeps are tagged again against it, so old evidence becomes
 Observations, checked and scored like any other. It makes real model calls
 (a few per Pattern), prints only IDs and counts, and leaves out Users for
-whom Pattern noticing doesn't work or who haven't pressed "Got it"; run it
+whom Pattern noticing doesn't work; run it
 again later for them. `make match-patterns` with no `TYPES` matches against
 the whole catalog.
 

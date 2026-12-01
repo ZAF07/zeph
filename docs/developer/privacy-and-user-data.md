@@ -60,7 +60,7 @@ User Memory works only when the User's own switch (`user_memory_enabled`) and th
 | Stops | Conversation-end learning in `PostConversationProcessor.process` (`src/companion/core/post_conversation.py`): Day Summaries, Life Threads, Observations, Patterns, Curiosities, Move Outcomes, the User Portrait. Personal Stickers (their own Feature) and Familiarity are still kept. Onboarding answers aren't saved as Memory Items (`remember_onboarding` in `src/companion/core/user_memory.py`). |
 | Goes on | Zeph still uses what it already has. Nothing is deleted. The User can still see and delete their memories. A deleted memory still rewrites the Portrait without it. |
 
-Observations also need Pattern noticing on and the User's "Got it" on the notice (`may_keep_observations` in `src/companion/core/observations.py`, which checks `pattern_noticing_told_at`).
+Observations also need Pattern noticing to work for the User (`may_keep_observations` in `src/companion/core/observations.py`). Users don't accept it first (ADR 0027).
 
 ## Message Retention
 
@@ -105,7 +105,6 @@ Users are told what is kept, in Copy (`src/companion/seed/copy.yaml`):
 
 | Copy key | Says |
 |---|---|
-| `shared.pattern_noticing.*` | "Zeph now keeps some of your words." Quotes stay after messages are deleted. Nothing is kept until they press Got it. |
 | `account.delete_data.retention_one` / `_many` | Messages are otherwise kept for {count} days. |
 | `account.delete_data.kept_quotes` | Quotes Zeph keeps as evidence stay until you delete them. |
 | `account.delete_data.description` | What Delete My Data removes, private notes too. |

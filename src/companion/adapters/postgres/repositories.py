@@ -333,7 +333,6 @@ def _to_user(row: Row[Any]) -> User:
         settings_changed_in_chat=_to_setting_stamps(row.settings_changed_in_chat),
         settings_changed_by_admin=_to_setting_stamps(row.settings_changed_by_admin),
         data_deletion_requested_at=row.data_deletion_requested_at,
-        pattern_noticing_told_at=row.pattern_noticing_told_at,
         familiarity=Familiarity(row.familiarity),
         contested_gathering_enabled=row.contested_gathering_enabled,
     )
@@ -1100,29 +1099,6 @@ class PostgresUserRepository:
                 delete(users).where(users.c.id == user_id).returning(users.c.id)
             ).scalar_one_or_none()
         return deleted_id is not None
-
-    def mark_pattern_noticing_told(self, user_id: UUID, told_at: datetime) -> User:
-        """Save that a User was told about Pattern noticing, the first time only.
-
-        Args:
-            user_id: The User's ID.
-            told_at: When they pressed "Got it".
-
-        Returns:
-            The saved User.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(users)
-                .where(users.c.id == user_id)
-                .values(
-                    pattern_noticing_told_at=func.coalesce(
-                        users.c.pattern_noticing_told_at, told_at
-                    )
-                )
-                .returning(users)
-            ).one()
-        return _to_user(row)
 
     def familiarity_counts(self, user_id: UUID) -> FamiliarityCounts:
         """Count what the Companion has of a User, for their Familiarity.

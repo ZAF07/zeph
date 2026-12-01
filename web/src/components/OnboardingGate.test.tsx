@@ -39,7 +39,6 @@ function user(onboardingCompletedAt: string | null): Me {
     contested_gathering_enabled: true,
     pattern_sharing_works: false,
     personal_stickers_available: false,
-    show_pattern_noticing_notice: false,
     onboarding_completed_at: onboardingCompletedAt,
     role: "user",
     changed_in_chat: {},

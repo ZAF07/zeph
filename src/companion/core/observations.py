@@ -1112,13 +1112,9 @@ def may_keep_observations(snapshot: UserSnapshot) -> bool:
         snapshot: The User.
 
     Returns:
-        True while Pattern noticing works for them and they have pressed
-        "Got it" on the notice saying so.
+        True while Pattern noticing works for them.
     """
-    return (
-        snapshot.works(Feature.PATTERN_NOTICING)
-        and snapshot.user.pattern_noticing_told_at is not None
-    )
+    return snapshot.works(Feature.PATTERN_NOTICING)
 
 
 def plan_observations(
@@ -1371,10 +1367,9 @@ class PatternTagger:
     ) -> PlannedObservations | None:
         """Tag and keep the Observations in an ended Conversation.
 
-        Runs only while Pattern noticing works for the User, once they have
-        pressed "Got it" on the notice saying so, and only when they wrote
-        something in their own words. An unreadable answer is asked again
-        once; if it is still unreadable nothing is kept. How many were
+        Runs only while Pattern noticing works for the User, and only when
+        they wrote something in their own words. An unreadable answer is
+        asked again once; if it is still unreadable nothing is kept. How many were
         tagged and dropped goes into the Model Call Log, never their words.
         The exclusions the model says apply to the User now replace those
         flagged before. How the model says they took a Pattern Zeph told
