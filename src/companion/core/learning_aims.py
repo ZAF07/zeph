@@ -178,15 +178,15 @@ def last_held_aim(reply_plans: Sequence[ReplyPlan]) -> HeldAim | None:
         reply_plans: The Conversation's Reply Plans, oldest first.
 
     Returns:
-        The aim of the newest Reply Plan that has one; None if none has.
+        The aim of its last Reply Plan; None if it has no Reply Plan or the
+        last one holds no aim, so an aim dropped since never comes back.
     """
-    for reply_plan in reversed(reply_plans):
-        if reply_plan.form.learning_aim is not None:
-            return HeldAim(reply_plan.id, reply_plan.form.learning_aim)
-    return None
+    if not reply_plans or reply_plans[-1].form.learning_aim is None:
+        return None
+    return HeldAim(reply_plans[-1].id, reply_plans[-1].form.learning_aim)
 
 
-def is_unfinished(aim: LearningAim) -> bool:
+def is_worth_picking_back_up(aim: LearningAim) -> bool:
     """Say whether a Learning Aim is still worth picking back up in a Check-in.
 
     Args:

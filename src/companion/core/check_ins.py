@@ -29,7 +29,7 @@ from companion.core.features import FeatureService
 from companion.core.learning_aims import (
     HeldAim,
     describe_unfinished_aim_for_check_in,
-    is_unfinished,
+    is_worth_picking_back_up,
     last_held_aim,
 )
 from companion.core.memory_retrieval import (
@@ -1507,7 +1507,7 @@ class CheckInService:
         held = last_held_aim(
             self._repositories.reply_plans.list_for_conversation(conversation.id)
         )
-        return held if held is not None and is_unfinished(held.aim) else None
+        return held if held is not None and is_worth_picking_back_up(held.aim) else None
 
     def _with_next_due_time(
         self, current: CheckInSettings, updated: CheckInSettings

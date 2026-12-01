@@ -1603,7 +1603,11 @@ class ReplyPlanService:
             self._knowledge_documents(snapshot)
         )
         previous_plans = self._previous_conversation_plans(recent)
+        previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
         previous_aim = last_held_aim(previous_plans)
+        check_in_aim = (
+            None if earlier else self._aim_carried_by_check_in(conversation_id)
+        )
         past_days: list[str] = []
         model_form = self._ask(
             snapshot,
@@ -1620,14 +1624,14 @@ class ReplyPlanService:
                 knowledge_documents,
                 move_outcomes,
                 check_in_kinds,
-                previous_plans[-1].form.where_we_are if previous_plans else "",
+                previous_where,
                 patterns,
                 agenda,
                 pattern_to_share,
                 contested,
                 told,
                 previous_aim.aim if previous_aim is not None else None,
-                None if earlier else self._aim_carried_by_check_in(conversation_id),
+                check_in_aim,
             ),
             reminded,
             due,

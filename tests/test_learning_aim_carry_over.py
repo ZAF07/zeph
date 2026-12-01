@@ -325,3 +325,23 @@ def test_the_migration_keeps_a_check_in_prompt_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     assert stored_setting(engine, "check_in_prompt") == "Our own Check-in prompt."
+
+
+def test_an_aim_the_last_reply_plan_dropped_is_not_carried_over(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    reply_to(client, chat_model, "they cut my salary by 30%", learning_aim=MONEY_AIM)
+    reply_to(client, chat_model, "anyway, gotta run")
+    end_current_conversation(chat_model, clock, scheduler, seeded_settings, [])
+    clock.advance(timedelta(minutes=3))
+
+    reply_to(client, chat_model, "back")
+
+    assert CARRIED_OVER_A_BREAK not in reply_plan_saw(chat_model)
