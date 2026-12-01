@@ -526,6 +526,10 @@ curiosities = Table(
         ForeignKey("predictions.id", ondelete="CASCADE"),
         index=True,
     ),
+    Column("goal", Text),
+    Column("guess_kind", Text),
+    Column("outcome", Text),
+    Column("guess_result", Text),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 

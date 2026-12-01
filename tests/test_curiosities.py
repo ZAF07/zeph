@@ -27,6 +27,7 @@ from tests.test_post_conversation import processing_answer, quiet_gap
 
 PRESENTATION = "How did the big presentation go?"
 PRESENTATION_WHY = "They were nervous about presenting to the board on Thursday."
+PRESENTATION_GOAL = "how the board took the presentation"
 FRIDAY = "2026-11-13"
 
 
@@ -41,6 +42,7 @@ def new_curiosity(
     not_before: str | None = FRIDAY,
     sensitivity: str = "low",
     aim: str | None = "look_back",
+    goal: str | None = PRESENTATION_GOAL,
     **source: int,
 ) -> dict[str, Any]:
     """Build a new Curiosity as the keeping model writes it."""
@@ -48,6 +50,7 @@ def new_curiosity(
         "aim": aim,
         "ask": ask,
         "why": why,
+        "goal": goal,
         "not_before": not_before,
         "sensitivity": sensitivity,
         **source,
@@ -216,7 +219,7 @@ def test_a_curiosity_brought_up_reaches_the_reply_and_is_marked_raised(
     assert curiosity["raised_at"] is not None
     assert curiosity["raised_conversation_id"] is not None
     assert f"[1] {PRESENTATION}" not in next_message
-    assert f"was meant to ask: {PRESENTATION}" in next_message
+    assert f"which it is following up: {PRESENTATION}" in next_message
 
 
 def test_a_curiosity_woven_in_is_still_asked_in_this_reply(

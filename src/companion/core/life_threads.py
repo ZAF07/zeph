@@ -43,6 +43,7 @@ LONGEST_NAME_IN_WORDS = 3
 MOST_THREADS_AT_CONVERSATION_END = 10
 REACTION_WORDS = {
     ThreadReaction.ENGAGED: "they engaged",
+    ThreadReaction.CHANGED_SUBJECT: "they changed the subject",
     ThreadReaction.BRUSHED_OFF: "they brushed it off",
     ThreadReaction.ASKED_TO_DROP: "they asked you to drop it",
 }

@@ -32,17 +32,20 @@ from tests.test_moves_migration import downgrade_to
 MUM = "Is your mum back home in Singapore now?"
 MUM_WHY = "They said she went back to Singapore this morning."
 MUM_GUESS = "their mum lives in Singapore"
+MUM_GOAL = "where their mum lives now"
 MUM_GUESS_SHOWN = (
-    f"A guess, not known: {MUM_GUESS} (how sure: medium). "
-    "Check it gently; never state it as fact."
+    f"Zeph's guess, not known: {MUM_GUESS} (a fact guess, about their life; "
+    "how sure: medium). Steer toward checking it gently; never say it out loud "
+    "or state it as fact."
 )
 
 
 def mum_guess(how_sure: Any = "medium", **source: int) -> dict[str, Any]:
     """Build the mum guess as the keeping model writes it."""
     return {
-        **new_curiosity(ask=MUM, why=MUM_WHY, not_before=None, **source),
+        **new_curiosity(ask=MUM, why=MUM_WHY, not_before=None, goal=MUM_GOAL, **source),
         "guess": MUM_GUESS,
+        "guess_kind": "fact",
         "how_sure": how_sure,
     }
 
@@ -128,8 +131,8 @@ def test_an_answered_waiting_guess_is_closed_by_the_keeping_step(
 
     assert (
         f"[1] (waiting; any day; ask by 18 Nov 2026; sensitivity low) {MUM} "
-        f"Why: {MUM_WHY} "
-        f"Guess (how sure: medium): {MUM_GUESS}"
+        f"Why: {MUM_WHY} Goal: {MUM_GOAL} "
+        f"Guess (fact; how sure: medium): {MUM_GUESS}"
     ) in keeper_saw
     assert row["state"] == "closed"
 
@@ -149,7 +152,8 @@ def test_a_due_guess_is_shown_to_the_reply_plan_as_a_guess_to_check_gently(
     seen = reply_plan_sees(client, chat_model, "talked to mum last night")
 
     assert (
-        f"[1] {MUM} Why: {MUM_WHY} Aim: whether a guess is right. "
+        f"[1] {MUM} Why: {MUM_WHY} What Zeph wants to learn: {MUM_GOAL}. "
+        "Aim: whether a guess is right. "
         f"Sensitivity: low. {MUM_GUESS_SHOWN}"
     ) in seen
 
@@ -174,9 +178,10 @@ def test_a_raised_guess_tells_the_reply_to_check_it_never_state_it(
     [row] = stored_curiosities(engine)
 
     assert (
-        f"- {MUM} Open with it. Why you wonder: {MUM_WHY} {MUM_GUESS_SHOWN}"
+        f"- {MUM} Open with it. Why you wonder: {MUM_WHY} What Zeph wants to "
+        f"learn: {MUM_GOAL}. {MUM_GUESS_SHOWN}"
     ) in instructions
-    assert "A guess, not known" not in plain
+    assert "Zeph's guess, not known" not in plain
     assert row["state"] == "raised"
 
 
@@ -206,7 +211,10 @@ def test_a_curiosity_check_in_asks_a_guess_as_a_gentle_check(
     saw = check_in_model_saw(chat_model)
     [row] = stored_curiosities(engine)
 
-    assert f"1. {MUM} Why: {MUM_WHY} Sensitivity: low. {MUM_GUESS_SHOWN}" in saw
+    assert (
+        f"1. {MUM} Why: {MUM_WHY} What Zeph wants to learn: {MUM_GOAL}. "
+        f"Sensitivity: low. {MUM_GUESS_SHOWN}"
+    ) in saw
     assert row["state"] == "raised"
 
 

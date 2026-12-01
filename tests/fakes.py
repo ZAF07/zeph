@@ -590,6 +590,7 @@ def reply_plan_answer(
     raised_pattern: object = None,
     named_pattern: object = None,
     asked_for_patterns: object = False,
+    follow_up_curiosity: object = False,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -640,6 +641,9 @@ def reply_plan_answer(
             write there.
         asked_for_patterns: Whether they ask what patterns Zeph sees in
             them, or anything else a model might write there.
+        follow_up_curiosity: Whether the reply follows up the Curiosity
+            asked earlier in the Conversation, or anything else a model
+            might write there.
 
     Returns:
         The form as JSON.
@@ -676,6 +680,7 @@ def reply_plan_answer(
         "raised_pattern": raised_pattern,
         "named_pattern": named_pattern,
         "asked_for_patterns": asked_for_patterns,
+        "follow_up_curiosity": follow_up_curiosity,
     }
     if ask_why is not None:
         answer["ask_why"] = ask_why

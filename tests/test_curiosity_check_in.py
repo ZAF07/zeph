@@ -37,6 +37,7 @@ from tests.test_check_in_sending import (
 )
 from tests.test_curiosities import (
     PRESENTATION,
+    PRESENTATION_GOAL,
     PRESENTATION_WHY,
     end_conversation,
     end_current_conversation,
@@ -154,7 +155,10 @@ def test_a_due_user_with_a_due_curiosity_gets_a_check_in_that_asks_it(
     ]
     saw = check_in_model_saw(chat_model)
     assert WONDERING_OFFERED in saw
-    assert f"1. {PRESENTATION} Why: {PRESENTATION_WHY} Sensitivity: low." in saw
+    assert (
+        f"1. {PRESENTATION} Why: {PRESENTATION_WHY} What Zeph wants to learn: "
+        f"{PRESENTATION_GOAL}. Sensitivity: low."
+    ) in saw
     assert '"curiosity"' in saw
     [curiosity] = stored_curiosities(engine)
     assert curiosity["state"] == "raised"
