@@ -27,18 +27,17 @@ def prompt_before(seeded_settings: dict[str, Any]) -> str:
     )
 
 
-def store_before(engine: Engine, prompt: str, case_edited: bool) -> None:
-    """Store the Reply Plan prompt and a changed seed Eval Case as given."""
+def store_old_seed_case(engine: Engine, key: str, edited: bool) -> None:
+    """Store an Understanding seed Eval Case with old content.
+
+    Args:
+        engine: The test database.
+        key: The case's key.
+        edited: Whether an Admin edited it.
+    """
     with engine.begin() as connection:
         connection.execute(
-            text(
-                "UPDATE platform_settings SET value = to_jsonb(CAST(:value AS TEXT)) "
-                "WHERE key = 'reply_plan_prompt'"
-            ),
-            {"value": prompt},
-        )
-        connection.execute(
-            text("DELETE FROM eval_cases WHERE key = :key"), {"key": CHANGED_CASE}
+            text("DELETE FROM eval_cases WHERE key = :key"), {"key": key}
         )
         connection.execute(
             text(
@@ -47,11 +46,30 @@ def store_before(engine: Engine, prompt: str, case_edited: bool) -> None:
                 "CAST(:content AS JSONB), :edited, now(), now())"
             ),
             {
-                "key": CHANGED_CASE,
+                "key": key,
                 "content": json.dumps({"messages": [{"text": "old case"}]}),
-                "edited": case_edited,
+                "edited": edited,
             },
         )
+
+
+def store_before(engine: Engine, prompt: str, case_edited: bool) -> None:
+    """Store the Reply Plan prompt and a changed seed Eval Case as given.
+
+    Args:
+        engine: The test database.
+        prompt: The Reply Plan prompt to store.
+        case_edited: Whether an Admin edited the changed case.
+    """
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE platform_settings SET value = to_jsonb(CAST(:value AS TEXT)) "
+                "WHERE key = 'reply_plan_prompt'"
+            ),
+            {"value": prompt},
+        )
+    store_old_seed_case(engine, CHANGED_CASE, case_edited)
 
 
 def case_stored(engine: Engine) -> bool:

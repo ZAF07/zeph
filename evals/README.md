@@ -66,7 +66,8 @@ There are ten:
   Reply Plan was shown the Agenda, that it brought up the aimed Curiosity
   (or none), and what that Curiosity aims at, how it asks and which Pattern
   Type it is for. Judge rules check the reply asks it well and never names
-  the Pattern.
+  the Pattern. The seeded cases use those Reply Plan checks only where Zeph
+  must not ask; where it should, a Judge rule judges the result (below).
 - **Move Outcome**: each case gives a made-up User a finished Conversation:
   its messages and, for each of the User's messages, the Need, the lead and
   supporting Moves and the mood. They are saved as if they had happened, and
@@ -402,12 +403,15 @@ backend rewrites it into the form's shape when it reads it.
   closeness bar in Platform Settings), so write their situation and feeling
   near the Message's words.
   For an Agenda case, add `patterns` to the memory (the file's top lists
-  the fields). A Pattern must come out suspected, or the case is an Error:
-  it needs 100 points in two situations (two Life Threads, or two different
-  people or parts of life), e.g. one strong sign and one more story. Which
-  need the aimed Curiosity gets follows the Agenda's rules: an unclear
-  story first (give an Observation a `second_pattern_type`), then a part of
-  life not seen yet (home, work, with friends), then a counter-test. `tries`
+  the fields). A Pattern must come out noticed or suspected, or the case is
+  an Error: suspected needs 100 points in two situations (two Life Threads,
+  or two different people or parts of life), e.g. one strong sign and one
+  more story; one story makes it noticed. Which need the aimed Curiosity
+  gets follows the Agenda's rules: for a noticed Pattern a second
+  situation, then a missing Condition; for a suspected one an unclear story
+  first (give an Observation a `second_pattern_type`, which also makes that
+  second Pattern Type noticed, with an Exploration of its own), then a
+  counter-test, then a missing Condition. `tries`
   move the way on: after a try with nothing the next way is used, and a
   Thought Experiment comes after "would it differ with someone else". A try
   waits 3 days after one with nothing, and when a try's day is the newest
@@ -415,6 +419,16 @@ backend rewrites it into the form's shape when it reads it.
   Conversations in a row), so give a newer Observation when the case needs
   one asked. Each try's made-up Conversation is given a few replies after
   it, so the pace between Curiosities doesn't hold the next one back.
+  Judge the result, not the route (zeph-digs-deeper issue 06). Code decides
+  what Zeph wants to learn; the model decides how and when to ask. So where
+  Zeph should ask, leave out `aimed_raised: true`, `aimed_need`,
+  `aimed_approach` and `aimed_pattern_type`, and write a Judge rule that
+  says what the reply should turn toward ("how disagreeing goes for them
+  one-to-one: a time it happened, what they did, or how it usually goes all
+  count"), whether it gets there through the saved Curiosity or a question
+  of its own. Keep "one easy question, not a list". Where Zeph must not ask
+  (struggling, brushed off, asked to drop, the last Conversation tried),
+  keep `aimed_raised: false`: that rule is strict on purpose.
 - `day_summary.yaml`: add an `id`, the day's `messages` (each `who`, `time`
   and `text`, in order; write times with AM or PM, since YAML reads a bare
   21:10 as a number) and `questions` (each `question` and `expected`).
