@@ -5401,6 +5401,7 @@ class PostgresCuriosityRepository:
                         question=bindparam("new_question"),
                         why=bindparam("new_why"),
                         not_before=bindparam("new_not_before"),
+                        not_after=bindparam("new_not_after"),
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
                     ),
@@ -5410,6 +5411,7 @@ class PostgresCuriosityRepository:
                             "new_question": curiosity.question,
                             "new_why": curiosity.why,
                             "new_not_before": curiosity.not_before,
+                            "new_not_after": curiosity.not_after,
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
                         }

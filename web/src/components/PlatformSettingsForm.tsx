@@ -439,6 +439,11 @@ const fieldSections: {
         unit: "waiting",
       },
       {
+        key: "curiosity_ask_by_days",
+        label: "Days a Curiosity can be asked",
+        unit: "days",
+      },
+      {
         key: "curiosity_replies_between_gentle",
         label: "Fewest replies between Curiosities: gentle",
         unit: "replies",

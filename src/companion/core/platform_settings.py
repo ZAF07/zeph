@@ -287,6 +287,7 @@ CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
 CURIOSITIES_WAITING_LIMIT = Setting("curiosities_waiting_limit", read_whole_number)
+CURIOSITY_ASK_BY = Setting("curiosity_ask_by_days", read_days)
 CURIOSITY_REPLIES_BETWEEN = Setting("curiosity_replies_between", read_whole_number)
 CURIOSITY_REPLIES_BETWEEN_GENTLE = Setting(
     "curiosity_replies_between_gentle", read_whole_number
@@ -1952,8 +1953,9 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=5,
         hint=(
-            "How many Curiosities one reply may ask. Most Curiosities raised per "
-            "Conversation still caps it."
+            "A quiet safety cap on how many Curiosities one reply may ask; the "
+            "Reply Plan isn't told it. Most Curiosities raised per Conversation "
+            "still caps it."
         ),
     ),
     EditableSetting(
@@ -1974,6 +1976,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Most Curiosities waiting at once. When a Conversation’s end makes more, "
             "Curiosity keeping closes the oldest."
+        ),
+    ),
+    EditableSetting(
+        CURIOSITY_ASK_BY.key,
+        "Days a Curiosity can be asked",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=60,
+        hint=(
+            "When Curiosity keeping gives no “ask by” date, a new Curiosity "
+            "can be asked for this many days after it is saved, or after its "
+            "“ask not before” day if later. After that it is no longer offered."
         ),
     ),
     EditableSetting(

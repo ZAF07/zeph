@@ -157,6 +157,10 @@ const settings: AdminSettings = {
     "When on, a reply that asks why asks no Curiosity too.",
   ),
   curiosities_waiting_limit: seeded(10),
+  curiosity_ask_by_days: seeded(
+    7,
+    "When Curiosity keeping gives no “ask by” date, a new Curiosity can be asked for this many days.",
+  ),
   curiosity_check_ins_per_week: seeded(1),
   curiosity_replies_between_gentle: seeded(4),
   curiosity_replies_between: seeded(3),
@@ -486,6 +490,28 @@ describe("PlatformSettingsForm", () => {
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       curiosities_per_reply: 2,
       curiosity_held_when_asking_why: false,
+    });
+  });
+
+  it("shows and saves the days a Curiosity can be asked, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const askByDays = await screen.findByLabelText(
+      "Days a Curiosity can be asked",
+    );
+    expect(askByDays).toHaveValue(7);
+    expect(
+      screen.getByText(
+        "When Curiosity keeping gives no “ask by” date, a new Curiosity can be asked for this many days.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(askByDays);
+    await user.type(askByDays, "3");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      curiosity_ask_by_days: 3,
     });
   });
 

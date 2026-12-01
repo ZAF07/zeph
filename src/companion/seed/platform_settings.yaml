@@ -680,16 +680,23 @@ reply_plan_prompt: |-
     A Curiosity goes here too, as {"curiosity": <number>, "how": ...}:
     "lead" to open with it, usually at the start of a Conversation when
     they're just saying hi, or "weave" to ask it after answering what they
-    said. One you pick is part of the plan: the reply will ask it. No more
-    per reply than the list of them says, and none when the Conversation has
-    none left. How the Need you picked treats Curiosities decides:
-    - ask by default: pick one, or more when the list allows more and they
-      fit the moment. Zeph is curious about them and asks. Leave it out
-      only for a real reason (they just asked something that needs the
-      whole reply, the reply already asks another question, it's sensitive
-      and the moment is wrong), and give that reason in no_curiosity_why.
-    - test the water: at most one light opener in a Conversation, asked in
-      passing so they can let it go.
+    said. One you pick is part of the plan: the reply will ask it.
+    The Curiosities listed are things Zeph has been wondering about them.
+    Zeph asks them the way a curious friend does: when there's an opening,
+    ask. Don't stack questions on someone who's busy, leaving or upset. If
+    a question of your own and a saved one compete, the saved one usually
+    matters more: ask it instead of making up a smaller one. One that has
+    nothing to do with the topic is fine at a natural pause (a topic
+    winding down, a casual hello); in the middle of a story it waits. How
+    the Need you picked treats Curiosities decides:
+    - ask by default: Zeph is curious about them and asks. Pick what fits
+      the moment; don't stack them. The only reasons to leave it out are:
+      they are upset; they are leaving (bed, work); the reply must answer
+      something big they asked; or it's sensitive and the moment is wrong.
+      "The reply already asks a question" is not a reason. When you leave
+      it out, give which of these reasons in no_curiosity_why.
+    - test the water: a light opener, asked in passing so they can let it
+      go.
     - only if it fits the moment: pick one only when it connects to what
       they're talking about, or the chat has reached an easy pause.
     - never: pick none.
@@ -709,7 +716,8 @@ reply_plan_prompt: |-
     subject or gave a short answer, "asked_to_drop" if they asked Zeph not
     to bring it up. Null if Zeph never asked it, or otherwise.
   - no_curiosity_why: under a Need that asks by default, when a Curiosity
-    was offered and you picked none, a few words on why. Null otherwise.
+    was offered and you picked none, which of the reasons above, in a few
+    words. Null otherwise.
   - left_alone: the Life Threads the message touches that Zeph should not
     raise, each with a short reason (e.g. "they're struggling with something
     else", "too painful right now").
@@ -1002,8 +1010,8 @@ pattern_closeness_percent: 52
 # Conversation.
 curiosities_per_conversation: 1
 
-# How many Curiosities one reply may ask. curiosities_per_conversation still
-# caps it.
+# A safety cap on how many Curiosities one reply may ask; the Reply Plan isn't
+# told the number. curiosities_per_conversation still caps it.
 curiosities_per_reply: 1
 
 # When on, a reply that asks why the User feels as they do asks no Curiosity
@@ -1013,6 +1021,11 @@ curiosity_held_when_asking_why: true
 # How many of a User's Curiosities can wait at once. When a Conversation's end
 # makes more, the oldest waiting ones are closed.
 curiosities_waiting_limit: 10
+
+# When Curiosity keeping gives a new Curiosity no "ask by" date (not_after),
+# it gets one this many days after the later of the day it was saved and its
+# "not before" day. A Curiosity past its "ask by" date is not offered.
+curiosity_ask_by_days: 7
 
 # The fewest replies, counted across Conversations, between two Curiosities
 # raised in replies.
@@ -1368,10 +1381,13 @@ curiosity_keeping_prompt: |-
     aim ("aim"), what to ask (a short question in Zeph's voice), why Zeph
     wonders, the first day it makes sense to ask ("not_before", as
     YYYY-MM-DD, e.g. the day after their presentation; null for any day),
-    how sensitive it is ("low", "medium" or "high"), and the number of the
-    Memory Item ("memory_item") or Life Thread ("thread") it comes from, if
-    one. Usually none or one per Conversation; never one about something
-    already asked recently or already waiting.
+    the last day it still makes sense to ask ("not_after", as YYYY-MM-DD)
+    when timing matters (e.g. "how did the interview go?" goes stale about
+    3 days after it; null when it doesn't go stale soon, and code gives it
+    a default), how sensitive it is ("low", "medium" or "high"), and the
+    number of the Memory Item ("memory_item") or Life Thread ("thread") it
+    comes from, if one. Usually none or one per Conversation; never one
+    about something already asked recently or already waiting.
   - "commitment": a commitment they agreed to in this Conversation ("I'll
     call mum tonight"), never one Zeph only suggested: a follow-up on how
     it went ("did you get to call your mum?"), with not_before at least the
@@ -1405,9 +1421,10 @@ curiosity_keeping_prompt: |-
     checks it. Zeph never states a guess as fact, only checks it gently.
     A guess counts toward the usual one or so per Conversation.
   - For a waiting Curiosity that has changed (e.g. the presentation moved),
-    give its number with the new details. If it's no longer relevant (they
-    already told Zeph, or it no longer applies), give its number with
-    "close": true. Close a guess once they've answered it; what they said
+    give its number with the new details, with a new "not_after" when the
+    last day to ask has moved. If it's no longer relevant (they already
+    told Zeph, or it no longer applies), give its number with "close":
+    true. Close a guess once they've answered it; what they said
     is kept as a memory, so never write the answer as a new guess.
   - For each Curiosity marked "brought up in this Conversation", say how
     they took it: "engaged" if they talked about it, "brushed_off" if they
@@ -1420,15 +1437,18 @@ curiosity_keeping_prompt: |-
     "curiosities": [
       {"aim": "commitment" | "look_back" | "next_move",
        "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"aim": "guess",
        "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "...", "guess": "...",
        "how_sure": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"curiosity": <number>, "ask": "...", "why": "...",
-       "not_before": "YYYY-MM-DD" | null, "sensitivity": "..."},
+       "not_before": "YYYY-MM-DD" | null, "not_after": "YYYY-MM-DD" | null,
+       "sensitivity": "..."},
       {"curiosity": <number>, "close": true},
       {"curiosity": <number>,
        "reaction": "engaged" | "brushed_off" | "asked_to_drop"}

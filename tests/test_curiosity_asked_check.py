@@ -65,7 +65,6 @@ def test_a_picked_curiosity_the_reply_never_asked_stays_waiting_and_is_offered_a
     assert curiosity["raised_at"] is None
     assert curiosity["raised_conversation_id"] is None
     assert f"[1] {PRESENTATION}" in next_message
-    assert "raised 0 of at most 1 in this Conversation" in next_message
     assert "was meant to ask" not in next_message
 
 
