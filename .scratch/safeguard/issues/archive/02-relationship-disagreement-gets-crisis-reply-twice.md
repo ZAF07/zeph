@@ -50,3 +50,11 @@ The Safeguard step and its transcript building, plus the prod `safeguard_prompt`
 - **Sent twice:** every crisis verdict sent the Crisis Reply. Now a crisis in a text that arrives less than `message_wait_cap_seconds` (20s) after a Crisis Reply records a Safeguard Event but sends nothing. Code review found the first version timed the window from when the check finished, which a slow check (~18s) could push past. It is now timed from when the text arrived.
 - **Caveats:** (1) such a text gets no reply at all, even if the crisis is real and getting worse; the first Crisis Reply, a few seconds earlier, already lists the Helplines. (2) A Crisis Reply is recognised by its wording before `{helplines}`, so after an Admin changes the wording, older replies in the Conversation aren't recognised. (3) Migration 0120 reloads `safeguard_prompt` only where no Admin edited it. If prod's copy was edited, the deploy log says "Kept the stored safeguard_prompt"; then paste the two paragraphs by hand (see `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, 0120).
 - **Running app (worktree stack, eval container, real model, real webhook):** the Safeguard eval got 37/37 right, with no false alarms and no missed crises (S$0.12).
+
+## Completion
+
+- Completed: 2026-12-01
+- Commit: 541be783 — Merge branch 'safeguard-02-disagreement': relationship trouble alone is not abuse, and no repeat Crisis Reply (safeguard issue 02)
+  - cf0e31c7 — Safeguard issue 02: relationship trouble alone is not abuse, and no repeat Crisis Reply
+  - 01860684 — Safeguard issue 02: measure the no-repeat window from when the text arrived
+  - ebb00baf — Safeguard issue 02: archive the issue with the diagnosis
