@@ -62,11 +62,31 @@ def points_elsewhere(earlier: UUID | None, later: UUID | None) -> bool:
     return earlier is not None and later is not None and earlier != later
 
 
+def drops_a_pointer(earlier: LearningAim, later: LearningAim) -> bool:
+    """Check a later aim names nothing where the earlier one named something.
+
+    Args:
+        earlier: The aim of the Reply Plan before.
+        later: The aim of this Reply Plan.
+
+    Returns:
+        True when the earlier aim points at a Curiosity or Life Thread and
+        the later one at neither of them.
+    """
+    return (earlier.curiosity_id is not None and later.curiosity_id is None) or (
+        earlier.thread_id is not None and later.thread_id is None
+    )
+
+
 def continues(earlier: LearningAim, later: LearningAim) -> bool:
     """Check a later Reply Plan's aim is the same aim as the one before it.
 
     It is when it comes from the same place, points at nothing else, and
-    either didn't change, is being set aside, or keeps the same words.
+    keeps the same words. In other words it still is when it names what
+    the earlier one named, or neither names anything, and it didn't change
+    or is being set aside. One that names nothing in other words, after
+    one that named a Curiosity or Thread, is another aim: Zeph may have
+    moved on to a Curiosity already asked, which the list no longer shows.
 
     Args:
         earlier: The aim of the Reply Plan before.
@@ -75,16 +95,36 @@ def continues(earlier: LearningAim, later: LearningAim) -> bool:
     Returns:
         Whether it continues the earlier aim.
     """
-    return (
-        later.source == earlier.source
-        and not points_elsewhere(earlier.curiosity_id, later.curiosity_id)
-        and not points_elsewhere(earlier.thread_id, later.thread_id)
-        and (
-            not later.changed_because
-            or later.status == LearningAimStatus.SET_ASIDE
-            or later.aim == earlier.aim
-        )
+    if (
+        later.source != earlier.source
+        or points_elsewhere(earlier.curiosity_id, later.curiosity_id)
+        or points_elsewhere(earlier.thread_id, later.thread_id)
+    ):
+        return False
+    if later.aim == earlier.aim:
+        return True
+    return not drops_a_pointer(earlier, later) and (
+        not later.changed_because or later.status == LearningAimStatus.SET_ASIDE
     )
+
+
+def with_pointer_from_same_words(
+    aim: LearningAim, held: Sequence[HeldAim]
+) -> LearningAim:
+    """Give an aim that names nothing the pointer of an earlier aim in the same words.
+
+    Args:
+        aim: The aim, as this Reply Plan wrote it.
+        held: The aims held before it, oldest first.
+
+    Returns:
+        The aim, pointing where the newest earlier aim with the same source
+        and words did; unchanged when there is none.
+    """
+    for earlier in reversed(held):
+        if earlier.aim.source == aim.source and earlier.aim.aim == aim.aim:
+            return carry_pointer(earlier.aim, aim)
+    return aim
 
 
 def carry_pointer(earlier: LearningAim, later: LearningAim) -> LearningAim:
@@ -155,7 +195,10 @@ def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
         if previous is not None and brushed_off_now:
             held[-1] = replace(previous, brushed_off=True)
         held.append(
-            HeldAim(aim, brushed_off_now and aim.status == LearningAimStatus.SET_ASIDE)
+            HeldAim(
+                with_pointer_from_same_words(aim, held),
+                brushed_off_now and aim.status == LearningAimStatus.SET_ASIDE,
+            )
         )
     last_of_each = {same_aim_key(item.aim): item for item in held}
     return [item for item in held if last_of_each[same_aim_key(item.aim)] is item]

@@ -174,3 +174,53 @@ def test_a_fallback_reply_plan_is_skipped() -> None:
     [held] = aims_held_in([plan_holding(MONEY), plan_holding(learned, True)])
 
     assert held.aim == MONEY
+
+
+def test_an_unnamed_aim_in_other_words_never_takes_the_last_ones_curiosity() -> None:
+    kitten_id = uuid4()
+    move_in = LearningAim(
+        aim="when they'll move into the van",
+        source=LearningAimSource.CURIOSITY,
+        status=LearningAimStatus.LEARNING,
+        curiosity_id=CURIOSITY_ID,
+        curiosity_question="So when do you move in?",
+    )
+    kitten_learned = LearningAim(
+        aim="how they feel about the kitten now",
+        source=LearningAimSource.CURIOSITY,
+        status=LearningAimStatus.LEARNED,
+        curiosity_id=kitten_id,
+        curiosity_question="How are you feeling about the kitten now?",
+    )
+    move_in_unnamed = LearningAim(
+        aim=move_in.aim,
+        source=LearningAimSource.CURIOSITY,
+        status=LearningAimStatus.LEARNING,
+        learned_so_far=("lease still undecided",),
+    )
+    plans = [
+        plan_holding(move_in),
+        plan_holding(kitten_learned),
+        plan_holding(move_in_unnamed),
+    ]
+
+    held = aims_held_in(plans)
+
+    assert [(item.aim.curiosity_id, item.aim.status) for item in held] == [
+        (kitten_id, LearningAimStatus.LEARNED),
+        (CURIOSITY_ID, LearningAimStatus.LEARNING),
+    ]
+    assert held[-1].aim.learned_so_far == ("lease still undecided",)
+    assert learned_curiosity_ids(plans) == {kitten_id}
+
+
+def test_an_unnamed_aim_in_other_words_starts_its_own_aim() -> None:
+    reworded = LearningAim(
+        aim="what the board made of the numbers",
+        source=LearningAimSource.CURIOSITY,
+        status=LearningAimStatus.LEARNING,
+    )
+
+    held = aims_held_in([plan_holding(PRESENTATION), plan_holding(reworded)])
+
+    assert [item.aim.curiosity_id for item in held] == [CURIOSITY_ID, None]
