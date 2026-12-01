@@ -5238,6 +5238,7 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         guess_result=GuessResult(row.guess_result) if row.guess_result else None,
         pattern_type_id=row.pattern_type_id,
         sign_id=row.sign_id,
+        times_raised=row.times_raised,
     )
 
 
@@ -5558,7 +5559,7 @@ class PostgresCuriosityRepository:
         conversation_id: UUID | None,
         raised_at: datetime,
     ) -> None:
-        """Note that waiting Curiosities were just raised.
+        """Note that waiting Curiosities were just raised, counting the try.
 
         How the User took it the time before, if it was raised before, is
         cleared until they react again.
@@ -5584,6 +5585,7 @@ class PostgresCuriosityRepository:
                     raised_at=raised_at,
                     raised_conversation_id=conversation_id,
                     reaction=None,
+                    times_raised=curiosities.c.times_raised + 1,
                 )
             )
 

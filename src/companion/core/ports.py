@@ -2144,7 +2144,7 @@ class CuriosityRepository(Protocol):
         conversation_id: UUID | None,
         raised_at: datetime,
     ) -> None:
-        """Note that waiting Curiosities were just raised.
+        """Note that waiting Curiosities were just raised, counting the try.
 
         Args:
             curiosity_ids: The Curiosities' IDs; any no longer waiting is

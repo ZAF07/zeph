@@ -1517,6 +1517,8 @@ class Curiosity:
             `CONF.AVOID.BELONG`; None for any other Curiosity.
         sign_id: The sign of that Pattern Type the guess expects to see,
             e.g. `I2`; None for any other Curiosity.
+        times_raised: How many times Zeph has asked it; one raised before
+            this was counted counts as once.
     """
 
     id: UUID
@@ -1547,6 +1549,7 @@ class Curiosity:
     guess_result: GuessResult | None = None
     pattern_type_id: str | None = None
     sign_id: str | None = None
+    times_raised: int = 0
 
 
 @dataclass(frozen=True)

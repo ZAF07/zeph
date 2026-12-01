@@ -208,7 +208,9 @@ def test_the_reply_plan_sees_the_day_and_time_each_curiosity_was_saved() -> None
         per_reply=1,
     )
 
-    assert describe_due_curiosities(due, SINGAPORE).endswith("Saved 28 Nov 2026 21:40.")
+    assert describe_due_curiosities(due, SINGAPORE, NOON_TODAY.date()).endswith(
+        "Saved 28 Nov 2026 21:40."
+    )
 
 
 def test_stamped_lines_on_single_newlines_are_split_into_texts() -> None:

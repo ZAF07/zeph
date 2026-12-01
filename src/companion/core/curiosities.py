@@ -23,6 +23,7 @@ from companion.core.life_threads import (
 )
 from companion.core.memory_retrieval import format_moment
 from companion.core.models import (
+    AGENDA_AIMS,
     AIMS_WRITTEN_BY_CODE,
     BringUpWay,
     ChatLine,
@@ -77,6 +78,7 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
+ONE_DAY = timedelta(days=1)
 RECENTLY_RAISED_TO_SHOW = 10
 RAISED_FOR_PACE = 20
 CURIOSITY_REPLIES_BETWEEN_BY_DIRECTNESS: Mapping[Directness, Setting[int]] = {
@@ -292,9 +294,8 @@ def due_curiosities(
 
     Returns:
         Those with no "not before" day, whose day has come or that are
-        due early, and whose last day, if any, hasn't passed: the ones
-        code wrote first, those asked from an opening last of them, then
-        the rest, each in order.
+        due early, and whose last day, if any, hasn't passed, in the
+        order `due_curiosity_sort_key` gives.
     """
     exploring = snapshot.works(Feature.PATTERN_EXPLORING)
     starters = exploring and starters_offered(
@@ -321,12 +322,35 @@ def due_curiosities(
         and may_be_asked.get(curiosity.aim, True)
     ]
     return sorted(
-        due,
-        key=lambda curiosity: (
-            curiosity.aim not in AIMS_WRITTEN_BY_CODE,
-            curiosity.aim == CuriosityAim.OPENING,
-        ),
+        due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
     )
+
+
+def due_curiosity_sort_key(
+    curiosity: Curiosity, today: date
+) -> tuple[int, bool, datetime]:
+    """Give where a due Curiosity goes in the list, most to weigh first.
+
+    Args:
+        curiosity: The Curiosity.
+        today: Today, in the User's time zone.
+
+    Returns:
+        Its group, then whether it is asked only from an opening (those go
+        last in the group, ADR-0035), then when it was saved, so the oldest
+        goes first. The groups are: last day to ask today, then tomorrow,
+        then aims code wrote (Agenda aims, Prediction follow-ups and starter
+        Thought Experiments), then guesses, then the rest.
+    """
+    if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
+        group = (curiosity.not_after - today).days
+    elif curiosity.aim in AIMS_WRITTEN_BY_CODE:
+        group = 2
+    elif curiosity.guess:
+        group = 3
+    else:
+        group = 4
+    return group, curiosity.aim == CuriosityAim.OPENING, curiosity.created_at
 
 
 def how_sure_word(how_sure: HowSure | None) -> str:
@@ -489,18 +513,59 @@ def format_curiosity_sections_for_reply(
     return "\n\n".join(section for section in sections if section)
 
 
-def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
+def describe_last_day(not_after: date | None, today: date) -> str:
+    """Say when the last day to ask a Curiosity is.
+
+    Args:
+        not_after: Its last day to ask; None for none.
+        today: Today, in the User's time zone.
+
+    Returns:
+        E.g. " Last day to ask: today.", "tomorrow" or "in 4 days"; "" when
+        it has no last day.
+    """
+    if not_after is None:
+        return ""
+    days_left = (not_after - today).days
+    when = {0: "today", 1: "tomorrow"}.get(days_left, f"in {days_left} days")
+    return f" Last day to ask: {when}."
+
+
+def describe_weight(curiosity: Curiosity, today: date) -> str:
+    """Write what the Reply Plan weighs a due Curiosity by.
+
+    Args:
+        curiosity: The Curiosity.
+        today: Today, in the User's time zone.
+
+    Returns:
+        Its last day to ask, if any, how many times it was tried and whether
+        it is an Agenda aim, e.g. " Last day to ask: today. Tried 1 time.
+        Agenda aim: no."
+    """
+    times = "time" if curiosity.times_raised == 1 else "times"
+    agenda = "yes" if curiosity.aim in AGENDA_AIMS else "no"
+    return (
+        f"{describe_last_day(curiosity.not_after, today)} "
+        f"Tried {curiosity.times_raised} {times}. Agenda aim: {agenda}."
+    )
+
+
+def describe_due_curiosities(
+    due: DueCuriosities, time_zone: str | None, today: date
+) -> str:
     """Write the due Curiosities as the Reply Plan model reads them.
 
     Args:
         due: The Curiosities it may bring up, and how many it still may.
         time_zone: The User's IANA time zone, for when each was saved.
+        today: Today, in the User's time zone, for each one's last day.
 
     Returns:
         One line per Curiosity, with what Zeph wants to learn and its guess
-        if it has them, and the day and time it was saved; "None." if none
-        is offered. How many may be
-        asked is left out: code caps it quietly.
+        if it has them, its last day to ask, tries and whether it is an
+        Agenda aim, and the day and time it was saved; "None." if none is
+        offered. How many may be asked is left out: code caps it quietly.
     """
     lines = [
         f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why}"
@@ -508,7 +573,8 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         f"{describe_asked_before(item.curiosity.outcome)} "
         f"Aim: {AIM_WORDS[item.curiosity.aim]}. "
         f"Sensitivity: {item.curiosity.sensitivity.value}."
-        f"{describe_guess_of(item.curiosity)} "
+        f"{describe_guess_of(item.curiosity)}"
+        f"{describe_weight(item.curiosity, today)} "
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
     ]
@@ -742,9 +808,10 @@ class CuriosityRaiser:
                 they ask about.
 
         Returns:
-            The due Curiosities, oldest first; none when Curiosities doesn't
-            work for the User, they are struggling, the Conversation raised
-            as many as it may, or the pace doesn't allow one yet. The one
+            The due Curiosities, most to weigh first (`due_curiosity_sort_key`); none
+            when Curiosities doesn't work for the User, they are struggling,
+            the Conversation raised as many as it may, or the pace doesn't
+            allow one yet. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             struggling it may not be followed up.
