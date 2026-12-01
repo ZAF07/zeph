@@ -45,8 +45,8 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 BLANK_LINE = re.compile(r"\n\s*\n")
-REPLY_TO_TEXT_MARKER = re.compile(r"^\[\s*re\s*(\d+)\s*\]\s*", re.IGNORECASE)
-TIME_STAMP = re.compile(r"^\[\d{1,2} [A-Za-z]{3} \d{4} \d{2}:\d{2}\]\s*", re.MULTILINE)
+REPLY_TO_TEXT_MARKER = re.compile(r"\[\s*re\s*(\d+)\s*\]", re.IGNORECASE)
+LINE_START_TAGS = re.compile(r"^(?:[ \t]*\[[^\[\]\n]*\](?!\()[ \t]*)+", re.MULTILINE)
 TIME_NOW_NOTE = (
     "Time where they are now: {time_now}. Every message in the conversation "
     "starts with when it was sent, in square brackets, e.g. [9 Nov 2026 "
@@ -150,16 +150,13 @@ class ComposedReply:
 def split_into_messages(reply: str) -> list[str]:
     """Split a reply into short messages wherever there is a blank line.
 
-    A time stamp the model copied from the chat history, at the start of a
-    line, is taken out, so one never reaches a User.
-
     Args:
         reply: The reply text from the chat model.
 
     Returns:
         The non-empty messages, in order.
     """
-    parts = (TIME_STAMP.sub("", part).strip() for part in BLANK_LINE.split(reply))
+    parts = (part.strip() for part in BLANK_LINE.split(reply))
     return [part for part in parts if part]
 
 
@@ -174,28 +171,38 @@ def link_to_texts(
     become replies; any other marker is dropped and its part sent on its
     own. A part that was only a marker is left out.
 
+    Every other bracketed tag at the start of a line, such as a time
+    "[11:46]" or a note "[re your other thing]" the model wrote like the
+    chat history's tags, is taken out too, so one never reaches a User. A
+    markdown link like "[this](https://...)" is kept.
+
     Args:
         parts: The reply's short texts, in order.
         message_texts: The texts of the Message being answered, oldest first.
 
     Returns:
-        The parts with the markers taken out, each with the ID it replies to.
+        The parts with the markers and tags taken out, each with the ID it
+        replies to.
     """
     earlier_texts = message_texts[:-1]
     linked: list[ReplyPart] = []
     replies_used = 0
     for part in parts:
-        marker = REPLY_TO_TEXT_MARKER.match(part)
-        if marker is None:
-            linked.append(ReplyPart(part))
-            continue
-        number = int(marker.group(1))
         replied_to = None
-        if 1 <= number <= len(earlier_texts) and replies_used < MOST_REPLIES_TO_TEXTS:
-            replied_to = earlier_texts[number - 1].chat_message_id
-        if replied_to is not None:
-            replies_used += 1
-        text = part[marker.end() :]
+        leading_tags = LINE_START_TAGS.match(part)
+        marker = (
+            REPLY_TO_TEXT_MARKER.search(leading_tags.group()) if leading_tags else None
+        )
+        if marker is not None:
+            number = int(marker.group(1))
+            if (
+                1 <= number <= len(earlier_texts)
+                and replies_used < MOST_REPLIES_TO_TEXTS
+            ):
+                replied_to = earlier_texts[number - 1].chat_message_id
+            if replied_to is not None:
+                replies_used += 1
+        text = LINE_START_TAGS.sub("", part).strip()
         if text:
             linked.append(ReplyPart(text, replied_to))
     return linked

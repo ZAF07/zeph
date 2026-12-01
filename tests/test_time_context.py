@@ -22,10 +22,12 @@ from companion.core.models import (
     CuriosityState,
     MessageDirection,
     MessageKind,
+    ReplyPart,
     User,
 )
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
 from companion.core.response_composition import (
+    link_to_texts,
     numbered_message_line,
     split_into_messages,
     to_chat_history,
@@ -122,7 +124,10 @@ def test_the_message_being_answered_says_when_each_text_was_sent() -> None:
 def test_a_time_stamp_the_reply_copied_never_reaches_the_user() -> None:
     reply = "[29 Nov 2026 12:01] glad to hear it\n\n[29 Nov 2026 12:01] [re 1] yum"
 
-    assert split_into_messages(reply) == ["glad to hear it", "[re 1] yum"]
+    assert link_to_texts(split_into_messages(reply), []) == [
+        ReplyPart("glad to hear it"),
+        ReplyPart("yum"),
+    ]
 
 
 def test_the_reply_is_told_the_time_where_the_user_is_now() -> None:

@@ -190,3 +190,31 @@ def test_a_single_text_messages_reply_has_no_reply_links(
     send_to_webhook(client, telegram_text_update(WORK, message_id=101))
 
     assert chat_channel.sent == [SentText(TELEGRAM_CHAT_ID, "oh no, what happened?")]
+
+
+def test_a_bracketed_aside_at_the_start_of_a_text_never_reaches_the_user(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script(
+        "[11:46] The noodles sound like the right call.\n\n"
+        "[re your other thing] also, how did you handle it?\n\n"
+        "[re 1] [11:52] what happened at work?\n\n"
+        "[11:53] [re 2] glad she called\n[11:53] she ok?\n\n"
+        "[2] and mum?\n\n"
+        "[this one](https://example.com) helped me"
+    )
+
+    send_three_threads(client)
+
+    assert chat_channel.sent == [
+        SentText(TELEGRAM_CHAT_ID, "The noodles sound like the right call."),
+        SentText(TELEGRAM_CHAT_ID, "also, how did you handle it?"),
+        SentText(TELEGRAM_CHAT_ID, "what happened at work?", 101),
+        SentText(TELEGRAM_CHAT_ID, "glad she called\nshe ok?", 102),
+        SentText(TELEGRAM_CHAT_ID, "and mum?"),
+        SentText(TELEGRAM_CHAT_ID, "[this one](https://example.com) helped me"),
+    ]
