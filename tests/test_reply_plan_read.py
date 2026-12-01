@@ -44,10 +44,15 @@ def test_the_seeded_reply_plan_prompt_asks_for_a_read_and_says_when_to_give_it(
 
     for field in ('"where_we_are"', '"read"', '"say_read"'):
         assert field in prompt
-    for condition in ("room", "worth saying", "repeat", "ask for your view"):
+    for condition in (
+        "There is room for it",
+        "It adds genuine value",
+        "It is not repetitive",
+        "when they ask for your view, give it at once",
+    ):
         assert condition in prompt
-    assert "deepest Read" in prompt
-    assert "never as fact" in prompt
+    assert "prioritize giving a meaningful Read" in prompt
+    assert "Never promote an inference into a fact." in prompt
     assert seeded_settings["persona_outlook"].strip()
 
 

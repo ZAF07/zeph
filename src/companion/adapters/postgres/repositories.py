@@ -153,6 +153,9 @@ from companion.core.models import (
     KnowledgeLookup,
     KnowledgeStatus,
     KnowledgeUpload,
+    LearningAim,
+    LearningAimSource,
+    LearningAimStatus,
     LibrarySticker,
     LifeThread,
     LifeThreadToSave,
@@ -2715,7 +2718,7 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
 
     Returns:
         The form, with each Thread's, Curiosity's, Knowledge document's and
-        Pattern's ID as text.
+        Pattern's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
     for field_name in ("bring_up", "left_alone"):
@@ -2746,6 +2749,10 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
                 **values[field_name],
                 "pattern_id": str(values[field_name]["pattern_id"]),
             }
+    if values["learning_aim"] is not None:
+        aim = values["learning_aim"]
+        for id_name in ("curiosity_id", "thread_id"):
+            aim[id_name] = str(aim[id_name]) if aim[id_name] else None
     return values
 
 
@@ -2776,8 +2783,8 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    used or shared Patterns or said why no Curiosity was asked, reads as
-    having none.
+    used or shared Patterns, said why no Curiosity was asked or held a
+    Learning Aim, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2869,6 +2876,32 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             else None
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
+        learning_aim=_to_learning_aim(stored.get("learning_aim")),
+    )
+
+
+def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
+    """Turn a saved Learning Aim back into one.
+
+    Args:
+        stored: The aim as saved; None for a form saved without one.
+
+    Returns:
+        The aim; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return LearningAim(
+        aim=stored["aim"],
+        source=LearningAimSource(stored["source"]),
+        status=LearningAimStatus(stored["status"]),
+        curiosity_id=UUID(stored["curiosity_id"]) if stored["curiosity_id"] else None,
+        curiosity_question=stored["curiosity_question"],
+        thread_id=UUID(stored["thread_id"]) if stored["thread_id"] else None,
+        thread_title=stored["thread_title"],
+        learned_so_far=tuple(stored["learned_so_far"]),
+        still_missing=tuple(stored["still_missing"]),
+        changed_because=stored["changed_because"],
     )
 
 
