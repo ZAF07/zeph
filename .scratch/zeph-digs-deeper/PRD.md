@@ -63,7 +63,7 @@ Zeph presses for more, the way a curious friend does: it asks what it has been w
 22. As a User, I want Zeph's questions to have a purpose, so that answering them helps it understand me.
 23. As a User, I want Zeph to keep exploring an answer until it understands, so that I feel properly listened to.
 24. As a User, I want Zeph's follow-ups to build on what I just said, so that they feel like interest and not a script.
-25. As a User who gives a short answer or changes the subject, I want Zeph to stop following up, so that I'm not pressed.
+25. As a User who gives a short answer once or twice, I want Zeph to follow up gently, since that may just be how I text; as a User who changes the subject, I want Zeph to go with me and come back to it at an easy moment; as a User who keeps brushing it off, I want Zeph to stop, so that I'm not pressed.
 26. As a User, I want Zeph never to say its guess about me as a fact, so that I don't feel labelled.
 27. As an Admin, I want each Curiosity to save what Zeph wants to learn (its goal), so that Zeph asks with a purpose.
 28. As an Admin, I want each Curiosity to save Zeph's guess and how sure it is, when there is one, so that the reply knows what to steer toward.
