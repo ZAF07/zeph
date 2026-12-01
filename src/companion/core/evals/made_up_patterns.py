@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 
 from companion.core.agenda import (
     EXPLORABLE_STATES,
+    PATTERN_AIMS,
     aimed_curiosity,
     describe_need,
     new_exploration,
@@ -598,18 +599,22 @@ def read_made_up_agenda(companion: EvalCompanion, user_id: UUID) -> MadeUpAgenda
         user_id: The made-up User's ID.
 
     Returns:
-        What each active Exploration still needs to learn, and what each
-        aimed Curiosity is for.
+        What each active Exploration of a Pattern still needs to learn, and
+        what each of their aimed Curiosities is for. Part-of-life and
+        unmatched aims are left out, since the Agenda and aimed checks are
+        about Patterns; their cases are judged by rules on the reply.
     """
     explorations = companion.repositories.explorations
     pattern_type_ids = {
         exploration.id: exploration.pattern_type_id
         for exploration in explorations.list_for_user(user_id)
+        if exploration.pattern_type_id is not None
     }
     return MadeUpAgenda(
         open_needs=tuple(
             describe_need(need)
             for entry in companion.read_agenda()
+            if entry.kind in PATTERN_AIMS
             for need in entry.open_needs
         ),
         aimed={
@@ -617,5 +622,6 @@ def read_made_up_agenda(companion: EvalCompanion, user_id: UUID) -> MadeUpAgenda
                 pattern_type_ids[attempt.exploration_id], attempt
             )
             for attempt in explorations.list_tries(user_id)
+            if attempt.exploration_id in pattern_type_ids
         },
     )

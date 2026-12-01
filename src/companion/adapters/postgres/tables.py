@@ -583,6 +583,7 @@ patterns = Table(
     Column("other_side_found_better", Boolean),
     Column("shared_at", DateTime(timezone=True)),
     Column("shared_wording", Text),
+    Column("situation", Text),
     UniqueConstraint(
         "user_id", "pattern_type_id", name="uq_patterns_user_id_pattern_type_id"
     ),
@@ -823,15 +824,19 @@ explorations = Table(
         "pattern_id",
         Uuid,
         ForeignKey("patterns.id", ondelete="CASCADE"),
-        nullable=False,
         unique=True,
     ),
-    Column("pattern_type_id", Text, nullable=False),
+    Column("pattern_type_id", Text),
     Column("state", Text, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("rested_at", DateTime(timezone=True)),
     Column("woke_at", DateTime(timezone=True)),
+    Column("kind", Text, nullable=False, server_default="pattern"),
+    Column("pattern_area", Text),
+    UniqueConstraint(
+        "user_id", "pattern_area", name="uq_explorations_user_id_pattern_area"
+    ),
 )
 
 exploration_tries = Table(

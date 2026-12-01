@@ -15,9 +15,11 @@ from companion.core.models import (
     CuriosityState,
     Exploration,
     ExplorationApproach,
+    ExplorationKind,
     ExplorationNeed,
     ExplorationState,
     ExplorationTry,
+    PatternArea,
     TryOutcome,
 )
 from companion.core.timing import users_today
@@ -38,6 +40,7 @@ from tests.telegram_helpers import (
 )
 from tests.test_features import switch_for_user, user_features_by_key
 from tests.test_life_threads import thread_keeping_answer
+from tests.test_model_call_log import newest_call
 from tests.test_moves_migration import downgrade_to
 from tests.test_pattern_states import end_tagged_conversation
 from tests.test_pattern_tagging import (
@@ -258,6 +261,7 @@ def test_the_reply_plan_sees_the_agenda_and_the_aimed_curiosity_first(
 
     assert AGENDA_HEADER in saw
     assert "[1] Softening disagreement to protect belonging: if disagreement" in saw
+    assert "  Kind of aim: suspected Pattern." in saw
     assert "Still to learn: what drove what they told you about Mei" in saw
     assert "  - Nothing yet." in saw
     assert "such as Get curious, aim it at something still to learn" in saw
@@ -768,3 +772,39 @@ def test_the_approach_migration_keeps_every_try_and_renames_stored_eval_cases(
             {"text": "hi", "expect": {"aimed_approach": "story_follow_up"}},
         ],
     }
+
+
+def test_a_practical_chat_gives_a_free_place_a_part_of_life_aim_admins_can_see(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    user_id = turn_exploring_on(client, auth_verifier)
+    change_settings(client, auth_verifier, {"agenda_size": 1})
+    talk(client, chat_model, clock, "rewiring the van, the fuse keeps blowing")
+    end_now(chat_model, clock, scheduler, seeded_settings)
+    clock.advance(timedelta(days=1))
+
+    saw = talk(client, chat_model, clock, "fixed the van fuse finally")
+
+    [part_of_life] = build_postgres_repositories(
+        client.engine
+    ).explorations.list_for_user(UUID(user_id))
+    assert (part_of_life.kind, part_of_life.pattern_area) == (
+        ExplorationKind.PART_OF_LIFE,
+        PatternArea.CONFLICT,
+    )
+    assert (
+        "[1] Their own part in moments to do with a disagreement or clash with "
+        "someone.\n  Kind of aim: part of life." in saw
+    )
+    assert "Still to learn: a story about their own part in something real" in saw
+    assert "never jump topics to ask it" in saw
+    reply_plan = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")
+    assert reply_plan["content"] is None
+    assert reply_plan["reply_plan_shape"]["agenda_aims"] == ["part_of_life"]

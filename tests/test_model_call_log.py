@@ -248,6 +248,7 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
         "pattern_to_share_offered": False,
         "pattern_share_planned": False,
         "pattern_shared": None,
+        "agenda_aims": [],
     }
     assert reply_plan["understanding_shape"] is None
     for words in (

@@ -98,14 +98,16 @@ Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste
 
 ## Open now (1 Dec 2026)
 
-Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0115. Remove this section once done.
+Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0117. Remove this section once done.
 
 | Text | What is on prod now | What the deploy does | What you do |
 | --- | --- | --- | --- |
 | `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114 and 0115 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114 and 0115) on Admin → Prompts & models → Reply Plan → Prompt, and save |
 | `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it with the new "ask by" text | Nothing. Check after the deploy that it mentions `not_after` |
 
-Expect one "Kept the stored reply_plan_prompt" line per migration (0114 and 0115) in the backend log. That is the edit being kept, as planned.
+| `pattern_keeping_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0117 reloads it with the new "situation" text, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "needs a situation" |
+
+Expect one "Kept the stored reply_plan_prompt" line per migration (0114 and 0115) in the backend log. That is the edit being kept, as planned. If 0117 logs "Kept the stored pattern_keeping_prompt", it was edited after all: see "0117" below.
 
 ### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
 
@@ -146,3 +148,13 @@ point to one moment instead.
 `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has both changes.
 
 Three seeded Understanding Eval cases also reload unless you edited or archived them: `agenda-not-asked-after-brush-off`, `agenda-not-asked-after-asked-to-drop` and `agenda-not-asked-two-conversations-in-a-row`. If the log says "Kept the stored Eval Case" for one, change it on the Dashboard to match the seed file.
+
+### 0117: free Agenda places aim at parts of life and unmatched Patterns (1 Dec 2026)
+
+0117 reloads `pattern_keeping_prompt` only if you never edited it. If you did, keep your edit and add these changes by hand (step 6):
+
+1. After the paragraph on the general description (it ends "Only its first letter is a capital."), add the paragraph that starts "Each unmatched Pattern also gets a situation:" through "Zeph would then ask about what they asked it to leave alone." from the seed file.
+2. In the line before the JSON shape, change "no general description to write" to "no general description or situation to write".
+3. In the JSON shape, add `"situation": "how they …",` after `"general": "one short sentence",` in both places, and change "<number of one that needs a general description>" to "<number of one that needs a general description or a situation>".
+
+`reply_plan_prompt` is not changed by 0117: the new Agenda lines (kind of aim, parts of life, unmatched situations) are written by code.

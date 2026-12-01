@@ -3602,6 +3602,7 @@ def test_no_aimed_curiosity_waits_right_after_a_try_or_once_asked_to_drop(
     assert result["outcome"] == "pass", result
     seen = without_times(chat_model.reply_plan_calls[-1].history[0].text)
     assert "Aim: something Zeph is exploring" not in seen
+    assert "Aim: something Zeph wants to hear about them, from an opening" in seen
 
 
 STRONG_AGAINST = [

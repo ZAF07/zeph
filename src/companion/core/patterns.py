@@ -55,6 +55,7 @@ logger = logging.getLogger(__name__)
 FEWEST_THREADS_TO_START_A_PATTERN = 2
 MOST_PATTERNS_IN_MIND = 10
 NEEDS_GENERAL_DESCRIPTION = "(needs a general description) "
+NEEDS_SITUATION = "(needs a situation) "
 
 
 @dataclass(frozen=True)
@@ -180,6 +181,48 @@ def describe_days_behind_evidence(
     return "\n\n".join(blocks) or "None."
 
 
+def needs_situation(pattern: Pattern) -> bool:
+    """Say whether an unmatched Pattern still has no situation written.
+
+    Args:
+        pattern: The Pattern.
+
+    Returns:
+        True if it is unmatched and has none.
+    """
+    return pattern.state == PatternState.UNMATCHED and pattern.situation is None
+
+
+def read_situation(value: Any) -> str | None:
+    """Read the situation the keeping model wrote for an unmatched Pattern.
+
+    Args:
+        value: The situation as the model wrote it.
+
+    Returns:
+        It trimmed; None if there is none.
+    """
+    if not isinstance(value, str):
+        return None
+    return value.strip() or None
+
+
+def still_to_write_marks(pattern: Pattern) -> str:
+    """Write what the keeping model still has to write for a Pattern.
+
+    Args:
+        pattern: The Pattern.
+
+    Returns:
+        E.g. "(needs a general description) (needs a situation) "; "" when
+        nothing is missing.
+    """
+    return (
+        f"{NEEDS_GENERAL_DESCRIPTION if needs_general_description(pattern) else ''}"
+        f"{NEEDS_SITUATION if needs_situation(pattern) else ''}"
+    )
+
+
 def describe_pattern_types_looked_for(pattern_types: Sequence[PatternType]) -> str:
     """Write the Pattern Types, so the keeping model leaves them to tagging.
 
@@ -229,13 +272,11 @@ def describe_patterns_to_keep(
     Returns:
         Today's date, the Threads, the Pattern Types, the Patterns, the
         days behind their evidence and the Conversation under the day it
-        started. An unmatched Pattern with no general description yet is
-        marked as needing one.
+        started. An unmatched Pattern with no general description or no
+        situation yet is marked as needing one.
     """
     pattern_lines = "\n".join(
-        f"[{number}] "
-        f"{NEEDS_GENERAL_DESCRIPTION if needs_general_description(pattern) else ''}"
-        f"{describe_pattern(pattern)}"
+        f"[{number}] {still_to_write_marks(pattern)}{describe_pattern(pattern)}"
         for number, pattern in known.items()
     )
     touched_lines = describe_numbered_threads(touched, time_zone)
@@ -350,8 +391,9 @@ def add_new_evidence(
     """Add what the model wrote to an unmatched Pattern already kept.
 
     Only an unmatched Pattern changes, and only by gaining evidence or, if
-    it has none yet, its general description: its state never does, and a
-    general description once kept is never rewritten.
+    it has none yet, its general description or its situation: its state
+    never does, and a general description or situation once kept is never
+    rewritten.
 
     Args:
         entry: The Pattern, as the model wrote it.
@@ -372,12 +414,18 @@ def add_new_evidence(
     general_description = existing.general_description or read_general_description(
         entry.get("general"), user_name
     )
-    if not new_evidence and general_description == existing.general_description:
+    situation = existing.situation or read_situation(entry.get("situation"))
+    if (
+        not new_evidence
+        and general_description == existing.general_description
+        and situation == existing.situation
+    ):
         return existing
     return replace(
         existing,
         evidence=(*existing.evidence, *new_evidence),
         general_description=general_description,
+        situation=situation,
         updated_at=now,
     )
 
@@ -441,6 +489,7 @@ def plan_pattern_changes(
                     general_description=read_general_description(
                         entry.get("general"), user_name
                     ),
+                    situation=read_situation(entry.get("situation")),
                 )
             )
             continue

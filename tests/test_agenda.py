@@ -35,11 +35,15 @@ from companion.core.models import (
     EvidenceKind,
     Exploration,
     ExplorationApproach,
+    ExplorationKind,
     ExplorationNeed,
     ExplorationState,
     ExplorationTry,
     Observation,
     ObservationDirection,
+    Pattern,
+    PatternArea,
+    PatternEvidence,
     PatternState,
     PlatformSettings,
     Relationship,
@@ -241,8 +245,13 @@ def keep(
     numbers: AgendaNumbers = NUMBERS,
     thought_experiments: list[ThoughtExperiment] | None = None,
     directness: Directness = Directness.BALANCED,
+    areas: tuple[PatternArea, ...] = (),
+    unmatched: list[Pattern] | None = None,
 ) -> AgendaChanges:
-    """Keep the Agenda at the end of the Conversation ENDED."""
+    """Keep the Agenda at the end of the Conversation ENDED.
+
+    No part of life is aimed at unless `areas` are given.
+    """
     tried = tried or []
     return plan_agenda(
         AgendaInput(
@@ -259,6 +268,8 @@ def keep(
             time_zone="Asia/Singapore",
             thought_experiments=thought_experiments or [],
             directness=directness,
+            areas=areas,
+            unmatched=unmatched or [],
         ),
         numbers,
     )
@@ -1700,3 +1711,359 @@ def test_new_aimed_curiosities_are_written_in_agenda_rank_order() -> None:
         for curiosity in planned.new_curiosities
         if curiosity.exploration_id is not None
     ] == [BELONG, WORTH]
+
+
+ALL_AREAS = tuple(PatternArea)
+
+
+def test_a_free_place_gets_a_part_of_life_aim_for_the_area_with_fewest_stories() -> (
+    None
+):
+    suspected = pattern(pattern_type=BELONG)
+    observations = [
+        observation(pattern_type=BELONG),
+        observation(pattern_type=BELONG),
+        observation(pattern_type=WORTH),
+        observation(pattern_type="APPR.GIVE.NEEDED"),
+        observation(pattern_type="REL.MOOD.FIX"),
+        observation(pattern_type="REL.MOOD.FIX"),
+    ]
+
+    planned = keep(
+        [suspected],
+        observations,
+        numbers=replace(NUMBERS, size=2),
+        areas=ALL_AREAS,
+    )
+
+    [_, free] = planned.added
+    assert (free.kind, free.pattern_area, free.state) == (
+        ExplorationKind.PART_OF_LIFE,
+        PatternArea.CONTROL,
+        ExplorationState.ACTIVE,
+    )
+    assert (free.pattern_id, free.pattern_type_id) == (None, None)
+    curiosity = next(
+        item for item in planned.new_curiosities if item.exploration_id == free.id
+    )
+    assert curiosity.aim == CuriosityAim.OPENING
+    assert "their own part" in curiosity.question
+    assert "never jump topics" in curiosity.question
+    [attempt] = [item for item in planned.new_tries if item.exploration_id == free.id]
+    assert (attempt.need, attempt.approach) == (
+        ExplorationNeed.PART_OF_LIFE,
+        ExplorationApproach.STORY_FOLLOW_UP,
+    )
+
+
+def unmatched_pattern(
+    situation: str | None = "how they choose when there's an easy way and a hard way",
+    evidence_count: int = 2,
+    updated_at: datetime = NOW - timedelta(days=20),
+) -> Pattern:
+    """An unmatched Pattern of the User's, with its situation written."""
+    return Pattern(
+        id=uuid4(),
+        user_id=USER_ID,
+        pattern="Chooses the hardest version of things",
+        state=PatternState.UNMATCHED,
+        evidence=tuple(
+            PatternEvidence(
+                id=uuid4(),
+                day=TODAY - timedelta(days=30 + number),
+                thread_id=uuid4(),
+                thread_title="Van build",
+                line="Wired the van by hand instead of buying a kit",
+            )
+            for number in range(evidence_count)
+        ),
+        started_at=NOW - timedelta(days=40),
+        updated_at=updated_at,
+        situation=situation,
+    )
+
+
+def free_place(
+    kind: ExplorationKind = ExplorationKind.PART_OF_LIFE,
+    area: PatternArea | None = PatternArea.CONTROL,
+    of: Pattern | None = None,
+    state: ExplorationState = ExplorationState.ACTIVE,
+    rested_at: datetime | None = None,
+) -> Exploration:
+    """A part-of-life Exploration, or an unmatched one when `of` is given."""
+    return Exploration(
+        id=uuid4(),
+        user_id=USER_ID,
+        pattern_id=of.id if of else None,
+        pattern_type_id=None,
+        state=state,
+        created_at=NOW - timedelta(days=20),
+        updated_at=NOW - timedelta(days=20),
+        rested_at=rested_at,
+        kind=ExplorationKind.UNMATCHED if of else kind,
+        pattern_area=None if of else area,
+    )
+
+
+def test_with_every_place_taken_by_patterns_nothing_else_is_aimed_at() -> None:
+    patterns = [pattern(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)]
+
+    planned = keep(
+        patterns,
+        [observation(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)],
+        areas=ALL_AREAS,
+        unmatched=[unmatched_pattern()],
+    )
+
+    assert {item.kind for item in planned.added} == {ExplorationKind.PATTERN}
+    assert len(planned.new_curiosities) == 3
+
+
+def test_free_places_go_to_one_part_of_life_then_unmatched_then_other_parts() -> None:
+    hard_way = unmatched_pattern()
+
+    planned = keep([], [], areas=ALL_AREAS, unmatched=[hard_way])
+
+    assert [(item.kind, item.pattern_area) for item in planned.added] == [
+        (ExplorationKind.PART_OF_LIFE, PatternArea.CONFLICT),
+        (ExplorationKind.PART_OF_LIFE, PatternArea.APPROVAL),
+        (ExplorationKind.UNMATCHED, None),
+    ]
+    exploration_of = {item.id: item for item in planned.added}
+    assert [
+        exploration_of[item.exploration_id].kind
+        for item in planned.new_curiosities
+        if item.exploration_id is not None
+    ] == [
+        ExplorationKind.PART_OF_LIFE,
+        ExplorationKind.UNMATCHED,
+        ExplorationKind.PART_OF_LIFE,
+    ]
+
+
+def test_an_unmatched_aim_asks_about_its_situation_never_the_pattern() -> None:
+    hard_way = unmatched_pattern()
+
+    planned = keep([], [], numbers=replace(NUMBERS, size=1), unmatched=[hard_way])
+
+    [added] = planned.added
+    assert (added.kind, added.pattern_id, added.pattern_type_id) == (
+        ExplorationKind.UNMATCHED,
+        hard_way.id,
+        None,
+    )
+    [curiosity] = planned.new_curiosities
+    assert curiosity.aim == CuriosityAim.OPENING
+    assert "how they choose when there's an easy way and a hard way" in (
+        curiosity.question
+    )
+    assert "hardest" not in curiosity.question + curiosity.why
+    assert "never jump topics" in curiosity.question
+    [attempt] = planned.new_tries
+    assert attempt.need == ExplorationNeed.UNMATCHED_SITUATION
+
+
+def test_an_unmatched_pattern_with_no_situation_yet_takes_no_place() -> None:
+    planned = keep([], [], unmatched=[unmatched_pattern(situation=None)])
+
+    assert planned.added == []
+    assert planned.new_curiosities == []
+
+
+def test_a_free_place_aim_with_no_place_is_not_kept() -> None:
+    planned = keep([], [], numbers=replace(NUMBERS, size=1), areas=ALL_AREAS)
+
+    [kept] = planned.added
+    assert kept.pattern_area == PatternArea.CONFLICT
+
+
+@pytest.mark.parametrize(
+    "kind", [ExplorationKind.PART_OF_LIFE, ExplorationKind.UNMATCHED]
+)
+def test_a_brushed_off_free_place_aim_waits_then_tries_another_angle(
+    kind: ExplorationKind,
+) -> None:
+    hard_way = unmatched_pattern()
+    its = free_place(of=hard_way if kind == ExplorationKind.UNMATCHED else None)
+    need = (
+        ExplorationNeed.UNMATCHED_SITUATION
+        if kind == ExplorationKind.UNMATCHED
+        else ExplorationNeed.PART_OF_LIFE
+    )
+    brushed = asked(
+        its,
+        need=need,
+        days_ago=2,
+        reaction=ThreadReaction.BRUSHED_OFF,
+        outcome=TryOutcome.BRUSHED_OFF,
+    )
+
+    planned = keep(
+        [], [], [its], [brushed], areas=(PatternArea.CONTROL,), unmatched=[hard_way]
+    )
+
+    curiosity = next(
+        item for item in planned.new_curiosities if item.exploration_id == its.id
+    )
+    assert curiosity.not_before == date(2026, 11, 25)
+    [attempt] = [item for item in planned.new_tries if item.exploration_id == its.id]
+    assert attempt.approach == ExplorationApproach.NOTICE_THIS_WEEK
+
+
+@pytest.mark.parametrize(
+    "kind", [ExplorationKind.PART_OF_LIFE, ExplorationKind.UNMATCHED]
+)
+def test_repeated_brush_offs_rest_a_free_place_aim(kind: ExplorationKind) -> None:
+    hard_way = unmatched_pattern()
+    its = free_place(of=hard_way if kind == ExplorationKind.UNMATCHED else None)
+    tried = [
+        asked(
+            its,
+            days_ago=days_ago,
+            reaction=ThreadReaction.BRUSHED_OFF,
+            outcome=TryOutcome.BRUSHED_OFF,
+        )
+        for days_ago in (20, 15, 10, 5)
+    ]
+
+    planned = keep(
+        [], [], [its], tried, areas=(PatternArea.CONTROL,), unmatched=[hard_way]
+    )
+
+    [changed] = [item for item in planned.changed if item.id == its.id]
+    assert changed.state == ExplorationState.RESTING
+    assert not any(item.exploration_id == its.id for item in planned.new_curiosities)
+
+
+def test_a_resting_part_of_life_aim_wakes_only_on_a_new_story_from_that_area() -> None:
+    rested_at = NOW - timedelta(days=3)
+    its = free_place(state=ExplorationState.RESTING, rested_at=rested_at)
+    other_area = observation(pattern_type=BELONG, tagged_at=NOW)
+    from_its_area = observation(pattern_type=PLAN, tagged_at=NOW)
+
+    still = keep([], [other_area], [its], areas=(PatternArea.CONTROL,))
+    woken = keep([], [other_area, from_its_area], [its], areas=(PatternArea.CONTROL,))
+
+    assert not [item for item in still.changed if item.id == its.id]
+    [changed] = [item for item in woken.changed if item.id == its.id]
+    assert changed.state == ExplorationState.ACTIVE
+    assert changed.woke_at == NOW
+
+
+def test_a_resting_unmatched_aim_wakes_when_its_pattern_gains_evidence() -> None:
+    rested_at = NOW - timedelta(days=3)
+    unchanged = unmatched_pattern(updated_at=NOW - timedelta(days=5))
+    gained = replace(unchanged, updated_at=NOW - timedelta(minutes=5))
+    its = free_place(of=unchanged, state=ExplorationState.RESTING, rested_at=rested_at)
+
+    still = keep([], [observation(tagged_at=NOW)], [its], unmatched=[unchanged])
+    woken = keep([], [], [its], unmatched=[gained])
+
+    assert not [item for item in still.changed if item.id == its.id]
+    [changed] = [item for item in woken.changed if item.id == its.id]
+    assert changed.state == ExplorationState.ACTIVE
+
+
+@pytest.mark.parametrize(
+    "kind", [ExplorationKind.PART_OF_LIFE, ExplorationKind.UNMATCHED]
+)
+def test_please_dont_ask_stops_a_free_place_aim_for_good(kind: ExplorationKind) -> None:
+    hard_way = unmatched_pattern()
+    its = free_place(of=hard_way if kind == ExplorationKind.UNMATCHED else None)
+    dropped = asked(
+        its,
+        conversation_id=ENDED,
+        days_ago=0,
+        reaction=ThreadReaction.ASKED_TO_DROP,
+        outcome=None,
+    )
+
+    planned = keep(
+        [], [], [its], [dropped], areas=(PatternArea.CONTROL,), unmatched=[hard_way]
+    )
+
+    [stopped] = [item for item in planned.changed if item.id == its.id]
+    assert stopped.state == ExplorationState.STOPPED
+    assert not any(item.exploration_id == its.id for item in planned.new_curiosities)
+    later = keep(
+        [],
+        [observation(pattern_type=PLAN, tagged_at=NOW)],
+        [stopped],
+        areas=(PatternArea.CONTROL,),
+        unmatched=[replace(hard_way, updated_at=NOW)],
+    )
+    assert not [item for item in later.changed if item.id == its.id]
+    assert not any(item.exploration_id == its.id for item in later.new_curiosities)
+
+
+def test_asked_to_drop_still_only_rests_a_patterns_exploration() -> None:
+    suspected = pattern()
+    its = exploration(suspected)
+    dropped = asked(
+        its,
+        conversation_id=ENDED,
+        days_ago=0,
+        reaction=ThreadReaction.ASKED_TO_DROP,
+        outcome=None,
+    )
+
+    planned = keep([suspected], [observation()], [its], [dropped])
+
+    [changed] = planned.changed
+    assert changed.state == ExplorationState.RESTING
+
+
+def test_a_story_from_the_area_makes_a_part_of_life_try_useful() -> None:
+    its = free_place()
+    tried = asked(
+        its,
+        need=ExplorationNeed.PART_OF_LIFE,
+        conversation_id=ENDED,
+        days_ago=0,
+        outcome=None,
+    )
+
+    useful = keep(
+        [],
+        [observation(pattern_type=PLAN, conversation_id=ENDED)],
+        [its],
+        [tried],
+        areas=ALL_AREAS,
+    )
+    vague = keep(
+        [],
+        [observation(pattern_type=BELONG, conversation_id=ENDED)],
+        [its],
+        [tried],
+        areas=ALL_AREAS,
+    )
+
+    assert [item.outcome for item in useful.judged] == [TryOutcome.USEFUL]
+    assert [item.outcome for item in vague.judged] == [TryOutcome.VAGUE]
+
+
+def test_an_unmatched_try_is_useful_only_when_keeping_adds_evidence_to_it() -> None:
+    hard_way = unmatched_pattern()
+    its = free_place(of=hard_way)
+    curiosity, attempt = asked(
+        its,
+        need=ExplorationNeed.UNMATCHED_SITUATION,
+        conversation_id=ENDED,
+        days_ago=0,
+        outcome=None,
+    )
+    tried = (replace(curiosity, raised_at=NOW - timedelta(hours=1)), attempt)
+
+    gained = keep([], [], [its], [tried], unmatched=[replace(hard_way, updated_at=NOW)])
+    tagged = keep(
+        [],
+        [observation(pattern_type=WORTH, conversation_id=ENDED)],
+        [its],
+        [tried],
+        unmatched=[hard_way],
+    )
+    nothing = keep([], [], [its], [tried], unmatched=[hard_way])
+
+    assert [item.outcome for item in gained.judged] == [TryOutcome.USEFUL]
+    assert [item.outcome for item in tagged.judged] == [TryOutcome.VAGUE]
+    assert [item.outcome for item in nothing.judged] == [TryOutcome.VAGUE]
