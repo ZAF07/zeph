@@ -35,7 +35,6 @@ const apiClient = {
   deletePattern: vi.fn<ApiClient["deletePattern"]>(),
   listKeptQuotes: vi.fn<ApiClient["listKeptQuotes"]>(),
   deleteKeptQuote: vi.fn<ApiClient["deleteKeptQuote"]>(),
-  markPatternNoticingTold: vi.fn<ApiClient["markPatternNoticingTold"]>(),
   listMoveOutcomes: vi.fn<ApiClient["listMoveOutcomes"]>(),
   deleteMoveOutcome: vi.fn<ApiClient["deleteMoveOutcome"]>(),
   getUserPortrait: vi.fn<ApiClient["getUserPortrait"]>(),
@@ -970,58 +969,6 @@ describe("Memories", () => {
     );
 
     expect(apiClient.deleteKeptQuote).toHaveBeenCalledWith("quote-2");
-  });
-
-  it("tells the User what changed until they press Got it", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      show_pattern_noticing_notice: true,
-    });
-    apiClient.markPatternNoticingTold.mockResolvedValue({
-      ...maya,
-      show_pattern_noticing_notice: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    expect(
-      await screen.findByText("Zeph now keeps some of your words."),
-    ).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Got it" }));
-
-    expect(apiClient.markPatternNoticingTold).toHaveBeenCalled();
-    expect(
-      screen.queryByText("Zeph now keeps some of your words."),
-    ).not.toBeInTheDocument();
-  });
-
-  it("keeps the notice and explains when Got it can't be saved", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      show_pattern_noticing_notice: true,
-    });
-    apiClient.markPatternNoticingTold.mockRejectedValue(new Error("down"));
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(await screen.findByRole("button", { name: "Got it" }));
-
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn’t save that. Please try again.",
-    );
-    expect(
-      screen.getByText("Zeph now keeps some of your words."),
-    ).toBeVisible();
-  });
-
-  it("shows no notice once the User has been told", async () => {
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await screen.findByRole("tabpanel");
-
-    expect(
-      screen.queryByText("Zeph now keeps some of your words."),
-    ).not.toBeInTheDocument();
   });
 
   it("shows what helps: each Move Outcome's situation, feeling, result, why and date", async () => {

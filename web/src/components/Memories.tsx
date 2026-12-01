@@ -15,7 +15,6 @@ import { MemoryItemsList } from "@/components/MemoryItemsList";
 import { MemoryOffNotice } from "@/components/MemoryOffNotice";
 import { MoveOutcomesList } from "@/components/MoveOutcomesList";
 import { PageHero } from "@/components/PageHero";
-import { PatternNoticingNotice } from "@/components/PatternNoticingNotice";
 import { PatternsList } from "@/components/PatternsList";
 import { SaveFailedNote } from "@/components/SaveFailedNote";
 import { SharedPhotosList } from "@/components/SharedPhotosList";
@@ -36,8 +35,7 @@ import { useApiClient } from "@/lib/use-api-client";
  * Portrait of the User, the Life Threads it follows, the Patterns it
  * told them about, what helps them (Move Outcomes), the Day Summaries, the
  * Shared Photos and the quotes Zeph keeps as evidence, each deletable, with
- * the User Memory switch and, until they press Got it, the notice saying
- * Zeph now keeps some of their words. One tab shows at a time; the
+ * the User Memory switch. One tab shows at a time; the
  * address's `?tab=` picks it, and choosing a tab updates `?tab=` without
  * loading the page again. Every word is the Memories tab's Copy.
  *
@@ -177,8 +175,6 @@ export function Memories({ copy }: { copy: Copy }) {
       {updatePreferences.isError ? (
         <SaveFailedNote>{memoriesCopy("switch.save_failed")}</SaveFailedNote>
       ) : null}
-
-      {me ? <PatternNoticingNotice me={me} copy={copy} /> : null}
 
       {me ? (
         <MemoryOffNotice

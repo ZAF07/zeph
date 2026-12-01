@@ -13,7 +13,6 @@ At every Conversation end, after the Life Thread step and before scoring (`_tag_
 It runs only when all of these are true:
 
 - User Memory and the Feature **Pattern noticing** work for the User.
-- The User has pressed "Got it" on the notice saying Zeph keeps some of their words (`may_keep_observations`).
 - The User wrote something in their own words in the Conversation.
 - The catalog has at least one Pattern Type.
 

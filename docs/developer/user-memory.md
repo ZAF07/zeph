@@ -42,7 +42,7 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 | 0 | Personal Stickers (not User Memory) | Personal Stickers works, whatever User Memory says |
 | a | Day Summary, Memory Item changes, Shared Photos (one call) | User Memory works |
 | b | Life Threads | User Memory works |
-| b2 | Tag Observations | Also Pattern noticing works and the User pressed "Got it" |
+| b2 | Tag Observations | Also Pattern noticing works |
 | b3, b4 | Settle reactions and Predictions, score Patterns, ready gate | Also Pattern noticing works |
 | c | Unmatched Patterns | User Memory works |
 | c2 | Familiarity | **Always** |

@@ -32,7 +32,7 @@ Relationship, power, setting, stance, audience, stakes and state going in are th
 
 ### Lifecycle
 
-1. **Made.** At Conversation end, the tagging model reads the Conversation and writes Observations. This only happens while User Memory and Pattern noticing are on, and after the User has pressed "Got it" on the notice.
+1. **Made.** At Conversation end, the tagging model reads the Conversation and writes Observations. This only happens while User Memory and Pattern noticing are on.
 2. **Checked.** Code drops any Observation whose quote isn't word for word in the User's texts, or whose Pattern Type, sign or tags aren't valid. It also drops a quote the User deleted before, and any Observation for a Pattern Type they marked "never again" (see below).
 3. **Scored.** Its points count toward its Pattern (see Scoring). Its weight halves every 75 days.
 4. **Kept.** It has no end date. Message Retention deletes the raw message after 30 days, but the Observation keeps its own copy of the quote (ADR 0027). The User sees every kept quote under "Things you said that Zeph kept". Admins see counts only.

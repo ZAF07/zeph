@@ -258,8 +258,6 @@ class User:
             for them; a setting is left out once the User changes it.
         data_deletion_requested_at: When they asked in chat to delete their
             data and are yet to reply with the confirmation word; None if not.
-        pattern_noticing_told_at: When they pressed "Got it" on the notice
-            saying Zeph keeps quotes as evidence; none is kept before.
         familiarity: How well the Companion knows them, as worked out when
             their last Conversation ended.
         contested_gathering_enabled: Whether the Companion may keep noting
@@ -285,7 +283,6 @@ class User:
     settings_changed_in_chat: dict[ChatSetting, datetime] = field(default_factory=dict)
     settings_changed_by_admin: dict[ChatSetting, datetime] = field(default_factory=dict)
     data_deletion_requested_at: datetime | None = None
-    pattern_noticing_told_at: datetime | None = None
     familiarity: Familiarity = Familiarity.NEW
     contested_gathering_enabled: bool = True
 

@@ -39,7 +39,6 @@ describe("the /memories page", () => {
     const keys = Object.keys(memoriesCopy.mock.lastCall?.[0] ?? {});
     expect(keys.length).toBeGreaterThan(0);
     expect(keys).toContain("shared.memory_off.paused_title");
-    expect(keys).toContain("shared.pattern_noticing.got_it");
     const switchSlots = [
       "account.contested_gathering.title",
       "account.contested_gathering.explanation",
@@ -53,7 +52,6 @@ describe("the /memories page", () => {
         (key) =>
           key.startsWith("memories.") ||
           key.startsWith("shared.memory_off.") ||
-          key.startsWith("shared.pattern_noticing.") ||
           switchSlots.includes(key),
       ),
     ).toBe(true);

@@ -49,8 +49,6 @@ export type Directness = "gentle" | "balanced" | "direct";
  * `photo_viewing_available` are false when an Admin has that Feature off for
  * them, so they can't switch it. `personal_stickers_available` says whether
  * Personal Stickers works for them; they have no switch of their own.
- * `show_pattern_noticing_notice` says whether to show the notice that Zeph now
- * keeps quotes as evidence, until they press "Got it".
  * `directness` is how direct they want Zeph to be with its Read.
  * `contested_gathering_enabled` is their own switch for letting Zeph keep
  * noting evidence for a Pattern they disagreed with; it is shown only while
@@ -73,7 +71,6 @@ export type Me = {
   contested_gathering_enabled: boolean;
   pattern_sharing_works: boolean;
   personal_stickers_available: boolean;
-  show_pattern_noticing_notice: boolean;
   onboarding_completed_at: string | null;
   role: UserRole;
   changed_in_chat: Partial<Record<ChatSetting, string>>;
@@ -1600,7 +1597,6 @@ export type PatternType = {
 export type ApiClient = {
   getMe: () => Promise<Me>;
   updatePreferences: (changes: PreferenceChanges) => Promise<Me>;
-  markPatternNoticingTold: () => Promise<Me>;
   completeOnboarding: (answers: OnboardingAnswers) => Promise<Me>;
   deleteMyData: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -1907,8 +1903,6 @@ export function createApiClient(
   return {
     getMe: () => request<Me>("/api/me"),
     updatePreferences: (changes) => request<Me>("/api/me", "PATCH", changes),
-    markPatternNoticingTold: () =>
-      request<Me>("/api/me/pattern-noticing-told", "POST"),
     completeOnboarding: (answers) =>
       request<Me>("/api/onboarding", "PUT", answers),
     deleteMyData: () => request<void>("/api/me/data", "DELETE"),

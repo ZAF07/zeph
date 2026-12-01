@@ -24,7 +24,6 @@ export function userWithRole(role: UserRole): Me {
     contested_gathering_enabled: true,
     pattern_sharing_works: false,
     personal_stickers_available: false,
-    show_pattern_noticing_notice: false,
     onboarding_completed_at: "2026-11-11T09:00:00Z",
     role,
     changed_in_chat: {},
