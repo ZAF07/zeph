@@ -67,3 +67,9 @@ When a User steps away and comes back, Zeph picks up where it left off; a Check-
   - Reply leg: on the copy, times were moved back 10 hours and the owner's time zone set to Europe/London. The first send was "A present-moment pause" with no `aim` (no link). The next one, made due the same way, was "A follow-up": "Did the daylight make the rent maths any less grim, or is it still rattling around your head?", with `learning_aim_reply_plan_id` set.
   - The reply "a bit less grim. the 2 months was at the old rent though so its more like 6 weeks" marked the Check-in replied, with `replied_in_conversation_id` = the new Conversation. Its first Reply Plan was given "The Check-in they are replying to opened with this aim, to pick back up: Learning aim (…)" and not the break line. Its aim added "at the new rent it's closer to six weeks" to learned.
 - **Seen, not in scope:** the model wrote `"aim": true` on one of two sends. If prod shows it seldom does, add `"aim": true` to the prompt's JSON shape (a small seed change plus hand-merge).
+
+## Completion
+
+- Completed: 2026-12-02
+- Commits: `cb98a9d5` "Zeph more intentional issue 03: the learning aim carries over a break and into Check-ins", `10b5d962` "Learning aim carry-over: only the last Reply Plan's aim carries; clearer names after review", `40712937` "Intentional issue 03 done: archive the issue with evidence"; merged to main in `715f803a` "Merge branch 'intentional-03-aim-carries-over': the learning aim carries over a break and into Check-ins (intentional issue 03)"
+- Checks on the final code: `uv run pytest` 2930 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
