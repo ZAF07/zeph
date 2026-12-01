@@ -2009,11 +2009,12 @@ def next_try_for(
 ) -> tuple[list[UUID], tuple[Curiosity, ExplorationTry] | None]:
     """Work out an Exploration's aimed Curiosities to close, and its next one.
 
-    A waiting one is closed when the Exploration isn't active or no longer
-    aims at its top need. A new one is written only for an active
-    Exploration with none waiting, not tried in this Conversation, so it is
-    never worked on two Conversations in a row, and with no Pattern guess
-    about its Pattern Type waiting or raised in this Conversation.
+    A waiting one is closed when the Exploration isn't active, no longer
+    aims at its top need, or a Pattern guess about its Pattern Type is
+    waiting or was raised in this Conversation; then none is written
+    either. A new one is written only for an active Exploration with none
+    waiting, not tried in this Conversation, so it is never worked on two
+    Conversations in a row.
 
     Args:
         exploration: The Exploration, in its new state.
@@ -2052,6 +2053,7 @@ def next_try_for(
         exploration.state != ExplorationState.ACTIVE
         or top is None
         or (exploration.kind == ExplorationKind.PATTERN and pattern_type is None)
+        or held_by_a_pattern_guess(exploration, agenda)
     ):
         return [attempt.curiosity_id for attempt in waiting], None
     askable = {
@@ -2073,11 +2075,7 @@ def next_try_for(
         for curiosity in agenda.aimed
         if curiosity.exploration_id == exploration.id
     )
-    if (
-        len(closed) < len(waiting)
-        or tried_here
-        or held_by_a_pattern_guess(exploration, agenda)
-    ):
+    if len(closed) < len(waiting) or tried_here:
         return closed, None
     approach = next_approach(top, its_tries, asked_at, agenda.directness)
     thought_experiment = (

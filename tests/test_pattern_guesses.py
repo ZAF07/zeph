@@ -31,6 +31,7 @@ from tests.test_agenda import (
     NOW,
     USER_ID,
     WORTH,
+    asked,
     exploration,
     keep,
     observation,
@@ -221,6 +222,25 @@ def test_a_waiting_pattern_guess_holds_back_a_new_question_for_that_exploration(
     assert {curiosity.exploration_id for curiosity in planned.new_curiosities} == {
         explorations[1].id
     }
+
+
+def test_a_new_pattern_guess_closes_the_waiting_agenda_question_for_that_pattern() -> (
+    None
+):
+    belonging = pattern()
+    its = exploration(belonging)
+    waiting, attempt = asked(its, state=CuriosityState.WAITING)
+
+    planned = keep(
+        [belonging],
+        [observation()],
+        [its],
+        [(waiting, attempt)],
+        pattern_guesses=[guess_of(BELONG)],
+    )
+
+    assert planned.closed_curiosity_ids == [waiting.id]
+    assert planned.new_curiosities == []
 
 
 def test_a_pattern_guess_asked_in_this_conversation_holds_back_a_new_question() -> None:
