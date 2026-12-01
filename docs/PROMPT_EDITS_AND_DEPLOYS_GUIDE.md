@@ -96,19 +96,16 @@ Text on Dashboard pages (Admin → Copy) follows the same rule, but with **no lo
 
 Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste. Say: "check my prompt edits before the deploy" or "merge my prompt edit after the deploy".
 
-## Open now (26 Nov 2026)
+## Open now (1 Dec 2026)
 
-Prod is at migration 0078. The next deploy runs 0080 to 0115 in one go. Remove this section once done.
+Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0115. Remove this section once done.
 
-| Text | What the deploy does | What you do |
-| --- | --- | --- |
-| `reply_plan_prompt` (edited on prod) | Wiped by the old migrations. 0109, 0111 and 0114 then find nothing to keep. The new seed text loads whole. | Put your edit back: steps 5 to 7, with "your edit" as the missing side. The copy is taken: `.scratch/pattern-pipeline/prod-prompt-copies/README.md`. The merged file there already has 0114's new Curiosity part (see below). |
-| `reply_settings_instructions`, `pattern_tagging_prompt`, `curiosity_keeping_prompt` (not edited on 25 Nov) | Wiped the same way. The new seed text loads. | Nothing, unless you edited one since. Then take a copy first (step 3). |
-| Copy slot `account.directness.help` | Reloads only if never edited. | If you edited it, add the new words on Admin → Copy. |
+| Text | What is on prod now | What the deploy does | What you do |
+| --- | --- | --- | --- |
+| `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114 and 0115 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114 and 0115) on Admin → Prompts & models → Reply Plan → Prompt, and save |
+| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it with the new "ask by" text | Nothing. Check after the deploy that it mentions `not_after` |
 
-No "Kept the stored" line is expected from this deploy. If one shows, follow the table in step 4.
-
-The `persona`, `persona_outlook`, `response_prompt` and `understanding_prompt` edits are not touched.
+Expect one "Kept the stored reply_plan_prompt" line per migration (0114 and 0115) in the backend log. That is the edit being kept, as planned.
 
 ### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
 
@@ -120,7 +117,7 @@ The `persona`, `persona_outlook`, `response_prompt` and `understanding_prompt` e
   - "ask by default" now lists the only four reasons to skip (upset; leaving; must answer something big; sensitive and the wrong moment) and says "The reply already asks a question" is not a reason. "Pick one, or more when the list allows more" became "Pick what fits the moment; don't stack them".
   - "test the water" no longer says "at most one … in a Conversation" (code already stops it after one).
   - `no_curiosity_why` asks for which of those reasons.
-- **Curiosity keeping prompt**: a `not_after` ("ask by") day for each Curiosity when timing matters, in the text and in the JSON shape. You haven't edited it, so it loads by itself.
+- **Curiosity keeping prompt**: a `not_after` ("ask by") day for each Curiosity when timing matters, in the text and in the JSON shape. Prod's copy is still the plain seed text, so it loads by itself.
 
 `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" is kept there; it may make Zeph skip Curiosities the new rules want asked, so think about whether to keep it.
 

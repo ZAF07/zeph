@@ -19,3 +19,7 @@ The full guide, for this and later deploys, is `docs/PROMPT_EDITS_AND_DEPLOYS_GU
 5. Send Zeph a message and check the reply reads right.
 
 The other edited prompts (`persona`, `persona_outlook`, `response_prompt`, `understanding_prompt`) are not touched by this deploy.
+
+## 1 Dec 2026
+
+Prod is at 0112. Its Reply Plan prompt is the merged file as pasted on 27 Nov (`reply_plan_prompt.prod-2026-12-01.txt`). The merged file now also has 0114's and 0115's changes: paste it after the next deploy. `curiosity_keeping_prompt.prod-2026-12-01.txt` is the plain seed text, so it reloads by itself. See "Open now" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
