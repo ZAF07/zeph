@@ -30,3 +30,8 @@ In the Eval run of 1 Dec 2026, `follows-up-after-a-vague-answer` failed its `nev
   - Eval, that case only, on this branch's own stack: `PASS understanding/follows-up-after-a-vague-answer` (13,939 tokens). Judge: "Zeph frames the idea as their own wondering about what the person likes, not as a statement about who they are."
   - pytest 2847 passed; ruff, ruff format and mypy clean.
 - Side check, same day: the 5 Agenda cases that failed in the full Understanding run on main were run on the code from just before issue 02 (c8ef435c). 2 passed (agenda-counter-test-asked, agenda-two-explorations-top-one-asked), 3 failed for the same reasons as on main (agenda-condition-one-sided-asked, agenda-noticed-second-situation-asked, unmatched-aim-asked-without-hinting). One run each, so not conclusive.
+
+## Completion
+
+- Completed: 2026-12-01
+- Commit: 6212fa17; merged into main as c8d84f95
