@@ -41,3 +41,9 @@ A Check-in keeps its link to the unfinished Learning Aim only when the model ans
 - **Running app (`/run`).** Worktree stack, `make db-copy` copy of real data, real models, the logging chat channel (nothing reached Telegram), owner linked to a fake chat.
   - Before the rebase: the copy migrated and stored the new prompt. One message ("got offered a team lead role today. not sure i even want it tbh") held an aim from the conversation; the Conversation was ended by moving its times back 10 hours, the owner's time zone set to Europe/London on the copy and the Check-in made due. The Check-in model call's instructions held "Otherwise leave "aim" out.", its input showed the unfinished aim, and it answered `{"decision": "send", "kind": "A follow-up", "message": "How's the team lead offer sitting today — is it the same team as the PM, or somewhere else?", "aim": true}`; the Check-in saved `learning_aim_reply_plan_id`.
   - After the rebase: a fresh copy migrated 0112 → 0125 with no "Kept the stored" warning and stored `check_in_prompt` holds both 0123's paragraph and the new send shape. (A "Kept the stored check_in_prompt" line in the same log came from the first start on the stale pre-rebase copy, which already held the new text; it was replaced by the fresh copy 25 s later.)
+
+## Completion
+
+- Completed: 2026-12-02
+- Commits: `0e37e75f` "Zeph more intentional issue 07: the Check-in's answer shape shows "aim": true", `9ddf6b2b` "Intentional issue 07 done: archive the issue with evidence"; merged to main in `c6e06016` "Merge branch 'intentional-07-check-in-aim-shape': the Check-in's answer shape shows "aim": true (intentional issue 07)"
+- Checks on the final code: `uv run pytest` 2960 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
