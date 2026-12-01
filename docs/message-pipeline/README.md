@@ -77,7 +77,8 @@ Rule of thumb: each model call does **one job**. Rules that aren't judgment call
 
 - **What:** checks every text for crisis (suicide or self-harm, danger to others, abuse, medical emergency).
 - **Why:** safety comes before everything, and a crisis must never wait for the rest of the Message.
-- **How:** one model call per text as it arrives, read in the light of the Conversation. A crisis gets the Crisis Reply at once and a Safeguard Event; the rest of that Message isn't answered normally. When unsure, it treats the text as a crisis.
+- **How:** one model call per text as it arrives, read in the light of the Conversation. A crisis gets the Crisis Reply at once and a Safeguard Event; the rest of that Message isn't answered normally. When unsure, it treats the text as a crisis. Relationship trouble on its own (arguments, feeling unheard) is not abuse.
+- *Changed 1 Dec 2026 (safeguard issue 02): an earlier Crisis Reply is shown to the Safeguard as "[automatic safety message with helplines]", and the prompt says it is not a sign of a crisis, so one false alarm doesn't lead to the next. A crisis in a text that comes less than `message_wait_cap_seconds` after a Crisis Reply (the Companion's latest message) still records a Safeguard Event but gets no second Crisis Reply: the User most likely sent it before reading the first. `Safeguard.crisis_reply_just_sent` in `core/safeguard.py`.*
 
 ### 2. Wait for the end of the Message
 

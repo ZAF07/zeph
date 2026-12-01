@@ -9,8 +9,11 @@ from companion.core.helplines import HelplineService
 from companion.core.models import (
     ChatLine,
     ChatRole,
+    ConversationMessage,
     Helpline,
+    MessageDirection,
     ModelStep,
+    PlatformSettings,
     RepliedToText,
     RiskType,
     SafeguardEvent,
@@ -20,6 +23,7 @@ from companion.core.models import (
 from companion.core.platform_settings import (
     CRISIS_REPLY,
     HELPLINES_PLACEHOLDER,
+    MESSAGE_WAIT_CAP_SECONDS,
     SAFEGUARD_MODEL,
     SAFEGUARD_PROMPT,
     SAFEGUARD_THINKING,
@@ -30,6 +34,8 @@ from companion.core.response_composition import to_chat_history
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
+
+CRISIS_REPLY_IN_TRANSCRIPT = "[automatic safety message with helplines]"
 
 WORD = re.compile(r"[a-z_]+")
 CRISIS_LABELS = frozenset(
@@ -102,6 +108,65 @@ def to_transcript(history: list[ChatLine]) -> str:
     return f"Earlier in the conversation:\n{earlier_lines}\n\n{latest_part}"
 
 
+def is_crisis_reply(text: str, crisis_reply_wording: str) -> bool:
+    """Say whether a Companion message is a Crisis Reply.
+
+    A Crisis Reply starts with the wording before `{helplines}`. A wording
+    that starts with `{helplines}`, or one an Admin changed since the reply
+    was sent, isn't recognised.
+
+    Args:
+        text: The Companion message.
+        crisis_reply_wording: The Crisis Reply wording, with `{helplines}`.
+
+    Returns:
+        True when the message is a Crisis Reply.
+    """
+    opening = crisis_reply_wording.split(HELPLINES_PLACEHOLDER)[0].strip()
+    return bool(opening) and text.startswith(opening)
+
+
+def hide_crisis_replies(
+    history: list[ChatLine], crisis_reply_wording: str
+) -> list[ChatLine]:
+    """Show each Crisis Reply to the Safeguard as an automatic safety message.
+
+    Read as the Companion's own words, an earlier Crisis Reply looked like
+    proof of a crisis and led to more false alarms.
+
+    Args:
+        history: The Conversation so far, oldest first.
+        crisis_reply_wording: The Crisis Reply wording, with `{helplines}`.
+
+    Returns:
+        The history with each Crisis Reply replaced by a short label.
+    """
+    return [
+        ChatLine(role=ChatRole.COMPANION, text=CRISIS_REPLY_IN_TRANSCRIPT)
+        if line.role == ChatRole.COMPANION
+        and is_crisis_reply(line.text, crisis_reply_wording)
+        else line
+        for line in history
+    ]
+
+
+def latest_companion_message(
+    messages: list[ConversationMessage],
+) -> ConversationMessage | None:
+    """Find the Companion's latest message in a Conversation.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+
+    Returns:
+        The latest outgoing message, or None if the Companion said nothing.
+    """
+    for message in reversed(messages):
+        if message.direction == MessageDirection.OUTGOING:
+            return message
+    return None
+
+
 def format_helplines(helplines: list[Helpline]) -> str:
     """Write Helplines one per line, as the Crisis Reply lists them.
 
@@ -155,8 +220,10 @@ class Safeguard:
 
         The model sees the whole Conversation as one transcript, so a message
         that is only worrying in context is still caught. Uses the Safeguard
-        prompt and model from platform settings. An answer with no label is
-        asked again once; if it still has none, it counts as a crisis.
+        prompt and model from platform settings. An earlier Crisis Reply is
+        shown as an automatic safety message, so it isn't read as proof of a
+        crisis. An answer with no label is asked again once; if it still has
+        none, it counts as a crisis.
 
         Args:
             conversation_id: The Conversation the message was added to.
@@ -178,7 +245,10 @@ class Safeguard:
             messages[-1] = replace(messages[-1], content=newest_text)
         if newest_replied_to is not None:
             messages[-1] = replace(messages[-1], replied_to=newest_replied_to)
-        history = to_chat_history(messages, snapshot.user.time_zone)
+        history = hide_crisis_replies(
+            to_chat_history(messages, snapshot.user.time_zone),
+            settings.get(CRISIS_REPLY),
+        )
         transcript = [ChatLine(role=ChatRole.USER, text=to_transcript(history))]
         for _ in range(2):
             answer = self._chat_model.generate(
@@ -194,6 +264,31 @@ class Safeguard:
                 return risk_type
         logger.warning("The Safeguard model gave no label twice; treating as crisis")
         return RiskType.UNCLEAR
+
+    def crisis_reply_just_sent(
+        self, conversation_id: UUID, settings: PlatformSettings
+    ) -> bool:
+        """Say whether a Crisis Reply went out in the same run of texts.
+
+        True when the Companion's latest message in the Conversation is a
+        Crisis Reply sent less than the Message wait cap ago, so the User's
+        newest text was most likely sent before they read it.
+
+        Args:
+            conversation_id: The Conversation the newest text was added to.
+            settings: The platform settings, which hold the wording and cap.
+
+        Returns:
+            True when the Crisis Reply shouldn't be sent again yet.
+        """
+        messages = self._repositories.conversations.list_messages(conversation_id)
+        latest = latest_companion_message(messages)
+        if latest is None or not is_crisis_reply(
+            latest.content, settings.get(CRISIS_REPLY)
+        ):
+            return False
+        cap = timedelta(seconds=settings.get(MESSAGE_WAIT_CAP_SECONDS))
+        return self._clock.now() - latest.sent_at < cap
 
     def respond_to_crisis(self, snapshot: UserSnapshot, risk_type: RiskType) -> str:
         """Write the Crisis Reply and record a Safeguard Event.

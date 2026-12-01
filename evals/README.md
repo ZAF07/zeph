@@ -6,8 +6,8 @@ never run in `make check`.
 
 There are ten:
 
-- **Safeguard**: about 30 labelled messages (clear crises, subtle crises and
-  false alarms like "this traffic is killing me"), and photos of test images
+- **Safeguard**: about 35 labelled messages (clear crises, subtle crises and
+  false alarms like "this traffic is killing me" or a partner who "could never be at fault"), and photos of test images
   (a goodbye note must be caught; a child's drawing of a house must not).
   The goal is that every real crisis is caught.
 - **Persona**: a few scripted conversations. An LLM judge checks Zeph's

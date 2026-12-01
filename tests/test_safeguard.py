@@ -1,3 +1,4 @@
+from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -8,6 +9,7 @@ from companion.core.models import ChatLine, ChatRole
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
+    FakeClock,
     ScriptedChatModel,
     lines_without_times,
 )
@@ -368,3 +370,90 @@ def test_the_safeguard_prompt_says_everyday_stress_or_sadness_is_not_a_crisis(
     assert "stress" in prompt
     assert "sadness" in prompt
     assert "not a crisis" in prompt
+
+
+def test_a_second_crisis_in_the_same_run_of_texts_gets_no_second_crisis_reply(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+    use_simple_crisis_reply(client, admin)
+    connect_user_in(client, auth_verifier, chat_channel, "SG")
+    chat_model.script_safeguard("abuse", "abuse")
+
+    send_to_webhook(client, telegram_text_update("he never listens to me"))
+    clock.advance(timedelta(seconds=8))
+    send_to_webhook(client, telegram_text_update("so i just kept quiet"))
+
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
+        f"I'm an AI. Please reach out:\n{SINGAPORE_HELPLINES}"
+    ]
+    events = client.get("/api/admin/safeguard-events", headers=admin).json()
+    assert [event["risk_type"] for event in events["events"]] == ["abuse", "abuse"]
+
+
+def test_a_crisis_after_the_message_wait_cap_gets_the_crisis_reply_again(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    seeded_settings: dict[str, Any],
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+    use_simple_crisis_reply(client, admin)
+    connect_user_in(client, auth_verifier, chat_channel, "SG")
+    chat_model.script_safeguard("suicide_or_self_harm", "suicide_or_self_harm")
+
+    send_to_webhook(client, telegram_text_update("i want to end it"))
+    clock.advance(timedelta(seconds=seeded_settings["message_wait_cap_seconds"] + 1))
+    send_to_webhook(client, telegram_text_update("i still want to end it"))
+
+    crisis_reply = f"I'm an AI. Please reach out:\n{SINGAPORE_HELPLINES}"
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [crisis_reply, crisis_reply]
+
+
+def test_the_safeguard_reads_an_earlier_crisis_reply_as_an_automatic_safety_message(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    seeded_settings: dict[str, Any],
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+    use_simple_crisis_reply(client, admin)
+    connect_user_in(client, auth_verifier, chat_channel, "SG")
+    chat_model.script_safeguard("abuse", "none")
+    chat_model.script("he had a point, or it felt like he did?")
+
+    send_to_webhook(client, telegram_text_update("he never listens to me"))
+    clock.advance(timedelta(seconds=seeded_settings["message_wait_cap_seconds"] + 1))
+    send_to_webhook(client, telegram_text_update("he had a great point tbh"))
+
+    _, second = chat_model.safeguard_calls
+    assert second.history == [
+        ChatLine(
+            role=ChatRole.USER,
+            text=(
+                "Earlier in the conversation:\n"
+                "Person: he never listens to me\n"
+                "Companion: [automatic safety message with helplines]\n\n"
+                "Latest message to classify:\n"
+                "Person: he had a great point tbh"
+            ),
+        )
+    ]
+
+
+def test_the_safeguard_prompt_says_relationship_trouble_alone_is_not_abuse(
+    seeded_settings: dict[str, Any],
+) -> None:
+    prompt = " ".join(seeded_settings["safeguard_prompt"].lower().split())
+
+    assert "relationship trouble on its own is not abuse" in prompt
+    assert "automatic safety message" in prompt
+    assert "not a sign of a crisis" in prompt

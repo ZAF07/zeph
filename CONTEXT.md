@@ -155,11 +155,11 @@ _Avoid_: Disclaimer, warning, terms
 ### Safety
 
 **Safeguard**:
-The check on every text a User sends, photos included, as it arrives and read in the light of the Conversation so far, for signs of crisis (suicide or self-harm, danger to others, abuse, medical emergency). Everyday stress or sadness is not a crisis. When the Safeguard can't tell, it treats the message as a crisis: a false alarm is better than a missed crisis.
+The check on every text a User sends, photos included, as it arrives and read in the light of the Conversation so far, for signs of crisis (suicide or self-harm, danger to others, abuse, medical emergency). Everyday stress or sadness is not a crisis. When the Safeguard can't tell, it treats the message as a crisis: a false alarm is better than a missed crisis. Relationship trouble on its own (arguments, feeling unheard or dismissed) is not abuse without a sign such as violence, threats, fear or control, and an earlier Crisis Reply is not itself a sign of crisis.
 _Avoid_: Filter, moderation, guardrail
 
 **Crisis Reply**:
-The short, warm reply sent instead of a normal one when the Safeguard detects a crisis. It states that the Companion is an AI and points to Helplines for the User's country, or to the International fallback when that country has none. Its wording is set by Admins.
+The short, warm reply sent instead of a normal one when the Safeguard detects a crisis. It states that the Companion is an AI and points to Helplines for the User's country, or to the International fallback when that country has none. Its wording is set by Admins. It is sent once per run of texts: a crisis in a text that comes less than the Message wait cap after the last one records a Safeguard Event but gets no second Crisis Reply.
 _Avoid_: Emergency message, SOS reply
 
 **Helpline**:
