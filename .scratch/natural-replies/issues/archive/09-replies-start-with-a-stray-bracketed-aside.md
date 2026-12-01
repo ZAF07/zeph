@@ -58,4 +58,4 @@ What the models are given, for whoever diagnoses it: the transcripts in the Unde
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <filled in after the commit>
+- Commit: af157c9e (Natural replies issue 09: bracketed tags never start a reply text)
