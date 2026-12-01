@@ -119,7 +119,7 @@ Expect one "Kept the stored reply_plan_prompt" line per migration (0114 and 0115
   - `no_curiosity_why` asks for which of those reasons.
 - **Curiosity keeping prompt**: a `not_after` ("ask by") day for each Curiosity when timing matters, in the text and in the JSON shape. Prod's copy is still the plain seed text, so it loads by itself.
 
-`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" is kept there; it may make Zeph skip Curiosities the new rules want asked, so think about whether to keep it.
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" was replaced there on 1 Dec 2026, at your request, with: don't pull them away mid-story or press past what they want to share; a short answer once or twice isn't a no, so follow up gently; if they change the subject, circle back at an opening.
 
 If prod has already passed 0112 when 0114 deploys, your edit is kept and the log says "Kept the stored reply_plan_prompt". Then add the changes above by hand (steps 5 to 7).
 
