@@ -510,7 +510,7 @@ def describe_message_for_reply_plan(
         f"{describe_told(told)}"
         f"{describe_contested(contested)}"
         f"\n\nThings you've been wondering about them, whose time has come:\n"
-        f"{describe_due_curiosities(due, snapshot.user.time_zone)}"
+        f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_agenda(agenda, snapshot.user.time_zone)}"
@@ -784,8 +784,9 @@ def read_curiosities_to_raise(
             more the Conversation may raise.
 
     Returns:
-        The Curiosities, each once, no more than one reply may ask and no
-        more than the Conversation may still raise; an unknown number is
+        The Curiosities, each once, in the order they were listed, no more
+        than one reply may ask and no more than the Conversation may still
+        raise, so a cut keeps those listed first; an unknown number is
         skipped and an odd "how" reads as weaving it in.
     """
     if not isinstance(value, list):
@@ -793,7 +794,7 @@ def read_curiosities_to_raise(
     by_number: dict[int, NumberedCuriosity] = {
         item.number: item for item in due.offered
     }
-    chosen: dict[UUID, CuriosityToRaise] = {}
+    chosen: dict[int, CuriosityToRaise] = {}
     for entry in value:
         if not isinstance(entry, dict):
             continue
@@ -801,9 +802,9 @@ def read_curiosities_to_raise(
         if number is None:
             continue
         item = by_number.get(number)
-        if item is None or item.curiosity.id in chosen:
+        if item is None or item.number in chosen:
             continue
-        chosen[item.curiosity.id] = CuriosityToRaise(
+        chosen[item.number] = CuriosityToRaise(
             curiosity_id=item.curiosity.id,
             question=item.curiosity.question,
             why=item.curiosity.why,
@@ -814,7 +815,8 @@ def read_curiosities_to_raise(
             guess_kind=item.curiosity.guess_kind,
             outcome=item.curiosity.outcome,
         )
-    return tuple(chosen.values())[: due.left_for_this_reply]
+    in_listed_order = [chosen[number] for number in sorted(chosen)]
+    return tuple(in_listed_order)[: due.left_for_this_reply]
 
 
 def keep_held_back_threads_alone(

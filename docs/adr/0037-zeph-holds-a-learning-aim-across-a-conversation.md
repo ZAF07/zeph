@@ -1,6 +1,6 @@
 # Zeph holds a Learning Aim across a Conversation
 
-Status: accepted (the owner, 1 Dec 2026, zeph-more-intentional grill). Not built yet. Amends ADR-0026 and ADR-0036. Every decision: `.scratch/zeph-more-intentional/grill-decisions.md`.
+Status: accepted (the owner, 1 Dec 2026, zeph-more-intentional grill). Built in part: issue 02 (due Curiosities weighed, 1 Dec 2026). Amends ADR-0026 and ADR-0036. Every decision: `.scratch/zeph-more-intentional/grill-decisions.md`.
 
 Zeph is there to help Users understand themselves, and the conversation is how it comes to understand them: people open up in casual chat more than they realise. In production it learned almost nothing it could use: 4 Observations from about 2,400 messages, and after the Reply Plan prompt was rewritten to ask saved Curiosities, 31 were offered and 2 asked. Each reply was planned fresh, so Zeph held no aim between replies; with seven or eight due Curiosities to choose from and no sense of which mattered, the Reply Plan picked none, most often saying "sensitive and the moment is wrong" on evenings the Understanding did not read as struggling.
 
