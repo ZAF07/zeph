@@ -312,3 +312,33 @@ left off. Never say what you want to learn about them.
 ```
 
 You don't need to add anything about `"aim": true` to the JSON shape: the Check-in's input says it whenever an aim is shown.
+
+### 0124: what a learning aim learns is kept (2 Dec 2026)
+
+0124 changes `curiosity_keeping_prompt` (Zeph more intentional issue 04, ADR-0037), reloaded only if you never edited it. Prod's copy is unedited, so it loads by itself. If you edited it, keep your edit and add these three changes by hand (step 6):
+
+1. In the opening list of what it is given, after "the next Move Zeph had in mind but never made," add "the learning aims Zeph held in this Conversation (each with a number),".
+2. Right before "Answer with JSON only", add:
+
+   ```
+   - The learning aims Zeph held in this Conversation are what it was
+     trying to understand, each as it last stood: where it came from, its
+     status ("learning", "learned" or "set aside", and "brushed off" when
+     they brushed it off), what was learned so far and what is still
+     missing.
+     - An aim from the conversation or a Life Thread that wasn't learned
+       or brushed off: Code writes the Curiosity, with what is still
+       missing as its goal, linked to its Life Thread. Give the aim's
+       number ("learning_aim") with what to ask (a short question in Zeph's
+       voice, toward what is still missing) and why Zeph wonders, and
+       never write another Curiosity for it.
+     - An aim about a Curiosity: judge that Curiosity as above, using what
+       was learned so far and what is still missing. When it isn't fully
+       learned, code makes what is still missing its goal, so the next try
+       asks only what's left. Code closes one the aim learned.
+     - Leave out a learned aim, a brushed-off one and one kept engaging:
+       nothing is written for them.
+   ```
+3. In the JSON shape, after the `{"curiosity": <number>, "close": true},` line, add `{"learning_aim": <number>, "ask": "...", "why": "..."},`.
+
+Without the new prompt the code still works: code writes the Curiosity from an unlearned aim in the aim's own words, closes a Curiosity an aim learned, and narrows a Goal to what is still missing.

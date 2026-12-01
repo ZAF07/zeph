@@ -1,0 +1,178 @@
+"""The Learning Aims Zeph held in a Conversation, each as it last stood (ADR-0037).
+
+Each Reply Plan writes the aim it holds, so one aim runs across several
+Reply Plans. A Reply Plan can only name a Curiosity or Life Thread from the
+lists it was shown, and a Curiosity once asked leaves the due list, so a
+later Reply Plan may hold the same aim without naming it: the pointer is
+carried on from earlier in the run.
+"""
+
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from uuid import UUID
+
+from companion.core.models import LearningAim, LearningAimStatus, ReplyPlan
+
+BRUSHED_OFF = "brushed_off"
+
+
+@dataclass(frozen=True)
+class HeldAim:
+    """A Learning Aim as it last stood in a Conversation.
+
+    Attributes:
+        aim: Its last state, pointing at the Curiosity or Life Thread it came
+            from if any Reply Plan of its run named one.
+        brushed_off: Whether the User brushed it off: it was set aside as
+            brushed off, or the aim after it says it changed because of one.
+    """
+
+    aim: LearningAim
+    brushed_off: bool = False
+
+
+def describe_progress(aim: LearningAim) -> str:
+    """Say how far a Learning Aim got.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        E.g. "Learned so far: about 3 months of savings. Still missing: any
+        debts."; "" when both lists are empty.
+    """
+    parts = []
+    if aim.learned_so_far:
+        parts.append(f"Learned so far: {'; '.join(aim.learned_so_far)}.")
+    if aim.still_missing:
+        parts.append(f"Still missing: {'; '.join(aim.still_missing)}.")
+    return " ".join(parts)
+
+
+def points_elsewhere(earlier: UUID | None, later: UUID | None) -> bool:
+    """Check two pointers name different things.
+
+    Args:
+        earlier: What the earlier aim points at; None for nothing.
+        later: What the later aim points at; None for nothing.
+
+    Returns:
+        True only when both point at something, and not the same thing.
+    """
+    return earlier is not None and later is not None and earlier != later
+
+
+def continues(earlier: LearningAim, later: LearningAim) -> bool:
+    """Check a later Reply Plan's aim is the same aim as the one before it.
+
+    It is when it comes from the same place, points at nothing else, and
+    either didn't change, is being set aside, or keeps the same words.
+
+    Args:
+        earlier: The aim of the Reply Plan before.
+        later: The aim of this Reply Plan.
+
+    Returns:
+        Whether it continues the earlier aim.
+    """
+    return (
+        later.source == earlier.source
+        and not points_elsewhere(earlier.curiosity_id, later.curiosity_id)
+        and not points_elsewhere(earlier.thread_id, later.thread_id)
+        and (
+            not later.changed_because
+            or later.status == LearningAimStatus.SET_ASIDE
+            or later.aim == earlier.aim
+        )
+    )
+
+
+def carry_pointer(earlier: LearningAim, later: LearningAim) -> LearningAim:
+    """Give a continuing aim the Curiosity or Thread its run already named.
+
+    Args:
+        earlier: The aim as it stood before.
+        later: The same aim, as this Reply Plan wrote it.
+
+    Returns:
+        The later aim, pointing where the earlier one did when it names
+        nothing itself.
+    """
+    if later.curiosity_id is None and earlier.curiosity_id is not None:
+        later = replace(
+            later,
+            curiosity_id=earlier.curiosity_id,
+            curiosity_question=earlier.curiosity_question,
+        )
+    if later.thread_id is None and earlier.thread_id is not None:
+        later = replace(
+            later, thread_id=earlier.thread_id, thread_title=earlier.thread_title
+        )
+    return later
+
+
+def same_aim_key(aim: LearningAim) -> tuple[object, ...]:
+    """Tell which aims are the same aim, when Zeph comes back to one.
+
+    Args:
+        aim: The aim.
+
+    Returns:
+        The Curiosity it points at, else the Thread it points at with its
+        words, else where it came from with its words.
+    """
+    if aim.curiosity_id is not None:
+        return ("curiosity", aim.curiosity_id)
+    return (aim.source, aim.thread_id, aim.aim)
+
+
+def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
+    """List the Learning Aims Zeph held in a Conversation, each as it last stood.
+
+    An aim Zeph came back to after another one is listed once, where it
+    last stood.
+
+    Args:
+        reply_plans: The Conversation's Reply Plans, oldest first; the
+            fallback ones and those with no aim are skipped.
+
+    Returns:
+        The aims, in the order they were last held.
+    """
+    held: list[HeldAim] = []
+    for reply_plan in reply_plans:
+        aim = reply_plan.form.learning_aim
+        if reply_plan.is_fallback or aim is None:
+            continue
+        brushed_off_now = aim.changed_because == BRUSHED_OFF
+        previous = held[-1] if held else None
+        if previous is not None and continues(previous.aim, aim):
+            held[-1] = HeldAim(
+                carry_pointer(previous.aim, aim),
+                previous.brushed_off or brushed_off_now,
+            )
+            continue
+        if previous is not None and brushed_off_now:
+            held[-1] = replace(previous, brushed_off=True)
+        held.append(
+            HeldAim(aim, brushed_off_now and aim.status == LearningAimStatus.SET_ASIDE)
+        )
+    last_of_each = {same_aim_key(item.aim): item for item in held}
+    return [item for item in held if last_of_each[same_aim_key(item.aim)] is item]
+
+
+def learned_curiosity_ids(reply_plans: Sequence[ReplyPlan]) -> set[UUID]:
+    """Find the Curiosities a Learning Aim of the Conversation marked learned.
+
+    Args:
+        reply_plans: The Conversation's Reply Plans, oldest first.
+
+    Returns:
+        The IDs of the Curiosities whose aim last stood as learned.
+    """
+    return {
+        item.aim.curiosity_id
+        for item in aims_held_in(reply_plans)
+        if item.aim.curiosity_id is not None
+        and item.aim.status == LearningAimStatus.LEARNED
+    }

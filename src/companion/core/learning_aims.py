@@ -12,6 +12,7 @@ from typing import Any
 from uuid import UUID
 
 from companion.core.curiosities import NumberedCuriosity
+from companion.core.held_learning_aims import BRUSHED_OFF, describe_progress
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
     LearningAim,
@@ -20,8 +21,6 @@ from companion.core.models import (
     ReplyPlan,
 )
 from companion.core.understanding import read_form_text, read_text_list
-
-BRUSHED_OFF = "brushed_off"
 
 SOURCE_WORDS = {
     LearningAimSource.CONVERSATION: "from the conversation",
@@ -150,12 +149,15 @@ def format_learning_aim(aim: LearningAim) -> str:
     """
     status = aim.status.value.replace("_", " ")
     why = f", {aim.changed_because.replace('_', ' ')}" if aim.changed_because else ""
-    parts = [f"Learning aim ({status}{why}, {describe_source(aim)}): {aim.aim}."]
-    if aim.learned_so_far:
-        parts.append(f"Learned so far: {'; '.join(aim.learned_so_far)}.")
-    if aim.still_missing:
-        parts.append(f"Still missing: {'; '.join(aim.still_missing)}.")
-    return " ".join(parts)
+    progress = describe_progress(aim)
+    return " ".join(
+        part
+        for part in (
+            f"Learning aim ({status}{why}, {describe_source(aim)}): {aim.aim}.",
+            progress,
+        )
+        if part
+    )
 
 
 @dataclass(frozen=True)

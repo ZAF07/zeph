@@ -1076,7 +1076,8 @@ def settle_curiosities(
     asks none of those offered keeps the reason. Following up the Curiosity
     asked earlier in the Conversation is held by the same rules, never
     happens under a Need that never asks one, and gives way to asking a new
-    one.
+    one. Under a Need that never asks one, the Learning Aim points at no
+    Curiosity either, so its Conversation's end never treats it as one.
 
     Args:
         form: The form, as read.
@@ -1089,8 +1090,9 @@ def settle_curiosities(
     Returns:
         The form, asking a Curiosity only when one was offered under the
         Need and the reply doesn't hold them back, with why none is asked
-        when the Need asks by default, and following one up only when it
-        may.
+        when the Need asks by default, following one up only when it may,
+        and a Learning Aim pointing at a Curiosity only when the Need may
+        ask one.
     """
     chosen = form.curiosities if due.offered and not held_back_why else ()
     reason = held_back_why or form.curiosity_not_asked_why
@@ -1102,11 +1104,18 @@ def settle_curiosities(
         and not held_back_why
         and not chosen
     )
+    aim = form.learning_aim
+    never_asks = need.curiosities == CuriosityTreatment.NEVER
     return replace(
         form,
         curiosities=chosen,
         curiosity_not_asked_why=why_none_asked(need, due, chosen, reason),
         follow_up_curiosity=follows_up,
+        learning_aim=(
+            replace(aim, curiosity_id=None, curiosity_question="")
+            if aim is not None and never_asks
+            else aim
+        ),
     )
 
 

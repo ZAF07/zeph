@@ -1,6 +1,6 @@
 # 04 — What's learned is kept, and never asked again
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 01
 
