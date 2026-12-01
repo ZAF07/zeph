@@ -65,3 +65,5 @@ What Zeph didn't get to comes back another day; what the User already answered i
 ## Completion
 
 - Completed: 2026-12-02
+- Commits: `1136c8ca` "Zeph more intentional issue 04: what a Learning Aim learns is kept, and never asked again", `122ebf9e` "Learning aim keeping: an unnamed aim in other words never takes the last aim's Curiosity; aims point at no Curiosity under a Need that never asks; clearer names after review", `370036ae` "Learning aim keeping: renumber migration to 0124 after issue 03's 0123; name the keeping step's aim AimAsItLastStood beside issue 03's HeldAim", `c4214d5d` "Intentional issue 04 done: archive the issue with evidence"; merged to main in `94f8e8eb` "Merge branch 'intentional-04-learned-kept': what a Learning Aim learns is kept, and never asked again (intentional issue 04)"
+- Checks on the final code: `uv run pytest` 2956 passed before the last fix (one test moved back, then green); on main after the merge, `ruff check`, `mypy src` clean and the four learning-aim test files 57 passed.
