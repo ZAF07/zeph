@@ -72,4 +72,4 @@ Total for this issue's runs: S$0.1011.
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <to be filled in after merge>
+- Commit: ebe2d6b8 "Zeph digs deeper issue 06: Agenda Eval cases judge the result, not the route"
