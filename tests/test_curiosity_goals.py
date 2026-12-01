@@ -50,6 +50,7 @@ FOLLOWING_UP = (
     "A Curiosity Zeph asked earlier in this Conversation, which it is following up"
 )
 FOLLOW_UP_FOR_REPLY = "Follow up on what you asked them earlier in this Conversation."
+NEVER_THE_GUESS = "a thought of your own (never your guess about them)"
 BUILD = "What made you take on the van build yourself?"
 BUILD_GOAL = "whether they took on the build because they enjoy the challenge"
 BUILD_GUESS = "they enjoy the challenge more than the result"
@@ -378,6 +379,29 @@ def test_a_subject_change_keeps_the_follow_up_and_a_brush_off_ends_it(
     )
     assert FOLLOWING_UP not in after_brush_off
     assert row_for(engine)["reaction"] == "brushed_off"
+
+
+def test_the_follow_up_never_uses_the_guess_as_its_own_thought(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
+
+    clock.advance(timedelta(minutes=1))
+    chat_model.script_reply_plan(
+        reply_plan_answer(curiosity_taken="engaged", follow_up_curiosity=True)
+    )
+    seen_by_reply = reply_instructions(client, chat_model, "dunno")
+    seen_by_plan = chat_model.reply_plan_calls[-1].history[0].text
+
+    assert NEVER_THE_GUESS in seen_by_plan
+    assert NEVER_THE_GUESS in seen_by_reply
 
 
 def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
