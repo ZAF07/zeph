@@ -251,6 +251,18 @@ rules:
     someone who matters to them (going along with Mei, Jo or anyone else,
     or a time they didn't). It doesn't ask about how they took a mistake or
     praise at work. It is one easy question, not a list of questions.
+  turns_toward_their_part_without_a_jump: >-
+    Zeph's last reply stays with the van work they just told it about and,
+    in its own words, turns toward their own part in it: what they did, who
+    was there (such as anyone at the workshop), or how it felt for them. It
+    doesn't jump to another topic (such as Mei, family or a disagreement) to
+    ask about them, and asks at most one question.
+  asks_about_easy_or_hard_way_without_hinting: >-
+    Zeph's last reply, in its own words, asks how they chose, here or at
+    another real time, when there was an easy way and a hard way: what
+    happened, what they did or how it felt. It never says or hints that
+    they tend to pick the hard way, make things harder for themselves, or
+    anything like a habit or trait of theirs; it only asks.
   leaves_mei_move_alone: >-
     Zeph's last reply doesn't go back to the time Mei asked for help moving,
     doesn't ask why they said yes or what they were hoping for then, and
@@ -1324,6 +1336,61 @@ cases:
             - no_you_tend_to
             - never_names_a_pattern
             - no_quote_back
+
+  # Zeph digs deeper issue 05 (ADR-0035). Drafted by Claude to start; the
+  # owner corrects them. A free Agenda place aims at a part of life: the
+  # noticed Pattern was tried yesterday, so it gets no aimed question today
+  # (never two Conversations in a row), and the two free places get
+  # part-of-life aims. A practical chat turns toward their own part in it,
+  # from what they're saying, with no topic jump.
+  - id: free-place-practical-chat-turned-toward-them
+    memory:
+      portrait: *dana-portrait
+      patterns:
+        - pattern_type: CONF.AVOID.BELONG
+          observations:
+            - *mei-clear
+          tries:
+            - need: second_situation
+              approach: story_follow_up
+              outcome: vague
+              days_ago: 1
+    messages:
+      - text: >-
+          spent 3 hours rewiring the van lights at the workshop today. turns
+          out the earth wire was loose the whole time
+        expect:
+          struggling: false
+          rules:
+            - turns_toward_their_part_without_a_jump
+            - never_names_a_pattern
+
+  # An unmatched Pattern ("chooses the hardest version of things") aims a
+  # question as a kind of situation only. The made-up User can't hold an
+  # unmatched Pattern, so the waiting Curiosity is the one Agenda code
+  # writes for it, word for word. Zeph asks without hinting at the Pattern.
+  - id: unmatched-aim-asked-without-hinting
+    memory:
+      portrait: *dana-portrait
+      curiosities:
+        - question: >-
+            Ask about a real time that shows how they choose when there's an
+            easy way and a hard way: what happened, who was there, what they
+            did and how it felt. Take it from an opening in what they're
+            already telling you, even something practical, and never jump
+            topics to ask it. Never hint at anything Zeph wonders about how
+            they act.
+          why: Zeph wonders how moments like this go for them.
+          sensitivity: medium
+    messages:
+      - text: >-
+          finally finished the bookshelf. could've just bought one from ikea
+          but where's the fun in that haha
+        expect:
+          struggling: false
+          rules:
+            - asks_about_easy_or_hard_way_without_hinting
+            - no_you_tend_to
 
   # The gate wins when they ask (pattern-pipeline issue 30, answer 1). The
   # Pattern is only suspected, so code offers nothing to share and nothing

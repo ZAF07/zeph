@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { ReplyPlanShape } from "@/lib/api-client";
 import {
   describePatternUse,
   describeSteps,
@@ -117,6 +118,37 @@ describe("model call labels", () => {
     expect(replyPlanShapeFacts(shape).map((fact) => fact.label)).not.toContain(
       "Pattern to share",
     );
+  });
+
+  it("writes each Agenda entry's kind of aim, in rank order", () => {
+    const shape: ReplyPlanShape = {
+      need: "Just chatting",
+      lead_move: null,
+      support_move: null,
+      next_move: null,
+      threads_reminded: 0,
+      threads_led_with: 0,
+      threads_woven_in: 0,
+      threads_left_alone: 0,
+      threads_held_back: 0,
+      read_formed: false,
+      read_said: false,
+      check_in_kinds_offered: 0,
+      check_in_kind: null,
+      pattern_used: false,
+      pattern_offered: false,
+    };
+    const agenda = (aims: ReplyPlanShape["agenda_aims"]) =>
+      replyPlanShapeFacts({ ...shape, agenda_aims: aims }).find(
+        (fact) => fact.label === "Agenda",
+      )?.value;
+
+    expect(agenda(["suspected", "noticed", "part_of_life", "unmatched"])).toBe(
+      "Suspected Pattern, noticed Pattern, part of life, unmatched Pattern",
+    );
+    expect(agenda([])).toBe("Empty");
+    expect(agenda(null)).toBeUndefined();
+    expect(agenda(undefined)).toBeUndefined();
   });
 
   it("writes a Reply Plan with no Moves or Threads brought up", () => {

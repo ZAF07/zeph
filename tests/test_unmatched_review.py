@@ -273,7 +273,7 @@ def test_a_pattern_whose_description_was_dropped_is_kept_and_asked_about_again(
     )
 
     seen = chat_model.pattern_keeping_calls[-1].history[0].text
-    assert "[1] (needs a general description) (unmatched)" in seen
+    assert "[1] (needs a general description) (needs a situation) (unmatched)" in seen
     [entry] = listed(client, admin)
     assert (entry["description"], entry["user_count"]) == (ABSORBED, 1)
     [pattern] = patterns_of(client.engine, maya_id(client, auth_verifier))

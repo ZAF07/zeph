@@ -31,6 +31,7 @@ from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     AdminCheckInChanges,
+    AimKind,
     ChatSetting,
     CheckInFrequency,
     CheckInKind,
@@ -636,6 +637,7 @@ class ReplyPlanShapeResponse(BaseModel):
     pattern_to_share_offered: bool | None
     pattern_share_planned: bool | None
     pattern_shared: bool | None
+    agenda_aims: list[AimKind] | None
 
 
 class CheckInShapeResponse(BaseModel):
@@ -1179,6 +1181,7 @@ def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeRespons
         pattern_to_share_offered=shape.pattern_to_share_offered,
         pattern_share_planned=shape.pattern_share_planned,
         pattern_shared=shape.pattern_shared,
+        agenda_aims=list(shape.agenda_aims) if shape.agenda_aims is not None else None,
     )
 
 

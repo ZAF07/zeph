@@ -1,6 +1,6 @@
 # 05 — Zeph digs when the Agenda is thin, and unmatched Patterns aim it
 
-Status: ready-for-agent
+Status: in-progress
 Track: B (Agenda)
 Blocked by: 04
 

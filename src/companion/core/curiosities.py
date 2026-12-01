@@ -90,6 +90,10 @@ AIM_WORDS = {
     CuriosityAim.GUESS: "whether a guess is right",
     CuriosityAim.NEXT_MOVE: "where they've got to on help never given",
     CuriosityAim.EXPLORATION: "something Zeph is exploring about them (the Agenda)",
+    CuriosityAim.OPENING: (
+        "something Zeph wants to hear about them, from an opening in what "
+        "they're saying (the Agenda)"
+    ),
     CuriosityAim.STARTER: (
         "how they would choose in a made-up situation, to start getting to "
         "know them (a starter Thought Experiment)"
@@ -211,6 +215,7 @@ def due_curiosities(
     waiting: Sequence[Curiosity],
     snapshot: UserSnapshot,
     due_early_ids: Set[UUID] = frozenset(),
+    for_check_in: bool = False,
 ) -> list[Curiosity]:
     """Keep the waiting Curiosities whose day has come, code-written ones first.
 
@@ -223,11 +228,14 @@ def due_curiosities(
         due_early_ids: The Curiosities that may be asked before their
             "not before" day, since the User is talking about what they
             ask about.
+        for_check_in: Whether a Check-in would ask it, which never asks
+            one asked only from an opening in what they're saying.
 
     Returns:
         Those with no "not before" day, whose day has come or that are
         due early, and whose last day, if any, hasn't passed: the ones
-        code wrote first, then the rest, each in order.
+        code wrote first, those asked from an opening last of them, then
+        the rest, each in order.
     """
     exploring = snapshot.works(Feature.PATTERN_EXPLORING)
     starters = exploring and starters_offered(
@@ -238,6 +246,7 @@ def due_curiosities(
     )
     may_be_asked = {
         CuriosityAim.EXPLORATION: exploring,
+        CuriosityAim.OPENING: exploring and not for_check_in,
         CuriosityAim.STARTER: starters,
         CuriosityAim.PREDICTION: snapshot.works(Feature.PATTERN_SHARING),
     }
@@ -252,7 +261,13 @@ def due_curiosities(
         and (curiosity.not_after is None or snapshot.today <= curiosity.not_after)
         and may_be_asked.get(curiosity.aim, True)
     ]
-    return sorted(due, key=lambda curiosity: curiosity.aim not in AIMS_WRITTEN_BY_CODE)
+    return sorted(
+        due,
+        key=lambda curiosity: (
+            curiosity.aim not in AIMS_WRITTEN_BY_CODE,
+            curiosity.aim == CuriosityAim.OPENING,
+        ),
+    )
 
 
 def how_sure_word(how_sure: HowSure | None) -> str:

@@ -823,13 +823,16 @@ export type UnderstandingShape = {
   past_look_ups: number;
 };
 
+/** The kind of aim of an Agenda entry. */
+export type AimKind = "noticed" | "suspected" | "part_of_life" | "unmatched";
+
 /**
  * The shape of a Reply Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered`,
- * `curiosity_asked`, `pattern_to_share_offered` and `pattern_share_planned`
- * are missing or null on a trace saved before they were recorded.
- * `pattern_shared` is null unless the reply was to share a ready Pattern and
- * the check after it has run.
+ * `curiosity_asked`, `pattern_to_share_offered`, `pattern_share_planned` and
+ * `agenda_aims` are missing or null on a trace saved before they were
+ * recorded. `pattern_shared` is null unless the reply was to share a ready
+ * Pattern and the check after it has run.
  */
 export type ReplyPlanShape = {
   need: string;
@@ -852,6 +855,7 @@ export type ReplyPlanShape = {
   pattern_to_share_offered?: boolean | null;
   pattern_share_planned?: boolean | null;
   pattern_shared?: boolean | null;
+  agenda_aims?: AimKind[] | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */

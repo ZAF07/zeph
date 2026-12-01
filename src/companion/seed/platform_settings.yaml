@@ -1794,17 +1794,34 @@ pattern_keeping_prompt: |-
   particular people, jobs or places, no dates or numbers, no quotes, and
   nothing about what happened. Only its first letter is a capital.
 
+  Each unmatched Pattern also gets a situation: the kind of moment it shows
+  up in, so Zeph can ask about such moments without hinting at what it has
+  noticed. Write one for every Pattern you start, and for every Pattern
+  kept so far that is marked "needs a situation", even when you have no
+  new evidence for it. It describes the moment, never what the person does
+  in it, and starts with "how they" or "what they do when" (e.g. "chooses
+  the hardest version of things" becomes "how they choose when there's an
+  easy way and a hard way"; "everything else goes quiet when something
+  grabs them" becomes "how they act when something has them hooked").
+  Never a claim about the person, and no names. Never start a Pattern
+  about how they react to Zeph or to its questions (such as not wanting to
+  be asked something): Zeph would then ask about what they asked it to
+  leave alone.
+
   Answer with JSON only, in exactly this shape, leaving out Patterns with
-  nothing new and no general description to write:
+  nothing new and no general description or situation to write:
   {
     "patterns": [
       {"pattern": "a sentence or two",
        "general": "one short sentence",
+       "situation": "how they …",
        "evidence": [{"thread": <number>, "day": "YYYY-MM-DD", "line": "..."}]},
       {"pattern": <number>,
        "evidence": [{"thread": <number>, "day": "YYYY-MM-DD", "line": "..."}]},
-      {"pattern": <number of one that needs a general description>,
+      {"pattern": <number of one that needs a general description or a
+                   situation>,
        "general": "one short sentence",
+       "situation": "how they …",
        "evidence": []}
     ]
   }

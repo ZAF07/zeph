@@ -84,7 +84,9 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
+    AGENDA_AIMS,
     AgendaChanges,
+    AimKind,
     Audience,
     BringUpWay,
     CatalogPattern,
@@ -128,6 +130,7 @@ from companion.core.models import (
     ExclusionFlag,
     Exploration,
     ExplorationApproach,
+    ExplorationKind,
     ExplorationNeed,
     ExplorationState,
     ExplorationTry,
@@ -178,6 +181,7 @@ from companion.core.models import (
     ObservationDirection,
     OfferedTool,
     Pattern,
+    PatternArea,
     PatternEvidence,
     PatternMove,
     PatternMoveCause,
@@ -3366,6 +3370,7 @@ def _to_pattern(row: Row[Any], evidence: Sequence[PatternEvidence]) -> Pattern:
         matched_pattern_type_id=row.matched_pattern_type_id,
         general_description=row.general_description,
         unmatched_entry_id=row.unmatched_entry_id,
+        situation=row.situation,
     )
 
 
@@ -3921,6 +3926,7 @@ class PostgresPatternRepository:
                                 "unmatched_entry_id": (
                                     to_save.pattern.unmatched_entry_id
                                 ),
+                                "situation": to_save.pattern.situation,
                                 "embedding": to_save.embedding,
                             }
                             for to_save in added
@@ -3938,6 +3944,7 @@ class PostgresPatternRepository:
                         confirmed_at=bindparam("new_confirmed_at"),
                         general_description=bindparam("new_general_description"),
                         unmatched_entry_id=bindparam("new_unmatched_entry_id"),
+                        situation=bindparam("new_situation"),
                         embedding=func.coalesce(
                             bindparam("new_embedding", type_=patterns.c.embedding.type),
                             patterns.c.embedding,
@@ -3956,6 +3963,7 @@ class PostgresPatternRepository:
                             "new_unmatched_entry_id": (
                                 to_save.pattern.unmatched_entry_id
                             ),
+                            "new_situation": to_save.pattern.situation,
                             "new_embedding": to_save.embedding,
                         }
                         for to_save in changed
@@ -4615,6 +4623,8 @@ def _to_exploration(row: Row[Any]) -> Exploration:
         updated_at=row.updated_at,
         rested_at=row.rested_at,
         woke_at=row.woke_at,
+        kind=ExplorationKind(row.kind),
+        pattern_area=PatternArea(row.pattern_area) if row.pattern_area else None,
     )
 
 
@@ -5273,14 +5283,15 @@ class PostgresCuriosityRepository:
             user_id: The User's ID.
 
         Returns:
-            The Curiosities with the aim of an Exploration's need.
+            The Curiosities with the aim of an Exploration's need, of any
+            kind of aim.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.EXPLORATION,
+                    curiosities.c.aim.in_(AGENDA_AIMS),
                 )
                 .order_by(curiosities.c.position)
             ).all()
@@ -7769,7 +7780,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
     A shape saved before Reply Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities were recorded has none recorded.
+    Curiosities or Agenda aims were recorded has none recorded.
 
     Args:
         values: The stored JSON.
@@ -7798,6 +7809,11 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
         pattern_to_share_offered=values.get("pattern_to_share_offered"),
         pattern_share_planned=values.get("pattern_share_planned"),
         pattern_shared=values.get("pattern_shared"),
+        agenda_aims=(
+            tuple(AimKind(aim) for aim in values["agenda_aims"])
+            if values.get("agenda_aims") is not None
+            else None
+        ),
     )
 
 

@@ -1385,6 +1385,7 @@ def describe_reply_plan_shape(
     check_in_kinds_offered: int = 0,
     curiosities_offered: int = 0,
     pattern_to_share_offered: bool = False,
+    agenda: Sequence[AgendaEntry] = (),
 ) -> ReplyPlanShape:
     """Describe the shape of a Reply Plan for the Model Call Log.
 
@@ -1398,6 +1399,7 @@ def describe_reply_plan_shape(
             Need.
         pattern_to_share_offered: Whether code offered it a ready Pattern
             to share.
+        agenda: The Agenda entries it was given.
 
     Returns:
         The Need, the lead, supporting and next Moves' names, how many Life
@@ -1405,8 +1407,8 @@ def describe_reply_plan_shape(
         whether a Read was formed and said, how many Check-in Kinds were
         offered and which it chose, whether a Pattern was used and
         offered, how many Curiosities were offered and whether one is
-        asked, and whether a ready Pattern was offered and is to be shared;
-        never any words.
+        asked, whether a ready Pattern was offered and is to be shared,
+        and each Agenda entry's kind of aim; never any words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1430,6 +1432,7 @@ def describe_reply_plan_shape(
         curiosity_asked=bool(form.curiosities),
         pattern_to_share_offered=pattern_to_share_offered,
         pattern_share_planned=form.pattern_to_share is not None,
+        agenda_aims=tuple(entry.kind for entry in agenda),
     )
 
 
@@ -1642,6 +1645,7 @@ class ReplyPlanService:
             len(check_in_kinds),
             len(due_under_need.offered),
             pattern_to_share is not None,
+            agenda,
         )
         self._model_call_log.record_reply_plan_shape(snapshot, shape)
         ask_why_note = snapshot.settings.get(REPLY_ASK_WHY_NOTE) if asked_why else ""
