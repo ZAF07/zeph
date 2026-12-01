@@ -1,9 +1,9 @@
 from datetime import date, datetime
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
-from sqlalchemy import inspect, text
+from sqlalchemy import Engine, inspect, text
 
 from companion.adapters.postgres.database import migrate
 from companion.adapters.postgres.repositories import build_postgres_repositories
@@ -23,13 +23,64 @@ from tests.test_patterns_dashboard import (
     CLOSED,
     EARNS_REST,
     HIDDEN,
-    keep_pattern,
     maya_headers,
     patterns_shown,
     threads_by_title,
 )
 
 OLD_ID = UUID("0f6f2c7e-58a4-4d0b-9d0e-6f1f6f0a9f16")
+
+
+def keep_old_pattern(
+    engine: Engine,
+    user_id: str,
+    pattern_text: str,
+    state: PatternState,
+    evidence_lines: list[tuple[date, UUID, str]],
+    confirmed_at: datetime | None = None,
+) -> None:
+    """Save a Pattern with its evidence in SQL, as the database was at 0096.
+
+    Args:
+        engine: The test database.
+        user_id: The User's ID.
+        pattern_text: The Pattern in words.
+        state: Its state.
+        evidence_lines: Each piece of evidence's day, Life Thread and line.
+        confirmed_at: When it was confirmed; None if never.
+    """
+    pattern_id = uuid4()
+    kept_at = datetime(2026, 11, 1, 12, 0)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO patterns (id, user_id, pattern, state, started_at, "
+                "updated_at, confirmed_at) VALUES (:id, :user_id, :pattern, "
+                ":state, :kept_at, :kept_at, :confirmed_at)"
+            ),
+            {
+                "id": pattern_id,
+                "user_id": user_id,
+                "pattern": pattern_text,
+                "state": state.value,
+                "kept_at": kept_at,
+                "confirmed_at": confirmed_at,
+            },
+        )
+        for day, thread_id, line in evidence_lines:
+            connection.execute(
+                text(
+                    "INSERT INTO pattern_evidence (id, pattern_id, life_thread_id, "
+                    "day, line) VALUES (:id, :pattern_id, :thread_id, :day, :line)"
+                ),
+                {
+                    "id": uuid4(),
+                    "pattern_id": pattern_id,
+                    "thread_id": thread_id,
+                    "day": day,
+                    "line": line,
+                },
+            )
 
 
 def test_a_suspected_pattern_kept_before_the_catalog_became_unmatched(
@@ -81,7 +132,7 @@ def test_the_migration_deletes_old_confirmed_and_closed_patterns_only(
 
     downgrade_to(database_url, "0096")
     try:
-        keep_pattern(
+        keep_old_pattern(
             client.engine,
             user_id,
             EARNS_REST,
@@ -89,7 +140,7 @@ def test_the_migration_deletes_old_confirmed_and_closed_patterns_only(
             lines,
             datetime(2026, 11, 12, 20, 0),
         )
-        keep_pattern(client.engine, user_id, CLOSED, PatternState.CLOSED, lines)
+        keep_old_pattern(client.engine, user_id, CLOSED, PatternState.CLOSED, lines)
         with client.engine.begin() as connection:
             connection.execute(
                 text(

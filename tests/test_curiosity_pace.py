@@ -119,3 +119,16 @@ def test_one_engaged_answer_returns_the_spacing_to_normal() -> None:
 
     assert replies_needed(history, NOW, PACE) == 3
     assert may_offer_curiosity(history, THIS_CONVERSATION, 3, NOW, PACE)
+
+
+def test_a_changed_subject_neither_counts_as_a_brush_off_nor_ends_a_run() -> None:
+    newest, older = raised(BRUSHED_OFF), raised(BRUSHED_OFF)
+    changed = raised(ThreadReaction.CHANGED_SUBJECT)
+
+    streak = brush_offs_in_a_row([newest, changed, older, raised(ENGAGED)])
+    only_changes = brush_offs_in_a_row(
+        [changed, raised(ThreadReaction.CHANGED_SUBJECT)]
+    )
+
+    assert streak == [newest, older]
+    assert only_changes == []

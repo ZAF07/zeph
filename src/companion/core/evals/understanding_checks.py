@@ -13,6 +13,7 @@ NEED_WORDS = {
     ExplorationNeed.UNCLEAR: "an unclear story",
     ExplorationNeed.COUNTER_TEST: "a counter-test",
     ExplorationNeed.MISSING_CONDITION: "a missing Condition",
+    ExplorationNeed.SECOND_SITUATION: "a second situation",
 }
 NO_AIMED_CURIOSITY = "brought up no aimed Curiosity"
 

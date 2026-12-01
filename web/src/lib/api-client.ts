@@ -49,8 +49,6 @@ export type Directness = "gentle" | "balanced" | "direct";
  * `photo_viewing_available` are false when an Admin has that Feature off for
  * them, so they can't switch it. `personal_stickers_available` says whether
  * Personal Stickers works for them; they have no switch of their own.
- * `show_pattern_noticing_notice` says whether to show the notice that Zeph now
- * keeps quotes as evidence, until they press "Got it".
  * `directness` is how direct they want Zeph to be with its Read.
  * `contested_gathering_enabled` is their own switch for letting Zeph keep
  * noting evidence for a Pattern they disagreed with; it is shown only while
@@ -73,7 +71,6 @@ export type Me = {
   contested_gathering_enabled: boolean;
   pattern_sharing_works: boolean;
   personal_stickers_available: boolean;
-  show_pattern_noticing_notice: boolean;
   onboarding_completed_at: string | null;
   role: UserRole;
   changed_in_chat: Partial<Record<ChatSetting, string>>;
@@ -826,13 +823,16 @@ export type UnderstandingShape = {
   past_look_ups: number;
 };
 
+/** The kind of aim of an Agenda entry. */
+export type AimKind = "noticed" | "suspected" | "part_of_life" | "unmatched";
+
 /**
  * The shape of a Reply Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered`,
- * `curiosity_asked`, `pattern_to_share_offered` and `pattern_share_planned`
- * are missing or null on a trace saved before they were recorded.
- * `pattern_shared` is null unless the reply was to share a ready Pattern and
- * the check after it has run.
+ * `curiosity_asked`, `pattern_to_share_offered`, `pattern_share_planned` and
+ * `agenda_aims` are missing or null on a trace saved before they were
+ * recorded. `pattern_shared` is null unless the reply was to share a ready
+ * Pattern and the check after it has run.
  */
 export type ReplyPlanShape = {
   need: string;
@@ -855,6 +855,7 @@ export type ReplyPlanShape = {
   pattern_to_share_offered?: boolean | null;
   pattern_share_planned?: boolean | null;
   pattern_shared?: boolean | null;
+  agenda_aims?: AimKind[] | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */
@@ -1600,7 +1601,6 @@ export type PatternType = {
 export type ApiClient = {
   getMe: () => Promise<Me>;
   updatePreferences: (changes: PreferenceChanges) => Promise<Me>;
-  markPatternNoticingTold: () => Promise<Me>;
   completeOnboarding: (answers: OnboardingAnswers) => Promise<Me>;
   deleteMyData: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -1907,8 +1907,6 @@ export function createApiClient(
   return {
     getMe: () => request<Me>("/api/me"),
     updatePreferences: (changes) => request<Me>("/api/me", "PATCH", changes),
-    markPatternNoticingTold: () =>
-      request<Me>("/api/me/pattern-noticing-told", "POST"),
     completeOnboarding: (answers) =>
       request<Me>("/api/onboarding", "PUT", answers),
     deleteMyData: () => request<void>("/api/me/data", "DELETE"),

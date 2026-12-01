@@ -96,16 +96,132 @@ Text on Dashboard pages (Admin → Copy) follows the same rule, but with **no lo
 
 Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste. Say: "check my prompt edits before the deploy" or "merge my prompt edit after the deploy".
 
-## Open now (26 Nov 2026)
+## Open now (1 Dec 2026)
 
-Prod is at migration 0078. The next deploy runs 0080 to 0112 in one go. Remove this section once done.
+Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0119. Remove this section once done.
 
-| Text | What the deploy does | What you do |
-| --- | --- | --- |
-| `reply_plan_prompt` (edited on prod) | Wiped by the old migrations. 0109 and 0111 then find nothing to keep. The new seed text loads whole. | Put your edit back: steps 5 to 7, with "your edit" as the missing side. The copy is taken: `.scratch/pattern-pipeline/prod-prompt-copies/README.md`. |
-| `reply_settings_instructions`, `pattern_tagging_prompt`, `curiosity_keeping_prompt` (not edited on 25 Nov) | Wiped the same way. The new seed text loads. | Nothing, unless you edited one since. Then take a copy first (step 3). |
-| Copy slot `account.directness.help` | Reloads only if never edited. | If you edited it, add the new words on Admin → Copy. |
+| Text | What is on prod now | What the deploy does | What you do |
+| --- | --- | --- | --- |
+| `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114, 0115 and 0118 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114, 0115 and 0118) on Admin → Prompts & models → Reply Plan → Prompt, and save |
+| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it; the seed then loads with 0118's text | Nothing. Check after the deploy that it mentions `not_after`, `"goal"`, `"outcome"` and `"pattern_type"` |
+| `pattern_tagging_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0119 reloads it with the leading-question rule, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "leading question" |
 
-No "Kept the stored" line is expected from this deploy. If one shows, follow the table in step 4.
+| `pattern_keeping_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0117 reloads it with the new "situation" text, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "needs a situation" |
 
-The `persona`, `persona_outlook`, `response_prompt` and `understanding_prompt` edits are not touched.
+Expect one "Kept the stored reply_plan_prompt" line per migration (0114, 0115 and 0118) in the backend log. That is the edit being kept, as planned. If 0117 logs "Kept the stored pattern_keeping_prompt", it was edited after all: see "0117" below.
+
+### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
+
+0114 changes the Curiosity part of `reply_plan_prompt` and adds an "ask by" date to `curiosity_keeping_prompt`. When you merge by hand, keep these from the new seed text:
+
+- **Reply Plan prompt**, under `bring_up`, the Curiosity part:
+  - "No more per reply than the list of them says, and none when the Conversation has none left" is gone. The Reply Plan is no longer told how many it may ask; code still caps it (Most Curiosities per reply).
+  - New paragraph: "The Curiosities listed are things Zeph has been wondering about them. Zeph asks them the way a curious friend does …" through "… in the middle of a story it waits."
+  - "ask by default" now lists the only four reasons to skip (upset; leaving; must answer something big; sensitive and the wrong moment) and says "The reply already asks a question" is not a reason. "Pick one, or more when the list allows more" became "Pick what fits the moment; don't stack them".
+  - "test the water" no longer says "at most one … in a Conversation" (code already stops it after one).
+  - `no_curiosity_why` asks for which of those reasons.
+- **Curiosity keeping prompt**: a `not_after` ("ask by") day for each Curiosity when timing matters, in the text and in the JSON shape. Prod's copy is still the plain seed text, so it loads by itself.
+
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" was replaced there on 1 Dec 2026, at your request, with: don't pull them away mid-story or press past what they want to share; a short answer once or twice isn't a no, so follow up gently; if they change the subject, circle back at an opening.
+
+If prod has already passed 0112 when 0114 deploys, your edit is kept and the log says "Kept the stored reply_plan_prompt". Then add the changes above by hand (steps 5 to 7).
+
+### 0115: noticed Patterns on the Agenda, asking naturally (1 Dec 2026)
+
+0115 reloads `reply_plan_prompt` only if you never edited it. If you did, keep your edit and add these two changes by hand (step 6). If the deploy also runs the old migrations above, your edit was wiped and this text is already in; put your edit back around it instead.
+
+1. In the opening list of what Zeph is given, change "(the Agenda: suspected Patterns," to "(the Agenda: Patterns Zeph has noticed or suspects,".
+2. Right after the paragraph that starts "A Curiosity aimed at the Agenda was written by code to learn one thing" and ends "never offer a mood or state yourself.", add this paragraph, indented the same:
+
+```
+When you ask for another story, or about something the Agenda still
+wants to learn about a moment (who was there, what was riding on it,
+how they were doing going in), ask naturally, the way a curious friend
+would: build on a specific moment they told you and mix in your own
+thought ("Remember last week when your boss gave you those exact
+instructions and you felt brushed aside? I wonder why that one got to
+you…"). Never a run of direct questions one after another: that is an
+interrogation. Never say "you tend to…", "you always…" or anything like
+it about something Zeph has noticed or suspects but hasn't told them:
+point to one moment instead.
+```
+
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has both changes.
+
+Three seeded Understanding Eval cases also reload unless you edited or archived them: `agenda-not-asked-after-brush-off`, `agenda-not-asked-after-asked-to-drop` and `agenda-not-asked-two-conversations-in-a-row`. If the log says "Kept the stored Eval Case" for one, change it on the Dashboard to match the seed file.
+
+### 0117: free Agenda places aim at parts of life and unmatched Patterns (1 Dec 2026)
+
+0117 reloads `pattern_keeping_prompt` only if you never edited it. If you did, keep your edit and add these changes by hand (step 6):
+
+1. After the paragraph on the general description (it ends "Only its first letter is a capital."), add the paragraph that starts "Each unmatched Pattern also gets a situation:" through "Zeph would then ask about what they asked it to leave alone." from the seed file.
+2. In the line before the JSON shape, change "no general description to write" to "no general description or situation to write".
+3. In the JSON shape, add `"situation": "how they …",` after `"general": "one short sentence",` in both places, and change "<number of one that needs a general description>" to "<number of one that needs a general description or a situation>".
+
+`reply_plan_prompt` is not changed by 0117: the new Agenda lines (kind of aim, parts of life, unmatched situations) are written by code.
+
+### 0118: every Curiosity has a goal, and Zeph follows up (1 Dec 2026)
+
+0118 changes the Curiosity part of `reply_plan_prompt` and `curiosity_keeping_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
+
+- **Reply Plan prompt**, under `bring_up`, right after the paragraph that ends "in the middle of a story it waits.", add:
+
+  ```
+  Each Curiosity says what Zeph wants to learn: ask toward that, and
+  keep following up, naturally, building on what they just said, until
+  it's learned, they brush it off, or the moment changes. A short answer
+  once or twice isn't a no: it may just be how they text, so follow up
+  gently and they may open up. If they change the subject, go with them,
+  and circle back when there's an opening: a pause, the chat winding
+  down, or while it stays light. Never say Zeph's guess out loud: ask so
+  that their own words answer it.
+  ```
+
+  (Your merged file already says the short-answer and subject-change part, so there only the first and last sentences are new.)
+- **Reply Plan prompt**, "test the water": after "asked in passing so they can let it go." add "A short or vague answer isn't them letting it go: one light follow-up is fine."
+- **Reply Plan prompt**, `curiosity_taken`: "an earlier reply was meant to ask" becomes "Zeph asked earlier in this Conversation", "how they took it" becomes "how they've taken it so far", and the meanings become: "engaged" (a short answer once or twice counts: it may just be how they text), "changed_subject" (moved on to something else; not a brush-off), "brushed_off" (kept going short after Zeph followed up, or said they'd rather not talk about it), "asked_to_drop" (unchanged). Add "changed_subject" to the JSON shape.
+- **Reply Plan prompt**, new field right after `curiosity_taken`, also in the JSON shape as `"follow_up_curiosity": true | false`:
+
+  ```
+  - follow_up_curiosity: true when this reply follows up that Curiosity:
+    Zeph hasn't learned what it wanted yet and there's room (after a vague
+    or short answer, or circling back at an opening after a change of
+    subject). False once it's learned, they brushed it off, they're upset
+    or leaving, or the moment is wrong. It doesn't count as asking a new
+    Curiosity.
+  ```
+- **Curiosity keeping prompt**: each new Curiosity gets a `"goal"` (what Zeph wants to learn; one without is not saved) and a guess gets a `"guess_kind"` (`fact` or `open`). For each Curiosity brought up in the Conversation: the four reactions above, an `"outcome"` (`learned`, `partly`, `not_learned`) and, with a guess, a `"guess_result"` (`confirmed`, `wrong`, `unclear`). All are in the text and the JSON shape. Prod's copy loads by itself (see "Open now").
+
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has the Reply Plan changes.
+
+### 0119: Pattern guesses, and tagging stays unswayed (1 Dec 2026)
+
+0119 changes `curiosity_keeping_prompt` and `pattern_tagging_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
+
+- **Curiosity keeping prompt**:
+  - In the opening list of what it is given, after "the next Move Zeph had in mind but never made," add "the Pattern Catalog (ways of acting, each with an ID and signs with IDs),".
+  - Under "guess", "There are two kinds" becomes "There are three kinds", and a new kind goes between "fact" and "open":
+
+    ```
+    - "pattern": about how they act or choose, when it fits a Pattern Type
+      in the catalog. Give that Pattern Type's ID ("pattern_type") and the
+      ID of the one sign you expect their answer to show ("sign"), copied
+      from the catalog (e.g. "they go along with Mei to avoid a row, then
+      resent it" fits a Pattern Type about softening disagreement, with a
+      sign about agreeing then resenting it). Only a sign for it, never one
+      against it.
+    ```
+
+    "open" now ends "when it fits no Pattern Type (e.g. …)".
+  - In the JSON shape for a guess: `"guess_kind": "fact" | "pattern" | "open",` and a new line `"pattern_type": "<ID>" | null, "sign": "<ID>" | null,`.
+- **Tagging prompt**: right after the paragraph that ends "never note a Pattern Type that isn't in the catalog.", add:
+
+  ```
+  Zeph sometimes asks a leading question, one that already holds the answer
+  it expects ("do you think you said yes to keep the peace?"). A bare "yes"
+  (or "yeah", "maybe", "I guess so") to a leading question is not evidence:
+  it only agrees with Zeph's words. Only the person's own words that show a
+  sign count, such as a story of what happened or why, told in their words.
+  ```
+
+`reply_plan_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.

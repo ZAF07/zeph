@@ -1,6 +1,6 @@
 # Patterns are tested by code against a Pattern Catalog
 
-Status: accepted, built in part (what is built is listed in `docs/pattern-pipeline/README.md`). Replaces ADR-0020.
+Status: accepted, built in part (what is built is listed in `docs/pattern-pipeline/README.md`). Replaces ADR-0020. Extended by ADR-0035: an unmatched Pattern may aim a question, as a kind of situation only, and is still never scored or shared.
 
 Under ADR-0020 the model wrote Patterns freely, and a User's "yes" to a Read confirmed one. That made Zeph's deepest claims about a person rest on a model's guess and on a reaction people give easily: they accept flattering reads and reject accurate ones that sting. We now test Patterns. Each is of a Pattern Type from a human-written Pattern Catalog; the model only reads what Users say into it, as Observations with an exact quote and tags from fixed lists; code checks the quotes, works out a score, and alone moves a Pattern between seven states (noticed, suspected, ready, shared, confirmed, contested, closed), logging every move. Only a ready Pattern is shared, with the User's own quotes and a Prediction they test in their own life. The flow is in `docs/pattern-pipeline/README.md`.
 

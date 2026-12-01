@@ -84,7 +84,9 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
+    AGENDA_AIMS,
     AgendaChanges,
+    AimKind,
     Audience,
     BringUpWay,
     CatalogPattern,
@@ -115,6 +117,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
@@ -128,6 +131,7 @@ from companion.core.models import (
     ExclusionFlag,
     Exploration,
     ExplorationApproach,
+    ExplorationKind,
     ExplorationNeed,
     ExplorationState,
     ExplorationTry,
@@ -135,6 +139,8 @@ from companion.core.models import (
     FamiliarityCounts,
     Feature,
     FeatureSwitch,
+    GuessKind,
+    GuessResult,
     HeldBack,
     Helpline,
     HelplineDetails,
@@ -178,6 +184,7 @@ from companion.core.models import (
     ObservationDirection,
     OfferedTool,
     Pattern,
+    PatternArea,
     PatternEvidence,
     PatternMove,
     PatternMoveCause,
@@ -333,7 +340,6 @@ def _to_user(row: Row[Any]) -> User:
         settings_changed_in_chat=_to_setting_stamps(row.settings_changed_in_chat),
         settings_changed_by_admin=_to_setting_stamps(row.settings_changed_by_admin),
         data_deletion_requested_at=row.data_deletion_requested_at,
-        pattern_noticing_told_at=row.pattern_noticing_told_at,
         familiarity=Familiarity(row.familiarity),
         contested_gathering_enabled=row.contested_gathering_enabled,
     )
@@ -1100,29 +1106,6 @@ class PostgresUserRepository:
                 delete(users).where(users.c.id == user_id).returning(users.c.id)
             ).scalar_one_or_none()
         return deleted_id is not None
-
-    def mark_pattern_noticing_told(self, user_id: UUID, told_at: datetime) -> User:
-        """Save that a User was told about Pattern noticing, the first time only.
-
-        Args:
-            user_id: The User's ID.
-            told_at: When they pressed "Got it".
-
-        Returns:
-            The saved User.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(users)
-                .where(users.c.id == user_id)
-                .values(
-                    pattern_noticing_told_at=func.coalesce(
-                        users.c.pattern_noticing_told_at, told_at
-                    )
-                )
-                .returning(users)
-            ).one()
-        return _to_user(row)
 
     def familiarity_counts(self, user_id: UUID) -> FamiliarityCounts:
         """Count what the Companion has of a User, for their Familiarity.
@@ -2838,6 +2821,13 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
                 how=BringUpWay(item["how"]),
                 guess=item["guess"],
                 how_sure=HowSure(item["how_sure"]) if item["how_sure"] else None,
+                goal=item.get("goal"),
+                guess_kind=(
+                    GuessKind(item["guess_kind"]) if item.get("guess_kind") else None
+                ),
+                outcome=(
+                    CuriosityOutcome(item["outcome"]) if item.get("outcome") else None
+                ),
             )
             for item in stored["curiosities"]
         ),
@@ -2878,6 +2868,7 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             if stored.get("curiosity_taken")
             else None
         ),
+        follow_up_curiosity=stored.get("follow_up_curiosity", False),
     )
 
 
@@ -3390,6 +3381,7 @@ def _to_pattern(row: Row[Any], evidence: Sequence[PatternEvidence]) -> Pattern:
         matched_pattern_type_id=row.matched_pattern_type_id,
         general_description=row.general_description,
         unmatched_entry_id=row.unmatched_entry_id,
+        situation=row.situation,
     )
 
 
@@ -3945,6 +3937,7 @@ class PostgresPatternRepository:
                                 "unmatched_entry_id": (
                                     to_save.pattern.unmatched_entry_id
                                 ),
+                                "situation": to_save.pattern.situation,
                                 "embedding": to_save.embedding,
                             }
                             for to_save in added
@@ -3962,6 +3955,7 @@ class PostgresPatternRepository:
                         confirmed_at=bindparam("new_confirmed_at"),
                         general_description=bindparam("new_general_description"),
                         unmatched_entry_id=bindparam("new_unmatched_entry_id"),
+                        situation=bindparam("new_situation"),
                         embedding=func.coalesce(
                             bindparam("new_embedding", type_=patterns.c.embedding.type),
                             patterns.c.embedding,
@@ -3980,6 +3974,7 @@ class PostgresPatternRepository:
                             "new_unmatched_entry_id": (
                                 to_save.pattern.unmatched_entry_id
                             ),
+                            "new_situation": to_save.pattern.situation,
                             "new_embedding": to_save.embedding,
                         }
                         for to_save in changed
@@ -4639,6 +4634,8 @@ def _to_exploration(row: Row[Any]) -> Exploration:
         updated_at=row.updated_at,
         rested_at=row.rested_at,
         woke_at=row.woke_at,
+        kind=ExplorationKind(row.kind),
+        pattern_area=PatternArea(row.pattern_area) if row.pattern_area else None,
     )
 
 
@@ -5235,6 +5232,12 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         not_after=row.not_after,
         pattern_id=row.pattern_id,
         prediction_id=row.prediction_id,
+        goal=row.goal,
+        guess_kind=GuessKind(row.guess_kind) if row.guess_kind else None,
+        outcome=CuriosityOutcome(row.outcome) if row.outcome else None,
+        guess_result=GuessResult(row.guess_result) if row.guess_result else None,
+        pattern_type_id=row.pattern_type_id,
+        sign_id=row.sign_id,
     )
 
 
@@ -5297,14 +5300,15 @@ class PostgresCuriosityRepository:
             user_id: The User's ID.
 
         Returns:
-            The Curiosities with the aim of an Exploration's need.
+            The Curiosities with the aim of an Exploration's need, of any
+            kind of aim.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.EXPLORATION,
+                    curiosities.c.aim.in_(AGENDA_AIMS),
                 )
                 .order_by(curiosities.c.position)
             ).all()
@@ -5373,6 +5377,9 @@ class PostgresCuriosityRepository:
     def list_recently_raised(self, user_id: UUID, limit: int) -> list[Curiosity]:
         """List the Curiosities most recently raised with a User, newest first.
 
+        One raised and since closed, or waiting to be asked again, still
+        counts: it was raised.
+
         Args:
             user_id: The User's ID.
             limit: The most to return.
@@ -5385,7 +5392,7 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.state == CuriosityState.RAISED,
+                    curiosities.c.raised_at.is_not(None),
                 )
                 .order_by(curiosities.c.raised_at.desc(), curiosities.c.position)
                 .limit(limit)
@@ -5398,7 +5405,8 @@ class PostgresCuriosityRepository:
         A new one whose Memory Item or Life Thread was deleted meanwhile is
         not added: the sources still there are locked until the step ends,
         so they can't be deleted halfway. An updated one is saved only while
-        it is still waiting, and a reaction only on one that was raised.
+        it is still waiting, and a reaction or a judged outcome only on one
+        that is still raised. Reactions are saved before outcomes.
 
         Args:
             changes: The changes.
@@ -5425,6 +5433,7 @@ class PostgresCuriosityRepository:
                         question=bindparam("new_question"),
                         why=bindparam("new_why"),
                         not_before=bindparam("new_not_before"),
+                        not_after=bindparam("new_not_after"),
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
                     ),
@@ -5434,6 +5443,7 @@ class PostgresCuriosityRepository:
                             "new_question": curiosity.question,
                             "new_why": curiosity.why,
                             "new_not_before": curiosity.not_before,
+                            "new_not_after": curiosity.not_after,
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
                         }
@@ -5451,6 +5461,32 @@ class PostgresCuriosityRepository:
                     [
                         {"curiosity_id": curiosity_id, "new_reaction": reaction}
                         for curiosity_id, reaction in changes.reactions.items()
+                    ],
+                )
+            if changes.judged:
+                connection.execute(
+                    update(curiosities)
+                    .where(
+                        curiosities.c.id == bindparam("curiosity_id"),
+                        curiosities.c.state == CuriosityState.RAISED,
+                    )
+                    .values(
+                        outcome=bindparam("new_outcome"),
+                        guess_result=bindparam("new_guess_result"),
+                        not_before=bindparam("new_not_before"),
+                        not_after=bindparam("new_not_after"),
+                        state=bindparam("new_state"),
+                    ),
+                    [
+                        {
+                            "curiosity_id": curiosity.id,
+                            "new_outcome": curiosity.outcome,
+                            "new_guess_result": curiosity.guess_result,
+                            "new_not_before": curiosity.not_before,
+                            "new_not_after": curiosity.not_after,
+                            "new_state": curiosity.state,
+                        }
+                        for curiosity in changes.judged
                     ],
                 )
 
@@ -5524,6 +5560,9 @@ class PostgresCuriosityRepository:
     ) -> None:
         """Note that waiting Curiosities were just raised.
 
+        How the User took it the time before, if it was raised before, is
+        cleared until they react again.
+
         Args:
             curiosity_ids: The Curiosities' IDs; any no longer waiting is
                 left as it is.
@@ -5544,6 +5583,7 @@ class PostgresCuriosityRepository:
                     state=CuriosityState.RAISED,
                     raised_at=raised_at,
                     raised_conversation_id=conversation_id,
+                    reaction=None,
                 )
             )
 
@@ -7791,7 +7831,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
     A shape saved before Reply Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities were recorded has none recorded.
+    Curiosities or Agenda aims were recorded has none recorded.
 
     Args:
         values: The stored JSON.
@@ -7820,6 +7860,11 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
         pattern_to_share_offered=values.get("pattern_to_share_offered"),
         pattern_share_planned=values.get("pattern_share_planned"),
         pattern_shared=values.get("pattern_shared"),
+        agenda_aims=(
+            tuple(AimKind(aim) for aim in values["agenda_aims"])
+            if values.get("agenda_aims") is not None
+            else None
+        ),
     )
 
 

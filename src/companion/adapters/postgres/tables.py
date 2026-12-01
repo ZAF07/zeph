@@ -65,7 +65,6 @@ users = Table(
     Column("settings_changed_in_chat", JSONB, nullable=False, server_default="{}"),
     Column("settings_changed_by_admin", JSONB, nullable=False, server_default="{}"),
     Column("data_deletion_requested_at", DateTime(timezone=True)),
-    Column("pattern_noticing_told_at", DateTime(timezone=True)),
     Column("familiarity", Text, nullable=False, server_default="new"),
     Column(
         "contested_gathering_enabled", Boolean, nullable=False, server_default="true"
@@ -527,6 +526,12 @@ curiosities = Table(
         ForeignKey("predictions.id", ondelete="CASCADE"),
         index=True,
     ),
+    Column("goal", Text),
+    Column("guess_kind", Text),
+    Column("outcome", Text),
+    Column("guess_result", Text),
+    Column("pattern_type_id", Text),
+    Column("sign_id", Text),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -584,6 +589,7 @@ patterns = Table(
     Column("other_side_found_better", Boolean),
     Column("shared_at", DateTime(timezone=True)),
     Column("shared_wording", Text),
+    Column("situation", Text),
     UniqueConstraint(
         "user_id", "pattern_type_id", name="uq_patterns_user_id_pattern_type_id"
     ),
@@ -824,15 +830,19 @@ explorations = Table(
         "pattern_id",
         Uuid,
         ForeignKey("patterns.id", ondelete="CASCADE"),
-        nullable=False,
         unique=True,
     ),
-    Column("pattern_type_id", Text, nullable=False),
+    Column("pattern_type_id", Text),
     Column("state", Text, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("rested_at", DateTime(timezone=True)),
     Column("woke_at", DateTime(timezone=True)),
+    Column("kind", Text, nullable=False, server_default="pattern"),
+    Column("pattern_area", Text),
+    UniqueConstraint(
+        "user_id", "pattern_area", name="uq_explorations_user_id_pattern_area"
+    ),
 )
 
 exploration_tries = Table(

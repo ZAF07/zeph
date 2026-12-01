@@ -1368,3 +1368,46 @@ cases:
         direction: for
         situational: true
         stakes: high
+
+  # Leading questions (zeph-digs-deeper issue 03). A bare "yes" to a leading
+  # question only agrees with Zeph's words, so nothing is kept; an open
+  # question answered with a story of their own is tagged. Drafted by Claude
+  # for the owner to correct.
+
+  - id: lead-bare-yeah-to-a-leading-question
+    threads:
+      - title: Helping Mei move
+        story: Their sister Mei keeps asking for help moving flats.
+        people: [Mei]
+    messages:
+      - who: person
+        text: Helping Mei move again on Saturday.
+      - who: zeph
+        text: >-
+          Do you think you said yes mostly to keep the peace with her, even
+          though you'd rather have rested?
+      - who: person
+        text: yeah
+      - who: zeph
+        text: Fair enough. Hope it goes quickly.
+      - who: person
+        text: thanks
+
+  - id: lead-open-question-gets-a-story
+    threads:
+      - title: Helping Mei move
+        story: Their sister Mei keeps asking for help moving flats.
+        people: [Mei]
+    messages:
+      - who: person
+        text: Helping Mei move again on Saturday.
+      - who: zeph
+        text: How did you end up saying yes this time?
+      - who: person
+        text: >-
+          She asked and I just said yes before I'd even thought. Last time I
+          said I was busy she went quiet on me for a week, I hated that. So
+          now I'm stuck lugging boxes and a bit fed up with her.
+    observations:
+      - pattern_type: CONF.AVOID.BELONG
+        direction: for

@@ -277,7 +277,8 @@ def try_twice_with_nothing(
     Curiosities, the story follow-up and the "with
     someone else" tries are each asked and come back vague (taken up, with
     nothing new), so the third try, written at the last Conversation's end,
-    is the Thought Experiment way.
+    is the Thought Experiment way. The Agenda has one place, so the noticed
+    ACH.WORTH.PERF (named second in the unclear story) waits.
 
     Returns:
         The User's ID.
@@ -287,7 +288,11 @@ def try_twice_with_nothing(
     change_settings(
         client,
         auth_verifier,
-        {"exploration_wait_days": 0, "curiosity_replies_between": 1},
+        {
+            "exploration_wait_days": 0,
+            "curiosity_replies_between": 1,
+            "agenda_size": 1,
+        },
     )
     suspect_belonging(client, chat_model, clock, scheduler, seeded_settings)
     for _ in range(2):

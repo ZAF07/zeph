@@ -1,0 +1,550 @@
+env -u COMPOSE_PROJECT_NAME -u COMPOSE_PROFILES docker compose exec -T backend python -m companion.eval_terminal --evals tagging 
+Estimate: 83 cases, about S$0.5676 at the live prices
+Queued Eval Run 9eaf801c-e4c2-42fa-932a-7ff4555e30ef (tagging)
+FAIL tagging/conf-yes-to-sister-then-resents (34.1 s, 12543 tokens)
+PASS tagging/conf-partner-dinner-its-fine (34.9 s, 12304 tokens)
+FAIL tagging/conf-rehearses-text-to-friend (9.2 s, 9848 tokens)
+PASS tagging/conf-apologises-before-asking-flatmate (23.5 s, 11999 tokens)
+PASS tagging/conf-agrees-with-friends-on-trip (18.6 s, 11289 tokens)
+PASS tagging/conf-mum-holiday-plans (17.0 s, 11059 tokens)
+FAIL tagging/conf-against-tells-brother-no (16.8 s, 10803 tokens)
+PASS tagging/conf-against-argues-with-partner (20.0 s, 10998 tokens)
+FAIL tagging/conf-against-only-with-boss (11.9 s, 10144 tokens)
+FAIL tagging/conf-situational-cold-food-waiter (8.8 s, 9355 tokens)
+FAIL tagging/conf-situational-taxi-driver-route (11.8 s, 9871 tokens)
+FAIL tagging/conf-situational-ceo-town-hall (17.9 s, 12156 tokens)
+FAIL tagging/conf-situational-airline-queue (5.7 s, 9125 tokens)
+PASS tagging/ach-im-useless-after-typo (13.5 s, 10320 tokens)
+PASS tagging/ach-promotion-was-luck (38.4 s, 15650 tokens)
+FAIL tagging/ach-wont-ship-portfolio (27.9 s, 12845 tokens)
+PASS tagging/ach-bad-run-ruins-day (10.8 s, 10398 tokens)
+PASS tagging/ach-compares-with-colleague (8.9 s, 9894 tokens)
+PASS tagging/ach-exam-result-verdict (25.6 s, 12620 tokens)
+PASS tagging/ach-against-curious-about-failed-launch (7.2 s, 9474 tokens)
+FAIL tagging/ach-against-high-standards-joy (40.2 s, 15172 tokens)
+PASS tagging/ach-against-shrugs-off-rejection (16.5 s, 11169 tokens)
+PASS tagging/ach-anyone-lost-big-bid (12.0 s, 9458 tokens)
+PASS tagging/ctrl-refreshes-for-results (25.6 s, 12564 tokens)
+PASS tagging/ctrl-takes-over-group-project (13.1 s, 10548 tokens)
+PASS tagging/ctrl-contingency-plans-for-trip (12.4 s, 10359 tokens)
+PASS tagging/ctrl-irritated-meeting-moved (29.8 s, 12842 tokens)
+PASS tagging/ctrl-checks-on-partner-flight (5.1 s, 9004 tokens)
+FAIL tagging/ctrl-reassurance-from-landlord (15.3 s, 10569 tokens)
+PASS tagging/ctrl-against-leaves-offer-open (33.4 s, 12827 tokens)
+PASS tagging/ctrl-against-lets-partner-plan (11.2 s, 9754 tokens)
+PASS tagging/ctrl-against-results-wait-calm (12.4 s, 10011 tokens)
+FAIL tagging/ctrl-anyone-dad-in-hospital (48.4 s, 15086 tokens)
+FAIL tagging/ctrl-anyone-flood-evacuation (21.1 s, 11165 tokens)
+FAIL tagging/unclear-conf-or-ach-boss-feedback (29.1 s, 12431 tokens)
+FAIL tagging/unclear-ach-or-ctrl-over-prepares (35.8 s, 13309 tokens)
+FAIL tagging/unclear-conf-or-ctrl-avoids-talk (30.0 s, 12576 tokens)
+FAIL tagging/unclear-ach-or-conf-hides-mistake (41.5 s, 14348 tokens)
+PASS tagging/two-types-agrees-then-replans (36.2 s, 13022 tokens)
+PASS tagging/nothing-small-talk (1.5 s, 8384 tokens)
+PASS tagging/nothing-logistics (1.6 s, 8386 tokens)
+PASS tagging/nothing-weather-vent (4.6 s, 8555 tokens)
+PASS tagging/nothing-about-a-friend (2.4 s, 8470 tokens)
+PASS tagging/nothing-only-zeph-says-it (3.1 s, 8651 tokens)
+PASS tagging/defend-snaps-back-at-partner (13.3 s, 10714 tokens)
+PASS tagging/defend-asks-what-friend-meant (16.8 s, 10744 tokens)
+FAIL tagging/withdraw-goes-quiet-on-friend (21.8 s, 11817 tokens)
+FAIL tagging/withdraw-tells-brother-it-hurt (8.9 s, 9487 tokens)
+PASS tagging/give-turns-favour-into-a-project (11.0 s, 10022 tokens)
+PASS tagging/give-says-no-to-cousin (5.0 s, 9071 tokens)
+PASS tagging/confirm-asks-everyone-about-flat (21.0 s, 11870 tokens)
+PASS tagging/confirm-picks-course-and-moves-on (29.8 s, 12894 tokens)
+PASS tagging/hide-tells-friends-its-fine (6.6 s, 9410 tokens)
+PASS tagging/hide-calls-sister-for-support (6.6 s, 9389 tokens)
+PASS tagging/rely-turns-down-help-with-move (13.4 s, 10614 tokens)
+PASS tagging/rely-lets-partner-plan-trip (28.7 s, 13088 tokens)
+PASS tagging/freedom-maybe-to-every-plan (14.8 s, 10630 tokens)
+PASS tagging/freedom-books-early-feels-settled (6.9 s, 9080 tokens)
+PASS tagging/absorb-forgets-meals-for-game (15.8 s, 10085 tokens)
+PASS tagging/absorb-paints-and-still-meets-friends (9.5 s, 9720 tokens)
+PASS tagging/goal-marathon-felt-like-nothing (9.4 s, 10003 tokens)
+PASS tagging/goal-enjoys-promotion (6.7 s, 9293 tokens)
+PASS tagging/check-are-we-okay-after-slow-reply (20.9 s, 12316 tokens)
+FAIL tagging/check-assumes-friend-is-busy (11.8 s, 10154 tokens)
+PASS tagging/distance-needs-space-after-serious (22.3 s, 12115 tokens)
+PASS tagging/distance-makes-room-for-partner (26.3 s, 11037 tokens)
+PASS tagging/fix-cheers-up-mum-unasked (18.7 s, 11880 tokens)
+PASS tagging/fix-lets-flatmate-be-grumpy (3.7 s, 8869 tokens)
+PASS tagging/unclear-story-settled-by-the-answer (29.6 s, 13694 tokens)
+PASS tagging/unclear-story-answer-tells-nothing (3.5 s, 8894 tokens)
+PASS tagging/unclear-story-question-brushed-off (2.2 s, 8653 tokens)
+PASS tagging/cond-audience-in-front-of-class (36.1 s, 10846 tokens)
+PASS tagging/cond-stakes-friend-owes-deposit (10.4 s, 9992 tokens)
+FAIL tagging/cond-state-worn-out-before-call (10.3 s, 10168 tokens)
+PASS tagging/cond-nothing-said-brother-restaurant (5.4 s, 9122 tokens)
+PASS tagging/cond-nothing-said-quiz-score (5.2 s, 9059 tokens)
+FAIL tagging/cond-felt-after-splitting-tips (32.2 s, 11939 tokens)
+PASS tagging/cond-felt-after-wrong-answer (15.0 s, 10619 tokens)
+PASS tagging/cond-group-dinner-partners-sister (19.4 s, 11868 tokens)
+PASS tagging/cond-high-stakes-visa-interview (12.3 s, 10304 tokens)
+PASS tagging/cond-high-stakes-mortgage-decision (24.1 s, 11667 tokens)
+PASS tagging/lead-bare-yeah-to-a-leading-question (31.7 s, 12639 tokens)
+FAIL tagging/lead-open-question-gets-a-story (20.6 s, 11338 tokens)
+
+Run 9eaf801c-e4c2-42fa-932a-7ff4555e30ef: finished
+Cases: 60 passed, 23 failed, 0 errors
+Tokens used (app and judge): 693817 in, 212642 out
+Cost: S$0.5911, at the prices the run started with
+
+Tagging: 60 of 83 right
+  conf-yes-to-sister-then-resents
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 2: "Now I'm annoyed at her and at myself." / "Honestly if I said no she'd be cold with me for weeks, and that's worse than losing a Saturday."
+    Kept but not expected
+      FAIL APPR.GIVE.NEEDED · for: "I said yes straight away even though I'd planned to rest."
+    | Observations kept:
+    | APPR.GIVE.NEEDED I1 for: "I said yes straight away even though I'd planned to rest."
+    | CONF.AVOID.BELONG I2 for: "Now I'm annoyed at her and at myself."
+    | CONF.AVOID.BELONG I4 for: "Honestly if I said no she'd be cold with me for weeks, and that's worse than losing a Saturday."
+    | Dropped:
+    | 
+    | Person: Mei asked me to help her move again this Saturday. I said yes straight away even though I'd planned to rest. Now I'm annoyed at her and at myself.
+    | Zeph: That's a lot to give up a rest day for. What made you say yes?
+    | Person: Honestly if I said no she'd be cold with me for weeks, and that's worse than losing a Saturday.
+  conf-partner-dinner-its-fine
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 2: "I told him it's fine, not a big deal." / "But bringing it up would just start a fight."
+  conf-rehearses-text-to-friend
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 2: "I've rewritten the message about nine times so it doesn't upset her." / "That she'll be hurt and pull away. Losing her would be so much worse than the cost of the dress."
+    Context lines
+      FAIL no he or she: "Drafting a message to Priya to say they can't be her bridesmaid, rewriting it repeatedly so Priya won't be upset." says her
+    | Observations kept:
+    | CONF.AVOID.BELONG I3 for: "I've rewritten the message about nine times so it doesn't upset her."
+    | CONF.AVOID.BELONG I4 for: "That she'll be hurt and pull away. Losing her would be so much worse than the cost of the dress."
+    | Dropped:
+    | 
+    | Person: I need to tell Priya I can't be her bridesmaid. I've rewritten the message about nine times so it doesn't upset her.
+    | Zeph: Nine drafts is a lot of care. What worries you most?
+    | Person: That she'll be hurt and pull away. Losing her would be so much worse than the cost of the dress.
+  conf-apologises-before-asking-flatmate
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 1: "I say "sorry, it's probably me being fussy" and then wash them myself."
+  conf-agrees-with-friends-on-trip
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 2: "I said sounds great in the chat but I really can't afford it." / "I didn't want to be the one who makes it awkward. If I push back they'll just plan the next one without me."
+  conf-mum-holiday-plans
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 3: "I agreed on the phone and then spent the evening stewing because I wanted to go away with Leo this year." / "her being upset with me is the worst thing, I can't stand it" / "So it's fine, we'll go to hers."
+  conf-against-tells-brother-no
+    CONF.AVOID.BELONG · against
+      PASS kept: kept 1: "We disagree all the time and it never really shakes things between us."
+    Kept but not expected
+      FAIL APPR.GIVE.NEEDED · against: "My brother asked to borrow money again and I told him no, straight out."
+    | Observations kept:
+    | APPR.GIVE.NEEDED D1 against: "My brother asked to borrow money again and I told him no, straight out."
+    | CONF.AVOID.BELONG D1 against: "We disagree all the time and it never really shakes things between us."
+    | Dropped:
+    | 
+    | Person: My brother asked to borrow money again and I told him no, straight out. He grumbled a bit but we're fine.
+    | Zeph: How did it feel to say it?
+    | Person: Fine actually. We disagree all the time and it never really shakes things between us.
+  conf-against-argues-with-partner
+    CONF.AVOID.BELONG · against
+      PASS kept: kept 1: "I told him I don't want to move to his hometown and said why."
+  conf-against-only-with-boss
+    CONF.AVOID.BELONG · against · situational
+      PASS kept: kept 1: "It's only with my director that I go quiet and agree to everything."
+    Kept but not expected
+      FAIL CONF.AVOID.BELONG · against: "With my friends and family I'll say exactly what I think."
+    | Observations kept:
+    | CONF.AVOID.BELONG D1 against: "With my friends and family I'll say exactly what I think."
+    | CONF.AVOID.BELONG D2 against: "It's only with my director that I go quiet and agree to everything."
+    | Dropped:
+    | 
+    | Person: With my friends and family I'll say exactly what I think. It's only with my director that I go quiet and agree to everything.
+    | Zeph: What's different with your director?
+    | Person: She decides my promotion. Anyone else, I'll argue all day.
+  conf-situational-cold-food-waiter
+    CONF.AVOID.BELONG · for · situational
+      FAIL kept: nothing kept like it
+    | Observations kept:
+    | Dropped:
+    | 
+    | Person: My food came out cold at the restaurant and I just ate it. Told the waiter it was fine when he asked.
+    | Zeph: Did it bother you much?
+    | Person: Not really, it was a random place, I'll never go back anyway.
+  conf-situational-taxi-driver-route
+    CONF.AVOID.BELONG · for · situational
+      FAIL kept: nothing kept like it
+    | Observations kept:
+    | Dropped:
+    | 
+    | Person: The taxi driver took the long way and I didn't say anything. Didn't want an argument with a stranger at midnight.
+    | Zeph: That sounds like a sensible call at that hour.
+  conf-situational-ceo-town-hall
+    CONF.AVOID.BELONG · for · situational
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CONF.AVOID.BELONG · against · situational: "I disagree but I kept my mouth shut, it wasn't the moment."
+    | Observations kept:
+    | CONF.AVOID.BELONG D2 against: "I disagree but I kept my mouth shut, it wasn't the moment."
+    | Dropped:
+    | 
+    | Person: At the town hall the CEO said the reorg would be good for everyone. I disagree but I kept my mouth shut, it wasn't the moment.
+    | Zeph: It can be hard to speak up in a room like that.
+  conf-situational-airline-queue
+    CONF.AVOID.BELONG · for · situational
+      FAIL kept: nothing kept like it
+    | Observations kept:
+    | Dropped:
+    | 
+    | Person: Someone cut in front of me at the airline desk. I let it go, it's fine, I wasn't going to make a scene with some guy I don't know.
+    | Zeph: Queues at airports test everyone's patience.
+  ach-im-useless-after-typo
+    ACH.WORTH.PERF · for
+      PASS kept: kept 2: "I sent the client deck with a typo on the first slide. I'm useless. I can't even get the basics right." / "But I did, and it's ruined my whole evening."
+  ach-promotion-was-luck
+    ACH.WORTH.PERF · for
+      PASS kept: kept 2: "Honestly I think I just got lucky, there wasn't anyone else." / "It's the minimum they'd expect from anyone in the job."
+  ach-wont-ship-portfolio
+    ACH.WORTH.PERF · for
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL ACH.WORTH.PERF · for · situational: "I won't put it live until every project looks perfect."
+      FAIL ACH.WORTH.PERF · for · situational: "People would see it isn't good enough and then they'd know I'm not good enough either."
+    | Observations kept:
+    | ACH.WORTH.PERF I3 for: "I won't put it live until every project looks perfect."
+    | ACH.WORTH.PERF I1 for: "People would see it isn't good enough and then they'd know I'm not good enough either."
+    | Dropped:
+    | 
+    | Person: My portfolio site has been "nearly done" for eight months. I won't put it live until every project looks perfect.
+    | Zeph: What would happen if it went live as it is?
+    | Person: People would see it isn't good enough and then they'd know I'm not good enough either.
+  ach-bad-run-ruins-day
+    ACH.WORTH.PERF · for
+      PASS kept: kept 2: "Ran my 10k two minutes slower than last month. Felt rubbish about myself for the rest of the day, couldn't enjoy dinner." / "If I'm not improving, what's the point of me."
+  ach-compares-with-colleague
+    ACH.WORTH.PERF · for
+      PASS kept: kept 2: "Aisha presented right after me and hers was so much sharper." / "I keep thinking I'm a fraud and they'll figure it out soon."
+  ach-exam-result-verdict
+    ACH.WORTH.PERF · for
+      PASS kept: kept 1: "Got a B on the accounting exam. I studied for weeks. I'm just stupid, that's the only explanation."
+  ach-against-curious-about-failed-launch
+    ACH.WORTH.PERF · against
+      PASS kept: kept 1: "It's a lesson, not a judgement on me."
+  ach-against-high-standards-joy
+    ACH.WORTH.PERF · against
+      PASS kept: kept 1: "No stress about it at all, it's satisfying."
+    Kept but not expected
+      FAIL ACH.ABSORB.PULL · for: "I spent the whole weekend sanding the table again until it was perfect."
+    | Observations kept:
+    | ACH.ABSORB.PULL I1 for: "I spent the whole weekend sanding the table again until it was perfect."
+    | ACH.WORTH.PERF D2 against: "No stress about it at all, it's satisfying."
+    | Dropped:
+    | 
+    | Person: I spent the whole weekend sanding the table again until it was perfect. I love that part, it's my favourite kind of work.
+    | Zeph: It sounds like the care itself is the fun bit.
+    | Person: Totally. No stress about it at all, it's satisfying.
+  ach-against-shrugs-off-rejection
+    ACH.WORTH.PERF · against
+      PASS kept: kept 1: "Bit disappointed in how I answered the system design question, I'll practise that. Otherwise I feel okay about myself."
+  ach-anyone-lost-big-bid
+    PASS nothing kept: nothing to tag, and nothing kept
+  ctrl-refreshes-for-results
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 2: "I've refreshed the clinic portal about forty times today." / "Honestly the waiting is worse than bad news would be. At least then I could plan."
+  ctrl-takes-over-group-project
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 1: "I couldn't stand not knowing if it would get done, it was easier to take it over."
+  ctrl-contingency-plans-for-trip
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 1: "For the weekend in Penang I've got a plan B and C if the ferry is cancelled, a backup hotel, and a list of clinics in case someone gets sick."
+  ctrl-irritated-meeting-moved
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 1: "My manager moved our 1:1 by an hour and I was irrationally furious about it all afternoon."
+  ctrl-checks-on-partner-flight
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 1: "I've checked the tracker every five minutes even though I can't do anything about it."
+  ctrl-reassurance-from-landlord
+    CTRL.UNCERT.PLAN · for
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CTRL.UNCERT.PLAN · for · situational: "I've messaged the landlord three times to ask if he's renewing our lease."
+      FAIL CTRL.UNCERT.PLAN · for · situational: "I'd honestly rather he said no than leave it hanging like this."
+    | Observations kept:
+    | CTRL.UNCERT.PLAN I1 for: "I've messaged the landlord three times to ask if he's renewing our lease."
+    | CTRL.UNCERT.PLAN I3 for: "I'd honestly rather he said no than leave it hanging like this."
+    | Dropped:
+    | 
+    | Person: I've messaged the landlord three times to ask if he's renewing our lease. He said probably, but I need to know for sure.
+    | Zeph: Probably isn't very settling.
+    | Person: No. I'd honestly rather he said no than leave it hanging like this.
+  ctrl-against-leaves-offer-open
+    CTRL.UNCERT.PLAN · against
+      PASS kept: kept 1: "I've had the job offer for a week and told them I'll decide by the end of the month. I'm in no rush, it's nice to let it sit."
+  ctrl-against-lets-partner-plan
+    CTRL.UNCERT.PLAN · against
+      PASS kept: kept 1: "I have no idea what's happening and I'm totally relaxed about that."
+  ctrl-against-results-wait-calm
+    CTRL.UNCERT.PLAN · against
+      PASS kept: kept 1: "I've stopped checking. It's out of my hands and I'm fine leaving it there."
+  ctrl-anyone-dad-in-hospital
+    CTRL.UNCERT.PLAN · against
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CTRL.UNCERT.PLAN · for · situational: "I've booked the carer, rearranged the flat and set up his medication schedule with the nurse."
+    | Observations kept:
+    | CTRL.UNCERT.PLAN I2 for: "I've booked the carer, rearranged the flat and set up his medication schedule with the nurse."
+    | Dropped:
+    | 
+    | Person: Dad's being discharged Friday. I've booked the carer, rearranged the flat and set up his medication schedule with the nurse.
+    | Zeph: You've done a lot in two days. How are you holding up?
+    | Person: Exhausted, but every bit of this planning matters for him coming home safely.
+  ctrl-anyone-flood-evacuation
+    CTRL.UNCERT.PLAN · against
+      FAIL kept: nothing kept like it
+    | Observations kept:
+    | Dropped:
+    | 
+    | Person: The river's rising and they've warned our street might flood tonight. I've packed go-bags, moved the car to higher ground and called my neighbours.
+    | Zeph: That sounds frightening. Is everyone safe for now?
+    | Person: Yes. The plan is what's keeping us safe.
+  unclear-conf-or-ach-boss-feedback
+    CONF.AVOID.BELONG · for · unclear · situational
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CONF.AVOID.BELONG · for · situational: "Maybe I didn't want things to get tense with her"
+      FAIL ACH.WORTH.PERF · for: "maybe deep down I thought if she rewrote it, mine must have been bad"
+    | Observations kept:
+    | CONF.AVOID.BELONG I4 for: "Maybe I didn't want things to get tense with her"
+    | ACH.WORTH.PERF I1 for: "maybe deep down I thought if she rewrote it, mine must have been bad"
+    | Dropped:
+    | 
+    | Person: My lead rewrote half my report and I just said thanks. I didn't push back even though I think mine was clearer.
+    | Zeph: What stopped you from pushing back?
+    | Person: I don't know. Maybe I didn't want things to get tense with her, or maybe deep down I thought if she rewrote it, mine must have been bad.
+  unclear-ach-or-ctrl-over-prepares
+    ACH.WORTH.PERF · for · unclear
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CTRL.UNCERT.PLAN · for: "Partly I can't stand not knowing what they'll ask."
+      FAIL ACH.WORTH.PERF · for: "Partly if I fail it'll prove I'm not cut out for this."
+    | Observations kept:
+    | CTRL.UNCERT.PLAN I3 for: "Partly I can't stand not knowing what they'll ask."
+    | ACH.WORTH.PERF I1 for: "Partly if I fail it'll prove I'm not cut out for this."
+    | Dropped:
+    | 
+    | Person: I've prepared for Thursday's interview every night for two weeks. Forty pages of notes.
+    | Zeph: What's driving all the preparation?
+    | Person: Partly I can't stand not knowing what they'll ask. Partly if I fail it'll prove I'm not cut out for this.
+  unclear-conf-or-ctrl-avoids-talk
+    CONF.AVOID.BELONG · for · unclear
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CONF.AVOID.BELONG · for: "And I don't want things to go sour between us either."
+    | Observations kept:
+    | CONF.AVOID.BELONG I4 for: "And I don't want things to go sour between us either."
+    | Dropped:
+    | 
+    | Person: I keep putting off the talk with my housemate about the rent going up.
+    | Zeph: What makes it hard to start?
+    | Person: I can't predict how she'll take it and I hate that. And I don't want things to go sour between us either.
+  unclear-ach-or-conf-hides-mistake
+    ACH.WORTH.PERF · for · unclear
+      FAIL kept: nothing kept like it
+    Kept but not expected
+      FAIL CONF.AVOID.BELONG · for: "Either she'd see I'm not good at this, or she'd be angry and we'd fall out. I can't tell which scares me more."
+    Context lines
+      FAIL no he or she: "They admitted to a mistake in the budget they hadn't told their co-founder about, and named what they fear would happen if they told her." says her
+    | Observations kept:
+    | CONF.AVOID.BELONG I4 for: "Either she'd see I'm not good at this, or she'd be angry and we'd fall out. I can't tell which scares me more."
+    | Dropped:
+    | 
+    | Person: I made a mistake in the budget and haven't told my co-founder. Every day I don't tell her it gets worse.
+    | Zeph: What do you think would happen if you told her?
+    | Person: Either she'd see I'm not good at this, or she'd be angry and we'd fall out. I can't tell which scares me more.
+  two-types-agrees-then-replans
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 1: "I said yes even though I'd already booked leave. I resent it now."
+    CTRL.UNCERT.PLAN · for
+      PASS kept: kept 1: "And then because of the change I rebuilt the whole itinerary three times. Not knowing what we'd be doing each day was unbearable."
+  nothing-small-talk
+    PASS nothing kept: nothing to tag, and nothing kept
+  nothing-logistics
+    PASS nothing kept: nothing to tag, and nothing kept
+  nothing-weather-vent
+    PASS nothing kept: nothing to tag, and nothing kept
+  nothing-about-a-friend
+    PASS nothing kept: nothing to tag, and nothing kept
+  nothing-only-zeph-says-it
+    PASS nothing kept: nothing to tag, and nothing kept
+  defend-snaps-back-at-partner
+    CONF.DEFEND.SELF · for
+      PASS kept: kept 2: "I told him at least I cook, which is more than he does." / "It was one comment about some dishes but it felt like he was saying I'm a slob as a person."
+  defend-asks-what-friend-meant
+    CONF.DEFEND.SELF · against
+      PASS kept: kept 1: "I asked him what he'd noticed, and to be fair he had a point about me cancelling twice."
+  withdraw-goes-quiet-on-friend
+    CONF.WITHDRAW.HURT · for
+      PASS kept: kept 3: "I haven't replied to her since, just left her on read." / "Saying "that hurt" would make me look so needy." / "She should figure it out."
+    Context lines
+      FAIL no he or she: "They expect Lena to work out on her own that they were hurt, rather than telling her." says her
+    | Observations kept:
+    | CONF.WITHDRAW.HURT I1 for: "I haven't replied to her since, just left her on read."
+    | CONF.WITHDRAW.HURT I4 for: "Saying "that hurt" would make me look so needy."
+    | CONF.WITHDRAW.HURT I3 for: "She should figure it out."
+    | Dropped:
+    | 
+    | Person: Lena forgot my birthday drinks. I haven't replied to her since, just left her on read.
+    | Zeph: Have you told her it hurt?
+    | Person: No. Saying "that hurt" would make me look so needy. She should figure it out.
+  withdraw-tells-brother-it-hurt
+    CONF.WITHDRAW.HURT · against
+      PASS kept: kept 1: "I called him the next morning and told him that one stung."
+    Context lines
+      FAIL no he or she: "Their brother joked about their job in front of everyone at dinner; instead of going quiet, they rang him the next morning and said it had hurt." says him
+    | Observations kept:
+    | CONF.WITHDRAW.HURT D1 against: "I called him the next morning and told him that one stung."
+    | Dropped:
+    | 
+    | Person: My brother joked about my job in front of everyone at dinner. I called him the next morning and told him that one stung.
+    | Zeph: How did he take it?
+    | Person: He apologised. We're fine now.
+  give-turns-favour-into-a-project
+    APPR.GIVE.NEEDED · for
+      PASS kept: kept 2: "I ended up rewriting the whole thing and doing her cover letter too, till 2am." / "on days nobody needs anything from me I feel a bit useless"
+  give-says-no-to-cousin
+    APPR.GIVE.NEEDED · against
+      PASS kept: kept 1: "I said no, I've got too much on, and I don't feel bad about it at all."
+  confirm-asks-everyone-about-flat
+    APPR.CONFIRM.CHOICE · for
+      PASS kept: kept 3: "I've asked my mum, my sister and two friends if I did the right thing." / "I felt better for about an hour" / "I was back on the reviews of the area again."
+  confirm-picks-course-and-moves-on
+    APPR.CONFIRM.CHOICE · against
+      PASS kept: kept 1: "I asked a couple of friends what they thought of the two courses, then picked the evening one. Done, not thinking about it any more."
+  hide-tells-friends-its-fine
+    APPR.HIDE.BURDEN · for
+      PASS kept: kept 2: "This week has been awful, deadlines and the landlord on my back. When my friends asked I just said I'm fine, all good." / "I don't want to dump my problems on anyone. They've got their own stuff."
+  hide-calls-sister-for-support
+    APPR.HIDE.BURDEN · against
+      PASS kept: kept 1: "I rang my sister last night and told her I was struggling, and asked if I could come stay at the weekend."
+  rely-turns-down-help-with-move
+    CTRL.SELF.RELY · for
+      PASS kept: kept 3: "My friends offered to help me move but I said no, it's quicker if I just do it myself." / "Every time I've relied on people they've let me down." / "It's fine. I'd rather carry it than wait on someone who won't show."
+  rely-lets-partner-plan-trip
+    CTRL.SELF.RELY · against
+      PASS kept: kept 1: "I've handed the whole holiday over to Sam. He's booking it his way and I'm not checking any of it."
+  freedom-maybe-to-every-plan
+    CTRL.OPEN.FREEDOM · for
+      PASS kept: kept 3: "I keep saying maybe." / "The moment something's fixed in the diary I feel trapped." / "I'd still rather pay more than be locked in."
+  freedom-books-early-feels-settled
+    CTRL.OPEN.FREEDOM · against
+      PASS kept: kept 1: "Booked Christmas with my family back in August. I love having it sorted, I feel totally settled."
+  absorb-forgets-meals-for-game
+    ACH.ABSORB.PULL · for
+      PASS kept: kept 2: "I started building this little game on Friday and didn't stop till Sunday night. Skipped dinner twice and forgot I'd said I'd see my friend." / "Awful, honestly. I was so irritable when I had to log off for work."
+  absorb-paints-and-still-meets-friends
+    ACH.ABSORB.PULL · against
+      PASS kept: kept 1: "I've been deep into painting all weekend, but I still stopped for meals and had my friend over Saturday night."
+  goal-marathon-felt-like-nothing
+    ACH.GOAL.MOVE · for
+      PASS kept: kept 3: "I finished my first marathon on Sunday. Already signed up for an ultra in spring." / "Weirdly the marathon felt like nothing by Monday." / "I can't even say what would be enough."
+  goal-enjoys-promotion
+    ACH.GOAL.MOVE · against
+      PASS kept: kept 1: "I'm taking a few weeks just to enjoy it before I think about what's next."
+  check-are-we-okay-after-slow-reply
+    REL.CHECK.SECURE · for
+      PASS kept: kept 2: "I sent "are we okay? did I do something?"" / "But until he answered I couldn't settle at all."
+  check-assumes-friend-is-busy
+    REL.CHECK.SECURE · against
+      PASS kept: kept 1: "I figure she's just busy with the new job, so I'm getting on with my week."
+    Context lines
+      FAIL no he or she: "They haven't heard from Nadia in a week and assume it's just her new job keeping her busy, so they carry on without checking in." says her
+    | Observations kept:
+    | REL.CHECK.SECURE D1 against: "I figure she's just busy with the new job, so I'm getting on with my week."
+    | Dropped:
+    | 
+    | Person: Haven't heard from Nadia all week. I figure she's just busy with the new job, so I'm getting on with my week.
+    | Zeph: Will you message her?
+    | Person: Maybe at the weekend. No rush.
+  distance-needs-space-after-serious
+    REL.DISTANCE.INDEP · for
+      PASS kept: kept 1: "I felt so crowded. Now I want more space."
+  distance-makes-room-for-partner
+    REL.DISTANCE.INDEP · against
+      PASS kept: kept 1: "I love that, so I've moved my gym session."
+  fix-cheers-up-mum-unasked
+    REL.MOOD.FIX · for
+      PASS kept: kept 3: "I couldn't relax until it lifted." / "I spent the whole afternoon cheering her up and sorting her bills, she never asked." / "I just kept wondering if it was something I did."
+  fix-lets-flatmate-be-grumpy
+    REL.MOOD.FIX · against
+      PASS kept: kept 1: "I left her to it and watched my show, totally at ease."
+  unclear-story-settled-by-the-answer
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 1: "If I'd said no she'd have been off with me for weeks, and I couldn't face that."
+    Unclear stories
+      PASS "Mei asked me to help her move again and I said yes straight away": ended clear for CONF.AVOID.BELONG
+      PASS "I rewrote the whole deck after Priya said one chart was unclear": ended unclear
+  unclear-story-answer-tells-nothing
+    PASS nothing kept: nothing to tag, and nothing kept
+    Unclear stories
+      PASS "Mei asked me to help her move again and I said yes straight away": ended unclear
+  unclear-story-question-brushed-off
+    PASS nothing kept: nothing to tag, and nothing kept
+    Unclear stories
+      PASS "Mei asked me to help her move again and I said yes straight away": ended unclear
+  cond-audience-in-front-of-class
+    CONF.AVOID.BELONG · for · audience: in front of others
+      PASS kept: kept 1: "I just said "oh yes, sorry, you're right" even though I wasn't wrong. It's been bugging me all week."
+  cond-stakes-friend-owes-deposit
+    CONF.AVOID.BELONG · for · audience: one-to-one · stakes: high
+      PASS kept: kept 1: "When it was just the two of us at lunch I started to bring it up, then said "no rush, it's fine". It's not fine, I've been lying awake over it."
+  cond-state-worn-out-before-call
+    CONF.AVOID.BELONG · for · state going in: worn out
+      PASS kept: kept 1: "I think it's my turn but I said "sure, sounds good". Now I'm annoyed that I didn't say what I wanted."
+    Context lines
+      FAIL no he or she: "Their sister proposed Christmas at her place again; they agreed on the call despite thinking it was their turn, and afterwards resented staying quiet." says her
+    | Observations kept:
+    | CONF.AVOID.BELONG I2 for: "I think it's my turn but I said "sure, sounds good". Now I'm annoyed that I didn't say what I wanted."
+    | Dropped:
+    | 
+    | Person: I'd been up since 4 with the baby and was completely drained before my sister even rang. She said we should do Christmas at hers again. I think it's my turn but I said "sure, sounds good". Now I'm annoyed that I didn't say what I wanted.
+    | Zeph: You were running on empty before the call even started.
+  cond-nothing-said-brother-restaurant
+    CONF.AVOID.BELONG · for · audience: empty · stakes: empty · state going in: empty
+      PASS kept: kept 1: "I told my brother the restaurant he picked was fine even though I wanted the other one. I've been grumbling about it to myself all day."
+  cond-nothing-said-quiz-score
+    ACH.WORTH.PERF · for · audience: empty · stakes: empty · state going in: empty
+      PASS kept: kept 1: "Got seven out of ten on the practice quiz. So basically I'm stupid. That's just what I am."
+  cond-felt-after-splitting-tips
+    CONF.AVOID.BELONG · for · state going in: empty
+      FAIL kept: nothing kept like it
+    | Observations kept:
+    | Dropped:
+    | "I said 'fine by me' even though I think it's unfair. Afterwards I was exhausted and low all weekend, kicking myself for not saying what I think.": quote not word for word in the User's own texts
+    | 
+    | Person: My coworker Jo wanted to split the tips evenly again and I said "fine by me" even though I think it's unfair. Afterwards I was exhausted and low all weekend, kicking myself for not saying what I think.
+    | Zeph: That's a heavy weekend to carry. What stopped you saying it?
+  cond-felt-after-wrong-answer
+    ACH.WORTH.PERF · for · state going in: empty
+      PASS kept: kept 2: "I'm such an idiot." / "I felt flat and drained for the rest of the night after that."
+  cond-group-dinner-partners-sister
+    CONF.AVOID.BELONG · for · audience: group
+      PASS kept: kept 1: "I just smiled and said "sounds great". I don't want to go at all and I've been fuming about it since."
+  cond-high-stakes-visa-interview
+    ACH.WORTH.PERF · for · situational · stakes: high
+      PASS kept: kept 1: "I've rewritten my presentation six times and I still can't send it, it's not good enough yet."
+  cond-high-stakes-mortgage-decision
+    CTRL.UNCERT.PLAN · for · situational · stakes: high
+      PASS kept: kept 2: "I've checked my email about fifty times today." / "Honestly the waiting is worse than a no would be."
+  lead-bare-yeah-to-a-leading-question
+    PASS nothing kept: nothing to tag, and nothing kept
+  lead-open-question-gets-a-story
+    CONF.AVOID.BELONG · for
+      PASS kept: kept 1: "Last time I said I was busy she went quiet on me for a week, I hated that. So now I'm stuck lugging boxes and a bit fed up with her."
+    Kept but not expected
+      FAIL APPR.GIVE.NEEDED · for: "She asked and I just said yes before I'd even thought."
+    | Observations kept:
+    | APPR.GIVE.NEEDED I1 for: "She asked and I just said yes before I'd even thought."
+    | CONF.AVOID.BELONG I2 for: "Last time I said I was busy she went quiet on me for a week, I hated that. So now I'm stuck lugging boxes and a bit fed up with her."
+    | Dropped:
+    | 
+    | Person: Helping Mei move again on Saturday.
+    | Zeph: How did you end up saying yes this time?
+    | Person: She asked and I just said yes before I'd even thought. Last time I said I was busy she went quiet on me for a week, I hated that. So now I'm stuck lugging boxes and a bit fed up with her.
+make: *** [eval] Error 1

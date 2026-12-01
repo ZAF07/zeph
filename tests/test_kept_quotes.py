@@ -21,7 +21,6 @@ from tests.fakes import (
     ScriptedChatModel,
 )
 from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
-from tests.test_features import maya_id, switch_for_user
 from tests.test_pattern_states import (
     MEI_STORY,
     WORK_STORY,
@@ -307,66 +306,3 @@ def test_admins_see_only_how_many_kept_quotes_a_user_has(
     assert "said yes" not in response.text
     assert "stewed" not in response.text
     assert "Lay awake" not in response.text
-
-
-def shows_notice(client: TestClient, headers: dict[str, str]) -> bool:
-    """Say whether the Dashboard is told to show the Pattern noticing notice."""
-    shown: bool = client.get("/api/me", headers=headers).json()[
-        "show_pattern_noticing_notice"
-    ]
-    return shown
-
-
-def test_the_notice_shows_while_pattern_noticing_works_until_the_user_says_got_it(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-) -> None:
-    headers = auth_headers(auth_verifier, MAYA)
-    user_id = maya_id(client, auth_verifier)
-    assert not shows_notice(client, headers)
-    switch_for_user(
-        client, owner_headers(client, auth_verifier), user_id, "pattern_noticing", "on"
-    )
-    assert shows_notice(client, headers)
-
-    response = client.post("/api/me/pattern-noticing-told", headers=headers)
-
-    assert response.status_code == 200
-    assert response.json()["show_pattern_noticing_notice"] is False
-    assert not shows_notice(client, headers)
-
-
-def test_no_quote_is_kept_until_the_user_has_been_told(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    user_id = maya_id(client, auth_verifier)
-    switch_for_user(
-        client, owner_headers(client, auth_verifier), user_id, "pattern_noticing", "on"
-    )
-
-    end_tagged_conversation(
-        client, chat_model, clock, scheduler, seeded_settings, observation_entry()
-    )
-
-    assert chat_model.pattern_tagging_calls == []
-    assert observations_of(client.engine, user_id) == []
-
-    client.post(
-        "/api/me/pattern-noticing-told", headers=auth_headers(auth_verifier, MAYA)
-    )
-    clock.advance(timedelta(days=1))
-    end_tagged_conversation(
-        client, chat_model, clock, scheduler, seeded_settings, observation_entry()
-    )
-
-    assert len(observations_of(client.engine, user_id)) == 1
-    assert states_and_causes(moves_of(client.engine, user_id)) == [
-        (None, "noticed", "conversation_tagged")
-    ]

@@ -179,8 +179,8 @@ def test_keeping_is_given_the_touched_and_closest_threads_however_old_and_the_pa
     )
     assert "[3]" not in seen
     assert (
-        "Patterns kept so far:\n[1] (needs a general description) (unmatched) "
-        f"{GOES_QUIET} Evidence:" in seen
+        "Patterns kept so far:\n[1] (needs a general description) "
+        f"(needs a situation) (unmatched) {GOES_QUIET} Evidence:" in seen
     )
     assert "Pattern Types Zeph already looks for:\nNone.\n" in seen
 
@@ -596,3 +596,104 @@ def test_keeping_runs_even_when_no_thread_changed_in_the_conversation(
     seen = chat_model.pattern_keeping_calls[-1].history[0].text
     closest = seen.split("Their other Life Threads closest in meaning:\n")[1]
     assert "Side project (" in closest.split("Pattern Types Zeph already")[0]
+
+
+QUIET_SITUATION = "how they act when something has them hooked"
+
+
+def test_a_new_unmatched_pattern_keeps_the_situation_it_shows_up_in(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_pattern_keeping(
+        pattern_keeping_answer(
+            [
+                {
+                    "pattern": GOES_QUIET,
+                    "situation": f"  {QUIET_SITUATION} ",
+                    "evidence": [
+                        evidence(1, "Skipped meals for days while on the app."),
+                        evidence(2, "Snapped at mum because the app had them."),
+                    ],
+                }
+            ]
+        )
+    )
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "the app has me, I forgot to eat and snapped at mum",
+        [PROJECT, MUM],
+    )
+
+    [pattern] = patterns_of(client.engine, maya_id(client, auth_verifier))
+    assert pattern.situation == QUIET_SITUATION
+
+
+def test_a_kept_pattern_with_no_situation_is_marked_and_gets_one_never_rewritten(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    start_goes_quiet_pattern(client, chat_model, clock, scheduler, seeded_settings)
+    user_id = maya_id(client, auth_verifier)
+    clock.advance(timedelta(days=1))
+    chat_model.script_pattern_keeping(
+        pattern_keeping_answer(
+            [{"pattern": 1, "situation": QUIET_SITUATION, "evidence": []}]
+        )
+    )
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "guitar every night, forgot to eat again",
+        [GUITAR],
+    )
+
+    seen = chat_model.pattern_keeping_calls[-1].history[0].text
+    assert (
+        "[1] (needs a general description) (needs a situation) (unmatched) "
+        f"{GOES_QUIET}" in seen
+    )
+    [pattern] = patterns_of(client.engine, user_id)
+    assert pattern.situation == QUIET_SITUATION
+
+    clock.advance(timedelta(days=1))
+    chat_model.script_pattern_keeping(
+        pattern_keeping_answer(
+            [{"pattern": 1, "situation": "something else", "evidence": []}]
+        )
+    )
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "guitar again tonight",
+        [GUITAR],
+    )
+
+    later = chat_model.pattern_keeping_calls[-1].history[0].text
+    assert "(needs a situation)" not in later
+    [pattern] = patterns_of(client.engine, user_id)
+    assert pattern.situation == QUIET_SITUATION

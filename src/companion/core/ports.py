@@ -614,18 +614,6 @@ class UserRepository(Protocol):
         """
         ...
 
-    def mark_pattern_noticing_told(self, user_id: UUID, told_at: datetime) -> User:
-        """Save that a User was told about Pattern noticing, the first time only.
-
-        Args:
-            user_id: The User's ID.
-            told_at: When they pressed "Got it".
-
-        Returns:
-            The saved User.
-        """
-        ...
-
     def familiarity_counts(self, user_id: UUID) -> FamiliarityCounts:
         """Count what the Companion has of a User, for their Familiarity.
 

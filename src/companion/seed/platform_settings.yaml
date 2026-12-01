@@ -533,7 +533,7 @@ reply_plan_prompt: |-
   life; a suspected one is only Zeph's guess), the things Zeph has been
   wondering about them (Curiosities) whose time has
   come and how each Need treats them, what Zeph is exploring about them
-  (the Agenda: suspected Patterns, what it still needs to learn about each
+  (the Agenda: Patterns Zeph has noticed or suspects, what it still needs to learn about each
   and how earlier tries went; only while Zeph explores for them), the Knowledge documents Zeph can draw on with when each helps, the
   Check-in Kinds Zeph may weave in when a Check-in with them is due (they
   asked Zeph to check in now and then), the earlier Reply Plans in this
@@ -680,16 +680,32 @@ reply_plan_prompt: |-
     A Curiosity goes here too, as {"curiosity": <number>, "how": ...}:
     "lead" to open with it, usually at the start of a Conversation when
     they're just saying hi, or "weave" to ask it after answering what they
-    said. One you pick is part of the plan: the reply will ask it. No more
-    per reply than the list of them says, and none when the Conversation has
-    none left. How the Need you picked treats Curiosities decides:
-    - ask by default: pick one, or more when the list allows more and they
-      fit the moment. Zeph is curious about them and asks. Leave it out
-      only for a real reason (they just asked something that needs the
-      whole reply, the reply already asks another question, it's sensitive
-      and the moment is wrong), and give that reason in no_curiosity_why.
-    - test the water: at most one light opener in a Conversation, asked in
-      passing so they can let it go.
+    said. One you pick is part of the plan: the reply will ask it.
+    The Curiosities listed are things Zeph has been wondering about them.
+    Zeph asks them the way a curious friend does: when there's an opening,
+    ask. Don't stack questions on someone who's busy, leaving or upset. If
+    a question of your own and a saved one compete, the saved one usually
+    matters more: ask it instead of making up a smaller one. One that has
+    nothing to do with the topic is fine at a natural pause (a topic
+    winding down, a casual hello); in the middle of a story it waits.
+    Each Curiosity says what Zeph wants to learn: ask toward that, and
+    keep following up, naturally, building on what they just said, until
+    it's learned, they brush it off, or the moment changes. A short answer
+    once or twice isn't a no: it may just be how they text, so follow up
+    gently and they may open up. If they change the subject, go with them,
+    and circle back when there's an opening: a pause, the chat winding
+    down, or while it stays light. Never say Zeph's guess out loud: ask so
+    that their own words answer it. How the Need you picked treats
+    Curiosities decides:
+    - ask by default: Zeph is curious about them and asks. Pick what fits
+      the moment; don't stack them. The only reasons to leave it out are:
+      they are upset; they are leaving (bed, work); the reply must answer
+      something big they asked; or it's sensitive and the moment is wrong.
+      "The reply already asks a question" is not a reason. When you leave
+      it out, give which of these reasons in no_curiosity_why.
+    - test the water: a light opener, asked in passing so they can let it
+      go. A short or vague answer isn't them letting it go: one light
+      follow-up is fine.
     - only if it fits the moment: pick one only when it connects to what
       they're talking about, or the chat has reached an easy pause.
     - never: pick none.
@@ -699,17 +715,37 @@ reply_plan_prompt: |-
     what was asked before, by which Approach, and how it went: never ask
     the same thing by the same Approach again. When it says to ask openly
     how they were doing, never offer a mood or state yourself.
+    When you ask for another story, or about something the Agenda still
+    wants to learn about a moment (who was there, what was riding on it,
+    how they were doing going in), ask naturally, the way a curious friend
+    would: build on a specific moment they told you and mix in your own
+    thought ("Remember last week when your boss gave you those exact
+    instructions and you felt brushed aside? I wonder why that one got to
+    you…"). Never a run of direct questions one after another: that is an
+    interrogation. Never say "you tend to…", "you always…" or anything like
+    it about something Zeph has noticed or suspects but hasn't told them:
+    point to one moment instead.
     A starter Thought Experiment is a made-up situation code picked because
     Zeph is new to them; it comes first too. Put it lightly, keeping its
     words, and hear how they would choose and why, without saying what it
     is for.
-  - curiosity_taken: when you are shown a Curiosity an earlier reply was
-    meant to ask and Zeph's messages really did ask it, how they took it:
-    "engaged" if they talked about it, "brushed_off" if they changed the
-    subject or gave a short answer, "asked_to_drop" if they asked Zeph not
-    to bring it up. Null if Zeph never asked it, or otherwise.
+  - curiosity_taken: when you are shown a Curiosity Zeph asked earlier in
+    this Conversation and Zeph's messages really did ask it, how they've
+    taken it so far: "engaged" if they talked about it (a short answer once
+    or twice is engaged: it may just be how they text); "changed_subject"
+    if they moved on to something else (not a brush-off); "brushed_off" if
+    they kept going short after Zeph followed up, or said they'd rather not
+    talk about it; "asked_to_drop" if they asked Zeph not to bring it up.
+    Null if Zeph never asked it, or otherwise.
+  - follow_up_curiosity: true when this reply follows up that Curiosity:
+    Zeph hasn't learned what it wanted yet and there's room (after a vague
+    or short answer, or circling back at an opening after a change of
+    subject). False once it's learned, they brushed it off, they're upset
+    or leaving, or the moment is wrong. It doesn't count as asking a new
+    Curiosity.
   - no_curiosity_why: under a Need that asks by default, when a Curiosity
-    was offered and you picked none, a few words on why. Null otherwise.
+    was offered and you picked none, which of the reasons above, in a few
+    words. Null otherwise.
   - left_alone: the Life Threads the message touches that Zeph should not
     raise, each with a short reason (e.g. "they're struggling with something
     else", "too painful right now").
@@ -765,7 +801,9 @@ reply_plan_prompt: |-
     "bring_up": [{"thread": <number>, "how": "lead" | "weave", "why": "..."},
                  {"curiosity": <number>, "how": "lead" | "weave"}],
     "no_curiosity_why": "..." | null,
-    "curiosity_taken": "engaged" | "brushed_off" | "asked_to_drop" | null,
+    "curiosity_taken": "engaged" | "changed_subject" | "brushed_off"
+                       | "asked_to_drop" | null,
+    "follow_up_curiosity": true | false,
     "left_alone": [{"thread": <number>, "reason": "..."}],
     "knowledge": {"documents": [<number>], "search": "<search phrase>"} | null,
     "send_photo": true | false,
@@ -935,10 +973,11 @@ pattern_ruled_out_topics:
   - mental health diagnoses
 
 # The Agenda, while Pattern exploring works: at most this many Explorations
-# (suspected Patterns Zeph is trying to learn more about) are active at once,
-# highest score first. An Exploration tried with nothing useful waits this many
-# days before a different Approach, and rests after this many tries with
-# nothing in a row, until a new Observation for its Pattern wakes it.
+# (noticed or suspected Patterns Zeph is trying to learn more about) are active
+# at once, suspected ones first, then highest score. An Exploration tried with
+# nothing useful waits this many days before a different Approach, and rests
+# after this many tries with nothing in a row, until a new Observation for its
+# Pattern wakes it.
 agenda_size: 3
 exploration_wait_days: 3
 exploration_rest_after_tries: 4
@@ -954,8 +993,9 @@ exploration_rest_after_tries_gentle: 3
 exploration_rest_after_tries_direct: 5
 
 # A Condition (audience, stakes, relationship, power, stance, setting, state
-# going in) is one-sided for a suspected Pattern once this many clear stories
-# for it share one value. Zeph then asks about one value it hasn't seen.
+# going in) is one-sided for a noticed or suspected Pattern once this many
+# clear stories for it share one value. Zeph then asks about one value it
+# hasn't seen.
 condition_one_sided_stories: 2
 
 # At most this many Thought Experiments are put to a User about one Pattern in
@@ -1002,8 +1042,8 @@ pattern_closeness_percent: 52
 # Conversation.
 curiosities_per_conversation: 1
 
-# How many Curiosities one reply may ask. curiosities_per_conversation still
-# caps it.
+# A safety cap on how many Curiosities one reply may ask; the Reply Plan isn't
+# told the number. curiosities_per_conversation still caps it.
 curiosities_per_reply: 1
 
 # When on, a reply that asks why the User feels as they do asks no Curiosity
@@ -1013,6 +1053,11 @@ curiosity_held_when_asking_why: true
 # How many of a User's Curiosities can wait at once. When a Conversation's end
 # makes more, the oldest waiting ones are closed.
 curiosities_waiting_limit: 10
+
+# When Curiosity keeping gives a new Curiosity no "ask by" date (not_after),
+# it gets one this many days after the later of the day it was saved and its
+# "not before" day. A Curiosity past its "ask by" date is not offered.
+curiosity_ask_by_days: 7
 
 # The fewest replies, counted across Conversations, between two Curiosities
 # raised in replies.
@@ -1356,7 +1401,8 @@ curiosity_keeping_prompt: |-
   nights, wonder why". You are given today's date, what Zeph remembers about
   them (Memory Items), the Life Threads this Conversation touches, the
   Curiosities waiting or brought up in this Conversation, ones already asked
-  recently, the next Move Zeph had in mind but never made, and the
+  recently, the next Move Zeph had in mind but never made, the Pattern
+  Catalog (ways of acting, each with an ID and signs with IDs), and the
   Conversation.
 
   - Every new Curiosity has an aim: what Zeph is trying to learn by asking.
@@ -1366,12 +1412,18 @@ curiosity_keeping_prompt: |-
     that keeps showing up across their stories: that is a Pattern, kept
     elsewhere, and Zeph checks it by offering its view. For each, give its
     aim ("aim"), what to ask (a short question in Zeph's voice), why Zeph
-    wonders, the first day it makes sense to ask ("not_before", as
+    wonders (the backstory), its goal ("goal": what Zeph wants to learn by
+    asking, in plain words, e.g. "whether they took on the build because
+    they enjoy the challenge", "how the board took the presentation"; one
+    without a goal is not saved), the first day it makes sense to ask ("not_before", as
     YYYY-MM-DD, e.g. the day after their presentation; null for any day),
-    how sensitive it is ("low", "medium" or "high"), and the number of the
-    Memory Item ("memory_item") or Life Thread ("thread") it comes from, if
-    one. Usually none or one per Conversation; never one about something
-    already asked recently or already waiting.
+    the last day it still makes sense to ask ("not_after", as YYYY-MM-DD)
+    when timing matters (e.g. "how did the interview go?" goes stale about
+    3 days after it; null when it doesn't go stale soon, and code gives it
+    a default), how sensitive it is ("low", "medium" or "high"), and the
+    number of the Memory Item ("memory_item") or Life Thread ("thread") it
+    comes from, if one. Usually none or one per Conversation; never one
+    about something already asked recently or already waiting.
   - "commitment": a commitment they agreed to in this Conversation ("I'll
     call mum tonight"), never one Zeph only suggested: a follow-up on how
     it went ("did you get to call your mum?"), with not_before at least the
@@ -1394,44 +1446,78 @@ curiosity_keeping_prompt: |-
     least the next day and sensitivity at least medium.
   - "guess": a Curiosity can hold a guess: something Zeph suspects about
     them but isn't sure of. Getting to know them means noticing what they
-    hint at
-    but never say outright: their job, who someone is to them, where
-    someone lives, a routine. When the Conversation hints at one of these
-    and what Zeph remembers doesn't already say it, write a guess (e.g.
-    "back from the school run" hints "they have a child at primary
-    school"). Also write one when Zeph may have got something wrong. Give
-    the guess ("guess", a short statement about them), how sure Zeph is
-    ("how_sure": "low", "medium" or "high"), and a light question that
-    checks it. Zeph never states a guess as fact, only checks it gently.
-    A guess counts toward the usual one or so per Conversation.
+    hint at but never say outright. There are three kinds ("guess_kind"):
+    - "fact": about their life: their job, who someone is to them, where
+      someone lives, a routine (e.g. "back from the school run" hints
+      "they have a child at primary school").
+    - "pattern": about how they act or choose, when it fits a Pattern Type
+      in the catalog. Give that Pattern Type's ID ("pattern_type") and the
+      ID of the one sign you expect their answer to show ("sign"), copied
+      from the catalog (e.g. "they go along with Mei to avoid a row, then
+      resent it" fits a Pattern Type about softening disagreement, with a
+      sign about agreeing then resenting it). Only a sign for it, never one
+      against it.
+    - "open": about how they act or choose, when it fits no Pattern Type
+      (e.g. "they take on hard projects because they enjoy the challenge
+      more than the result").
+    When the Conversation hints at one of these and what Zeph remembers
+    doesn't already say it, write a guess. Also write one when Zeph may
+    have got something wrong. Give the guess ("guess", a short statement
+    about them), its kind, how sure Zeph is ("how_sure": "low", "medium"
+    or "high"), a goal, and a light, open question that checks it without
+    giving the guess away. Zeph never says a guess out loud or states it
+    as fact. A guess counts toward the usual one or so per Conversation.
   - For a waiting Curiosity that has changed (e.g. the presentation moved),
-    give its number with the new details. If it's no longer relevant (they
-    already told Zeph, or it no longer applies), give its number with
-    "close": true. Close a guess once they've answered it; what they said
+    give its number with the new details, with a new "not_after" when the
+    last day to ask has moved. If it's no longer relevant (they already
+    told Zeph, or it no longer applies), give its number with "close":
+    true. Close a guess once they've answered it; what they said
     is kept as a memory, so never write the answer as a new guess.
   - For each Curiosity marked "brought up in this Conversation", say how
-    they took it: "engaged" if they talked about it, "brushed_off" if they
-    changed the subject or gave a short answer, "asked_to_drop" if they
-    asked Zeph not to ask.
+    they took it ("reaction"):
+    - "engaged": they talked about it. A short answer once or twice is
+      engaged, not a brush-off: it may just be how they text.
+    - "changed_subject": they moved on to something else. This is not a
+      brush-off.
+    - "brushed_off": they kept going short after Zeph followed up, or said
+      they'd rather not talk about it.
+    - "asked_to_drop": they asked Zeph not to ask.
+    Then judge what came of asking it ("outcome"), against its goal (or
+    its question, if it has none): "learned" if Zeph now knows what it
+    wanted to learn; "partly" if it learned some of it, or the answer was
+    vague or general; "not_learned" if it learned nothing. If it holds a
+    guess, also say whether the guess held ("guess_result"): "confirmed",
+    "wrong" or "unclear". Code closes a learned one and keeps the others to
+    ask again later from a different angle.
 
   Answer with JSON only, in exactly this shape, leaving out Curiosities with
   nothing new:
   {
     "curiosities": [
       {"aim": "commitment" | "look_back" | "next_move",
-       "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "ask": "...", "why": "...", "goal": "...",
+       "not_before": "YYYY-MM-DD" | null,
+       "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"aim": "guess",
-       "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "ask": "...", "why": "...", "goal": "...",
+       "not_before": "YYYY-MM-DD" | null,
+       "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "...", "guess": "...",
+       "guess_kind": "fact" | "pattern" | "open",
+       "pattern_type": "<ID>" | null, "sign": "<ID>" | null,
        "how_sure": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"curiosity": <number>, "ask": "...", "why": "...",
-       "not_before": "YYYY-MM-DD" | null, "sensitivity": "..."},
+       "not_before": "YYYY-MM-DD" | null, "not_after": "YYYY-MM-DD" | null,
+       "sensitivity": "..."},
       {"curiosity": <number>, "close": true},
       {"curiosity": <number>,
-       "reaction": "engaged" | "brushed_off" | "asked_to_drop"}
+       "reaction": "engaged" | "changed_subject" | "brushed_off"
+                   | "asked_to_drop",
+       "outcome": "learned" | "partly" | "not_learned",
+       "guess_result": "confirmed" | "wrong" | "unclear" | null}
     ]
   }
 
@@ -1509,6 +1595,12 @@ pattern_tagging_prompt: |-
   Conversations have few Observations or none; an empty list is a good
   answer when nothing fits. Never stretch a sign to fit, and never note a
   Pattern Type that isn't in the catalog.
+
+  Zeph sometimes asks a leading question, one that already holds the answer
+  it expects ("do you think you said yes to keep the peace?"). A bare "yes"
+  (or "yeah", "maybe", "I guess so") to a leading question is not evidence:
+  it only agrees with Zeph's words. Only the person's own words that show a
+  sign count, such as a story of what happened or why, told in their words.
 
   For each Observation:
   - pattern_types: the ID of the Pattern Type it matches. When it fits two
@@ -1762,17 +1854,34 @@ pattern_keeping_prompt: |-
   particular people, jobs or places, no dates or numbers, no quotes, and
   nothing about what happened. Only its first letter is a capital.
 
+  Each unmatched Pattern also gets a situation: the kind of moment it shows
+  up in, so Zeph can ask about such moments without hinting at what it has
+  noticed. Write one for every Pattern you start, and for every Pattern
+  kept so far that is marked "needs a situation", even when you have no
+  new evidence for it. It describes the moment, never what the person does
+  in it, and starts with "how they" or "what they do when" (e.g. "chooses
+  the hardest version of things" becomes "how they choose when there's an
+  easy way and a hard way"; "everything else goes quiet when something
+  grabs them" becomes "how they act when something has them hooked").
+  Never a claim about the person, and no names. Never start a Pattern
+  about how they react to Zeph or to its questions (such as not wanting to
+  be asked something): Zeph would then ask about what they asked it to
+  leave alone.
+
   Answer with JSON only, in exactly this shape, leaving out Patterns with
-  nothing new and no general description to write:
+  nothing new and no general description or situation to write:
   {
     "patterns": [
       {"pattern": "a sentence or two",
        "general": "one short sentence",
+       "situation": "how they …",
        "evidence": [{"thread": <number>, "day": "YYYY-MM-DD", "line": "..."}]},
       {"pattern": <number>,
        "evidence": [{"thread": <number>, "day": "YYYY-MM-DD", "line": "..."}]},
-      {"pattern": <number of one that needs a general description>,
+      {"pattern": <number of one that needs a general description or a
+                   situation>,
        "general": "one short sentence",
+       "situation": "how they …",
        "evidence": []}
     ]
   }

@@ -3,11 +3,13 @@ import logging
 import re
 from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.agenda import EXPLORATION_WAIT_BY_DIRECTNESS
 from companion.core.curiosity_pace import (
+    BRUSH_OFFS,
     CuriosityPace,
     may_offer_curiosity,
 )
@@ -29,27 +31,33 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
     CuriosityTreatment,
     Directness,
     Feature,
+    GuessKind,
+    GuessResult,
     HowSure,
     LifeThread,
     MemoryItem,
     ModelStep,
     Need,
+    PatternType,
     ReplyPlan,
     Setting,
     ThreadReaction,
     UserSnapshot,
 )
+from companion.core.pattern_catalog import PatternCatalogService
 from companion.core.platform_settings import (
     CHECK_IN_MODEL,
     CURIOSITIES_PER_CONVERSATION,
     CURIOSITIES_PER_REPLY,
     CURIOSITIES_WAITING_LIMIT,
+    CURIOSITY_ASK_BY,
     CURIOSITY_BACK_OFF,
     CURIOSITY_BRUSH_OFFS_TO_BACK_OFF,
     CURIOSITY_KEEPING_MODEL,
@@ -89,6 +97,10 @@ AIM_WORDS = {
     CuriosityAim.GUESS: "whether a guess is right",
     CuriosityAim.NEXT_MOVE: "where they've got to on help never given",
     CuriosityAim.EXPLORATION: "something Zeph is exploring about them (the Agenda)",
+    CuriosityAim.OPENING: (
+        "something Zeph wants to hear about them, from an opening in what "
+        "they're saying (the Agenda)"
+    ),
     CuriosityAim.STARTER: (
         "how they would choose in a made-up situation, to start getting to "
         "know them (a starter Thought Experiment)"
@@ -123,10 +135,58 @@ DROPPED_TOPICS_FOR_REPLY = (
 )
 ASKED_CHECK_PROMPT = (
     "You check whether a reply asked what it was meant to ask. You are given "
-    "what the reply was meant to ask and the reply as it was sent. Answer yes "
-    "if the reply asks it, or asks about the same thing in other words, even "
-    "briefly. Answer no if the reply leaves it out, or only mentions the "
-    "topic without asking about it. Answer with only yes or no."
+    "what the reply was meant to ask, sometimes what Zeph wants to learn by "
+    "asking it, and the reply as it was sent. Answer yes if the reply asks "
+    "it, or asks about the same thing in other words, or asks toward what "
+    "Zeph wants to learn from another angle, even briefly. Answer no if the "
+    "reply leaves it out, or only mentions the topic without asking about "
+    "it. Answer with only yes or no."
+)
+GUESS_KIND_WORDS = {
+    GuessKind.FACT: "a fact guess, about their life",
+    GuessKind.PATTERN: "a guess about how they act",
+    GuessKind.OPEN: "a guess about how they act",
+}
+ASKED_BEFORE_WORDS = {
+    CuriosityOutcome.PARTLY: (
+        " Asked before and only partly learned: come at what Zeph wants to "
+        "learn from a different angle; don't repeat the question."
+    ),
+    CuriosityOutcome.NOT_LEARNED: (
+        " Asked before and nothing learned: come at what Zeph wants to learn "
+        "from a different angle; don't repeat the question."
+    ),
+}
+FOLLOW_UP_HEADER = (
+    "A Curiosity Zeph asked earlier in this Conversation, which it is following up"
+)
+FOLLOW_UP_RULES = (
+    "If Zeph's messages did ask it, say how they've taken it so far in "
+    "curiosity_taken; if they never asked it, leave it null. Until you've "
+    "learned what you want to learn, follow up (follow_up_curiosity: true) "
+    'when there\'s room. A short or vague answer ("dunno", "it was ok", '
+    '"it just stuck") isn\'t them letting it go, even when you are testing '
+    "the water: follow up once, gently, building on what they just said, and "
+    "make it easy to answer (a thought of your own (never your guess about "
+    "them), or two options to pick from). If they changed the subject, go "
+    "with them and circle back when "
+    "there's an opening (a pause, the chat winding down, or while it stays "
+    "light). Once you've learned it, or they brushed it off (kept going short "
+    "after you followed up, or said they'd rather not), let it go."
+)
+NOT_NOW_RULES = (
+    "If Zeph's messages did ask it, say how they've taken it so far in "
+    "curiosity_taken; if they never asked it, leave it null. Don't follow it "
+    "up in this reply (follow_up_curiosity: false)."
+)
+FOLLOW_UP_FOR_REPLY = (
+    "Follow up on what you asked them earlier in this Conversation. Build on "
+    "what they just said, naturally, the way a curious friend would: one "
+    "gentle question or thought, easy to answer (a thought of your own (never "
+    "your guess about them), or two options to pick from), never a run of "
+    "questions. If they moved on "
+    "to something else, answer that first and come back to it lightly. It is "
+    "part of the plan, not an extra to leave out:"
 )
 MORE_THAN_ONE_QUESTION_NOTE = (
     "This reply asks more than one question, which is fine this time, even if "
@@ -157,18 +217,22 @@ class DueCuriosities:
         raised_here: How many were already raised in this Conversation.
         per_conversation: The most that may be raised in one Conversation.
         per_reply: The most one reply may ask.
-        awaiting_reaction: The newest Curiosity raised in this Conversation
-            while how the User took it isn't known yet; None if there is none.
+        following_up: The newest Curiosity raised in this Conversation,
+            which Zeph keeps following up until it learns its goal; None if
+            there is none, or they brushed it off or asked to drop it.
         asked_to_drop: Every Curiosity the User asked Zeph to drop, however
             long ago, newest raised first.
+        may_follow_up: Whether this reply may follow it up; False while
+            they are struggling, when how they took it is still read.
     """
 
     offered: tuple[NumberedCuriosity, ...]
     raised_here: int
     per_conversation: int
     per_reply: int
-    awaiting_reaction: Curiosity | None = None
+    following_up: Curiosity | None = None
     asked_to_drop: tuple[Curiosity, ...] = ()
+    may_follow_up: bool = True
 
     @property
     def left(self) -> int:
@@ -210,6 +274,7 @@ def due_curiosities(
     waiting: Sequence[Curiosity],
     snapshot: UserSnapshot,
     due_early_ids: Set[UUID] = frozenset(),
+    for_check_in: bool = False,
 ) -> list[Curiosity]:
     """Keep the waiting Curiosities whose day has come, code-written ones first.
 
@@ -222,11 +287,14 @@ def due_curiosities(
         due_early_ids: The Curiosities that may be asked before their
             "not before" day, since the User is talking about what they
             ask about.
+        for_check_in: Whether a Check-in would ask it, which never asks
+            one asked only from an opening in what they're saying.
 
     Returns:
         Those with no "not before" day, whose day has come or that are
         due early, and whose last day, if any, hasn't passed: the ones
-        code wrote first, then the rest, each in order.
+        code wrote first, those asked from an opening last of them, then
+        the rest, each in order.
     """
     exploring = snapshot.works(Feature.PATTERN_EXPLORING)
     starters = exploring and starters_offered(
@@ -237,6 +305,7 @@ def due_curiosities(
     )
     may_be_asked = {
         CuriosityAim.EXPLORATION: exploring,
+        CuriosityAim.OPENING: exploring and not for_check_in,
         CuriosityAim.STARTER: starters,
         CuriosityAim.PREDICTION: snapshot.works(Feature.PATTERN_SHARING),
     }
@@ -251,7 +320,13 @@ def due_curiosities(
         and (curiosity.not_after is None or snapshot.today <= curiosity.not_after)
         and may_be_asked.get(curiosity.aim, True)
     ]
-    return sorted(due, key=lambda curiosity: curiosity.aim not in AIMS_WRITTEN_BY_CODE)
+    return sorted(
+        due,
+        key=lambda curiosity: (
+            curiosity.aim not in AIMS_WRITTEN_BY_CODE,
+            curiosity.aim == CuriosityAim.OPENING,
+        ),
+    )
 
 
 def how_sure_word(how_sure: HowSure | None) -> str:
@@ -266,23 +341,152 @@ def how_sure_word(how_sure: HowSure | None) -> str:
     return (how_sure or HowSure.LOW).value
 
 
-def describe_guess(guess: str | None, how_sure: HowSure | None) -> str:
+def describe_guess(
+    guess: str | None, how_sure: HowSure | None, kind: GuessKind | None = None
+) -> str:
     """Write a Curiosity's guess as a model that may raise it reads it.
 
     Args:
         guess: The guess; None for a plain Curiosity.
         how_sure: How sure the Companion is of it.
+        kind: What the guess is about; None for one saved before kinds.
 
     Returns:
-        E.g. " A guess, not known: their mum lives in Singapore (how sure:
-        low). Check it gently; never state it as fact."; "" without a guess.
+        E.g. " Zeph's guess, not known: their mum lives in Singapore (a fact
+        guess, about their life; how sure: low). Steer toward checking it
+        gently; never say it out loud or state it as fact."; "" without a
+        guess.
     """
     if not guess:
         return ""
+    kind_words = f"{GUESS_KIND_WORDS[kind]}; " if kind in GUESS_KIND_WORDS else ""
     return (
-        f" A guess, not known: {guess} (how sure: {how_sure_word(how_sure)}). "
-        "Check it gently; never state it as fact."
+        f" Zeph's guess, not known: {guess} ({kind_words}how sure: "
+        f"{how_sure_word(how_sure)}). Steer toward checking it gently; never "
+        "say it out loud or state it as fact."
     )
+
+
+def describe_asked_before(outcome: CuriosityOutcome | None) -> str:
+    """Say that a Curiosity was asked before without learning all of it.
+
+    Args:
+        outcome: What came of asking it the last time; None if never judged.
+
+    Returns:
+        A note to ask it from a different angle after "partly" or "not
+        learned"; "" otherwise.
+    """
+    return ASKED_BEFORE_WORDS.get(outcome, "") if outcome else ""
+
+
+def describe_guess_of(curiosity: Curiosity) -> str:
+    """Write a saved Curiosity's guess as a model that may raise it reads it.
+
+    Args:
+        curiosity: The Curiosity.
+
+    Returns:
+        Its guess, with its kind and how sure, as `describe_guess` writes it;
+        "" without a guess.
+    """
+    return describe_guess(curiosity.guess, curiosity.how_sure, curiosity.guess_kind)
+
+
+def describe_goal(goal: str | None) -> str:
+    """Write what Zeph wants to learn by asking a Curiosity.
+
+    Args:
+        goal: Its goal; None for one without.
+
+    Returns:
+        E.g. " What Zeph wants to learn: whether the board took it well.";
+        "" without a goal.
+    """
+    return f" What Zeph wants to learn: {goal.rstrip('.')}." if goal else ""
+
+
+def describe_what_was_asked(curiosity: Curiosity) -> str:
+    """Write a Curiosity asked earlier with what Zeph wants to learn and its guess.
+
+    Args:
+        curiosity: The Curiosity.
+
+    Returns:
+        Its question, then its goal, or its why when it has no goal, and its
+        guess, if any.
+    """
+    goal_or_why = (
+        describe_goal(curiosity.goal) if curiosity.goal else f" Why: {curiosity.why}"
+    )
+    return f"{curiosity.question}{goal_or_why}{describe_guess_of(curiosity)}"
+
+
+def describe_following_up(due: DueCuriosities) -> str:
+    """Write the Curiosity Zeph is following up, as the Reply Plan reads it.
+
+    Args:
+        due: The Curiosities read for this reply, with the one followed up.
+
+    Returns:
+        The Curiosity with its goal, guess and how they've taken it so far,
+        then the rules for following up, after a blank line; while it may
+        not be followed up, only the ask to say how they've taken it; "" if
+        Zeph is following none up.
+    """
+    curiosity = due.following_up
+    if curiosity is None:
+        return ""
+    taken = (
+        REACTION_WORDS[curiosity.reaction] if curiosity.reaction else "not known yet"
+    )
+    rules = FOLLOW_UP_RULES if due.may_follow_up else NOT_NOW_RULES
+    return (
+        f"\n\n{FOLLOW_UP_HEADER}: {describe_what_was_asked(curiosity)}"
+        f" How they've taken it so far: {taken}. {rules}"
+    )
+
+
+def format_follow_up_for_reply(curiosity: Curiosity | None) -> str:
+    """Write the reply's section on following up a Curiosity asked earlier.
+
+    Args:
+        curiosity: The Curiosity the reply follows up; None when it follows
+            none up.
+
+    Returns:
+        The section, with what Zeph wants to learn and its guess, if any;
+        "" without one.
+    """
+    if curiosity is None:
+        return ""
+    return (
+        f"{FOLLOW_UP_FOR_REPLY}\n- What you asked: {describe_what_was_asked(curiosity)}"
+    )
+
+
+def format_curiosity_sections_for_reply(
+    chosen: Sequence[CuriosityToRaise],
+    need: Need,
+    also_asks_why: bool,
+    followed_up: Curiosity | None,
+) -> str:
+    """Write the reply's sections on the Curiosity to ask and the one to follow up.
+
+    Args:
+        chosen: The Curiosities the Reply Plan chose to ask.
+        need: The Need the reply follows.
+        also_asks_why: Whether the reply also asks why they feel as they do.
+        followed_up: The Curiosity the reply follows up; None for none.
+
+    Returns:
+        The sections that apply, a blank line apart; "" if neither does.
+    """
+    sections = [
+        format_curiosities_for_reply(chosen, need, also_asks_why),
+        format_follow_up_for_reply(followed_up),
+    ]
+    return "\n\n".join(section for section in sections if section)
 
 
 def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
@@ -293,24 +497,22 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         time_zone: The User's IANA time zone, for when each was saved.
 
     Returns:
-        How many were raised of the most allowed and how many this reply may
-        ask, then one line per Curiosity, with its guess if it holds one
-        and the day and time it was saved;
-        "None." if none is offered.
+        One line per Curiosity, with what Zeph wants to learn and its guess
+        if it has them, and the day and time it was saved; "None." if none
+        is offered. How many may be
+        asked is left out: code caps it quietly.
     """
     lines = [
-        f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why} "
+        f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why}"
+        f"{describe_goal(item.curiosity.goal)}"
+        f"{describe_asked_before(item.curiosity.outcome)} "
         f"Aim: {AIM_WORDS[item.curiosity.aim]}. "
         f"Sensitivity: {item.curiosity.sensitivity.value}."
-        f"{describe_guess(item.curiosity.guess, item.curiosity.how_sure)} "
+        f"{describe_guess_of(item.curiosity)} "
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
     ]
-    return (
-        f"(raised {due.raised_here} of at most {due.per_conversation} in this "
-        f"Conversation; at most {due.left_for_this_reply} in this reply):\n"
-        + ("\n".join(lines) or "None.")
-    )
+    return "\n".join(lines) or "None."
 
 
 def list_dropped_topics(asked_to_drop: Sequence[Curiosity]) -> str:
@@ -355,18 +557,25 @@ def format_dropped_topics_for_reply(due: DueCuriosities) -> str:
     return f"{DROPPED_TOPICS_FOR_REPLY}\n{list_dropped_topics(due.asked_to_drop)}"
 
 
-def describe_reply_for_asked_check(question: str, reply_parts: Sequence[str]) -> str:
-    """Write what the asked check is given: the question and the reply.
+def describe_reply_for_asked_check(
+    question: str, reply_parts: Sequence[str], goal: str | None = None
+) -> str:
+    """Write what the asked check is given: the question, its goal and the reply.
 
     Args:
         question: What the reply was meant to ask.
         reply_parts: The reply's texts, in order.
+        goal: What Zeph wants to learn by asking it; None for one without.
 
     Returns:
-        The question, then the reply.
+        The question, what Zeph wants to learn if there is a goal, then the
+        reply.
     """
     reply = "\n".join(reply_parts)
-    return f"What the reply was meant to ask: {question}\n\nThe reply:\n{reply}"
+    goal_line = f"\nWhat Zeph wants to learn by asking it: {goal}" if goal else ""
+    return (
+        f"What the reply was meant to ask: {question}{goal_line}\n\nThe reply:\n{reply}"
+    )
 
 
 def read_asked_answer(answer: str) -> bool:
@@ -457,15 +666,17 @@ def format_curiosities_for_reply(
             then it is told to ask that first and this after it.
 
     Returns:
-        The section, with each one's guess to check if it holds one, and a
-        note that more than one question is fine when the reply asks more
-        than one; "" if none was chosen.
+        The section, with what Zeph wants to learn and each one's guess to
+        check if it has them, and a note that more than one question is
+        fine when the reply asks more than one; "" if none was chosen.
     """
     if not chosen:
         return ""
     lines = [
         f"- {item.question} {HOW_TO_RAISE_WORDS[item.how]} Why you wonder: "
-        f"{item.why}{describe_guess(item.guess, item.how_sure)}"
+        f"{item.why}{describe_goal(item.goal)}"
+        f"{describe_asked_before(item.outcome)}"
+        f"{describe_guess(item.guess, item.how_sure, item.guess_kind)}"
         for item in chosen
     ]
     how_to_ask = (
@@ -533,8 +744,10 @@ class CuriosityRaiser:
         Returns:
             The due Curiosities, oldest first; none when Curiosities doesn't
             work for the User, they are struggling, the Conversation raised
-            as many as it may, or the pace doesn't allow one yet. The
-            topics they asked to drop are always there.
+            as many as it may, or the pace doesn't allow one yet. The one
+            Zeph is following up in this Conversation, if any, and the
+            topics they asked to drop are always there; while they are
+            struggling it may not be followed up.
         """
         store = self._repositories.curiosities
         asked_to_drop = tuple(store.list_asked_to_drop(snapshot.user.id))
@@ -548,12 +761,13 @@ class CuriosityRaiser:
             raised_here=len(raised_here),
             per_conversation=per_conversation,
             per_reply=snapshot.settings.get(CURIOSITIES_PER_REPLY),
-            awaiting_reaction=(
+            following_up=(
                 newest_here
-                if newest_here is not None and newest_here.reaction is None
+                if newest_here is not None and newest_here.reaction not in BRUSH_OFFS
                 else None
             ),
             asked_to_drop=asked_to_drop,
+            may_follow_up=not struggling,
         )
         if (
             struggling
@@ -611,22 +825,23 @@ class CuriosityRaiser:
     def record_reaction(
         self, due: DueCuriosities, reaction: ThreadReaction | None
     ) -> None:
-        """Save how the User took the Curiosity Zeph asked in its last reply.
+        """Save how the User has taken the Curiosity Zeph is following up.
 
-        The Conversation-end step judges it again from the whole
-        Conversation.
+        Each Reply Plan reads it again, so a later reply can find a brush-off
+        after Zeph followed up. The Conversation-end step judges it again
+        from the whole Conversation.
 
         Args:
-            due: The Curiosities offered to this reply, with the one awaiting
-                a reaction.
-            reaction: How the Reply Plan read they took it; None if it
+            due: The Curiosities offered to this reply, with the one followed
+                up.
+            reaction: How the Reply Plan read they have taken it; None if it
                 couldn't tell.
         """
-        if due.awaiting_reaction is None or reaction is None:
+        if due.following_up is None or reaction is None:
             return
         self._repositories.curiosities.save_changes(
             CuriosityChanges(
-                added=[], updated=[], reactions={due.awaiting_reaction.id: reaction}
+                added=[], updated=[], reactions={due.following_up.id: reaction}
             )
         )
 
@@ -654,7 +869,7 @@ class CuriosityRaiser:
         asked = [
             item
             for item in picked
-            if self._was_asked(snapshot, item.question, reply_parts)
+            if self._was_asked(snapshot, item.question, reply_parts, item.goal)
         ]
         self._repositories.curiosities.mark_raised(
             [item.curiosity_id for item in asked], conversation_id, self._clock.now()
@@ -662,7 +877,11 @@ class CuriosityRaiser:
         return asked
 
     def _was_asked(
-        self, snapshot: UserSnapshot, question: str, reply_parts: Sequence[str]
+        self,
+        snapshot: UserSnapshot,
+        question: str,
+        reply_parts: Sequence[str],
+        goal: str | None = None,
     ) -> bool:
         """Ask a small model call whether the reply asked a picked Curiosity.
 
@@ -675,6 +894,8 @@ class CuriosityRaiser:
             snapshot: The User the reply went to.
             question: What the reply was meant to ask.
             reply_parts: The reply's texts, in order.
+            goal: What Zeph wants to learn by asking it; a reply that asks
+                toward it from another angle counts as asking it.
 
         Returns:
             True if the reply asked it.
@@ -690,7 +911,9 @@ class CuriosityRaiser:
                 history=[
                     ChatLine(
                         role=ChatRole.USER,
-                        text=describe_reply_for_asked_check(question, reply_parts),
+                        text=describe_reply_for_asked_check(
+                            question, reply_parts, goal
+                        ),
                     )
                 ],
             )
@@ -707,19 +930,30 @@ class CuriosityKeepingContext:
     Attributes:
         user_id: The User they are about.
         now: When the changes are made.
+        today: The day it is for the User, in their time zone.
+        ask_by_days: How long after the later of today and its "not before"
+            day a Curiosity may be asked when the model gives no "ask by" day.
+        wait_again: How long a Curiosity partly or not learned waits before
+            it is due again: the Agenda's wait for the User's directness.
         known: The waiting Curiosities and those raised in this
             Conversation, by the number the model was shown.
         raised_here: The IDs of those raised in this Conversation.
         items: The User's Memory Items, by number.
         threads: The Life Threads the model was shown, by number.
+        pattern_types: The Pattern Types in the catalog now, by ID, which
+            a Pattern guess may name.
     """
 
     user_id: UUID
     now: datetime
+    today: date
+    ask_by_days: timedelta
+    wait_again: timedelta
     known: dict[int, Curiosity]
     raised_here: set[UUID]
     items: dict[int, MemoryItem]
     threads: dict[int, LifeThread]
+    pattern_types: Mapping[str, PatternType]
 
 
 def read_curiosity_keeping_answer(answer: str) -> list[Any] | None:
@@ -792,6 +1026,83 @@ def read_how_sure(value: Any) -> HowSure:
     return HowSure.LOW
 
 
+@dataclass(frozen=True)
+class GuessRead:
+    """The kind of guess a new Curiosity holds, with its Pattern IDs.
+
+    Attributes:
+        kind: What the guess is about.
+        pattern_type_id: The Pattern Type of a Pattern guess; None otherwise.
+        sign_id: The sign of that Pattern Type; None otherwise.
+    """
+
+    kind: GuessKind
+    pattern_type_id: str | None = None
+    sign_id: str | None = None
+
+
+def read_guess(
+    entry: dict[str, Any],
+    guess: str | None,
+    pattern_types: Mapping[str, PatternType],
+) -> GuessRead:
+    """Read the kind of guess the model gave a new Curiosity, and its Pattern IDs.
+
+    Args:
+        entry: The Curiosity, as the model wrote it.
+        guess: Its guess; None for one without.
+        pattern_types: The Pattern Types in the catalog now, by ID.
+
+    Returns:
+        "none" without a guess. A Pattern guess keeps its Pattern Type and
+        sign only when the Pattern Type is in the catalog and the sign is
+        one of its signs for it; otherwise it is an open guess. Otherwise
+        "fact" or "open" as written, and "fact" for a missing or odd value.
+    """
+    if guess is None:
+        return GuessRead(GuessKind.NONE)
+    value = entry.get("guess_kind")
+    if value == GuessKind.PATTERN.value:
+        pattern_type = pattern_types.get(str(entry.get("pattern_type")))
+        sign_id = entry.get("sign")
+        if pattern_type is not None and sign_id in {
+            sign.id for sign in pattern_type.signs
+        }:
+            return GuessRead(GuessKind.PATTERN, pattern_type.id, str(sign_id))
+        return GuessRead(GuessKind.OPEN)
+    if value == GuessKind.OPEN.value:
+        return GuessRead(GuessKind.OPEN)
+    return GuessRead(GuessKind.FACT)
+
+
+def read_outcome(value: Any) -> CuriosityOutcome | None:
+    """Read what the model said came of asking a Curiosity.
+
+    Args:
+        value: The value, e.g. "partly".
+
+    Returns:
+        The outcome; None if it names none.
+    """
+    if value in {outcome.value for outcome in CuriosityOutcome}:
+        return CuriosityOutcome(value)
+    return None
+
+
+def read_guess_result(value: Any) -> GuessResult | None:
+    """Read whether the model said a Curiosity's guess held.
+
+    Args:
+        value: The value, e.g. "confirmed".
+
+    Returns:
+        The result; None if it names none.
+    """
+    if value in {result.value for result in GuessResult}:
+        return GuessResult(value)
+    return None
+
+
 def read_aim(entry: dict[str, Any]) -> CuriosityAim | None:
     """Read the aim the model gave a new Curiosity.
 
@@ -832,6 +1143,30 @@ def read_number(entry: dict[str, Any], key: str) -> int | None:
     return value
 
 
+def plan_ask_by(
+    given: Any, not_before: date | None, today: date, ask_by_days: timedelta
+) -> date:
+    """Work out the last day a Curiosity may be asked.
+
+    Args:
+        given: The "ask by" day the model wrote, as YYYY-MM-DD; None if it
+            wrote none.
+        not_before: The first day it may be asked; None for any day.
+        today: The day it is saved or changed, in the User's time zone.
+        ask_by_days: How long it may be asked when the model gives no day.
+
+    Returns:
+        The model's day when it can be read and is no earlier than the later
+        of today and "not before"; otherwise that later day plus the days
+        given.
+    """
+    earliest = max(today, not_before) if not_before else today
+    model_day = read_day(given)
+    if model_day is not None and model_day >= earliest:
+        return model_day
+    return earliest + ask_by_days
+
+
 def plan_new_curiosity(
     entry: dict[str, Any], context: CuriosityKeepingContext
 ) -> Curiosity | None:
@@ -842,16 +1177,21 @@ def plan_new_curiosity(
         context: What it is checked against.
 
     Returns:
-        The Curiosity, with its guess and how sure the model is if it wrote
-        one; None if it has no question, no aim or a "not before" day that
-        can't be read. An unknown Memory Item or Thread number is left out.
+        The Curiosity, with its goal, its guess, kind of guess, Pattern IDs
+        for a Pattern guess and how sure the model is if it wrote one, and
+        an "ask by" day: the model's, or
+        the default when it gave none or one that can't be used; None if it
+        has no question, no goal, no aim or a "not before" day that can't be
+        read. An unknown Memory Item or Thread number is left out.
     """
     question = read_text(entry, "ask")
+    goal = read_text(entry, "goal")
     aim = read_aim(entry)
     not_before_given = entry.get("not_before")
     not_before = read_day(not_before_given)
     if (
         question is None
+        or goal is None
         or aim is None
         or (not_before_given is not None and not_before is None)
     ):
@@ -859,12 +1199,16 @@ def plan_new_curiosity(
     item = context.items.get(read_number(entry, "memory_item") or 0)
     thread = context.threads.get(read_number(entry, "thread") or 0)
     guess = read_text(entry, "guess")
+    guess_read = read_guess(entry, guess, context.pattern_types)
     return Curiosity(
         id=uuid4(),
         user_id=context.user_id,
         question=question,
         why=read_text(entry, "why") or "",
         not_before=not_before,
+        not_after=plan_ask_by(
+            entry.get("not_after"), not_before, context.today, context.ask_by_days
+        ),
         sensitivity=read_sensitivity(
             entry.get("sensitivity"), CuriositySensitivity.LOW
         ),
@@ -875,19 +1219,78 @@ def plan_new_curiosity(
         source_life_thread_id=thread.id if thread else None,
         guess=guess,
         how_sure=read_how_sure(entry.get("how_sure")) if guess else None,
+        goal=goal,
+        guess_kind=guess_read.kind,
+        pattern_type_id=guess_read.pattern_type_id,
+        sign_id=guess_read.sign_id,
     )
 
 
-def plan_waiting_change(entry: dict[str, Any], existing: Curiosity) -> Curiosity:
+def plan_judged_curiosity(
+    entry: dict[str, Any],
+    existing: Curiosity,
+    reaction: ThreadReaction | None,
+    context: CuriosityKeepingContext,
+) -> Curiosity | None:
+    """Apply the outcome the model judged for a Curiosity raised in the Conversation.
+
+    Args:
+        entry: What it wrote, e.g. {"curiosity": 1, "outcome": "partly"}.
+        existing: The raised Curiosity.
+        reaction: How the User took it: what the model wrote, else what the
+            Reply Plan saved; None if neither is known.
+        context: Today, the default number of days it may be asked and the
+            wait before it is due again.
+
+    Returns:
+        It with its outcome and guess result, and where it now stands: still
+        raised after a brush-off or an ask to drop; closed once learned;
+        waiting and due again at once after a change of subject; otherwise
+        waiting and due again after the wait. None when the model judged no
+        outcome, or code wrote it, since the Agenda judges its own.
+    """
+    outcome = read_outcome(entry.get("outcome"))
+    if outcome is None or existing.aim in AIMS_WRITTEN_BY_CODE:
+        return None
+    judged = replace(
+        existing,
+        outcome=outcome,
+        guess_result=read_guess_result(entry.get("guess_result"))
+        if existing.guess
+        else None,
+    )
+    if reaction in BRUSH_OFFS:
+        return judged
+    if outcome == CuriosityOutcome.LEARNED:
+        return replace(judged, state=CuriosityState.CLOSED)
+    not_before = (
+        None
+        if reaction == ThreadReaction.CHANGED_SUBJECT
+        else context.today + context.wait_again
+    )
+    return replace(
+        judged,
+        state=CuriosityState.WAITING,
+        not_before=not_before,
+        not_after=plan_ask_by(None, not_before, context.today, context.ask_by_days),
+    )
+
+
+def plan_waiting_change(
+    entry: dict[str, Any], existing: Curiosity, context: CuriosityKeepingContext
+) -> Curiosity:
     """Apply what the model wrote about a waiting Curiosity.
 
     Args:
         entry: What it wrote, e.g. {"curiosity": 2, "close": true}.
         existing: The waiting Curiosity.
+        context: Today and the default number of days it may be asked.
 
     Returns:
         It closed, or with its new details; a "not before" day that can't be
-        read keeps the old one.
+        read keeps the old one. Its "ask by" day is worked out again when
+        the model gives a readable one or moves "not before"; otherwise it
+        is kept.
     """
     if entry.get("close") is True:
         return replace(existing, state=CuriosityState.CLOSED)
@@ -895,11 +1298,20 @@ def plan_waiting_change(entry: dict[str, Any], existing: Curiosity) -> Curiosity
     if "not_before" in entry:
         given = entry["not_before"]
         not_before = None if given is None else read_day(given) or not_before
+    not_after = existing.not_after
+    if (
+        read_day(entry.get("not_after")) is not None
+        or not_before != existing.not_before
+    ):
+        not_after = plan_ask_by(
+            entry.get("not_after"), not_before, context.today, context.ask_by_days
+        )
     return replace(
         existing,
         question=read_text(entry, "ask") or existing.question,
         why=read_text(entry, "why") or existing.why,
         not_before=not_before,
+        not_after=not_after,
         sensitivity=read_sensitivity(entry.get("sensitivity"), existing.sensitivity),
     )
 
@@ -911,18 +1323,21 @@ def plan_curiosity_changes(
 
     An entry without a number is a new Curiosity. One with the number of a
     waiting Curiosity changes or closes it, and one with the number of a
-    Curiosity raised in this Conversation records how the User took it. An
-    unknown number, or a number already used, is skipped.
+    Curiosity raised in this Conversation records how the User took it and
+    what came of asking it. An unknown number, or a number already used, is
+    skipped.
 
     Args:
         entries: The Curiosities, as the model wrote them.
         context: What they are checked against.
 
     Returns:
-        The new and changed Curiosities and the reactions.
+        The new and changed Curiosities, the reactions and the raised ones
+        judged.
     """
     added: list[Curiosity] = []
     updated: list[Curiosity] = []
+    judged: list[Curiosity] = []
     reactions: dict[UUID, ThreadReaction] = {}
     used_numbers: set[int] = set()
     for entry in entries:
@@ -942,11 +1357,18 @@ def plan_curiosity_changes(
             reaction = entry.get("reaction")
             if reaction in {value.value for value in ThreadReaction}:
                 reactions[existing.id] = ThreadReaction(reaction)
+            outcome = plan_judged_curiosity(
+                entry, existing, reactions.get(existing.id, existing.reaction), context
+            )
+            if outcome is not None:
+                judged.append(outcome)
             continue
-        changed = plan_waiting_change(entry, existing)
+        changed = plan_waiting_change(entry, existing, context)
         if changed != existing:
             updated.append(changed)
-    return CuriosityChanges(added=added, updated=updated, reactions=reactions)
+    return CuriosityChanges(
+        added=added, updated=updated, reactions=reactions, judged=judged
+    )
 
 
 def close_oldest_over_limit(
@@ -988,9 +1410,11 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
         raised_here: The IDs of those raised in this Conversation.
 
     Returns:
-        E.g. "(waiting; not before 13 Nov 2026; sensitivity low) How did the
-        presentation go? Why: They were nervous.", then "Guess (how sure:
-        low): ..." if it holds one.
+        E.g. "(waiting; not before 13 Nov 2026; ask by 20 Nov 2026;
+        sensitivity low) How did the presentation go? Why: They were
+        nervous.", then "Goal: ..." and "Guess (fact; how sure: low): ..."
+        if it has them; a Pattern guess names its Pattern Type and sign,
+        e.g. "Guess (pattern CONF.AVOID.BELONG sign I2; how sure: low)".
     """
     if curiosity.id in raised_here:
         state = "brought up in this Conversation"
@@ -1000,13 +1424,52 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
             if curiosity.not_before
             else "any day"
         )
-        state = f"waiting; {day}; sensitivity {curiosity.sensitivity.value}"
+        ask_by = (
+            f"; ask by {format_date(curiosity.not_after)}"
+            if curiosity.not_after
+            else ""
+        )
+        state = f"waiting; {day}{ask_by}; sensitivity {curiosity.sensitivity.value}"
+    goal = f" Goal: {curiosity.goal}" if curiosity.goal else ""
+    pattern_ids = (
+        f" {curiosity.pattern_type_id} sign {curiosity.sign_id}"
+        if curiosity.pattern_type_id
+        else ""
+    )
+    kind = (
+        f"{curiosity.guess_kind.value}{pattern_ids}; "
+        if curiosity.guess_kind not in (None, GuessKind.NONE)
+        else ""
+    )
     guess = (
-        f" Guess (how sure: {how_sure_word(curiosity.how_sure)}): {curiosity.guess}"
+        f" Guess ({kind}how sure: {how_sure_word(curiosity.how_sure)}): "
+        f"{curiosity.guess}"
         if curiosity.guess
         else ""
     )
-    return f"({state}) {curiosity.question} Why: {curiosity.why}{guess}"
+    return f"({state}) {curiosity.question} Why: {curiosity.why}{goal}{guess}"
+
+
+def describe_catalog_for_guesses(pattern_types: Mapping[str, PatternType]) -> str:
+    """Write the Pattern Catalog as the keeping model reads it, to tie a guess to.
+
+    Args:
+        pattern_types: The Pattern Types in the catalog now, by ID.
+
+    Returns:
+        Each Pattern Type's ID, name and what it is, then its signs for it
+        with their IDs, a blank line apart; "None." for an empty catalog.
+    """
+    return (
+        "\n\n".join(
+            f"{pattern_type.id}: {pattern_type.name}\n"
+            f"What it is: {pattern_type.definition}\n"
+            "Signs:\n"
+            + "\n".join(f"- {sign.id}: {sign.text}" for sign in pattern_type.signs)
+            for pattern_type in pattern_types.values()
+        )
+        or "None."
+    )
 
 
 def describe_unmade_next_move(reply_plans: Sequence[ReplyPlan]) -> str:
@@ -1058,8 +1521,8 @@ def describe_curiosities_to_keep(
 
     Returns:
         Today's date, the Memory Items, Threads and Curiosities, those asked
-        recently, those they asked to drop, the unmade next Move, and the
-        Conversation.
+        recently, those they asked to drop, the unmade next Move, the
+        Pattern Catalog with IDs, and the Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
@@ -1095,6 +1558,8 @@ def describe_curiosities_to_keep(
         f"They asked Zeph to drop these; never ask about them again unless they "
         f"bring it up:\n{dropped_lines or 'None.'}\n\n"
         f"A next Move Zeph had in mind but never made:\n{unmade_next_move}\n\n"
+        f"The Pattern Catalog, for a guess about how they act:\n"
+        f"{describe_catalog_for_guesses(context.pattern_types)}\n\n"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
 
@@ -1113,6 +1578,7 @@ class CuriosityKeeper:
         chat_model: UsageRecordingChatModel,
         embedder: Embedder,
         clock: Clock,
+        pattern_catalog: PatternCatalogService,
     ) -> None:
         """Set up the keeper.
 
@@ -1122,11 +1588,14 @@ class CuriosityKeeper:
             chat_model: Writes the Curiosities and records the tokens used.
             embedder: Embeds the Conversation to find the Threads it touches.
             clock: Tells the current time.
+            pattern_catalog: Reads the Pattern Types in the catalog now, which
+                a Pattern guess may name.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._embedder = embedder
         self._clock = clock
+        self._pattern_catalog = pattern_catalog
 
     def keep_from(
         self,
@@ -1138,7 +1607,8 @@ class CuriosityKeeper:
 
         The model sees the User's Memory Items, the Threads the Conversation
         touches, their waiting Curiosities, those raised in it, those raised
-        recently and the next Move the Companion had in mind but never made.
+        recently, the next Move the Companion had in mind but never made and
+        the Pattern Catalog with IDs.
         An unreadable answer is asked again once; if it is still unreadable
         nothing changes.
 
@@ -1175,12 +1645,21 @@ class CuriosityKeeper:
         context = CuriosityKeepingContext(
             user_id=user_id,
             now=self._clock.now(),
+            today=snapshot.today,
+            ask_by_days=snapshot.settings.get(CURIOSITY_ASK_BY),
+            wait_again=snapshot.settings.get(
+                EXPLORATION_WAIT_BY_DIRECTNESS[snapshot.user.directness]
+            ),
             known=dict(enumerate([*raised_here, *waiting], start=1)),
             raised_here={curiosity.id for curiosity in raised_here},
             items=dict(
                 enumerate(self._repositories.user_memory.list_items(user_id), start=1)
             ),
             threads=dict(enumerate(threads.values(), start=1)),
+            pattern_types={
+                entry.pattern_type.id: entry.pattern_type
+                for entry in self._pattern_catalog.catalog()
+            },
         )
         recently_raised = [
             curiosity
@@ -1188,6 +1667,7 @@ class CuriosityKeeper:
                 user_id, RECENTLY_RAISED_TO_SHOW
             )
             if curiosity.raised_conversation_id != conversation_id
+            and curiosity.state != CuriosityState.WAITING
         ]
         category_names = {
             category.id: category.name

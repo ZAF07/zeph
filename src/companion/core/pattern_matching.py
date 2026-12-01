@@ -41,7 +41,7 @@ from companion.core.user_snapshot import UserSnapshotLoader
 
 logger = logging.getLogger(__name__)
 
-NOT_NOTICING = "Pattern noticing doesn't work for them, or they haven't pressed Got it"
+NOT_NOTICING = "Pattern noticing doesn't work for them"
 FAILED = "it failed; see the backend log"
 
 
@@ -268,9 +268,8 @@ class PatternMatcher:
     def match(self, pattern_type_ids: Sequence[str] = ()) -> list[UserMatchingReport]:
         """Match every Pattern with no Pattern Type that wasn't matched yet.
 
-        Only Users for whom Pattern noticing works and who have pressed "Got
-        it" are looked at; the others are left for a later run. One User
-        failing never stops the rest.
+        Only Users for whom Pattern noticing works are looked at; the others
+        are left for a later run. One User failing never stops the rest.
 
         Args:
             pattern_type_ids: The Pattern Types to match against, e.g. the

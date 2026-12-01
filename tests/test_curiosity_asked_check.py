@@ -17,6 +17,7 @@ from tests.fakes import (
 from tests.telegram_helpers import connect_telegram, owner_headers
 from tests.test_curiosities import (
     PRESENTATION,
+    PRESENTATION_GOAL,
     bring_up_curiosity,
     presentation_is_due,
     reply_plan_sees,
@@ -65,7 +66,6 @@ def test_a_picked_curiosity_the_reply_never_asked_stays_waiting_and_is_offered_a
     assert curiosity["raised_at"] is None
     assert curiosity["raised_conversation_id"] is None
     assert f"[1] {PRESENTATION}" in next_message
-    assert "raised 0 of at most 1 in this Conversation" in next_message
     assert "was meant to ask" not in next_message
 
 
@@ -92,7 +92,8 @@ def test_the_asked_check_reads_the_question_and_the_reply_as_sent(
     assert check.thinking is False
     assert check.model == seeded_settings["check_in_model"]
     assert check.history[0].text == (
-        f"What the reply was meant to ask: {PRESENTATION}\n\n"
+        f"What the reply was meant to ask: {PRESENTATION}\n"
+        f"What Zeph wants to learn by asking it: {PRESENTATION_GOAL}\n\n"
         "The reply:\nhey!\nhow did the presentation go in the end?"
     )
     assert chat_model.call_order[-3:] == ["reply", "claim_check", "asked_check"]

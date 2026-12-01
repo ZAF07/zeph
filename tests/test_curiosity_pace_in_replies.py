@@ -32,7 +32,7 @@ from tests.test_older_summaries import set_settings
 
 DESK = "Did the new desk arrive?"
 CAT = "How is the cat?"
-NONE_OFFERED = "in this reply):\nNone."
+NONE_OFFERED = "whose time has come:\nNone."
 GET_CURIOUS_LINE = "- Get curious:"
 A_MINUTE = timedelta(minutes=1)
 
@@ -172,9 +172,8 @@ def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
     shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
         "reply_plan_shape"
     ]
-    assert f"was meant to ask: {PRESENTATION} If Zeph's messages did ask it" in (
-        after_opener
-    )
+    assert f"which it is following up: {PRESENTATION}" in after_opener
+    assert "If Zeph's messages did ask it" in after_opener
     assert reactions(engine)[PRESENTATION] == "brushed_off"
     assert f"[1] {DESK}" in saw
     assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (0, False)
@@ -312,7 +311,6 @@ def test_the_replies_between_curiosities_count_across_conversations(
 
     next_conversation = send(client, chat_model, clock, "morning!")
 
-    assert "raised 0 of at most 1 in this Conversation" in next_conversation
     assert NONE_OFFERED in next_conversation
 
 
@@ -335,7 +333,6 @@ def test_follow_ups_stop_at_their_cap_and_use_none_of_the_curiosity_limit(
 
     assert GET_CURIOUS_LINE in first
     assert GET_CURIOUS_LINE not in after_cap
-    assert "raised 0 of at most 1 in this Conversation" in after_cap
     assert f"[1] {PRESENTATION}" in after_cap
 
 
@@ -469,7 +466,7 @@ def test_a_reaction_is_read_only_when_the_last_reply_asked_a_curiosity(
 
     saw = send(client, chat_model, clock, "hey you", curiosity_taken="brushed_off")
 
-    assert "was meant to ask" not in saw
+    assert "which it is following up" not in saw
     assert set(reactions(engine).values()) == {None}
 
 

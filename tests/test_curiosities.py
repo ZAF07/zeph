@@ -27,6 +27,7 @@ from tests.test_post_conversation import processing_answer, quiet_gap
 
 PRESENTATION = "How did the big presentation go?"
 PRESENTATION_WHY = "They were nervous about presenting to the board on Thursday."
+PRESENTATION_GOAL = "how the board took the presentation"
 FRIDAY = "2026-11-13"
 
 
@@ -41,6 +42,7 @@ def new_curiosity(
     not_before: str | None = FRIDAY,
     sensitivity: str = "low",
     aim: str | None = "look_back",
+    goal: str | None = PRESENTATION_GOAL,
     **source: int,
 ) -> dict[str, Any]:
     """Build a new Curiosity as the keeping model writes it."""
@@ -48,6 +50,7 @@ def new_curiosity(
         "aim": aim,
         "ask": ask,
         "why": why,
+        "goal": goal,
         "not_before": not_before,
         "sensitivity": sensitivity,
         **source,
@@ -187,7 +190,7 @@ def test_a_conversation_end_saves_a_curiosity_offered_once_its_day_has_come(
     assert PRESENTATION not in thursday
     assert f"[1] {PRESENTATION} Why: {PRESENTATION_WHY}" in friday
     assert "Sensitivity: low." in friday
-    assert "raised 0 of at most 1 in this Conversation" in friday
+    assert "in this Conversation; at most" not in friday
 
 
 def test_a_curiosity_brought_up_reaches_the_reply_and_is_marked_raised(
@@ -216,7 +219,7 @@ def test_a_curiosity_brought_up_reaches_the_reply_and_is_marked_raised(
     assert curiosity["raised_at"] is not None
     assert curiosity["raised_conversation_id"] is not None
     assert f"[1] {PRESENTATION}" not in next_message
-    assert f"was meant to ask: {PRESENTATION}" in next_message
+    assert f"which it is following up: {PRESENTATION}" in next_message
 
 
 def test_a_curiosity_woven_in_is_still_asked_in_this_reply(
@@ -287,8 +290,7 @@ def test_no_curiosity_is_offered_once_the_admin_set_number_was_raised(
     third = reply_plan_sees(client, chat_model, "ok")
     raised = [row for row in stored_curiosities(engine) if row["state"] == "raised"]
 
-    assert "raised 0 of at most 2 in this Conversation" in first
-    assert "raised 1 of at most 2 in this Conversation" in second
+    assert f"[1] {PRESENTATION}" in first
     assert "[1] Did the new desk arrive?" in second
     assert "How is the cat?" in second
     assert "] Did the new desk arrive?" not in third
@@ -368,10 +370,14 @@ def test_a_conversation_end_updates_and_closes_waiting_curiosities(
     keeper_saw = chat_model.curiosity_keeping_calls[-1].history[0].text
     rows = {row["question"]: row for row in stored_curiosities(engine)}
 
-    assert f"[1] (waiting; not before 13 Nov 2026; sensitivity low) {PRESENTATION}" in (
-        keeper_saw
-    )
-    assert "[2] (waiting; any day; sensitivity low) Still playing piano?" in keeper_saw
+    assert (
+        f"[1] (waiting; not before 13 Nov 2026; ask by 20 Nov 2026; sensitivity "
+        f"low) {PRESENTATION}"
+    ) in keeper_saw
+    assert (
+        "[2] (waiting; any day; ask by 18 Nov 2026; sensitivity low) "
+        "Still playing piano?"
+    ) in keeper_saw
     assert str(rows[PRESENTATION]["not_before"]) == "2026-11-17"
     assert rows[PRESENTATION]["why"] == "Moved to Monday."
     assert rows[PRESENTATION]["state"] == "waiting"

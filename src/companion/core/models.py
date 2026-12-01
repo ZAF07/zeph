@@ -258,8 +258,6 @@ class User:
             for them; a setting is left out once the User changes it.
         data_deletion_requested_at: When they asked in chat to delete their
             data and are yet to reply with the confirmation word; None if not.
-        pattern_noticing_told_at: When they pressed "Got it" on the notice
-            saying Zeph keeps quotes as evidence; none is kept before.
         familiarity: How well the Companion knows them, as worked out when
             their last Conversation ended.
         contested_gathering_enabled: Whether the Companion may keep noting
@@ -285,7 +283,6 @@ class User:
     settings_changed_in_chat: dict[ChatSetting, datetime] = field(default_factory=dict)
     settings_changed_by_admin: dict[ChatSetting, datetime] = field(default_factory=dict)
     data_deletion_requested_at: datetime | None = None
-    pattern_noticing_told_at: datetime | None = None
     familiarity: Familiarity = Familiarity.NEW
     contested_gathering_enabled: bool = True
 
@@ -1152,6 +1149,7 @@ class ThreadReaction(StrEnum):
     """How the User took it when the Companion brought up a Life Thread or Curiosity."""
 
     ENGAGED = "engaged"
+    CHANGED_SUBJECT = "changed_subject"
     BRUSHED_OFF = "brushed_off"
     ASKED_TO_DROP = "asked_to_drop"
 
@@ -1251,6 +1249,10 @@ class Pattern:
             Pattern that isn't unmatched.
         unmatched_entry_id: The unmatched entry its general description
             was grouped under; None when it has none yet.
+        situation: The kind of situation an unmatched Pattern shows up in,
+            worded as something to ask about, never a claim about the User
+            (e.g. "how they choose when there's an easy way and a hard
+            way"); None when it has none yet.
     """
 
     id: UUID
@@ -1264,6 +1266,7 @@ class Pattern:
     matched_pattern_type_id: str | None = None
     general_description: str | None = None
     unmatched_entry_id: UUID | None = None
+    situation: str | None = None
 
     @property
     def thread_ids(self) -> set[UUID]:
@@ -1399,7 +1402,13 @@ class CuriosityState(StrEnum):
 
 
 class CuriosityAim(StrEnum):
-    """What a Curiosity is trying to learn. One with no aim is never made."""
+    """What a Curiosity is trying to learn. One with no aim is never made.
+
+    Exploration is an Exploration's need about a Pattern of a Pattern Type.
+    Opening is a part-of-life or unmatched Exploration's need (ADR-0035):
+    asked only from an opening in what the User is already saying, so it
+    comes after every other Curiosity code wrote and never in a Check-in.
+    """
 
     COMMITMENT = "commitment"
     LOOK_BACK = "look_back"
@@ -1408,11 +1417,48 @@ class CuriosityAim(StrEnum):
     EXPLORATION = "exploration"
     STARTER = "starter"
     PREDICTION = "prediction"
+    OPENING = "opening"
+
+
+class GuessKind(StrEnum):
+    """What a Curiosity's guess is about.
+
+    A fact guess is about their life (who, where, what); a Pattern guess is
+    about how they act and is tied to a Pattern Type; an open guess is about
+    how they act and fits no Pattern Type; none means it holds no guess.
+    """
+
+    FACT = "fact"
+    PATTERN = "pattern"
+    OPEN = "open"
+    NONE = "none"
+
+
+class CuriosityOutcome(StrEnum):
+    """What came of asking a Curiosity, judged when its Conversation ends."""
+
+    LEARNED = "learned"
+    PARTLY = "partly"
+    NOT_LEARNED = "not_learned"
+
+
+class GuessResult(StrEnum):
+    """Whether a Curiosity's guess held, judged when its Conversation ends."""
+
+    CONFIRMED = "confirmed"
+    WRONG = "wrong"
+    UNCLEAR = "unclear"
 
 
 AIMS_WRITTEN_BY_CODE = frozenset(
-    {CuriosityAim.EXPLORATION, CuriosityAim.STARTER, CuriosityAim.PREDICTION}
+    {
+        CuriosityAim.EXPLORATION,
+        CuriosityAim.STARTER,
+        CuriosityAim.PREDICTION,
+        CuriosityAim.OPENING,
+    }
 )
+AGENDA_AIMS = frozenset({CuriosityAim.EXPLORATION, CuriosityAim.OPENING})
 
 
 @dataclass(frozen=True)
@@ -1459,6 +1505,18 @@ class Curiosity:
             a Prediction; deleting that Pattern deletes it.
         prediction_id: The Prediction it asks about; None when it tells
             the reply to give the Pattern a new Prediction.
+        goal: What Zeph wants to learn by asking it; None for one saved
+            before goals, or one code wrote.
+        guess_kind: What its guess is about; None for one saved before
+            kinds of guess, or one code wrote.
+        outcome: What came of asking it, judged when the Conversation it was
+            raised in ended; None until then.
+        guess_result: Whether its guess held, judged with the outcome; None
+            without a guess or until then.
+        pattern_type_id: The Pattern Type a Pattern guess is about, e.g.
+            `CONF.AVOID.BELONG`; None for any other Curiosity.
+        sign_id: The sign of that Pattern Type the guess expects to see,
+            e.g. `I2`; None for any other Curiosity.
     """
 
     id: UUID
@@ -1483,6 +1541,12 @@ class Curiosity:
     not_after: date | None = None
     pattern_id: UUID | None = None
     prediction_id: UUID | None = None
+    goal: str | None = None
+    guess_kind: GuessKind | None = None
+    outcome: CuriosityOutcome | None = None
+    guess_result: GuessResult | None = None
+    pattern_type_id: str | None = None
+    sign_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -1495,11 +1559,16 @@ class CuriosityChanges:
             raised meanwhile is left as it is.
         reactions: How the User took Curiosities raised in the Conversation,
             by Curiosity ID.
+        judged: Curiosities raised in the Conversation, with their outcome
+            and guess result and where they now stand: closed, waiting
+            again with new days, or still raised. One no longer raised is
+            left as it is.
     """
 
     added: list[Curiosity]
     updated: list[Curiosity]
     reactions: dict[UUID, ThreadReaction]
+    judged: list[Curiosity] = field(default_factory=list)
 
 
 class MoveRole(StrEnum):
@@ -1571,6 +1640,10 @@ class CuriosityToRaise:
         how: Lead with it, or weave it in.
         guess: The guess it holds, when it was chosen; None for a plain one.
         how_sure: How sure the Companion was of the guess; None without one.
+        goal: What Zeph wants to learn by asking it; None for one without.
+        guess_kind: What its guess is about; None for one without.
+        outcome: What came of asking it the last time; None if it was never
+            asked and judged.
     """
 
     curiosity_id: UUID
@@ -1579,6 +1652,9 @@ class CuriosityToRaise:
     how: BringUpWay
     guess: str | None = None
     how_sure: HowSure | None = None
+    goal: str | None = None
+    guess_kind: GuessKind | None = None
+    outcome: CuriosityOutcome | None = None
 
 
 @dataclass(frozen=True)
@@ -1753,8 +1829,12 @@ class ReplyPlanForm:
             patterns the Companion sees in them.
         curiosity_not_asked_why: Why no Curiosity is asked, when the Need
             asks them by default and one was offered; "" otherwise.
-        curiosity_taken: How the User took the Curiosity Zeph asked in its
-            last reply; None when it asked none, or it can't be told.
+        curiosity_taken: How the User has taken the Curiosity Zeph is
+            following up in this Conversation; None when there is none, or
+            it can't be told.
+        follow_up_curiosity: Whether the reply follows up the Curiosity
+            Zeph asked earlier in this Conversation: after a vague or short
+            answer, or circling back after a change of subject.
     """
 
     need: str
@@ -1785,6 +1865,7 @@ class ReplyPlanForm:
     asked_for_patterns: bool = False
     curiosity_not_asked_why: str = ""
     curiosity_taken: ThreadReaction | None = None
+    follow_up_curiosity: bool = False
 
 
 @dataclass(frozen=True)
@@ -2624,6 +2705,15 @@ class UnderstandingShape:
     past_look_ups: int
 
 
+class AimKind(StrEnum):
+    """The kind of aim of an Agenda entry, as Admins read it."""
+
+    NOTICED = "noticed"
+    SUSPECTED = "suspected"
+    PART_OF_LIFE = "part_of_life"
+    UNMATCHED = "unmatched"
+
+
 @dataclass(frozen=True)
 class ReplyPlanShape:
     """The shape of a Reply Plan, kept for every User. Never any words.
@@ -2666,6 +2756,8 @@ class ReplyPlanShape:
         pattern_shared: Whether the check after the reply found the Pattern
             was shared; None when the reply wasn't to share one, or the
             check hasn't run.
+        agenda_aims: The kind of aim of each Agenda entry it was given, in
+            rank order; None on a shape saved before this was recorded.
     """
 
     need: str
@@ -2688,6 +2780,7 @@ class ReplyPlanShape:
     pattern_to_share_offered: bool | None = None
     pattern_share_planned: bool | None = None
     pattern_shared: bool | None = None
+    agenda_aims: tuple[AimKind, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -3643,46 +3736,82 @@ class PatternMove:
 
 
 class ExplorationState(StrEnum):
-    """Where an Exploration stands on its User's Agenda."""
+    """Where an Exploration stands on its User's Agenda.
+
+    Stopped is only for a part-of-life or unmatched aim the User asked Zeph
+    to drop: it never wakes and never takes a place again.
+    """
 
     ACTIVE = "active"
     WAITING = "waiting"
     RESTING = "resting"
+    STOPPED = "stopped"
+
+
+class ExplorationKind(StrEnum):
+    """What an Exploration aims at (ADR-0035).
+
+    A Pattern of a Pattern Type; a part of life (a Pattern Area) Zeph has
+    few stories from; or an unmatched Pattern, asked about only as a kind
+    of situation. The last two take only places Patterns leave free.
+    """
+
+    PATTERN = "pattern"
+    PART_OF_LIFE = "part_of_life"
+    UNMATCHED = "unmatched"
 
 
 @dataclass(frozen=True)
 class Exploration:
-    """Zeph's ongoing effort on one suspected Pattern. Internal: never shown.
+    """Zeph's ongoing effort on one aim of the Agenda. Internal: never shown.
 
     Attributes:
         id: Our ID for it.
         user_id: The User it is about.
-        pattern_id: The Pattern it explores; deleting that Pattern deletes it.
-        pattern_type_id: That Pattern's Pattern Type's ID.
-        state: Active (on the Agenda), waiting for a place, or resting.
+        pattern_id: The Pattern it explores, of a Pattern Type or unmatched;
+            deleting that Pattern deletes it. None for a part of life.
+        pattern_type_id: That Pattern's Pattern Type's ID; None unless it
+            explores a Pattern of a Pattern Type.
+        state: Active (on the Agenda), waiting for a place, resting or
+            stopped.
         created_at: When it was made.
         updated_at: When its state last changed.
         rested_at: When it last started resting; None if it never did.
         woke_at: When it last woke from resting; None if it never did.
+        kind: What it aims at.
+        pattern_area: The part of life it aims at; None unless its kind is
+            part of life.
     """
 
     id: UUID
     user_id: UUID
-    pattern_id: UUID
-    pattern_type_id: str
+    pattern_id: UUID | None
+    pattern_type_id: str | None
     state: ExplorationState
     created_at: datetime
     updated_at: datetime
     rested_at: datetime | None = None
     woke_at: datetime | None = None
+    kind: ExplorationKind = ExplorationKind.PATTERN
+    pattern_area: PatternArea | None = None
 
 
 class ExplorationNeed(StrEnum):
-    """What an Exploration still needs to learn, in the order it is worked on."""
+    """What an Exploration still needs to learn, in the order it is worked on.
+
+    A noticed Pattern needs a second situation, then a missing Condition. A
+    suspected Pattern needs unclear stories settled, a counter-test, then a
+    missing Condition. A part-of-life aim needs a story about the User's own
+    part in something real in that part of life, and an unmatched aim a
+    story of its kind of situation.
+    """
 
     UNCLEAR = "unclear"
     COUNTER_TEST = "counter_test"
     MISSING_CONDITION = "missing_condition"
+    SECOND_SITUATION = "second_situation"
+    PART_OF_LIFE = "part_of_life"
+    UNMATCHED_SITUATION = "unmatched_situation"
 
 
 class ExplorationApproach(StrEnum):

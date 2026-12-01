@@ -27,7 +27,7 @@ Safety and a User's rights and privacy are never Features (the Safeguard, Crisis
 
 **Needs.** A Feature with `needs` works only while the one it needs works. So the Pattern chain is noticing → exploring → sharing. `FEATURES` lists each Feature after the one it needs, so a chain holds.
 
-Curiosities and Pattern noticing also make nothing new while User Memory doesn't work. That is not a `needs`: the Conversation-end steps in `src/companion/core/post_conversation.py` stop early when User Memory doesn't work, so the Users panel doesn't show it as the reason. Pattern noticing also waits until the User presses "Got it" on its notice (`may_keep_observations` in `src/companion/core/observations.py`).
+Curiosities and Pattern noticing also make nothing new while User Memory doesn't work. That is not a `needs`: the Conversation-end steps in `src/companion/core/post_conversation.py` stop early when User Memory doesn't work, so the Users panel doesn't show it as the reason.
 
 ### Does it work for this User?
 

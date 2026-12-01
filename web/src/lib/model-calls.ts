@@ -1,4 +1,5 @@
 import type {
+  AimKind,
   CheckInShape,
   ModelStep,
   ReplyPlanShape,
@@ -221,6 +222,35 @@ function patternToShareFacts(
   ];
 }
 
+const AIM_LABELS: Record<AimKind, string> = {
+  noticed: "noticed Pattern",
+  suspected: "suspected Pattern",
+  part_of_life: "part of life",
+  unmatched: "unmatched Pattern",
+};
+
+/**
+ * Says what each Agenda entry the Reply Plan was given aims at.
+ *
+ * @param shape - The Reply Plan's shape.
+ * @returns "Agenda: Suspected Pattern, part of life" in rank order, or
+ * "Empty"; nothing for a trace saved before it was recorded.
+ */
+function agendaFacts(
+  shape: ReplyPlanShape,
+): { label: string; value: string }[] {
+  if (shape.agenda_aims == null) {
+    return [];
+  }
+  const aims = shape.agenda_aims.map((aim) => AIM_LABELS[aim]).join(", ");
+  return [
+    {
+      label: "Agenda",
+      value: aims ? aims.charAt(0).toUpperCase() + aims.slice(1) : "Empty",
+    },
+  ];
+}
+
 /**
  * Lists the facts of a Reply Plan's shape, as labels and values.
  *
@@ -229,7 +259,7 @@ function patternToShareFacts(
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Pattern:
  * Used, not offered", "Check-in Kinds offered: 2", "Check-in Kind chosen:
  * None", "Curiosities offered: 2", "Curiosity asked: Yes", "Pattern to
- * share: Shared".
+ * share: Shared", "Agenda: Suspected Pattern, part of life".
  */
 export function replyPlanShapeFacts(
   shape: ReplyPlanShape,
@@ -260,5 +290,6 @@ export function replyPlanShapeFacts(
     { label: "Check-in Kind chosen", value: shape.check_in_kind ?? "None" },
     ...curiosityFacts(shape),
     ...patternToShareFacts(shape),
+    ...agendaFacts(shape),
   ];
 }

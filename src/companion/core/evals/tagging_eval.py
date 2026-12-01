@@ -523,9 +523,9 @@ def tagging_facts(
 def check_tagging_case(case: TaggingCase, companion: EvalCompanion) -> CaseCheckResult:
     """Tag Observations from an ended Conversation and check those kept.
 
-    The made-up User has Pattern noticing on and has been told. Their Life
-    Threads, the unclear stories they already have and the Conversation are
-    saved as if they had happened, with each story Zeph asked about raised
+    The made-up User has Pattern noticing on. Their Life Threads, the
+    unclear stories they already have and the Conversation are saved as if
+    they had happened, with each story Zeph asked about raised
     in the Conversation by an aimed Curiosity. Then the real tagging step
     runs alone an hour after the last message, with the Threads as the ones
     the Conversation touched.

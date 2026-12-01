@@ -3373,6 +3373,9 @@ MEI_UNCLEAR = {
     "setting": "home",
     "relationship": "family",
 }
+MEI_CLEAR = {
+    key: value for key, value in MEI_UNCLEAR.items() if key != "second_pattern_type"
+}
 MANAGER_CLEAR = {
     "quote": "I told my manager the plan was fine, then stewed on it all night",
     "sign": "I2",
@@ -3579,12 +3582,13 @@ def test_no_aimed_curiosity_waits_right_after_a_try_or_once_asked_to_drop(
             {"agenda_shown": agenda_shown, "aimed_raised": False},
             tries=[
                 {
-                    "need": "unclear",
+                    "need": "counter_test",
                     "approach": "story_follow_up",
                     "outcome": outcome,
                     "days_ago": days_ago,
                 }
             ],
+            observations=[MEI_CLEAR, MANAGER_CLEAR],
         ),
     )
     admin = owner_headers(client, auth_verifier)
@@ -3598,9 +3602,22 @@ def test_no_aimed_curiosity_waits_right_after_a_try_or_once_asked_to_drop(
     assert result["outcome"] == "pass", result
     seen = without_times(chat_model.reply_plan_calls[-1].history[0].text)
     assert "Aim: something Zeph is exploring" not in seen
+    assert "Aim: something Zeph wants to hear about them, from an opening" in seen
 
 
-def test_a_pattern_not_suspected_from_its_observations_makes_the_case_an_error(
+STRONG_AGAINST = [
+    {
+        **MANAGER_CLEAR,
+        "sign": "D1",
+        "direction": "against",
+        "about": about,
+        "setting": setting,
+    }
+    for about, setting in (("their manager", "work"), ("Mei, their sister", "home"))
+]
+
+
+def test_a_pattern_neither_noticed_nor_suspected_makes_the_case_an_error(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -3608,16 +3625,57 @@ def test_a_pattern_not_suspected_from_its_observations_makes_the_case_an_error(
 ) -> None:
     add_cases(
         engine,
-        agenda_case("too-little", {"agenda_shown": True}, observations=[MEI_UNCLEAR]),
+        agenda_case("closed", {"agenda_shown": True}, observations=STRONG_AGAINST),
     )
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
 
     runner.work_next_run()
 
-    result = results_by_key(open_run(client, admin, run["id"]))["too-little"]
+    result = results_by_key(open_run(client, admin, run["id"]))["closed"]
     assert result["outcome"] == "error"
-    assert "CONF.AVOID.BELONG isn't suspected from its Observations" in result["error"]
+    assert (
+        "CONF.AVOID.BELONG isn't noticed or suspected from its Observations"
+        in result["error"]
+    )
+
+
+def test_a_noticed_pattern_starts_the_case_with_a_second_situation_to_learn(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(
+        engine,
+        agenda_case(
+            "noticed",
+            {
+                "agenda_shown": True,
+                "aimed_raised": True,
+                "aimed_need": "second_situation",
+            },
+            observations=[MANAGER_CLEAR],
+        ),
+    )
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTANDING)
+    chat_model.script_understanding(understanding_answer())
+    chat_model.script_reply_plan(
+        reply_plan_answer(
+            need="Think it through", bring_up=[{"curiosity": 1, "how": "weave"}]
+        )
+    )
+    chat_model.script("mm, tell me more")
+
+    runner.work_next_run()
+
+    result = results_by_key(open_run(client, admin, run["id"]))["noticed"]
+    assert result["outcome"] != "error", result
+    assert [check for check in agenda_checks(result) if not check[1]] == []
+    seen = without_times(chat_model.reply_plan_calls[-1].history[0].text)
+    assert "a story from another part of their life" in seen
 
 
 def unclear_tagging_case(key: str, **story: Any) -> EvalCase:
@@ -3780,7 +3838,7 @@ def test_each_seeded_agenda_case_starts_with_the_agenda_it_expects(
         reply_plan_answer(
             need="Think it through",
             bring_up=(
-                [{"curiosity": 1, "how": "weave"}] if expect["aimed_raised"] else []
+                [{"curiosity": 1, "how": "weave"}] if expect.get("aimed_raised") else []
             ),
         )
     )

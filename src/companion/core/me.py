@@ -16,9 +16,6 @@ class Me:
             for them.
         personal_stickers_available: Whether Personal Stickers works for
             them; they have no switch of their own.
-        show_pattern_noticing_notice: Whether to show the notice saying Zeph now
-            keeps quotes as evidence: Pattern noticing works for them and
-            they haven't pressed "Got it" yet.
         pattern_sharing_works: Whether Pattern sharing works for them, so
             their switch for noting evidence on a Pattern they disagreed
             with is shown.
@@ -28,7 +25,6 @@ class Me:
     user_memory_available: bool
     photo_viewing_available: bool
     personal_stickers_available: bool
-    show_pattern_noticing_notice: bool
     pattern_sharing_works: bool
 
 
@@ -63,8 +59,6 @@ class MeService:
             personal_stickers_available=self._features.works_for(
                 user.id, Feature.PERSONAL_STICKERS
             ),
-            show_pattern_noticing_notice=user.pattern_noticing_told_at is None
-            and self._features.works_for(user.id, Feature.PATTERN_NOTICING),
             pattern_sharing_works=self._features.works_for(
                 user.id, Feature.PATTERN_SHARING
             ),

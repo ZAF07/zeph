@@ -644,10 +644,9 @@ class InProcessCompanion:
         )
 
     def turn_pattern_noticing_on(self) -> None:
-        """Turn Pattern noticing on for the made-up User, who has been told.
+        """Turn Pattern noticing on for the made-up User.
 
-        An Admin switches it on for them, and they press "Got it" on the
-        notice, so the tagging step runs for them.
+        An Admin switches it on for them, so the tagging step runs for them.
 
         Raises:
             EvalSetupError: If no User is connected.
@@ -663,19 +662,11 @@ class InProcessCompanion:
             200,
             "Turning Pattern noticing on",
         )
-        require_status(
-            self._client.post(
-                "/api/me/pattern-noticing-told", headers=self._user_headers()
-            ),
-            200,
-            "Pressing Got it on the Pattern noticing notice",
-        )
 
     def turn_pattern_exploring_on(self) -> None:
         """Turn Pattern noticing and exploring on for the made-up User.
 
-        An Admin switches each on for them, and they press "Got it" on the
-        Pattern noticing notice. Pattern sharing stays off.
+        An Admin switches each on for them. Pattern sharing stays off.
 
         Raises:
             EvalSetupError: If no User is connected.
@@ -687,7 +678,7 @@ class InProcessCompanion:
         """Turn Pattern noticing, exploring and sharing on for the made-up User.
 
         An Admin switches each on for them, in the order they need each
-        other, and they press "Got it" on the Pattern noticing notice.
+        other.
 
         Raises:
             EvalSetupError: If no User is connected.

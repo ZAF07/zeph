@@ -1075,6 +1075,7 @@ EXPLORATION_NEED_OPTIONS = [
     ChoiceOption("unclear", "An unclear story"),
     ChoiceOption("counter_test", "A counter-test"),
     ChoiceOption("missing_condition", "A missing Condition"),
+    ChoiceOption("second_situation", "A second situation"),
 ]
 
 STORY_FOLLOW_UP_OPTION = ChoiceOption("story_follow_up", "Story follow-up")
@@ -1085,13 +1086,13 @@ NOTICE_THIS_WEEK_OPTION = ChoiceOption("notice_this_week", "Notice this week")
 
 MADE_UP_PATTERNS_FIELD = group_list_field(
     "patterns",
-    "Suspected Patterns",
-    "Patterns Zeph suspects of the User. With any, the User has Pattern "
-    "noticing and Pattern exploring on. These are saved as real rows, then "
-    "the real Agenda code writes the Agenda and the aimed Curiosity. A "
-    "Pattern that isn't suspected from its Observations makes the case an "
-    "Error.",
-    "Suspected Pattern",
+    "Noticed or suspected Patterns",
+    "Patterns Zeph notices or suspects of the User. With any, the User has "
+    "Pattern noticing and Pattern exploring on. These are saved as real rows, "
+    "then the real Agenda code writes the Agenda and the aimed Curiosity. A "
+    "Pattern that isn't noticed or suspected from its Observations makes the "
+    "case an Error.",
+    "Pattern",
     [
         text_field(
             "pattern_type",
@@ -1103,7 +1104,7 @@ MADE_UP_PATTERNS_FIELD = group_list_field(
             "Observations",
             "Its evidence. To be suspected it needs enough points in at least "
             "two situations (two Life Threads, or two people and parts of "
-            "life).",
+            "life); with less it is noticed.",
             "Observation",
             MADE_UP_OBSERVATION_FIELDS,
             required=True,
@@ -1286,6 +1287,45 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     FieldKind.CHOICE,
                     options=LOW_MEDIUM_HIGH_OPTIONS,
                 ),
+                ShapeField(
+                    "guess_kind",
+                    "Kind of guess",
+                    "What the guess is about: a fact about their life, or how "
+                    "they act (open). Empty means a fact guess.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("fact", "Fact"),
+                        ChoiceOption("open", "Open"),
+                    ],
+                ),
+                long_text_field(
+                    "goal",
+                    "Goal",
+                    'What Zeph wants to learn by asking it, e.g. "how the '
+                    'board took the presentation". Optional.',
+                    required=False,
+                ),
+                ShapeField(
+                    "raised_in_this_conversation",
+                    "Asked in this Conversation",
+                    "Whether Zeph already asked it in the open Conversation "
+                    "below, so it is following it up. Needs earlier messages.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                ShapeField(
+                    "reaction",
+                    "How they've taken it",
+                    "How the User has taken it so far, when it was asked in "
+                    "this Conversation. Empty means not known.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("engaged", "Engaged"),
+                        ChoiceOption("changed_subject", "Changed the subject"),
+                        ChoiceOption("brushed_off", "Brushed off"),
+                        ChoiceOption("asked_to_drop", "Asked to drop"),
+                    ],
+                ),
             ],
         ),
         group_list_field(
@@ -1451,8 +1491,8 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "agenda_shown",
             "Shown the Agenda",
             "Reply Plan: whether it must be shown the Agenda, with something "
-            "an Exploration still needs to learn. Needs a suspected Pattern "
-            "in the memory.",
+            "an Exploration still needs to learn. Needs a noticed or "
+            "suspected Pattern in the memory.",
         ),
         yes_no_unchecked_field(
             "aimed_raised",

@@ -68,7 +68,6 @@ class MeResponse(BaseModel):
     contested_gathering_enabled: bool
     pattern_sharing_works: bool
     personal_stickers_available: bool
-    show_pattern_noticing_notice: bool
     onboarding_completed_at: datetime | None
     role: UserRole
     changed_in_chat: dict[ChatSetting, datetime]
@@ -663,7 +662,6 @@ def to_me_response(me: Me) -> MeResponse:
         contested_gathering_enabled=user.contested_gathering_enabled,
         pattern_sharing_works=me.pattern_sharing_works,
         personal_stickers_available=me.personal_stickers_available,
-        show_pattern_noticing_notice=me.show_pattern_noticing_notice,
         onboarding_completed_at=user.onboarding_completed_at,
         role=user.role,
         changed_in_chat=user.settings_changed_in_chat,
@@ -873,20 +871,6 @@ def build_dashboard_api_router(
             time_zone=request.time_zone,
         )
         return me_response(user_service.update_preferences(user, changes))
-
-    @router.post("/me/pattern-noticing-told")
-    def mark_pattern_noticing_told(
-        user: Annotated[User, Depends(current_user)],
-    ) -> MeResponse:
-        """Save that the User pressed "Got it" on the Pattern noticing notice.
-
-        Args:
-            user: The signed-in User.
-
-        Returns:
-            The updated User, whose notice no longer shows.
-        """
-        return me_response(user_service.mark_pattern_noticing_told(user))
 
     @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
     def delete_account(user: Annotated[User, Depends(current_user)]) -> Response:

@@ -263,10 +263,9 @@ class EvalCompanion(Protocol):
         ...
 
     def turn_pattern_noticing_on(self) -> None:
-        """Turn Pattern noticing on for the made-up User, who has been told.
+        """Turn Pattern noticing on for the made-up User.
 
-        An Admin switches it on for them, and they press "Got it" on the
-        notice, so the tagging step runs for them.
+        An Admin switches it on for them, so the tagging step runs for them.
 
         Raises:
             EvalSetupError: If no User is connected.
@@ -276,8 +275,8 @@ class EvalCompanion(Protocol):
     def turn_pattern_sharing_on(self) -> None:
         """Turn Pattern noticing, exploring and sharing on for the made-up User.
 
-        An Admin switches each on for them, and they press "Got it" on the
-        Pattern noticing notice, so the whole Pattern pipeline runs for them.
+        An Admin switches each on for them, so the whole Pattern pipeline
+        runs for them.
 
         Raises:
             EvalSetupError: If no User is connected.
@@ -287,8 +286,7 @@ class EvalCompanion(Protocol):
     def turn_pattern_exploring_on(self) -> None:
         """Turn Pattern noticing and exploring on for the made-up User.
 
-        An Admin switches each on for them, and they press "Got it" on the
-        Pattern noticing notice. Pattern sharing stays off.
+        An Admin switches each on for them. Pattern sharing stays off.
 
         Raises:
             EvalSetupError: If no User is connected.
