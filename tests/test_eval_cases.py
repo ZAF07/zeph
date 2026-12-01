@@ -782,3 +782,18 @@ def test_the_tagging_seed_covers_each_kind_of_case_for_every_pattern_type() -> N
     assert all(
         pattern_types[item.pattern_type].anyone_would_when for item in situational
     )
+
+
+def test_the_tagging_seed_has_a_bare_yes_to_a_leading_question_and_an_open_story() -> (
+    None
+):
+    """A bare "yeah" to a leading question keeps nothing; a story is tagged."""
+    cases = {
+        case.key: read_tagging_case(case.key, case.content)
+        for case in read_eval_case_seed(EVAL_CASES_DIR, EVAL_IMAGES_DIR)
+        if case.eval == EvalName.TAGGING
+    }
+
+    assert not cases["lead-bare-yeah-to-a-leading-question"].observations
+    [story] = cases["lead-open-question-gets-a-story"].observations
+    assert (story.pattern_type, story.direction.value) == ("CONF.AVOID.BELONG", "for")

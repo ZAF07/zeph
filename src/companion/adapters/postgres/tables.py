@@ -530,6 +530,8 @@ curiosities = Table(
     Column("guess_kind", Text),
     Column("outcome", Text),
     Column("guess_result", Text),
+    Column("pattern_type_id", Text),
+    Column("sign_id", Text),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 

@@ -25,3 +25,5 @@ The other edited prompts (`persona`, `persona_outlook`, `response_prompt`, `unde
 Prod is at 0112. Its Reply Plan prompt is the merged file as pasted on 27 Nov (`reply_plan_prompt.prod-2026-12-01.txt`). The merged file now also has 0114's and 0115's changes: paste it after the next deploy. `curiosity_keeping_prompt.prod-2026-12-01.txt` is the plain seed text, so it reloads by itself. See "Open now" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
 
 The merged file also has 0118's changes (Zeph digs deeper issue 02: following up, the four reactions and `follow_up_curiosity`).
+
+0119 (Zeph digs deeper issue 03) changes `curiosity_keeping_prompt` and `pattern_tagging_prompt`, not `reply_plan_prompt`. Both are unedited on prod as far as we know, so they reload by themselves.
