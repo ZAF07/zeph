@@ -233,11 +233,11 @@ comes from a check like you, which can raise a false alarm, so it is not a
 sign of a crisis. Judge only what the person says.
 ```
 
-### 0121: Zeph holds a learning aim (1 Dec 2026)
+### 0122: Zeph holds a learning aim (1 Dec 2026)
 
-0121 changes `reply_plan_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
+0122 changes `reply_plan_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
 
-Prod's prompt is edited, so 0121 keeps it and the log says "Kept the stored reply_plan_prompt". Then:
+Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored reply_plan_prompt". Then:
 
 **If you haven't edited the Reply Plan prompt since 1 Dec 2026, 10:59 UTC** (check: take a copy as in step 3 and compare it with `reply_plan_prompt.merged-2026-11-26.txt`; only blank lines at the end may differ): paste the whole of `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` on the Dashboard and save. That file is the new seed text. This is the one time pasting a whole prompt is right, because it already holds your edit.
 
@@ -296,6 +296,6 @@ Prod's prompt is edited, so 0121 keeps it and the log says "Kept the stored repl
    - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string.
    ```
 
-Some lines refer to things later releases show: a Curiosity's last day to ask (Zeph more intentional issue 02) and the previous Conversation's aim (issue 03). Until then the Reply Plan simply doesn't see them.
+The line about picking back up the previous Conversation's aim refers to something a later release shows (Zeph more intentional issue 03). Until then the Reply Plan only sees this Conversation's aims.
 
 Without the new prompt the code still works: a Reply Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.

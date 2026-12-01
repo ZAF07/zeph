@@ -10,19 +10,19 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0121 = Path(__file__).parent / "seed_prompts_before_0121"
+SEED_PROMPTS_BEFORE_0122 = Path(__file__).parent / "seed_prompts_before_0122"
 
 
 def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0120")
+    downgrade_to(database_url, "0121")
     try:
         store_prompts(
             engine,
             {
                 "reply_plan_prompt": (
-                    SEED_PROMPTS_BEFORE_0121 / "reply_plan_prompt.txt"
+                    SEED_PROMPTS_BEFORE_0122 / "reply_plan_prompt.txt"
                 ).read_text()
             },
         )
@@ -39,7 +39,7 @@ def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
 def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0120")
+    downgrade_to(database_url, "0121")
     try:
         store_prompts(engine, {"reply_plan_prompt": "Our own Reply Plan prompt."})
     finally:

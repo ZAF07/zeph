@@ -7,8 +7,8 @@ replies, with how to pick it, when to ask toward it and when to change it
 owner's prod prompt. It reloads only where no Admin edited it (ADR-0029). The
 aim is saved in `reply_plans.form` (jsonb), so no table changes.
 
-Revision ID: 0121
-Revises: 0120
+Revision ID: 0122
+Revises: 0121
 Create Date: 2026-12-01
 """
 
@@ -18,8 +18,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0121"
-down_revision: str | None = "0120"
+revision: str = "0122"
+down_revision: str | None = "0121"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
