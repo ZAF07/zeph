@@ -76,6 +76,10 @@ None - can start immediately.
 - **Seen, not in scope:** on the 4th message the model set `changed_because: brushed_off` on the new engaging aim rather than writing a set-aside entry for the old one; issue 04 (keeping at Conversation end) should read it that way or the prompt may need a line. One reply began with a "[1 Dec 2026 23:15]" time stamp, a reply-format quirk from before this change.
 - **Eval cases** for the learning aim are issue 06's (drafted later; evals cost money, the owner runs them).
 
+## Deploy notes
+
+What you need to do at deploy: prod's Reply Plan prompt is edited, so 0122 will keep it. If you haven't changed it since 1 Dec 10:59 UTC, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` on the Dashboard. Otherwise the guide lists nine hand-merge steps (`docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, section "0122: Zeph holds a learning aim").
+
 ## Completion
 
 - Completed: 2026-12-01
