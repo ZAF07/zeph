@@ -395,6 +395,30 @@ def test_a_second_crisis_in_the_same_run_of_texts_gets_no_second_crisis_reply(
     assert [event["risk_type"] for event in events["events"]] == ["abuse", "abuse"]
 
 
+def test_a_slow_check_on_a_text_sent_right_after_the_crisis_reply_sends_no_repeat(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    seeded_settings: dict[str, Any],
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+    use_simple_crisis_reply(client, admin)
+    connect_user_in(client, auth_verifier, chat_channel, "SG")
+    chat_model.script_safeguard("abuse", "abuse")
+    cap = seeded_settings["message_wait_cap_seconds"]
+
+    send_to_webhook(client, telegram_text_update("he never listens to me"))
+    clock.advance(timedelta(seconds=3))
+    chat_model.before_next_safeguard = lambda: clock.advance(timedelta(seconds=cap))
+    send_to_webhook(client, telegram_text_update("so i just kept quiet"))
+
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
+        f"I'm an AI. Please reach out:\n{SINGAPORE_HELPLINES}"
+    ]
+
+
 def test_a_crisis_after_the_message_wait_cap_gets_the_crisis_reply_again(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

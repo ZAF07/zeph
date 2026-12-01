@@ -140,11 +140,11 @@ class ReplyGate:
         )
         if risk_type == RiskType.NONE:
             return Screened(conversation_id)
-        already_sent = self._safeguard.crisis_reply_just_sent(
+        crisis_reply_sent_this_run = self._safeguard.crisis_reply_just_sent(
             conversation_id, snapshot.settings
         )
         crisis_reply = self._safeguard.respond_to_crisis(snapshot, risk_type)
-        if not already_sent:
+        if not crisis_reply_sent_this_run:
             self._conversations.deliver_at_once(
                 conversation_id, text.chat_id, crisis_reply
             )

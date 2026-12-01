@@ -271,8 +271,10 @@ class Safeguard:
         """Say whether a Crisis Reply went out in the same run of texts.
 
         True when the Companion's latest message in the Conversation is a
-        Crisis Reply sent less than the Message wait cap ago, so the User's
-        newest text was most likely sent before they read it.
+        Crisis Reply, and the User's newest text arrived less than the
+        Message wait cap after it, so it was most likely sent before they
+        read it. Arrival time is used, not the time of the check, since a
+        check with thinking on can take as long as the cap.
 
         Args:
             conversation_id: The Conversation the newest text was added to.
@@ -288,7 +290,7 @@ class Safeguard:
         ):
             return False
         cap = timedelta(seconds=settings.get(MESSAGE_WAIT_CAP_SECONDS))
-        return self._clock.now() - latest.sent_at < cap
+        return messages[-1].sent_at - latest.sent_at < cap
 
     def respond_to_crisis(self, snapshot: UserSnapshot, risk_type: RiskType) -> str:
         """Write the Crisis Reply and record a Safeguard Event.
