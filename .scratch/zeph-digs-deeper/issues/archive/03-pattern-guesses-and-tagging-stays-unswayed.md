@@ -76,4 +76,4 @@ A guess about how the User acts can be tied to a Pattern Type, so Zeph's questio
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: b691b5f0 (Zeph digs deeper issue 03: Pattern guesses, and tagging stays unswayed), b5aa2d09 (review fix: a Pattern guess also closes the waiting Agenda question for its Pattern)
+- Commit: b691b5f0 (Zeph digs deeper issue 03: Pattern guesses, and tagging stays unswayed), b5aa2d09 (review fix: a Pattern guess also closes the waiting Agenda question for its Pattern); merged into main as fda20ca1
