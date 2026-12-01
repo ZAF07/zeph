@@ -247,6 +247,7 @@ def keep(
     directness: Directness = Directness.BALANCED,
     areas: tuple[PatternArea, ...] = (),
     unmatched: list[Pattern] | None = None,
+    pattern_guesses: list[Curiosity] | None = None,
 ) -> AgendaChanges:
     """Keep the Agenda at the end of the Conversation ENDED.
 
@@ -270,6 +271,7 @@ def keep(
             directness=directness,
             areas=areas,
             unmatched=unmatched or [],
+            pattern_guesses=pattern_guesses or [],
         ),
         numbers,
     )

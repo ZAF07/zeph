@@ -5236,6 +5236,8 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         guess_kind=GuessKind(row.guess_kind) if row.guess_kind else None,
         outcome=CuriosityOutcome(row.outcome) if row.outcome else None,
         guess_result=GuessResult(row.guess_result) if row.guess_result else None,
+        pattern_type_id=row.pattern_type_id,
+        sign_id=row.sign_id,
     )
 
 

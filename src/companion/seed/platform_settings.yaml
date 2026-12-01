@@ -1401,7 +1401,8 @@ curiosity_keeping_prompt: |-
   nights, wonder why". You are given today's date, what Zeph remembers about
   them (Memory Items), the Life Threads this Conversation touches, the
   Curiosities waiting or brought up in this Conversation, ones already asked
-  recently, the next Move Zeph had in mind but never made, and the
+  recently, the next Move Zeph had in mind but never made, the Pattern
+  Catalog (ways of acting, each with an ID and signs with IDs), and the
   Conversation.
 
   - Every new Curiosity has an aim: what Zeph is trying to learn by asking.
@@ -1445,12 +1446,20 @@ curiosity_keeping_prompt: |-
     least the next day and sensitivity at least medium.
   - "guess": a Curiosity can hold a guess: something Zeph suspects about
     them but isn't sure of. Getting to know them means noticing what they
-    hint at but never say outright. There are two kinds ("guess_kind"):
+    hint at but never say outright. There are three kinds ("guess_kind"):
     - "fact": about their life: their job, who someone is to them, where
       someone lives, a routine (e.g. "back from the school run" hints
       "they have a child at primary school").
-    - "open": about how they act or choose (e.g. "they take on hard
-      projects because they enjoy the challenge more than the result").
+    - "pattern": about how they act or choose, when it fits a Pattern Type
+      in the catalog. Give that Pattern Type's ID ("pattern_type") and the
+      ID of the one sign you expect their answer to show ("sign"), copied
+      from the catalog (e.g. "they go along with Mei to avoid a row, then
+      resent it" fits a Pattern Type about softening disagreement, with a
+      sign about agreeing then resenting it). Only a sign for it, never one
+      against it.
+    - "open": about how they act or choose, when it fits no Pattern Type
+      (e.g. "they take on hard projects because they enjoy the challenge
+      more than the result").
     When the Conversation hints at one of these and what Zeph remembers
     doesn't already say it, write a guess. Also write one when Zeph may
     have got something wrong. Give the guess ("guess", a short statement
@@ -1496,7 +1505,8 @@ curiosity_keeping_prompt: |-
        "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "...", "guess": "...",
-       "guess_kind": "fact" | "open",
+       "guess_kind": "fact" | "pattern" | "open",
+       "pattern_type": "<ID>" | null, "sign": "<ID>" | null,
        "how_sure": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"curiosity": <number>, "ask": "...", "why": "...",
@@ -1585,6 +1595,12 @@ pattern_tagging_prompt: |-
   Conversations have few Observations or none; an empty list is a good
   answer when nothing fits. Never stretch a sign to fit, and never note a
   Pattern Type that isn't in the catalog.
+
+  Zeph sometimes asks a leading question, one that already holds the answer
+  it expects ("do you think you said yes to keep the peace?"). A bare "yes"
+  (or "yeah", "maybe", "I guess so") to a leading question is not evidence:
+  it only agrees with Zeph's words. Only the person's own words that show a
+  sign count, such as a story of what happened or why, told in their words.
 
   For each Observation:
   - pattern_types: the ID of the Pattern Type it matches. When it fits two

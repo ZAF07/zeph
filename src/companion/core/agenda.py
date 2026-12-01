@@ -324,6 +324,8 @@ class AgendaInput:
         areas: The parts of life free places may aim at: the catalog's
             Pattern Areas, in their fixed order.
         unmatched: Their unmatched Patterns, each with its evidence.
+        pattern_guesses: Their Pattern guesses that are waiting or were
+            raised in the Conversation that just ended.
     """
 
     user_id: UUID
@@ -342,6 +344,7 @@ class AgendaInput:
     starters_put: Set[UUID] = frozenset()
     areas: Sequence[PatternArea] = ()
     unmatched: Sequence[Pattern] = ()
+    pattern_guesses: Sequence[Curiosity] = ()
 
 
 def observations_of(
@@ -1113,6 +1116,31 @@ def aimed_question(
     )
 
 
+def held_by_a_pattern_guess(exploration: Exploration, agenda: AgendaInput) -> bool:
+    """Check whether a Pattern guess about an Exploration's Pattern Type holds it back.
+
+    A Pattern guess counts toward the pace of its Pattern's Exploration, so
+    Zeph doesn't ask a Curiosity and an Agenda question about the same
+    Pattern at once.
+
+    Args:
+        exploration: The Exploration.
+        agenda: What the Agenda is kept from, with the Pattern guesses.
+
+    Returns:
+        True when a Pattern guess about its Pattern Type is waiting or was
+        raised in the Conversation that just ended.
+    """
+    return exploration.pattern_type_id is not None and any(
+        guess.pattern_type_id == exploration.pattern_type_id
+        and (
+            guess.state == CuriosityState.WAITING
+            or guess.raised_conversation_id == agenda.conversation_id
+        )
+        for guess in agenda.pattern_guesses
+    )
+
+
 def not_before_after(
     tries: Sequence[ExplorationTry],
     asked_at: Mapping[UUID, datetime],
@@ -1720,6 +1748,31 @@ def areas_of(pattern_types: Iterable[PatternType]) -> list[PatternArea]:
     return [area for area in PatternArea if area in covered]
 
 
+def pattern_guesses_of(
+    repositories: Repositories, user_id: UUID, conversation_id: UUID
+) -> list[Curiosity]:
+    """List a User's Pattern guesses that may hold back an Exploration.
+
+    Args:
+        repositories: Where Curiosities are stored.
+        user_id: The User.
+        conversation_id: The Conversation that just ended.
+
+    Returns:
+        Their waiting Curiosities, and those raised in that Conversation,
+        that are tied to a Pattern Type.
+    """
+    curiosities = repositories.curiosities
+    return [
+        curiosity
+        for curiosity in [
+            *curiosities.list_waiting(user_id),
+            *curiosities.list_raised_in(conversation_id),
+        ]
+        if curiosity.pattern_type_id is not None
+    ]
+
+
 def unmatched_patterns(repositories: Repositories, user_id: UUID) -> list[Pattern]:
     """Read a User's unmatched Patterns.
 
@@ -1959,7 +2012,8 @@ def next_try_for(
     A waiting one is closed when the Exploration isn't active or no longer
     aims at its top need. A new one is written only for an active
     Exploration with none waiting, not tried in this Conversation, so it is
-    never worked on two Conversations in a row.
+    never worked on two Conversations in a row, and with no Pattern guess
+    about its Pattern Type waiting or raised in this Conversation.
 
     Args:
         exploration: The Exploration, in its new state.
@@ -2019,7 +2073,11 @@ def next_try_for(
         for curiosity in agenda.aimed
         if curiosity.exploration_id == exploration.id
     )
-    if len(closed) < len(waiting) or tried_here:
+    if (
+        len(closed) < len(waiting)
+        or tried_here
+        or held_by_a_pattern_guess(exploration, agenda)
+    ):
         return closed, None
     approach = next_approach(top, its_tries, asked_at, agenda.directness)
     thought_experiment = (
@@ -2233,6 +2291,9 @@ class AgendaKeeper:
                     directness=user.directness,
                     areas=areas_of(entry.pattern_type for entry in catalog),
                     unmatched=unmatched_patterns(repositories, user.id),
+                    pattern_guesses=pattern_guesses_of(
+                        repositories, user.id, conversation_id
+                    ),
                 ),
                 agenda_numbers(snapshot.settings, user.directness),
             )

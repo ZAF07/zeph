@@ -473,6 +473,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 chat_model=chat_model,
                 embedder=dependencies.embedder,
                 clock=dependencies.clock,
+                pattern_catalog=pattern_catalog_service,
             ),
             move_outcome_keeper=MoveOutcomeKeeper(
                 repositories=dependencies.repositories,

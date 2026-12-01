@@ -1513,6 +1513,10 @@ class Curiosity:
             raised in ended; None until then.
         guess_result: Whether its guess held, judged with the outcome; None
             without a guess or until then.
+        pattern_type_id: The Pattern Type a Pattern guess is about, e.g.
+            `CONF.AVOID.BELONG`; None for any other Curiosity.
+        sign_id: The sign of that Pattern Type the guess expects to see,
+            e.g. `I2`; None for any other Curiosity.
     """
 
     id: UUID
@@ -1541,6 +1545,8 @@ class Curiosity:
     guess_kind: GuessKind | None = None
     outcome: CuriosityOutcome | None = None
     guess_result: GuessResult | None = None
+    pattern_type_id: str | None = None
+    sign_id: str | None = None
 
 
 @dataclass(frozen=True)

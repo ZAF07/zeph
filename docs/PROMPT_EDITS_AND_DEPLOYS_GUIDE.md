@@ -98,12 +98,13 @@ Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste
 
 ## Open now (1 Dec 2026)
 
-Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0118. Remove this section once done.
+Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0119. Remove this section once done.
 
 | Text | What is on prod now | What the deploy does | What you do |
 | --- | --- | --- | --- |
 | `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114, 0115 and 0118 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114, 0115 and 0118) on Admin → Prompts & models → Reply Plan → Prompt, and save |
-| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it; the seed then loads with 0118's text | Nothing. Check after the deploy that it mentions `not_after`, `"goal"` and `"outcome"` |
+| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it; the seed then loads with 0118's text | Nothing. Check after the deploy that it mentions `not_after`, `"goal"`, `"outcome"` and `"pattern_type"` |
+| `pattern_tagging_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0119 reloads it with the leading-question rule, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "leading question" |
 
 | `pattern_keeping_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0117 reloads it with the new "situation" text, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "needs a situation" |
 
@@ -193,3 +194,34 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
 
 `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has the Reply Plan changes.
 
+### 0119: Pattern guesses, and tagging stays unswayed (1 Dec 2026)
+
+0119 changes `curiosity_keeping_prompt` and `pattern_tagging_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
+
+- **Curiosity keeping prompt**:
+  - In the opening list of what it is given, after "the next Move Zeph had in mind but never made," add "the Pattern Catalog (ways of acting, each with an ID and signs with IDs),".
+  - Under "guess", "There are two kinds" becomes "There are three kinds", and a new kind goes between "fact" and "open":
+
+    ```
+    - "pattern": about how they act or choose, when it fits a Pattern Type
+      in the catalog. Give that Pattern Type's ID ("pattern_type") and the
+      ID of the one sign you expect their answer to show ("sign"), copied
+      from the catalog (e.g. "they go along with Mei to avoid a row, then
+      resent it" fits a Pattern Type about softening disagreement, with a
+      sign about agreeing then resenting it). Only a sign for it, never one
+      against it.
+    ```
+
+    "open" now ends "when it fits no Pattern Type (e.g. …)".
+  - In the JSON shape for a guess: `"guess_kind": "fact" | "pattern" | "open",` and a new line `"pattern_type": "<ID>" | null, "sign": "<ID>" | null,`.
+- **Tagging prompt**: right after the paragraph that ends "never note a Pattern Type that isn't in the catalog.", add:
+
+  ```
+  Zeph sometimes asks a leading question, one that already holds the answer
+  it expects ("do you think you said yes to keep the peace?"). A bare "yes"
+  (or "yeah", "maybe", "I guess so") to a leading question is not evidence:
+  it only agrees with Zeph's words. Only the person's own words that show a
+  sign count, such as a story of what happened or why, told in their words.
+  ```
+
+`reply_plan_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.
