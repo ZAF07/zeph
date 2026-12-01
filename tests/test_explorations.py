@@ -774,7 +774,7 @@ def test_the_approach_migration_keeps_every_try_and_renames_stored_eval_cases(
     }
 
 
-def test_a_practical_chat_gives_a_free_place_a_part_of_life_aim_admins_can_see(
+def test_a_practical_chat_gives_the_kept_place_a_part_of_life_aim_admins_can_see(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -785,7 +785,7 @@ def test_a_practical_chat_gives_a_free_place_a_part_of_life_aim_admins_can_see(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     user_id = turn_exploring_on(client, auth_verifier)
-    change_settings(client, auth_verifier, {"agenda_size": 1})
+    change_settings(client, auth_verifier, {"agenda_size": 0})
     talk(client, chat_model, clock, "rewiring the van, the fuse keeps blowing")
     end_now(chat_model, clock, scheduler, seeded_settings)
     clock.advance(timedelta(days=1))

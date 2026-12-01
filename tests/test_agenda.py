@@ -1732,7 +1732,7 @@ def test_a_free_place_gets_a_part_of_life_aim_for_the_area_with_fewest_stories()
     planned = keep(
         [suspected],
         observations,
-        numbers=replace(NUMBERS, size=2),
+        numbers=replace(NUMBERS, size=1),
         areas=ALL_AREAS,
     )
 
@@ -1805,7 +1805,9 @@ def free_place(
     )
 
 
-def test_with_every_place_taken_by_patterns_nothing_else_is_aimed_at() -> None:
+def test_with_every_place_taken_by_patterns_a_part_of_life_keeps_its_own_place() -> (
+    None
+):
     patterns = [pattern(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)]
 
     planned = keep(
@@ -1815,11 +1817,35 @@ def test_with_every_place_taken_by_patterns_nothing_else_is_aimed_at() -> None:
         unmatched=[unmatched_pattern()],
     )
 
+    assert [(item.kind, item.state) for item in planned.added] == [
+        *[(ExplorationKind.PATTERN, ExplorationState.ACTIVE)] * 3,
+        (ExplorationKind.PART_OF_LIFE, ExplorationState.ACTIVE),
+    ]
+    assert planned.added[-1].pattern_area == PatternArea.APPROVAL
+    assert len(planned.new_curiosities) == 4
+
+
+def test_with_no_part_of_life_to_ask_the_kept_place_stays_empty() -> None:
+    patterns = [pattern(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)]
+    stopped = [
+        free_place(area=area, state=ExplorationState.STOPPED) for area in ALL_AREAS
+    ]
+
+    planned = keep(
+        patterns,
+        [observation(pattern_type=kind) for kind in (BELONG, WORTH, PLAN)],
+        stopped,
+        areas=ALL_AREAS,
+    )
+
     assert {item.kind for item in planned.added} == {ExplorationKind.PATTERN}
+    assert planned.changed == []
     assert len(planned.new_curiosities) == 3
 
 
-def test_free_places_go_to_one_part_of_life_then_unmatched_then_other_parts() -> None:
+def test_a_part_of_life_keeps_a_place_and_free_ones_go_to_unmatched_then_parts() -> (
+    None
+):
     hard_way = unmatched_pattern()
 
     planned = keep([], [], areas=ALL_AREAS, unmatched=[hard_way])
@@ -1827,6 +1853,7 @@ def test_free_places_go_to_one_part_of_life_then_unmatched_then_other_parts() ->
     assert [(item.kind, item.pattern_area) for item in planned.added] == [
         (ExplorationKind.PART_OF_LIFE, PatternArea.CONFLICT),
         (ExplorationKind.PART_OF_LIFE, PatternArea.APPROVAL),
+        (ExplorationKind.PART_OF_LIFE, PatternArea.CONTROL),
         (ExplorationKind.UNMATCHED, None),
     ]
     exploration_of = {item.id: item for item in planned.added}
@@ -1837,6 +1864,7 @@ def test_free_places_go_to_one_part_of_life_then_unmatched_then_other_parts() ->
     ] == [
         ExplorationKind.PART_OF_LIFE,
         ExplorationKind.UNMATCHED,
+        ExplorationKind.PART_OF_LIFE,
         ExplorationKind.PART_OF_LIFE,
     ]
 
@@ -1873,8 +1901,10 @@ def test_an_unmatched_pattern_with_no_situation_yet_takes_no_place() -> None:
 def test_a_free_place_aim_with_no_place_is_not_kept() -> None:
     planned = keep([], [], numbers=replace(NUMBERS, size=1), areas=ALL_AREAS)
 
-    [kept] = planned.added
-    assert kept.pattern_area == PatternArea.CONFLICT
+    assert [item.pattern_area for item in planned.added] == [
+        PatternArea.CONFLICT,
+        PatternArea.APPROVAL,
+    ]
 
 
 @pytest.mark.parametrize(
