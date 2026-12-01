@@ -311,7 +311,7 @@ wondering" may open with it when it fits, the way a friend picks up where you
 left off. Never say what you want to learn about them.
 ```
 
-You don't need to add anything about `"aim": true` to the JSON shape: the Check-in's input says it whenever an aim is shown.
+0125 adds `"aim": true` to the JSON shape; see below.
 
 ### 0124: what a learning aim learns is kept (2 Dec 2026)
 
@@ -342,3 +342,13 @@ You don't need to add anything about `"aim": true` to the JSON shape: the Check-
 3. In the JSON shape, after the `{"curiosity": <number>, "close": true},` line, add `{"learning_aim": <number>, "ask": "...", "why": "..."},`.
 
 Without the new prompt the code still works: code writes the Curiosity from an unlearned aim in the aim's own words, closes a Curiosity an aim learned, and narrows a Goal to what is still missing.
+
+### 0125: the Check-in's answer shape shows "aim" (2 Dec 2026)
+
+0125 changes `check_in_prompt` again (Zeph more intentional issue 07). It reloads only if you never edited it. If you did, the log says "Kept the stored check_in_prompt"; keep your text (with 0123's paragraph added) and, right after the "To send:" line `{"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>"}`, add these three lines (step 6):
+
+```
+When your message opens with the unfinished thing you were shown, add "aim": true:
+{"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>", "aim": true}
+Otherwise leave "aim" out.
+```
