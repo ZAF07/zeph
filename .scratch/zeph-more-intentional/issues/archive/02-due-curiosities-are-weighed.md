@@ -53,3 +53,9 @@ None - can start immediately.
 **Checks:** `uv run pytest` 2864 passed (before review fixes; rerun before merge, see Completion), `ruff check`, `ruff format --check` and `mypy src` clean.
 
 **Code review:** Standards: one helper docstring fixed; `weight_order` renamed `due_curiosity_sort_key`. Spec: today-before-tomorrow fixed; the code-written group and openings-last are the choices above.
+
+## Completion
+
+- Completed: 2026-12-01
+- Commit: `85ce154b` "Intentional issue 02: due Curiosities are weighed", merged to main in `278ad896` "Merge branch 'intentional-02-weigh-curiosities': due Curiosities are weighed (intentional issue 02)"
+- Checks on the final code: `uv run pytest` 2864 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
