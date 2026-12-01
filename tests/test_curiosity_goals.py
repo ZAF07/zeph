@@ -388,6 +388,7 @@ def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
     clock: FakeClock,
     scheduler: FakeScheduler,
     seeded_settings: dict[str, Any],
+    engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
@@ -399,13 +400,16 @@ def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
     under_never = reply_instructions(client, chat_model, "fine")
     clock.advance(timedelta(minutes=1))
     chat_model.script_understanding(understanding_answer(struggling=True))
-    chat_model.script_reply_plan(reply_plan_answer(follow_up_curiosity=True))
+    chat_model.script_reply_plan(
+        reply_plan_answer(curiosity_taken="brushed_off", follow_up_curiosity=True)
+    )
     struggling = reply_instructions(client, chat_model, "actually everything is awful")
     plan_while_struggling = chat_model.reply_plan_calls[-1].history[0].text
 
     assert FOLLOW_UP_FOR_REPLY not in under_never
     assert FOLLOW_UP_FOR_REPLY not in struggling
-    assert FOLLOWING_UP not in plan_while_struggling
+    assert "Don't follow it up in this reply" in plan_while_struggling
+    assert row_for(engine)["reaction"] == "brushed_off"
 
 
 def test_a_reply_plan_with_nothing_asked_earlier_cannot_follow_up(

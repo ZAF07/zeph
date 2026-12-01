@@ -171,6 +171,11 @@ FOLLOW_UP_RULES = (
     "light). Once you've learned it, or they brushed it off (kept going short "
     "after you followed up, or said they'd rather not), let it go."
 )
+NOT_NOW_RULES = (
+    "If Zeph's messages did ask it, say how they've taken it so far in "
+    "curiosity_taken; if they never asked it, leave it null. Don't follow it "
+    "up in this reply (follow_up_curiosity: false)."
+)
 FOLLOW_UP_FOR_REPLY = (
     "Follow up on what you asked them earlier in this Conversation. Build on "
     "what they just said, naturally, the way a curious friend would: one "
@@ -210,10 +215,11 @@ class DueCuriosities:
         per_reply: The most one reply may ask.
         following_up: The newest Curiosity raised in this Conversation,
             which Zeph keeps following up until it learns its goal; None if
-            there is none, they brushed it off or asked to drop it, or they
-            are struggling.
+            there is none, or they brushed it off or asked to drop it.
         asked_to_drop: Every Curiosity the User asked Zeph to drop, however
             long ago, newest raised first.
+        may_follow_up: Whether this reply may follow it up; False while
+            they are struggling, when how they took it is still read.
     """
 
     offered: tuple[NumberedCuriosity, ...]
@@ -222,6 +228,7 @@ class DueCuriosities:
     per_reply: int
     following_up: Curiosity | None = None
     asked_to_drop: tuple[Curiosity, ...] = ()
+    may_follow_up: bool = True
 
     @property
     def left(self) -> int:
@@ -395,6 +402,22 @@ def describe_goal(goal: str | None) -> str:
     return f" What Zeph wants to learn: {goal.rstrip('.')}." if goal else ""
 
 
+def describe_what_was_asked(curiosity: Curiosity) -> str:
+    """Write a Curiosity asked earlier with what Zeph wants to learn and its guess.
+
+    Args:
+        curiosity: The Curiosity.
+
+    Returns:
+        Its question, then its goal, or its why when it has no goal, and its
+        guess, if any.
+    """
+    goal_or_why = (
+        describe_goal(curiosity.goal) if curiosity.goal else f" Why: {curiosity.why}"
+    )
+    return f"{curiosity.question}{goal_or_why}{describe_guess_of(curiosity)}"
+
+
 def describe_following_up(due: DueCuriosities) -> str:
     """Write the Curiosity Zeph is following up, as the Reply Plan reads it.
 
@@ -403,8 +426,9 @@ def describe_following_up(due: DueCuriosities) -> str:
 
     Returns:
         The Curiosity with its goal, guess and how they've taken it so far,
-        then the rules for following up, after a blank line; "" if Zeph is
-        following none up.
+        then the rules for following up, after a blank line; while it may
+        not be followed up, only the ask to say how they've taken it; "" if
+        Zeph is following none up.
     """
     curiosity = due.following_up
     if curiosity is None:
@@ -412,11 +436,10 @@ def describe_following_up(due: DueCuriosities) -> str:
     taken = (
         REACTION_WORDS[curiosity.reaction] if curiosity.reaction else "not known yet"
     )
+    rules = FOLLOW_UP_RULES if due.may_follow_up else NOT_NOW_RULES
     return (
-        f"\n\n{FOLLOW_UP_HEADER}: {curiosity.question}"
-        f"{describe_goal(curiosity.goal or curiosity.why)}"
-        f"{describe_guess_of(curiosity)}"
-        f" How they've taken it so far: {taken}. {FOLLOW_UP_RULES}"
+        f"\n\n{FOLLOW_UP_HEADER}: {describe_what_was_asked(curiosity)}"
+        f" How they've taken it so far: {taken}. {rules}"
     )
 
 
@@ -434,10 +457,32 @@ def format_follow_up_for_reply(curiosity: Curiosity | None) -> str:
     if curiosity is None:
         return ""
     return (
-        f"{FOLLOW_UP_FOR_REPLY}\n- What you asked: {curiosity.question}"
-        f"{describe_goal(curiosity.goal or curiosity.why)}"
-        f"{describe_guess_of(curiosity)}"
+        f"{FOLLOW_UP_FOR_REPLY}\n- What you asked: {describe_what_was_asked(curiosity)}"
     )
+
+
+def format_curiosity_sections_for_reply(
+    chosen: Sequence[CuriosityToRaise],
+    need: Need,
+    also_asks_why: bool,
+    followed_up: Curiosity | None,
+) -> str:
+    """Write the reply's sections on the Curiosity to ask and the one to follow up.
+
+    Args:
+        chosen: The Curiosities the Reply Plan chose to ask.
+        need: The Need the reply follows.
+        also_asks_why: Whether the reply also asks why they feel as they do.
+        followed_up: The Curiosity the reply follows up; None for none.
+
+    Returns:
+        The sections that apply, a blank line apart; "" if neither does.
+    """
+    sections = [
+        format_curiosities_for_reply(chosen, need, also_asks_why),
+        format_follow_up_for_reply(followed_up),
+    ]
+    return "\n\n".join(section for section in sections if section)
 
 
 def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
@@ -697,8 +742,8 @@ class CuriosityRaiser:
             work for the User, they are struggling, the Conversation raised
             as many as it may, or the pace doesn't allow one yet. The one
             Zeph is following up in this Conversation, if any, and the
-            topics they asked to drop are always there, except that none is
-            followed up while they are struggling.
+            topics they asked to drop are always there; while they are
+            struggling it may not be followed up.
         """
         store = self._repositories.curiosities
         asked_to_drop = tuple(store.list_asked_to_drop(snapshot.user.id))
@@ -714,12 +759,11 @@ class CuriosityRaiser:
             per_reply=snapshot.settings.get(CURIOSITIES_PER_REPLY),
             following_up=(
                 newest_here
-                if newest_here is not None
-                and newest_here.reaction not in BRUSH_OFFS
-                and not struggling
+                if newest_here is not None and newest_here.reaction not in BRUSH_OFFS
                 else None
             ),
             asked_to_drop=asked_to_drop,
+            may_follow_up=not struggling,
         )
         if (
             struggling
@@ -986,7 +1030,7 @@ def read_guess_kind(entry: dict[str, Any], guess: str | None) -> GuessKind:
         guess: Its guess; None for one without.
 
     Returns:
-        None without a guess; otherwise "fact" or "open" as written, "open"
+        "none" without a guess; otherwise "fact" or "open" as written, "open"
         for "pattern", and "fact" for a missing or odd value.
     """
     if guess is None:

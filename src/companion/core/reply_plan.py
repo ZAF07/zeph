@@ -17,9 +17,8 @@ from companion.core.curiosities import (
     describe_dropped_topics,
     describe_due_curiosities,
     describe_following_up,
-    format_curiosities_for_reply,
+    format_curiosity_sections_for_reply,
     format_dropped_topics_for_reply,
-    format_follow_up_for_reply,
     offered_under,
     why_none_asked,
 )
@@ -1071,6 +1070,7 @@ def settle_curiosities(
     follows_up = (
         form.follow_up_curiosity
         and due.following_up is not None
+        and due.may_follow_up
         and need.curiosities != CuriosityTreatment.NEVER
         and not held_back_why
         and not chosen
@@ -1677,15 +1677,11 @@ class ReplyPlanService:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                "\n\n".join(
-                    section
-                    for section in [
-                        format_curiosities_for_reply(form.curiosities, need, asked_why),
-                        format_follow_up_for_reply(
-                            due.following_up if form.follow_up_curiosity else None
-                        ),
-                    ]
-                    if section
+                format_curiosity_sections_for_reply(
+                    form.curiosities,
+                    need,
+                    asked_why,
+                    due.following_up if form.follow_up_curiosity else None,
                 ),
                 past_days,
                 describe_open_needs_for_reply(agenda),
