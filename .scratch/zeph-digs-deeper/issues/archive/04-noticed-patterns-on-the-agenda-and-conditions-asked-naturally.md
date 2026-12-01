@@ -72,4 +72,4 @@ Zeph digs for evidence on noticed Patterns instead of waiting, and asks about mi
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <to be filled in after merge>
+- Commit: 5b42b495 "Zeph digs deeper issue 04: noticed Patterns get onto the Agenda, Conditions asked naturally"
