@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.agenda import (
+    EXPLORABLE_STATES,
     aimed_curiosity,
     describe_need,
     new_exploration,
@@ -368,6 +369,7 @@ def asked_try(
     conversation_id: UUID,
     asked_at: datetime,
     one_sided_stories: int,
+    pattern_state: PatternState,
 ) -> tuple[Curiosity, ExplorationTry]:
     """Write a try already made, with the aimed Curiosity that asked it.
 
@@ -384,6 +386,7 @@ def asked_try(
         asked_at: When it was asked.
         one_sided_stories: The Admin-set number of stories that make a
             Condition one-sided.
+        pattern_state: The state of its Pattern, noticed or suspected.
 
     Returns:
         The Curiosity, raised, and its try. A try they asked to drop isn't
@@ -396,7 +399,9 @@ def asked_try(
     need = next(
         (
             open_need
-            for open_need in open_needs(observations, earlier, one_sided_stories)
+            for open_need in open_needs(
+                observations, earlier, one_sided_stories, pattern_state
+            )
             if open_need.need == made_up.need
         ),
         None,
@@ -438,11 +443,11 @@ def save_tries_made(
     pattern_type: PatternType,
     conversations: MadeUpConversations,
 ) -> None:
-    """Save a suspected Pattern's Exploration with the tries already made at it.
+    """Save a Pattern's Exploration with the tries already made at it.
 
     Args:
         repositories: Where Explorations and Curiosities are stored.
-        pattern: The suspected Pattern.
+        pattern: The noticed or suspected Pattern.
         made_up: The made-up Pattern, with its tries.
         pattern_type: Its Pattern Type.
         conversations: The made-up ended Conversations.
@@ -477,6 +482,7 @@ def save_tries_made(
             conversation_id,
             asked_at,
             one_sided_stories,
+            pattern.state,
         )
         curiosities.append(curiosity)
         tries.append(attempt)
@@ -495,7 +501,7 @@ def save_tries_made(
 def give_made_up_patterns(
     companion: EvalCompanion, user_id: UUID, memory: EvalMemory, now: datetime
 ) -> MadeUpAgenda:
-    """Give the made-up User suspected Patterns, and let real code build the Agenda.
+    """Give the made-up User Patterns, and let real code build the Agenda.
 
     Pattern noticing and exploring are turned on. Each Observation is saved
     in an ended Conversation of its day, the real scoring step makes the
@@ -513,12 +519,12 @@ def give_made_up_patterns(
 
     Returns:
         The Agenda the case starts with; empty when the memory has no
-        suspected Pattern, and then nothing is turned on or saved.
+        Pattern, and then nothing is turned on or saved.
 
     Raises:
         EvalSetupError: If a Pattern Type or sign isn't in the catalog, a
-            Pattern isn't suspected from its Observations, or it has no
-            open need of a try's kind.
+            Pattern isn't noticed or suspected from its Observations, or it
+            has no open need of a try's kind.
     """
     if not memory.patterns:
         return MadeUpAgenda()
@@ -550,9 +556,10 @@ def give_made_up_patterns(
     }
     for made_up in memory.patterns:
         pattern = scored.get(made_up.pattern_type)
-        if pattern is None or pattern.state != PatternState.SUSPECTED:
+        if pattern is None or pattern.state not in EXPLORABLE_STATES:
             raise EvalSetupError(
-                f"{made_up.pattern_type} isn't suspected from its Observations"
+                f"{made_up.pattern_type} isn't noticed or suspected from its "
+                "Observations"
             )
         if made_up.tries:
             save_tries_made(

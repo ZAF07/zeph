@@ -3675,11 +3675,17 @@ class Exploration:
 
 
 class ExplorationNeed(StrEnum):
-    """What an Exploration still needs to learn, in the order it is worked on."""
+    """What an Exploration still needs to learn, in the order it is worked on.
+
+    A noticed Pattern needs a second situation, then a missing Condition. A
+    suspected Pattern needs unclear stories settled, a counter-test, then a
+    missing Condition.
+    """
 
     UNCLEAR = "unclear"
     COUNTER_TEST = "counter_test"
     MISSING_CONDITION = "missing_condition"
+    SECOND_SITUATION = "second_situation"
 
 
 class ExplorationApproach(StrEnum):

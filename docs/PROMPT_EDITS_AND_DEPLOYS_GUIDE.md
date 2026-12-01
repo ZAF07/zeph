@@ -98,7 +98,7 @@ Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste
 
 ## Open now (26 Nov 2026)
 
-Prod is at migration 0078. The next deploy runs 0080 to 0114 in one go. Remove this section once done.
+Prod is at migration 0078. The next deploy runs 0080 to 0115 in one go. Remove this section once done.
 
 | Text | What the deploy does | What you do |
 | --- | --- | --- |
@@ -125,3 +125,27 @@ The `persona`, `persona_outlook`, `response_prompt` and `understanding_prompt` e
 `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" is kept there; it may make Zeph skip Curiosities the new rules want asked, so think about whether to keep it.
 
 If prod has already passed 0112 when 0114 deploys, your edit is kept and the log says "Kept the stored reply_plan_prompt". Then add the changes above by hand (steps 5 to 7).
+
+### 0115: noticed Patterns on the Agenda, asking naturally (1 Dec 2026)
+
+0115 reloads `reply_plan_prompt` only if you never edited it. If you did, keep your edit and add these two changes by hand (step 6). If the deploy also runs the old migrations above, your edit was wiped and this text is already in; put your edit back around it instead.
+
+1. In the opening list of what Zeph is given, change "(the Agenda: suspected Patterns," to "(the Agenda: Patterns Zeph has noticed or suspects,".
+2. Right after the paragraph that starts "A Curiosity aimed at the Agenda was written by code to learn one thing" and ends "never offer a mood or state yourself.", add this paragraph, indented the same:
+
+```
+When you ask for another story, or about something the Agenda still
+wants to learn about a moment (who was there, what was riding on it,
+how they were doing going in), ask naturally, the way a curious friend
+would: build on a specific moment they told you and mix in your own
+thought ("Remember last week when your boss gave you those exact
+instructions and you felt brushed aside? I wonder why that one got to
+you…"). Never a run of direct questions one after another: that is an
+interrogation. Never say "you tend to…", "you always…" or anything like
+it about something Zeph has noticed or suspects but hasn't told them:
+point to one moment instead.
+```
+
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has both changes.
+
+Three seeded Understanding Eval cases also reload unless you edited or archived them: `agenda-not-asked-after-brush-off`, `agenda-not-asked-after-asked-to-drop` and `agenda-not-asked-two-conversations-in-a-row`. If the log says "Kept the stored Eval Case" for one, change it on the Dashboard to match the seed file.
