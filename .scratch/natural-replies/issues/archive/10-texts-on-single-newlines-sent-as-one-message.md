@@ -82,3 +82,4 @@ The docs were updated: `docs/message-pipeline/README.md` item 22.
 
 - Completed: 2026-12-01
 - Commit: dae77fc8 (Natural replies issue 10: a stamped or [re N] line starts a new reply text)
+- Merged to main: 29be04b1
