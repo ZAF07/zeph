@@ -98,16 +98,16 @@ Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste
 
 ## Open now (1 Dec 2026)
 
-Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0117. Remove this section once done.
+Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0118. Remove this section once done.
 
 | Text | What is on prod now | What the deploy does | What you do |
 | --- | --- | --- | --- |
-| `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114 and 0115 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114 and 0115) on Admin → Prompts & models → Reply Plan → Prompt, and save |
-| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it with the new "ask by" text | Nothing. Check after the deploy that it mentions `not_after` |
+| `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114, 0115 and 0118 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114, 0115 and 0118) on Admin → Prompts & models → Reply Plan → Prompt, and save |
+| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it; the seed then loads with 0118's text | Nothing. Check after the deploy that it mentions `not_after`, `"goal"` and `"outcome"` |
 
 | `pattern_keeping_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0117 reloads it with the new "situation" text, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "needs a situation" |
 
-Expect one "Kept the stored reply_plan_prompt" line per migration (0114 and 0115) in the backend log. That is the edit being kept, as planned. If 0117 logs "Kept the stored pattern_keeping_prompt", it was edited after all: see "0117" below.
+Expect one "Kept the stored reply_plan_prompt" line per migration (0114, 0115 and 0118) in the backend log. That is the edit being kept, as planned. If 0117 logs "Kept the stored pattern_keeping_prompt", it was edited after all: see "0117" below.
 
 ### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
 
@@ -158,3 +158,38 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
 3. In the JSON shape, add `"situation": "how they …",` after `"general": "one short sentence",` in both places, and change "<number of one that needs a general description>" to "<number of one that needs a general description or a situation>".
 
 `reply_plan_prompt` is not changed by 0117: the new Agenda lines (kind of aim, parts of life, unmatched situations) are written by code.
+
+### 0118: every Curiosity has a goal, and Zeph follows up (1 Dec 2026)
+
+0118 changes the Curiosity part of `reply_plan_prompt` and `curiosity_keeping_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
+
+- **Reply Plan prompt**, under `bring_up`, right after the paragraph that ends "in the middle of a story it waits.", add:
+
+  ```
+  Each Curiosity says what Zeph wants to learn: ask toward that, and
+  keep following up, naturally, building on what they just said, until
+  it's learned, they brush it off, or the moment changes. A short answer
+  once or twice isn't a no: it may just be how they text, so follow up
+  gently and they may open up. If they change the subject, go with them,
+  and circle back when there's an opening: a pause, the chat winding
+  down, or while it stays light. Never say Zeph's guess out loud: ask so
+  that their own words answer it.
+  ```
+
+  (Your merged file already says the short-answer and subject-change part, so there only the first and last sentences are new.)
+- **Reply Plan prompt**, "test the water": after "asked in passing so they can let it go." add "A short or vague answer isn't them letting it go: one light follow-up is fine."
+- **Reply Plan prompt**, `curiosity_taken`: "an earlier reply was meant to ask" becomes "Zeph asked earlier in this Conversation", "how they took it" becomes "how they've taken it so far", and the meanings become: "engaged" (a short answer once or twice counts: it may just be how they text), "changed_subject" (moved on to something else; not a brush-off), "brushed_off" (kept going short after Zeph followed up, or said they'd rather not talk about it), "asked_to_drop" (unchanged). Add "changed_subject" to the JSON shape.
+- **Reply Plan prompt**, new field right after `curiosity_taken`, also in the JSON shape as `"follow_up_curiosity": true | false`:
+
+  ```
+  - follow_up_curiosity: true when this reply follows up that Curiosity:
+    Zeph hasn't learned what it wanted yet and there's room (after a vague
+    or short answer, or circling back at an opening after a change of
+    subject). False once it's learned, they brushed it off, they're upset
+    or leaving, or the moment is wrong. It doesn't count as asking a new
+    Curiosity.
+  ```
+- **Curiosity keeping prompt**: each new Curiosity gets a `"goal"` (what Zeph wants to learn; one without is not saved) and a guess gets a `"guess_kind"` (`fact` or `open`). For each Curiosity brought up in the Conversation: the four reactions above, an `"outcome"` (`learned`, `partly`, `not_learned`) and, with a guess, a `"guess_result"` (`confirmed`, `wrong`, `unclear`). All are in the text and the JSON shape. Prod's copy loads by itself (see "Open now").
+
+`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has the Reply Plan changes.
+

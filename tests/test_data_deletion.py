@@ -170,6 +170,7 @@ def set_up_user_with_every_kind_of_data(
                         "aim": "look_back",
                         "ask": "How is the new job?",
                         "why": "Just started.",
+                        "goal": "how the new job is going",
                     }
                 ]
             }

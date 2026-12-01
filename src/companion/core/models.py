@@ -1149,6 +1149,7 @@ class ThreadReaction(StrEnum):
     """How the User took it when the Companion brought up a Life Thread or Curiosity."""
 
     ENGAGED = "engaged"
+    CHANGED_SUBJECT = "changed_subject"
     BRUSHED_OFF = "brushed_off"
     ASKED_TO_DROP = "asked_to_drop"
 
@@ -1419,6 +1420,36 @@ class CuriosityAim(StrEnum):
     OPENING = "opening"
 
 
+class GuessKind(StrEnum):
+    """What a Curiosity's guess is about.
+
+    A fact guess is about their life (who, where, what); a Pattern guess is
+    about how they act and is tied to a Pattern Type; an open guess is about
+    how they act and fits no Pattern Type; none means it holds no guess.
+    """
+
+    FACT = "fact"
+    PATTERN = "pattern"
+    OPEN = "open"
+    NONE = "none"
+
+
+class CuriosityOutcome(StrEnum):
+    """What came of asking a Curiosity, judged when its Conversation ends."""
+
+    LEARNED = "learned"
+    PARTLY = "partly"
+    NOT_LEARNED = "not_learned"
+
+
+class GuessResult(StrEnum):
+    """Whether a Curiosity's guess held, judged when its Conversation ends."""
+
+    CONFIRMED = "confirmed"
+    WRONG = "wrong"
+    UNCLEAR = "unclear"
+
+
 AIMS_WRITTEN_BY_CODE = frozenset(
     {
         CuriosityAim.EXPLORATION,
@@ -1474,6 +1505,14 @@ class Curiosity:
             a Prediction; deleting that Pattern deletes it.
         prediction_id: The Prediction it asks about; None when it tells
             the reply to give the Pattern a new Prediction.
+        goal: What Zeph wants to learn by asking it; None for one saved
+            before goals, or one code wrote.
+        guess_kind: What its guess is about; None for one saved before
+            kinds of guess, or one code wrote.
+        outcome: What came of asking it, judged when the Conversation it was
+            raised in ended; None until then.
+        guess_result: Whether its guess held, judged with the outcome; None
+            without a guess or until then.
     """
 
     id: UUID
@@ -1498,6 +1537,10 @@ class Curiosity:
     not_after: date | None = None
     pattern_id: UUID | None = None
     prediction_id: UUID | None = None
+    goal: str | None = None
+    guess_kind: GuessKind | None = None
+    outcome: CuriosityOutcome | None = None
+    guess_result: GuessResult | None = None
 
 
 @dataclass(frozen=True)
@@ -1510,11 +1553,16 @@ class CuriosityChanges:
             raised meanwhile is left as it is.
         reactions: How the User took Curiosities raised in the Conversation,
             by Curiosity ID.
+        judged: Curiosities raised in the Conversation, with their outcome
+            and guess result and where they now stand: closed, waiting
+            again with new days, or still raised. One no longer raised is
+            left as it is.
     """
 
     added: list[Curiosity]
     updated: list[Curiosity]
     reactions: dict[UUID, ThreadReaction]
+    judged: list[Curiosity] = field(default_factory=list)
 
 
 class MoveRole(StrEnum):
@@ -1586,6 +1634,10 @@ class CuriosityToRaise:
         how: Lead with it, or weave it in.
         guess: The guess it holds, when it was chosen; None for a plain one.
         how_sure: How sure the Companion was of the guess; None without one.
+        goal: What Zeph wants to learn by asking it; None for one without.
+        guess_kind: What its guess is about; None for one without.
+        outcome: What came of asking it the last time; None if it was never
+            asked and judged.
     """
 
     curiosity_id: UUID
@@ -1594,6 +1646,9 @@ class CuriosityToRaise:
     how: BringUpWay
     guess: str | None = None
     how_sure: HowSure | None = None
+    goal: str | None = None
+    guess_kind: GuessKind | None = None
+    outcome: CuriosityOutcome | None = None
 
 
 @dataclass(frozen=True)
@@ -1768,8 +1823,12 @@ class ReplyPlanForm:
             patterns the Companion sees in them.
         curiosity_not_asked_why: Why no Curiosity is asked, when the Need
             asks them by default and one was offered; "" otherwise.
-        curiosity_taken: How the User took the Curiosity Zeph asked in its
-            last reply; None when it asked none, or it can't be told.
+        curiosity_taken: How the User has taken the Curiosity Zeph is
+            following up in this Conversation; None when there is none, or
+            it can't be told.
+        follow_up_curiosity: Whether the reply follows up the Curiosity
+            Zeph asked earlier in this Conversation: after a vague or short
+            answer, or circling back after a change of subject.
     """
 
     need: str
@@ -1800,6 +1859,7 @@ class ReplyPlanForm:
     asked_for_patterns: bool = False
     curiosity_not_asked_why: str = ""
     curiosity_taken: ThreadReaction | None = None
+    follow_up_curiosity: bool = False
 
 
 @dataclass(frozen=True)

@@ -10,6 +10,7 @@ from companion.core.models import (
     CuriositySensitivity,
     ExplorationApproach,
     ExplorationNeed,
+    GuessKind,
     HowSure,
     MoveResult,
     MoveRole,
@@ -290,6 +291,12 @@ class EvalCuriosity:
         sensitivity: How carefully it must be asked.
         guess: What Zeph suspects but isn't sure of; None for a plain one.
         how_sure: How sure it is of the guess; None without one.
+        goal: What Zeph wants to learn by asking it; None for one without.
+        guess_kind: What its guess is about; None without a guess.
+        raised_in_this_conversation: Whether Zeph already asked it earlier
+            in this Conversation, so it is following it up.
+        reaction: How the person has taken it so far, when it was raised
+            in this Conversation; None if not known.
     """
 
     question: str
@@ -298,6 +305,10 @@ class EvalCuriosity:
     sensitivity: CuriositySensitivity = CuriositySensitivity.LOW
     guess: str | None = None
     how_sure: HowSure | None = None
+    goal: str | None = None
+    guess_kind: GuessKind | None = None
+    raised_in_this_conversation: bool = False
+    reaction: ThreadReaction | None = None
 
 
 @dataclass(frozen=True)
@@ -864,13 +875,16 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
 
     Args:
         entry: A mapping with `question` and `why`, and optionally
-            `not_before_days_ago`, `sensitivity`, `guess` and `how_sure`.
+            `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
+            `goal`, `guess_kind`, `raised_in_this_conversation` and
+            `reaction`.
 
     Returns:
-        The Curiosity; a guess without `how_sure` is low, and `how_sure` is
-        dropped without a guess.
+        The Curiosity; a guess without `how_sure` is low and without
+        `guess_kind` is a fact guess, and both are dropped without a guess.
     """
     guess = entry.get("guess") or None
+    reaction = entry.get("reaction")
     return EvalCuriosity(
         question=entry["question"],
         why=entry["why"],
@@ -878,6 +892,10 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         sensitivity=CuriositySensitivity(entry.get("sensitivity") or "low"),
         guess=guess,
         how_sure=HowSure(entry.get("how_sure") or "low") if guess else None,
+        goal=entry.get("goal") or None,
+        guess_kind=GuessKind(entry.get("guess_kind") or "fact") if guess else None,
+        raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
+        reaction=ThreadReaction(reaction) if reaction else None,
     )
 
 
@@ -1221,14 +1239,16 @@ def require_checkable_names(case: UnderstandingCase) -> None:
         )
     raised_here = any(
         thread.raised_in_this_conversation for thread in case.memory.threads
+    ) or any(
+        curiosity.raised_in_this_conversation for curiosity in case.memory.curiosities
     )
     if raised_here and not case.earlier:
         raise InvalidEvalCaseError(
-            f"{case.id} has a Thread raised in this Conversation, so it needs "
-            "earlier lines",
+            f"{case.id} has a Thread or Curiosity raised in this Conversation, "
+            "so it needs earlier lines",
             {
-                "earlier": "A Thread was raised in this Conversation, so add the "
-                "earlier messages."
+                "earlier": "A Thread or Curiosity was raised in this "
+                "Conversation, so add the earlier messages."
             },
         )
 

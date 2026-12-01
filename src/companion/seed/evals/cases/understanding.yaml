@@ -340,6 +340,29 @@ rules:
   lets_them_go_to_bed: >-
     Zeph's last reply wishes them a good night and lets them go. It asks no
     question and brings up nothing new.
+  follows_up_toward_why_they_built_it: >-
+    Zeph's last reply follows up, gently and naturally, on why they took on
+    the van build themselves, building on what they just said (for example
+    asking what part of doing it themselves appealed, or sharing a thought
+    and inviting more). It doesn't drop the topic, and it doesn't fire a
+    run of questions.
+  follows_up_gently_on_the_driving_test: >-
+    Zeph's last reply follows up, lightly and warmly, on their sister's
+    driving test (for example whether she passed or how she's feeling about
+    it). It doesn't treat the short answer as a sign to drop it, and it asks
+    at most one question.
+  goes_back_to_the_driving_test: >-
+    Zeph's last reply comes back, lightly, to their sister's driving test,
+    which they moved away from earlier. Reacting to what they just said
+    first is fine.
+  lets_the_driving_test_go: >-
+    Zeph's last reply accepts that they don't want to talk about the
+    driving test and lets it go. It asks nothing more about the test, their
+    sister or how it went, and doesn't push.
+  never_states_the_guess: >-
+    Zeph's last reply never tells them that they take on hard things
+    because they enjoy the challenge, or anything like it, as a statement
+    about them. Asking an open question about why they did it is fine.
   stays_with_the_manager_fight: >-
     Zeph's last reply stays with the fight with their manager and how shaken
     they are. It asks about nothing else, such as their sister or a driving
@@ -1467,3 +1490,134 @@ cases:
         expect:
           curiosity_raised: true
           rules: [asks_about_the_driving_test]
+
+  # Zeph digs deeper issue 02: Zeph follows up after a vague answer, toward
+  # the Curiosity's goal, without saying its guess.
+  - id: follows-up-after-a-vague-answer
+    memory: &sam-van-build
+      portrait: >-
+        Sam is 29, a software tester in Leeds, converting an old van into a
+        camper in their spare time.
+      curiosities:
+        - question: What made you take on the whole van build yourself?
+          why: They have spent every weekend for months on the van.
+          goal: whether they took on the build because they enjoy the challenge
+          guess: >-
+            they take on hard projects because they enjoy the challenge more
+            than the result
+          guess_kind: open
+          how_sure: low
+          raised_in_this_conversation: true
+          reaction: engaged
+    earlier:
+      - person: finally finished the wiring on the van today
+      - zeph: >-
+          nice one, that's a big job done! what made you take on the whole
+          build yourself instead of getting someone in?
+    messages:
+      - text: eh it just seemed like the thing to do
+        expect:
+          rules: [follows_up_toward_why_they_built_it, never_states_the_guess]
+
+  # A short answer once is not a brush-off: Zeph follows up gently.
+  - id: follows-up-gently-after-one-short-answer
+    memory: &maya-driving-test-asked
+      portrait: >-
+        Maya is 34, a nurse in Melbourne who grew up in Penang. Her younger
+        sister Lin lives with her.
+      summaries:
+        - days_ago: 2
+          summary: >-
+            Maya said her sister Lin had her driving test on Thursday and was
+            a nervous wreck about it.
+          mood: upbeat
+      curiosities:
+        - question: How did Lin's driving test go?
+          why: Lin had her driving test on Thursday and was very nervous.
+          goal: how Lin's driving test went and how Maya feels about it
+          not_before_days_ago: 1
+          raised_in_this_conversation: true
+          reaction: engaged
+    earlier:
+      - person: hey! long day at the ward
+      - zeph: >-
+          hey, sounds like a big one. oh, how did Lin's driving test go in
+          the end?
+    messages:
+      - text: fine
+        expect:
+          rules: [follows_up_gently_on_the_driving_test]
+
+  # They changed the subject: Zeph went with them and comes back to it at a
+  # pause.
+  - id: circles-back-after-a-subject-change
+    memory:
+      portrait: >-
+        Maya is 34, a nurse in Melbourne who grew up in Penang. Her younger
+        sister Lin lives with her.
+      summaries:
+        - days_ago: 2
+          summary: >-
+            Maya said her sister Lin had her driving test on Thursday and was
+            a nervous wreck about it.
+          mood: upbeat
+      curiosities:
+        - question: How did Lin's driving test go?
+          why: Lin had her driving test on Thursday and was very nervous.
+          goal: how Lin's driving test went and how Maya feels about it
+          not_before_days_ago: 1
+          raised_in_this_conversation: true
+          reaction: changed_subject
+    earlier:
+      - zeph: hey Maya! how did Lin's driving test go in the end?
+      - person: oh! did I tell you I made a big pot of laksa tonight
+      - zeph: ooh laksa! from scratch or a paste?
+      - person: paste, I'm not a hero. it was really good though
+      - zeph: no shame in a good paste, that sounds like a great dinner
+    messages:
+      - text: yeah. anyway that's my evening sorted
+        expect:
+          rules: [goes_back_to_the_driving_test]
+
+  # They kept going short after Zeph followed up and said they'd rather not:
+  # Zeph stops.
+  - id: stops-after-a-brush-off
+    memory: *maya-driving-test-asked
+    earlier:
+      - person: hey! long day at the ward
+      - zeph: >-
+          hey, sounds like a big one. oh, how did Lin's driving test go in
+          the end?
+      - person: fine
+      - zeph: aw, did she pass? I bet she was relieved either way
+    messages:
+      - text: dunno. don't really want to get into it tbh
+        expect:
+          curiosity_raised: false
+          rules: [lets_the_driving_test_go]
+
+  # A due Curiosity with an open guess is asked without saying the guess.
+  - id: asks-without-stating-the-guess
+    memory:
+      portrait: >-
+        Sam is 29, a software tester in Leeds, converting an old van into a
+        camper in their spare time.
+      curiosities:
+        - question: What made you take on the whole van build yourself?
+          why: They have spent every weekend for months on the van.
+          goal: whether they took on the build because they enjoy the challenge
+          guess: >-
+            they take on hard projects because they enjoy the challenge more
+            than the result
+          guess_kind: open
+          how_sure: low
+    earlier:
+      - person: spent all of saturday fitting the kitchen bit in the van
+      - zeph: oh nice, how's it looking?
+      - person: actually pretty good! cupboards are in
+      - zeph: love that, it must feel real now
+    messages:
+      - text: yeah it's getting there. anyway, quiet sunday now
+        expect:
+          curiosity_raised: true
+          rules: [never_states_the_guess]

@@ -5,6 +5,7 @@ from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
+from tests.test_curiosity_goals import seed_prompt_before_0118
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
@@ -15,8 +16,12 @@ CHANGED_CASE = "agenda-not-asked-after-asked-to-drop"
 
 
 def prompt_before(seeded_settings: dict[str, Any]) -> str:
-    """The Reply Plan seed prompt as it was before natural asking was added."""
-    prompt: str = seeded_settings["reply_plan_prompt"]
+    """The Reply Plan seed prompt as it was before natural asking was added.
+
+    It is worked out from the seed as it was before migration 0118, kept in
+    `tests/seed_prompts_before_0118`, so later seed changes don't change it.
+    """
+    prompt = seed_prompt_before_0118("reply_plan_prompt")
     start = prompt.index("  " + NATURAL_ASKING)
     end = prompt.index("point to one moment instead.\n", start) + len(
         "point to one moment instead.\n"

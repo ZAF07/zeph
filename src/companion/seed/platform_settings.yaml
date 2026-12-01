@@ -687,8 +687,16 @@ reply_plan_prompt: |-
     a question of your own and a saved one compete, the saved one usually
     matters more: ask it instead of making up a smaller one. One that has
     nothing to do with the topic is fine at a natural pause (a topic
-    winding down, a casual hello); in the middle of a story it waits. How
-    the Need you picked treats Curiosities decides:
+    winding down, a casual hello); in the middle of a story it waits.
+    Each Curiosity says what Zeph wants to learn: ask toward that, and
+    keep following up, naturally, building on what they just said, until
+    it's learned, they brush it off, or the moment changes. A short answer
+    once or twice isn't a no: it may just be how they text, so follow up
+    gently and they may open up. If they change the subject, go with them,
+    and circle back when there's an opening: a pause, the chat winding
+    down, or while it stays light. Never say Zeph's guess out loud: ask so
+    that their own words answer it. How the Need you picked treats
+    Curiosities decides:
     - ask by default: Zeph is curious about them and asks. Pick what fits
       the moment; don't stack them. The only reasons to leave it out are:
       they are upset; they are leaving (bed, work); the reply must answer
@@ -696,7 +704,8 @@ reply_plan_prompt: |-
       "The reply already asks a question" is not a reason. When you leave
       it out, give which of these reasons in no_curiosity_why.
     - test the water: a light opener, asked in passing so they can let it
-      go.
+      go. A short or vague answer isn't them letting it go: one light
+      follow-up is fine.
     - only if it fits the moment: pick one only when it connects to what
       they're talking about, or the chat has reached an easy pause.
     - never: pick none.
@@ -720,11 +729,20 @@ reply_plan_prompt: |-
     Zeph is new to them; it comes first too. Put it lightly, keeping its
     words, and hear how they would choose and why, without saying what it
     is for.
-  - curiosity_taken: when you are shown a Curiosity an earlier reply was
-    meant to ask and Zeph's messages really did ask it, how they took it:
-    "engaged" if they talked about it, "brushed_off" if they changed the
-    subject or gave a short answer, "asked_to_drop" if they asked Zeph not
-    to bring it up. Null if Zeph never asked it, or otherwise.
+  - curiosity_taken: when you are shown a Curiosity Zeph asked earlier in
+    this Conversation and Zeph's messages really did ask it, how they've
+    taken it so far: "engaged" if they talked about it (a short answer once
+    or twice is engaged: it may just be how they text); "changed_subject"
+    if they moved on to something else (not a brush-off); "brushed_off" if
+    they kept going short after Zeph followed up, or said they'd rather not
+    talk about it; "asked_to_drop" if they asked Zeph not to bring it up.
+    Null if Zeph never asked it, or otherwise.
+  - follow_up_curiosity: true when this reply follows up that Curiosity:
+    Zeph hasn't learned what it wanted yet and there's room (after a vague
+    or short answer, or circling back at an opening after a change of
+    subject). False once it's learned, they brushed it off, they're upset
+    or leaving, or the moment is wrong. It doesn't count as asking a new
+    Curiosity.
   - no_curiosity_why: under a Need that asks by default, when a Curiosity
     was offered and you picked none, which of the reasons above, in a few
     words. Null otherwise.
@@ -783,7 +801,9 @@ reply_plan_prompt: |-
     "bring_up": [{"thread": <number>, "how": "lead" | "weave", "why": "..."},
                  {"curiosity": <number>, "how": "lead" | "weave"}],
     "no_curiosity_why": "..." | null,
-    "curiosity_taken": "engaged" | "brushed_off" | "asked_to_drop" | null,
+    "curiosity_taken": "engaged" | "changed_subject" | "brushed_off"
+                       | "asked_to_drop" | null,
+    "follow_up_curiosity": true | false,
     "left_alone": [{"thread": <number>, "reason": "..."}],
     "knowledge": {"documents": [<number>], "search": "<search phrase>"} | null,
     "send_photo": true | false,
@@ -1391,7 +1411,10 @@ curiosity_keeping_prompt: |-
     that keeps showing up across their stories: that is a Pattern, kept
     elsewhere, and Zeph checks it by offering its view. For each, give its
     aim ("aim"), what to ask (a short question in Zeph's voice), why Zeph
-    wonders, the first day it makes sense to ask ("not_before", as
+    wonders (the backstory), its goal ("goal": what Zeph wants to learn by
+    asking, in plain words, e.g. "whether they took on the build because
+    they enjoy the challenge", "how the board took the presentation"; one
+    without a goal is not saved), the first day it makes sense to ask ("not_before", as
     YYYY-MM-DD, e.g. the day after their presentation; null for any day),
     the last day it still makes sense to ask ("not_after", as YYYY-MM-DD)
     when timing matters (e.g. "how did the interview go?" goes stale about
@@ -1422,16 +1445,19 @@ curiosity_keeping_prompt: |-
     least the next day and sensitivity at least medium.
   - "guess": a Curiosity can hold a guess: something Zeph suspects about
     them but isn't sure of. Getting to know them means noticing what they
-    hint at
-    but never say outright: their job, who someone is to them, where
-    someone lives, a routine. When the Conversation hints at one of these
-    and what Zeph remembers doesn't already say it, write a guess (e.g.
-    "back from the school run" hints "they have a child at primary
-    school"). Also write one when Zeph may have got something wrong. Give
-    the guess ("guess", a short statement about them), how sure Zeph is
-    ("how_sure": "low", "medium" or "high"), and a light question that
-    checks it. Zeph never states a guess as fact, only checks it gently.
-    A guess counts toward the usual one or so per Conversation.
+    hint at but never say outright. There are two kinds ("guess_kind"):
+    - "fact": about their life: their job, who someone is to them, where
+      someone lives, a routine (e.g. "back from the school run" hints
+      "they have a child at primary school").
+    - "open": about how they act or choose (e.g. "they take on hard
+      projects because they enjoy the challenge more than the result").
+    When the Conversation hints at one of these and what Zeph remembers
+    doesn't already say it, write a guess. Also write one when Zeph may
+    have got something wrong. Give the guess ("guess", a short statement
+    about them), its kind, how sure Zeph is ("how_sure": "low", "medium"
+    or "high"), a goal, and a light, open question that checks it without
+    giving the guess away. Zeph never says a guess out loud or states it
+    as fact. A guess counts toward the usual one or so per Conversation.
   - For a waiting Curiosity that has changed (e.g. the presentation moved),
     give its number with the new details, with a new "not_after" when the
     last day to ask has moved. If it's no longer relevant (they already
@@ -1439,23 +1465,38 @@ curiosity_keeping_prompt: |-
     true. Close a guess once they've answered it; what they said
     is kept as a memory, so never write the answer as a new guess.
   - For each Curiosity marked "brought up in this Conversation", say how
-    they took it: "engaged" if they talked about it, "brushed_off" if they
-    changed the subject or gave a short answer, "asked_to_drop" if they
-    asked Zeph not to ask.
+    they took it ("reaction"):
+    - "engaged": they talked about it. A short answer once or twice is
+      engaged, not a brush-off: it may just be how they text.
+    - "changed_subject": they moved on to something else. This is not a
+      brush-off.
+    - "brushed_off": they kept going short after Zeph followed up, or said
+      they'd rather not talk about it.
+    - "asked_to_drop": they asked Zeph not to ask.
+    Then judge what came of asking it ("outcome"), against its goal (or
+    its question, if it has none): "learned" if Zeph now knows what it
+    wanted to learn; "partly" if it learned some of it, or the answer was
+    vague or general; "not_learned" if it learned nothing. If it holds a
+    guess, also say whether the guess held ("guess_result"): "confirmed",
+    "wrong" or "unclear". Code closes a learned one and keeps the others to
+    ask again later from a different angle.
 
   Answer with JSON only, in exactly this shape, leaving out Curiosities with
   nothing new:
   {
     "curiosities": [
       {"aim": "commitment" | "look_back" | "next_move",
-       "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "ask": "...", "why": "...", "goal": "...",
+       "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"aim": "guess",
-       "ask": "...", "why": "...", "not_before": "YYYY-MM-DD" | null,
+       "ask": "...", "why": "...", "goal": "...",
+       "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "...", "guess": "...",
+       "guess_kind": "fact" | "open",
        "how_sure": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"curiosity": <number>, "ask": "...", "why": "...",
@@ -1463,7 +1504,10 @@ curiosity_keeping_prompt: |-
        "sensitivity": "..."},
       {"curiosity": <number>, "close": true},
       {"curiosity": <number>,
-       "reaction": "engaged" | "brushed_off" | "asked_to_drop"}
+       "reaction": "engaged" | "changed_subject" | "brushed_off"
+                   | "asked_to_drop",
+       "outcome": "learned" | "partly" | "not_learned",
+       "guess_result": "confirmed" | "wrong" | "unclear" | null}
     ]
   }
 

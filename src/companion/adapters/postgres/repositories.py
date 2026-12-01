@@ -117,6 +117,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
@@ -138,6 +139,8 @@ from companion.core.models import (
     FamiliarityCounts,
     Feature,
     FeatureSwitch,
+    GuessKind,
+    GuessResult,
     HeldBack,
     Helpline,
     HelplineDetails,
@@ -2818,6 +2821,13 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
                 how=BringUpWay(item["how"]),
                 guess=item["guess"],
                 how_sure=HowSure(item["how_sure"]) if item["how_sure"] else None,
+                goal=item.get("goal"),
+                guess_kind=(
+                    GuessKind(item["guess_kind"]) if item.get("guess_kind") else None
+                ),
+                outcome=(
+                    CuriosityOutcome(item["outcome"]) if item.get("outcome") else None
+                ),
             )
             for item in stored["curiosities"]
         ),
@@ -2858,6 +2868,7 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             if stored.get("curiosity_taken")
             else None
         ),
+        follow_up_curiosity=stored.get("follow_up_curiosity", False),
     )
 
 
@@ -5221,6 +5232,10 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         not_after=row.not_after,
         pattern_id=row.pattern_id,
         prediction_id=row.prediction_id,
+        goal=row.goal,
+        guess_kind=GuessKind(row.guess_kind) if row.guess_kind else None,
+        outcome=CuriosityOutcome(row.outcome) if row.outcome else None,
+        guess_result=GuessResult(row.guess_result) if row.guess_result else None,
     )
 
 
@@ -5360,6 +5375,9 @@ class PostgresCuriosityRepository:
     def list_recently_raised(self, user_id: UUID, limit: int) -> list[Curiosity]:
         """List the Curiosities most recently raised with a User, newest first.
 
+        One raised and since closed, or waiting to be asked again, still
+        counts: it was raised.
+
         Args:
             user_id: The User's ID.
             limit: The most to return.
@@ -5372,7 +5390,7 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.state == CuriosityState.RAISED,
+                    curiosities.c.raised_at.is_not(None),
                 )
                 .order_by(curiosities.c.raised_at.desc(), curiosities.c.position)
                 .limit(limit)
@@ -5385,7 +5403,8 @@ class PostgresCuriosityRepository:
         A new one whose Memory Item or Life Thread was deleted meanwhile is
         not added: the sources still there are locked until the step ends,
         so they can't be deleted halfway. An updated one is saved only while
-        it is still waiting, and a reaction only on one that was raised.
+        it is still waiting, and a reaction or a judged outcome only on one
+        that is still raised. Reactions are saved before outcomes.
 
         Args:
             changes: The changes.
@@ -5440,6 +5459,32 @@ class PostgresCuriosityRepository:
                     [
                         {"curiosity_id": curiosity_id, "new_reaction": reaction}
                         for curiosity_id, reaction in changes.reactions.items()
+                    ],
+                )
+            if changes.judged:
+                connection.execute(
+                    update(curiosities)
+                    .where(
+                        curiosities.c.id == bindparam("curiosity_id"),
+                        curiosities.c.state == CuriosityState.RAISED,
+                    )
+                    .values(
+                        outcome=bindparam("new_outcome"),
+                        guess_result=bindparam("new_guess_result"),
+                        not_before=bindparam("new_not_before"),
+                        not_after=bindparam("new_not_after"),
+                        state=bindparam("new_state"),
+                    ),
+                    [
+                        {
+                            "curiosity_id": curiosity.id,
+                            "new_outcome": curiosity.outcome,
+                            "new_guess_result": curiosity.guess_result,
+                            "new_not_before": curiosity.not_before,
+                            "new_not_after": curiosity.not_after,
+                            "new_state": curiosity.state,
+                        }
+                        for curiosity in changes.judged
                     ],
                 )
 
@@ -5513,6 +5558,9 @@ class PostgresCuriosityRepository:
     ) -> None:
         """Note that waiting Curiosities were just raised.
 
+        How the User took it the time before, if it was raised before, is
+        cleared until they react again.
+
         Args:
             curiosity_ids: The Curiosities' IDs; any no longer waiting is
                 left as it is.
@@ -5533,6 +5581,7 @@ class PostgresCuriosityRepository:
                     state=CuriosityState.RAISED,
                     raised_at=raised_at,
                     raised_conversation_id=conversation_id,
+                    reaction=None,
                 )
             )
 

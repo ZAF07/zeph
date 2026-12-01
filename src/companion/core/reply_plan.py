@@ -16,8 +16,10 @@ from companion.core.curiosities import (
     describe_curiosity_treatments,
     describe_dropped_topics,
     describe_due_curiosities,
+    describe_following_up,
     format_curiosities_for_reply,
     format_dropped_topics_for_reply,
+    format_follow_up_for_reply,
     offered_under,
     why_none_asked,
 )
@@ -42,6 +44,7 @@ from companion.core.models import (
     ChosenCheckIn,
     ChosenKnowledgeDocument,
     CuriosityToRaise,
+    CuriosityTreatment,
     Directness,
     Feature,
     KnowledgeDocument,
@@ -475,14 +478,6 @@ def describe_message_for_reply_plan(
         if check_in_kinds
         else ""
     )
-    awaiting = due.awaiting_reaction
-    awaiting_line = (
-        f"\n\nA Curiosity an earlier reply in this Conversation was meant to ask: "
-        f"{awaiting.question} If Zeph's messages did ask it, say how they took it "
-        f"in curiosity_taken; if they never asked it, leave it null."
-        if awaiting is not None
-        else ""
-    )
     last_conversation_line = (
         f"Where the previous Conversation was when it ended: "
         f"{last_conversation_where}\n\n"
@@ -517,7 +512,7 @@ def describe_message_for_reply_plan(
         f"{describe_contested(contested)}"
         f"\n\nThings you've been wondering about them, whose time has come:\n"
         f"{describe_due_curiosities(due, snapshot.user.time_zone)}"
-        f"{awaiting_line}"
+        f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_agenda(agenda, snapshot.user.time_zone)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
@@ -816,6 +811,9 @@ def read_curiosities_to_raise(
             how=read_bring_up_way(entry.get("how")),
             guess=item.curiosity.guess,
             how_sure=item.curiosity.how_sure,
+            goal=item.curiosity.goal,
+            guess_kind=item.curiosity.guess_kind,
+            outcome=item.curiosity.outcome,
         )
     return tuple(chosen.values())[: due.left_for_this_reply]
 
@@ -855,18 +853,18 @@ def keep_held_back_threads_alone(
 
 
 def read_curiosity_taken(value: Any, due: DueCuriosities) -> ThreadReaction | None:
-    """Read how the form says the User took the Curiosity asked in the last reply.
+    """Read how the form says the User has taken the Curiosity followed up.
 
     Args:
-        value: The `curiosity_taken` field's value, e.g. "brushed_off".
-        due: The Curiosities the model was shown, with the one awaiting a
-            reaction.
+        value: The `curiosity_taken` field's value, e.g. "changed_subject".
+        due: The Curiosities the model was shown, with the one Zeph is
+            following up.
 
     Returns:
-        The reaction; None when no Curiosity awaits one, or the value names
+        The reaction; None when Zeph follows none up, or the value names
         none.
     """
-    if due.awaiting_reaction is None:
+    if due.following_up is None:
         return None
     if value in {reaction.value for reaction in ThreadReaction}:
         return ThreadReaction(value)
@@ -1031,6 +1029,9 @@ def read_reply_plan_form(
         asked_for_patterns=asked_for_patterns,
         curiosity_not_asked_why=read_form_text(parsed.get("no_curiosity_why")),
         curiosity_taken=read_curiosity_taken(parsed.get("curiosity_taken"), due),
+        follow_up_curiosity=(
+            due.following_up is not None and parsed.get("follow_up_curiosity") is True
+        ),
     )
     return keep_held_back_threads_alone(form, reminded)
 
@@ -1046,7 +1047,10 @@ def settle_curiosities(
     A reply that tells them a Pattern asks no Curiosity, and when Admins
     hold Curiosities back from a reply that asks why, such a reply asks
     none too. Under a Need that asks Curiosities by default, a reply that
-    asks none of those offered keeps the reason.
+    asks none of those offered keeps the reason. Following up the Curiosity
+    asked earlier in the Conversation is held by the same rules, never
+    happens under a Need that never asks one, and gives way to asking a new
+    one.
 
     Args:
         form: The form, as read.
@@ -1059,14 +1063,23 @@ def settle_curiosities(
     Returns:
         The form, asking a Curiosity only when one was offered under the
         Need and the reply doesn't hold them back, with why none is asked
-        when the Need asks by default.
+        when the Need asks by default, and following one up only when it
+        may.
     """
     chosen = form.curiosities if due.offered and not held_back_why else ()
     reason = held_back_why or form.curiosity_not_asked_why
+    follows_up = (
+        form.follow_up_curiosity
+        and due.following_up is not None
+        and need.curiosities != CuriosityTreatment.NEVER
+        and not held_back_why
+        and not chosen
+    )
     return replace(
         form,
         curiosities=chosen,
         curiosity_not_asked_why=why_none_asked(need, due, chosen, reason),
+        follow_up_curiosity=follows_up,
     )
 
 
@@ -1617,7 +1630,12 @@ class ReplyPlanService:
             if shares_pattern
             else (ASKS_WHY_INSTEAD if held_by_asking_why else ""),
         )
-        asks_another_question = asked_why or bool(form.curiosities) or shares_pattern
+        asks_another_question = (
+            asked_why
+            or bool(form.curiosities)
+            or form.follow_up_curiosity
+            or shares_pattern
+        )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
             picked = drop_moves_that_ask(picked)
@@ -1659,7 +1677,16 @@ class ReplyPlanService:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                format_curiosities_for_reply(form.curiosities, need, asked_why),
+                "\n\n".join(
+                    section
+                    for section in [
+                        format_curiosities_for_reply(form.curiosities, need, asked_why),
+                        format_follow_up_for_reply(
+                            due.following_up if form.follow_up_curiosity else None
+                        ),
+                    ]
+                    if section
+                ),
                 past_days,
                 describe_open_needs_for_reply(agenda),
                 format_pattern_for_reply(form, pattern_to_share, contested, told),

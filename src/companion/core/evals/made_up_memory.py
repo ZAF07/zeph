@@ -153,7 +153,7 @@ def give_made_up_memory(
     repositories.curiosities.save_changes(
         CuriosityChanges(
             added=[
-                to_curiosity(user_id, curiosity, now)
+                to_curiosity(user_id, curiosity, now, open_conversation_id)
                 for curiosity in memory.curiosities
             ],
             updated=[],
@@ -333,17 +333,29 @@ def to_move_outcomes_to_save(
     ]
 
 
-def to_curiosity(user_id: UUID, curiosity: EvalCuriosity, now: datetime) -> Curiosity:
-    """Make a waiting Curiosity to save.
+def to_curiosity(
+    user_id: UUID,
+    curiosity: EvalCuriosity,
+    now: datetime,
+    open_conversation_id: UUID | None = None,
+) -> Curiosity:
+    """Make a Curiosity to save: waiting, or raised in the open Conversation.
 
     Args:
         user_id: The User's ID.
         curiosity: The made-up Curiosity.
         now: When the case's first Message is sent.
+        open_conversation_id: The open Conversation, for one already raised
+            there.
 
     Returns:
-        The Curiosity, written `CURIOSITIES_DAYS_AGO` days before `now`.
+        The Curiosity, written `CURIOSITIES_DAYS_AGO` days before `now`;
+        one raised in this Conversation was raised a few minutes before
+        `now`, with how the person has taken it so far.
     """
+    raised_here = (
+        curiosity.raised_in_this_conversation and open_conversation_id is not None
+    )
     not_before = (
         None
         if curiosity.not_before_days_ago is None
@@ -356,9 +368,18 @@ def to_curiosity(user_id: UUID, curiosity: EvalCuriosity, now: datetime) -> Curi
         why=curiosity.why,
         not_before=not_before,
         sensitivity=curiosity.sensitivity,
-        state=CuriosityState.WAITING,
+        state=CuriosityState.RAISED if raised_here else CuriosityState.WAITING,
         aim=CuriosityAim.GUESS if curiosity.guess else CuriosityAim.LOOK_BACK,
         guess=curiosity.guess,
         how_sure=curiosity.how_sure,
         created_at=now - timedelta(days=CURIOSITIES_DAYS_AGO),
+        goal=curiosity.goal,
+        guess_kind=curiosity.guess_kind,
+        raised_at=(
+            now - timedelta(minutes=RAISED_IN_THIS_CONVERSATION_MINUTES_AGO)
+            if raised_here
+            else None
+        ),
+        raised_conversation_id=open_conversation_id if raised_here else None,
+        reaction=curiosity.reaction if raised_here else None,
     )

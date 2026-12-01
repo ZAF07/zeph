@@ -20,7 +20,11 @@ from companion.core.check_in_decision import (
     next_due_after_quiet_hours_move,
     retry_after_refusal,
 )
-from companion.core.curiosities import describe_guess, due_curiosities
+from companion.core.curiosities import (
+    describe_goal,
+    describe_guess_of,
+    due_curiosities,
+)
 from companion.core.features import FeatureService
 from companion.core.memory_retrieval import (
     format_day,
@@ -385,7 +389,8 @@ def describe_due_curiosities_for_check_in(
 
     Returns:
         How to name a Curiosity for the Kinds that ask one, then one line
-        per Curiosity, with its guess to check if it holds one and the day
+        per Curiosity, with what Zeph wants to learn and its guess to check
+        if it has them, and the day
         and time it was saved; "" if no offered Kind asks one or none is
         due.
     """
@@ -394,9 +399,10 @@ def describe_due_curiosities_for_check_in(
         return ""
     kind_names = " or ".join(f'"{name}"' for name in curiosity_kinds)
     curiosity_lines = "\n".join(
-        f"{number}. {curiosity.question} Why: {curiosity.why} "
+        f"{number}. {curiosity.question} Why: {curiosity.why}"
+        f"{describe_goal(curiosity.goal)} "
         f"Sensitivity: {curiosity.sensitivity.value}."
-        f"{describe_guess(curiosity.guess, curiosity.how_sure)} "
+        f"{describe_guess_of(curiosity)} "
         f"Saved {format_moment(curiosity.created_at, time_zone)}."
         for number, curiosity in enumerate(due_curiosities, start=1)
     )

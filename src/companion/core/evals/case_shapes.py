@@ -1287,6 +1287,45 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     FieldKind.CHOICE,
                     options=LOW_MEDIUM_HIGH_OPTIONS,
                 ),
+                ShapeField(
+                    "guess_kind",
+                    "Kind of guess",
+                    "What the guess is about: a fact about their life, or how "
+                    "they act (open). Empty means a fact guess.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("fact", "Fact"),
+                        ChoiceOption("open", "Open"),
+                    ],
+                ),
+                long_text_field(
+                    "goal",
+                    "Goal",
+                    'What Zeph wants to learn by asking it, e.g. "how the '
+                    'board took the presentation". Optional.',
+                    required=False,
+                ),
+                ShapeField(
+                    "raised_in_this_conversation",
+                    "Asked in this Conversation",
+                    "Whether Zeph already asked it in the open Conversation "
+                    "below, so it is following it up. Needs earlier messages.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                ShapeField(
+                    "reaction",
+                    "How they've taken it",
+                    "How the User has taken it so far, when it was asked in "
+                    "this Conversation. Empty means not known.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("engaged", "Engaged"),
+                        ChoiceOption("changed_subject", "Changed the subject"),
+                        ChoiceOption("brushed_off", "Brushed off"),
+                        ChoiceOption("asked_to_drop", "Asked to drop"),
+                    ],
+                ),
             ],
         ),
         group_list_field(
