@@ -1,0 +1,131 @@
+"""Learning Aims: what Zeph is trying to understand about the User (ADR-0037).
+
+The Reply Plan model writes a Learning Aim in its form, and each later Reply
+Plan of the Conversation is shown it, so Zeph holds one aim across replies
+instead of deciding fresh each time.
+"""
+
+from typing import Any
+
+from companion.core.curiosities import NumberedCuriosity
+from companion.core.life_threads import RemindedThread
+from companion.core.models import LearningAim, LearningAimSource, LearningAimStatus
+from companion.core.understanding import read_form_text, read_text_list
+
+SOURCE_WORDS = {
+    LearningAimSource.CONVERSATION: "from the conversation",
+    LearningAimSource.CURIOSITY: "from a Curiosity",
+    LearningAimSource.THREAD: "from a Life Thread",
+    LearningAimSource.ENGAGING: "keeping it engaging",
+}
+
+
+def find_listed[Item](value: Any, by_number: dict[int, Item]) -> Item | None:
+    """Find the item a number in the form names, from a list the model was shown.
+
+    Args:
+        value: The number, as the model wrote it.
+        by_number: The items the model was shown, by number.
+
+    Returns:
+        The item; None if the value isn't a whole number in the list.
+    """
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return by_number.get(value)
+
+
+def read_learning_aim(
+    value: Any,
+    curiosities_by_number: dict[int, NumberedCuriosity],
+    threads_by_number: dict[int, RemindedThread],
+) -> LearningAim | None:
+    """Read the form's `learning_aim` field.
+
+    An aim points at a due Curiosity only when it comes from one, and at a
+    reminded Life Thread only when it comes from one, so at most one is
+    set; a number not in the list shown is dropped and the aim kept.
+
+    Args:
+        value: The field's value, e.g. {"aim": "...", "from":
+            "conversation", "status": "learning", "learned_so_far": [...],
+            "still_missing": [...], "changed_because": null}.
+        curiosities_by_number: The due Curiosities the model was shown, by
+            number.
+        threads_by_number: The Life Threads the model was shown, by number.
+
+    Returns:
+        The aim; None if the value isn't an object with an aim, a known
+        "from" and a known status.
+    """
+    if not isinstance(value, dict):
+        return None
+    aim = read_form_text(value.get("aim"))
+    source = value.get("from")
+    status = value.get("status")
+    if (
+        not aim
+        or source not in {item.value for item in LearningAimSource}
+        or status not in {item.value for item in LearningAimStatus}
+    ):
+        return None
+    source = LearningAimSource(source)
+    curiosity = (
+        find_listed(value.get("curiosity"), curiosities_by_number)
+        if source == LearningAimSource.CURIOSITY
+        else None
+    )
+    thread = (
+        find_listed(value.get("thread"), threads_by_number)
+        if source == LearningAimSource.THREAD
+        else None
+    )
+    return LearningAim(
+        aim=aim,
+        source=source,
+        status=LearningAimStatus(status),
+        curiosity_id=curiosity.curiosity.id if curiosity else None,
+        curiosity_question=curiosity.curiosity.question if curiosity else "",
+        thread_id=thread.thread.id if thread else None,
+        thread_title=thread.thread.title if thread else "",
+        learned_so_far=read_text_list(value.get("learned_so_far")),
+        still_missing=read_text_list(value.get("still_missing")),
+        changed_because=read_form_text(value.get("changed_because")),
+    )
+
+
+def describe_source(aim: LearningAim) -> str:
+    """Say where a Learning Aim came from, as the next Reply Plan reads it.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        E.g. 'from the Curiosity "How did the board presentation go?"'.
+    """
+    if aim.curiosity_question:
+        return f'from the Curiosity "{aim.curiosity_question}"'
+    if aim.thread_title:
+        return f'from the Life Thread "{aim.thread_title}"'
+    return SOURCE_WORDS[aim.source]
+
+
+def format_learning_aim(aim: LearningAim) -> str:
+    """Write a Learning Aim as a later Reply Plan of the Conversation reads it.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        E.g. "Learning aim (learning, from the conversation): understand
+        their money situation. Learned so far: about 3 months of savings.
+        Still missing: any debts."
+    """
+    status = aim.status.value.replace("_", " ")
+    why = f", {aim.changed_because.replace('_', ' ')}" if aim.changed_because else ""
+    parts = [f"Learning aim ({status}{why}, {describe_source(aim)}): {aim.aim}."]
+    if aim.learned_so_far:
+        parts.append(f"Learned so far: {'; '.join(aim.learned_so_far)}.")
+    if aim.still_missing:
+        parts.append(f"Still missing: {'; '.join(aim.still_missing)}.")
+    return " ".join(parts)

@@ -244,4 +244,4 @@ def test_the_reply_plan_prompt_leaves_out_a_check_in_when_the_reply_asks(
 ) -> None:
     prompt = seeded_settings["reply_plan_prompt"]
 
-    assert "when the reply already asks a question" in prompt
+    assert "or already being asked a question" in prompt

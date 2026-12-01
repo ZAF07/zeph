@@ -1632,6 +1632,56 @@ class MoveOutcomeToSave:
     embedding: list[float] | None
 
 
+class LearningAimSource(StrEnum):
+    """Where a Learning Aim came from."""
+
+    CONVERSATION = "conversation"
+    CURIOSITY = "curiosity"
+    THREAD = "thread"
+    ENGAGING = "engaging"
+
+
+class LearningAimStatus(StrEnum):
+    """How far a Learning Aim has got."""
+
+    LEARNING = "learning"
+    LEARNED = "learned"
+    SET_ASIDE = "set_aside"
+
+
+@dataclass(frozen=True)
+class LearningAim:
+    """What Zeph is trying to understand about the User, held across replies.
+
+    Attributes:
+        aim: What Zeph wants to understand, e.g. "understand their money
+            situation: savings, how long they can last".
+        source: Where it came from.
+        status: How far it has got.
+        curiosity_id: The due Curiosity it points at; None unless it came
+            from one.
+        curiosity_question: That Curiosity's question; "" for none.
+        thread_id: The Life Thread it points at; None unless it came from
+            one.
+        thread_title: That Thread's title; "" for none.
+        learned_so_far: What Zeph has learned toward it.
+        still_missing: What Zeph still wants to learn.
+        changed_because: Why it changed in this reply, e.g. "brushed_off";
+            "" when it didn't change.
+    """
+
+    aim: str
+    source: LearningAimSource
+    status: LearningAimStatus
+    curiosity_id: UUID | None = None
+    curiosity_question: str = ""
+    thread_id: UUID | None = None
+    thread_title: str = ""
+    learned_so_far: tuple[str, ...] = ()
+    still_missing: tuple[str, ...] = ()
+    changed_because: str = ""
+
+
 @dataclass(frozen=True)
 class CuriosityToRaise:
     """A Curiosity the Reply Plan chose to bring up, and how.
@@ -1838,6 +1888,8 @@ class ReplyPlanForm:
         follow_up_curiosity: Whether the reply follows up the Curiosity
             Zeph asked earlier in this Conversation: after a vague or short
             answer, or circling back after a change of subject.
+        learning_aim: What Zeph is trying to understand about them,
+            carried across the Conversation's replies; None for none.
     """
 
     need: str
@@ -1869,6 +1921,7 @@ class ReplyPlanForm:
     curiosity_not_asked_why: str = ""
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
+    learning_aim: LearningAim | None = None
 
 
 @dataclass(frozen=True)

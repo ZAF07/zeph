@@ -23,6 +23,7 @@ from companion.core.curiosities import (
     why_none_asked,
 )
 from companion.core.familiarity import describe_familiarity
+from companion.core.learning_aims import format_learning_aim, read_learning_aim
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
@@ -190,7 +191,9 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         E.g. "- Where we were: venting, just started. Read (not said): It's
         less the work than the proving. Need: Be heard; lead Move: Mirror;
         supporting Move: none; asked why: no. Let them vent. Next Move in
-        mind: Plan steps, once they've let it out."
+        mind: Plan steps, once they've let it out. Learning aim (learning,
+        from the conversation): understand what set it off. Still missing:
+        who was there."
     """
     asked_why = "yes" if reply_plan.asked_why else "no"
     form = reply_plan.form
@@ -210,6 +213,8 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
     if reply_plan.next_move:
         why = f", {reply_plan.next_move_why}" if reply_plan.next_move_why else ""
         parts.append(f"Next Move in mind: {reply_plan.next_move}{why}.")
+    if form.learning_aim:
+        parts.append(format_learning_aim(form.learning_aim))
     return " ".join(parts)
 
 
@@ -957,7 +962,8 @@ def read_reply_plan_form(
     a ready one, and always when code offered one and the form says they
     asked what patterns the Companion sees in them. One the User disagreed
     with is talked about only when the form names it as raised by them,
-    and one the Companion told them is named only from the list shown.
+    and one the Companion told them is named only from the list shown. A
+    missing or odd Learning Aim reads as none.
 
     Args:
         answer: The model's answer.
@@ -1032,6 +1038,11 @@ def read_reply_plan_form(
         curiosity_taken=read_curiosity_taken(parsed.get("curiosity_taken"), due),
         follow_up_curiosity=(
             due.following_up is not None and parsed.get("follow_up_curiosity") is True
+        ),
+        learning_aim=read_learning_aim(
+            parsed.get("learning_aim"),
+            {item.number: item for item in due.offered},
+            by_number,
         ),
     )
     return keep_held_back_threads_alone(form, reminded)

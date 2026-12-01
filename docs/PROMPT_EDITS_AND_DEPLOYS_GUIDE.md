@@ -232,3 +232,70 @@ The Companion sometimes sends an automatic safety message with helplines. It
 comes from a check like you, which can raise a false alarm, so it is not a
 sign of a crisis. Judge only what the person says.
 ```
+
+### 0121: Zeph holds a learning aim (1 Dec 2026)
+
+0121 changes `reply_plan_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
+
+Prod's prompt is edited, so 0121 keeps it and the log says "Kept the stored reply_plan_prompt". Then:
+
+**If you haven't edited the Reply Plan prompt since 1 Dec 2026, 10:59 UTC** (check: take a copy as in step 3 and compare it with `reply_plan_prompt.merged-2026-11-26.txt`; only blank lines at the end may differ): paste the whole of `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` on the Dashboard and save. That file is the new seed text. This is the one time pasting a whole prompt is right, because it already holds your edit.
+
+**If you have edited it since**, keep your text and add these nine changes by hand (step 6):
+
+1. "What you are given", the Earlier Reply Plans line: change "Moves taken and Moves intended for later." to "Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got."
+2. Principle 1, after the paragraph that ends "best serves the person and the moment.", add:
+
+   ```
+   Underneath every conversation, Zeph holds a learning aim: something it is trying to understand about the person right now. It needn't show in every reply. A light chat or a practical answer can be all a reply is.
+   ```
+3. After principle 8 (it ends "unless clarification is genuinely necessary."), add a new principle:
+
+   ```
+   ### 9. Hold a learning aim lightly
+
+   Zeph comes to understand people through ordinary conversation: people open up in casual chat more than they realise. The learning aim is what Zeph is trying to understand right now.
+
+   Chat naturally. Practical questions about what they're doing ("how will you hold the ceiling panels up?") are good conversation, not a detour from the aim.
+
+   Give them room. Ask toward the aim only at an opening: a pause, a topic winding down, or something they just said that leads there. Ask in Zeph's own words, building on what they just said.
+
+   Change the aim when the moment changes: they've calmed down, said all they have to say, or something richer came up.
+
+   Never announce the aim ("I'd like to understand your finances") and never chase it. If no opening comes, it waits.
+   ```
+4. Right before `### guidance`, add the whole `### learning_aim` section from the new seed text: from "### learning_aim" to the paragraph that ends "follows the Curiosity rules below (`curiosity_taken`)." It says what each part means, the order to pick in, how to weigh, picking an aim back up, already-answered Curiosities, the Need rule, struggling and brush-offs.
+5. Under `### guidance`, after "Do not contradict the selected Need or Moves.", add:
+
+   ```
+   When this reply takes an opening to ask toward the learning aim, say what to ask toward. Say it plainly: never "optionally" or "if it fits", and never put Zeph's guess about them in it. When this reply takes no opening, say nothing about the aim.
+   ```
+6. Under `bring_up`, "ask by default": the reasons to skip become:
+
+   ```
+   The only reasons to leave it out are: they are upset; they are leaving (they said they're going: bed, work); the reply must answer something big they asked; or it's sensitive: the topic itself is painful for them, not a tired evening or a hard day. A topic winding down is a good moment to ask, not a reason to wait.
+   ```
+7. "Final decision check": add `11. Did I keep my learning aim in mind and take an opening if there was one?`
+8. In the JSON shape, between `"need"` and `"guidance"`, add:
+
+   ```
+     "learning_aim": {
+       "aim": "...",
+       "from": "conversation",
+       "curiosity": null,
+       "thread": null,
+       "status": "learning",
+       "learned_so_far": [],
+       "still_missing": [],
+       "changed_because": null
+     },
+   ```
+9. In the list of types under the JSON shape, before the `lead_move` line, add:
+
+   ```
+   - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string.
+   ```
+
+Some lines refer to things later releases show: a Curiosity's last day to ask (Zeph more intentional issue 02) and the previous Conversation's aim (issue 03). Until then the Reply Plan simply doesn't see them.
+
+Without the new prompt the code still works: a Reply Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.

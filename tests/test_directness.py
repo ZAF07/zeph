@@ -204,7 +204,7 @@ def test_the_seeded_reply_plan_prompt_says_what_each_level_means(
 ) -> None:
     prompt = seeded_settings["reply_plan_prompt"]
 
-    for level in ("- gentle:", "- balanced:", "- direct:"):
+    for level in ("- **gentle:**", "- **balanced:**", "- **direct:**"):
         assert level in prompt
     assert "ask for your view" in prompt
     assert "Whatever the setting" in prompt

@@ -591,6 +591,7 @@ def reply_plan_answer(
     named_pattern: object = None,
     asked_for_patterns: object = False,
     follow_up_curiosity: object = False,
+    learning_aim: object = None,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -644,6 +645,10 @@ def reply_plan_answer(
         follow_up_curiosity: Whether the reply follows up the Curiosity
             asked earlier in the Conversation, or anything else a model
             might write there.
+        learning_aim: What Zeph is trying to understand about them, e.g.
+            {"aim": "...", "from": "conversation", "status": "learning"},
+            or anything else a model might write there; None leaves it out
+            of the answer.
 
     Returns:
         The form as JSON.
@@ -684,6 +689,8 @@ def reply_plan_answer(
     }
     if ask_why is not None:
         answer["ask_why"] = ask_why
+    if learning_aim is not None:
+        answer["learning_aim"] = learning_aim
     return json.dumps(answer)
 
 

@@ -447,12 +447,13 @@ def test_the_reply_plan_prompt_lists_the_only_reasons_to_skip_a_curiosity(
 
     assert (
         "The only reasons to leave it out are: they are upset; they are leaving "
-        "(bed, work); the reply must answer something big they asked; or it's "
-        "sensitive and the moment is wrong."
+        "(they said they're going: bed, work); the reply must answer something "
+        "big they asked; or it's sensitive: the topic itself is painful for "
+        "them, not a tired evening or a hard day."
     ) in prompt
     assert '"The reply already asks a question" is not a reason.' in prompt
-    assert "give which of these reasons in no_curiosity_why" in prompt
-    assert '"no_curiosity_why": "..." | null' in prompt
+    assert "give which of these reasons in `no_curiosity_why`" in prompt
+    assert '"no_curiosity_why": null' in prompt
 
 
 def test_the_migration_gives_saved_curiosities_an_aim_and_needs_their_treatment(

@@ -27,3 +27,7 @@ Prod is at 0112. Its Reply Plan prompt is the merged file as pasted on 27 Nov (`
 The merged file also has 0118's changes (Zeph digs deeper issue 02: following up, the four reactions and `follow_up_curiosity`).
 
 0119 (Zeph digs deeper issue 03) changes `curiosity_keeping_prompt` and `pattern_tagging_prompt`, not `reply_plan_prompt`. Both are unedited on prod as far as we know, so they reload by themselves.
+
+## 1 Dec 2026, later: learning aim (0121)
+
+`reply_plan_prompt.merged-2026-12-01.txt` is the new seed text from migration 0121: your merged prod prompt with the learning aim added (Zeph more intentional issue 01). Paste it after the 0121 deploy if you haven't edited the Reply Plan prompt since 1 Dec 2026, 10:59 UTC. See "0121" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
