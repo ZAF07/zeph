@@ -1077,6 +1077,17 @@ check_ins = Table(
     Column("curiosity_id", Uuid, ForeignKey("curiosities.id", ondelete="SET NULL")),
     Column("requested_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
     Column("woven_in", Boolean, nullable=False, server_default="false"),
+    Column(
+        "learning_aim_reply_plan_id",
+        Uuid,
+        ForeignKey("reply_plans.id", ondelete="SET NULL"),
+    ),
+    Column(
+        "replied_in_conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
 )
 
 feature_switches = Table(

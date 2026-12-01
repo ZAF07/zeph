@@ -2,14 +2,23 @@
 
 The Reply Plan model writes a Learning Aim in its form, and each later Reply
 Plan of the Conversation is shown it, so Zeph holds one aim across replies
-instead of deciding fresh each time.
+instead of deciding fresh each time. The last aim carries over a break and
+into a Check-in.
 """
 
+from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any
+from uuid import UUID
 
 from companion.core.curiosities import NumberedCuriosity
 from companion.core.life_threads import RemindedThread
-from companion.core.models import LearningAim, LearningAimSource, LearningAimStatus
+from companion.core.models import (
+    LearningAim,
+    LearningAimSource,
+    LearningAimStatus,
+    ReplyPlan,
+)
 from companion.core.understanding import read_form_text, read_text_list
 
 BRUSHED_OFF = "brushed_off"
@@ -147,3 +156,97 @@ def format_learning_aim(aim: LearningAim) -> str:
     if aim.still_missing:
         parts.append(f"Still missing: {'; '.join(aim.still_missing)}.")
     return " ".join(parts)
+
+
+@dataclass(frozen=True)
+class HeldAim:
+    """A Learning Aim with the Reply Plan that held it.
+
+    Attributes:
+        reply_plan_id: The Reply Plan whose form holds the aim.
+        aim: The Learning Aim.
+    """
+
+    reply_plan_id: UUID
+    aim: LearningAim
+
+
+def last_held_aim(reply_plans: Sequence[ReplyPlan]) -> HeldAim | None:
+    """Find a Conversation's last Learning Aim.
+
+    Args:
+        reply_plans: The Conversation's Reply Plans, oldest first.
+
+    Returns:
+        The aim of the newest Reply Plan that has one; None if none has.
+    """
+    for reply_plan in reversed(reply_plans):
+        if reply_plan.form.learning_aim is not None:
+            return HeldAim(reply_plan.id, reply_plan.form.learning_aim)
+    return None
+
+
+def is_unfinished(aim: LearningAim) -> bool:
+    """Say whether a Learning Aim is still worth picking back up in a Check-in.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        True while it is being learned or was set aside, unless it was
+        brushed off or only kept the conversation engaging.
+    """
+    return (
+        aim.status in {LearningAimStatus.LEARNING, LearningAimStatus.SET_ASIDE}
+        and aim.changed_because != BRUSHED_OFF
+        and aim.source != LearningAimSource.ENGAGING
+    )
+
+
+def describe_carried_aim(
+    previous_conversation_aim: LearningAim | None, check_in_aim: LearningAim | None
+) -> str:
+    """Write the Learning Aim carried into a Conversation, as its Reply Plan reads it.
+
+    The aim a replied-to Check-in carried comes from the same last
+    Conversation, so it is shown instead of that Conversation's aim.
+
+    Args:
+        previous_conversation_aim: The last aim of the previous Conversation
+            among the Recent Messages; None for none.
+        check_in_aim: The aim the Check-in they are replying to carried;
+            None unless this is the Conversation's first Reply Plan.
+
+    Returns:
+        One line ending in a blank line, e.g. "Your last learning aim in the
+        previous Conversation: Learning aim (learning, …): …"; "" for none.
+    """
+    if check_in_aim is not None:
+        return (
+            "The Check-in they are replying to opened with this aim, to pick "
+            f"back up: {format_learning_aim(check_in_aim)}\n\n"
+        )
+    if previous_conversation_aim is not None:
+        return (
+            "Your last learning aim in the previous Conversation: "
+            f"{format_learning_aim(previous_conversation_aim)}\n\n"
+        )
+    return ""
+
+
+def describe_unfinished_aim_for_check_in(held: HeldAim | None) -> str:
+    """Write the last unfinished Learning Aim for the Check-in model.
+
+    Args:
+        held: The last unfinished aim; None for none.
+
+    Returns:
+        The aim and how to say the message opens with it; "" for none.
+    """
+    if held is None:
+        return ""
+    return (
+        "What you were trying to understand about them when you last talked, "
+        f"not finished yet:\n{format_learning_aim(held.aim)}\n"
+        'If your message opens with it, also add "aim": true to your answer.'
+    )

@@ -2470,6 +2470,9 @@ class CheckIn:
             for a scheduled one, or if they were deleted since.
         woven_in: Whether it was woven into a reply mid-Conversation rather
             than sent as a message of its own; its message is then None.
+        learning_aim_reply_plan_id: The Reply Plan whose unfinished
+            Learning Aim its message opened with; None if it carried none or
+            that Reply Plan was deleted since.
     """
 
     id: UUID
@@ -2485,6 +2488,7 @@ class CheckIn:
     curiosity_id: UUID | None = None
     requested_by: UUID | None = None
     woven_in: bool = False
+    learning_aim_reply_plan_id: UUID | None = None
 
     @property
     def was_sent(self) -> bool:

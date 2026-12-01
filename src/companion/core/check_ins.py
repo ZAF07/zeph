@@ -26,6 +26,12 @@ from companion.core.curiosities import (
     due_curiosities,
 )
 from companion.core.features import FeatureService
+from companion.core.learning_aims import (
+    HeldAim,
+    describe_unfinished_aim_for_check_in,
+    is_unfinished,
+    last_held_aim,
+)
 from companion.core.memory_retrieval import (
     format_day,
     format_local_time,
@@ -177,6 +183,8 @@ class CheckInDecision:
             unless the Kind sends one.
         curiosity: The Curiosity the message asks; None unless the Kind
             asks one.
+        carries_aim: Whether the message opens with the unfinished Learning
+            Aim it was shown.
     """
 
     kind: CheckInKind | None
@@ -184,6 +192,7 @@ class CheckInDecision:
     skip_reason: str = ""
     shared_photo: SharedPhoto | None = None
     curiosity: Curiosity | None = None
+    carries_aim: bool = False
 
 
 def check_in_status(
@@ -424,6 +433,7 @@ def describe_check_in(
     shared_photos: str = "",
     due_curiosities: str = "",
     pattern_to_share: str = "",
+    unfinished_aim: str = "",
 ) -> str:
     """Write what the Check-in model is told to decide on a Check-in.
 
@@ -441,12 +451,13 @@ def describe_check_in(
             are offered.
         pattern_to_share: The ready Pattern its message tells them; "" if
             none is offered.
+        unfinished_aim: The last unfinished Learning Aim; "" if none.
 
     Returns:
         The Kinds, what to call the User, their local day and time, when
         they last talked, recent Check-ins, what is remembered about them,
-        their Shared Photos, their due Curiosities and the Pattern to tell
-        them.
+        their Shared Photos, their due Curiosities, the Pattern to tell
+        them and the last unfinished Learning Aim.
     """
     kind_lines = "\n".join(f"- {kind.name}: {kind.description}" for kind in kinds)
     remembered = memory or "Nothing remembered about them."
@@ -457,7 +468,7 @@ def describe_check_in(
     )
     extras = "".join(
         f"\n\n{extra}"
-        for extra in (shared_photos, due_curiosities, pattern_to_share)
+        for extra in (shared_photos, due_curiosities, pattern_to_share, unfinished_aim)
         if extra
     )
     return (
@@ -492,6 +503,7 @@ def read_check_in_decision(
     kinds: list[CheckInKind],
     shared_photos: list[SharedPhoto],
     due_curiosities: Sequence[Curiosity] = (),
+    aim_offered: bool = False,
 ) -> CheckInDecision:
     """Read the Check-in model's JSON decision.
 
@@ -499,13 +511,15 @@ def read_check_in_decision(
     is matched by name, in any case, and must be one it was offered. A Kind
     that sends a Shared Photo needs the number of one it was listed, and a
     Kind that asks a Curiosity the number of one it was listed; any other
-    Kind's photo or Curiosity number is ignored.
+    Kind's photo or Curiosity number is ignored. A message carries the
+    unfinished Learning Aim only when one was offered and "aim" is true.
 
     Args:
         answer: The model's answer.
         kinds: The Check-in Kinds it could choose from.
         shared_photos: The Shared Photos it was listed, numbered from 1.
         due_curiosities: The Curiosities it was listed, numbered from 1.
+        aim_offered: Whether it was shown an unfinished Learning Aim.
 
     Returns:
         The decision.
@@ -540,6 +554,7 @@ def read_check_in_decision(
         raise InvalidCheckInAnswerError(f"Not a Kind it was offered: {kind_name!r}")
     if not isinstance(message, str) or not message.strip():
         raise InvalidCheckInAnswerError("A send with no message")
+    carries_aim = aim_offered and parsed.get("aim") is True
     if kind.sends_shared_photo:
         photo_number = read_listed_number(parsed, "photo", len(shared_photos))
         if photo_number is None:
@@ -550,6 +565,7 @@ def read_check_in_decision(
             kind=kind,
             message=message.strip(),
             shared_photo=shared_photos[photo_number - 1],
+            carries_aim=carries_aim,
         )
     if kind.raises_curiosity:
         curiosity_number = read_listed_number(parsed, "curiosity", len(due_curiosities))
@@ -561,8 +577,9 @@ def read_check_in_decision(
             kind=kind,
             message=message.strip(),
             curiosity=due_curiosities[curiosity_number - 1],
+            carries_aim=carries_aim,
         )
-    return CheckInDecision(kind=kind, message=message.strip())
+    return CheckInDecision(kind=kind, message=message.strip(), carries_aim=carries_aim)
 
 
 class CheckInService:
@@ -1120,6 +1137,7 @@ class CheckInService:
         requested_by = (
             plan.check_in_now.requested_by if plan.check_in_now is not None else None
         )
+        unfinished_aim = self._unfinished_aim(user)
         decision = self._decide(
             snapshot,
             kinds,
@@ -1127,6 +1145,7 @@ class CheckInService:
             curiosities_to_ask,
             pattern_to_share,
             plan.last_talked_at,
+            unfinished_aim,
         )
         if decision.kind is None:
             skipped = CheckIn(
@@ -1157,6 +1176,11 @@ class CheckInService:
             shared_photo_id=shared_photo.id if shared_photo is not None else None,
             curiosity_id=curiosity.id if curiosity is not None else None,
             requested_by=requested_by,
+            learning_aim_reply_plan_id=(
+                unfinished_aim.reply_plan_id
+                if decision.carries_aim and unfinished_aim is not None
+                else None
+            ),
         )
         was_sent = self._save_then_send(
             user,
@@ -1403,6 +1427,7 @@ class CheckInService:
         due_curiosities: list[Curiosity],
         pattern_to_share: PatternToShare | None,
         last_talked_at: datetime | None,
+        unfinished_aim: HeldAim | None,
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
 
@@ -1416,6 +1441,8 @@ class CheckInService:
                 None for none.
             last_talked_at: When the last message between them was sent;
                 None if they never talked.
+            unfinished_aim: The last unfinished Learning Aim its message
+                may open with; None for none.
 
         Returns:
             The decision.
@@ -1445,6 +1472,7 @@ class CheckInService:
                 if pattern_to_share is not None
                 else ""
             ),
+            describe_unfinished_aim_for_check_in(unfinished_aim),
         )
         answer = self._chat_model.generate(
             snapshot=snapshot,
@@ -1454,7 +1482,32 @@ class CheckInService:
             instructions=f"{settings.get(PERSONA)}\n\n{settings.get(CHECK_IN_PROMPT)}",
             history=[ChatLine(role=ChatRole.USER, text=description)],
         )
-        return read_check_in_decision(answer, kinds, shared_photos, due_curiosities)
+        return read_check_in_decision(
+            answer,
+            kinds,
+            shared_photos,
+            due_curiosities,
+            aim_offered=unfinished_aim is not None,
+        )
+
+    def _unfinished_aim(self, user: User) -> HeldAim | None:
+        """Find the last unfinished Learning Aim a Check-in may open with.
+
+        Args:
+            user: The User.
+
+        Returns:
+            The last aim of their last Conversation while it is still being
+            learned or set aside, and was neither brushed off nor only
+            keeping it engaging; None otherwise.
+        """
+        conversation = self._repositories.conversations.get_latest_for_user(user.id)
+        if conversation is None:
+            return None
+        held = last_held_aim(
+            self._repositories.reply_plans.list_for_conversation(conversation.id)
+        )
+        return held if held is not None and is_unfinished(held.aim) else None
 
     def _with_next_due_time(
         self, current: CheckInSettings, updated: CheckInSettings
