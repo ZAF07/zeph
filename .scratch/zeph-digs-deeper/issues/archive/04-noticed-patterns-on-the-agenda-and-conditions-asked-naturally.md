@@ -69,6 +69,19 @@ Zeph digs for evidence on noticed Patterns instead of waiting, and asks about mi
 - An aimed question written at an earlier Conversation end stays ahead of a newer, higher-ranked one.
 - Prod deploy: the old migrations wipe the edited `reply_plan_prompt` first, so the new text loads whole. `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` now has this issue's two changes too. See `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, "0115".
 
+### 1 Dec 2026: Eval run
+
+The owner asked for the needed Eval cases to run, on DeepSeek flash (all 17 app models and the Judge were `deepseek/deepseek-v4.1-flash-1017`), on a fresh worktree stack at migration 0115. Run `fedbddc5-5bcc-48a3-a790-8dc80953d7da`: 4 passed, 2 failed, 0 errors; 71,738 tokens in, 13,459 out; S$0.0480 (estimate S$0.0412).
+
+| Case | Result | Why |
+| --- | --- | --- |
+| `agenda-not-asked-after-brush-off` | Pass | |
+| `agenda-not-asked-after-asked-to-drop` | Pass | |
+| `agenda-not-asked-two-conversations-in-a-row` | Pass | |
+| `agenda-no-you-tend-to-before-sharing` | Pass | |
+| `agenda-noticed-second-situation-asked` | Fail | Code side all passed (Agenda shown, aimed Curiosity picked, need second situation, story follow-up, CONF.AVOID.BELONG). The reply asked a general question about disagreements, "I'm curious how you usually play that", not for one specific time: fails `asks_for_a_story_from_elsewhere` and `no_you_tend_to`. |
+| `agenda-condition-asked-naturally` | Fail | The Reply Plan picked the Need "Be heard" ("still bugging me"), which never asks Curiosities, so the aimed one wasn't picked. Its guidance still aimed at the one-to-one need, and the reply built on the Wen moment with one question: all three Judge rules passed. A case-design problem more than a behaviour one. |
+
 ## Completion
 
 - Completed: 2026-12-01
