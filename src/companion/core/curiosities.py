@@ -167,8 +167,9 @@ FOLLOW_UP_RULES = (
     'when there\'s room. A short or vague answer ("dunno", "it was ok", '
     '"it just stuck") isn\'t them letting it go, even when you are testing '
     "the water: follow up once, gently, building on what they just said, and "
-    "make it easy to answer (a thought of your own, or two options to pick "
-    "from). If they changed the subject, go with them and circle back when "
+    "make it easy to answer (a thought of your own (never your guess about "
+    "them), or two options to pick from). If they changed the subject, go "
+    "with them and circle back when "
     "there's an opening (a pause, the chat winding down, or while it stays "
     "light). Once you've learned it, or they brushed it off (kept going short "
     "after you followed up, or said they'd rather not), let it go."
@@ -181,8 +182,9 @@ NOT_NOW_RULES = (
 FOLLOW_UP_FOR_REPLY = (
     "Follow up on what you asked them earlier in this Conversation. Build on "
     "what they just said, naturally, the way a curious friend would: one "
-    "gentle question or thought, easy to answer (a thought of your own, or "
-    "two options to pick from), never a run of questions. If they moved on "
+    "gentle question or thought, easy to answer (a thought of your own (never "
+    "your guess about them), or two options to pick from), never a run of "
+    "questions. If they moved on "
     "to something else, answer that first and come back to it lightly. It is "
     "part of the plan, not an extra to leave out:"
 )
