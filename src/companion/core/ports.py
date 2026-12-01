@@ -1163,6 +1163,17 @@ class ReplyPlanRepository(Protocol):
         """
         ...
 
+    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
+        """Read one Reply Plan.
+
+        Args:
+            reply_plan_id: The Reply Plan's ID.
+
+        Returns:
+            The Reply Plan; None if there is none with that ID.
+        """
+        ...
+
     def count_since(self, user_id: UUID, since: datetime) -> int:
         """Count the Reply Plans made for a User after a time, in any Conversation.
 
@@ -3379,6 +3390,7 @@ class CheckInRepository(Protocol):
     def claim_reply(
         self,
         user_id: UUID,
+        conversation_id: UUID,
         replied_at: datetime,
         sent_since: datetime,
         woven_in_only: bool = False,
@@ -3389,6 +3401,7 @@ class CheckInRepository(Protocol):
 
         Args:
             user_id: The User's ID.
+            conversation_id: The Conversation they replied in.
             replied_at: When they replied.
             sent_since: A Check-in sent at or before this can't get a reply.
             woven_in_only: Whether only a Woven-in Check-in may be claimed.
@@ -3397,6 +3410,17 @@ class CheckInRepository(Protocol):
             The Check-in they replied to, or None if their newest sent
             Check-in was already replied to, was sent before `sent_since`, or
             they have none.
+        """
+        ...
+
+    def find_replied_in(self, conversation_id: UUID) -> CheckIn | None:
+        """Find the Check-in the User replied to in a Conversation.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The newest Check-in replied to in it; None for none.
         """
         ...
 

@@ -127,6 +127,7 @@ class ConversationService:
         now = self._clock.now()
         self._repositories.check_ins.claim_reply(
             user_id,
+            conversation_id,
             replied_at=now,
             sent_since=now - settings.get(CHECK_IN_REPLY_WINDOW),
             woven_in_only=True,
@@ -309,6 +310,7 @@ class ConversationService:
         self._repositories.conversations.add(conversation)
         check_in = self._repositories.check_ins.claim_reply(
             user_id,
+            conversation.id,
             replied_at=now,
             sent_since=now - settings.get(CHECK_IN_REPLY_WINDOW),
         )

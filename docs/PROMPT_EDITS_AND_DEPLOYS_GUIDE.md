@@ -299,3 +299,16 @@ Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored repl
 The line about picking back up the previous Conversation's aim refers to something a later release shows (Zeph more intentional issue 03). Until then the Reply Plan only sees this Conversation's aims.
 
 Without the new prompt the code still works: a Reply Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.
+
+### 0123: the learning aim carries into Check-ins (1 Dec 2026)
+
+0123 changes `check_in_prompt` (Zeph more intentional issue 03, ADR-0037). It reloads only if you never edited it. If you did, the log says "Kept the stored check_in_prompt"; keep your text and add this paragraph by hand (step 6), right after the paragraph that ends "When unsure, prefer a light casual hello over skipping.":
+
+```
+You may be shown something you were trying to understand about them when you
+last talked and hadn't finished: a follow-up or a "something I've been
+wondering" may open with it when it fits, the way a friend picks up where you
+left off. Never say what you want to learn about them.
+```
+
+You don't need to add anything about `"aim": true` to the JSON shape: the Check-in's input says it whenever an aim is shown.

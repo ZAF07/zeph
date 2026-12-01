@@ -2690,24 +2690,48 @@ class PostgresReplyPlanRepository:
                 .where(reply_plans.c.conversation_id == conversation_id)
                 .order_by(reply_plans.c.position)
             ).all()
-        return [
-            ReplyPlan(
-                id=row.id,
-                user_id=row.user_id,
-                conversation_id=row.conversation_id,
-                message_id=row.message_id,
-                form=_to_reply_plan_form(row.form),
-                need=row.need,
-                asked_why=row.asked_why,
-                made_at=row.made_at,
-                lead_move=row.lead_move,
-                support_move=row.support_move,
-                next_move=row.next_move,
-                next_move_why=row.next_move_why,
-                is_fallback=row.is_fallback,
-            )
-            for row in rows
-        ]
+        return [_to_reply_plan(row) for row in rows]
+
+    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
+        """Read one Reply Plan.
+
+        Args:
+            reply_plan_id: The Reply Plan's ID.
+
+        Returns:
+            The Reply Plan; None if there is none with that ID.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                select(reply_plans).where(reply_plans.c.id == reply_plan_id)
+            ).one_or_none()
+        return _to_reply_plan(row) if row is not None else None
+
+
+def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
+    """Turn a Reply Plan row into a ReplyPlan.
+
+    Args:
+        row: The database row.
+
+    Returns:
+        The Reply Plan.
+    """
+    return ReplyPlan(
+        id=row.id,
+        user_id=row.user_id,
+        conversation_id=row.conversation_id,
+        message_id=row.message_id,
+        form=_to_reply_plan_form(row.form),
+        need=row.need,
+        asked_why=row.asked_why,
+        made_at=row.made_at,
+        lead_move=row.lead_move,
+        support_move=row.support_move,
+        next_move=row.next_move,
+        next_move_why=row.next_move_why,
+        is_fallback=row.is_fallback,
+    )
 
 
 def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
@@ -7420,6 +7444,7 @@ class PostgresCheckInRepository:
     def claim_reply(
         self,
         user_id: UUID,
+        conversation_id: UUID,
         replied_at: datetime,
         sent_since: datetime,
         woven_in_only: bool = False,
@@ -7428,6 +7453,7 @@ class PostgresCheckInRepository:
 
         Args:
             user_id: The User's ID.
+            conversation_id: The Conversation they replied in.
             replied_at: When they replied.
             sent_since: A Check-in sent at or before this can't get a reply.
             woven_in_only: Whether only a Woven-in Check-in may be claimed.
@@ -7458,7 +7484,9 @@ class PostgresCheckInRepository:
             claimed_id = connection.execute(
                 update(check_ins)
                 .where(*conditions)
-                .values(replied_at=replied_at)
+                .values(
+                    replied_at=replied_at, replied_in_conversation_id=conversation_id
+                )
                 .returning(check_ins.c.id)
             ).scalar()
             if claimed_id is None:
@@ -7467,6 +7495,24 @@ class PostgresCheckInRepository:
                 self._select_check_ins().where(check_ins.c.id == claimed_id)
             ).one()
         return self._to_check_in(row)
+
+    def find_replied_in(self, conversation_id: UUID) -> CheckIn | None:
+        """Find the Check-in the User replied to in a Conversation.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The newest Check-in replied to in it; None for none.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                self._select_check_ins()
+                .where(check_ins.c.replied_in_conversation_id == conversation_id)
+                .order_by(check_ins.c.decided_at.desc())
+                .limit(1)
+            ).one_or_none()
+        return self._to_check_in(row) if row is not None else None
 
     @staticmethod
     def _insert(connection: Connection, check_in: CheckIn) -> None:
@@ -7490,6 +7536,7 @@ class PostgresCheckInRepository:
                 curiosity_id=check_in.curiosity_id,
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
+                learning_aim_reply_plan_id=check_in.learning_aim_reply_plan_id,
             )
         )
 
@@ -7528,6 +7575,7 @@ class PostgresCheckInRepository:
             curiosity_id=row.curiosity_id,
             requested_by=row.requested_by,
             woven_in=row.woven_in,
+            learning_aim_reply_plan_id=row.learning_aim_reply_plan_id,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:

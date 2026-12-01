@@ -23,7 +23,12 @@ from companion.core.curiosities import (
     why_none_asked,
 )
 from companion.core.familiarity import describe_familiarity
-from companion.core.learning_aims import format_learning_aim, read_learning_aim
+from companion.core.learning_aims import (
+    describe_carried_aim,
+    format_learning_aim,
+    last_held_aim,
+    read_learning_aim,
+)
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
@@ -50,6 +55,7 @@ from companion.core.models import (
     KnowledgeDocument,
     KnowledgeLookup,
     KnowledgeStatus,
+    LearningAim,
     ModelStep,
     MoodIntensity,
     Move,
@@ -407,6 +413,8 @@ def describe_message_for_reply_plan(
     pattern_to_share: PatternToShare | None = None,
     contested: Sequence[ContestedPattern] = (),
     told: Sequence[ToldPatternInMind] = (),
+    previous_conversation_aim: LearningAim | None = None,
+    check_in_aim: LearningAim | None = None,
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -440,6 +448,10 @@ def describe_message_for_reply_plan(
         contested: The Patterns the User disagreed with, numbered.
         told: The Patterns the Companion told them that it may build on
             and name, numbered, with where each last showed up.
+        previous_conversation_aim: The last Learning Aim of the previous
+            Conversation among the Recent Messages; None for none.
+        check_in_aim: The Learning Aim the Check-in they are replying to
+            carried; None unless this is the Conversation's first Reply Plan.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -452,7 +464,8 @@ def describe_message_for_reply_plan(
         how each Need treats them, the topics they asked to drop, the
         Agenda with its earlier tries, Knowledge documents, the due
         Check-in's Kinds when one is due, where the previous Conversation
-        was, earlier Reply Plans, earlier messages across Conversations and
+        was, the Learning Aim carried over a break or by a Check-in, earlier
+        Reply Plans, earlier messages across Conversations and
         latest message.
     """
     fallback = fallback_need(needs)
@@ -524,6 +537,7 @@ def describe_message_for_reply_plan(
         f"{knowledge_lines or 'None.'}"
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
+        f"{describe_carried_aim(previous_conversation_aim, check_in_aim)}"
         f"Earlier Reply Plans in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
@@ -1588,6 +1602,12 @@ class ReplyPlanService:
         knowledge_documents = number_knowledge_documents(
             self._knowledge_documents(snapshot)
         )
+        previous_plans = self._previous_conversation_plans(recent)
+        previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
+        previous_aim = last_held_aim(previous_plans)
+        check_in_aim = (
+            None if earlier else self._aim_carried_by_check_in(conversation_id)
+        )
         past_days: list[str] = []
         model_form = self._ask(
             snapshot,
@@ -1604,12 +1624,14 @@ class ReplyPlanService:
                 knowledge_documents,
                 move_outcomes,
                 check_in_kinds,
-                self._last_conversation_where(recent),
+                previous_where,
                 patterns,
                 agenda,
                 pattern_to_share,
                 contested,
                 told,
+                previous_aim.aim if previous_aim is not None else None,
+                check_in_aim,
             ),
             reminded,
             due,
@@ -1708,16 +1730,15 @@ class ReplyPlanService:
             pattern_to_share=pattern_to_share if shares_pattern else None,
         )
 
-    def _last_conversation_where(self, recent: RecentMessages) -> str:
-        """Find where the previous Conversation among the Recent Messages ended up.
+    def _previous_conversation_plans(self, recent: RecentMessages) -> list[ReplyPlan]:
+        """List the Reply Plans of the previous Conversation among the Recent Messages.
 
         Args:
             recent: The Recent Messages.
 
         Returns:
-            The where-we-are line of the previous Conversation's last Reply
-            Plan; "" if no earlier Conversation is among them, or it has no
-            Reply Plan.
+            Its Reply Plans, oldest first; none if no earlier Conversation is
+            among them.
         """
         earlier_conversation_ids = [
             message.conversation_id
@@ -1725,11 +1746,28 @@ class ReplyPlanService:
             if message.conversation_id != recent.conversation_id
         ]
         if not earlier_conversation_ids:
-            return ""
-        reply_plans = self._repositories.reply_plans.list_for_conversation(
+            return []
+        return self._repositories.reply_plans.list_for_conversation(
             earlier_conversation_ids[-1]
         )
-        return reply_plans[-1].form.where_we_are if reply_plans else ""
+
+    def _aim_carried_by_check_in(self, conversation_id: UUID) -> LearningAim | None:
+        """Find the Learning Aim a Check-in carried into the Conversation answering it.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            The aim; None if the Conversation answers no Check-in, or its
+            Check-in carried none.
+        """
+        check_in = self._repositories.check_ins.find_replied_in(conversation_id)
+        if check_in is None or check_in.learning_aim_reply_plan_id is None:
+            return None
+        reply_plan = self._repositories.reply_plans.get(
+            check_in.learning_aim_reply_plan_id
+        )
+        return reply_plan.form.learning_aim if reply_plan is not None else None
 
     def _working_features(self, snapshot: UserSnapshot) -> set[Feature]:
         """List the Features that work for the User right now.
