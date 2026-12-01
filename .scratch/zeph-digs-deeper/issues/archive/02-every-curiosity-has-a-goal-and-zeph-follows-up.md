@@ -112,4 +112,4 @@ What to know when building:
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <filled in after merge>
+- Commit: f6c8bc5a (Zeph digs deeper issue 02: every Curiosity has a goal, and Zeph follows up until it learns it), be59587d (review fixes); merged into main as 81882647
