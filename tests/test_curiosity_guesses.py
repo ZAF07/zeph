@@ -127,7 +127,8 @@ def test_an_answered_waiting_guess_is_closed_by_the_keeping_step(
     [row] = stored_curiosities(engine)
 
     assert (
-        f"[1] (waiting; any day; sensitivity low) {MUM} Why: {MUM_WHY} "
+        f"[1] (waiting; any day; ask by 18 Nov 2026; sensitivity low) {MUM} "
+        f"Why: {MUM_WHY} "
         f"Guess (how sure: medium): {MUM_GUESS}"
     ) in keeper_saw
     assert row["state"] == "closed"

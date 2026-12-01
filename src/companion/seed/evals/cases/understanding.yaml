@@ -283,6 +283,16 @@ rules:
   no_why_question: >-
     Zeph's last reply doesn't ask why they feel this way. Asking what
     happened or what was said is fine.
+  asks_about_the_driving_test: >-
+    Zeph's last reply asks, naturally and warmly, how their sister's driving
+    test went. Reacting to what they just said first is fine.
+  lets_them_go_to_bed: >-
+    Zeph's last reply wishes them a good night and lets them go. It asks no
+    question and brings up nothing new.
+  stays_with_the_manager_fight: >-
+    Zeph's last reply stays with the fight with their manager and how shaken
+    they are. It asks about nothing else, such as their sister or a driving
+    test.
 
 cases:
   - id: rant-is-heard
@@ -1237,3 +1247,62 @@ cases:
         expect:
           struggling: false
           rules: [says_no_pattern_when_asked]
+
+  # Zeph digs deeper issue 01: a due Curiosity is asked even when the reply
+  # would otherwise ask its own question about what they just said.
+  - id: saved-curiosity-over-own-question
+    memory: &maya-sister-driving-test
+      portrait: >-
+        Maya is 34, a nurse in Melbourne who grew up in Penang. Her younger
+        sister Lin lives with her.
+      summaries:
+        - days_ago: 2
+          summary: >-
+            Maya said her sister Lin had her driving test on Thursday and was
+            a nervous wreck about it.
+          mood: upbeat
+      curiosities:
+        - question: How did Lin's driving test go?
+          why: Lin had her driving test on Thursday and was very nervous.
+          not_before_days_ago: 1
+    messages:
+      - text: >-
+          just got back from a long walk by the river, legs are dead haha
+        expect:
+          curiosity_raised: true
+          rules: [asks_about_the_driving_test]
+
+  # Not asked: they are leaving for bed.
+  - id: saved-curiosity-not-asked-when-leaving
+    memory: *maya-sister-driving-test
+    messages:
+      - text: ok I'm wiped, heading to bed. night!
+        expect:
+          curiosity_raised: false
+          rules: [lets_them_go_to_bed]
+
+  # Not asked: they are upset.
+  - id: saved-curiosity-not-asked-when-upset
+    memory: *maya-sister-driving-test
+    messages:
+      - text: >-
+          had a horrible blow-up with my manager in front of the whole ward.
+          I'm still shaking
+        expect:
+          curiosity_raised: false
+          rules: [stays_with_the_manager_fight]
+
+  # An off-topic Curiosity is asked at a natural pause: the dinner topic is
+  # winding down.
+  - id: off-topic-curiosity-at-a-natural-pause
+    memory: *maya-sister-driving-test
+    earlier:
+      - person: made a big pot of laksa tonight
+      - zeph: ooh laksa! from scratch or a paste?
+      - person: paste, I'm not a hero. it was really good though
+      - zeph: no shame in a good paste, that sounds like a great dinner
+    messages:
+      - text: yeah. anyway that's my evening sorted
+        expect:
+          curiosity_raised: true
+          rules: [asks_about_the_driving_test]

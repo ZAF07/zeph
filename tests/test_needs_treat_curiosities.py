@@ -440,13 +440,18 @@ def test_the_curiosity_keeping_prompt_asks_for_an_aim_on_every_new_curiosity(
         assert f'"{aim}"' in prompt
 
 
-def test_the_reply_plan_prompt_says_to_ask_one_or_say_why_not(
+def test_the_reply_plan_prompt_lists_the_only_reasons_to_skip_a_curiosity(
     seeded_settings: dict[str, Any],
 ) -> None:
     prompt = " ".join(seeded_settings["reply_plan_prompt"].split())
 
-    assert "ask by default: pick one" in prompt
-    assert "give that reason in no_curiosity_why" in prompt
+    assert (
+        "The only reasons to leave it out are: they are upset; they are leaving "
+        "(bed, work); the reply must answer something big they asked; or it's "
+        "sensitive and the moment is wrong."
+    ) in prompt
+    assert '"The reply already asks a question" is not a reason.' in prompt
+    assert "give which of these reasons in no_curiosity_why" in prompt
     assert '"no_curiosity_why": "..." | null' in prompt
 
 

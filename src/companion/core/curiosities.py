@@ -3,7 +3,7 @@ import logging
 import re
 from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -50,6 +50,7 @@ from companion.core.platform_settings import (
     CURIOSITIES_PER_CONVERSATION,
     CURIOSITIES_PER_REPLY,
     CURIOSITIES_WAITING_LIMIT,
+    CURIOSITY_ASK_BY,
     CURIOSITY_BACK_OFF,
     CURIOSITY_BRUSH_OFFS_TO_BACK_OFF,
     CURIOSITY_KEEPING_MODEL,
@@ -293,10 +294,9 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         time_zone: The User's IANA time zone, for when each was saved.
 
     Returns:
-        How many were raised of the most allowed and how many this reply may
-        ask, then one line per Curiosity, with its guess if it holds one
-        and the day and time it was saved;
-        "None." if none is offered.
+        One line per Curiosity, with its guess if it holds one and the day
+        and time it was saved; "None." if none is offered. How many may be
+        asked is left out: code caps it quietly.
     """
     lines = [
         f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why} "
@@ -306,11 +306,7 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
     ]
-    return (
-        f"(raised {due.raised_here} of at most {due.per_conversation} in this "
-        f"Conversation; at most {due.left_for_this_reply} in this reply):\n"
-        + ("\n".join(lines) or "None.")
-    )
+    return "\n".join(lines) or "None."
 
 
 def list_dropped_topics(asked_to_drop: Sequence[Curiosity]) -> str:
@@ -707,6 +703,9 @@ class CuriosityKeepingContext:
     Attributes:
         user_id: The User they are about.
         now: When the changes are made.
+        today: The day it is for the User, in their time zone.
+        ask_by_days: How long after the later of today and its "not before"
+            day a Curiosity may be asked when the model gives no "ask by" day.
         known: The waiting Curiosities and those raised in this
             Conversation, by the number the model was shown.
         raised_here: The IDs of those raised in this Conversation.
@@ -716,6 +715,8 @@ class CuriosityKeepingContext:
 
     user_id: UUID
     now: datetime
+    today: date
+    ask_by_days: timedelta
     known: dict[int, Curiosity]
     raised_here: set[UUID]
     items: dict[int, MemoryItem]
@@ -832,6 +833,30 @@ def read_number(entry: dict[str, Any], key: str) -> int | None:
     return value
 
 
+def plan_ask_by(
+    given: Any, not_before: date | None, today: date, ask_by_days: timedelta
+) -> date:
+    """Work out the last day a Curiosity may be asked.
+
+    Args:
+        given: The "ask by" day the model wrote, as YYYY-MM-DD; None if it
+            wrote none.
+        not_before: The first day it may be asked; None for any day.
+        today: The day it is saved or changed, in the User's time zone.
+        ask_by_days: How long it may be asked when the model gives no day.
+
+    Returns:
+        The model's day when it can be read and is no earlier than the later
+        of today and "not before"; otherwise that later day plus the days
+        given.
+    """
+    earliest = max(today, not_before) if not_before else today
+    model_day = read_day(given)
+    if model_day is not None and model_day >= earliest:
+        return model_day
+    return earliest + ask_by_days
+
+
 def plan_new_curiosity(
     entry: dict[str, Any], context: CuriosityKeepingContext
 ) -> Curiosity | None:
@@ -843,8 +868,10 @@ def plan_new_curiosity(
 
     Returns:
         The Curiosity, with its guess and how sure the model is if it wrote
-        one; None if it has no question, no aim or a "not before" day that
-        can't be read. An unknown Memory Item or Thread number is left out.
+        one, and an "ask by" day: the model's, or the default when it gave
+        none or one that can't be used; None if it has no question, no aim
+        or a "not before" day that can't be read. An unknown Memory Item or
+        Thread number is left out.
     """
     question = read_text(entry, "ask")
     aim = read_aim(entry)
@@ -865,6 +892,9 @@ def plan_new_curiosity(
         question=question,
         why=read_text(entry, "why") or "",
         not_before=not_before,
+        not_after=plan_ask_by(
+            entry.get("not_after"), not_before, context.today, context.ask_by_days
+        ),
         sensitivity=read_sensitivity(
             entry.get("sensitivity"), CuriositySensitivity.LOW
         ),
@@ -878,16 +908,21 @@ def plan_new_curiosity(
     )
 
 
-def plan_waiting_change(entry: dict[str, Any], existing: Curiosity) -> Curiosity:
+def plan_waiting_change(
+    entry: dict[str, Any], existing: Curiosity, context: CuriosityKeepingContext
+) -> Curiosity:
     """Apply what the model wrote about a waiting Curiosity.
 
     Args:
         entry: What it wrote, e.g. {"curiosity": 2, "close": true}.
         existing: The waiting Curiosity.
+        context: Today and the default number of days it may be asked.
 
     Returns:
         It closed, or with its new details; a "not before" day that can't be
-        read keeps the old one.
+        read keeps the old one. Its "ask by" day is worked out again when
+        the model gives a readable one or moves "not before"; otherwise it
+        is kept.
     """
     if entry.get("close") is True:
         return replace(existing, state=CuriosityState.CLOSED)
@@ -895,11 +930,20 @@ def plan_waiting_change(entry: dict[str, Any], existing: Curiosity) -> Curiosity
     if "not_before" in entry:
         given = entry["not_before"]
         not_before = None if given is None else read_day(given) or not_before
+    not_after = existing.not_after
+    if (
+        read_day(entry.get("not_after")) is not None
+        or not_before != existing.not_before
+    ):
+        not_after = plan_ask_by(
+            entry.get("not_after"), not_before, context.today, context.ask_by_days
+        )
     return replace(
         existing,
         question=read_text(entry, "ask") or existing.question,
         why=read_text(entry, "why") or existing.why,
         not_before=not_before,
+        not_after=not_after,
         sensitivity=read_sensitivity(entry.get("sensitivity"), existing.sensitivity),
     )
 
@@ -943,7 +987,7 @@ def plan_curiosity_changes(
             if reaction in {value.value for value in ThreadReaction}:
                 reactions[existing.id] = ThreadReaction(reaction)
             continue
-        changed = plan_waiting_change(entry, existing)
+        changed = plan_waiting_change(entry, existing, context)
         if changed != existing:
             updated.append(changed)
     return CuriosityChanges(added=added, updated=updated, reactions=reactions)
@@ -988,9 +1032,9 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
         raised_here: The IDs of those raised in this Conversation.
 
     Returns:
-        E.g. "(waiting; not before 13 Nov 2026; sensitivity low) How did the
-        presentation go? Why: They were nervous.", then "Guess (how sure:
-        low): ..." if it holds one.
+        E.g. "(waiting; not before 13 Nov 2026; ask by 20 Nov 2026;
+        sensitivity low) How did the presentation go? Why: They were
+        nervous.", then "Guess (how sure: low): ..." if it holds one.
     """
     if curiosity.id in raised_here:
         state = "brought up in this Conversation"
@@ -1000,7 +1044,12 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
             if curiosity.not_before
             else "any day"
         )
-        state = f"waiting; {day}; sensitivity {curiosity.sensitivity.value}"
+        ask_by = (
+            f"; ask by {format_date(curiosity.not_after)}"
+            if curiosity.not_after
+            else ""
+        )
+        state = f"waiting; {day}{ask_by}; sensitivity {curiosity.sensitivity.value}"
     guess = (
         f" Guess (how sure: {how_sure_word(curiosity.how_sure)}): {curiosity.guess}"
         if curiosity.guess
@@ -1175,6 +1224,8 @@ class CuriosityKeeper:
         context = CuriosityKeepingContext(
             user_id=user_id,
             now=self._clock.now(),
+            today=snapshot.today,
+            ask_by_days=snapshot.settings.get(CURIOSITY_ASK_BY),
             known=dict(enumerate([*raised_here, *waiting], start=1)),
             raised_here={curiosity.id for curiosity in raised_here},
             items=dict(

@@ -515,7 +515,7 @@ def describe_message_for_reply_plan(
         f"{describe_pattern_to_share(pattern_to_share)}"
         f"{describe_told(told)}"
         f"{describe_contested(contested)}"
-        f"\n\nThings you've been wondering about them, whose time has come "
+        f"\n\nThings you've been wondering about them, whose time has come:\n"
         f"{describe_due_curiosities(due, snapshot.user.time_zone)}"
         f"{awaiting_line}"
         f"{describe_dropped_topics(due)}"

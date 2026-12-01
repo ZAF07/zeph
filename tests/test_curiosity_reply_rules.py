@@ -169,7 +169,7 @@ def test_the_per_conversation_limit_still_caps_the_per_reply_number(
     ]
 
 
-def test_the_reply_plan_is_told_the_per_reply_number_from_the_setting(
+def test_the_reply_plan_is_not_told_the_per_reply_number(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -190,7 +190,9 @@ def test_the_reply_plan_is_told_the_per_reply_number_from_the_setting(
     seen = reply_plan_sees(client, chat_model, "hey you")
 
     prompt = " ".join(seeded_settings["reply_plan_prompt"].split())
-    assert "at most 2 in this reply" in seen
+    assert "whose time has come:\n[1]" in seen
+    assert "at most 2" not in seen
+    assert "No more per reply" not in prompt
     assert "At most one per reply" not in prompt
 
 
