@@ -17,7 +17,7 @@ BRUSHED_OFF = "brushed_off"
 
 
 @dataclass(frozen=True)
-class HeldAim:
+class AimAsItLastStood:
     """A Learning Aim as it last stood in a Conversation.
 
     Attributes:
@@ -109,7 +109,7 @@ def continues(earlier: LearningAim, later: LearningAim) -> bool:
 
 
 def with_pointer_from_same_words(
-    aim: LearningAim, held: Sequence[HeldAim]
+    aim: LearningAim, held: Sequence[AimAsItLastStood]
 ) -> LearningAim:
     """Give an aim that names nothing the pointer of an earlier aim in the same words.
 
@@ -166,7 +166,7 @@ def same_aim_key(aim: LearningAim) -> tuple[object, ...]:
     return (aim.source, aim.thread_id, aim.aim)
 
 
-def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
+def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[AimAsItLastStood]:
     """List the Learning Aims Zeph held in a Conversation, each as it last stood.
 
     An aim Zeph came back to after another one is listed once, where it
@@ -179,7 +179,7 @@ def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
     Returns:
         The aims, in the order they were last held.
     """
-    held: list[HeldAim] = []
+    held: list[AimAsItLastStood] = []
     for reply_plan in reply_plans:
         aim = reply_plan.form.learning_aim
         if reply_plan.is_fallback or aim is None:
@@ -187,7 +187,7 @@ def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
         brushed_off_now = aim.changed_because == BRUSHED_OFF
         previous = held[-1] if held else None
         if previous is not None and continues(previous.aim, aim):
-            held[-1] = HeldAim(
+            held[-1] = AimAsItLastStood(
                 carry_pointer(previous.aim, aim),
                 previous.brushed_off or brushed_off_now,
             )
@@ -195,7 +195,7 @@ def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[HeldAim]:
         if previous is not None and brushed_off_now:
             held[-1] = replace(previous, brushed_off=True)
         held.append(
-            HeldAim(
+            AimAsItLastStood(
                 with_pointer_from_same_words(aim, held),
                 brushed_off_now and aim.status == LearningAimStatus.SET_ASIDE,
             )

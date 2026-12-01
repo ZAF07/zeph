@@ -14,7 +14,7 @@ from companion.core.curiosity_pace import (
     may_offer_curiosity,
 )
 from companion.core.held_learning_aims import (
-    HeldAim,
+    AimAsItLastStood,
     aims_held_in,
     describe_progress,
     learned_curiosity_ids,
@@ -1048,7 +1048,7 @@ class CuriosityKeepingContext:
     items: dict[int, MemoryItem]
     threads: dict[int, LifeThread]
     pattern_types: Mapping[str, PatternType]
-    aims: Mapping[int, HeldAim] = field(default_factory=dict)
+    aims: Mapping[int, AimAsItLastStood] = field(default_factory=dict)
 
 
 def read_curiosity_keeping_answer(answer: str) -> list[Any] | None:
@@ -1494,7 +1494,7 @@ def describe_aim_why(aim: LearningAim) -> str:
 
 
 def plan_curiosity_from_aim(
-    held: HeldAim, entry: dict[str, Any], context: CuriosityKeepingContext
+    held: AimAsItLastStood, entry: dict[str, Any], context: CuriosityKeepingContext
 ) -> Curiosity | None:
     """Write one Curiosity from a Learning Aim that wasn't learned.
 
@@ -1736,7 +1736,9 @@ def describe_unmade_next_move(reply_plans: Sequence[ReplyPlan]) -> str:
     return f"{newest.next_move}{why}."
 
 
-def describe_held_aim(held: HeldAim, curiosity_numbers: Mapping[UUID, int]) -> str:
+def describe_held_aim(
+    held: AimAsItLastStood, curiosity_numbers: Mapping[UUID, int]
+) -> str:
     """Write one Learning Aim as the keeping model reads it.
 
     Args:
