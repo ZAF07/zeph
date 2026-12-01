@@ -106,6 +106,20 @@ class FakeSafeguard:
         self.calls.append("assess")
         return self.risk_type
 
+    def crisis_reply_just_sent(
+        self, conversation_id: UUID, settings: PlatformSettings
+    ) -> bool:
+        """Say no Crisis Reply went out in the same run of texts.
+
+        Args:
+            conversation_id: The Conversation.
+            settings: The platform settings.
+
+        Returns:
+            Always False.
+        """
+        return False
+
     def respond_to_crisis(self, snapshot: UserSnapshot, risk_type: RiskType) -> str:
         """Write the Crisis Reply.
 

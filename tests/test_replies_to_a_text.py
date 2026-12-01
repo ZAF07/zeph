@@ -214,7 +214,74 @@ def test_a_bracketed_aside_at_the_start_of_a_text_never_reaches_the_user(
         SentText(TELEGRAM_CHAT_ID, "The noodles sound like the right call."),
         SentText(TELEGRAM_CHAT_ID, "also, how did you handle it?"),
         SentText(TELEGRAM_CHAT_ID, "what happened at work?", 101),
-        SentText(TELEGRAM_CHAT_ID, "glad she called\nshe ok?", 102),
+        SentText(TELEGRAM_CHAT_ID, "glad she called", 102),
+        SentText(TELEGRAM_CHAT_ID, "she ok?"),
         SentText(TELEGRAM_CHAT_ID, "and mum?"),
         SentText(TELEGRAM_CHAT_ID, "[this one](https://example.com) helped me"),
+    ]
+
+
+def test_a_line_starting_with_a_copied_time_stamp_is_sent_as_its_own_text(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script(
+        "[1 Dec 2026 19:48] Ha, yeah, that was an obvious one.\n"
+        "[1 Dec 2026 19:48] Tonight doesn't need the answer to that.\n"
+        "[19:49:05] Sleep on it?"
+    )
+
+    send_three_threads(client)
+
+    assert chat_channel.sent == [
+        SentText(TELEGRAM_CHAT_ID, "Ha, yeah, that was an obvious one."),
+        SentText(TELEGRAM_CHAT_ID, "Tonight doesn't need the answer to that."),
+        SentText(TELEGRAM_CHAT_ID, "Sleep on it?"),
+    ]
+
+
+def test_a_line_starting_with_a_marker_is_sent_as_its_own_reply_to_that_text(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script(
+        "[re 1] what happened at work?\n[1 Dec 2026 19:48] [re 2] glad she called"
+    )
+
+    send_three_threads(client)
+
+    assert chat_channel.sent == [
+        SentText(TELEGRAM_CHAT_ID, "what happened at work?", 101),
+        SentText(TELEGRAM_CHAT_ID, "glad she called", 102),
+    ]
+
+
+def test_single_newlines_without_a_marker_stay_in_one_text(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script(
+        "a few things that might help:\n- a walk\n- an early night\n"
+        "[this one](https://example.com) too\n\n"
+        "[re 1] and work?\nwhat happened?"
+    )
+
+    send_three_threads(client)
+
+    assert chat_channel.sent == [
+        SentText(
+            TELEGRAM_CHAT_ID,
+            "a few things that might help:\n- a walk\n- an early night\n"
+            "[this one](https://example.com) too",
+        ),
+        SentText(TELEGRAM_CHAT_ID, "and work?\nwhat happened?", 101),
     ]

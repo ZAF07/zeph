@@ -111,9 +111,10 @@ class ReplyGate:
     def screen(self, text: TextToScreen, snapshot: UserSnapshot) -> Stopped | Screened:
         """Save one text of a Message and check it for crisis.
 
-        On a crisis the Crisis Reply is sent at once, then any pending Delete
-        My Data is cancelled. A crisis never counts toward the Daily Message
-        Limit.
+        On a crisis the Crisis Reply is sent at once, unless one already went
+        out in the same run of texts, then any pending Delete My Data is
+        cancelled. Every crisis records a Safeguard Event. A crisis never
+        counts toward the Daily Message Limit.
 
         Args:
             text: The text, as it arrived.
@@ -139,8 +140,14 @@ class ReplyGate:
         )
         if risk_type == RiskType.NONE:
             return Screened(conversation_id)
+        crisis_reply_sent_this_run = self._safeguard.crisis_reply_just_sent(
+            conversation_id, snapshot.settings
+        )
         crisis_reply = self._safeguard.respond_to_crisis(snapshot, risk_type)
-        self._conversations.deliver_at_once(conversation_id, text.chat_id, crisis_reply)
+        if not crisis_reply_sent_this_run:
+            self._conversations.deliver_at_once(
+                conversation_id, text.chat_id, crisis_reply
+            )
         self._data_deletion.cancel(snapshot)
         return Stopped(StopReason.CRISIS)
 

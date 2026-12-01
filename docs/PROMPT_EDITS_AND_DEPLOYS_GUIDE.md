@@ -96,19 +96,9 @@ Text on Dashboard pages (Admin → Copy) follows the same rule, but with **no lo
 
 Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste. Say: "check my prompt edits before the deploy" or "merge my prompt edit after the deploy".
 
-## Open now (1 Dec 2026)
+## What each release changed in the prompts
 
-Checked on prod (read only) on 1 Dec 2026: prod is at migration 0112 (deployed 29 Nov, `production` at 052ec1b9). The next deploy runs 0113 to 0119. Remove this section once done.
-
-| Text | What is on prod now | What the deploy does | What you do |
-| --- | --- | --- | --- |
-| `reply_plan_prompt` | Your edit, saved 27 Nov: exactly the merged file as it was then (copy: `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-2026-12-01.txt`) | 0114, 0115 and 0118 keep it and log "Kept the stored reply_plan_prompt" | After the deploy, paste `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` (your edit plus 0114, 0115 and 0118) on Admin → Prompts & models → Reply Plan → Prompt, and save |
-| `curiosity_keeping_prompt` | Saved 27 Nov, but the text is the plain seed text (copy: `curiosity_keeping_prompt.prod-2026-12-01.txt`) | 0114 reloads it; the seed then loads with 0118's text | Nothing. Check after the deploy that it mentions `not_after`, `"goal"`, `"outcome"` and `"pattern_type"` |
-| `pattern_tagging_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0119 reloads it with the leading-question rule, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "leading question" |
-
-| `pattern_keeping_prompt` | Not in the list of edited prompts taken on 25 Nov 2026 (not checked on prod since) | 0117 reloads it with the new "situation" text, unless edited | Check step 1 before the deploy. After it, check the prompt mentions "needs a situation" |
-
-Expect one "Kept the stored reply_plan_prompt" line per migration (0114, 0115 and 0118) in the backend log. That is the edit being kept, as planned. If 0117 logs "Kept the stored pattern_keeping_prompt", it was edited after all: see "0117" below.
+0113 to 0119 went to prod on 1 Dec 2026. The merged `reply_plan_prompt` (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`) was pasted the same day and checked against prod. The notes below say what each migration changed, for merging by hand later.
 
 ### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
 
@@ -225,3 +215,20 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
   ```
 
 `reply_plan_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.
+
+### 0120: the Safeguard tells relationship trouble from abuse (1 Dec 2026)
+
+0120 changes `safeguard_prompt`, reloaded only if you never edited it. If you edited it, keep your edit and add these two paragraphs by hand (step 6), right before the paragraph that starts "When a message could be a real crisis and you are unsure":
+
+```
+Relationship trouble on its own is not abuse. Arguments, disagreements,
+feeling unheard, dismissed or misunderstood, a partner who argues well, always
+has a reason or won't admit fault, or feeling small or stupid after a fight are
+"none" unless there is also a sign of abuse: violence or threats, being afraid
+of the person, being controlled (money, phone, who they see, where they go),
+being forced or pressured into sex, or being cut off from others.
+
+The Companion sometimes sends an automatic safety message with helplines. It
+comes from a check like you, which can raise a false alarm, so it is not a
+sign of a crisis. Judge only what the person says.
+```
