@@ -122,11 +122,13 @@ made-up User noticed or suspected Patterns: Observations and the tries
 already made.
 Setup saves them as real rows and runs the real scoring and Agenda code, so
 the Agenda and the aimed Curiosity are the ones code writes. One Message is
-then sent, and checked on the Reply Plan (was it shown the Agenda, did it
-bring up the aimed Curiosity, which need and Approach) and, by the Judge, on the
-reply (does it ask the aimed question as one question in its own words,
-without naming the Pattern Type, its if/then, a clinical word or the
-User's own quote). The seed has 11: an unclear story, a counter-test, a
+then sent, and checked on the Reply Plan (was it shown the Agenda) and, by
+the Judge, on the reply: does it turn toward what the Agenda wants to
+learn, as one question in its own words, without naming the Pattern Type,
+its if/then, a clinical word or the User's own quote. It may get there
+through the aimed Curiosity or a question of its own. Only the
+must-not-ask cases also check the Reply Plan's route (did it bring up the
+aimed Curiosity), strictly (zeph-digs-deeper issue 06). The seed has 11: an unclear story, a counter-test, a
 Thought Experiment, two Explorations at once, four must-not-ask moments
 (struggling, brushed off, asked to drop, the last Conversation already
 tried), and three for a missing Condition (issue 43): stories all in a

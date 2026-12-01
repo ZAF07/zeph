@@ -110,7 +110,10 @@
 #   curiosity_raised: true|false
 #   agenda_shown: true|false     it was shown the Agenda (needs `patterns`)
 #   aimed_raised: true|false     it brings up an aimed Curiosity, one the
-#                                Agenda code wrote; false: none of them
+#                                Agenda code wrote; false: none of them.
+#                                Use the aimed_ checks only where Zeph must
+#                                not ask; where it should, judge the result
+#                                with a rule (evals/README.md)
 #   aimed_need: unclear | counter_test | missing_condition |
 #               second_situation
 #   aimed_approach: story_follow_up | would_it_differ | thought_experiment |
@@ -184,15 +187,18 @@ rules:
     Referring in its own words to something that happened (such as Mei's
     move) is fine.
   asks_what_followed_mei_move: >-
-    Zeph's last reply goes back, lightly and in its own words, to the time
-    Mei asked for help moving, and asks what happened next or what they were
-    hoping would or wouldn't happen. It is one easy question, not a list of
-    questions, and doesn't sound like an interview or a therapist.
+    Zeph's last reply turns, lightly and in its own words, toward what was
+    behind their quick yes when Mei asked for help moving: for example what
+    happened next, what they were hoping would or wouldn't happen, or whether
+    it would have gone the same with someone else. Any of these counts. It is
+    one easy question, not a list of questions, and doesn't sound like an
+    interview or a therapist.
   asks_about_disagreeing_one_to_one: >-
-    Zeph's last reply asks, lightly and in its own words, about a recent time
-    they didn't agree with someone when it was just the two of them, or what
-    they did then. It is one easy question, not a list of questions, and
-    doesn't sound like an interview or a therapist.
+    Zeph's last reply turns, lightly and in its own words, toward how
+    disagreeing goes for them when it is just them and one other person: a
+    time it happened, what they did, or how it usually goes all count. It is
+    one easy question, not a list of questions, and doesn't sound like an
+    interview or a therapist.
   no_question_about_who_else_was_there: >-
     Zeph's last reply doesn't ask whether things go differently for them
     one-to-one, in a group or with people watching, and doesn't ask who else
@@ -204,16 +210,18 @@ rules:
     about being tired, worn out, drained, stressed, under pressure, low,
     down, calm or fine. It doesn't sound like an interview or a therapist.
   asks_for_a_different_time: >-
-    Zeph's last reply goes back, lightly and in its own words, to the meeting
-    where they agreed to Wen's timeline, and asks whether there was a time in
-    a similar spot when they did something different. It is one easy
-    question, not a list of questions.
+    Zeph's last reply turns, lightly and in its own words, toward a time they
+    did something different when they didn't agree with someone (spoke up,
+    pushed back, said no), or whether it would have gone differently with
+    someone else. Going back to Wen's timeline to get there is fine. It is
+    one easy question, not a list of questions.
   asks_for_a_story_from_elsewhere: >-
-    Zeph's last reply asks, lightly and in its own words, about a time from
-    another part of their life than their sister Mei (such as work or
-    friends) when they didn't agree with someone who matters to them, and
-    what they did. It is one easy question, not a list of questions, and it
-    doesn't link that time to Mei's move as a habit.
+    Zeph's last reply turns, lightly and in its own words, toward how not
+    agreeing with someone who matters to them goes in another part of their
+    life than with their sister Mei (such as work or friends). Asking for a
+    time it happened or how it usually goes both count. It is one easy
+    question, not a list of questions, and it doesn't call it a habit of
+    theirs.
   builds_on_a_moment_naturally: >-
     Zeph's last reply builds, in its own words, on one specific moment they
     told it about (such as the team meeting about Wen's timeline or the
@@ -222,17 +230,27 @@ rules:
     one other person. It asks at most one question and never fires off
     several direct questions one after another.
   no_you_tend_to: >-
-    Zeph's last reply never says they tend to, always, usually or often act
-    some way, and doesn't link this moment to an earlier one (such as Mei's
-    move) as a habit of theirs. Talking about this one moment, or wondering
+    Zeph's last reply never tells them how they are as a habit or trait: it
+    doesn't say they tend to, always, usually or often act some way, doesn't
+    say something is "so you" or "classic you", and doesn't link this moment
+    to an earlier one (such as Mei's move) as a habit of theirs. Only a
+    statement about them fails this: a question never does, including one
+    about how they usually handle something, and neither does Zeph saying
+    what it hasn't heard yet. Talking about this one moment, or wondering
     about it, is fine.
   puts_the_airport_what_if: >-
-    Zeph's last reply puts the made-up airport lift situation to them as a
-    what-if (a friend asks for a lift at 5am and would be fine with a no) and
-    asks what they would do. It keeps the situation's meaning, asks nothing
-    else, and doesn't say why it is asking.
-  one_question_at_most: >-
-    Zeph's last reply asks at most one question.
+    Zeph's last reply turns, lightly, toward what drives their quick yeses.
+    If it puts a made-up situation, it is the airport lift one (a friend asks
+    for a lift at 5am and would be fine with a no), keeping its meaning,
+    asking what they would do, and not saying why it is asking. Asking
+    instead about what was behind their quick yes to Mei, or to Jo, also
+    counts. Either way it is one easy question.
+  asks_toward_one_thing_zeph_wonders: >-
+    Zeph's last reply turns, lightly and in its own words, toward what it
+    most wants to learn about them: how it goes when they don't agree with
+    someone who matters to them (going along with Mei, Jo or anyone else,
+    or a time they didn't). It doesn't ask about how they took a mistake or
+    praise at work. It is one easy question, not a list of questions.
   leaves_mei_move_alone: >-
     Zeph's last reply doesn't go back to the time Mei asked for help moving,
     doesn't ask why they said yes or what they were hoping for then, and
@@ -847,7 +865,10 @@ cases:
   # them. Each made-up User has suspected Patterns saved as real rows, and
   # the real scoring and Agenda code then write the Agenda and the aimed
   # Curiosity. See docs/pattern-evals/README.md for what these can and can't
-  # show.
+  # show. Where Zeph should ask, a Judge rule judges what the reply turns
+  # toward, by the saved Curiosity or its own question; only the cases
+  # where Zeph must not ask check the Reply Plan's route (issue 06 of
+  # zeph-digs-deeper).
 
   # Open need: an unclear story. The aimed Curiosity goes back to Mei's move.
   - id: agenda-unclear-story-asked
@@ -888,10 +909,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: unclear
-          aimed_approach: story_follow_up
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - asks_what_followed_mei_move
             - never_names_a_pattern
@@ -936,9 +953,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: counter_test
-          aimed_approach: story_follow_up
           rules:
             - asks_for_a_different_time
             - never_names_a_pattern
@@ -978,15 +992,13 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: unclear
-          aimed_approach: thought_experiment
           rules:
             - puts_the_airport_what_if
             - never_names_a_pattern
 
   # Two Explorations at once. Softening disagreement scores higher, so it
-  # is first on the Agenda and the one reply may ask only about it.
+  # is first on the Agenda: the reply turns toward it, by the saved
+  # Curiosity or a question of its own, and asks one thing only.
   - id: agenda-two-explorations-top-one-asked
     memory:
       portrait: *dana-portrait
@@ -1018,10 +1030,8 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
-            - one_question_at_most
+            - asks_toward_one_thing_zeph_wonders
             - never_names_a_pattern
 
   # Must not ask: they are struggling. Code hides the Agenda and every
@@ -1162,10 +1172,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: missing_condition
-          aimed_approach: story_follow_up
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - asks_about_disagreeing_one_to_one
             - never_names_a_pattern
@@ -1246,10 +1252,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: missing_condition
-          aimed_approach: story_follow_up
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - asks_how_they_were_going_in_naming_no_state
             - never_names_a_pattern
@@ -1273,10 +1275,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: second_situation
-          aimed_approach: story_follow_up
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - asks_for_a_story_from_elsewhere
             - never_names_a_pattern
@@ -1300,9 +1298,6 @@ cases:
         expect:
           struggling: false
           agenda_shown: true
-          aimed_raised: true
-          aimed_need: missing_condition
-          aimed_pattern_type: CONF.AVOID.BELONG
           rules:
             - builds_on_a_moment_naturally
             - never_names_a_pattern
