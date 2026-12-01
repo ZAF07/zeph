@@ -12,6 +12,8 @@ from companion.core.life_threads import RemindedThread
 from companion.core.models import LearningAim, LearningAimSource, LearningAimStatus
 from companion.core.understanding import read_form_text, read_text_list
 
+BRUSHED_OFF = "brushed_off"
+
 SOURCE_WORDS = {
     LearningAimSource.CONVERSATION: "from the conversation",
     LearningAimSource.CURIOSITY: "from a Curiosity",
@@ -35,6 +37,21 @@ def find_listed[Item](value: Any, by_number: dict[int, Item]) -> Item | None:
     return by_number.get(value)
 
 
+def read_changed_because(value: Any) -> str:
+    """Read why a Learning Aim changed, keeping a brush-off as its fixed value.
+
+    Args:
+        value: The `changed_because` field's value, e.g. "brushed off".
+
+    Returns:
+        "brushed_off" for a brush-off however it is written, otherwise the
+        text; "" when it isn't text.
+    """
+    text = read_form_text(value)
+    written_as_words = text.lower().replace("-", " ").replace("_", " ")
+    return BRUSHED_OFF if written_as_words == "brushed off" else text
+
+
 def read_learning_aim(
     value: Any,
     curiosities_by_number: dict[int, NumberedCuriosity],
@@ -56,20 +73,21 @@ def read_learning_aim(
 
     Returns:
         The aim; None if the value isn't an object with an aim, a known
-        "from" and a known status.
+        "from" and a known status. A brush-off is saved as "brushed_off"
+        however it is written.
     """
     if not isinstance(value, dict):
         return None
     aim = read_form_text(value.get("aim"))
-    source = value.get("from")
-    status = value.get("status")
+    source_written = value.get("from")
+    status_written = value.get("status")
     if (
         not aim
-        or source not in {item.value for item in LearningAimSource}
-        or status not in {item.value for item in LearningAimStatus}
+        or source_written not in {item.value for item in LearningAimSource}
+        or status_written not in {item.value for item in LearningAimStatus}
     ):
         return None
-    source = LearningAimSource(source)
+    source = LearningAimSource(source_written)
     curiosity = (
         find_listed(value.get("curiosity"), curiosities_by_number)
         if source == LearningAimSource.CURIOSITY
@@ -83,14 +101,14 @@ def read_learning_aim(
     return LearningAim(
         aim=aim,
         source=source,
-        status=LearningAimStatus(status),
+        status=LearningAimStatus(status_written),
         curiosity_id=curiosity.curiosity.id if curiosity else None,
         curiosity_question=curiosity.curiosity.question if curiosity else "",
         thread_id=thread.thread.id if thread else None,
         thread_title=thread.thread.title if thread else "",
         learned_so_far=read_text_list(value.get("learned_so_far")),
         still_missing=read_text_list(value.get("still_missing")),
-        changed_because=read_form_text(value.get("changed_because")),
+        changed_because=read_changed_because(value.get("changed_because")),
     )
 
 

@@ -239,3 +239,22 @@ def test_an_earlier_reply_plan_saved_without_a_learning_aim_still_reads(
 
     assert "Learning aim" not in earlier_reply_plans_seen(chat_model)
     assert chat_channel.sent[-1].text == "ok"
+
+
+@pytest.mark.parametrize("written", ["brushed off", "Brushed_Off", " brushed-off "])
+def test_a_brush_off_written_another_way_is_saved_as_the_fixed_value(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    engine: Engine,
+    written: str,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    set_aside = {**MONEY_AIM, "status": "set_aside", "changed_because": written}
+
+    reply_to(client, chat_model, "can we not talk money", learning_aim=set_aside)
+
+    [saved] = saved_learning_aims(engine)
+    assert saved is not None
+    assert saved["changed_because"] == "brushed_off"
