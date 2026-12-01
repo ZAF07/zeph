@@ -79,5 +79,6 @@ None - can start immediately.
 ## Completion
 
 - Completed: 2026-12-01
-- Commit: <filled in after merge>
+- Commits: `beb511c8` "Zeph more intentional issue 01: a Learning Aim held across a Conversation", `510edf52` "Learning aim: save a brush-off as the fixed brushed_off value; update knowledge prompt test to the prod wording", `850b9275` "Learning aim: renumber migration to 0122 after issue 02's 0121", `aedfde54` "Intentional issue 01 done: archive the issue with evidence; CONTEXT and ADR-0037 say what is built"; merged to main in `37d4816d` "Merge branch 'intentional-01-learning-aim': a Learning Aim held across a Conversation (intentional issue 01)"
+- Checks on the final code: `uv run pytest` 2915 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
 
