@@ -47,6 +47,10 @@ logger = logging.getLogger(__name__)
 BLANK_LINE = re.compile(r"\n\s*\n")
 REPLY_TO_TEXT_MARKER = re.compile(r"\[\s*re\s*(\d+)\s*\]", re.IGNORECASE)
 LINE_START_TAGS = re.compile(r"^(?:[ \t]*\[[^\[\]\n]*\](?!\()[ \t]*)+", re.MULTILINE)
+COPIED_TIME_STAMP = re.compile(
+    r"\[\s*(?:\d{1,2}\s+[a-z]+\s+\d{4}\s+)?\d{1,2}:\d{2}(?::\d{2})?\s*\]",
+    re.IGNORECASE,
+)
 TIME_NOW_NOTE = (
     "Time where they are now: {time_now}. Every message in the conversation "
     "starts with when it was sent, in square brackets, e.g. [9 Nov 2026 "
@@ -147,8 +151,42 @@ class ComposedReply:
         return [part.text for part in self.parts]
 
 
+def leading_tags(text: str) -> str:
+    """Find the bracketed tags at the very start of a text.
+
+    Args:
+        text: A line or part of the reply.
+
+    Returns:
+        The tags, e.g. "[19:48] [re 2] "; "" if it starts with none.
+    """
+    tags = LINE_START_TAGS.match(text)
+    return tags.group() if tags else ""
+
+
+def starts_new_text(line: str) -> bool:
+    """Say whether a line of a reply begins a new short message.
+
+    It does when its tags at the start hold a time stamp copied from the
+    history, e.g. "[1 Dec 2026 19:48]" or "[19:48]", or a "[re 2]" marker.
+
+    Args:
+        line: One line of the reply.
+
+    Returns:
+        True when the line begins a new message.
+    """
+    tags = leading_tags(line)
+    return bool(COPIED_TIME_STAMP.search(tags) or REPLY_TO_TEXT_MARKER.search(tags))
+
+
 def split_into_messages(reply: str) -> list[str]:
-    """Split a reply into short messages wherever there is a blank line.
+    """Split a reply into short messages.
+
+    A new message starts after a blank line, and at any line that starts
+    with a time stamp or a "[re 2]" marker (see `starts_new_text`), as the
+    model often writes its texts the way the history shows them. Other
+    single line breaks stay inside a message.
 
     Args:
         reply: The reply text from the chat model.
@@ -156,7 +194,14 @@ def split_into_messages(reply: str) -> list[str]:
     Returns:
         The non-empty messages, in order.
     """
-    parts = (part.strip() for part in BLANK_LINE.split(reply))
+    lines_of_each_message: list[list[str]] = []
+    for block in BLANK_LINE.split(reply):
+        lines_of_each_message.append([])
+        for line in block.split("\n"):
+            if lines_of_each_message[-1] and starts_new_text(line):
+                lines_of_each_message.append([])
+            lines_of_each_message[-1].append(line)
+    parts = ("\n".join(lines).strip() for lines in lines_of_each_message)
     return [part for part in parts if part]
 
 
@@ -189,10 +234,7 @@ def link_to_texts(
     replies_used = 0
     for part in parts:
         replied_to = None
-        leading_tags = LINE_START_TAGS.match(part)
-        marker = (
-            REPLY_TO_TEXT_MARKER.search(leading_tags.group()) if leading_tags else None
-        )
+        marker = REPLY_TO_TEXT_MARKER.search(leading_tags(part))
         if marker is not None:
             number = int(marker.group(1))
             if (

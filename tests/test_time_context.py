@@ -209,3 +209,12 @@ def test_the_reply_plan_sees_the_day_and_time_each_curiosity_was_saved() -> None
     )
 
     assert describe_due_curiosities(due, SINGAPORE).endswith("Saved 28 Nov 2026 21:40.")
+
+
+def test_stamped_lines_on_single_newlines_are_split_into_texts() -> None:
+    reply = "[1 Dec 2026 19:48] First text.\n[1 Dec 2026 19:48] Second text."
+
+    assert link_to_texts(split_into_messages(reply), []) == [
+        ReplyPart("First text."),
+        ReplyPart("Second text."),
+    ]
