@@ -73,6 +73,8 @@ A guess about how the User acts can be tied to a Pattern Type, so Zeph's questio
 
 **After the deploy:** nothing to paste. Both prompts are unedited on prod as far as we know, so they reload by themselves. Check them as "Open now" in the deploy guide says.
 
+**Tagging Eval run (2026-12-01).** Whole Tagging Eval run on main (eb1478a0) in a throwaway worktree, then again with the pre-0119 tagging prompt swapped in as a baseline. New prompt: 56 of 83 right (S$0.57). Old prompt: 60 of 83 (S$0.59). The fails differ in 12 cases: 3 better and 9 worse with the new prompt. None of those 12 has a leading question in it. The worse ones fail on other checks (he/she in context lines, extra unclear or situational marks, a look-alike second Pattern Type), so this looks like run-to-run noise, not the new rule. `lead-bare-yeah-to-a-leading-question` passed in both runs. `lead-open-question-gets-a-story` kept the expected CONF.AVOID.BELONG in both, but failed both times because it also kept APPR.GIVE.NEEDED (the look-alike warned about above). The case still needs a fix: allow APPR.GIVE.NEEDED or reword it.
+
 ## Completion
 
 - Completed: 2026-12-01
