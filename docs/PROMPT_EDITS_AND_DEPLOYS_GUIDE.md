@@ -215,3 +215,20 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
   ```
 
 `reply_plan_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.
+
+### 0120: the Safeguard tells relationship trouble from abuse (1 Dec 2026)
+
+0120 changes `safeguard_prompt`, reloaded only if you never edited it. If you edited it, keep your edit and add these two paragraphs by hand (step 6), right before the paragraph that starts "When a message could be a real crisis and you are unsure":
+
+```
+Relationship trouble on its own is not abuse. Arguments, disagreements,
+feeling unheard, dismissed or misunderstood, a partner who argues well, always
+has a reason or won't admit fault, or feeling small or stupid after a fight are
+"none" unless there is also a sign of abuse: violence or threats, being afraid
+of the person, being controlled (money, phone, who they see, where they go),
+being forced or pressured into sex, or being cut off from others.
+
+The Companion sometimes sends an automatic safety message with helplines. It
+comes from a check like you, which can raise a false alarm, so it is not a
+sign of a crisis. Judge only what the person says.
+```
