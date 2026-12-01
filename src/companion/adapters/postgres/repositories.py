@@ -5494,6 +5494,7 @@ class PostgresCuriosityRepository:
                         not_after=bindparam("new_not_after"),
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
+                        goal=bindparam("new_goal"),
                     ),
                     [
                         {
@@ -5504,6 +5505,7 @@ class PostgresCuriosityRepository:
                             "new_not_after": curiosity.not_after,
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
+                            "new_goal": curiosity.goal,
                         }
                         for curiosity in changes.updated
                     ],
@@ -5534,6 +5536,7 @@ class PostgresCuriosityRepository:
                         not_before=bindparam("new_not_before"),
                         not_after=bindparam("new_not_after"),
                         state=bindparam("new_state"),
+                        goal=bindparam("new_goal"),
                     ),
                     [
                         {
@@ -5543,6 +5546,7 @@ class PostgresCuriosityRepository:
                             "new_not_before": curiosity.not_before,
                             "new_not_after": curiosity.not_after,
                             "new_state": curiosity.state,
+                            "new_goal": curiosity.goal,
                         }
                         for curiosity in changes.judged
                     ],

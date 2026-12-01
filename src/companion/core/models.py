@@ -1408,6 +1408,9 @@ class CuriosityAim(StrEnum):
     Opening is a part-of-life or unmatched Exploration's need (ADR-0035):
     asked only from an opening in what the User is already saying, so it
     comes after every other Curiosity code wrote and never in a Check-in.
+    Learning aim is what a Learning Aim still missed when its Conversation
+    ended (ADR-0037): code writes it, and the keeping step judges it like
+    the ones the model writes.
     """
 
     COMMITMENT = "commitment"
@@ -1418,6 +1421,7 @@ class CuriosityAim(StrEnum):
     STARTER = "starter"
     PREDICTION = "prediction"
     OPENING = "opening"
+    LEARNING_AIM = "learning_aim"
 
 
 class GuessKind(StrEnum):
