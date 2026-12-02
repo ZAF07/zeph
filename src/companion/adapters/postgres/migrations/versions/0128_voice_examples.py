@@ -6,8 +6,8 @@ issue 06). The Persona is read by the Reply and Check-ins, so both sound the
 same. It reloads only where no Admin edited it (ADR-0029); the owner merges
 an edited prod Persona by hand (docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md).
 
-Revision ID: 0127
-Revises: 0126
+Revision ID: 0128
+Revises: 0127
 Create Date: 2026-12-02
 """
 
@@ -17,8 +17,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0127"
-down_revision: str | None = "0126"
+revision: str = "0128"
+down_revision: str | None = "0127"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
