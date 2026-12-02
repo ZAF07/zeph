@@ -31,6 +31,7 @@ from companion.core.chat_settings import SettingsTools
 from companion.core.check_in_kinds import CheckInKindService
 from companion.core.check_in_schedule import CheckInScheduleService
 from companion.core.check_ins import CheckInService
+from companion.core.companion_reactions import ReactionTools
 from companion.core.conversations import ConversationService
 from companion.core.copy import CopyService
 from companion.core.curiosities import CuriosityKeeper, CuriosityRaiser
@@ -92,6 +93,7 @@ from companion.core.ports import (
 )
 from companion.core.post_conversation import PostConversationProcessor
 from companion.core.predictions import PredictionKeeper
+from companion.core.reactions import ReactionKeeper
 from companion.core.ready_gate import ReadyGate, ReadyKeeper
 from companion.core.recent_messages import RecentMessagesReader
 from companion.core.reply_gate import ReplyGate
@@ -376,6 +378,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                     chat_model=chat_model,
                 ),
                 StickerTools(dependencies.repositories),
+                ReactionTools(),
                 sticker_adding,
                 PhotoTools(dependencies.repositories, photo_service),
                 SendPhotoTools(dependencies.repositories),
@@ -655,7 +658,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     )
     app.include_router(
         build_telegram_webhook_router(
-            incoming_message_handler, dependencies.telegram_webhook_secret
+            incoming_message_handler,
+            ReactionKeeper(
+                repositories=dependencies.repositories,
+                work_queue=dependencies.work_queue,
+                clock=dependencies.clock,
+            ),
+            dependencies.telegram_webhook_secret,
         )
     )
 

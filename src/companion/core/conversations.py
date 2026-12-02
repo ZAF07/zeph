@@ -3,6 +3,7 @@ from collections.abc import Callable, Sequence
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.companion_reactions import Reaction, reaction_message_text
 from companion.core.models import (
     ChannelPhoto,
     ChannelSticker,
@@ -145,10 +146,16 @@ class ConversationService:
         sticker_id: UUID | None = None,
         shared_photo_id: UUID | None = None,
         before_sending: Callable[[], None] = lambda: None,
+        reaction: Reaction | None = None,
     ) -> None:
         """Send the Companion's reply, one short message at a time.
 
-        Before each message the Companion shows typing for a while, as a
+        The reaction, if any, goes on the User's text first, as a person
+        would, and is saved as e.g. "[reacted ❤ to their text]"; if the
+        chat channel refuses it, the error is logged and the texts still
+        go; when the reaction was the whole reply, its emoji is sent as a
+        text instead, so the User isn't left without an answer. Before each
+        message the Companion shows typing for a while, as a
         person would. A message may go as a reply to one of the User's
         texts. Each message is saved as soon as it is sent. The
         Shared Photo, if any, comes next, then the sticker. The Shared Photo
@@ -168,27 +175,41 @@ class ConversationService:
             sticker_id: The sticker to send after them, from the Sticker
                 Library or the User's Personal Stickers.
             shared_photo_id: The User's Shared Photo to send back after them.
-            before_sending: Run just before each message, photo or sticker
-                is sent; it may raise to stop the reply before any of it
-                goes out.
+            before_sending: Run just before the reaction and each message,
+                photo or sticker is sent; it may raise to stop the reply
+                before any of it goes out.
+            reaction: The emoji reaction to put on one of the User's texts.
 
         Raises:
-            ReplyPartlySentError: If a later message failed after the first
-                was sent; any other error means none of the reply was sent.
+            ReplyPartlySentError: If a message failed after the reaction or
+                an earlier message was sent; any other error means none of
+                the reply was sent.
         """
+        reacted = False
+        if reaction is not None:
+            before_sending()
+            reacted = self._react(conversation_id, chat_id, reaction)
+            nothing_else = shared_photo_id is None and sticker_id is None
+            if not reacted and not reply_parts and nothing_else:
+                reply_parts = [ReplyPart(reaction.emoji)]
         for number, part in enumerate(reply_parts):
             self._chat_channel.show_typing(chat_id)
             self._clock.sleep(typing_pause_seconds(part.text, settings))
             before_sending()
             try:
-                self._chat_channel.send_text(
+                chat_message_id = self._chat_channel.send_text(
                     chat_id, part.text, part.reply_to_message_id
                 )
             except Exception as error:
-                if number > 0:
+                if number > 0 or reacted:
                     raise ReplyPartlySentError from error
                 raise
-            self._save(conversation_id, MessageDirection.OUTGOING, part.text)
+            self._save(
+                conversation_id,
+                MessageDirection.OUTGOING,
+                part.text,
+                chat_message_id=chat_message_id,
+            )
         if shared_photo_id is not None:
             before_sending()
             self._send_shared_photo(user_id, conversation_id, chat_id, shared_photo_id)
@@ -206,6 +227,31 @@ class ConversationService:
                 sticker_message_text(sticker.emoji),
                 MessageKind.STICKER,
             )
+
+    def _react(self, conversation_id: UUID, chat_id: int, reaction: Reaction) -> bool:
+        """Put a reaction on one of the User's texts and save it.
+
+        Args:
+            conversation_id: The Conversation being answered.
+            chat_id: The chat the text is in.
+            reaction: The emoji and the text it goes on.
+
+        Returns:
+            True if it was put on; False if the chat channel refused it,
+            which is logged.
+        """
+        try:
+            self._chat_channel.react(chat_id, reaction.message_id, reaction.emoji)
+        except Exception:
+            logger.exception("Could not react to a User's text")
+            return False
+        self._save(
+            conversation_id,
+            MessageDirection.OUTGOING,
+            reaction_message_text(reaction.emoji),
+            MessageKind.REACTION,
+        )
+        return True
 
     def _find_sticker(
         self, user_id: UUID, sticker_id: UUID
@@ -261,8 +307,13 @@ class ConversationService:
             chat_id: The chat to send to.
             text: The message, sent whole even if it has blank lines.
         """
-        self._chat_channel.send_text(chat_id, text)
-        self._save(conversation_id, MessageDirection.OUTGOING, text)
+        chat_message_id = self._chat_channel.send_text(chat_id, text)
+        self._save(
+            conversation_id,
+            MessageDirection.OUTGOING,
+            text,
+            chat_message_id=chat_message_id,
+        )
 
     def deliver_notice(self, user_id: UUID, chat_id: int, text: str) -> None:
         """Send a message the Companion wasn't asked to write, and save it.
@@ -276,11 +327,16 @@ class ConversationService:
             chat_id: The chat to send to.
             text: The message.
         """
-        self._chat_channel.send_text(chat_id, text)
+        chat_message_id = self._chat_channel.send_text(chat_id, text)
         conversation_id = self._open_conversation_id(
             user_id, self._repositories.platform_settings.load()
         )
-        self._save(conversation_id, MessageDirection.OUTGOING, text)
+        self._save(
+            conversation_id,
+            MessageDirection.OUTGOING,
+            text,
+            chat_message_id=chat_message_id,
+        )
 
     def _open_conversation_id(self, user_id: UUID, settings: PlatformSettings) -> UUID:
         """Find the User's open Conversation, or start a new one.
@@ -361,6 +417,7 @@ class ConversationService:
         kind: MessageKind = MessageKind.TEXT,
         sent_at: datetime | None = None,
         photos: tuple[ChannelPhoto, ...] = (),
+        chat_message_id: int | None = None,
     ) -> None:
         """Save one message to a Conversation.
 
@@ -371,6 +428,7 @@ class ConversationService:
             kind: What kind of message it is.
             sent_at: When it was sent; now if not given.
             photos: The photos it came with.
+            chat_message_id: The chat channel's ID for it, if known.
         """
         self._repositories.conversations.add_message(
             ConversationMessage(
@@ -381,5 +439,6 @@ class ConversationService:
                 content=text,
                 sent_at=sent_at or self._clock.now(),
                 photos=photos,
+                chat_message_id=chat_message_id,
             )
         )

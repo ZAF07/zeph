@@ -8,12 +8,14 @@ from companion.adapters.telegram.chat_channel import parse_sticker
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.models import (
     ChannelPhoto,
+    ChannelReaction,
     ChannelSticker,
     IncomingMessage,
     MessageKind,
     RepliedToSender,
     RepliedToText,
 )
+from companion.core.reactions import ReactionKeeper
 
 SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
 BOT_DOWNLOAD_LIMIT_BYTES = 20 * 1024 * 1024
@@ -254,18 +256,64 @@ def parse_update(update: dict[str, Any]) -> IncomingMessage | None:
     )
 
 
+def parse_reaction(update: dict[str, Any]) -> ChannelReaction | None:
+    """Turn a Telegram reaction update into a channel-neutral reaction.
+
+    Telegram sends the full list of reactions now on the message, so an
+    empty list means the reaction was taken away. A custom emoji or paid
+    reaction has no plain emoji, so it is only noted as another reaction.
+
+    Args:
+        update: The JSON body Telegram posted to the webhook.
+
+    Returns:
+        The reaction, or None for updates that are not reactions, for a
+        reaction with no known person, which only happens in groups, and
+        for one with no message ID.
+    """
+    reaction = update.get("message_reaction")
+    if not isinstance(reaction, dict):
+        return None
+    sender = reaction.get("user")
+    chat = reaction.get("chat")
+    message_id = reaction.get("message_id")
+    if (
+        not isinstance(sender, dict)
+        or not isinstance(chat, dict)
+        or not isinstance(message_id, int)
+    ):
+        return None
+    new_reactions = reaction.get("new_reaction")
+    reactions_now = new_reactions if isinstance(new_reactions, list) else []
+    emojis = tuple(
+        str(item["emoji"])
+        for item in reactions_now
+        if isinstance(item, dict) and item.get("type") == "emoji" and "emoji" in item
+    )
+    return ChannelReaction(
+        sender_id=int(sender["id"]),
+        chat_id=int(chat["id"]),
+        message_id=message_id,
+        emojis=emojis,
+        has_other_reaction=len(emojis) < len(reactions_now),
+    )
+
+
 def build_telegram_webhook_router(
-    handler: IncomingMessageHandler, webhook_secret: str
+    handler: IncomingMessageHandler,
+    reaction_keeper: ReactionKeeper,
+    webhook_secret: str,
 ) -> APIRouter:
     """Build the route Telegram posts updates to.
 
     Requests without the right secret token header are refused with 401.
-    Each message is only handed to the handler, which adds it to the User
-    work queue, so neither Telegram nor a web thread waits while the
-    Companion composes a reply.
+    Each message is only handed to the handler, and each reaction to the
+    reaction keeper, which add it to the User work queue, so neither
+    Telegram nor a web thread waits while the Companion composes a reply.
 
     Args:
         handler: Handles each incoming message.
+        reaction_keeper: Keeps each reaction on the Companion's texts.
         webhook_secret: The secret token Telegram sends with every update.
 
     Returns:
@@ -294,6 +342,9 @@ def build_telegram_webhook_router(
         message = parse_update(update)
         if message is not None:
             handler.handle(message)
+        reaction = parse_reaction(update)
+        if reaction is not None:
+            reaction_keeper.handle(reaction)
         return {"ok": True}
 
     return router

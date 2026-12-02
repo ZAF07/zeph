@@ -35,6 +35,7 @@ TOKENS_OUT_PER_CALL = 30
 PHOTO_TOKENS_IN = 900
 PHOTO_TOKENS_OUT = 80
 FAKE_PHOTO = PhotoImage(content=b"fake-jpeg-bytes", media_type="image/jpeg")
+FIRST_SENT_MESSAGE_ID = 9001
 
 
 TIME_STAMP = re.compile(r"\[\d{1,2} [A-Za-z]{3} \d{4} \d{2}:\d{2}\] ")
@@ -130,16 +131,20 @@ class FakeChatChannel:
         self.sent_photos: list[SentPhoto] = []
         self.photo_send_failure: Exception | None = None
         self.text_send_failures: list[Exception] = []
+        self.sent_message_ids: list[int] = []
 
     def send_text(
         self, chat_id: int, text: str, reply_to_message_id: int | None = None
-    ) -> None:
-        """Record a text message.
+    ) -> int | None:
+        """Record a text message and give it a new chat channel ID.
 
         Args:
             chat_id: The chat the message is for.
             text: The message text.
             reply_to_message_id: The message it replies to, if any.
+
+        Returns:
+            The text's ID, counting up from `FIRST_SENT_MESSAGE_ID`.
 
         Raises:
             Exception: The first of the queued `text_send_failures`, if any;
@@ -153,6 +158,9 @@ class FakeChatChannel:
             )
         )
         self.events.append(f"text: {text}")
+        message_id = FIRST_SENT_MESSAGE_ID + len(self.sent_message_ids)
+        self.sent_message_ids.append(message_id)
+        return message_id
 
     def send_sticker(self, chat_id: int, file_id: str) -> None:
         """Record a sticker.

@@ -248,6 +248,7 @@ class ReplyService:
                 reply.sticker.id if reply.sticker else None,
                 reply.shared_photo.id if reply.shared_photo else None,
                 before_sending=attempt.start_sending,
+                reaction=reply.reaction,
             )
         except ReplyPartlySentError:
             raise
