@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from uuid import UUID
 
+from companion.core.companion_reactions import Reaction, friendly_reaction
 from companion.core.features import FeatureService
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -134,16 +135,19 @@ class ComposedReply:
 
     Attributes:
         parts: The short text messages, in order; may be empty when the
-            reply is just a sticker or a photo.
+            reply is just a sticker, a photo or a reaction.
         sticker: The one sticker to send after the text, if any, from the
             Sticker Library or the User's Personal Stickers.
         shared_photo: The one Shared Photo of the User's to send back after
             the text, if any.
+        reaction: The emoji reaction to put on the User's newest text before
+            the texts, if any.
     """
 
     parts: list[ReplyPart]
     sticker: LibrarySticker | PersonalSticker | None
     shared_photo: SharedPhoto | None = None
+    reaction: Reaction | None = None
 
     @property
     def texts(self) -> list[str]:
@@ -248,6 +252,58 @@ def link_to_texts(
         if text:
             linked.append(ReplyPart(text, replied_to))
     return linked
+
+
+def reaction_to_send(
+    emoji: str | None, message_texts: Sequence[ConversationMessage]
+) -> Reaction | None:
+    """Put a reaction on the newest text of the Message.
+
+    Args:
+        emoji: The reaction; None if there is none.
+        message_texts: The texts of the Message being answered, oldest first.
+
+    Returns:
+        The reaction on the newest text with a known chat channel ID (an
+        Album is one text, with its first item's ID); None if there is no
+        emoji or no text has a known ID.
+    """
+    if emoji is None:
+        return None
+    for text in reversed(message_texts):
+        if text.chat_message_id is not None:
+            return Reaction(emoji=emoji, message_id=text.chat_message_id)
+    return None
+
+
+def pick_reaction(
+    offers: Sequence[ReplyOffer],
+    reply_parts: list[ReplyPart],
+    message_texts: Sequence[ConversationMessage],
+) -> tuple[Reaction | None, list[ReplyPart]]:
+    """Find the reply's reaction, and turn a lone friendly emoji into one.
+
+    The reaction a tool picked is used. With none picked, a reply that is
+    just one emoji from the friendly set is sent as a reaction instead of a
+    text, as `response_prompt` asks, when there is a text to put it on.
+
+    Args:
+        offers: The reply's offers; the first reaction one picked is used.
+        reply_parts: The reply's short texts, in order.
+        message_texts: The texts of the Message being answered, oldest first.
+
+    Returns:
+        The reaction, if any, and the texts left to send.
+    """
+    picked = next((offer.reaction for offer in offers if offer.reaction), None)
+    if picked is not None:
+        return reaction_to_send(picked, message_texts), reply_parts
+    if len(reply_parts) != 1:
+        return None, reply_parts
+    reaction = reaction_to_send(friendly_reaction(reply_parts[0].text), message_texts)
+    if reaction is None:
+        return None, reply_parts
+    return reaction, []
 
 
 def numbered_message_line(
@@ -426,16 +482,20 @@ class ResponseComposer:
         Each tool provider offers
         its tools and instructions, and a sticker or Shared Photo a tool
         picks is sent with the reply, after any fixed text a tool asked to
-        close the reply with. When a Feature doesn't work for the User, the
-        instructions say so, so the reply can tell them plainly. The
+        close the reply with. A reaction a tool picks goes on the newest
+        text of the Message, and may be the whole reply; a reply of just
+        one friendly emoji is sent as a reaction. When a Feature doesn't
+        work for the User, the instructions say so, so the reply can tell
+        them plainly. The
         Message being answered is shown with its texts numbered, and a
         part the model starts with "[re 2]" is sent as a reply to that text
         (see `link_to_texts`).
 
         A reply an offer finds untrue as written (it says a setting was
         changed, but no settings tool was called) is written once more,
-        told so, and a sticker, photo or closing text the first one picked
-        is dropped; if the second one is no better, nothing of it is sent.
+        told so, and a sticker, photo, reaction or closing text the first
+        one picked is dropped; if the second one is no better, nothing of it
+        is sent.
 
         Args:
             recent: The Recent Messages: the Conversation to reply in and every
@@ -452,11 +512,12 @@ class ResponseComposer:
                 Woven-in Check-in, whose instructions go last.
 
         Returns:
-            The reply as short messages, an optional sticker and an optional
-            Shared Photo.
+            The reply as short messages, an optional sticker, an optional
+            Shared Photo and an optional reaction.
 
         Raises:
-            EmptyReplyError: If the reply has no text, sticker or photo.
+            EmptyReplyError: If the reply has no text, sticker, photo or
+                reaction.
             UnbackedClaimError: If the reply, written twice, still says it
                 did what it never did.
         """
@@ -514,6 +575,7 @@ class ResponseComposer:
             )
             for offer in offers:
                 offer.picked = None
+                offer.reaction = None
                 offer.closing_text = ""
             reply = self._write(snapshot, corrected, history, tools)
             if corrections_for(offers, reply):
@@ -529,10 +591,19 @@ class ResponseComposer:
                 shared_photo = offer.picked
             elif offer.picked is not None:
                 sticker = offer.picked
-        if not reply_parts and sticker is None and shared_photo is None:
+        reaction, reply_parts = pick_reaction(offers, reply_parts, message_texts)
+        if (
+            not reply_parts
+            and sticker is None
+            and shared_photo is None
+            and reaction is None
+        ):
             raise EmptyReplyError
         return ComposedReply(
-            parts=reply_parts, sticker=sticker, shared_photo=shared_photo
+            parts=reply_parts,
+            sticker=sticker,
+            shared_photo=shared_photo,
+            reaction=reaction,
         )
 
     def _write(
