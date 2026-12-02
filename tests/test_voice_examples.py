@@ -10,7 +10,7 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0127 = Path(__file__).parent / "seed_prompts_before_0127"
+SEED_PROMPTS_BEFORE_0128 = Path(__file__).parent / "seed_prompts_before_0128"
 VOICE_HEADING = (
     "How you sound (the examples below are for feel only, never reuse these words):"
 )
@@ -19,11 +19,11 @@ VOICE_HEADING = (
 def test_the_migration_reloads_the_persona_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0126")
+    downgrade_to(database_url, "0127")
     try:
         store_prompts(
             engine,
-            {"persona": (SEED_PROMPTS_BEFORE_0127 / "persona.txt").read_text()},
+            {"persona": (SEED_PROMPTS_BEFORE_0128 / "persona.txt").read_text()},
         )
     finally:
         migrate(database_url)
@@ -36,7 +36,7 @@ def test_the_migration_reloads_the_persona_where_unedited(
 def test_the_migration_keeps_a_persona_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0126")
+    downgrade_to(database_url, "0127")
     try:
         store_prompts(engine, {"persona": "Our own Persona."})
     finally:
@@ -50,7 +50,7 @@ def test_the_seed_persona_keeps_its_old_text_and_adds_the_voice_after_it(
     seeded_settings: dict[str, Any],
 ) -> None:
     persona = seeded_settings["persona"]
-    before = (SEED_PROMPTS_BEFORE_0127 / "persona.txt").read_text()
+    before = (SEED_PROMPTS_BEFORE_0128 / "persona.txt").read_text()
 
     assert persona.startswith(before)
     assert persona.index(VOICE_HEADING) > len(before)

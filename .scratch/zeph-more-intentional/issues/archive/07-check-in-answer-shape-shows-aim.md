@@ -65,4 +65,4 @@ A Check-in keeps its link to the unfinished Learning Aim only when the model ans
 
 ## When you deploy (owner, added 2 Dec 2026)
 
-Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0127 together. Migration 0125 changes `check_in_prompt` again, after 0123 reloads it. Nothing to do unless the log says "Kept the stored check_in_prompt". The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0128 together. Migration 0125 changes `check_in_prompt` again, after 0123 reloads it. Nothing to do unless the log says "Kept the stored check_in_prompt". The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.

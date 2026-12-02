@@ -85,4 +85,4 @@ ssh zeph-deploy 'cd ~/zeph && docker compose exec -T postgres sh -c "psql -U \$P
 
 ## When you deploy (owner, added 2 Dec 2026)
 
-Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0127 together. Migration 0121 adds `curiosities.times_raised` (table only). Nothing to do. The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0128 together. Migration 0121 adds `curiosities.times_raised` (table only). Nothing to do. The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
