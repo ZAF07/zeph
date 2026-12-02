@@ -40,6 +40,8 @@ Agreed in the 19 Nov 2026 review. Each is explained in the step below it applies
 
 23. **A failed model call is tried again before Zeph gives up** (agreed and built 2 Dec 2026, message-pipeline issue 21, after a short OpenRouter blip lost a reply). *Built: the OpenRouter adapter tries a request again after a timeout, a connection error, a 429 or a 5xx, up to the Platform Setting `model_retry_count` (default 2, so 3 tries), waiting 1 s, then 2 s; a 400 or 401 fails at once. It covers every step in the reply path (Safeguard, Understanding, Reply Plan, Reply) and the Conversation-end steps too. When the reply still fails, the User gets one of the Platform Setting `reply_failed_messages`, picked at random so it doesn't read like a bot. Both are on the Platform Settings page. Migration 0127 turns the old one text `reply_failed_message` into the list: the seeded list of four where it was still the seed text, the stored text as a one-item list where it differed.*
 
+24. **Emojis show feeling, both ways** (agreed and built 2 Dec 2026, emojis issue 01). Prompt guidance only; no code counts emojis. *Built: `response_prompt` lets a reply use an emoji only when it fits the moment (a joke, good news, warmth, a tease), at most one in a text, never as decoration, none in heavy or sad moments unless the User used one first, and copying the User's emoji habits. `understanding_prompt` reads the User's emojis and sticker emojis (`[sticker: 😂]`) as part of how they feel, so "fine 😭" is read as not fine, and an emoji can show a mood the words don't or make them sarcastic. Migration 0129 reloads both with `reload_prompt_unless_edited`, so an Admin's edit is kept.*
+
 ## The flow
 
 ```mermaid
