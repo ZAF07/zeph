@@ -352,3 +352,15 @@ When your message opens with the unfinished thing you were shown, add "aim": tru
 {"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>", "aim": true}
 Otherwise leave "aim" out.
 ```
+
+### 0127: Zeph's voice shown by example (2 Dec 2026)
+
+0127 changes `persona` (Zeph more intentional issue 06). The seed keeps all its old text and adds one section at the end: "How you sound", 16 traits of Zeph's voice, each with a "Not this" and a "Like this" example, marked for feel only. The Persona is read by both the Reply and Check-ins, so both pick up the voice. `response_prompt` is unchanged.
+
+Prod's `persona` is your own full rewrite, so 0127 keeps it and the log says "Kept the stored persona". Then (step 6):
+
+1. Open Admin → Persona on prod.
+2. Paste the whole "How you sound" section at the very end of your Persona, after its last paragraph, with one empty line before it. Copy it from the seed: `src/companion/seed/platform_settings.yaml`, under `persona:`, from the line `How you sound (the examples below are for feel only, never reuse these words):` down to the last `Like this:` line, just above `# How Zeph sees people`. Remove the two-space indent the YAML file adds to each line.
+3. Save. Nothing else in your Persona changes.
+
+Without the section nothing breaks: Zeph just doesn't get the examples.

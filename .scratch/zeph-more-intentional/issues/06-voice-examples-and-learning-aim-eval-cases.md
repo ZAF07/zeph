@@ -12,7 +12,7 @@ Blocked by: 01, 02, 03, 04
 
 Zeph's voice is shown by example, and the Learning Aim's behaviour can be checked before prompt changes ship.
 
-- **Voice examples in `persona`** (read by the Reply and Check-ins; `response_prompt` unchanged): 6 to 8 contrast pairs (a moment, "not this", "like this"), marked "for feel only, never reuse these words", covering: a casual reply, a practical task question, good news, a bad day, asking toward a Learning Aim at an opening, picking an aim back up after a break, letting a question go, and a Check-in opener.
+- **Voice examples in `persona`** (read by the Reply and Check-ins; `response_prompt` unchanged): contrast pairs ("not this", "like this"), marked "for feel only, never reuse these words". *Changed by the owner on 2 Dec 2026:* the pairs show traits of Zeph's overall tone and style (16 of them), not 6 to 8 particular moments, so Zeph picks up a feel instead of a script for each situation.
   - Draft them from the owner's own prod chats (`ssh zeph-deploy`, **read only**; the Model Call Log keeps full content only for the owner's chats; never use another User's messages). Replies that landed are "like this", ones that missed are "not this".
   - **Owner step:** put the drafts in this issue's Comments and stop for the owner to edit them before they go in the seed.
   - Seed change plus a migration with `reload_prompt_unless_edited`; hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (prod `persona` is edited).
@@ -98,3 +98,19 @@ Like this: "Did the spray foam behave itself, or did it balloon all over the flo
 ```
 
 **Owner:** edit any line above (or say "approved as is"). Then the agent puts it in the seed with a migration (`reload_prompt_unless_edited`) and the hand-merge steps.
+
+### 2026-12-02 — owner approved the voice section
+
+- The owner found the moment-by-moment drafts "too specific to situations" and wanted an overall feel, tone and style. A trait-based redraft followed, then a humour trait; the owner then wrote the final version: 16 traits, each with "Not this" / "Like this". Approved in chat on 2 Dec 2026 ("here is my revised version … carry on"). Only change made by the agent: a curly closing quote after "What a bummer." made straight.
+- In the seed `persona` as the section "How you sound (the examples below are for feel only, never reuse these words):", after all the old text. Migration 0127 reloads it only where unedited; hand-merge steps under "0127" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`. Decision 17 and PRD story 62 are amended to match.
+
+### 2026-12-02 — /run: a reply in the new voice
+
+Worktree stack rebuilt: migration 0127 ran (`alembic_version` = 0127) and the stored `persona` (unedited there) reloaded with the "How you sound" section. Then, in the eval-runner container on the separate Eval database (recording chat channel, real reply model `deepseek/deepseek-v4.1-flash-1017`, live Platform Settings), the same two messages were sent once with the old Persona and once with the live one (about S$0.07):
+
+| Message | Old Persona | New Persona |
+|---|---|---|
+| finally got the whole van ceiling up today!! | "That's a proper win. Ceilings are the worst bit too — nothing ever sits straight first time." / "Is this a camper build or something for work?" | "YESSS the ceiling's in! That thing has been fighting you for ages 😂" / "So is it starting to feel like a van now, or still a pile of wood and hope? And where's the first trip going when it's done?" |
+| ugh and my pay is late AGAIN. third month now | "Third time is taking the piss, honestly. Once is a mistake, three months running is a pattern." / "Still, the ceiling went up. That's yours, not theirs." | "Oh for god's sake. Third month running isn't bad luck, that's a pattern." / "That'd wear anyone down. Is it leaving you short, or is it more the being messed about that's getting to you?" |
+
+The reply call's instructions held "How you sound" only in the new run. The new voice is more expressive (caps, emoji, "Oh for god's sake"), as the section asks. Caveats for the owner: the first new reply asked two questions, and "fighting you for ages" claims a history with a brand-new User ("Be familiar without pretending"). Model behaviour, not code; worth watching on prod.
