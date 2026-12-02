@@ -19,7 +19,10 @@ from companion.core.evals.cases import (
     EvalThoughtExperiment,
     EvalTry,
 )
-from companion.core.evals.made_up_memory import add_ended_conversation
+from companion.core.evals.made_up_memory import (
+    MADE_UP_NEED,
+    add_ended_conversation,
+)
 from companion.core.evals.ports import EvalCompanion, EvalSetupError
 from companion.core.models import (
     AgendaChanges,
@@ -58,7 +61,6 @@ THOUGHT_EXPERIMENTS_DAYS_AGO = 30
 THOUGHT_EXPERIMENT_GAP = timedelta(minutes=1)
 REPLY_GAP = timedelta(minutes=1)
 PACES_OF_REPLIES_AFTER_A_TRY = 2
-MADE_UP_NEED = "Just chatting"
 REACTIONS = {
     TryOutcome.USEFUL: ThreadReaction.ENGAGED,
     TryOutcome.VAGUE: None,

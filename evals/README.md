@@ -68,6 +68,15 @@ There are ten:
   Type it is for. Judge rules check the reply asks it well and never names
   the Pattern. The seeded cases use those Reply Plan checks only where Zeph
   must not ask; where it should, a Judge rule judges the result (below).
+  A Message can also check the **Learning Aim** the Reply Plan held (ADR-0037):
+  where it came from, how far it got (learning, learned, set aside, or no
+  aim), whether it changed in this reply and whether it was set aside as
+  brushed off. A case can give a **Conversation before a break**: one that
+  ended a few hours earlier, saved as already processed, whose last Reply
+  Plan held an aim still being learned, so the first reply may pick it back
+  up. A Curiosity can have a last day to ask. The 8 seeded cases with keys
+  starting `aim-` use these; they are drafted, not run, so run them by name:
+  `make eval EVALS=understanding CASES=aim-back-after-a-break`.
 - **Move Outcome**: each case gives a made-up User a finished Conversation:
   its messages and, for each of the User's messages, the Need, the lead and
   supporting Moves and the mood. They are saved as if they had happened, and

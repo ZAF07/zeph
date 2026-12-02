@@ -89,3 +89,7 @@ When a User steps away and comes back, Zeph picks up where it left off; a Check-
 - Completed: 2026-12-02
 - Commits: `cb98a9d5` "Zeph more intentional issue 03: the learning aim carries over a break and into Check-ins", `10b5d962` "Learning aim carry-over: only the last Reply Plan's aim carries; clearer names after review", `40712937` "Intentional issue 03 done: archive the issue with evidence"; merged to main in `715f803a` "Merge branch 'intentional-03-aim-carries-over': the learning aim carries over a break and into Check-ins (intentional issue 03)"
 - Checks on the final code: `uv run pytest` 2930 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
+
+## When you deploy (owner, added 2 Dec 2026)
+
+Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0127 together. Migration 0123 changes `check_in_prompt`. Prod's was the unedited seed on 2 Dec, so it reloads by itself. Nothing to do unless the log says "Kept the stored check_in_prompt". The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.

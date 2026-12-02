@@ -62,3 +62,7 @@ A Check-in keeps its link to the unfinished Learning Aim only when the model ans
 - Completed: 2026-12-02
 - Commits: `0e37e75f` "Zeph more intentional issue 07: the Check-in's answer shape shows "aim": true", `9ddf6b2b` "Intentional issue 07 done: archive the issue with evidence"; merged to main in `c6e06016` "Merge branch 'intentional-07-check-in-aim-shape': the Check-in's answer shape shows "aim": true (intentional issue 07)"
 - Checks on the final code: `uv run pytest` 2960 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
+
+## When you deploy (owner, added 2 Dec 2026)
+
+Prod was on migration 0120 on 2 Dec 2026, so the next deploy runs 0121 to 0127 together. Migration 0125 changes `check_in_prompt` again, after 0123 reloads it. Nothing to do unless the log says "Kept the stored check_in_prompt". The full list, with the two pastes you must do (Reply Plan prompt and Persona), is in issue 06's "When you deploy" section (`.scratch/zeph-more-intentional/issues/archive/06-voice-examples-and-learning-aim-eval-cases.md`) and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
