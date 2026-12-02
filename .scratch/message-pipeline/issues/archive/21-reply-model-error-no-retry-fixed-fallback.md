@@ -88,6 +88,35 @@ Decision changed from the issue: the fallback list uses a new `SettingKind.TEXT_
 - **Matches the AdminCheckInKinds fold by eye at 1280 and 390.** Screenshots of `/admin/settings` next to `AdminCheckInKinds--all-folded.html` (1280) and `M-AdminCheckInKinds.html` (390): same card, chevron, title and summary lines, toolbar with count, Expand all and Collapse all. New words for the owner to check: the "11 groups" count and the summary line (the group's field labels).
 - **Checked in the running app as an Admin**: the two Dashboard points above.
 
+## Deploy notes
+
+**Nothing to run by hand.** Migration 0127 runs on its own when the backend starts (`companion.prestart` migrates, then loads the seed). It turns `reply_failed_message` into `reply_failed_messages`:
+
+- Stored text still the old seed text (expected on prod: the old text was never on the Dashboard, so no one could edit it): it is removed and the seeded list of 4 texts loads.
+- Stored text different: it is kept as a one-item list, and the log says "Kept the stored reply_failed_message".
+
+`model_retry_count` is new, so the seed loads it as 2.
+
+**After the deploy, check (read only):**
+
+1. The log line, which should be empty:
+
+   ```
+   ssh zeph-deploy 'cd ~/zeph && docker compose logs backend 2>&1 | grep "Kept the stored reply_failed_message"'
+   ```
+
+   If a line shows, the old text had been changed on prod and is now the only text in the list. Add the other texts by hand: Dashboard → Admin → Platform settings → Wording → "“Couldn’t reply” texts", one per line (the seeded ones are in `src/companion/seed/platform_settings.yaml`).
+
+2. The stored values:
+
+   ```
+   ssh zeph-deploy 'cd ~/zeph && docker compose exec -T postgres sh -c "psql -U \$POSTGRES_USER -d \$POSTGRES_DB -c \"select key, value from platform_settings where key in ('\''reply_failed_message'\'', '\''reply_failed_messages'\'', '\''model_retry_count'\'')\""'
+   ```
+
+   Expected: `reply_failed_messages` with 4 texts, `model_retry_count` = 2, and no `reply_failed_message` row.
+
+3. On the Dashboard, Platform settings shows "Model retries" (Conversations) and "“Couldn’t reply” texts" (Wording).
+
 ## Completion
 
 - Completed: 2026-12-02
