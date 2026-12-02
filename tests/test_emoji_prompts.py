@@ -10,7 +10,7 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0127 = Path(__file__).parent / "seed_prompts_before_0127"
+SEED_PROMPTS_BEFORE_0129 = Path(__file__).parent / "seed_prompts_before_0129"
 RELOADED_PROMPTS = ("response_prompt", "understanding_prompt")
 
 
@@ -38,10 +38,10 @@ def test_the_understanding_prompt_reads_emojis_as_feeling(
 def test_the_migration_reloads_the_prompt_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any], key: str
 ) -> None:
-    downgrade_to(database_url, "0126")
+    downgrade_to(database_url, "0128")
     try:
         store_prompts(
-            engine, {key: (SEED_PROMPTS_BEFORE_0127 / f"{key}.txt").read_text()}
+            engine, {key: (SEED_PROMPTS_BEFORE_0129 / f"{key}.txt").read_text()}
         )
     finally:
         migrate(database_url)
@@ -54,7 +54,7 @@ def test_the_migration_reloads_the_prompt_where_unedited(
 def test_the_migration_keeps_a_prompt_an_admin_edited(
     engine: Engine, database_url: str, key: str
 ) -> None:
-    downgrade_to(database_url, "0126")
+    downgrade_to(database_url, "0128")
     try:
         store_prompts(engine, {key: "Our own prompt."})
     finally:

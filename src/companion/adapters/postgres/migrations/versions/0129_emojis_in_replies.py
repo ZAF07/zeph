@@ -5,8 +5,8 @@ in heavy moments, copying the User's habits) and `understanding_prompt` reads
 the User's emojis and sticker emojis as feeling (emojis issue 01). Both reload
 only where no Admin edited them (ADR-0029).
 
-Revision ID: 0127
-Revises: 0126
+Revision ID: 0129
+Revises: 0128
 Create Date: 2026-12-02
 """
 
@@ -16,8 +16,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0127"
-down_revision: str | None = "0126"
+revision: str = "0129"
+down_revision: str | None = "0128"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
