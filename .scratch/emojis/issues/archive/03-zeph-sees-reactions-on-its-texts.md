@@ -86,4 +86,4 @@ Model Call Log, positions 6–10: safeguard t, understanding t, reply_plan t, re
 ## Completion
 
 - Completed: 2026-12-02
-- Commit: <to be filled in after merge>
+- Commit: b42d2857 (merge of branch `emojis-03-reactions`: d009af52 build, 45339198 code review fixes, 55266d0e evidence and archive, 31d9daa7 CONTEXT.md)
