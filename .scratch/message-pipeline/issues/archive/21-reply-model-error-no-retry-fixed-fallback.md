@@ -91,4 +91,4 @@ Decision changed from the issue: the fallback list uses a new `SettingKind.TEXT_
 ## Completion
 
 - Completed: 2026-12-02
-- Commit: to be filled in after the merge
+- Commit: 0deb3a2f (merge "Merge branch 'messages-21-reply-retry': failed model calls are retried and the fallback reply is picked from an editable list (message-pipeline issue 21)"; feature commits b70a9b3c, bc07bbca, 45a9fc8a, 87731dac)
