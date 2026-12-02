@@ -29,8 +29,24 @@ unknown_telegram_user_reply: >-
   connect your Telegram account there first — it only takes a minute:
   {dashboard_url}
 
-reply_failed_message: >-
-  Sorry, my thoughts got tangled for a second there. Could you send that again?
+# Sent when a reply can't be written, even after the model call is tried
+# again. One is picked at random each time.
+reply_failed_messages:
+  - >-
+    Sorry, my thoughts got tangled for a second there. Could you send that
+    again?
+  - >-
+    Oops, I lost my train of thought just then. Mind sending that one more
+    time?
+  - >-
+    Hmm, that didn't come through properly on my side. Could you say it again?
+  - >-
+    Sorry, my head went blank for a moment. Can you send that again for me?
+
+# How many more times a failed model call is tried, waiting 1 second, then
+# 2, before Zeph gives up. Only timeouts, connection errors, 429 and 5xx
+# answers are tried again.
+model_retry_count: 2
 
 # Sent when someone sends a voice note, video, GIF or anything else that isn't
 # text, a sticker or a photo. One with a caption gets its caption answered.

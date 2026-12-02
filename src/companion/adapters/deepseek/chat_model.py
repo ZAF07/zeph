@@ -74,7 +74,9 @@ def to_direct_name(model: str) -> str:
     return direct_name
 
 
-def build_client(api_key: str, model: str, thinking: bool) -> ChatDeepSeek:
+def build_client(
+    api_key: str, model: str, thinking: bool, retry_count: int = 2
+) -> ChatDeepSeek:
     """Set up a DeepSeek client for one call, with thinking on or off.
 
     An OpenRouter DeepSeek name is sent as its direct DeepSeek name. The old
@@ -86,6 +88,9 @@ def build_client(api_key: str, model: str, thinking: bool) -> ChatDeepSeek:
         api_key: The DeepSeek API key.
         model: The model to use, e.g. "deepseek/deepseek-v4.1-flash-1017".
         thinking: Whether the model should think before it answers.
+        retry_count: How many more times the client tries a request that
+            fails with a timeout, a connection error, a 429 or a 5xx; 2 by
+            default, as LangChain does.
 
     Returns:
         The client.
@@ -106,6 +111,7 @@ def build_client(api_key: str, model: str, thinking: bool) -> ChatDeepSeek:
         model_name=direct_model,
         api_key=SecretStr(api_key),
         timeout=60,
+        max_retries=retry_count,
         extra_body={"thinking": {"type": "enabled" if thinking else "disabled"}},
     )
 
@@ -267,6 +273,7 @@ class DeepSeekChatModel:
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Generate the next reply, calling tools first if the model wants to.
 
@@ -282,11 +289,13 @@ class DeepSeekChatModel:
             tools: The tools the model may call; none by default.
             message_instructions: The instructions made for this one call,
                 read after `instructions`; "" by default.
+            retry_count: How many more times a failed request is tried; none
+                by default.
 
         Returns:
             The reply text and the tokens it took.
         """
-        client = build_client(self._api_key, model, thinking)
+        client = build_client(self._api_key, model, thinking, retry_count)
         messages = to_langchain_messages(
             join_instructions(instructions, message_instructions), history
         )

@@ -16,6 +16,7 @@ from companion.core.models import (
     ModelStep,
     WebSearchResult,
 )
+from companion.core.platform_settings import MODEL_RETRY_COUNT
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from tests.fakes import (
     FakeAuthVerifier,
@@ -590,6 +591,33 @@ def test_the_log_keeps_the_two_instructions_as_the_one_text_the_model_reads(
     [call] = log.open_trace(snapshot.trace.id).calls
     assert call.content is not None
     assert call.content.instructions == "Be kind.\n\nThey just asked about work."
+
+
+def test_each_call_may_be_retried_as_often_as_the_platform_setting_says(
+    engine: Engine, clock: FakeClock
+) -> None:
+    repositories = build_postgres_repositories(engine)
+    log = ModelCallLog(
+        repositories, clock, content_for_everyone=True, developer_logs=False
+    )
+    scripted = ScriptedChatModel()
+    scripted.script("hey")
+    chat_model = UsageRecordingChatModel(
+        scripted, FakePhotoViewer(), UsageLimiter(repositories, clock), log, clock
+    )
+    snapshot = snapshot_for(add_user(repositories))
+
+    chat_model.generate(
+        snapshot=snapshot,
+        step=ModelStep.REPLY,
+        model="deepseek-flash",
+        thinking=False,
+        instructions="Be kind.",
+        history=[ChatLine(ChatRole.USER, "hi")],
+    )
+
+    [scripted_call] = scripted.calls
+    assert scripted_call.retry_count == snapshot.settings.get(MODEL_RETRY_COUNT) == 2
 
 
 def test_an_eval_run_keeps_full_content_for_every_user(

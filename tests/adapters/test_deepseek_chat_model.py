@@ -44,7 +44,7 @@ def test_the_two_instructions_are_sent_joined_with_the_fixed_part_first(
     chat = ScriptedLangChainModel(AIMessage("hey!"))
     monkeypatch.setattr(
         "companion.adapters.deepseek.chat_model.build_client",
-        lambda api_key, model, thinking: chat,
+        lambda api_key, model, thinking, retry_count: chat,
     )
 
     DeepSeekChatModel("key").generate(
@@ -236,6 +236,10 @@ def test_the_models_reasoning_is_kept_when_it_gives_one() -> None:
         "They asked about Seneca."
     )
     assert to_model_answer("hi", [AIMessage("hi")]).reasoning is None
+
+
+def test_the_client_retries_as_often_as_asked() -> None:
+    assert build_client("key", "deepseek-flash", False, retry_count=4).max_retries == 4
 
 
 def thinking_sent(model: str, thinking: bool) -> tuple[str, object]:

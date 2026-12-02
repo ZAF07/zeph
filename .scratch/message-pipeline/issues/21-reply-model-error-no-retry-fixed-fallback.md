@@ -1,6 +1,6 @@
 # 21 — A model error in the reply path sends one fixed fallback text, with no retry
 
-Status: ready-for-agent
+Status: in-progress
 Blocked by: none
 
 ## Symptom
@@ -54,3 +54,17 @@ The Platform Settings page has no reference file of its own; it is built from th
 - [ ] Each Platform Settings group opens and closes like the Prompts and models cards
 - [ ] Matches the AdminCheckInKinds fold by eye at 1280 and 390
 - [ ] Checked in the running app (`/run-dashboard`) as an Admin
+
+## Comments
+
+**2 Dec 2026, implementation (branch `messages-21-reply-retry`).**
+
+What was built:
+
+- `ChatModel.generate` takes `retry_count` (default 0). `UsageRecordingChatModel` passes `model_retry_count` from the User's snapshot, so every model step that goes through it retries (reply path and Conversation-end steps).
+- OpenRouter adapter: `send_with_retries` wraps each request (each tool round too, not the whole loop). Retries timeouts, connection errors, 429, 5xx; waits 1 s, 2 s, 4 s… (`sleep` is injected for tests). Logs a warning per retry. DeepSeek adapter passes the count as `max_retries` to `ChatDeepSeek`.
+- New settings: `model_retry_count` (whole number 0–5, default 2, "Model retries" in Conversations) and `reply_failed_messages` (list of 4 seeded texts, "“Couldn’t reply” texts" in Wording). `reply_failed_message()` in `incoming_messages.py` picks one at random.
+- Migration 0126: `reload_prompt_unless_edited` on the old `reply_failed_message`; if it was the seed text it is removed and the seeded list loads; if not, it is kept as a one-item list. The old key is removed either way. Downgrade keeps the list's first text.
+- Platform Settings page: every group (Conversations … Data, Web search, Wording) is a `FoldingCard` inside a `CardList`, the same parts as Prompts and models. First group open, Expand all / Collapse all, "Unsaved changes" tag on a folded group. Summary line = the group's field labels.
+
+Decision changed from the issue: the fallback list uses a new `SettingKind.TEXT_LINES` (one text per line, case kept), not `TEXT_LIST`. `TEXT_LIST` is checked as comma-separated, lower-cased words, which would break sentences with commas and capitals. Read with `read_text_list` as planned.

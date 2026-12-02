@@ -170,6 +170,11 @@ const settings: AdminSettings = {
   curiosity_back_off_days: seeded(3),
   knowledge_closeness_percent: seeded(60),
   photo_retry_count: seeded(2),
+  model_retry_count: seeded(2),
+  reply_failed_messages: seeded([
+    "Sorry, my thoughts got tangled.",
+    "Oops, could you send that again?",
+  ]),
   photo_album_max_photos: seeded(5),
   personal_stickers_limit: seeded(30),
   sticker_adding_quiet_gap_minutes: seeded(5),
@@ -179,6 +184,10 @@ const settings: AdminSettings = {
   memory_off_chat_line: seeded("Nothing is deleted."),
   data_deleted_reply: seeded("Done, all deleted."),
 };
+
+async function expandAllGroups(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(await screen.findByRole("button", { name: "Expand all" }));
+}
 
 describe("PlatformSettingsForm", () => {
   beforeEach(() => {
@@ -304,6 +313,7 @@ describe("PlatformSettingsForm", () => {
   it("shows and saves the daily message limit and limit-reached reply", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
     const limit = await screen.findByLabelText("Daily message limit");
     expect(limit).toHaveValue(200);
     expect(
@@ -356,6 +366,7 @@ describe("PlatformSettingsForm", () => {
   it("shows and saves the Life Thread number, texts, closeness bar and wait", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
     const most = await screen.findByLabelText("Most Life Threads in mind");
     const texts = screen.getByLabelText("Texts searched for Life Threads");
     const bar = screen.getByLabelText("Life Thread closeness bar");
@@ -394,6 +405,7 @@ describe("PlatformSettingsForm", () => {
   it("shows and saves the Pattern closeness bar, with its hint", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
     const bar = await screen.findByLabelText("Pattern closeness bar");
     expect(bar).toHaveValue(52);
     expect(
@@ -466,6 +478,7 @@ describe("PlatformSettingsForm", () => {
   it("shows and saves the Curiosities per reply and holding one back, with hints", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
     const perReply = await screen.findByLabelText("Most Curiosities per reply");
     const held = screen.getByRole("switch", {
       name: "Hold a Curiosity when the reply asks why",
@@ -817,6 +830,7 @@ describe("PlatformSettingsForm", () => {
   it("shows and saves the ready bars and the ruled-out topics under Patterns", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
     const points = await screen.findByLabelText("Score to be ready");
     const topics = screen.getByLabelText(/Ruled-out topics/);
     const patterns = screen.getByRole("region", { name: "Patterns" });
@@ -1037,6 +1051,101 @@ describe("PlatformSettingsForm", () => {
     expect(screen.getByLabelText(/“Memory off” line in chat/)).toHaveValue(
       "Nothing is deleted. Extra.",
     );
+  });
+
+  it("folds each setting group, the first open, like the card list", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const conversations = await screen.findByRole("button", {
+      name: /^Conversations/,
+    });
+    const memory = screen.getByRole("button", { name: /^Memory/ });
+
+    expect(conversations).toHaveAttribute("aria-expanded", "true");
+    expect(memory).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByLabelText("Conversation quiet gap")).toBeVisible();
+    expect(screen.getByText("groups", { exact: false })).toHaveTextContent(
+      "11 groups",
+    );
+
+    await user.click(memory);
+    expect(memory).toHaveAttribute("aria-expanded", "true");
+    await user.click(conversations);
+    expect(conversations).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByLabelText("Conversation quiet gap")).not.toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Collapse all" }));
+    expect(memory).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("marks a folded group that has unsaved changes", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const gap = await screen.findByLabelText("Conversation quiet gap");
+    const conversations = screen.getByRole("region", { name: "Conversations" });
+
+    await user.clear(gap);
+    await user.type(gap, "45");
+    await user.click(screen.getByRole("button", { name: /^Conversations/ }));
+
+    expect(conversations).toHaveTextContent("Unsaved changes");
+    expect(
+      screen.getByRole("region", { name: "Memory" }),
+    ).not.toHaveTextContent("Unsaved changes");
+  });
+
+  it("shows and saves the model retries in Conversations", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const retries = await screen.findByLabelText("Model retries");
+    expect(retries).toHaveValue(2);
+    expect(
+      screen.getByRole("region", { name: "Conversations" }),
+    ).toContainElement(retries);
+
+    await user.clear(retries);
+    await user.type(retries, "3");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      model_retry_count: 3,
+    });
+  });
+
+  it("shows the couldn't-reply texts one per line and saves them as a list", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const texts = screen.getByLabelText(/“Couldn’t reply” texts/);
+    expect(screen.getByRole("region", { name: "Wording" })).toContainElement(
+      texts,
+    );
+    expect(texts).toHaveValue(
+      "Sorry, my thoughts got tangled.\nOops, could you send that again?",
+    );
+
+    await user.type(texts, "{Enter}{Enter}  Hmm, say that again?  ");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      reply_failed_messages: [
+        "Sorry, my thoughts got tangled.",
+        "Oops, could you send that again?",
+        "Hmm, say that again?",
+      ],
+    });
+  });
+
+  it("won't save an empty couldn't-reply list", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+
+    await user.clear(screen.getByLabelText(/“Couldn’t reply” texts/));
+
+    expect(
+      screen.getByRole("button", { name: "Save settings" }),
+    ).toBeDisabled();
   });
 
   it("offers Try again when settings cannot be loaded", async () => {

@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 
+import { CardCount } from "@/components/CardCount";
+import { CardList } from "@/components/CardList";
 import { EditorLabel } from "@/components/EditorLabel";
 import { FieldNumber } from "@/components/FieldNumber";
 import { FieldRow } from "@/components/FieldRow";
 import { FieldRows } from "@/components/FieldRows";
+import { FoldingCard } from "@/components/FoldingCard";
 import { FormEditor } from "@/components/FormEditor";
-import { FormSectionHeading } from "@/components/FormSectionHeading";
 import { LoadFailed } from "@/components/LoadFailed";
 import { LoadingPanel } from "@/components/LoadingPanel";
 import { SaveBar } from "@/components/SaveBar";
@@ -72,6 +74,15 @@ const ruledOutTopicsField: TextField = {
 /** The settings kept as a list of words and edited as comma-separated text. */
 const wordListKeys = [trailingWordsField.key, ruledOutTopicsField.key];
 
+/** The texts sent when a reply can't be written, edited one per line. */
+const replyFailedMessagesField: TextField = {
+  key: "reply_failed_messages",
+  label: "“Couldn’t reply” texts",
+};
+
+/** The settings kept as a list of texts and edited one text per line. */
+const lineListKeys = [replyFailedMessagesField.key];
+
 /** The number and on/off settings on this page, grouped by section, with any editors below them. */
 const fieldSections: {
   heading: string;
@@ -131,6 +142,11 @@ const fieldSections: {
         key: "recent_messages_cap",
         label: "Recent messages cap",
         unit: "msgs",
+      },
+      {
+        key: "model_retry_count",
+        label: "Model retries",
+        unit: "tries",
       },
     ],
   },
@@ -611,6 +627,26 @@ const allKeys = [
   ...switchKeys,
   ...textFields.map((field) => field.key),
   ...wordListKeys,
+  ...lineListKeys,
+];
+
+/** Every setting group on this page, each one folding card, in order. */
+const settingGroups: {
+  heading: string;
+  fields: (NumberField | SwitchField)[];
+  editors: TextField[];
+}[] = [
+  ...fieldSections.map((section) => ({
+    heading: section.heading,
+    fields: section.fields,
+    editors: section.editors ?? [],
+  })),
+  { heading: "Web search", fields: [webSearchLimitField], editors: [] },
+  {
+    heading: "Wording",
+    fields: [],
+    editors: [...textFields, replyFailedMessagesField],
+  },
 ];
 
 const wholeNumber = /^-?\d+$/;
@@ -637,7 +673,7 @@ function settingKeyFor(key: string): string {
 function savedText(settings: AdminSettings, key: string): string {
   const value = settings[key]?.value;
   if (Array.isArray(value)) {
-    return value.join(", ");
+    return value.join(lineListKeys.includes(key) ? "\n" : ", ");
   }
   if (typeof value === "boolean") {
     return String(value);
@@ -677,6 +713,9 @@ function settingValue(key: string, value: string): SettingValue {
   if (wordListKeys.includes(key)) {
     return wordList(value);
   }
+  if (lineListKeys.includes(key)) {
+    return lineList(value);
+  }
   if (switchKeys.includes(key)) {
     return value === "true";
   }
@@ -697,9 +736,24 @@ function wordList(value: string): string[] {
 }
 
 /**
+ * Splits text into one item per line, leaving out blank lines.
+ *
+ * @param value - The typed text, one item per line.
+ * @returns The lines, trimmed.
+ */
+function lineList(value: string): string[] {
+  return value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "");
+}
+
+/**
  * The admin Platform settings page's form: timings, Check-in gaps, message
  * retention, web search and shared wording, in the form template's field
- * rows and editors, saved together with one save bar.
+ * rows and editors, saved together with one save bar. Each setting group is
+ * a folding card, as on the card-list template; the first starts open, and
+ * a group with unsaved edits says so while folded.
  *
  * @returns The form, or a loading block or error with Try again.
  */
@@ -728,7 +782,8 @@ export function PlatformSettingsForm() {
   const isValid =
     numberKeys.every((key) => wholeNumber.test(values[key] ?? "")) &&
     textFields.every((field) => (values[field.key] ?? "").trim() !== "") &&
-    wordListKeys.every((key) => wordList(values[key] ?? "").length > 0);
+    wordListKeys.every((key) => wordList(values[key] ?? "").length > 0) &&
+    lineListKeys.every((key) => lineList(values[key] ?? "").length > 0);
   const isDirty = changedKeys.length > 0;
 
   function hintFor(key: string, loadedSettings: AdminSettings): string {
@@ -799,33 +854,42 @@ export function PlatformSettingsForm() {
     );
   }
 
-  function fieldSection(
-    heading: string,
-    fields: (NumberField | SwitchField)[],
+  function groupCard(
+    group: (typeof settingGroups)[number],
     loadedSettings: AdminSettings,
-    editors: TextField[] = [],
+    isOpen: boolean,
+    onToggle: () => void,
   ) {
+    const groupKeys = [...group.fields, ...group.editors].map(
+      (field) => field.key,
+    );
     return (
-      <section
-        key={heading}
-        aria-label={heading}
-        className="flex flex-col gap-3"
+      <FoldingCard
+        key={group.heading}
+        title={group.heading}
+        summary={[...group.fields, ...group.editors]
+          .map((field) => field.label)
+          .join(", ")}
+        isDirty={groupKeys.some((key) => changedKeys.includes(key))}
+        isOpen={isOpen}
+        onToggle={onToggle}
       >
-        <FormSectionHeading title={heading} />
-        <FieldRows
-          footnote={lastSavedNote(
-            loadedSettings,
-            fields.map((field) => settingKeyFor(field.key)),
-          )}
-        >
-          {fields.map((field) =>
-            isSwitchField(field)
-              ? switchRow(field, loadedSettings)
-              : numberRow(field, loadedSettings),
-          )}
-        </FieldRows>
-        {editors.map((field) => textEditor(field, loadedSettings))}
-      </section>
+        {group.fields.length > 0 ? (
+          <FieldRows
+            footnote={lastSavedNote(
+              loadedSettings,
+              group.fields.map((field) => settingKeyFor(field.key)),
+            )}
+          >
+            {group.fields.map((field) =>
+              isSwitchField(field)
+                ? switchRow(field, loadedSettings)
+                : numberRow(field, loadedSettings),
+            )}
+          </FieldRows>
+        ) : null}
+        {group.editors.map((field) => textEditor(field, loadedSettings))}
+      </FoldingCard>
     );
   }
 
@@ -853,20 +917,18 @@ export function PlatformSettingsForm() {
 
   return (
     <>
-      {fieldSections.map((section) =>
-        fieldSection(
-          section.heading,
-          section.fields,
-          settings,
-          section.editors,
-        ),
-      )}
-      {fieldSection("Web search", [webSearchLimitField], settings)}
-
-      <section aria-label="Wording" className="flex flex-col gap-3">
-        <FormSectionHeading title="Wording" />
-        {textFields.map((field) => textEditor(field, settings))}
-      </section>
+      <CardList
+        items={settingGroups.map((group) => ({ id: group.heading, group }))}
+        count={
+          <CardCount
+            count={settingGroups.length}
+            words={settingGroups.length === 1 ? "group" : "groups"}
+          />
+        }
+        renderCard={({ group }, _index, folding) =>
+          groupCard(group, settings, folding.isOpen, folding.onToggle)
+        }
+      />
 
       <SaveBar
         placement="alone"
