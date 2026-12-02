@@ -28,6 +28,7 @@ from companion.core.life_threads import (
     read_text,
 )
 from companion.core.memory_retrieval import format_moment
+from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     AGENDA_AIMS,
     AIMS_WRITTEN_BY_CODE,
@@ -38,6 +39,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityKeepingShape,
     CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
@@ -1611,6 +1613,34 @@ def apply_learning_aims(
     )
 
 
+def describe_curiosity_keeping_shape(
+    changes: CuriosityChanges, context: CuriosityKeepingContext
+) -> CuriosityKeepingShape:
+    """Count what a Conversation end's Curiosity keeping did with the aims.
+
+    Args:
+        changes: The changes to be saved.
+        context: The Learning Aims Zeph held in the Conversation.
+
+    Returns:
+        How many new Curiosities were written from Learning Aims, and how
+        many aims not learned were skipped because the User brushed them
+        off.
+    """
+    return CuriosityKeepingShape(
+        written_from_aims=sum(
+            1
+            for curiosity in changes.added
+            if curiosity.aim == CuriosityAim.LEARNING_AIM
+        ),
+        skipped_as_brushed_off=sum(
+            1
+            for held in context.aims.values()
+            if held.brushed_off and held.aim.status != LearningAimStatus.LEARNED
+        ),
+    )
+
+
 def close_oldest_over_limit(
     changes: CuriosityChanges, waiting: Sequence[Curiosity], limit: int
 ) -> CuriosityChanges:
@@ -1861,6 +1891,7 @@ class CuriosityKeeper:
         embedder: Embedder,
         clock: Clock,
         pattern_catalog: PatternCatalogService,
+        model_call_log: ModelCallLog,
     ) -> None:
         """Set up the keeper.
 
@@ -1872,12 +1903,15 @@ class CuriosityKeeper:
             clock: Tells the current time.
             pattern_catalog: Reads the Pattern Types in the catalog now, which
                 a Pattern guess may name.
+            model_call_log: Records what the keeping did with the Learning
+                Aims, as counts, on its call.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._embedder = embedder
         self._clock = clock
         self._pattern_catalog = pattern_catalog
+        self._model_call_log = model_call_log
 
     def keep_from(
         self,
@@ -1892,7 +1926,9 @@ class CuriosityKeeper:
         recently, the next Move the Companion had in mind but never made and
         the Pattern Catalog with IDs, and the Learning Aims Zeph held in it.
         An unreadable answer is asked again once; if it is still unreadable
-        only what code writes from the Learning Aims changes.
+        only what code writes from the Learning Aims changes. How many
+        Curiosities came from the aims, and how many aims were skipped as
+        brushed off, are recorded on the keeping call.
 
         Args:
             snapshot: The User whose Conversation it was; User Memory and
@@ -1987,12 +2023,14 @@ class CuriosityKeeper:
                 "learning aims"
             )
             entries = []
-        store.save_changes(
-            close_oldest_over_limit(
-                plan_curiosity_changes(entries, context),
-                waiting,
-                snapshot.settings.get(CURIOSITIES_WAITING_LIMIT),
-            )
+        changes = close_oldest_over_limit(
+            plan_curiosity_changes(entries, context),
+            waiting,
+            snapshot.settings.get(CURIOSITIES_WAITING_LIMIT),
+        )
+        store.save_changes(changes)
+        self._model_call_log.record_curiosity_keeping_shape(
+            snapshot, describe_curiosity_keeping_shape(changes, context)
         )
 
     def _ask(self, snapshot: UserSnapshot, description: str) -> list[Any] | None:

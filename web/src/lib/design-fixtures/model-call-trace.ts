@@ -54,6 +54,7 @@ function drawnCall(
     understanding_shape: null,
     check_in_shape: null,
     tagging_shape: null,
+    curiosity_keeping_shape: null,
     reply_plan_shape: null,
     ...call,
   };
@@ -125,6 +126,14 @@ const calls: ModelCall[] = [
       check_in_kind: null,
       pattern_used: true,
       pattern_offered: false,
+      learning_aim: {
+        source: "curiosity",
+        status: "learning",
+        changed: false,
+        brushed_off: false,
+        learned: 1,
+        missing: 2,
+      },
     },
   }),
   drawnCall({

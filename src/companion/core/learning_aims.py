@@ -16,6 +16,7 @@ from companion.core.held_learning_aims import BRUSHED_OFF, describe_progress
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
     LearningAim,
+    LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
     ReplyPlan,
@@ -157,6 +158,27 @@ def format_learning_aim(aim: LearningAim) -> str:
             progress,
         )
         if part
+    )
+
+
+def describe_learning_aim_shape(aim: LearningAim) -> LearningAimShape:
+    """Describe a Learning Aim's shape for the Model Call Log.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        Where it came from, its status, whether it changed in this reply and
+        whether because it was brushed off, and how many things were learned
+        and are still missing; never any words.
+    """
+    return LearningAimShape(
+        source=aim.source,
+        status=aim.status,
+        changed=bool(aim.changed_because),
+        brushed_off=aim.changed_because == BRUSHED_OFF,
+        learned=len(aim.learned_so_far),
+        missing=len(aim.still_missing),
     )
 
 

@@ -117,6 +117,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityKeepingShape,
     CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
@@ -154,6 +155,7 @@ from companion.core.models import (
     KnowledgeStatus,
     KnowledgeUpload,
     LearningAim,
+    LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
     LibrarySticker,
@@ -7918,7 +7920,8 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
     A shape saved before Reply Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities or Agenda aims were recorded has none recorded.
+    Curiosities, Agenda aims or Learning Aims were recorded has none
+    recorded.
 
     Args:
         values: The stored JSON.
@@ -7952,6 +7955,30 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
             if values.get("agenda_aims") is not None
             else None
         ),
+        learning_aim=(
+            _to_learning_aim_shape(values["learning_aim"])
+            if values.get("learning_aim")
+            else None
+        ),
+    )
+
+
+def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
+    """Read the stored shape of a Reply Plan's Learning Aim.
+
+    Args:
+        values: The stored JSON.
+
+    Returns:
+        The shape.
+    """
+    return LearningAimShape(
+        source=LearningAimSource(values["source"]),
+        status=LearningAimStatus(values["status"]),
+        changed=values["changed"],
+        brushed_off=values["brushed_off"],
+        learned=values["learned"],
+        missing=values["missing"],
     )
 
 
@@ -8005,6 +8032,11 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             _to_reply_plan_shape(row.reply_plan_shape) if row.reply_plan_shape else None
         ),
         tagging_shape=TaggingShape(**row.tagging_shape) if row.tagging_shape else None,
+        curiosity_keeping_shape=(
+            CuriosityKeepingShape(**row.curiosity_keeping_shape)
+            if row.curiosity_keeping_shape
+            else None
+        ),
     )
 
 
@@ -8055,6 +8087,11 @@ class PostgresModelCallRepository:
                     ),
                     tagging_shape=(
                         asdict(call.tagging_shape) if call.tagging_shape else None
+                    ),
+                    curiosity_keeping_shape=(
+                        asdict(call.curiosity_keeping_shape)
+                        if call.curiosity_keeping_shape
+                        else None
                     ),
                 )
             )
@@ -8155,6 +8192,33 @@ class PostgresModelCallRepository:
                 update(model_calls)
                 .where(model_calls.c.id == newest_tagging_call)
                 .values(tagging_shape=asdict(shape))
+            )
+
+    def set_curiosity_keeping_shape(
+        self, trace_id: UUID, shape: CuriosityKeepingShape
+    ) -> None:
+        """Save a Curiosity keeping call's shape on a trace's newest such call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: How many Curiosities were written from Learning Aims and
+                how many aims were skipped as brushed off.
+        """
+        newest_keeping_call = (
+            select(model_calls.c.id)
+            .where(
+                model_calls.c.trace_id == trace_id,
+                model_calls.c.step == ModelStep.CURIOSITIES.value,
+            )
+            .order_by(model_calls.c.position.desc())
+            .limit(1)
+            .scalar_subquery()
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                update(model_calls)
+                .where(model_calls.c.id == newest_keeping_call)
+                .values(curiosity_keeping_shape=asdict(shape))
             )
 
     def list_traces(
