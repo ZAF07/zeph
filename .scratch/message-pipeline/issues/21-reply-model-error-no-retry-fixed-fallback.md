@@ -68,3 +68,10 @@ What was built:
 - Platform Settings page: every group (Conversations … Data, Web search, Wording) is a `FoldingCard` inside a `CardList`, the same parts as Prompts and models. First group open, Expand all / Collapse all, "Unsaved changes" tag on a folded group. Summary line = the group's field labels.
 
 Decision changed from the issue: the fallback list uses a new `SettingKind.TEXT_LINES` (one text per line, case kept), not `TEXT_LIST`. `TEXT_LIST` is checked as comma-separated, lower-cased words, which would break sentences with commas and capitals. Read with `read_text_list` as planned.
+
+**2 Dec 2026, code review (standards + spec).** Fixed: added `tests/test_reply_retries.py`, the real OpenRouter adapter on a fake always-503 server inside the app, showing 3 tries and then a fallback from the list. Kept as is, with reasons:
+
+- The fold uses card-list parts on a form-template page: asked for in this issue. New words it brings: the toolbar count ("11 groups") and the summary line (the group's field labels). Owner to check by eye.
+- Migration 0126 deletes the old key after copying it: it is a rename, and an edit is always carried over. Downgrade keeps only the first text (a downgrade can't hold a list in the old one-text key). When the stored text was edited, the helper's log line says "merge the new seed text by hand", which is true: the 3 new texts were not added.
+- DeepSeek path: `max_retries` follows the OpenAI SDK's rules (also retries 408/409, its own short waits), not exactly 1 s then 2 s. It is only the backup adapter.
+- Retry covers Conversation-end steps too (they use the same wrapper). Worst case a step waits about 3 × 60 s timeouts + 3 s before giving up.
