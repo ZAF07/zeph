@@ -1,10 +1,13 @@
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
+from companion.core.models import ConversationMessage, MessageDirection, MessageKind
+from companion.core.observations import users_own_texts
 from companion.core.reactions import reaction_line
 from tests.conftest import CompanionTestClient
 from tests.fakes import (
@@ -65,22 +68,21 @@ def react(client: TestClient, update: dict[str, Any]) -> None:
 
 
 @pytest.mark.parametrize(
-    ("emojis", "has_other_reaction", "line"),
+    ("emojis", "line"),
     [
-        (("😢",), False, '[reacted 😢 to your text "hey"]'),
-        (("❤", "😂"), False, '[reacted ❤😂 to your text "hey"]'),
-        ((), True, '[reacted to your text "hey"]'),
-        (("👍",), True, '[reacted 👍 to your text "hey"]'),
+        (("😢",), '[reacted 😢 to your text "hey"]'),
+        (("❤", "😂"), '[reacted ❤😂 to your text "hey"]'),
+        ((), '[reacted to your text "hey"]'),
     ],
 )
 def test_a_reaction_line_names_the_emojis_and_the_text(
-    emojis: tuple[str, ...], has_other_reaction: bool, line: str
+    emojis: tuple[str, ...], line: str
 ) -> None:
-    assert reaction_line(emojis, has_other_reaction, "hey") == line
+    assert reaction_line(emojis, "hey") == line
 
 
 def test_a_reaction_line_cuts_a_long_text_short() -> None:
-    line = reaction_line(("😢",), False, "a" * 300)
+    line = reaction_line(("😢",), "a" * 300)
 
     assert line == f'[reacted 😢 to your text "{"a" * 100}…"]'
 
@@ -261,3 +263,29 @@ def test_the_next_reply_sees_the_reaction_with_the_users_text(
     assert without_times(chat_model.calls[-1].history[-1].text) == (
         f"[1] {SAVED_REACTION}\n[2] yeah it was"
     )
+
+
+def test_a_reaction_is_not_the_users_own_words(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    reply_id = chat_with_one_reply(client, auth_verifier, chat_channel, chat_model)
+    react(client, telegram_reaction_update(reply_id, [emoji_reaction("😢")]))
+    with engine.connect() as connection:
+        kind = connection.execute(
+            text("SELECT kind FROM conversation_messages ORDER BY position DESC")
+        ).first()
+    assert kind is not None and kind.kind == MessageKind.REACTION.value
+
+    reaction_row = ConversationMessage(
+        id=uuid4(),
+        conversation_id=uuid4(),
+        direction=MessageDirection.INCOMING,
+        kind=MessageKind.REACTION,
+        content=SAVED_REACTION,
+        sent_at=datetime(2026, 11, 11, 9, 0, tzinfo=UTC),
+    )
+    assert users_own_texts([reaction_row]) == []

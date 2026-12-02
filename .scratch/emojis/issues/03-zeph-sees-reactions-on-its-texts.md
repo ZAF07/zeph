@@ -49,6 +49,7 @@ When a User puts 😢 or ❤ on Zeph's text, that is a feeling Zeph never sees t
 - **Step 0 decision (owner, 2 Dec 2026):** the token in the main `.env` is the **prod** bot (`@Zeph_07_bot`, webhook `https://zeph-dev.duckdns.org/telegram/webhook`, `allowed_updates: ["message"]`), so a pre-check meant calling `setWebhook` on the live bot. The owner chose "skip; the deploy checks it": `prestart.py` registers `message_reaction` on the next deploy, and the private-chat check is done then (see "After deploy" below).
 - **No migration needed:** `conversation_messages.chat_message_id` already exists (0077, for User texts). Telegram numbers both sides of a private chat in one sequence, so Zeph's texts use the same column.
 - Built: `ChatChannel.send_text` returns the sent ID; `deliver_reply`, `deliver_at_once` and `deliver_notice` save it. `parse_reaction` (`adapters/telegram/webhook.py`) reads `message_reaction` into `ChannelReaction`. `ReactionKeeper` (`core/reactions.py`) runs on the sender's texts line, finds the outgoing row with that ID in the open Conversation and saves an incoming row via `add_message_if_open`; no typing, no wait, no reply.
+- Rows are `kind = 'reaction'` (new `MessageKind.REACTION`, no migration), so Observations never take the quoted Zeph text as the User's words (found in code review).
 - Custom emoji: saved as `[reacted to your text "<text>"]` (keeps the quoted text, which helps the reply).
 
 #### After deploy (step 0 check)

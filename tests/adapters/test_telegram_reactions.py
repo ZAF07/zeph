@@ -59,6 +59,13 @@ def test_a_reaction_with_no_user_is_not_read() -> None:
     assert parse_reaction(update) is None
 
 
+def test_a_reaction_with_no_message_id_is_not_read() -> None:
+    update = telegram_reaction_update(301, [emoji_reaction("😢")])
+    del update["message_reaction"]["message_id"]
+
+    assert parse_reaction(update) is None
+
+
 def test_a_message_update_is_not_a_reaction() -> None:
     assert parse_reaction(telegram_text_update("hi")) is None
 

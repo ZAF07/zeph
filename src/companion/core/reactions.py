@@ -15,15 +15,12 @@ from companion.core.timing import is_open
 REACTED_TEXT_MAX_CHARACTERS = 100
 
 
-def reaction_line(
-    emojis: Sequence[str], has_other_reaction: bool, reacted_text: str
-) -> str:
+def reaction_line(emojis: Sequence[str], reacted_text: str) -> str:
     """Write a User's reaction on the Companion's text as the Companion reads it.
 
     Args:
-        emojis: The plain emojis on the text, in order.
-        has_other_reaction: True when a reaction that isn't a plain emoji,
-            like a custom emoji, is on the text too.
+        emojis: The plain emojis on the text, in order; empty for a reaction
+            with none, like a custom emoji.
         reacted_text: The Companion's text that was reacted to.
 
     Returns:
@@ -102,7 +99,7 @@ class ReactionKeeper:
             conversation, self._clock.now(), quiet_gap
         ):
             return
-        reacted_text = next(
+        reacted_message = next(
             (
                 message
                 for message in self._repositories.conversations.list_messages(
@@ -113,17 +110,15 @@ class ReactionKeeper:
             ),
             None,
         )
-        if reacted_text is None:
+        if reacted_message is None:
             return
         self._repositories.conversations.add_message_if_open(
             ConversationMessage(
                 id=uuid4(),
                 conversation_id=conversation.id,
                 direction=MessageDirection.INCOMING,
-                kind=MessageKind.TEXT,
-                content=reaction_line(
-                    reaction.emojis, reaction.has_other_reaction, reacted_text.content
-                ),
+                kind=MessageKind.REACTION,
+                content=reaction_line(reaction.emojis, reacted_message.content),
                 sent_at=self._clock.now(),
             )
         )

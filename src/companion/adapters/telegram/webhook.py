@@ -267,15 +267,21 @@ def parse_reaction(update: dict[str, Any]) -> ChannelReaction | None:
         update: The JSON body Telegram posted to the webhook.
 
     Returns:
-        The reaction, or None for updates that are not reactions and for a
-        reaction with no known person, which only happens in groups.
+        The reaction, or None for updates that are not reactions, for a
+        reaction with no known person, which only happens in groups, and
+        for one with no message ID.
     """
     reaction = update.get("message_reaction")
     if not isinstance(reaction, dict):
         return None
     sender = reaction.get("user")
     chat = reaction.get("chat")
-    if not isinstance(sender, dict) or not isinstance(chat, dict):
+    message_id = reaction.get("message_id")
+    if (
+        not isinstance(sender, dict)
+        or not isinstance(chat, dict)
+        or not isinstance(message_id, int)
+    ):
         return None
     new_reactions = reaction.get("new_reaction")
     reactions_now = new_reactions if isinstance(new_reactions, list) else []
@@ -287,7 +293,7 @@ def parse_reaction(update: dict[str, Any]) -> ChannelReaction | None:
     return ChannelReaction(
         sender_id=int(sender["id"]),
         chat_id=int(chat["id"]),
-        message_id=int(reaction.get("message_id", 0)),
+        message_id=message_id,
         emojis=emojis,
         has_other_reaction=len(emojis) < len(reactions_now),
     )

@@ -544,12 +544,17 @@ class ConnectionToken:
 
 
 class MessageKind(StrEnum):
-    """What kind of message it is."""
+    """What kind of message it is.
+
+    A reaction is a User's emoji on one of the Companion's texts, saved as
+    a line that quotes the Companion's text, so its words are not theirs.
+    """
 
     TEXT = "text"
     STICKER = "sticker"
     PHOTO = "photo"
     UNSUPPORTED = "unsupported"
+    REACTION = "reaction"
 
 
 @dataclass(frozen=True)
