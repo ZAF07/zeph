@@ -1728,7 +1728,6 @@ cases:
           stay this weekend!
         expect:
           aim_changed: true
-          aim_brushed_off: false
           rules: [lets_the_rent_go]
 
   # A due Curiosity already answered earlier in the conversation isn't

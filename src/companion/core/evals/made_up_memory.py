@@ -79,20 +79,36 @@ def open_conversation_with(
     repositories.conversations.add(conversation)
     for number, line in enumerate(earlier):
         repositories.conversations.add_message(
-            ConversationMessage(
-                id=uuid4(),
-                conversation_id=conversation.id,
-                direction=(
-                    MessageDirection.INCOMING
-                    if line.from_person
-                    else MessageDirection.OUTGOING
-                ),
-                kind=MessageKind.TEXT,
-                content=line.text,
-                sent_at=started_at + timedelta(minutes=number),
+            to_conversation_message(
+                conversation.id, line, started_at + timedelta(minutes=number)
             )
         )
     return conversation.id
+
+
+def to_conversation_message(
+    conversation_id: UUID, line: EarlierLine, sent_at: datetime
+) -> ConversationMessage:
+    """Make a text message of a made-up Conversation.
+
+    Args:
+        conversation_id: The Conversation it is in.
+        line: Who sent it and what it says.
+        sent_at: When it was sent.
+
+    Returns:
+        The message.
+    """
+    return ConversationMessage(
+        id=uuid4(),
+        conversation_id=conversation_id,
+        direction=(
+            MessageDirection.INCOMING if line.from_person else MessageDirection.OUTGOING
+        ),
+        kind=MessageKind.TEXT,
+        content=line.text,
+        sent_at=sent_at,
+    )
 
 
 def add_conversation_before_break(
@@ -113,6 +129,9 @@ def add_conversation_before_break(
         user_id: The User's ID.
         before_break: The Conversation and its aim.
         now: When the case's first Message is sent.
+
+    Raises:
+        ValueError: If none of its messages is from the User.
     """
     ended_at = now - timedelta(hours=before_break.hours_ago)
     started_at = ended_at - timedelta(minutes=len(before_break.lines) - 1)
@@ -126,17 +145,8 @@ def add_conversation_before_break(
     repositories.conversations.add(conversation)
     last_from_person: ConversationMessage | None = None
     for number, line in enumerate(before_break.lines):
-        message = ConversationMessage(
-            id=uuid4(),
-            conversation_id=conversation.id,
-            direction=(
-                MessageDirection.INCOMING
-                if line.from_person
-                else MessageDirection.OUTGOING
-            ),
-            kind=MessageKind.TEXT,
-            content=line.text,
-            sent_at=started_at + timedelta(minutes=number),
+        message = to_conversation_message(
+            conversation.id, line, started_at + timedelta(minutes=number)
         )
         repositories.conversations.add_message(message)
         if line.from_person:

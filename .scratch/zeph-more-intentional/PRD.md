@@ -119,7 +119,7 @@ There are no targets for Zeph. Numbers are only for the owner to see whether it 
 
 ### Voice
 
-61. As the owner, I want 6 to 8 contrast pairs ("not this", "like this") in the Persona, so that Zeph's voice is shown, not just described.
+61. As the owner, I want contrast pairs ("not this", "like this") in the Persona, so that Zeph's voice is shown, not just described (16 traits, written by the owner on 2 Dec 2026).
 62. As the owner, I want the pairs to show traits of Zeph's overall tone and style rather than particular moments, so that Zeph picks up a feel, not a script per situation (changed 2 Dec 2026; was: one pair per moment).
 63. As the owner, I want the pairs marked "for feel only, never reuse these words", so that Zeph doesn't copy them.
 64. As the owner, I want the pairs drafted from my real chats and edited by me, so that the voice is mine.

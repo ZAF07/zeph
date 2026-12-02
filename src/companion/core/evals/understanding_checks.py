@@ -2,7 +2,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 
 from companion.core.agenda import APPROACH_WORDS
-from companion.core.evals.cases import UnderstandingExpectations
+from companion.core.evals.cases import NO_AIM, UnderstandingExpectations
 from companion.core.evals.made_up_patterns import AimedAt
 from companion.core.held_learning_aims import BRUSHED_OFF
 from companion.core.learning_aims import SOURCE_WORDS
@@ -375,6 +375,22 @@ def describe_aim_status(aim: LearningAim | None) -> str:
     return f"aim {aim.status.value.replace('_', ' ')}"
 
 
+def check_same(name: str, wanted: str, found: str) -> CheckResult:
+    """Check what happened is what was expected, both said in words.
+
+    Args:
+        name: What is checked, e.g. "aim status".
+        wanted: What was expected, e.g. "aim learned".
+        found: What happened, e.g. "aim set aside".
+
+    Returns:
+        The check's outcome, e.g. "aim set aside, expected aim learned".
+    """
+    if found == wanted:
+        return CheckResult(name, True, found)
+    return CheckResult(name, False, f"{found}, expected {wanted}")
+
+
 def check_learning_aim(
     expect: UnderstandingExpectations, aim: LearningAim | None
 ) -> list[CheckResult]:
@@ -390,32 +406,23 @@ def check_learning_aim(
     """
     checks = []
     if expect.aim_from is not None:
-        wanted = f"aim {SOURCE_WORDS[expect.aim_from]}"
-        if aim is None:
-            checks.append(
-                CheckResult("aim from", False, f"{NO_AIM_HELD}, expected {wanted}")
-            )
-        else:
-            found = f"aim {SOURCE_WORDS[aim.source]}"
-            checks.append(
-                CheckResult(
-                    "aim from",
-                    found == wanted,
-                    found if found == wanted else f"{found}, expected {wanted}",
-                )
-            )
-    if expect.aim_status:
-        found = describe_aim_status(aim)
-        wanted = (
-            NO_AIM_HELD
-            if expect.aim_status == "none"
-            else f"aim {expect.aim_status.replace('_', ' ')}"
-        )
         checks.append(
-            CheckResult(
+            check_same(
+                "aim from",
+                f"aim {SOURCE_WORDS[expect.aim_from]}",
+                NO_AIM_HELD if aim is None else f"aim {SOURCE_WORDS[aim.source]}",
+            )
+        )
+    if expect.aim_status:
+        checks.append(
+            check_same(
                 "aim status",
-                found == wanted,
-                found if found == wanted else f"{found}, expected {wanted}",
+                (
+                    NO_AIM_HELD
+                    if expect.aim_status == NO_AIM
+                    else f"aim {expect.aim_status.replace('_', ' ')}"
+                ),
+                describe_aim_status(aim),
             )
         )
     if expect.aim_changed is not None:

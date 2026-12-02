@@ -26,6 +26,26 @@ Zeph's voice is shown by example, and the Learning Aim's behaviour can be checke
 - [ ] Checked in the running app (`/run`): a reply after the Persona change reads in the new voice; the cases show on the Dashboard
 - [ ] pytest, ruff, ruff format and mypy pass
 
+## When you deploy (owner): what the migrations need from you
+
+Checked on prod on 2 Dec 2026 (read only): prod is on migration **0120**, so the next deploy runs **0121 to 0127** (all of Zeph more intentional, issues 01 to 07). Of the prompts they change, two are your edits on prod and are kept, so you paste the new parts by hand; the rest reload by themselves. Full steps: `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, the entries 0122 to 0127.
+
+| Migration | Changes | On prod now | What you do |
+| --- | --- | --- | --- |
+| 0121 | `curiosities.times_raised` (table only) | — | Nothing |
+| 0122 | `reply_plan_prompt` (learning aim) | Your edit, kept | **Paste** (step 2 below) |
+| 0123 | `check_in_prompt` (aim carried into Check-ins) | Unedited seed, reloads | Nothing |
+| 0124 | `curiosity_keeping_prompt` (aims kept at Conversation end) | Unedited seed, reloads | Nothing |
+| 0125 | `check_in_prompt` again (`"aim": true`) | Reloaded by 0123, reloads again | Nothing |
+| 0126 | Conversation-end trace counts (log shape only) | — | Nothing |
+| 0127 | `persona` (voice section "How you sound") | Your edit, kept | **Paste** (step 3 below) |
+
+1. **Before deploying:** if you edit the Reply Plan prompt or the Persona on the Dashboard before this deploy, take a copy first (guide, "Before a deploy", step 3) and follow the guide's "If you have edited it since" steps instead of step 2.
+2. **After deploying, Reply Plan prompt:** check `ssh zeph-deploy 'cd ~/zeph && docker compose logs backend 2>&1 | grep "Kept the stored"'`. You should see exactly two lines: `reply_plan_prompt` and `persona`. Your prod Reply Plan prompt still matches `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` exactly (checked 2 Dec), so on Admin → Prompts & models → Reply Plan, paste the **whole** of `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` and save (guide 0122: the one time a whole paste is right).
+3. **After deploying, Persona:** Admin → Persona. Keep all your text and paste the "How you sound" section at the very end, one empty line before it. Copy it from `src/companion/seed/platform_settings.yaml` under `persona:`, from `How you sound (the examples below are for feel only, never reuse these words):` to the last `Like this:` line (just above `# How Zeph sees people`), removing the two-space indent. Save.
+4. **If a third "Kept the stored" line shows up** (e.g. `check_in_prompt` or `curiosity_keeping_prompt`), someone edited it after 2 Dec: follow that migration's entry in the guide.
+5. **Check:** send Zeph a message; the reply should read in the new voice, and its trace (Model Call Log) should show a `learning_aim` on the Reply Plan.
+
 ## Blocked by
 
 - 01, 02, 03, 04 (`.scratch/zeph-more-intentional/issues/`)
