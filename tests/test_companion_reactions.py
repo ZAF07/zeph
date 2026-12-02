@@ -13,9 +13,11 @@ from companion.core.companion_reactions import (
     ALLOWED_REACTIONS,
     FRIENDLY_REACTIONS,
     REACTION_TOOL,
+    Reaction,
     reaction_message_text,
     reaction_offer,
 )
+from companion.core.conversations import ConversationService
 from companion.core.models import ConversationMessage, MessageDirection, MessageKind
 from companion.core.ports import Repositories
 from companion.core.recent_messages import RecentMessages
@@ -23,6 +25,7 @@ from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
+    FakeClock,
     ScriptedChatModel,
     SentReaction,
     ToolCall,
@@ -376,3 +379,28 @@ def test_a_refused_reaction_only_reply_sends_the_emoji_as_a_text(
         client, chat_model, telegram_text_update("anyway", message_id=91), "so?"
     )
     assert without_times(next_call.history[-2].text) == "👍"
+
+
+def test_a_reaction_is_saved_as_a_reaction_row_not_as_the_companions_words(
+    repositories: Repositories,
+) -> None:
+    user = add_user(repositories)
+    settings = repositories.platform_settings.load()
+    service = ConversationService(repositories, FakeChatChannel(), FakeClock(NOW))
+    conversation_id = service.record_incoming(
+        user.id, TELEGRAM_CHAT_ID, "ok cool 👍", settings, chat_message_id=90
+    )
+
+    service.deliver_reply(
+        user.id,
+        conversation_id,
+        TELEGRAM_CHAT_ID,
+        [],
+        settings,
+        reaction=Reaction(emoji="👍", message_id=90),
+    )
+
+    saved = repositories.conversations.list_messages(conversation_id)[-1]
+    assert saved.direction == MessageDirection.OUTGOING
+    assert saved.kind == MessageKind.REACTION
+    assert saved.content == "[reacted 👍 to their text]"

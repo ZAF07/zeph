@@ -249,6 +249,7 @@ class ConversationService:
             conversation_id,
             MessageDirection.OUTGOING,
             reaction_message_text(reaction.emoji),
+            MessageKind.REACTION,
         )
         return True
 
