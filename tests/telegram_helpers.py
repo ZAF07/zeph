@@ -332,3 +332,28 @@ def telegram_reply_to_photo_update(
     if caption is not None:
         replied_to["caption"] = caption
     return telegram_reply_update(text, replied_to, from_companion=from_companion)
+
+
+def telegram_reaction_update(
+    message_id: int,
+    new_reaction: list[dict[str, Any]],
+    old_reaction: list[dict[str, Any]] | None = None,
+    telegram_user_id: int = TELEGRAM_USER_ID,
+) -> dict[str, Any]:
+    """Build a Telegram webhook update for a reaction change in a private chat."""
+    return {
+        "update_id": 2,
+        "message_reaction": {
+            "chat": {"id": telegram_user_id, "type": "private"},
+            "message_id": message_id,
+            "user": {"id": telegram_user_id, "is_bot": False, "username": "maya_l"},
+            "date": 1762851700,
+            "old_reaction": old_reaction or [],
+            "new_reaction": new_reaction,
+        },
+    }
+
+
+def emoji_reaction(emoji: str) -> dict[str, Any]:
+    """Build one plain emoji reaction as Telegram sends it."""
+    return {"type": "emoji", "emoji": emoji}

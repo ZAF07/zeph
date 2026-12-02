@@ -169,7 +169,7 @@ class TelegramChatChannel:
 
     def send_text(
         self, chat_id: int, text: str, reply_to_message_id: int | None = None
-    ) -> None:
+    ) -> int | None:
         """Send one text message, optionally as a reply to an earlier one.
 
         A reply is sent even if Telegram can't find the earlier message, e.g.
@@ -180,6 +180,9 @@ class TelegramChatChannel:
             text: The message text.
             reply_to_message_id: The chat channel's ID of the message it replies
                 to; None to send it on its own.
+
+        Returns:
+            Telegram's ID for the sent message, or None if it gave none.
 
         Raises:
             TelegramBlockedError: If the person blocked the bot.
@@ -193,7 +196,8 @@ class TelegramChatChannel:
                 "message_id": reply_to_message_id,
                 "allow_sending_without_reply": True,
             }
-        self._call("sendMessage", body)
+        message_id = self._call("sendMessage", body).get("message_id")
+        return message_id if isinstance(message_id, int) else None
 
     def show_typing(self, chat_id: int) -> None:
         """Show that the Companion is typing.
@@ -311,7 +315,7 @@ class TelegramChatChannel:
         return PhotoImage(content=content, media_type=media_type)
 
     def register_webhook(self, url: str, secret_token: str) -> None:
-        """Tell Telegram where to post updates.
+        """Tell Telegram where to post updates: messages and reactions.
 
         Args:
             url: The public webhook address.
@@ -319,7 +323,11 @@ class TelegramChatChannel:
         """
         self._call(
             "setWebhook",
-            {"url": url, "secret_token": secret_token, "allowed_updates": ["message"]},
+            {
+                "url": url,
+                "secret_token": secret_token,
+                "allowed_updates": ["message", "message_reaction"],
+            },
         )
 
     def get_bot_username(self) -> str:

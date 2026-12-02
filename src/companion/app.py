@@ -92,6 +92,7 @@ from companion.core.ports import (
 )
 from companion.core.post_conversation import PostConversationProcessor
 from companion.core.predictions import PredictionKeeper
+from companion.core.reactions import ReactionKeeper
 from companion.core.ready_gate import ReadyGate, ReadyKeeper
 from companion.core.recent_messages import RecentMessagesReader
 from companion.core.reply_gate import ReplyGate
@@ -655,7 +656,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     )
     app.include_router(
         build_telegram_webhook_router(
-            incoming_message_handler, dependencies.telegram_webhook_secret
+            incoming_message_handler,
+            ReactionKeeper(
+                repositories=dependencies.repositories,
+                work_queue=dependencies.work_queue,
+                clock=dependencies.clock,
+            ),
+            dependencies.telegram_webhook_secret,
         )
     )
 

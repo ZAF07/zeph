@@ -2,7 +2,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate
-from tests.fakes import FakeAuthVerifier, FakeChatChannel, ScriptedChatModel
+from tests.fakes import (
+    FakeAuthVerifier,
+    FakeChatChannel,
+    ScriptedChatModel,
+)
 from tests.telegram_helpers import (
     connect_telegram,
     send_to_webhook,
@@ -66,7 +70,7 @@ def test_the_migration_reloads_the_response_prompt_from_the_seed(
     assert stored_response_prompt(engine) is None
 
 
-def test_a_users_text_keeps_its_chat_message_id(
+def test_a_users_text_and_the_reply_keep_their_chat_message_ids(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -87,5 +91,5 @@ def test_a_users_text_keeps_its_chat_message_id(
         ).all()
     assert [tuple(row) for row in chat_message_ids][-2:] == [
         ("incoming", 101),
-        ("outgoing", None),
+        ("outgoing", chat_channel.sent_message_ids[-1]),
     ]

@@ -38,15 +38,19 @@ class RecordingChatChannel:
 
     def send_text(
         self, chat_id: int, text: str, reply_to_message_id: int | None = None
-    ) -> None:
+    ) -> int | None:
         """Record a text.
 
         Args:
             chat_id: The chat it is for.
             text: The text.
             reply_to_message_id: The message it replies to; not recorded.
+
+        Returns:
+            None, as no real chat gives the text an ID.
         """
         self.sent_texts.append(text)
+        return None
 
     def show_typing(self, chat_id: int) -> None:
         """Do nothing; there is no chat to show typing in.

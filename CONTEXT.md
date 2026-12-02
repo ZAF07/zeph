@@ -56,6 +56,10 @@ _Avoid_: Burst, batch, text (a text is one piece of a Message)
 An earlier text a User points at when they reply to it in the chat (in Telegram, by swiping on it), whether the Companion sent it or the User did, however old. The Companion reads the User's text in the light of it: who sent it, when, and what it said, or only the part the User highlighted. A replied-to photo is looked at again, as a new photo is, so Photo Viewing's rules apply to it. It also brings back what was being talked about then, so a reply to an old text can pick up an old story. It is what the chat shows, not what the Companion saved, so it still works after Message Retention has deleted the original.
 _Avoid_: Quote, reply thread, swipe reply
 
+**Reaction**:
+An emoji a User puts on one of the Companion's texts in the chat (in Telegram, by long-pressing it), e.g. 😢 on "that sounds rough". It is a feeling, kept as context, never a turn: the Companion never replies to a Reaction alone and it doesn't change the wait for the rest of a Message, but the next reply, the Understanding and the Conversation-end steps see it as one of the User's texts, naming the emoji and the text it was on. Only a Reaction on a text in the open Conversation is kept; one on an older text, a Reaction taken away, or one on the Companion's sticker or photo is ignored. A custom emoji is kept as a Reaction with no emoji named. It goes with the Conversation's other messages on Delete My Data and Message Retention. *(Built 2 Dec 2026, emojis issue 03.)*
+_Avoid_: Like, emoji reply
+
 **Album**:
 Several photos a User sends at once. An Album is one text of a Message, so it is answered with everything else sent before the pause, in one reply, counting once toward the Daily Message Limit. It is described and checked by the Safeguard once the wait ends. The Companion looks at only the first few photos, as many as Admins set, and says when it didn't look at the rest.
 _Avoid_: Media group, batch, gallery
