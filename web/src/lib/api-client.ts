@@ -852,8 +852,8 @@ export type LearningAimShape = {
  * was formed and said, never any words. `curiosities_offered`,
  * `curiosity_asked`, `pattern_to_share_offered`, `pattern_share_planned` and
  * `agenda_aims` are missing or null on a trace saved before they were
- * recorded. `learning_aim` is null when the Reply Plan held no aim, and
- * missing on a trace saved before it was recorded. `pattern_shared` is null unless the reply was to share a ready
+ * recorded. `learning_aim` is null when the Reply Plan held no aim or
+ * the trace was saved before it was recorded. `pattern_shared` is null unless the reply was to share a ready
  * Pattern and the check after it has run.
  */
 export type ReplyPlanShape = {

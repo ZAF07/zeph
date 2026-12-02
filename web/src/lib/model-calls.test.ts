@@ -205,7 +205,7 @@ describe("model call labels", () => {
     expect(aim({ ...learning, source: "engaging" })).toBe(
       "Keeping it engaging · learning · 1 learned, 2 missing",
     );
-    expect(aim(null)).toBe("None");
+    expect(aim(null)).toBeUndefined();
     expect(aim(undefined)).toBeUndefined();
   });
 

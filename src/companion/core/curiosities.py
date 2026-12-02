@@ -1624,7 +1624,8 @@ def describe_curiosity_keeping_shape(
 
     Returns:
         How many new Curiosities were written from Learning Aims, and how
-        many aims were skipped because the User brushed them off.
+        many aims not learned were skipped because the User brushed them
+        off.
     """
     return CuriosityKeepingShape(
         written_from_aims=sum(
@@ -1633,7 +1634,9 @@ def describe_curiosity_keeping_shape(
             if curiosity.aim == CuriosityAim.LEARNING_AIM
         ),
         skipped_as_brushed_off=sum(
-            1 for held in context.aims.values() if held.brushed_off
+            1
+            for held in context.aims.values()
+            if held.brushed_off and held.aim.status != LearningAimStatus.LEARNED
         ),
     )
 

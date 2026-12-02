@@ -4,6 +4,7 @@ import type {
   CuriosityKeepingShape,
   LearningAimShape,
   LearningAimSource,
+  LearningAimStatus,
   ModelStep,
   ReplyPlanShape,
   TaggingShape,
@@ -280,6 +281,12 @@ const LEARNING_AIM_SOURCE_LABELS: Record<LearningAimSource, string> = {
   engaging: "Keeping it engaging",
 };
 
+const LEARNING_AIM_STATUS_LABELS: Record<LearningAimStatus, string> = {
+  learning: "learning",
+  learned: "learned",
+  set_aside: "set aside",
+};
+
 /**
  * Writes a Learning Aim's shape in one line.
  *
@@ -291,7 +298,7 @@ function describeLearningAim(aim: LearningAimShape): string {
   const change = aim.brushed_off ? "brushed off" : aim.changed ? "changed" : "";
   return [
     LEARNING_AIM_SOURCE_LABELS[aim.source],
-    aim.status.replace("_", " "),
+    LEARNING_AIM_STATUS_LABELS[aim.status],
     change,
     `${aim.learned} learned, ${aim.missing} missing`,
   ]
@@ -303,23 +310,18 @@ function describeLearningAim(aim: LearningAimShape): string {
  * Says what the Reply Plan's Learning Aim was, without its words.
  *
  * @param shape - The Reply Plan's shape.
- * @returns "Learning aim: From curiosity · learning · 1 learned, 2 missing",
- * or "None" when it held none; nothing for a trace saved before it was
- * recorded.
+ * @returns "Learning aim: From curiosity · learning · 1 learned, 2 missing";
+ * nothing when it held none, or on a trace saved before it was recorded,
+ * since the two can't be told apart.
  */
 function learningAimFacts(
   shape: ReplyPlanShape,
 ): { label: string; value: string }[] {
-  if (shape.learning_aim === undefined) {
+  if (!shape.learning_aim) {
     return [];
   }
   return [
-    {
-      label: "Learning aim",
-      value: shape.learning_aim
-        ? describeLearningAim(shape.learning_aim)
-        : "None",
-    },
+    { label: "Learning aim", value: describeLearningAim(shape.learning_aim) },
   ];
 }
 

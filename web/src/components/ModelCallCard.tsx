@@ -19,8 +19,7 @@ import {
  * One model call in a trace: its step, model, tokens, time taken, the tools
  * it called, its error and the shape of its Understanding, Reply Plan,
  * brought-up check on a Woven-in Check-in, Pattern tagging or Curiosity
- * keeping at a Conversation end, then its
- * content when it was kept.
+ * keeping at a Conversation end, then its content when it was kept.
  *
  * @param props - `call` is the model call.
  * @returns The call's card.

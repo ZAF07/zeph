@@ -182,3 +182,32 @@ def test_a_conversation_end_without_aims_counts_none(
         "written_from_aims": 0,
         "skipped_as_brushed_off": 0,
     }
+
+
+def test_a_learned_aim_brushed_off_afterwards_is_not_counted_as_skipped(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    learned = {**MONEY_AIM, "status": "learned", "still_missing": []}
+    send(client, chat_model, clock, "savings are fine, 6 months", learning_aim=learned)
+    send(
+        client,
+        chat_model,
+        clock,
+        "anyway enough about that",
+        learning_aim={**COOKING_AIM, "changed_because": "brushed_off"},
+    )
+
+    end_now(chat_model, clock, scheduler, seeded_settings)
+
+    call = newest_curiosity_keeping_call(client, owner_headers(client, auth_verifier))
+    assert call["curiosity_keeping_shape"] == {
+        "written_from_aims": 0,
+        "skipped_as_brushed_off": 0,
+    }
