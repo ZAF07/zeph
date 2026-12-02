@@ -217,6 +217,13 @@ def test_a_shorter_quiet_gap_starts_a_new_conversation_sooner(
         {"message_retention_days": 0},
         {"message_retention_days": 366},
         {"photo_retry_count": 6},
+        {"model_retry_count": -1},
+        {"model_retry_count": 6},
+        {"reply_failed_messages": []},
+        {"reply_failed_messages": ["  ", ""]},
+        {"reply_failed_messages": "Sorry, send that again?"},
+        {"reply_failed_messages": ["Sorry!", 3]},
+        {"reply_failed_messages": ["x" * 501]},
         {"message_wait_seconds": -1},
         {"message_wait_seconds": 61},
         {"message_wait_finished_seconds": -1},
@@ -534,6 +541,43 @@ def test_the_trailing_words_are_saved_trimmed_and_lower_cased(
     assert response.status_code == 200, response.text
     saved = response.json()["settings"]["message_wait_trailing_words"]["value"]
     assert saved == ["and", "ok so"]
+
+
+def test_the_reply_failed_messages_are_saved_trimmed_as_written(
+    client: TestClient, auth_verifier: FakeAuthVerifier
+) -> None:
+    headers = owner_headers(client, auth_verifier)
+
+    response = client.patch(
+        "/api/admin/settings",
+        json={
+            "values": {
+                "reply_failed_messages": [
+                    "  Oops, Say That Again? ",
+                    " ",
+                    "Hmm, again?",
+                ]
+            }
+        },
+        headers=headers,
+    )
+
+    assert response.status_code == 200, response.text
+    saved = response.json()["settings"]["reply_failed_messages"]["value"]
+    assert saved == ["Oops, Say That Again?", "Hmm, again?"]
+
+
+def test_the_model_retry_count_and_reply_failed_messages_are_editable(
+    client: TestClient, auth_verifier: FakeAuthVerifier
+) -> None:
+    headers = owner_headers(client, auth_verifier)
+
+    settings = client.get("/api/admin/settings", headers=headers).json()["settings"]
+
+    assert settings["model_retry_count"]["value"] == 2
+    assert len(settings["reply_failed_messages"]["value"]) == 4
+    assert settings["model_retry_count"]["hint"]
+    assert settings["reply_failed_messages"]["hint"]
 
 
 @pytest.mark.parametrize("key", MOVED_TO_COPY)

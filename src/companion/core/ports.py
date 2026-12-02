@@ -307,11 +307,16 @@ class ChatModel(Protocol):
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Generate the next reply, calling tools first if the model wants to.
 
         A model that can't do the thinking asked for does the closest it can
         and logs a warning; it never fails for it.
+
+        A request that fails with a timeout, a connection error, a 429 or a
+        5xx is tried again up to `retry_count` times, with a short pause;
+        any other failure is raised at once.
 
         The model reads `instructions` and then `message_instructions` as one
         text (see `join_instructions`). They are given apart so a provider's
@@ -327,6 +332,8 @@ class ChatModel(Protocol):
             tools: The tools the model may call; none by default.
             message_instructions: The instructions made for this one call,
                 read after `instructions`; "" by default.
+            retry_count: How many more times a failed request is tried; none
+                by default.
 
         Returns:
             The reply text and the tokens it took.

@@ -383,6 +383,7 @@ class CountingChatModel:
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Generate an answer with the real chat model and count its tokens.
 
@@ -393,6 +394,7 @@ class CountingChatModel:
             history: The conversation so far, oldest first.
             tools: The tools the model may call.
             message_instructions: The instructions made for this one call.
+            retry_count: How many more times a failed request is tried.
 
         Returns:
             The real chat model's answer.
@@ -405,6 +407,7 @@ class CountingChatModel:
             history=history,
             tools=recorded_tools,
             message_instructions=message_instructions,
+            retry_count=retry_count,
         )
         self._counter.add(model, answer)
         return answer

@@ -222,6 +222,7 @@ class LoadTestChatModel:
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Wait, then give a canned answer that fits the call.
 
@@ -233,6 +234,8 @@ class LoadTestChatModel:
             tools: The tools offered; never called.
             message_instructions: The instructions made for this one call;
                 not used.
+            retry_count: How many more times a failed call is tried; not
+                used, as a canned answer never fails.
 
         Returns:
             The canned answer.

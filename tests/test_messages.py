@@ -311,9 +311,8 @@ def test_a_text_that_fails_to_be_checked_drops_the_rest_of_the_message(
     timer.end_message_waits()
 
     assert chat_model.calls == []
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        seeded_settings["reply_failed_message"]
-    ]
+    [sent] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
+    assert sent in seeded_settings["reply_failed_messages"]
 
 
 def test_the_wait_ending_while_a_text_is_checked_leaves_it_in_the_same_message(

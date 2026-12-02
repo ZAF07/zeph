@@ -357,9 +357,8 @@ def test_a_failing_safeguard_never_lets_a_normal_reply_through(
     send_to_webhook(client, telegram_text_update("hi"))
 
     assert chat_model.calls == []
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        seeded_settings["reply_failed_message"]
-    ]
+    [sent] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
+    assert sent in seeded_settings["reply_failed_messages"]
 
 
 def test_the_safeguard_prompt_says_everyday_stress_or_sadness_is_not_a_crisis(

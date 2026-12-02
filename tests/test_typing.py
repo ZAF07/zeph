@@ -198,10 +198,9 @@ def test_typing_stops_when_the_reply_fails(
 
     send_to_webhook(client, telegram_text_update("hey"))
 
-    assert chat_channel.events == [
-        "typing",
-        "typing",
-        f"text: {seeded_settings['reply_failed_message']}",
+    assert chat_channel.events[:2] == ["typing", "typing"]
+    assert chat_channel.events[2:] in [
+        [f"text: {text}"] for text in seeded_settings["reply_failed_messages"]
     ]
     assert_no_typing_after_the_last_message(chat_channel, timer)
 
@@ -245,10 +244,9 @@ def test_typing_stops_when_a_text_fails_to_be_checked(
 
     post_to_webhook(client, telegram_text_update("hey"))
 
-    assert chat_channel.events == [
-        "typing",
-        "typing",
-        f"text: {seeded_settings['reply_failed_message']}",
+    assert chat_channel.events[:2] == ["typing", "typing"]
+    assert chat_channel.events[2:] in [
+        [f"text: {text}"] for text in seeded_settings["reply_failed_messages"]
     ]
     assert_no_typing_after_the_last_message(chat_channel, timer)
 

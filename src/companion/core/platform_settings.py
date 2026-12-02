@@ -192,7 +192,8 @@ TELEGRAM_CONNECTED_ELSEWHERE_REPLY = Setting(
 )
 ONBOARDING_UNFINISHED_REPLY = Setting("onboarding_unfinished_reply", read_text)
 UNKNOWN_TELEGRAM_USER_REPLY = Setting("unknown_telegram_user_reply", read_text)
-REPLY_FAILED_MESSAGE = Setting("reply_failed_message", read_text)
+REPLY_FAILED_MESSAGES = Setting("reply_failed_messages", read_text_list)
+MODEL_RETRY_COUNT = Setting("model_retry_count", read_whole_number)
 UNSUPPORTED_MESSAGE_REPLY = Setting("unsupported_message_reply", read_text)
 STICKER_ADDING_SUMMARY_REPLY = Setting("sticker_adding_summary_reply", read_text)
 STICKER_ADDING_QUIET_GAP = Setting("sticker_adding_quiet_gap_minutes", read_minutes)
@@ -502,6 +503,7 @@ class SettingKind(StrEnum):
     ON_OFF = "on_off"
     HOURS_BY_FREQUENCY = "hours_by_frequency"
     TEXT_LIST = "text_list"
+    TEXT_LINES = "text_lines"
 
 
 @dataclass(frozen=True)
@@ -953,6 +955,28 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Added to the Message the Reply reads while Photo Viewing is off for the "
             "User, so Zeph says plainly it didn’t look at the photo."
+        ),
+    ),
+    EditableSetting(
+        MODEL_RETRY_COUNT.key,
+        "Model retries",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=5,
+        hint=(
+            "Extra tries any model call makes after a timeout, a busy model (429) "
+            "or a server error (5xx), waiting 1 second, then 2, and so on. More "
+            "tries save more replies but make a failed one slower."
+        ),
+    ),
+    EditableSetting(
+        REPLY_FAILED_MESSAGES.key,
+        "“Couldn’t reply” texts",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Sent when a reply can’t be written, even after the retries. One text "
+            "per line; Zeph picks one at random each time so it doesn’t repeat."
         ),
     ),
     EditableSetting(
@@ -2588,6 +2612,33 @@ def checked_text_list(setting: EditableSetting, value: Any) -> list[str]:
     return words
 
 
+def checked_text_lines(setting: EditableSetting, value: Any) -> list[str]:
+    """Check a new list of texts, trimming each and keeping it as written.
+
+    Args:
+        setting: The list setting.
+        value: The new value.
+
+    Returns:
+        The texts, trimmed, with blank ones left out.
+
+    Raises:
+        InvalidSettingError: If the value is not a list of texts, has no
+            text in it, or has one longer than the setting allows.
+    """
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise InvalidSettingError(f"The {setting.label} must be a list of texts.")
+    texts = [item.strip() for item in value if item.strip()]
+    if not texts:
+        raise InvalidSettingError(f"The {setting.label} needs at least one text.")
+    if any(len(text) > setting.max_length for text in texts):
+        raise InvalidSettingError(
+            f"Each of the {setting.label} must be at most "
+            f"{setting.max_length} characters."
+        )
+    return texts
+
+
 def check_waits_fit_under_the_cap(
     settings: PlatformSettings, values: Mapping[str, Any]
 ) -> None:
@@ -2843,6 +2894,8 @@ class PlatformSettingsService:
             return value
         if setting.kind == SettingKind.TEXT_LIST:
             return checked_text_list(setting, value)
+        if setting.kind == SettingKind.TEXT_LINES:
+            return checked_text_lines(setting, value)
         if setting.kind == SettingKind.HOURS_BY_FREQUENCY:
             if not is_hours_by_frequency(value, setting.minimum, setting.maximum):
                 raise InvalidSettingError(

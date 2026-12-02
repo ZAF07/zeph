@@ -746,3 +746,118 @@ def test_a_reply_with_no_tools_offered_is_returned_as_written() -> None:
 
     assert answer.text == "<tool_call>"
     assert len(requests) == 1
+
+
+def openrouter_answering_in_turn(
+    responses: list[httpx.Response | Exception],
+    requests: list[httpx.Request],
+    pauses: list[float],
+) -> OpenRouterChatModel:
+    def handle(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        next_response = responses.pop(0)
+        if isinstance(next_response, Exception):
+            raise next_response
+        return next_response
+
+    return OpenRouterChatModel(
+        "sk-or-test",
+        http_client=httpx.Client(transport=httpx.MockTransport(handle)),
+        sleep=pauses.append,
+    )
+
+
+def generate_with_retries(chat_model: OpenRouterChatModel, retry_count: int) -> str:
+    return chat_model.generate(
+        model="deepseek/deepseek-v4-pro-0813",
+        thinking=False,
+        instructions="Be Zeph.",
+        history=HISTORY,
+        retry_count=retry_count,
+    ).text
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        httpx.Response(503),
+        httpx.Response(502),
+        httpx.Response(500),
+        httpx.Response(429),
+        httpx.ReadTimeout("too slow"),
+        httpx.ConnectError("no route"),
+    ],
+)
+def test_a_retryable_failure_is_tried_again_and_then_succeeds(
+    failure: httpx.Response | Exception,
+) -> None:
+    requests: list[httpx.Request] = []
+    pauses: list[float] = []
+    chat_model = openrouter_answering_in_turn(
+        [failure, httpx.Response(200, json=openrouter_reply("Back again."))],
+        requests,
+        pauses,
+    )
+
+    assert generate_with_retries(chat_model, retry_count=2) == "Back again."
+    assert len(requests) == 2
+    assert pauses == [1.0]
+
+
+def test_retries_wait_longer_each_time_and_give_up_after_the_retry_count() -> None:
+    requests: list[httpx.Request] = []
+    pauses: list[float] = []
+    chat_model = openrouter_answering_in_turn(
+        [httpx.Response(503), httpx.Response(503), httpx.Response(503)],
+        requests,
+        pauses,
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        generate_with_retries(chat_model, retry_count=2)
+
+    assert len(requests) == 3
+    assert pauses == [1.0, 2.0]
+
+
+@pytest.mark.parametrize("status", [400, 401, 403, 404])
+def test_a_failure_not_worth_retrying_is_raised_at_once(status: int) -> None:
+    requests: list[httpx.Request] = []
+    pauses: list[float] = []
+    chat_model = openrouter_answering_in_turn(
+        [httpx.Response(status), httpx.Response(200, json=openrouter_reply())],
+        requests,
+        pauses,
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        generate_with_retries(chat_model, retry_count=2)
+
+    assert len(requests) == 1
+    assert pauses == []
+
+
+def test_no_retry_is_made_by_default() -> None:
+    requests: list[httpx.Request] = []
+    pauses: list[float] = []
+    chat_model = openrouter_answering_in_turn(
+        [httpx.Response(503), httpx.Response(200, json=openrouter_reply())],
+        requests,
+        pauses,
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        generate(chat_model)
+
+    assert len(requests) == 1
+
+
+def test_each_retry_is_logged_as_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    chat_model = openrouter_answering_in_turn(
+        [httpx.Response(503), httpx.Response(200, json=openrouter_reply())], [], []
+    )
+
+    with caplog.at_level(logging.WARNING, logger=ADAPTER_LOGGER):
+        generate_with_retries(chat_model, retry_count=2)
+
+    assert any("try 1 of 3" in record.getMessage() for record in caplog.records)
