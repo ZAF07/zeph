@@ -18,11 +18,11 @@ OLD_SEED_TEXT = (
 )
 
 
-def migrate_from_0125_with(engine: Engine, database_url: str, stored_text: str) -> None:
+def migrate_from_0126_with(engine: Engine, database_url: str, stored_text: str) -> None:
     config = Config()
     config.set_main_option("script_location", str(MIGRATIONS_DIR))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0125")
+    command.downgrade(config, "0126")
     try:
         with engine.begin() as connection:
             connection.execute(
@@ -47,7 +47,7 @@ def stored_keys(engine: Engine) -> set[str]:
 def test_an_unedited_text_is_replaced_by_the_seeded_list(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    migrate_from_0125_with(engine, database_url, OLD_SEED_TEXT)
+    migrate_from_0126_with(engine, database_url, OLD_SEED_TEXT)
 
     texts = stored_setting(engine, "reply_failed_messages")
     assert texts == seeded_settings["reply_failed_messages"]
@@ -59,7 +59,7 @@ def test_an_unedited_text_is_replaced_by_the_seeded_list(
 def test_an_edited_text_is_kept_as_a_one_item_list(
     engine: Engine, database_url: str
 ) -> None:
-    migrate_from_0125_with(engine, database_url, "The Admin's own words.")
+    migrate_from_0126_with(engine, database_url, "The Admin's own words.")
 
     assert stored_setting(engine, "reply_failed_messages") == ["The Admin's own words."]
     assert "reply_failed_message" not in stored_keys(engine)

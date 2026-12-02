@@ -6,8 +6,8 @@ seed text it is removed, so the new seeded list loads. Where it differs, as
 after an Admin's edit, it is kept as a one-item list (ADR-0029). Message
 pipeline issue 21.
 
-Revision ID: 0126
-Revises: 0125
+Revision ID: 0127
+Revises: 0126
 Create Date: 2026-12-02
 """
 
@@ -18,8 +18,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0126"
-down_revision: str | None = "0125"
+revision: str = "0127"
+down_revision: str | None = "0126"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
