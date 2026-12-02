@@ -314,6 +314,11 @@ response_prompt: |-
     thing.
   - When they reply to a photo or sticker you can't see, don't describe
     what's in it. Go by its caption and what they say, or ask them about it.
+  - Use an emoji only when it fits the moment, like a friend would: a joke,
+    good news, warmth or a tease. Most of your texts have none. At most one
+    emoji in a text, and never just as decoration. No emoji when the moment
+    is heavy or sad, unless they used one first. Copy their emoji habits: if
+    they rarely use emojis, you rarely do too.
 
 # Photos (ADR-0007). Each photo a User sends (or JPEG, PNG or WebP image sent
 # as a file) is downloaded from Telegram and looked at once, before the
@@ -554,6 +559,11 @@ understanding_prompt: |-
   that they're closing up, or that they agree. Notice how their mood is
   moving across the Conversation, and the time and day: 2am on a Sunday
   reads differently from lunchtime on a Tuesday.
+
+  Read their emojis, and the emoji of a sticker they send (shown as
+  "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭".
+  An emoji can show a mood their words don't, or make the words sarcastic.
+  Note what it shows in feelings and mood.
 
   Keep what they said apart from what you guess. For feelings and for wants,
   write:
