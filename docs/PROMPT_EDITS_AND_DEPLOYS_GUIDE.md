@@ -364,3 +364,26 @@ Prod's `persona` is your own full rewrite, so 0128 keeps it and the log says "Ke
 3. Save. Nothing else in your Persona changes.
 
 Without the section nothing breaks: Zeph just doesn't get the examples.
+
+### 0129: Zeph uses emojis when they fit, and reads yours (2 Dec 2026)
+
+0129 changes `response_prompt` and `understanding_prompt` (emojis issue 01). Each reloads only if you never edited it. If the log says "Kept the stored response_prompt", keep your text and add this as its last bullet, after "When they reply to a photo or sticker you can't see…" (step 6):
+
+```
+- Use an emoji only when it fits the moment, like a friend would: a joke,
+  good news, warmth or a tease. Most of your texts have none. At most one
+  emoji in a text, and never just as decoration. No emoji when the moment
+  is heavy or sad, unless they used one first. Copy their emoji habits: if
+  they rarely use emojis, you rarely do too.
+```
+
+If the log says "Kept the stored understanding_prompt", keep your text and add this paragraph after the one ending "…reads differently from lunchtime on a Tuesday.", before "Keep what they said apart from what you guess." (step 6):
+
+```
+Read their emojis, and the emoji of a sticker they send (shown as
+"[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭".
+An emoji can show a mood their words don't, or make the words sarcastic.
+Note what it shows in feelings and mood.
+```
+
+Without them nothing breaks: Zeph just keeps its old emoji habits.

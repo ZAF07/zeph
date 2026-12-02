@@ -41,6 +41,44 @@ A prompt change only. No code paths change.
 - **Quality gates (after the last rebase on main):** `uv run pytest` 3032 passed (2973 before the rebase); `ruff check` all checks passed; `ruff format --check` 901 files already formatted; `mypy src` no issues in 303 files.
 - **Code review:** Standards found no violations. Spec found nothing missing. Two optional wording notes for the owner: (1) the persona says no sticker when someone is struggling, but the emoji rule lets Zeph use one if the User used one first, as this issue asked; (2) the Understanding rule could say an emoji reading goes in `feelings.read`, where the model already put it.
 
+## When you deploy (owner): what migration 0129 needs from you
+
+0129 changes two prompts: `response_prompt` (the Reply) and `understanding_prompt`. Each one reloads by itself **only if you never edited it on the Dashboard**. If you did, your edit is kept and you add the new part by hand. Nothing else needs doing: no data moves, no setting to turn on.
+
+I could not check prod for you (read-only `ssh zeph-deploy` was blocked for me), so do this:
+
+1. **Before deploying:** Dashboard → Admin → Prompts & models → **Reply** and **Understanding**. If both say "Using the starting values", deploy and skip to step 3.
+2. **If one says "Last saved … by …"** and you edit it again before deploying, take a copy first (guide, "Before a deploy", step 3).
+3. **After deploying**, run:
+
+   ```
+   ssh zeph-deploy 'cd ~/zeph && docker compose logs backend 2>&1 | grep "Kept the stored"'
+   ```
+
+   - No line naming `response_prompt` or `understanding_prompt`: both reloaded. Done.
+   - A line `Kept the stored response_prompt`: Admin → Prompts & models → Reply → Prompt. Keep your text and add this as the **last** bullet, after "When they reply to a photo or sticker you can't see…". Save.
+
+     ```
+     - Use an emoji only when it fits the moment, like a friend would: a joke,
+       good news, warmth or a tease. Most of your texts have none. At most one
+       emoji in a text, and never just as decoration. No emoji when the moment
+       is heavy or sad, unless they used one first. Copy their emoji habits: if
+       they rarely use emojis, you rarely do too.
+     ```
+
+   - A line `Kept the stored understanding_prompt`: Admin → Prompts & models → Understanding → Prompt. Keep your text and add this paragraph after the one ending "…reads differently from lunchtime on a Tuesday." and before "Keep what they said apart from what you guess." (one empty line on each side). Save.
+
+     ```
+     Read their emojis, and the emoji of a sticker they send (shown as
+     "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭".
+     An emoji can show a mood their words don't, or make the words sarcastic.
+     Note what it shows in feelings and mood.
+     ```
+
+4. **Check:** send Zeph "got some great news today!!" (expect at most one emoji per text), and "fine 😭" after Zeph asks how you are (expect Zeph to treat it as not fine). In the Model Call Log, the Understanding for "fine 😭" should say it isn't really fine.
+
+The same steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, entry "0129". Without them nothing breaks: Zeph just keeps its old emoji habits.
+
 ## Completion
 
 - Completed: 2026-12-02
