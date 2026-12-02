@@ -54,6 +54,29 @@ None - can start immediately.
 
 **Code review:** Standards: one helper docstring fixed; `weight_order` renamed `due_curiosity_sort_key`. Spec: today-before-tomorrow fixed; the code-written group and openings-last are the choices above.
 
+## Deploy notes
+
+**Migration:** `0121_curiosity_tries` (after 0120). It runs on its own when the backend starts (`prestart.py`), like every migration.
+
+**What it does:**
+- Adds `curiosities.times_raised` (a number, 0 by default).
+- Sets it to 1 on every Curiosity that was ever raised (`raised_at` is set). The count was never kept before, so one asked twice before shows 1.
+- Deletes nothing. No prompt, Copy slot or Platform Setting changes, so there's nothing to copy before the deploy or merge by hand after it.
+
+**What you need to do:** nothing beyond the usual deploy (`docs/DEPLOYMENT_GUIDE.md`).
+
+**Check after the deploy (optional):**
+
+```sh
+ssh zeph-deploy 'cd ~/zeph && docker compose exec -T postgres sh -c "psql -U \$POSTGRES_USER -d \$POSTGRES_DB -c \"select version_num from alembic_version\" -c \"select times_raised, count(*) from curiosities group by 1\""'
+```
+
+`version_num` should be `0121` or later, and right after the deploy every Curiosity should have a `times_raised` of 0 or 1 (it grows from there as Zeph asks them).
+
+**Rolling back:** the downgrade drops the column. Only the try counts made since the deploy are lost.
+
+**What the friend testing it loses:** nothing. Their Curiosities keep everything; their lines just gain the last day, the tries and the Agenda mark.
+
 ## Completion
 
 - Completed: 2026-12-01
