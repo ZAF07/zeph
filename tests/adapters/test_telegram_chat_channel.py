@@ -73,6 +73,38 @@ def test_a_text_is_sent_on_its_own_when_it_replies_to_nothing() -> None:
     assert calls == [("sendMessage", {"chat_id": 42, "text": "hey"})]
 
 
+def test_a_sent_text_gives_back_its_telegram_message_id() -> None:
+    calls: list[tuple[str, dict[str, object]]] = []
+    channel = channel_answering(lambda path, body: ok({"message_id": 777}), calls)
+
+    assert channel.send_text(42, "hey") == 777
+
+
+def test_a_sent_text_telegram_gives_no_id_for_has_none() -> None:
+    calls: list[tuple[str, dict[str, object]]] = []
+    channel = channel_answering(lambda path, body: ok({}), calls)
+
+    assert channel.send_text(42, "hey") is None
+
+
+def test_the_webhook_asks_for_messages_and_reactions() -> None:
+    calls: list[tuple[str, dict[str, object]]] = []
+    channel = channel_answering(lambda path, body: ok(True), calls)
+
+    channel.register_webhook("https://example.com/telegram/webhook", "s3cret")
+
+    assert calls == [
+        (
+            "setWebhook",
+            {
+                "url": "https://example.com/telegram/webhook",
+                "secret_token": "s3cret",
+                "allowed_updates": ["message", "message_reaction"],
+            },
+        )
+    ]
+
+
 def test_a_text_replying_to_a_message_is_sent_even_if_the_original_is_gone() -> None:
     calls: list[tuple[str, dict[str, object]]] = []
     channel = channel_answering(lambda path, body: ok({}), calls)

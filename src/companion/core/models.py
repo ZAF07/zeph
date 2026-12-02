@@ -544,12 +544,17 @@ class ConnectionToken:
 
 
 class MessageKind(StrEnum):
-    """What kind of message it is."""
+    """What kind of message it is.
+
+    A reaction is a User's emoji on one of the Companion's texts, saved as
+    a line that quotes the Companion's text, so its words are not theirs.
+    """
 
     TEXT = "text"
     STICKER = "sticker"
     PHOTO = "photo"
     UNSUPPORTED = "unsupported"
+    REACTION = "reaction"
 
 
 @dataclass(frozen=True)
@@ -682,6 +687,27 @@ class IncomingMessage:
     replied_to: RepliedToText | None = None
 
 
+@dataclass(frozen=True)
+class ChannelReaction:
+    """A person's reactions on a message, as they are now, from the chat channel.
+
+    Attributes:
+        sender_id: The account ID on the chat channel of who reacted.
+        chat_id: The chat the message is in.
+        message_id: The chat channel's ID for the message reacted to.
+        emojis: The plain emojis now on the message, in order; empty when
+            the reaction was taken away or is only a custom emoji.
+        has_other_reaction: True when a reaction that isn't a plain emoji,
+            like a custom emoji, is now on the message.
+    """
+
+    sender_id: int
+    chat_id: int
+    message_id: int
+    emojis: tuple[str, ...]
+    has_other_reaction: bool
+
+
 class MessageDirection(StrEnum):
     """Who a message in a Conversation came from."""
 
@@ -725,8 +751,9 @@ class ConversationMessage:
         photos: The photos the message came with, as chat channel IDs.
         sticker: The sticker a User sent, for a sticker message from them.
         replied_to: The earlier text a User's message replies to, if any.
-        chat_message_id: The chat channel's ID for a User's message, so the
-            Companion can reply to it; None if not known.
+        chat_message_id: The chat channel's ID for the message, so the
+            Companion can reply to a User's message and a reaction on the
+            Companion's text can be matched; None if not known.
     """
 
     id: UUID

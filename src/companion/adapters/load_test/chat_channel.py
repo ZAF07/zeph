@@ -17,15 +17,19 @@ class LoggingChatChannel:
 
     def send_text(
         self, chat_id: int, text: str, reply_to_message_id: int | None = None
-    ) -> None:
+    ) -> int | None:
         """Log that a text was sent.
 
         Args:
             chat_id: The chat it is for.
             text: The text; not logged.
             reply_to_message_id: The message it replies to; not logged.
+
+        Returns:
+            None, as nothing was really sent.
         """
         logger.info("%s%s", SENT_TEXT_LOG_PREFIX, chat_id)
+        return None
 
     def show_typing(self, chat_id: int) -> None:
         """Do nothing; typing is shown too often to log.

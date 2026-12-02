@@ -181,14 +181,19 @@ class ConversationService:
             self._clock.sleep(typing_pause_seconds(part.text, settings))
             before_sending()
             try:
-                self._chat_channel.send_text(
+                chat_message_id = self._chat_channel.send_text(
                     chat_id, part.text, part.reply_to_message_id
                 )
             except Exception as error:
                 if number > 0:
                     raise ReplyPartlySentError from error
                 raise
-            self._save(conversation_id, MessageDirection.OUTGOING, part.text)
+            self._save(
+                conversation_id,
+                MessageDirection.OUTGOING,
+                part.text,
+                chat_message_id=chat_message_id,
+            )
         if shared_photo_id is not None:
             before_sending()
             self._send_shared_photo(user_id, conversation_id, chat_id, shared_photo_id)
@@ -261,8 +266,13 @@ class ConversationService:
             chat_id: The chat to send to.
             text: The message, sent whole even if it has blank lines.
         """
-        self._chat_channel.send_text(chat_id, text)
-        self._save(conversation_id, MessageDirection.OUTGOING, text)
+        chat_message_id = self._chat_channel.send_text(chat_id, text)
+        self._save(
+            conversation_id,
+            MessageDirection.OUTGOING,
+            text,
+            chat_message_id=chat_message_id,
+        )
 
     def deliver_notice(self, user_id: UUID, chat_id: int, text: str) -> None:
         """Send a message the Companion wasn't asked to write, and save it.
@@ -276,11 +286,16 @@ class ConversationService:
             chat_id: The chat to send to.
             text: The message.
         """
-        self._chat_channel.send_text(chat_id, text)
+        chat_message_id = self._chat_channel.send_text(chat_id, text)
         conversation_id = self._open_conversation_id(
             user_id, self._repositories.platform_settings.load()
         )
-        self._save(conversation_id, MessageDirection.OUTGOING, text)
+        self._save(
+            conversation_id,
+            MessageDirection.OUTGOING,
+            text,
+            chat_message_id=chat_message_id,
+        )
 
     def _open_conversation_id(self, user_id: UUID, settings: PlatformSettings) -> UUID:
         """Find the User's open Conversation, or start a new one.
@@ -361,6 +376,7 @@ class ConversationService:
         kind: MessageKind = MessageKind.TEXT,
         sent_at: datetime | None = None,
         photos: tuple[ChannelPhoto, ...] = (),
+        chat_message_id: int | None = None,
     ) -> None:
         """Save one message to a Conversation.
 
@@ -371,6 +387,7 @@ class ConversationService:
             kind: What kind of message it is.
             sent_at: When it was sent; now if not given.
             photos: The photos it came with.
+            chat_message_id: The chat channel's ID for it, if known.
         """
         self._repositories.conversations.add_message(
             ConversationMessage(
@@ -381,5 +398,6 @@ class ConversationService:
                 content=text,
                 sent_at=sent_at or self._clock.now(),
                 photos=photos,
+                chat_message_id=chat_message_id,
             )
         )

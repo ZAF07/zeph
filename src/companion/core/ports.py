@@ -182,7 +182,7 @@ class ChatChannel(Protocol):
 
     def send_text(
         self, chat_id: int, text: str, reply_to_message_id: int | None = None
-    ) -> None:
+    ) -> int | None:
         """Send one text message, optionally as a reply to an earlier one.
 
         A reply whose earlier message can't be found is sent on its own.
@@ -192,6 +192,10 @@ class ChatChannel(Protocol):
             text: The message text.
             reply_to_message_id: The chat channel's ID of the message it replies
                 to; None to send it on its own.
+
+        Returns:
+            The chat channel's ID for the sent message, so a reaction on it
+            can be matched; None if not known.
 
         Raises:
             ChatBlockedError: If it can't reach the person, e.g. they blocked us.
