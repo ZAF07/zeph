@@ -367,23 +367,18 @@ Without the section nothing breaks: Zeph just doesn't get the examples.
 
 ### 0129: Zeph uses emojis when they fit, and reads yours (2 Dec 2026)
 
-0129 changes `response_prompt` and `understanding_prompt` (emojis issue 01). Each reloads only if you never edited it. If the log says "Kept the stored response_prompt", keep your text and add this as its last bullet, after "When they reply to a photo or sticker you can't see…" (step 6):
+0129 changes `response_prompt` and `understanding_prompt` (emojis issue 01). Each reloads only if you never edited it. Prod's copies of both are your own rewrites (checked 2 Dec 2026), so 0129 keeps them and the log says "Kept the stored response_prompt" and "Kept the stored understanding_prompt". Then (step 6):
 
-```
-- Use an emoji only when it fits the moment, like a friend would: a joke,
-  good news, warmth or a tease. Most of your texts have none. At most one
-  emoji in a text, and never just as decoration. No emoji when the moment
-  is heavy or sad, unless they used one first. Copy their emoji habits: if
-  they rarely use emojis, you rarely do too.
-```
+1. Admin → Prompts & models → Reply → Prompt. Under "## Natural texting style", add this as the last bullet, after "- Avoid sounding like a customer support bot, a self-help article, or a therapist following a script." Save.
 
-If the log says "Kept the stored understanding_prompt", keep your text and add this paragraph after the one ending "…reads differently from lunchtime on a Tuesday.", before "Keep what they said apart from what you guess." (step 6):
+   ```
+   - Use an emoji only when it fits the moment, like a friend would: a joke, good news, warmth or a tease. Most of your texts have none. At most one emoji in a text, and never just as decoration. No emoji when the moment is heavy or sad, unless they used one first. Copy their emoji habits: if they rarely use emojis, you rarely do too.
+   ```
 
-```
-Read their emojis, and the emoji of a sticker they send (shown as
-"[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭".
-An emoji can show a mood their words don't, or make the words sarcastic.
-Note what it shows in feelings and mood.
-```
+2. Admin → Prompts & models → Understanding → Prompt. Under "## 2. Understand Their Inner Experience", add this paragraph after "A person can experience several emotions simultaneously. …", with one empty line on each side. Save.
+
+   ```
+   Read their emojis, and the emoji of a sticker they send (shown as "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭". An emoji can show a mood their words don't, or make the words sarcastic. Note what it shows in feelings and mood.
+   ```
 
 Without them nothing breaks: Zeph just keeps its old emoji habits.

@@ -43,41 +43,33 @@ A prompt change only. No code paths change.
 
 ## When you deploy (owner): what migration 0129 needs from you
 
-0129 changes two prompts: `response_prompt` (the Reply) and `understanding_prompt`. Each one reloads by itself **only if you never edited it on the Dashboard**. If you did, your edit is kept and you add the new part by hand. Nothing else needs doing: no data moves, no setting to turn on.
+0129 changes two prompts: `response_prompt` (the Reply) and `understanding_prompt`. Each reloads by itself only where nobody edited it.
 
-I could not check prod for you (read-only `ssh zeph-deploy` was blocked for me), so do this:
+**Checked on prod on 2 Dec 2026 (read only):** prod is on migration **0120**, and both prompts are your own rewrites (their text matches no seed version ever). No migration from 0121 to 0128 touches them. So the deploy **keeps both** and you paste the new parts by hand. Copies of both, as they are on prod now: `.scratch/pattern-pipeline/prod-prompt-copies/response_prompt.prod-2026-12-02.txt` and `understanding_prompt.prod-2026-12-02.txt`. No data moves and nothing else needs turning on.
 
-1. **Before deploying:** Dashboard → Admin → Prompts & models → **Reply** and **Understanding**. If both say "Using the starting values", deploy and skip to step 3.
-2. **If one says "Last saved … by …"** and you edit it again before deploying, take a copy first (guide, "Before a deploy", step 3).
-3. **After deploying**, run:
+1. **Before deploying:** if you edit either prompt on the Dashboard before this deploy, that's fine: the spots below stay the same as long as you keep those headings.
+2. **After deploying**, check the log:
 
    ```
    ssh zeph-deploy 'cd ~/zeph && docker compose logs backend 2>&1 | grep "Kept the stored"'
    ```
 
-   - No line naming `response_prompt` or `understanding_prompt`: both reloaded. Done.
-   - A line `Kept the stored response_prompt`: Admin → Prompts & models → Reply → Prompt. Keep your text and add this as the **last** bullet, after "When they reply to a photo or sticker you can't see…". Save.
+   Expect lines for `response_prompt` and `understanding_prompt` (plus the ones other issues' notes expect, such as `persona` and `reply_plan_prompt`).
+3. **Reply prompt:** Admin → Prompts & models → Reply → Prompt. Under **"## Natural texting style"**, add this as the last bullet, right after "- Avoid sounding like a customer support bot, a self-help article, or a therapist following a script." Save.
 
-     ```
-     - Use an emoji only when it fits the moment, like a friend would: a joke,
-       good news, warmth or a tease. Most of your texts have none. At most one
-       emoji in a text, and never just as decoration. No emoji when the moment
-       is heavy or sad, unless they used one first. Copy their emoji habits: if
-       they rarely use emojis, you rarely do too.
-     ```
+   ```
+   - Use an emoji only when it fits the moment, like a friend would: a joke, good news, warmth or a tease. Most of your texts have none. At most one emoji in a text, and never just as decoration. No emoji when the moment is heavy or sad, unless they used one first. Copy their emoji habits: if they rarely use emojis, you rarely do too.
+   ```
 
-   - A line `Kept the stored understanding_prompt`: Admin → Prompts & models → Understanding → Prompt. Keep your text and add this paragraph after the one ending "…reads differently from lunchtime on a Tuesday." and before "Keep what they said apart from what you guess." (one empty line on each side). Save.
+4. **Understanding prompt:** Admin → Prompts & models → Understanding → Prompt. Under **"## 2. Understand Their Inner Experience"**, add this paragraph right after "A person can experience several emotions simultaneously. Someone expressing excitement may also be uncertain. Someone expressing anger may also feel disappointed." with one empty line before and after it. Save.
 
-     ```
-     Read their emojis, and the emoji of a sticker they send (shown as
-     "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭".
-     An emoji can show a mood their words don't, or make the words sarcastic.
-     Note what it shows in feelings and mood.
-     ```
+   ```
+   Read their emojis, and the emoji of a sticker they send (shown as "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭". An emoji can show a mood their words don't, or make the words sarcastic. Note what it shows in feelings and mood.
+   ```
 
-4. **Check:** send Zeph "got some great news today!!" (expect at most one emoji per text), and "fine 😭" after Zeph asks how you are (expect Zeph to treat it as not fine). In the Model Call Log, the Understanding for "fine 😭" should say it isn't really fine.
+5. **Check:** send Zeph "got some great news today!!" (expect at most one emoji per text). After Zeph asks how you are, send "fine 😭" (expect Zeph to treat it as not fine). In the Model Call Log, the Understanding for "fine 😭" should say it isn't really fine.
 
-The same steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, entry "0129". Without them nothing breaks: Zeph just keeps its old emoji habits.
+Without steps 3 and 4 nothing breaks: Zeph just keeps its old emoji habits. The same steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, entry "0129".
 
 ## Completion
 
