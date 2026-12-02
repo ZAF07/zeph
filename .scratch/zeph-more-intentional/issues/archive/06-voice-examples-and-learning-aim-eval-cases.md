@@ -144,4 +144,11 @@ The reply call's instructions held "How you sound" only in the new run. The new 
 ## Completion
 
 - Completed: 2026-12-02
-- Commit: <filled in after the merge>
+- Commits on branch `intentional-06-voice-and-aim-evals`:
+  - `7ec59f99` "Learning Aim Eval cases: 8 aim- Understanding cases, aim checks, a Conversation before a break and a Curiosity's last day (intentional issue 06)"
+  - `ba653114` "Persona shows Zeph's voice by example: the owner's 16 traits with not-this/like-this, migration 0127 and hand-merge steps (intentional issue 06)"
+  - `04410af9` "Review fixes: one helper for made-up messages, one 'no aim' word, shorter aim checks; topic-spent case no longer judges a brush-off; deploy notes for the owner (intentional issue 06)"
+  - `fb6142a2` "Intentional issue 06 done: archive the issue with evidence; CONTEXT and message pipeline say the Persona's voice is shown by example"
+  - `75731742` "Renumber the voice migration to 0128 after message-pipeline issue 21 took 0127; deploy notes cover 0127 (intentional issue 06)"
+- Merged to main in `6ae68a16` "Merge branch 'intentional-06-voice-and-aim-evals': Zeph's voice shown by example in the Persona, and 8 Learning Aim Eval cases (intentional issue 06)", then `72fe8477` "Merge branch 'intentional-06-voice-and-aim-evals': renumber the voice migration to 0128 (intentional issue 06)". Between the two, `main` briefly had two migrations numbered 0127 (pushed by another session along with `acfd16f1`); `72fe8477` fixes it. Deploy from `72fe8477` or later.
+- Checks on the final code: `uv run pytest` 3026 passed; `ruff check`, `ruff format --check` and `mypy src` clean.
