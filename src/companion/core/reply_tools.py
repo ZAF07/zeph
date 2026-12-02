@@ -37,6 +37,8 @@ class ReplyOffer:
         instructions: What to add to the reply's instructions; "" if nothing.
         picked: The sticker or Shared Photo a tool picked while the reply was
             written, to send after its text; None until one is picked.
+        reaction: The emoji a tool picked to react to the User's newest text
+            with, before the reply's texts; None until one is picked.
         closing_text: A fixed text a tool asked to send, word for word, as
             the last text message of the reply; "" if none.
         correction: Reads the reply as written and returns what to tell the
@@ -48,6 +50,7 @@ class ReplyOffer:
     tools: list[ChatTool] = field(default_factory=list)
     instructions: str = ""
     picked: Attachment | None = None
+    reaction: str | None = None
     closing_text: str = ""
     correction: Callable[[str], str] | None = None
 
