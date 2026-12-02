@@ -44,3 +44,4 @@ A prompt change only. No code paths change.
 ## Completion
 
 - Completed: 2026-12-02
+- Commit: be987339 (merge into main, "Merge branch 'emojis-01-emojis-in-replies': Zeph uses an emoji when the moment fits and reads the User's emojis as feeling (emojis issue 01)"). Branch commits: 03fb55ac (prompts, migration, tests), f1709f6f (archive), 2ac05647 (message pipeline doc), 058afe71 (migration renumbered to 0129), 44d44401 (evidence after rebase)
