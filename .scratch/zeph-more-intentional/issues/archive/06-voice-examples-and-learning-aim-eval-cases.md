@@ -1,6 +1,6 @@
 # 06 — Voice examples and Learning Aim Eval cases
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: 01, 02, 03, 04
 
@@ -20,11 +20,16 @@ Zeph's voice is shown by example, and the Learning Aim's behaviour can be checke
 
 ## Acceptance criteria
 
-- [ ] The owner approved the voice pairs (recorded in Comments), and they are in the seeded `persona`; its migration keeps an Admin-edited Persona; the deploy guide has its hand-merge steps
-- [ ] The 8 `aim-` cases are in the seed and load on the Dashboard's Eval cases, each with its rules and field checks
-- [ ] The estimate for running all 8, and for one, is in Comments
-- [ ] Checked in the running app (`/run`): a reply after the Persona change reads in the new voice; the cases show on the Dashboard
-- [ ] pytest, ruff, ruff format and mypy pass
+- [x] The owner approved the voice pairs (recorded in Comments), and they are in the seeded `persona`; its migration keeps an Admin-edited Persona; the deploy guide has its hand-merge steps
+  - Evidence: owner wrote and approved the 16 traits in chat on 2 Dec 2026 (Comments). Seed `persona` ends with "How you sound…"; `tests/test_voice_examples.py` checks the reload where unedited, an Admin-edited Persona kept (migration 0127, `reload_prompt_unless_edited`) and each trait's not-this/like-this. Guide entry "0127" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+- [x] The 8 `aim-` cases are in the seed and load on the Dashboard's Eval cases, each with its rules and field checks
+  - Evidence: `tests/test_learning_aim_eval_cases.py::test_the_eight_aim_cases_are_seeded_each_with_rules_and_aim_checks`; /run: all 8 rows in the worktree's `eval_cases` and on Admin → Evals → Eval cases → Understanding, edit pages showing "Before a break", "Aim comes from"/"Aim status" and "Last day to ask: 0", no page errors.
+- [x] The estimate for running all 8, and for one, is in Comments
+  - Evidence: Comments 2 Dec, "Cost estimate": all 8 about S$0.20, one 1-Message case about S$0.02 (and `make eval`'s rough S$0.055 / S$0.0069).
+- [x] Checked in the running app (`/run`): a reply after the Persona change reads in the new voice; the cases show on the Dashboard
+  - Evidence: Comments "/run: a reply in the new voice" (old vs new Persona, same messages, real model; 0127 ran on the worktree stack) and the Dashboard check above.
+- [x] pytest, ruff, ruff format and mypy pass
+  - Evidence: full suite 2997 passed (6 min 49 s); after the review fixes ruff, ruff format and mypy clean and 265 affected tests passed; full suite run again after the final rebase (see Completion).
 
 ## When you deploy (owner): what the migrations need from you
 
@@ -134,3 +139,8 @@ Worktree stack rebuilt: migration 0127 ran (`alembic_version` = 0127) and the st
 | ugh and my pay is late AGAIN. third month now | "Third time is taking the piss, honestly. Once is a mistake, three months running is a pattern." / "Still, the ceiling went up. That's yours, not theirs." | "Oh for god's sake. Third month running isn't bad luck, that's a pattern." / "That'd wear anyone down. Is it leaving you short, or is it more the being messed about that's getting to you?" |
 
 The reply call's instructions held "How you sound" only in the new run. The new voice is more expressive (caps, emoji, "Oh for god's sake"), as the section asks. Caveats for the owner: the first new reply asked two questions, and "fighting you for ages" claims a history with a brand-new User ("Be familiar without pretending"). Model behaviour, not code; worth watching on prod.
+
+## Completion
+
+- Completed: 2026-12-02
+- Commit: <filled in after the merge>

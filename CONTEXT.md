@@ -21,7 +21,7 @@ The AI conversational partner a User talks to.
 _Avoid_: Bot, assistant, agent
 
 **Persona**:
-The Companion's voice and character — human in style, honest that it is an AI. Managed by Admins. It has two parts that Admins tune apart: its voice (how it talks) and its Outlook. In the MVP there is one Persona and Users never pick a style: the Companion adapts to how each User messages (they set only how direct it is, with its Read and with its questions). After the MVP there will be several Personas (e.g. mindfulness, Buddhist philosophy, Japanese philosophy), and Users choose one from those their plan includes.
+The Companion's voice and character — human in style, honest that it is an AI. Managed by Admins. It has two parts that Admins tune apart: its voice (how it talks) and its Outlook. Its voice is shown by example as well as described: traits of how Zeph sounds, each with a "not this" and a "like this", for feel only and never to be copied word for word. The Reply and Check-ins both read it, so they sound like the same person. In the MVP there is one Persona and Users never pick a style: the Companion adapts to how each User messages (they set only how direct it is, with its Read and with its questions). After the MVP there will be several Personas (e.g. mindfulness, Buddhist philosophy, Japanese philosophy), and Users choose one from those their plan includes.
 _Avoid_: System prompt, personality, character
 
 **Outlook**:
