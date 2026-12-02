@@ -474,6 +474,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 embedder=dependencies.embedder,
                 clock=dependencies.clock,
                 pattern_catalog=pattern_catalog_service,
+                model_call_log=model_call_log,
             ),
             move_outcome_keeper=MoveOutcomeKeeper(
                 repositories=dependencies.repositories,

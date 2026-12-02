@@ -25,6 +25,7 @@ from companion.core.curiosities import (
 from companion.core.familiarity import describe_familiarity
 from companion.core.learning_aims import (
     describe_carried_aim,
+    describe_learning_aim_shape,
     format_learning_aim,
     last_held_aim,
     read_learning_aim,
@@ -1457,7 +1458,8 @@ def describe_reply_plan_shape(
         offered and which it chose, whether a Pattern was used and
         offered, how many Curiosities were offered and whether one is
         asked, whether a ready Pattern was offered and is to be shared,
-        and each Agenda entry's kind of aim; never any words.
+        each Agenda entry's kind of aim and the Learning Aim's shape; never
+        any words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1482,6 +1484,11 @@ def describe_reply_plan_shape(
         pattern_to_share_offered=pattern_to_share_offered,
         pattern_share_planned=form.pattern_to_share is not None,
         agenda_aims=tuple(entry.kind for entry in agenda),
+        learning_aim=(
+            describe_learning_aim_shape(form.learning_aim)
+            if form.learning_aim
+            else None
+        ),
     )
 
 

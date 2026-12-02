@@ -56,6 +56,9 @@ from companion.core.models import (
     KnowledgeFileType,
     KnowledgeStatus,
     KnowledgeUpload,
+    LearningAimShape,
+    LearningAimSource,
+    LearningAimStatus,
     LibrarySticker,
     MemoryCategory,
     MemoryCategoryDetails,
@@ -611,6 +614,17 @@ class UnderstandingShapeResponse(BaseModel):
     past_look_ups: int
 
 
+class LearningAimShapeResponse(BaseModel):
+    """The shape of a Reply Plan's Learning Aim: source, status, counts; never words."""
+
+    source: LearningAimSource
+    status: LearningAimStatus
+    changed: bool
+    brushed_off: bool
+    learned: int
+    missing: int
+
+
 class ReplyPlanShapeResponse(BaseModel):
     """The shape of a Reply Plan: the Need, Move names, counts, Read and Pattern facts.
 
@@ -638,6 +652,7 @@ class ReplyPlanShapeResponse(BaseModel):
     pattern_share_planned: bool | None
     pattern_shared: bool | None
     agenda_aims: list[AimKind] | None
+    learning_aim: LearningAimShapeResponse | None
 
 
 class CheckInShapeResponse(BaseModel):
@@ -652,6 +667,13 @@ class TaggingShapeResponse(BaseModel):
 
     tagged: int
     dropped: int
+
+
+class CuriosityKeepingShapeResponse(BaseModel):
+    """How many Curiosities came from aims, and aims skipped as brushed off."""
+
+    written_from_aims: int
+    skipped_as_brushed_off: int
 
 
 class ModelCallResponse(BaseModel):
@@ -672,6 +694,7 @@ class ModelCallResponse(BaseModel):
     check_in_shape: CheckInShapeResponse | None
     reply_plan_shape: ReplyPlanShapeResponse | None
     tagging_shape: TaggingShapeResponse | None
+    curiosity_keeping_shape: CuriosityKeepingShapeResponse | None
 
 
 class ModelCallTraceResponse(BaseModel):
@@ -1182,6 +1205,32 @@ def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeRespons
         pattern_share_planned=shape.pattern_share_planned,
         pattern_shared=shape.pattern_shared,
         agenda_aims=list(shape.agenda_aims) if shape.agenda_aims is not None else None,
+        learning_aim=(
+            to_learning_aim_shape_response(shape.learning_aim)
+            if shape.learning_aim
+            else None
+        ),
+    )
+
+
+def to_learning_aim_shape_response(
+    shape: LearningAimShape,
+) -> LearningAimShapeResponse:
+    """Describe a Reply Plan's Learning Aim shape for the admin area.
+
+    Args:
+        shape: The shape.
+
+    Returns:
+        The response body.
+    """
+    return LearningAimShapeResponse(
+        source=shape.source,
+        status=shape.status,
+        changed=shape.changed,
+        brushed_off=shape.brushed_off,
+        learned=shape.learned,
+        missing=shape.missing,
     )
 
 
@@ -1231,6 +1280,14 @@ def to_model_call_response(call: ModelCall) -> ModelCallResponse:
                 tagged=call.tagging_shape.tagged, dropped=call.tagging_shape.dropped
             )
             if call.tagging_shape
+            else None
+        ),
+        curiosity_keeping_shape=(
+            CuriosityKeepingShapeResponse(
+                written_from_aims=call.curiosity_keeping_shape.written_from_aims,
+                skipped_as_brushed_off=call.curiosity_keeping_shape.skipped_as_brushed_off,
+            )
+            if call.curiosity_keeping_shape
             else None
         ),
     )

@@ -1149,6 +1149,7 @@ model_calls = Table(
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
     Column("tagging_shape", JSONB(none_as_null=True)),
+    Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
 
 eval_cases = Table(
@@ -1283,4 +1284,5 @@ eval_model_calls = Table(
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
     Column("tagging_shape", JSONB(none_as_null=True)),
+    Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )

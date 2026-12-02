@@ -1,6 +1,9 @@
 import type {
   AimKind,
   CheckInShape,
+  CuriosityKeepingShape,
+  LearningAimShape,
+  LearningAimSource,
   ModelStep,
   ReplyPlanShape,
   TaggingShape,
@@ -136,6 +139,25 @@ export function taggingShapeFacts(
   ];
 }
 
+/**
+ * Lists the facts of a Conversation end's Curiosity keeping call, as labels
+ * and values.
+ *
+ * @param shape - The call's shape.
+ * @returns E.g. "Curiosities from aims: 1", "Aims skipped as brushed off: 1".
+ */
+export function curiosityKeepingShapeFacts(
+  shape: CuriosityKeepingShape,
+): { label: string; value: string }[] {
+  return [
+    { label: "Curiosities from aims", value: String(shape.written_from_aims) },
+    {
+      label: "Aims skipped as brushed off",
+      value: String(shape.skipped_as_brushed_off),
+    },
+  ];
+}
+
 const intensityLabels: Record<UnderstandingShape["intensity"], string> = {
   low: "Low",
   medium: "Medium",
@@ -251,6 +273,56 @@ function agendaFacts(
   ];
 }
 
+const LEARNING_AIM_SOURCE_LABELS: Record<LearningAimSource, string> = {
+  conversation: "From conversation",
+  curiosity: "From curiosity",
+  thread: "From Life Thread",
+  engaging: "Keeping it engaging",
+};
+
+/**
+ * Writes a Learning Aim's shape in one line.
+ *
+ * @param aim - The aim's shape.
+ * @returns E.g. "From curiosity · learning · 1 learned, 2 missing", with
+ * "brushed off" or "changed" before the counts when it changed this reply.
+ */
+function describeLearningAim(aim: LearningAimShape): string {
+  const change = aim.brushed_off ? "brushed off" : aim.changed ? "changed" : "";
+  return [
+    LEARNING_AIM_SOURCE_LABELS[aim.source],
+    aim.status.replace("_", " "),
+    change,
+    `${aim.learned} learned, ${aim.missing} missing`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/**
+ * Says what the Reply Plan's Learning Aim was, without its words.
+ *
+ * @param shape - The Reply Plan's shape.
+ * @returns "Learning aim: From curiosity · learning · 1 learned, 2 missing",
+ * or "None" when it held none; nothing for a trace saved before it was
+ * recorded.
+ */
+function learningAimFacts(
+  shape: ReplyPlanShape,
+): { label: string; value: string }[] {
+  if (shape.learning_aim === undefined) {
+    return [];
+  }
+  return [
+    {
+      label: "Learning aim",
+      value: shape.learning_aim
+        ? describeLearningAim(shape.learning_aim)
+        : "None",
+    },
+  ];
+}
+
 /**
  * Lists the facts of a Reply Plan's shape, as labels and values.
  *
@@ -259,7 +331,8 @@ function agendaFacts(
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Pattern:
  * Used, not offered", "Check-in Kinds offered: 2", "Check-in Kind chosen:
  * None", "Curiosities offered: 2", "Curiosity asked: Yes", "Pattern to
- * share: Shared", "Agenda: Suspected Pattern, part of life".
+ * share: Shared", "Agenda: Suspected Pattern, part of life", "Learning aim:
+ * From curiosity · learning · 1 learned, 2 missing".
  */
 export function replyPlanShapeFacts(
   shape: ReplyPlanShape,
@@ -291,5 +364,6 @@ export function replyPlanShapeFacts(
     ...curiosityFacts(shape),
     ...patternToShareFacts(shape),
     ...agendaFacts(shape),
+    ...learningAimFacts(shape),
   ];
 }

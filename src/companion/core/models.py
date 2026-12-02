@@ -2779,6 +2779,27 @@ class AimKind(StrEnum):
 
 
 @dataclass(frozen=True)
+class LearningAimShape:
+    """The shape of a Reply Plan's Learning Aim. Never any words.
+
+    Attributes:
+        source: Where the aim came from.
+        status: How far it has got.
+        changed: Whether it changed in this reply.
+        brushed_off: Whether it changed because the User brushed it off.
+        learned: How many things Zeph has learned toward it.
+        missing: How many things Zeph still wants to learn.
+    """
+
+    source: LearningAimSource
+    status: LearningAimStatus
+    changed: bool
+    brushed_off: bool
+    learned: int
+    missing: int
+
+
+@dataclass(frozen=True)
 class ReplyPlanShape:
     """The shape of a Reply Plan, kept for every User. Never any words.
 
@@ -2822,6 +2843,8 @@ class ReplyPlanShape:
             check hasn't run.
         agenda_aims: The kind of aim of each Agenda entry it was given, in
             rank order; None on a shape saved before this was recorded.
+        learning_aim: The shape of the Learning Aim it held; None when it
+            held none, or on a shape saved before this was recorded.
     """
 
     need: str
@@ -2845,6 +2868,7 @@ class ReplyPlanShape:
     pattern_share_planned: bool | None = None
     pattern_shared: bool | None = None
     agenda_aims: tuple[AimKind, ...] | None = None
+    learning_aim: LearningAimShape | None = None
 
 
 @dataclass(frozen=True)
@@ -2871,6 +2895,21 @@ class TaggingShape:
 
     tagged: int
     dropped: int
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingShape:
+    """The shape of a Conversation end's Curiosity keeping: counts, never words.
+
+    Attributes:
+        written_from_aims: How many Curiosities code wrote from Learning
+            Aims that weren't learned.
+        skipped_as_brushed_off: How many Learning Aims were left alone
+            because the User brushed them off.
+    """
+
+    written_from_aims: int
+    skipped_as_brushed_off: int
 
 
 @dataclass(frozen=True)
@@ -2902,6 +2941,10 @@ class ModelCall:
         tagging_shape: How many Observations a Pattern tagging call wrote
             and how many were dropped, kept for every User; None for other
             steps.
+        curiosity_keeping_shape: How many Curiosities a Curiosity keeping
+            call's Conversation end wrote from Learning Aims and how many
+            aims it skipped as brushed off, kept for every User; None for
+            other steps.
     """
 
     id: UUID
@@ -2921,6 +2964,7 @@ class ModelCall:
     check_in_shape: CheckInShape | None = None
     reply_plan_shape: ReplyPlanShape | None = None
     tagging_shape: TaggingShape | None = None
+    curiosity_keeping_shape: CuriosityKeepingShape | None = None
 
 
 @dataclass(frozen=True)

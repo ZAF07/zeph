@@ -26,6 +26,7 @@ from companion.core.models import (
     CountedUnmatchedEntry,
     Curiosity,
     CuriosityChanges,
+    CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
     DeletedQuote,
@@ -2667,6 +2668,18 @@ class ModelCallRepository(Protocol):
         Args:
             trace_id: The trace's ID.
             shape: How many Observations were tagged and dropped.
+        """
+        ...
+
+    def set_curiosity_keeping_shape(
+        self, trace_id: UUID, shape: CuriosityKeepingShape
+    ) -> None:
+        """Save a Curiosity keeping call's shape on a trace's newest such call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: How many Curiosities were written from Learning Aims and
+                how many aims were skipped as brushed off.
         """
         ...
 
