@@ -532,6 +532,7 @@ curiosities = Table(
     Column("guess_result", Text),
     Column("pattern_type_id", Text),
     Column("sign_id", Text),
+    Column("times_raised", Integer, nullable=False, server_default="0"),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -1076,6 +1077,17 @@ check_ins = Table(
     Column("curiosity_id", Uuid, ForeignKey("curiosities.id", ondelete="SET NULL")),
     Column("requested_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
     Column("woven_in", Boolean, nullable=False, server_default="false"),
+    Column(
+        "learning_aim_reply_plan_id",
+        Uuid,
+        ForeignKey("reply_plans.id", ondelete="SET NULL"),
+    ),
+    Column(
+        "replied_in_conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
 )
 
 feature_switches = Table(
@@ -1137,6 +1149,7 @@ model_calls = Table(
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
     Column("tagging_shape", JSONB(none_as_null=True)),
+    Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
 
 eval_cases = Table(
@@ -1271,4 +1284,5 @@ eval_model_calls = Table(
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
     Column("tagging_shape", JSONB(none_as_null=True)),
+    Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )

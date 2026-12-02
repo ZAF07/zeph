@@ -1,11 +1,13 @@
 import json
+from collections.abc import Sequence
 from datetime import timedelta
 from typing import Any
 
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.core.models import ChatLine, ChatRole
+from companion.core.incoming_messages import reply_failed_message
+from companion.core.models import ChatLine, ChatRole, PlatformSettings
 from tests.conftest import DASHBOARD_URL
 from tests.fakes import (
     FakeAuthVerifier,
@@ -228,9 +230,40 @@ def test_user_gets_a_fallback_reply_when_the_model_fails(
 
     assert send_to_webhook(client, telegram_text_update("hi")) == 200
 
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        seeded_settings["reply_failed_message"]
-    ]
+    [sent] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
+    assert sent in seeded_settings["reply_failed_messages"]
+
+
+def test_the_fallback_reply_is_one_of_the_admin_set_texts(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    set_platform_setting(engine, "reply_failed_messages", ["Give me a sec, ask again?"])
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script(TimeoutError("DeepSeek timed out"))
+
+    send_to_webhook(client, telegram_text_update("hi"))
+
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["Give me a sec, ask again?"]
+
+
+def test_each_fallback_reply_picks_one_text_from_the_list_at_random(
+    seeded_settings: dict[str, Any],
+) -> None:
+    texts = ["first", "second", "third"]
+    settings = PlatformSettings({**seeded_settings, "reply_failed_messages": texts})
+    offered: list[Sequence[str]] = []
+
+    def choose_last(choices: Sequence[str]) -> str:
+        offered.append(choices)
+        return choices[-1]
+
+    assert reply_failed_message(settings, choose_last) == "third"
+    assert offered == [texts]
+    assert {reply_failed_message(settings) for _ in range(200)} == set(texts)
 
 
 def test_user_gets_a_fallback_reply_when_the_model_returns_nothing(
@@ -245,6 +278,5 @@ def test_user_gets_a_fallback_reply_when_the_model_returns_nothing(
 
     send_to_webhook(client, telegram_text_update("hi"))
 
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        seeded_settings["reply_failed_message"]
-    ]
+    [sent] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
+    assert sent in seeded_settings["reply_failed_messages"]

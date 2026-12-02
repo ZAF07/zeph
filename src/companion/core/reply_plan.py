@@ -23,6 +23,13 @@ from companion.core.curiosities import (
     why_none_asked,
 )
 from companion.core.familiarity import describe_familiarity
+from companion.core.learning_aims import (
+    describe_carried_aim,
+    describe_learning_aim_shape,
+    format_learning_aim,
+    last_held_aim,
+    read_learning_aim,
+)
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
@@ -49,6 +56,7 @@ from companion.core.models import (
     KnowledgeDocument,
     KnowledgeLookup,
     KnowledgeStatus,
+    LearningAim,
     ModelStep,
     MoodIntensity,
     Move,
@@ -190,7 +198,9 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         E.g. "- Where we were: venting, just started. Read (not said): It's
         less the work than the proving. Need: Be heard; lead Move: Mirror;
         supporting Move: none; asked why: no. Let them vent. Next Move in
-        mind: Plan steps, once they've let it out."
+        mind: Plan steps, once they've let it out. Learning aim (learning,
+        from the conversation): understand what set it off. Still missing:
+        who was there."
     """
     asked_why = "yes" if reply_plan.asked_why else "no"
     form = reply_plan.form
@@ -210,6 +220,8 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
     if reply_plan.next_move:
         why = f", {reply_plan.next_move_why}" if reply_plan.next_move_why else ""
         parts.append(f"Next Move in mind: {reply_plan.next_move}{why}.")
+    if form.learning_aim:
+        parts.append(format_learning_aim(form.learning_aim))
     return " ".join(parts)
 
 
@@ -402,6 +414,8 @@ def describe_message_for_reply_plan(
     pattern_to_share: PatternToShare | None = None,
     contested: Sequence[ContestedPattern] = (),
     told: Sequence[ToldPatternInMind] = (),
+    previous_conversation_aim: LearningAim | None = None,
+    check_in_aim: LearningAim | None = None,
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -435,6 +449,10 @@ def describe_message_for_reply_plan(
         contested: The Patterns the User disagreed with, numbered.
         told: The Patterns the Companion told them that it may build on
             and name, numbered, with where each last showed up.
+        previous_conversation_aim: The last Learning Aim of the previous
+            Conversation among the Recent Messages; None for none.
+        check_in_aim: The Learning Aim the Check-in they are replying to
+            carried; None unless this is the Conversation's first Reply Plan.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -447,7 +465,8 @@ def describe_message_for_reply_plan(
         how each Need treats them, the topics they asked to drop, the
         Agenda with its earlier tries, Knowledge documents, the due
         Check-in's Kinds when one is due, where the previous Conversation
-        was, earlier Reply Plans, earlier messages across Conversations and
+        was, the Learning Aim carried over a break or by a Check-in, earlier
+        Reply Plans, earlier messages across Conversations and
         latest message.
     """
     fallback = fallback_need(needs)
@@ -510,7 +529,7 @@ def describe_message_for_reply_plan(
         f"{describe_told(told)}"
         f"{describe_contested(contested)}"
         f"\n\nThings you've been wondering about them, whose time has come:\n"
-        f"{describe_due_curiosities(due, snapshot.user.time_zone)}"
+        f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_agenda(agenda, snapshot.user.time_zone)}"
@@ -519,6 +538,7 @@ def describe_message_for_reply_plan(
         f"{knowledge_lines or 'None.'}"
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
+        f"{describe_carried_aim(previous_conversation_aim, check_in_aim)}"
         f"Earlier Reply Plans in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
@@ -784,8 +804,9 @@ def read_curiosities_to_raise(
             more the Conversation may raise.
 
     Returns:
-        The Curiosities, each once, no more than one reply may ask and no
-        more than the Conversation may still raise; an unknown number is
+        The Curiosities, each once, in the order they were listed, no more
+        than one reply may ask and no more than the Conversation may still
+        raise, so a cut keeps those listed first; an unknown number is
         skipped and an odd "how" reads as weaving it in.
     """
     if not isinstance(value, list):
@@ -793,7 +814,7 @@ def read_curiosities_to_raise(
     by_number: dict[int, NumberedCuriosity] = {
         item.number: item for item in due.offered
     }
-    chosen: dict[UUID, CuriosityToRaise] = {}
+    chosen: dict[int, CuriosityToRaise] = {}
     for entry in value:
         if not isinstance(entry, dict):
             continue
@@ -801,9 +822,9 @@ def read_curiosities_to_raise(
         if number is None:
             continue
         item = by_number.get(number)
-        if item is None or item.curiosity.id in chosen:
+        if item is None or item.number in chosen:
             continue
-        chosen[item.curiosity.id] = CuriosityToRaise(
+        chosen[item.number] = CuriosityToRaise(
             curiosity_id=item.curiosity.id,
             question=item.curiosity.question,
             why=item.curiosity.why,
@@ -814,7 +835,8 @@ def read_curiosities_to_raise(
             guess_kind=item.curiosity.guess_kind,
             outcome=item.curiosity.outcome,
         )
-    return tuple(chosen.values())[: due.left_for_this_reply]
+    in_listed_order = [chosen[number] for number in sorted(chosen)]
+    return tuple(in_listed_order)[: due.left_for_this_reply]
 
 
 def keep_held_back_threads_alone(
@@ -955,7 +977,8 @@ def read_reply_plan_form(
     a ready one, and always when code offered one and the form says they
     asked what patterns the Companion sees in them. One the User disagreed
     with is talked about only when the form names it as raised by them,
-    and one the Companion told them is named only from the list shown.
+    and one the Companion told them is named only from the list shown. A
+    missing or odd Learning Aim reads as none.
 
     Args:
         answer: The model's answer.
@@ -1031,6 +1054,11 @@ def read_reply_plan_form(
         follow_up_curiosity=(
             due.following_up is not None and parsed.get("follow_up_curiosity") is True
         ),
+        learning_aim=read_learning_aim(
+            parsed.get("learning_aim"),
+            {item.number: item for item in due.offered},
+            by_number,
+        ),
     )
     return keep_held_back_threads_alone(form, reminded)
 
@@ -1049,7 +1077,8 @@ def settle_curiosities(
     asks none of those offered keeps the reason. Following up the Curiosity
     asked earlier in the Conversation is held by the same rules, never
     happens under a Need that never asks one, and gives way to asking a new
-    one.
+    one. Under a Need that never asks one, the Learning Aim points at no
+    Curiosity either, so its Conversation's end never treats it as one.
 
     Args:
         form: The form, as read.
@@ -1062,8 +1091,9 @@ def settle_curiosities(
     Returns:
         The form, asking a Curiosity only when one was offered under the
         Need and the reply doesn't hold them back, with why none is asked
-        when the Need asks by default, and following one up only when it
-        may.
+        when the Need asks by default, following one up only when it may,
+        and a Learning Aim pointing at a Curiosity only when the Need may
+        ask one.
     """
     chosen = form.curiosities if due.offered and not held_back_why else ()
     reason = held_back_why or form.curiosity_not_asked_why
@@ -1075,11 +1105,18 @@ def settle_curiosities(
         and not held_back_why
         and not chosen
     )
+    aim = form.learning_aim
+    never_asks = need.curiosities == CuriosityTreatment.NEVER
     return replace(
         form,
         curiosities=chosen,
         curiosity_not_asked_why=why_none_asked(need, due, chosen, reason),
         follow_up_curiosity=follows_up,
+        learning_aim=(
+            replace(aim, curiosity_id=None, curiosity_question="")
+            if aim is not None and never_asks
+            else aim
+        ),
     )
 
 
@@ -1421,7 +1458,8 @@ def describe_reply_plan_shape(
         offered and which it chose, whether a Pattern was used and
         offered, how many Curiosities were offered and whether one is
         asked, whether a ready Pattern was offered and is to be shared,
-        and each Agenda entry's kind of aim; never any words.
+        each Agenda entry's kind of aim and the Learning Aim's shape; never
+        any words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1446,6 +1484,11 @@ def describe_reply_plan_shape(
         pattern_to_share_offered=pattern_to_share_offered,
         pattern_share_planned=form.pattern_to_share is not None,
         agenda_aims=tuple(entry.kind for entry in agenda),
+        learning_aim=(
+            describe_learning_aim_shape(form.learning_aim)
+            if form.learning_aim
+            else None
+        ),
     )
 
 
@@ -1575,6 +1618,12 @@ class ReplyPlanService:
         knowledge_documents = number_knowledge_documents(
             self._knowledge_documents(snapshot)
         )
+        previous_plans = self._previous_conversation_plans(recent)
+        previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
+        previous_aim = last_held_aim(previous_plans)
+        check_in_aim = (
+            None if earlier else self._aim_carried_by_check_in(conversation_id)
+        )
         past_days: list[str] = []
         model_form = self._ask(
             snapshot,
@@ -1591,12 +1640,14 @@ class ReplyPlanService:
                 knowledge_documents,
                 move_outcomes,
                 check_in_kinds,
-                self._last_conversation_where(recent),
+                previous_where,
                 patterns,
                 agenda,
                 pattern_to_share,
                 contested,
                 told,
+                previous_aim.aim if previous_aim is not None else None,
+                check_in_aim,
             ),
             reminded,
             due,
@@ -1695,16 +1746,15 @@ class ReplyPlanService:
             pattern_to_share=pattern_to_share if shares_pattern else None,
         )
 
-    def _last_conversation_where(self, recent: RecentMessages) -> str:
-        """Find where the previous Conversation among the Recent Messages ended up.
+    def _previous_conversation_plans(self, recent: RecentMessages) -> list[ReplyPlan]:
+        """List the Reply Plans of the previous Conversation among the Recent Messages.
 
         Args:
             recent: The Recent Messages.
 
         Returns:
-            The where-we-are line of the previous Conversation's last Reply
-            Plan; "" if no earlier Conversation is among them, or it has no
-            Reply Plan.
+            Its Reply Plans, oldest first; none if no earlier Conversation is
+            among them.
         """
         earlier_conversation_ids = [
             message.conversation_id
@@ -1712,11 +1762,28 @@ class ReplyPlanService:
             if message.conversation_id != recent.conversation_id
         ]
         if not earlier_conversation_ids:
-            return ""
-        reply_plans = self._repositories.reply_plans.list_for_conversation(
+            return []
+        return self._repositories.reply_plans.list_for_conversation(
             earlier_conversation_ids[-1]
         )
-        return reply_plans[-1].form.where_we_are if reply_plans else ""
+
+    def _aim_carried_by_check_in(self, conversation_id: UUID) -> LearningAim | None:
+        """Find the Learning Aim a Check-in carried into the Conversation answering it.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            The aim; None if the Conversation answers no Check-in, or its
+            Check-in carried none.
+        """
+        check_in = self._repositories.check_ins.find_replied_in(conversation_id)
+        if check_in is None or check_in.learning_aim_reply_plan_id is None:
+            return None
+        reply_plan = self._repositories.reply_plans.get(
+            check_in.learning_aim_reply_plan_id
+        )
+        return reply_plan.form.learning_aim if reply_plan is not None else None
 
     def _working_features(self, snapshot: UserSnapshot) -> set[Feature]:
         """List the Features that work for the User right now.

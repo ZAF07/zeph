@@ -18,6 +18,7 @@ from companion.core.models import (
 from companion.core.platform_settings import (
     DAILY_LIMIT_REPLY,
     DAILY_MESSAGE_LIMIT,
+    MODEL_RETRY_COUNT,
     WEB_SEARCH_DAILY_LIMIT,
 )
 from companion.core.ports import ChatModel, ChatTool, Clock, PhotoViewer, Repositories
@@ -194,7 +195,8 @@ class UsageRecordingChatModel:
         """Generate an answer for a User and record the call.
 
         The Model Call Log keeps the two instructions as the one text the
-        model reads.
+        model reads. A failed request is tried again as often as
+        `model_retry_count` says.
 
         Args:
             snapshot: The User the answer is for.
@@ -232,6 +234,7 @@ class UsageRecordingChatModel:
                 history=history,
                 tools=tools,
                 message_instructions=message_instructions,
+                retry_count=snapshot.settings.get(MODEL_RETRY_COUNT),
             ),
         )
 

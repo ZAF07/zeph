@@ -127,6 +127,27 @@ def persona_cases(content: dict[str, Any]) -> list[EvalCase]:
     ]
 
 
+def before_break_with_lines(entry: dict[str, Any]) -> dict[str, Any]:
+    """Write the lines of a case's Conversation before a break as the shape has them.
+
+    Args:
+        entry: The case as the file has it.
+
+    Returns:
+        `{"before_break": ...}` with each line as `{who, text}`; empty when
+        the case has no Conversation before a break.
+    """
+    before_break = entry.get("before_break")
+    if not before_break:
+        return {}
+    return {
+        "before_break": {
+            **before_break,
+            "lines": [earlier_line(line) for line in before_break.get("lines") or []],
+        }
+    }
+
+
 def understanding_cases(content: dict[str, Any]) -> list[EvalCase]:
     """Read the Understanding file into cases, each with its time and rules.
 
@@ -134,8 +155,8 @@ def understanding_cases(content: dict[str, Any]) -> list[EvalCase]:
         content: `now`, `rules` and `cases`.
 
     Returns:
-        One case per entry, its `now` written as ISO text, its Memory Items
-        and earlier lines as lists.
+        One case per entry, its `now` written as ISO text, its Memory Items,
+        earlier lines and lines before a break as lists.
     """
     cases = []
     for entry in content["cases"]:
@@ -159,6 +180,7 @@ def understanding_cases(content: dict[str, Any]) -> list[EvalCase]:
                     "earlier": [
                         earlier_line(line) for line in entry.get("earlier", [])
                     ],
+                    **before_break_with_lines(entry),
                     "now": now.isoformat() if isinstance(now, datetime) else now,
                     "rules": rules_named(
                         content["rules"], list(dict.fromkeys(named)), entry["id"]

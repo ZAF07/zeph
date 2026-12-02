@@ -26,6 +26,7 @@ from companion.core.models import (
     CountedUnmatchedEntry,
     Curiosity,
     CuriosityChanges,
+    CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
     DeletedQuote,
@@ -306,11 +307,16 @@ class ChatModel(Protocol):
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Generate the next reply, calling tools first if the model wants to.
 
         A model that can't do the thinking asked for does the closest it can
         and logs a warning; it never fails for it.
+
+        A request that fails with a timeout, a connection error, a 429 or a
+        5xx is tried again up to `retry_count` times, with a short pause;
+        any other failure is raised at once.
 
         The model reads `instructions` and then `message_instructions` as one
         text (see `join_instructions`). They are given apart so a provider's
@@ -326,6 +332,8 @@ class ChatModel(Protocol):
             tools: The tools the model may call; none by default.
             message_instructions: The instructions made for this one call,
                 read after `instructions`; "" by default.
+            retry_count: How many more times a failed request is tried; none
+                by default.
 
         Returns:
             The reply text and the tokens it took.
@@ -1160,6 +1168,17 @@ class ReplyPlanRepository(Protocol):
 
         Returns:
             The Reply Plans.
+        """
+        ...
+
+    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
+        """Read one Reply Plan.
+
+        Args:
+            reply_plan_id: The Reply Plan's ID.
+
+        Returns:
+            The Reply Plan; None if there is none with that ID.
         """
         ...
 
@@ -2144,7 +2163,7 @@ class CuriosityRepository(Protocol):
         conversation_id: UUID | None,
         raised_at: datetime,
     ) -> None:
-        """Note that waiting Curiosities were just raised.
+        """Note that waiting Curiosities were just raised, counting the try.
 
         Args:
             curiosity_ids: The Curiosities' IDs; any no longer waiting is
@@ -2656,6 +2675,18 @@ class ModelCallRepository(Protocol):
         Args:
             trace_id: The trace's ID.
             shape: How many Observations were tagged and dropped.
+        """
+        ...
+
+    def set_curiosity_keeping_shape(
+        self, trace_id: UUID, shape: CuriosityKeepingShape
+    ) -> None:
+        """Save a Curiosity keeping call's shape on a trace's newest such call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: How many Curiosities were written from Learning Aims and
+                how many aims were skipped as brushed off.
         """
         ...
 
@@ -3379,6 +3410,7 @@ class CheckInRepository(Protocol):
     def claim_reply(
         self,
         user_id: UUID,
+        conversation_id: UUID,
         replied_at: datetime,
         sent_since: datetime,
         woven_in_only: bool = False,
@@ -3389,6 +3421,7 @@ class CheckInRepository(Protocol):
 
         Args:
             user_id: The User's ID.
+            conversation_id: The Conversation they replied in.
             replied_at: When they replied.
             sent_since: A Check-in sent at or before this can't get a reply.
             woven_in_only: Whether only a Woven-in Check-in may be claimed.
@@ -3397,6 +3430,17 @@ class CheckInRepository(Protocol):
             The Check-in they replied to, or None if their newest sent
             Check-in was already replied to, was sent before `sent_since`, or
             they have none.
+        """
+        ...
+
+    def find_replied_in(self, conversation_id: UUID) -> CheckIn | None:
+        """Find the Check-in the User replied to in a Conversation.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The newest Check-in replied to in it; None for none.
         """
         ...
 

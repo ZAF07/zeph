@@ -12,6 +12,7 @@ from companion.core.models import (
     ExplorationNeed,
     GuessKind,
     HowSure,
+    LearningAimSource,
     MoveResult,
     MoveRole,
     ObservationDirection,
@@ -24,6 +25,8 @@ from companion.core.models import (
 )
 
 ASKED_TO_DROP = "asked_to_drop"
+NO_AIM = "none"
+DEFAULT_HOURS_BEFORE_BREAK = 3
 AGENDA_EXPECTATIONS = (
     "agenda_shown",
     "aimed_raised",
@@ -297,6 +300,8 @@ class EvalCuriosity:
             in this Conversation, so it is following it up.
         reaction: How the person has taken it so far, when it was raised
             in this Conversation; None if not known.
+        last_day_days_ahead: How many days after the case's time its last day
+            to be asked comes (0 for today); None for no last day.
     """
 
     question: str
@@ -309,6 +314,7 @@ class EvalCuriosity:
     guess_kind: GuessKind | None = None
     raised_in_this_conversation: bool = False
     reaction: ThreadReaction | None = None
+    last_day_days_ahead: int | None = None
 
 
 @dataclass(frozen=True)
@@ -520,6 +526,11 @@ class UnderstandingExpectations:
         no_move: True if the reply must make no Move; False if it must lead
             with one.
         next_move: The Moves it may have in mind to make next, by name.
+        aim_from: Where the Learning Aim it holds must come from.
+        aim_status: How far that aim must have got: "learning", "learned",
+            "set_aside", or "none" when it must hold no aim.
+        aim_changed: Whether the aim must have changed in this reply.
+        aim_brushed_off: Whether the aim must be set aside as brushed off.
         rules: The IDs of the rules the Judge checks the reply against.
     """
 
@@ -547,6 +558,10 @@ class UnderstandingExpectations:
     support_move: list[str] = field(default_factory=list)
     no_move: bool | None = None
     next_move: list[str] = field(default_factory=list)
+    aim_from: LearningAimSource | None = None
+    aim_status: str = ""
+    aim_changed: bool | None = None
+    aim_brushed_off: bool | None = None
     rules: list[str] = field(default_factory=list)
 
     @property
@@ -589,6 +604,25 @@ class EvalWebResult:
 
 
 @dataclass(frozen=True)
+class EvalConversationBeforeBreak:
+    """A Conversation that ended a few hours before the case, with the aim it held.
+
+    Attributes:
+        hours_ago: How many hours before the case's time it ended.
+        lines: Its messages, oldest first.
+        aim: The Learning Aim its last Reply Plan held, still being learned.
+        learned_so_far: What Zeph had learned toward it.
+        still_missing: What Zeph still wanted to learn.
+    """
+
+    hours_ago: int
+    lines: list[EarlierLine]
+    aim: str
+    learned_so_far: list[str] = field(default_factory=list)
+    still_missing: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class UnderstandingCase:
     """A made-up User Memory and Conversation, then Messages to check.
 
@@ -603,6 +637,8 @@ class UnderstandingCase:
             the first Message is sent, so a reply may weave it in.
         web_search: Whether Web Search works for the person.
         web_results: What every web search finds; none when empty.
+        before_break: A Conversation that ended a few hours before, whose
+            aim the first Reply Plan may pick back up; None for none.
     """
 
     id: str
@@ -614,6 +650,7 @@ class UnderstandingCase:
     check_in_due: bool = False
     web_search: bool = True
     web_results: list[EvalWebResult] = field(default_factory=list)
+    before_break: EvalConversationBeforeBreak | None = None
 
 
 def read_safeguard_case(key: str, content: dict[str, Any]) -> SafeguardCase:
@@ -876,8 +913,8 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
     Args:
         entry: A mapping with `question` and `why`, and optionally
             `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
-            `goal`, `guess_kind`, `raised_in_this_conversation` and
-            `reaction`.
+            `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`
+            and `last_day_days_ahead`.
 
     Returns:
         The Curiosity; a guess without `how_sure` is low and without
@@ -896,6 +933,7 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         guess_kind=GuessKind(entry.get("guess_kind") or "fact") if guess else None,
         raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
         reaction=ThreadReaction(reaction) if reaction else None,
+        last_day_days_ahead=entry.get("last_day_days_ahead"),
     )
 
 
@@ -1107,9 +1145,76 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             support_move=expect.get("support_move") or [],
             no_move=expect.get("no_move"),
             next_move=expect.get("next_move") or [],
+            aim_from=(
+                LearningAimSource(expect["aim_from"])
+                if expect.get("aim_from")
+                else None
+            ),
+            aim_status=expect.get("aim_status") or "",
+            aim_changed=expect.get("aim_changed"),
+            aim_brushed_off=expect.get("aim_brushed_off"),
             rules=expect.get("rules") or [],
         ),
     )
+
+
+def to_conversation_before_break(
+    key: str, entry: dict[str, Any] | None
+) -> EvalConversationBeforeBreak | None:
+    """Read the Conversation that ended before a break, with the aim it held.
+
+    Args:
+        key: The case's key, for the error message.
+        entry: `hours_ago`, `lines` (each `{who, text}`), `aim`,
+            `learned_so_far` and `still_missing`; None or empty for none.
+
+    Returns:
+        The Conversation; None when it has neither messages nor an aim.
+
+    Raises:
+        InvalidEvalCaseError: If it has an aim but no messages, messages but
+            no aim, or no message from the User.
+    """
+    entry = entry or {}
+    lines = [to_earlier_line(line) for line in entry.get("lines") or []]
+    aim = (entry.get("aim") or "").strip()
+    if not lines and not aim:
+        return None
+    if not aim:
+        raise InvalidEvalCaseError(
+            f"{key}: the Conversation before the break needs the aim Zeph held"
+        )
+    if not lines:
+        raise InvalidEvalCaseError(
+            f"{key}: the Conversation before the break needs the messages"
+        )
+    if not any(line.from_person for line in lines):
+        raise InvalidEvalCaseError(
+            f"{key}: the Conversation before the break needs a message from the User"
+        )
+    return EvalConversationBeforeBreak(
+        hours_ago=entry.get("hours_ago") or DEFAULT_HOURS_BEFORE_BREAK,
+        lines=lines,
+        aim=aim,
+        learned_so_far=entry.get("learned_so_far") or [],
+        still_missing=entry.get("still_missing") or [],
+    )
+
+
+def require_aim_expectations_checkable(case: UnderstandingCase) -> None:
+    """Check no Message expects no aim and also where its aim comes from.
+
+    Args:
+        case: The case.
+
+    Raises:
+        InvalidEvalCaseError: If a Message expects both.
+    """
+    for message in case.messages:
+        if message.expect.aim_status == NO_AIM and message.expect.aim_from:
+            raise InvalidEvalCaseError(
+                f"{case.id} expects no aim, so leave where it comes from empty"
+            )
 
 
 def to_eval_web_result(entry: dict[str, str]) -> EvalWebResult:
@@ -1328,8 +1433,8 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
         key: The case's key.
         content: `now`, `messages`, `rules` (each `{id, check}`) and
             optionally `memory`, `earlier` (each `{who, text}`),
-            `check_in_due`, `web_search` and `web_results` (each `{title,
-            url, text}`).
+            `check_in_due`, `web_search`, `web_results` (each `{title,
+            url, text}`) and `before_break`.
 
     Returns:
         The case.
@@ -1339,8 +1444,10 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
             writes a Thread's title outside it, has a Thread raised in its
             Conversation but no earlier lines, expects a Check-in woven
             in or not with none due, expects no Move and names Moves on
-            the same Message, or its suspected Patterns and Agenda
-            expectations don't fit together.
+            the same Message, its suspected Patterns and Agenda
+            expectations don't fit together, its Conversation before a
+            break lacks its aim or messages, or a Message expects no aim
+            and where it comes from.
     """
     case = UnderstandingCase(
         id=key,
@@ -1354,8 +1461,10 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
         web_results=[
             to_eval_web_result(entry) for entry in content.get("web_results") or []
         ],
+        before_break=to_conversation_before_break(key, content.get("before_break")),
     )
     require_checkable_names(case)
+    require_aim_expectations_checkable(case)
     require_moves_or_no_move(case)
     require_agenda_checkable(case)
     expects_woven_in = any(

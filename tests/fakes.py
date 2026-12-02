@@ -379,6 +379,7 @@ class ChatModelCall:
         tool_results: What each scripted tool call returned, in order.
         fixed_instructions: The instructions given as the same for every call.
         message_instructions: The instructions given as made for this one call.
+        retry_count: How many more times a failed call was to be tried.
     """
 
     model: str
@@ -389,6 +390,7 @@ class ChatModelCall:
     tool_results: list[str] = field(default_factory=list)
     fixed_instructions: str = ""
     message_instructions: str = ""
+    retry_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -591,6 +593,7 @@ def reply_plan_answer(
     named_pattern: object = None,
     asked_for_patterns: object = False,
     follow_up_curiosity: object = False,
+    learning_aim: object = None,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -644,6 +647,10 @@ def reply_plan_answer(
         follow_up_curiosity: Whether the reply follows up the Curiosity
             asked earlier in the Conversation, or anything else a model
             might write there.
+        learning_aim: What Zeph is trying to understand about them, e.g.
+            {"aim": "...", "from": "conversation", "status": "learning"},
+            or anything else a model might write there; None leaves it out
+            of the answer.
 
     Returns:
         The form as JSON.
@@ -684,6 +691,8 @@ def reply_plan_answer(
     }
     if ask_why is not None:
         answer["ask_why"] = ask_why
+    if learning_aim is not None:
+        answer["learning_aim"] = learning_aim
     return json.dumps(answer)
 
 
@@ -1016,6 +1025,7 @@ class ScriptedChatModel:
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Record the call and return the next scripted reply or answer.
 
@@ -1026,6 +1036,7 @@ class ScriptedChatModel:
             history: The Conversation so far.
             tools: The tools the model may call.
             message_instructions: The instructions made for this one call.
+            retry_count: How many more times a failed call was to be tried.
 
         Returns:
             The next scripted reply, or Safeguard answer for a Safeguard call,
@@ -1041,6 +1052,7 @@ class ScriptedChatModel:
             tools=list(tools),
             fixed_instructions=fixed_instructions,
             message_instructions=message_instructions,
+            retry_count=retry_count,
         )
         tool_calls: list[ToolCallRecord] = []
         if self.safeguard_prompt and instructions == self.safeguard_prompt:

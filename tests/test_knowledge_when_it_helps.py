@@ -469,4 +469,6 @@ def test_an_existing_install_gets_the_reply_plan_prompt_that_picks_knowledge_by_
         )
     assert prompts["understanding_prompt"] == seeded_settings["understanding_prompt"]
     assert prompts["reply_plan_prompt"] == seeded_settings["reply_plan_prompt"]
-    assert '"knowledge": {"documents": [<number>]' in prompts["reply_plan_prompt"]
+    assert (
+        "`knowledge` is null or an object containing `documents` as an array of numbers"
+    ) in prompts["reply_plan_prompt"]

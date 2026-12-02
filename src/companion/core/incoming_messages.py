@@ -1,7 +1,8 @@
 import logging
+import random
 import threading
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from uuid import UUID
@@ -23,7 +24,7 @@ from companion.core.models import (
 from companion.core.photos import PhotoService
 from companion.core.platform_settings import (
     DASHBOARD_URL_PLACEHOLDER,
-    REPLY_FAILED_MESSAGE,
+    REPLY_FAILED_MESSAGES,
     TYPING_REPEAT_SECONDS,
     UNKNOWN_TELEGRAM_USER_REPLY,
     UNSUPPORTED_MESSAGE_REPLY,
@@ -49,6 +50,22 @@ logger = logging.getLogger(__name__)
 MESSAGE_WAIT_PREFIX = "message:"
 TEXTS_LINE_PREFIX = "texts:"
 REPLIES_LINE_PREFIX = "replies:"
+
+
+def reply_failed_message(
+    settings: PlatformSettings,
+    choose: Callable[[Sequence[str]], str] = random.choice,
+) -> str:
+    """Pick the text sent when a reply can't be written.
+
+    Args:
+        settings: The platform settings, holding the Admin-set texts.
+        choose: Picks one text from the list; a random one by default.
+
+    Returns:
+        One of the `reply_failed_messages` texts.
+    """
+    return choose(settings.get(REPLY_FAILED_MESSAGES))
 
 
 def message_wait_key(user_id: UUID) -> str:
@@ -437,7 +454,7 @@ class IncomingMessageHandler:
             logger.exception("Could not check a text from a User")
             self._drop_pending_message(user_id)
             self._chat_channel.send_text(
-                message.chat_id, settings.get(REPLY_FAILED_MESSAGE)
+                message.chat_id, reply_failed_message(settings)
             )
             return
         if isinstance(result, Stopped):
@@ -653,7 +670,7 @@ class IncomingMessageHandler:
             return
         if failed:
             self._chat_channel.send_text(
-                pending.chat_id, settings.get(REPLY_FAILED_MESSAGE)
+                pending.chat_id, reply_failed_message(settings)
             )
         self._typing_keeper.stop(pending.chat_id)
 

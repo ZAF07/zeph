@@ -137,7 +137,8 @@ The tick runs its jobs one after another on the scheduler thread. ADR 0032 once 
 - **The Day Summary.** An unreadable answer is asked again once; then the Conversation is marked processed with nothing saved. If the model call raises, `process` raises, the Conversation stays unprocessed and the next tick tries it again.
 - **The tick.** A failed Conversation is logged and the others still go ahead. A failed tick is logged and the next one still runs.
 - **Check-ins and auth accounts.** One that fails is tried again next tick.
-- **Replies.** A failed reply sends `REPLY_FAILED_MESSAGE`, unless a new text dropped it. A failed text check sends it too and drops the rest of the Message.
+- **Model calls.** A request that fails with a timeout, a connection error, a 429 or a 5xx is tried again up to `model_retry_count` times (Platform Setting, default 2), waiting 1 s, then 2 s. Any other failure (e.g. 400, 401) is raised at once. The retry is in the adapter (`send_with_retries` in the OpenRouter adapter; `max_retries` on the DeepSeek client); `UsageRecordingChatModel` passes the count from the User's snapshot, so every step that goes through it gets it. A start-over (`ReplyDroppedError`) is not a failure and is never retried.
+- **Replies.** A failed reply sends one of `reply_failed_messages`, picked at random (`reply_failed_message` in `incoming_messages.py`), unless a new text dropped it. A failed text check sends one too and drops the rest of the Message.
 
 ## Load test
 

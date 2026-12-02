@@ -12,6 +12,7 @@ from companion.core.evals.cases import (
 )
 from companion.core.evals.judge import JudgeSettings, judge_persona_rules
 from companion.core.evals.made_up_memory import (
+    add_conversation_before_break,
     give_made_up_memory,
     open_conversation_with,
 )
@@ -181,6 +182,7 @@ def describe_what_was_done(
             for chosen in form.curiosities
             if chosen.curiosity_id in agenda.aimed
         ],
+        learning_aim=form.learning_aim,
     )
 
 
@@ -466,6 +468,10 @@ def check_understanding_case(
     if not case.web_search:
         companion.turn_web_search_off()
     companion.set_web_results(case.web_results)
+    if case.before_break is not None:
+        add_conversation_before_break(
+            repositories, user_id, case.before_break, companion.now()
+        )
     open_conversation_id = open_conversation_with(
         repositories, user_id, case.earlier, companion.now()
     )

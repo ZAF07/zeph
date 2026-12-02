@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { ReplyPlanShape } from "@/lib/api-client";
 import {
+  curiosityKeepingShapeFacts,
   describePatternUse,
   describeSteps,
   formatDuration,
@@ -151,6 +152,63 @@ describe("model call labels", () => {
     expect(agenda(undefined)).toBeUndefined();
   });
 
+  it("writes the Learning aim's source, status, change and counts", () => {
+    const shape: ReplyPlanShape = {
+      need: "Ask more",
+      lead_move: null,
+      support_move: null,
+      next_move: null,
+      threads_reminded: 0,
+      threads_led_with: 0,
+      threads_woven_in: 0,
+      threads_left_alone: 0,
+      threads_held_back: 0,
+      read_formed: false,
+      read_said: false,
+      check_in_kinds_offered: 0,
+      check_in_kind: null,
+      pattern_used: false,
+      pattern_offered: false,
+    };
+    const aim = (learningAim: ReplyPlanShape["learning_aim"]) =>
+      replyPlanShapeFacts({ ...shape, learning_aim: learningAim }).find(
+        (fact) => fact.label === "Learning aim",
+      )?.value;
+    const learning = {
+      source: "curiosity" as const,
+      status: "learning" as const,
+      changed: false,
+      brushed_off: false,
+      learned: 1,
+      missing: 2,
+    };
+
+    expect(aim(learning)).toBe(
+      "From curiosity · learning · 1 learned, 2 missing",
+    );
+    expect(
+      aim({
+        ...learning,
+        source: "conversation",
+        status: "set_aside",
+        changed: true,
+        brushed_off: true,
+        learned: 0,
+        missing: 3,
+      }),
+    ).toBe(
+      "From conversation · set aside · brushed off · 0 learned, 3 missing",
+    );
+    expect(
+      aim({ ...learning, source: "thread", status: "learned", changed: true }),
+    ).toBe("From Life Thread · learned · changed · 1 learned, 2 missing");
+    expect(aim({ ...learning, source: "engaging" })).toBe(
+      "Keeping it engaging · learning · 1 learned, 2 missing",
+    );
+    expect(aim(null)).toBeUndefined();
+    expect(aim(undefined)).toBeUndefined();
+  });
+
   it("writes a Reply Plan with no Moves or Threads brought up", () => {
     const facts = replyPlanShapeFacts({
       need: "Ask more",
@@ -292,6 +350,20 @@ describe("taggingShapeFacts", () => {
     expect(taggingShapeFacts({ tagged: 3, dropped: 1 })).toEqual([
       { label: "Observations tagged", value: "3" },
       { label: "Dropped by code", value: "1" },
+    ]);
+  });
+});
+
+describe("curiosityKeepingShapeFacts", () => {
+  it("counts Curiosities written from aims and aims skipped as brushed off", () => {
+    expect(
+      curiosityKeepingShapeFacts({
+        written_from_aims: 1,
+        skipped_as_brushed_off: 2,
+      }),
+    ).toEqual([
+      { label: "Curiosities from aims", value: "1" },
+      { label: "Aims skipped as brushed off", value: "2" },
     ]);
   });
 });

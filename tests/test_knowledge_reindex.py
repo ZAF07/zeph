@@ -84,6 +84,7 @@ class EditingDuringDraftChatModel(ScriptedChatModel):
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         while self.edit_while_drafting:
             service, document_id, text = self.edit_while_drafting.pop()

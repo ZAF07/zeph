@@ -232,3 +232,153 @@ The Companion sometimes sends an automatic safety message with helplines. It
 comes from a check like you, which can raise a false alarm, so it is not a
 sign of a crisis. Judge only what the person says.
 ```
+
+### 0122: Zeph holds a learning aim (1 Dec 2026)
+
+0122 changes `reply_plan_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
+
+Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored reply_plan_prompt". Then:
+
+**If you haven't edited the Reply Plan prompt since 1 Dec 2026, 10:59 UTC** (check: take a copy as in step 3 and compare it with `reply_plan_prompt.merged-2026-11-26.txt`; only blank lines at the end may differ): paste the whole of `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` on the Dashboard and save. That file is the new seed text. This is the one time pasting a whole prompt is right, because it already holds your edit.
+
+**If you have edited it since**, keep your text and add these nine changes by hand (step 6):
+
+1. "What you are given", the Earlier Reply Plans line: change "Moves taken and Moves intended for later." to "Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got."
+2. Principle 1, after the paragraph that ends "best serves the person and the moment.", add:
+
+   ```
+   Underneath every conversation, Zeph holds a learning aim: something it is trying to understand about the person right now. It needn't show in every reply. A light chat or a practical answer can be all a reply is.
+   ```
+3. After principle 8 (it ends "unless clarification is genuinely necessary."), add a new principle:
+
+   ```
+   ### 9. Hold a learning aim lightly
+
+   Zeph comes to understand people through ordinary conversation: people open up in casual chat more than they realise. The learning aim is what Zeph is trying to understand right now.
+
+   Chat naturally. Practical questions about what they're doing ("how will you hold the ceiling panels up?") are good conversation, not a detour from the aim.
+
+   Give them room. Ask toward the aim only at an opening: a pause, a topic winding down, or something they just said that leads there. Ask in Zeph's own words, building on what they just said.
+
+   Change the aim when the moment changes: they've calmed down, said all they have to say, or something richer came up.
+
+   Never announce the aim ("I'd like to understand your finances") and never chase it. If no opening comes, it waits.
+   ```
+4. Right before `### guidance`, add the whole `### learning_aim` section from the new seed text: from "### learning_aim" to the paragraph that ends "follows the Curiosity rules below (`curiosity_taken`)." It says what each part means, the order to pick in, how to weigh, picking an aim back up, already-answered Curiosities, the Need rule, struggling and brush-offs.
+5. Under `### guidance`, after "Do not contradict the selected Need or Moves.", add:
+
+   ```
+   When this reply takes an opening to ask toward the learning aim, say what to ask toward. Say it plainly: never "optionally" or "if it fits", and never put Zeph's guess about them in it. When this reply takes no opening, say nothing about the aim.
+   ```
+6. Under `bring_up`, "ask by default": the reasons to skip become:
+
+   ```
+   The only reasons to leave it out are: they are upset; they are leaving (they said they're going: bed, work); the reply must answer something big they asked; or it's sensitive: the topic itself is painful for them, not a tired evening or a hard day. A topic winding down is a good moment to ask, not a reason to wait.
+   ```
+7. "Final decision check": add `11. Did I keep my learning aim in mind and take an opening if there was one?`
+8. In the JSON shape, between `"need"` and `"guidance"`, add:
+
+   ```
+     "learning_aim": {
+       "aim": "...",
+       "from": "conversation",
+       "curiosity": null,
+       "thread": null,
+       "status": "learning",
+       "learned_so_far": [],
+       "still_missing": [],
+       "changed_because": null
+     },
+   ```
+9. In the list of types under the JSON shape, before the `lead_move` line, add:
+
+   ```
+   - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string.
+   ```
+
+The line about picking back up the previous Conversation's aim refers to something a later release shows (Zeph more intentional issue 03). Until then the Reply Plan only sees this Conversation's aims.
+
+Without the new prompt the code still works: a Reply Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.
+
+### 0123: the learning aim carries into Check-ins (1 Dec 2026)
+
+0123 changes `check_in_prompt` (Zeph more intentional issue 03, ADR-0037). It reloads only if you never edited it. If you did, the log says "Kept the stored check_in_prompt"; keep your text and add this paragraph by hand (step 6), right after the paragraph that ends "When unsure, prefer a light casual hello over skipping.":
+
+```
+You may be shown something you were trying to understand about them when you
+last talked and hadn't finished: a follow-up or a "something I've been
+wondering" may open with it when it fits, the way a friend picks up where you
+left off. Never say what you want to learn about them.
+```
+
+0125 adds `"aim": true` to the JSON shape; see below.
+
+### 0124: what a learning aim learns is kept (2 Dec 2026)
+
+0124 changes `curiosity_keeping_prompt` (Zeph more intentional issue 04, ADR-0037), reloaded only if you never edited it. Prod's copy is unedited, so it loads by itself. If you edited it, keep your edit and add these three changes by hand (step 6):
+
+1. In the opening list of what it is given, after "the next Move Zeph had in mind but never made," add "the learning aims Zeph held in this Conversation (each with a number),".
+2. Right before "Answer with JSON only", add:
+
+   ```
+   - The learning aims Zeph held in this Conversation are what it was
+     trying to understand, each as it last stood: where it came from, its
+     status ("learning", "learned" or "set aside", and "brushed off" when
+     they brushed it off), what was learned so far and what is still
+     missing.
+     - An aim from the conversation or a Life Thread that wasn't learned
+       or brushed off: Code writes the Curiosity, with what is still
+       missing as its goal, linked to its Life Thread. Give the aim's
+       number ("learning_aim") with what to ask (a short question in Zeph's
+       voice, toward what is still missing) and why Zeph wonders, and
+       never write another Curiosity for it.
+     - An aim about a Curiosity: judge that Curiosity as above, using what
+       was learned so far and what is still missing. When it isn't fully
+       learned, code makes what is still missing its goal, so the next try
+       asks only what's left. Code closes one the aim learned.
+     - Leave out a learned aim, a brushed-off one and one kept engaging:
+       nothing is written for them.
+   ```
+3. In the JSON shape, after the `{"curiosity": <number>, "close": true},` line, add `{"learning_aim": <number>, "ask": "...", "why": "..."},`.
+
+Without the new prompt the code still works: code writes the Curiosity from an unlearned aim in the aim's own words, closes a Curiosity an aim learned, and narrows a Goal to what is still missing.
+
+### 0125: the Check-in's answer shape shows "aim" (2 Dec 2026)
+
+0125 changes `check_in_prompt` again (Zeph more intentional issue 07). It reloads only if you never edited it. If you did, the log says "Kept the stored check_in_prompt"; keep your text (with 0123's paragraph added) and, right after the "To send:" line `{"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>"}`, add these three lines (step 6):
+
+```
+When your message opens with the unfinished thing you were shown, add "aim": true:
+{"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>", "aim": true}
+Otherwise leave "aim" out.
+```
+
+### 0128: Zeph's voice shown by example (2 Dec 2026)
+
+0128 changes `persona` (Zeph more intentional issue 06). The seed keeps all its old text and adds one section at the end: "How you sound", 16 traits of Zeph's voice, each with a "Not this" and a "Like this" example, marked for feel only. The Persona is read by both the Reply and Check-ins, so both pick up the voice. `response_prompt` is unchanged.
+
+Prod's `persona` is your own full rewrite, so 0128 keeps it and the log says "Kept the stored persona". Then (step 6):
+
+1. Open Admin → Persona on prod.
+2. Paste the whole "How you sound" section at the very end of your Persona, after its last paragraph, with one empty line before it. Copy it from the seed: `src/companion/seed/platform_settings.yaml`, under `persona:`, from the line `How you sound (the examples below are for feel only, never reuse these words):` down to the last `Like this:` line, just above `# How Zeph sees people`. Remove the two-space indent the YAML file adds to each line.
+3. Save. Nothing else in your Persona changes.
+
+Without the section nothing breaks: Zeph just doesn't get the examples.
+
+### 0129: Zeph uses emojis when they fit, and reads yours (2 Dec 2026)
+
+0129 changes `response_prompt` and `understanding_prompt` (emojis issue 01). Each reloads only if you never edited it. Prod's copies of both are your own rewrites (checked 2 Dec 2026), so 0129 keeps them and the log says "Kept the stored response_prompt" and "Kept the stored understanding_prompt". Then (step 6):
+
+1. Admin → Prompts & models → Reply → Prompt. Under "## Natural texting style", add this as the last bullet, after "- Avoid sounding like a customer support bot, a self-help article, or a therapist following a script." Save.
+
+   ```
+   - Use an emoji only when it fits the moment, like a friend would: a joke, good news, warmth or a tease. Most of your texts have none. At most one emoji in a text, and never just as decoration. No emoji when the moment is heavy or sad, unless they used one first. Copy their emoji habits: if they rarely use emojis, you rarely do too.
+   ```
+
+2. Admin → Prompts & models → Understanding → Prompt. Under "## 2. Understand Their Inner Experience", add this paragraph after "A person can experience several emotions simultaneously. …", with one empty line on each side. Save.
+
+   ```
+   Read their emojis, and the emoji of a sticker they send (shown as "[sticker: 😂]"), as part of how they feel: "fine 🙂" is not "fine 😭". An emoji can show a mood their words don't, or make the words sarcastic. Note what it shows in feelings and mood.
+   ```
+
+Without them nothing breaks: Zeph just keeps its old emoji habits.

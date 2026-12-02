@@ -826,12 +826,34 @@ export type UnderstandingShape = {
 /** The kind of aim of an Agenda entry. */
 export type AimKind = "noticed" | "suspected" | "part_of_life" | "unmatched";
 
+/** Where a Learning Aim came from. */
+export type LearningAimSource =
+  "conversation" | "curiosity" | "thread" | "engaging";
+
+/** How far a Learning Aim has got. */
+export type LearningAimStatus = "learning" | "learned" | "set_aside";
+
+/**
+ * The shape of a Reply Plan's Learning Aim: where it came from, its status,
+ * whether it changed in this reply and whether because it was brushed off,
+ * and how many things were learned and are still missing. Never any words.
+ */
+export type LearningAimShape = {
+  source: LearningAimSource;
+  status: LearningAimStatus;
+  changed: boolean;
+  brushed_off: boolean;
+  learned: number;
+  missing: number;
+};
+
 /**
  * The shape of a Reply Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered`,
  * `curiosity_asked`, `pattern_to_share_offered`, `pattern_share_planned` and
  * `agenda_aims` are missing or null on a trace saved before they were
- * recorded. `pattern_shared` is null unless the reply was to share a ready
+ * recorded. `learning_aim` is null when the Reply Plan held no aim or
+ * the trace was saved before it was recorded. `pattern_shared` is null unless the reply was to share a ready
  * Pattern and the check after it has run.
  */
 export type ReplyPlanShape = {
@@ -856,6 +878,7 @@ export type ReplyPlanShape = {
   pattern_share_planned?: boolean | null;
   pattern_shared?: boolean | null;
   agenda_aims?: AimKind[] | null;
+  learning_aim?: LearningAimShape | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */
@@ -868,6 +891,15 @@ export type CheckInShape = {
 export type TaggingShape = {
   tagged: number;
   dropped: number;
+};
+
+/**
+ * How many Curiosities a Conversation end wrote from Learning Aims, and how
+ * many aims it skipped because the User brushed them off.
+ */
+export type CuriosityKeepingShape = {
+  written_from_aims: number;
+  skipped_as_brushed_off: number;
 };
 
 /** One model call in a trace; `content` is null unless it was kept. */
@@ -887,6 +919,7 @@ export type ModelCall = {
   check_in_shape: CheckInShape | null;
   reply_plan_shape: ReplyPlanShape | null;
   tagging_shape: TaggingShape | null;
+  curiosity_keeping_shape: CuriosityKeepingShape | null;
 };
 
 /** One Model Call Log trace with every call in it, in order. */

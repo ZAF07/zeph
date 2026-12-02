@@ -57,6 +57,7 @@ Tools are offered to two steps only: the Reply (web search, settings, stickers, 
 
 - The switch is manual: `CHAT_MODEL_ADAPTER` in `.env` (`openrouter` or `deepseek`; `load_test` only in a load test), read as `chat_model_adapter` in `src/companion/config.py`. There is no automatic fallback (ADR 0028).
 - Keys come from `.env` through `config.py`: `OPENROUTER_API_KEY` and `DEEPSEEK_API_KEY`. Only the chosen adapter's key is needed; a missing one fails at startup (`main.py`).
+- A failed request is tried again up to `model_retry_count` times (only timeouts, connection errors, 429 and 5xx), waiting 1 s, then 2 s. `ChatModel.generate` takes `retry_count`; `UsageRecordingChatModel` fills it from Platform Settings.
 - OpenRouter uses the operator's own provider keys (BYOK). Each request allows only the model's maker to answer (`provider: {only: [...]}`), and the adapter logs a warning if a reply was paid with OpenRouter credits.
 - Model names are saved as OpenRouter names, e.g. `deepseek/deepseek-v4.1-flash-1017`. The DeepSeek adapter turns the two DeepSeek names into direct ones (`to_direct_name`) and refuses any other provider's model.
 - Claude models (`anthropic/...`) get prompt caching: the fixed `instructions` are marked with `cache_control`. Other models get no marker.

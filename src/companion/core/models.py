@@ -1408,6 +1408,9 @@ class CuriosityAim(StrEnum):
     Opening is a part-of-life or unmatched Exploration's need (ADR-0035):
     asked only from an opening in what the User is already saying, so it
     comes after every other Curiosity code wrote and never in a Check-in.
+    Learning aim is what a Learning Aim still missed when its Conversation
+    ended (ADR-0037): code writes it, and the keeping step judges it like
+    the ones the model writes.
     """
 
     COMMITMENT = "commitment"
@@ -1418,6 +1421,7 @@ class CuriosityAim(StrEnum):
     STARTER = "starter"
     PREDICTION = "prediction"
     OPENING = "opening"
+    LEARNING_AIM = "learning_aim"
 
 
 class GuessKind(StrEnum):
@@ -1517,6 +1521,8 @@ class Curiosity:
             `CONF.AVOID.BELONG`; None for any other Curiosity.
         sign_id: The sign of that Pattern Type the guess expects to see,
             e.g. `I2`; None for any other Curiosity.
+        times_raised: How many times Zeph has asked it; one raised before
+            this was counted counts as once.
     """
 
     id: UUID
@@ -1547,6 +1553,7 @@ class Curiosity:
     guess_result: GuessResult | None = None
     pattern_type_id: str | None = None
     sign_id: str | None = None
+    times_raised: int = 0
 
 
 @dataclass(frozen=True)
@@ -1627,6 +1634,56 @@ class MoveOutcomeToSave:
 
     outcome: MoveOutcome
     embedding: list[float] | None
+
+
+class LearningAimSource(StrEnum):
+    """Where a Learning Aim came from."""
+
+    CONVERSATION = "conversation"
+    CURIOSITY = "curiosity"
+    THREAD = "thread"
+    ENGAGING = "engaging"
+
+
+class LearningAimStatus(StrEnum):
+    """How far a Learning Aim has got."""
+
+    LEARNING = "learning"
+    LEARNED = "learned"
+    SET_ASIDE = "set_aside"
+
+
+@dataclass(frozen=True)
+class LearningAim:
+    """What Zeph is trying to understand about the User, held across replies.
+
+    Attributes:
+        aim: What Zeph wants to understand, e.g. "understand their money
+            situation: savings, how long they can last".
+        source: Where it came from.
+        status: How far it has got.
+        curiosity_id: The due Curiosity it points at; None unless it came
+            from one.
+        curiosity_question: That Curiosity's question; "" for none.
+        thread_id: The Life Thread it points at; None unless it came from
+            one.
+        thread_title: That Thread's title; "" for none.
+        learned_so_far: What Zeph has learned toward it.
+        still_missing: What Zeph still wants to learn.
+        changed_because: Why it changed in this reply, e.g. "brushed_off";
+            "" when it didn't change.
+    """
+
+    aim: str
+    source: LearningAimSource
+    status: LearningAimStatus
+    curiosity_id: UUID | None = None
+    curiosity_question: str = ""
+    thread_id: UUID | None = None
+    thread_title: str = ""
+    learned_so_far: tuple[str, ...] = ()
+    still_missing: tuple[str, ...] = ()
+    changed_because: str = ""
 
 
 @dataclass(frozen=True)
@@ -1835,6 +1892,8 @@ class ReplyPlanForm:
         follow_up_curiosity: Whether the reply follows up the Curiosity
             Zeph asked earlier in this Conversation: after a vague or short
             answer, or circling back after a change of subject.
+        learning_aim: What Zeph is trying to understand about them,
+            carried across the Conversation's replies; None for none.
     """
 
     need: str
@@ -1866,6 +1925,7 @@ class ReplyPlanForm:
     curiosity_not_asked_why: str = ""
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
+    learning_aim: LearningAim | None = None
 
 
 @dataclass(frozen=True)
@@ -2414,6 +2474,9 @@ class CheckIn:
             for a scheduled one, or if they were deleted since.
         woven_in: Whether it was woven into a reply mid-Conversation rather
             than sent as a message of its own; its message is then None.
+        learning_aim_reply_plan_id: The Reply Plan whose unfinished
+            Learning Aim its message opened with; None if it carried none or
+            that Reply Plan was deleted since.
     """
 
     id: UUID
@@ -2429,6 +2492,7 @@ class CheckIn:
     curiosity_id: UUID | None = None
     requested_by: UUID | None = None
     woven_in: bool = False
+    learning_aim_reply_plan_id: UUID | None = None
 
     @property
     def was_sent(self) -> bool:
@@ -2715,6 +2779,27 @@ class AimKind(StrEnum):
 
 
 @dataclass(frozen=True)
+class LearningAimShape:
+    """The shape of a Reply Plan's Learning Aim. Never any words.
+
+    Attributes:
+        source: Where the aim came from.
+        status: How far it has got.
+        changed: Whether it changed in this reply.
+        brushed_off: Whether it changed because the User brushed it off.
+        learned: How many things Zeph has learned toward it.
+        missing: How many things Zeph still wants to learn.
+    """
+
+    source: LearningAimSource
+    status: LearningAimStatus
+    changed: bool
+    brushed_off: bool
+    learned: int
+    missing: int
+
+
+@dataclass(frozen=True)
 class ReplyPlanShape:
     """The shape of a Reply Plan, kept for every User. Never any words.
 
@@ -2758,6 +2843,8 @@ class ReplyPlanShape:
             check hasn't run.
         agenda_aims: The kind of aim of each Agenda entry it was given, in
             rank order; None on a shape saved before this was recorded.
+        learning_aim: The shape of the Learning Aim it held; None when it
+            held none, or on a shape saved before this was recorded.
     """
 
     need: str
@@ -2781,6 +2868,7 @@ class ReplyPlanShape:
     pattern_share_planned: bool | None = None
     pattern_shared: bool | None = None
     agenda_aims: tuple[AimKind, ...] | None = None
+    learning_aim: LearningAimShape | None = None
 
 
 @dataclass(frozen=True)
@@ -2807,6 +2895,21 @@ class TaggingShape:
 
     tagged: int
     dropped: int
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingShape:
+    """The shape of a Conversation end's Curiosity keeping: counts, never words.
+
+    Attributes:
+        written_from_aims: How many Curiosities code wrote from Learning
+            Aims that weren't learned.
+        skipped_as_brushed_off: How many Learning Aims were left alone
+            because the User brushed them off.
+    """
+
+    written_from_aims: int
+    skipped_as_brushed_off: int
 
 
 @dataclass(frozen=True)
@@ -2838,6 +2941,10 @@ class ModelCall:
         tagging_shape: How many Observations a Pattern tagging call wrote
             and how many were dropped, kept for every User; None for other
             steps.
+        curiosity_keeping_shape: How many Curiosities a Curiosity keeping
+            call's Conversation end wrote from Learning Aims and how many
+            aims it skipped as brushed off, kept for every User; None for
+            other steps.
     """
 
     id: UUID
@@ -2857,6 +2964,7 @@ class ModelCall:
     check_in_shape: CheckInShape | None = None
     reply_plan_shape: ReplyPlanShape | None = None
     tagging_shape: TaggingShape | None = None
+    curiosity_keeping_shape: CuriosityKeepingShape | None = None
 
 
 @dataclass(frozen=True)

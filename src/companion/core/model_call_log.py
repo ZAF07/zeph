@@ -9,6 +9,7 @@ from companion.core.errors import NotFoundError
 from companion.core.models import (
     ChatLine,
     CheckInShape,
+    CuriosityKeepingShape,
     ModelAnswer,
     ModelCall,
     ModelCallContent,
@@ -232,6 +233,26 @@ class ModelCallLog:
             self._repositories.model_calls.set_tagging_shape(snapshot.trace.id, shape)
         except Exception:
             logger.exception("Could not save a Pattern tagging call's shape")
+
+    def record_curiosity_keeping_shape(
+        self, snapshot: UserSnapshot, shape: CuriosityKeepingShape
+    ) -> None:
+        """Record what a Conversation end's Curiosity keeping did with the aims.
+
+        The shape lands on the trace's newest Curiosity keeping call, so it
+        must come after that call. Saving never raises.
+
+        Args:
+            snapshot: The User whose Conversation ended, with its trace.
+            shape: How many Curiosities were written from Learning Aims and
+                how many aims were skipped as brushed off.
+        """
+        try:
+            self._repositories.model_calls.set_curiosity_keeping_shape(
+                snapshot.trace.id, shape
+            )
+        except Exception:
+            logger.exception("Could not save a Curiosity keeping call's shape")
 
     def list_traces(
         self,

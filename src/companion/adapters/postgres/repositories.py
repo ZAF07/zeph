@@ -117,6 +117,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityKeepingShape,
     CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
@@ -153,6 +154,10 @@ from companion.core.models import (
     KnowledgeLookup,
     KnowledgeStatus,
     KnowledgeUpload,
+    LearningAim,
+    LearningAimShape,
+    LearningAimSource,
+    LearningAimStatus,
     LibrarySticker,
     LifeThread,
     LifeThreadToSave,
@@ -2687,24 +2692,48 @@ class PostgresReplyPlanRepository:
                 .where(reply_plans.c.conversation_id == conversation_id)
                 .order_by(reply_plans.c.position)
             ).all()
-        return [
-            ReplyPlan(
-                id=row.id,
-                user_id=row.user_id,
-                conversation_id=row.conversation_id,
-                message_id=row.message_id,
-                form=_to_reply_plan_form(row.form),
-                need=row.need,
-                asked_why=row.asked_why,
-                made_at=row.made_at,
-                lead_move=row.lead_move,
-                support_move=row.support_move,
-                next_move=row.next_move,
-                next_move_why=row.next_move_why,
-                is_fallback=row.is_fallback,
-            )
-            for row in rows
-        ]
+        return [_to_reply_plan(row) for row in rows]
+
+    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
+        """Read one Reply Plan.
+
+        Args:
+            reply_plan_id: The Reply Plan's ID.
+
+        Returns:
+            The Reply Plan; None if there is none with that ID.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                select(reply_plans).where(reply_plans.c.id == reply_plan_id)
+            ).one_or_none()
+        return _to_reply_plan(row) if row is not None else None
+
+
+def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
+    """Turn a Reply Plan row into a ReplyPlan.
+
+    Args:
+        row: The database row.
+
+    Returns:
+        The Reply Plan.
+    """
+    return ReplyPlan(
+        id=row.id,
+        user_id=row.user_id,
+        conversation_id=row.conversation_id,
+        message_id=row.message_id,
+        form=_to_reply_plan_form(row.form),
+        need=row.need,
+        asked_why=row.asked_why,
+        made_at=row.made_at,
+        lead_move=row.lead_move,
+        support_move=row.support_move,
+        next_move=row.next_move,
+        next_move_why=row.next_move_why,
+        is_fallback=row.is_fallback,
+    )
 
 
 def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
@@ -2715,7 +2744,7 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
 
     Returns:
         The form, with each Thread's, Curiosity's, Knowledge document's and
-        Pattern's ID as text.
+        Pattern's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
     for field_name in ("bring_up", "left_alone"):
@@ -2746,6 +2775,10 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
                 **values[field_name],
                 "pattern_id": str(values[field_name]["pattern_id"]),
             }
+    if values["learning_aim"] is not None:
+        aim = values["learning_aim"]
+        for id_name in ("curiosity_id", "thread_id"):
+            aim[id_name] = str(aim[id_name]) if aim[id_name] else None
     return values
 
 
@@ -2776,8 +2809,8 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    used or shared Patterns or said why no Curiosity was asked, reads as
-    having none.
+    used or shared Patterns, said why no Curiosity was asked or held a
+    Learning Aim, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2869,6 +2902,32 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             else None
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
+        learning_aim=_to_learning_aim(stored.get("learning_aim")),
+    )
+
+
+def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
+    """Turn a saved Learning Aim back into one.
+
+    Args:
+        stored: The aim as saved; None for a form saved without one.
+
+    Returns:
+        The aim; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return LearningAim(
+        aim=stored["aim"],
+        source=LearningAimSource(stored["source"]),
+        status=LearningAimStatus(stored["status"]),
+        curiosity_id=UUID(stored["curiosity_id"]) if stored["curiosity_id"] else None,
+        curiosity_question=stored["curiosity_question"],
+        thread_id=UUID(stored["thread_id"]) if stored["thread_id"] else None,
+        thread_title=stored["thread_title"],
+        learned_so_far=tuple(stored["learned_so_far"]),
+        still_missing=tuple(stored["still_missing"]),
+        changed_because=stored["changed_because"],
     )
 
 
@@ -5238,6 +5297,7 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         guess_result=GuessResult(row.guess_result) if row.guess_result else None,
         pattern_type_id=row.pattern_type_id,
         sign_id=row.sign_id,
+        times_raised=row.times_raised,
     )
 
 
@@ -5436,6 +5496,7 @@ class PostgresCuriosityRepository:
                         not_after=bindparam("new_not_after"),
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
+                        goal=bindparam("new_goal"),
                     ),
                     [
                         {
@@ -5446,6 +5507,7 @@ class PostgresCuriosityRepository:
                             "new_not_after": curiosity.not_after,
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
+                            "new_goal": curiosity.goal,
                         }
                         for curiosity in changes.updated
                     ],
@@ -5476,6 +5538,7 @@ class PostgresCuriosityRepository:
                         not_before=bindparam("new_not_before"),
                         not_after=bindparam("new_not_after"),
                         state=bindparam("new_state"),
+                        goal=bindparam("new_goal"),
                     ),
                     [
                         {
@@ -5485,6 +5548,7 @@ class PostgresCuriosityRepository:
                             "new_not_before": curiosity.not_before,
                             "new_not_after": curiosity.not_after,
                             "new_state": curiosity.state,
+                            "new_goal": curiosity.goal,
                         }
                         for curiosity in changes.judged
                     ],
@@ -5558,7 +5622,7 @@ class PostgresCuriosityRepository:
         conversation_id: UUID | None,
         raised_at: datetime,
     ) -> None:
-        """Note that waiting Curiosities were just raised.
+        """Note that waiting Curiosities were just raised, counting the try.
 
         How the User took it the time before, if it was raised before, is
         cleared until they react again.
@@ -5584,6 +5648,7 @@ class PostgresCuriosityRepository:
                     raised_at=raised_at,
                     raised_conversation_id=conversation_id,
                     reaction=None,
+                    times_raised=curiosities.c.times_raised + 1,
                 )
             )
 
@@ -7385,6 +7450,7 @@ class PostgresCheckInRepository:
     def claim_reply(
         self,
         user_id: UUID,
+        conversation_id: UUID,
         replied_at: datetime,
         sent_since: datetime,
         woven_in_only: bool = False,
@@ -7393,6 +7459,7 @@ class PostgresCheckInRepository:
 
         Args:
             user_id: The User's ID.
+            conversation_id: The Conversation they replied in.
             replied_at: When they replied.
             sent_since: A Check-in sent at or before this can't get a reply.
             woven_in_only: Whether only a Woven-in Check-in may be claimed.
@@ -7423,7 +7490,9 @@ class PostgresCheckInRepository:
             claimed_id = connection.execute(
                 update(check_ins)
                 .where(*conditions)
-                .values(replied_at=replied_at)
+                .values(
+                    replied_at=replied_at, replied_in_conversation_id=conversation_id
+                )
                 .returning(check_ins.c.id)
             ).scalar()
             if claimed_id is None:
@@ -7432,6 +7501,24 @@ class PostgresCheckInRepository:
                 self._select_check_ins().where(check_ins.c.id == claimed_id)
             ).one()
         return self._to_check_in(row)
+
+    def find_replied_in(self, conversation_id: UUID) -> CheckIn | None:
+        """Find the Check-in the User replied to in a Conversation.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The newest Check-in replied to in it; None for none.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                self._select_check_ins()
+                .where(check_ins.c.replied_in_conversation_id == conversation_id)
+                .order_by(check_ins.c.decided_at.desc())
+                .limit(1)
+            ).one_or_none()
+        return self._to_check_in(row) if row is not None else None
 
     @staticmethod
     def _insert(connection: Connection, check_in: CheckIn) -> None:
@@ -7455,6 +7542,7 @@ class PostgresCheckInRepository:
                 curiosity_id=check_in.curiosity_id,
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
+                learning_aim_reply_plan_id=check_in.learning_aim_reply_plan_id,
             )
         )
 
@@ -7493,6 +7581,7 @@ class PostgresCheckInRepository:
             curiosity_id=row.curiosity_id,
             requested_by=row.requested_by,
             woven_in=row.woven_in,
+            learning_aim_reply_plan_id=row.learning_aim_reply_plan_id,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:
@@ -7831,7 +7920,8 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
     A shape saved before Reply Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities or Agenda aims were recorded has none recorded.
+    Curiosities, Agenda aims or Learning Aims were recorded has none
+    recorded.
 
     Args:
         values: The stored JSON.
@@ -7865,6 +7955,30 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
             if values.get("agenda_aims") is not None
             else None
         ),
+        learning_aim=(
+            _to_learning_aim_shape(values["learning_aim"])
+            if values.get("learning_aim")
+            else None
+        ),
+    )
+
+
+def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
+    """Read the stored shape of a Reply Plan's Learning Aim.
+
+    Args:
+        values: The stored JSON.
+
+    Returns:
+        The shape.
+    """
+    return LearningAimShape(
+        source=LearningAimSource(values["source"]),
+        status=LearningAimStatus(values["status"]),
+        changed=values["changed"],
+        brushed_off=values["brushed_off"],
+        learned=values["learned"],
+        missing=values["missing"],
     )
 
 
@@ -7918,6 +8032,11 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             _to_reply_plan_shape(row.reply_plan_shape) if row.reply_plan_shape else None
         ),
         tagging_shape=TaggingShape(**row.tagging_shape) if row.tagging_shape else None,
+        curiosity_keeping_shape=(
+            CuriosityKeepingShape(**row.curiosity_keeping_shape)
+            if row.curiosity_keeping_shape
+            else None
+        ),
     )
 
 
@@ -7968,6 +8087,11 @@ class PostgresModelCallRepository:
                     ),
                     tagging_shape=(
                         asdict(call.tagging_shape) if call.tagging_shape else None
+                    ),
+                    curiosity_keeping_shape=(
+                        asdict(call.curiosity_keeping_shape)
+                        if call.curiosity_keeping_shape
+                        else None
                     ),
                 )
             )
@@ -8068,6 +8192,33 @@ class PostgresModelCallRepository:
                 update(model_calls)
                 .where(model_calls.c.id == newest_tagging_call)
                 .values(tagging_shape=asdict(shape))
+            )
+
+    def set_curiosity_keeping_shape(
+        self, trace_id: UUID, shape: CuriosityKeepingShape
+    ) -> None:
+        """Save a Curiosity keeping call's shape on a trace's newest such call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: How many Curiosities were written from Learning Aims and
+                how many aims were skipped as brushed off.
+        """
+        newest_keeping_call = (
+            select(model_calls.c.id)
+            .where(
+                model_calls.c.trace_id == trace_id,
+                model_calls.c.step == ModelStep.CURIOSITIES.value,
+            )
+            .order_by(model_calls.c.position.desc())
+            .limit(1)
+            .scalar_subquery()
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                update(model_calls)
+                .where(model_calls.c.id == newest_keeping_call)
+                .values(curiosity_keeping_shape=asdict(shape))
             )
 
     def list_traces(

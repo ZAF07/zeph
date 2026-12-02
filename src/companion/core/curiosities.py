@@ -2,7 +2,7 @@ import json
 import logging
 import re
 from collections.abc import Mapping, Sequence, Set
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
@@ -13,6 +13,12 @@ from companion.core.curiosity_pace import (
     CuriosityPace,
     may_offer_curiosity,
 )
+from companion.core.held_learning_aims import (
+    AimAsItLastStood,
+    aims_held_in,
+    describe_progress,
+    learned_curiosity_ids,
+)
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -22,7 +28,9 @@ from companion.core.life_threads import (
     read_text,
 )
 from companion.core.memory_retrieval import format_moment
+from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
+    AGENDA_AIMS,
     AIMS_WRITTEN_BY_CODE,
     BringUpWay,
     ChatLine,
@@ -31,6 +39,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityKeepingShape,
     CuriosityOutcome,
     CuriositySensitivity,
     CuriosityState,
@@ -41,6 +50,9 @@ from companion.core.models import (
     GuessKind,
     GuessResult,
     HowSure,
+    LearningAim,
+    LearningAimSource,
+    LearningAimStatus,
     LifeThread,
     MemoryItem,
     ModelStep,
@@ -77,6 +89,7 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
+ONE_DAY = timedelta(days=1)
 RECENTLY_RAISED_TO_SHOW = 10
 RAISED_FOR_PACE = 20
 CURIOSITY_REPLIES_BETWEEN_BY_DIRECTNESS: Mapping[Directness, Setting[int]] = {
@@ -91,6 +104,7 @@ HOW_TO_RAISE_WORDS = {
         "where you can."
     ),
 }
+AIMS_THE_KEEPING_MODEL_NEVER_GIVES = AIMS_WRITTEN_BY_CODE | {CuriosityAim.LEARNING_AIM}
 AIM_WORDS = {
     CuriosityAim.COMMITMENT: "how a commitment went",
     CuriosityAim.LOOK_BACK: "how something went, or looks to them now",
@@ -107,6 +121,10 @@ AIM_WORDS = {
     ),
     CuriosityAim.PREDICTION: (
         "how a Prediction went, or a new one to give, for a Pattern Zeph told them"
+    ),
+    CuriosityAim.LEARNING_AIM: (
+        "what Zeph was trying to understand in an earlier Conversation and "
+        "didn't finish"
     ),
 }
 TREATMENT_WORDS = {
@@ -292,9 +310,8 @@ def due_curiosities(
 
     Returns:
         Those with no "not before" day, whose day has come or that are
-        due early, and whose last day, if any, hasn't passed: the ones
-        code wrote first, those asked from an opening last of them, then
-        the rest, each in order.
+        due early, and whose last day, if any, hasn't passed, in the
+        order `due_curiosity_sort_key` gives.
     """
     exploring = snapshot.works(Feature.PATTERN_EXPLORING)
     starters = exploring and starters_offered(
@@ -321,12 +338,35 @@ def due_curiosities(
         and may_be_asked.get(curiosity.aim, True)
     ]
     return sorted(
-        due,
-        key=lambda curiosity: (
-            curiosity.aim not in AIMS_WRITTEN_BY_CODE,
-            curiosity.aim == CuriosityAim.OPENING,
-        ),
+        due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
     )
+
+
+def due_curiosity_sort_key(
+    curiosity: Curiosity, today: date
+) -> tuple[int, bool, datetime]:
+    """Give where a due Curiosity goes in the list, most to weigh first.
+
+    Args:
+        curiosity: The Curiosity.
+        today: Today, in the User's time zone.
+
+    Returns:
+        Its group, then whether it is asked only from an opening (those go
+        last in the group, ADR-0035), then when it was saved, so the oldest
+        goes first. The groups are: last day to ask today, then tomorrow,
+        then aims code wrote (Agenda aims, Prediction follow-ups and starter
+        Thought Experiments), then guesses, then the rest.
+    """
+    if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
+        group = (curiosity.not_after - today).days
+    elif curiosity.aim in AIMS_WRITTEN_BY_CODE:
+        group = 2
+    elif curiosity.guess:
+        group = 3
+    else:
+        group = 4
+    return group, curiosity.aim == CuriosityAim.OPENING, curiosity.created_at
 
 
 def how_sure_word(how_sure: HowSure | None) -> str:
@@ -489,18 +529,59 @@ def format_curiosity_sections_for_reply(
     return "\n\n".join(section for section in sections if section)
 
 
-def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
+def describe_last_day(not_after: date | None, today: date) -> str:
+    """Say when the last day to ask a Curiosity is.
+
+    Args:
+        not_after: Its last day to ask; None for none.
+        today: Today, in the User's time zone.
+
+    Returns:
+        E.g. " Last day to ask: today.", "tomorrow" or "in 4 days"; "" when
+        it has no last day.
+    """
+    if not_after is None:
+        return ""
+    days_left = (not_after - today).days
+    when = {0: "today", 1: "tomorrow"}.get(days_left, f"in {days_left} days")
+    return f" Last day to ask: {when}."
+
+
+def describe_weight(curiosity: Curiosity, today: date) -> str:
+    """Write what the Reply Plan weighs a due Curiosity by.
+
+    Args:
+        curiosity: The Curiosity.
+        today: Today, in the User's time zone.
+
+    Returns:
+        Its last day to ask, if any, how many times it was tried and whether
+        it is an Agenda aim, e.g. " Last day to ask: today. Tried 1 time.
+        Agenda aim: no."
+    """
+    times = "time" if curiosity.times_raised == 1 else "times"
+    agenda = "yes" if curiosity.aim in AGENDA_AIMS else "no"
+    return (
+        f"{describe_last_day(curiosity.not_after, today)} "
+        f"Tried {curiosity.times_raised} {times}. Agenda aim: {agenda}."
+    )
+
+
+def describe_due_curiosities(
+    due: DueCuriosities, time_zone: str | None, today: date
+) -> str:
     """Write the due Curiosities as the Reply Plan model reads them.
 
     Args:
         due: The Curiosities it may bring up, and how many it still may.
         time_zone: The User's IANA time zone, for when each was saved.
+        today: Today, in the User's time zone, for each one's last day.
 
     Returns:
         One line per Curiosity, with what Zeph wants to learn and its guess
-        if it has them, and the day and time it was saved; "None." if none
-        is offered. How many may be
-        asked is left out: code caps it quietly.
+        if it has them, its last day to ask, tries and whether it is an
+        Agenda aim, and the day and time it was saved; "None." if none is
+        offered. How many may be asked is left out: code caps it quietly.
     """
     lines = [
         f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why}"
@@ -508,7 +589,8 @@ def describe_due_curiosities(due: DueCuriosities, time_zone: str | None) -> str:
         f"{describe_asked_before(item.curiosity.outcome)} "
         f"Aim: {AIM_WORDS[item.curiosity.aim]}. "
         f"Sensitivity: {item.curiosity.sensitivity.value}."
-        f"{describe_guess_of(item.curiosity)} "
+        f"{describe_guess_of(item.curiosity)}"
+        f"{describe_weight(item.curiosity, today)} "
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
     ]
@@ -742,9 +824,11 @@ class CuriosityRaiser:
                 they ask about.
 
         Returns:
-            The due Curiosities, oldest first; none when Curiosities doesn't
-            work for the User, they are struggling, the Conversation raised
-            as many as it may, or the pace doesn't allow one yet. The one
+            The due Curiosities, most to weigh first (`due_curiosity_sort_key`); none
+            when Curiosities doesn't work for the User, they are struggling,
+            the Conversation raised as many as it may, or the pace doesn't
+            allow one yet. A Curiosity a Learning Aim of this Conversation
+            marked learned is never among them, nor followed up. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             struggling it may not be followed up.
@@ -755,6 +839,9 @@ class CuriosityRaiser:
             return replace(NO_DUE_CURIOSITIES, asked_to_drop=asked_to_drop)
         per_conversation = snapshot.settings.get(CURIOSITIES_PER_CONVERSATION)
         raised_here = store.list_raised_in(conversation_id)
+        learned_here = learned_curiosity_ids(
+            self._repositories.reply_plans.list_for_conversation(conversation_id)
+        )
         newest_here = raised_here[-1] if raised_here else None
         due_here = DueCuriosities(
             offered=(),
@@ -763,7 +850,9 @@ class CuriosityRaiser:
             per_reply=snapshot.settings.get(CURIOSITIES_PER_REPLY),
             following_up=(
                 newest_here
-                if newest_here is not None and newest_here.reaction not in BRUSH_OFFS
+                if newest_here is not None
+                and newest_here.reaction not in BRUSH_OFFS
+                and newest_here.id not in learned_here
                 else None
             ),
             asked_to_drop=asked_to_drop,
@@ -775,9 +864,13 @@ class CuriosityRaiser:
             or not self._pace_allows(snapshot, conversation_id)
         ):
             return due_here
-        waiting = due_curiosities(
-            store.list_waiting(snapshot.user.id), snapshot, due_early_ids
-        )
+        waiting = [
+            curiosity
+            for curiosity in due_curiosities(
+                store.list_waiting(snapshot.user.id), snapshot, due_early_ids
+            )
+            if curiosity.id not in learned_here
+        ]
         return replace(
             due_here,
             offered=tuple(
@@ -942,6 +1035,9 @@ class CuriosityKeepingContext:
         threads: The Life Threads the model was shown, by number.
         pattern_types: The Pattern Types in the catalog now, by ID, which
             a Pattern guess may name.
+        aims: The Learning Aims held in the Conversation, each as it last
+            stood, by the number the model was shown; "engaging" ones are
+            left out.
     """
 
     user_id: UUID
@@ -954,6 +1050,7 @@ class CuriosityKeepingContext:
     items: dict[int, MemoryItem]
     threads: dict[int, LifeThread]
     pattern_types: Mapping[str, PatternType]
+    aims: Mapping[int, AimAsItLastStood] = field(default_factory=dict)
 
 
 def read_curiosity_keeping_answer(answer: str) -> list[Any] | None:
@@ -1107,7 +1204,8 @@ def read_aim(entry: dict[str, Any]) -> CuriosityAim | None:
     """Read the aim the model gave a new Curiosity.
 
     One that holds a guess aims at checking it, whatever the model wrote.
-    The aims only code writes are never the model's to give.
+    The aims only code writes, and the Learning Aim one, are never the
+    model's to give.
 
     Args:
         entry: The Curiosity, as the model wrote it.
@@ -1122,7 +1220,7 @@ def read_aim(entry: dict[str, Any]) -> CuriosityAim | None:
     aims_without_a_guess = [
         aim.value
         for aim in CuriosityAim
-        if aim != CuriosityAim.GUESS and aim not in AIMS_WRITTEN_BY_CODE
+        if aim != CuriosityAim.GUESS and aim not in AIMS_THE_KEEPING_MODEL_NEVER_GIVES
     ]
     return CuriosityAim(value) if value in aims_without_a_guess else None
 
@@ -1325,7 +1423,9 @@ def plan_curiosity_changes(
     waiting Curiosity changes or closes it, and one with the number of a
     Curiosity raised in this Conversation records how the User took it and
     what came of asking it. An unknown number, or a number already used, is
-    skipped.
+    skipped. One with a Learning Aim's number only words the Curiosity code
+    writes from that aim; then the aims are applied
+    (`plan_curiosities_from_aims`, `apply_learning_aims`).
 
     Args:
         entries: The Curiosities, as the model wrote them.
@@ -1341,7 +1441,7 @@ def plan_curiosity_changes(
     reactions: dict[UUID, ThreadReaction] = {}
     used_numbers: set[int] = set()
     for entry in entries:
-        if not isinstance(entry, dict):
+        if not isinstance(entry, dict) or "learning_aim" in entry:
             continue
         if "curiosity" not in entry:
             new = plan_new_curiosity(entry, context)
@@ -1366,8 +1466,178 @@ def plan_curiosity_changes(
         changed = plan_waiting_change(entry, existing, context)
         if changed != existing:
             updated.append(changed)
-    return CuriosityChanges(
-        added=added, updated=updated, reactions=reactions, judged=judged
+    return apply_learning_aims(
+        CuriosityChanges(
+            added=[*added, *plan_curiosities_from_aims(entries, context)],
+            updated=updated,
+            reactions=reactions,
+            judged=judged,
+        ),
+        context,
+    )
+
+
+def describe_aim_why(aim: LearningAim) -> str:
+    """Write why Zeph wonders, for a Curiosity written from a Learning Aim.
+
+    Args:
+        aim: The Learning Aim it was written from.
+
+    Returns:
+        E.g. "Zeph was trying to understand this when the Conversation
+        ended. Learned so far: about 3 months of savings."
+    """
+    learned = (
+        f" Learned so far: {'; '.join(aim.learned_so_far)}."
+        if aim.learned_so_far
+        else ""
+    )
+    return f"Zeph was trying to understand this when the Conversation ended.{learned}"
+
+
+def plan_curiosity_from_aim(
+    held: AimAsItLastStood, entry: dict[str, Any], context: CuriosityKeepingContext
+) -> Curiosity | None:
+    """Write one Curiosity from a Learning Aim that wasn't learned.
+
+    Args:
+        held: The aim, as it last stood in the Conversation.
+        entry: What the keeping model wrote for it, e.g. {"learning_aim": 1,
+            "ask": "...", "why": "..."}; empty when it wrote nothing.
+        context: Who it is for, today and the default number of days it may
+            be asked.
+
+    Returns:
+        A waiting Curiosity, due any day, whose goal is what is still
+        missing (the aim itself when nothing is listed), linked to the Life
+        Thread the aim came from; None for an aim from a Curiosity or for
+        keeping it engaging, one learned, or one they brushed off.
+    """
+    aim = held.aim
+    if (
+        aim.source not in {LearningAimSource.CONVERSATION, LearningAimSource.THREAD}
+        or aim.status == LearningAimStatus.LEARNED
+        or held.brushed_off
+    ):
+        return None
+    return Curiosity(
+        id=uuid4(),
+        user_id=context.user_id,
+        question=read_text(entry, "ask") or aim.aim,
+        why=read_text(entry, "why") or describe_aim_why(aim),
+        not_before=None,
+        not_after=plan_ask_by(None, None, context.today, context.ask_by_days),
+        sensitivity=read_sensitivity(
+            entry.get("sensitivity"), CuriositySensitivity.LOW
+        ),
+        state=CuriosityState.WAITING,
+        created_at=context.now,
+        aim=CuriosityAim.LEARNING_AIM,
+        source_life_thread_id=aim.thread_id,
+        goal="; ".join(aim.still_missing) or aim.aim,
+    )
+
+
+def plan_curiosities_from_aims(
+    entries: list[Any], context: CuriosityKeepingContext
+) -> list[Curiosity]:
+    """Write a Curiosity for each unlearned aim from the conversation or a Thread.
+
+    Args:
+        entries: Everything the keeping model wrote; those with a Learning
+            Aim's number give the Curiosity's words.
+        context: The aims, by number, and what the Curiosities are checked
+            against.
+
+    Returns:
+        The new Curiosities, one per aim at most.
+    """
+    entry_by_aim_number: dict[int, dict[str, Any]] = {}
+    for entry in entries:
+        number = read_number(entry, "learning_aim") if isinstance(entry, dict) else None
+        if number is not None and number not in entry_by_aim_number:
+            entry_by_aim_number[number] = entry
+    planned = [
+        plan_curiosity_from_aim(held, entry_by_aim_number.get(number, {}), context)
+        for number, held in context.aims.items()
+    ]
+    return [curiosity for curiosity in planned if curiosity is not None]
+
+
+def apply_learning_aims(
+    changes: CuriosityChanges, context: CuriosityKeepingContext
+) -> CuriosityChanges:
+    """Apply what the Learning Aims learned to the Curiosities they came from.
+
+    A waiting Curiosity an aim learned is closed. One an aim didn't fully
+    learn has its goal narrowed to what is still missing, so the next try
+    asks only what's left; one asked in this Conversation only when the
+    keeping model judged it partly or not learned. Nothing changes for one
+    they brushed off, nor for one code wrote, since the Agenda judges its
+    own.
+
+    Args:
+        changes: The changes the keeping model asked for.
+        context: The aims and the Curiosities they may point at.
+
+    Returns:
+        The changes, with the aims applied.
+    """
+    known_by_id = {curiosity.id: curiosity for curiosity in context.known.values()}
+    updated = {curiosity.id: curiosity for curiosity in changes.updated}
+    judged = {curiosity.id: curiosity for curiosity in changes.judged}
+    for held in context.aims.values():
+        aim = held.aim
+        existing = known_by_id.get(aim.curiosity_id) if aim.curiosity_id else None
+        if existing is None or held.brushed_off or existing.aim in AIMS_WRITTEN_BY_CODE:
+            continue
+        still_missing = "; ".join(aim.still_missing)
+        if existing.id in context.raised_here:
+            outcome = judged.get(existing.id)
+            if (
+                outcome is not None
+                and outcome.state == CuriosityState.WAITING
+                and still_missing
+            ):
+                judged[existing.id] = replace(outcome, goal=still_missing)
+            continue
+        current = updated.get(existing.id, existing)
+        if current.state != CuriosityState.WAITING:
+            continue
+        if aim.status == LearningAimStatus.LEARNED:
+            updated[existing.id] = replace(current, state=CuriosityState.CLOSED)
+        elif still_missing:
+            updated[existing.id] = replace(current, goal=still_missing)
+    return replace(
+        changes, updated=list(updated.values()), judged=list(judged.values())
+    )
+
+
+def describe_curiosity_keeping_shape(
+    changes: CuriosityChanges, context: CuriosityKeepingContext
+) -> CuriosityKeepingShape:
+    """Count what a Conversation end's Curiosity keeping did with the aims.
+
+    Args:
+        changes: The changes to be saved.
+        context: The Learning Aims Zeph held in the Conversation.
+
+    Returns:
+        How many new Curiosities were written from Learning Aims, and how
+        many aims not learned were skipped because the User brushed them
+        off.
+    """
+    return CuriosityKeepingShape(
+        written_from_aims=sum(
+            1
+            for curiosity in changes.added
+            if curiosity.aim == CuriosityAim.LEARNING_AIM
+        ),
+        skipped_as_brushed_off=sum(
+            1
+            for held in context.aims.values()
+            if held.brushed_off and held.aim.status != LearningAimStatus.LEARNED
+        ),
     )
 
 
@@ -1496,6 +1766,39 @@ def describe_unmade_next_move(reply_plans: Sequence[ReplyPlan]) -> str:
     return f"{newest.next_move}{why}."
 
 
+def describe_held_aim(
+    held: AimAsItLastStood, curiosity_numbers: Mapping[UUID, int]
+) -> str:
+    """Write one Learning Aim as the keeping model reads it.
+
+    Args:
+        held: The aim, as it last stood in the Conversation.
+        curiosity_numbers: The number each Curiosity the model is shown
+            has, by ID.
+
+    Returns:
+        E.g. "(from the conversation; set aside, brushed off) understand
+        their money situation. Learned so far: about 3 months of savings.
+        Still missing: any debts."; an aim from a Curiosity the model is
+        shown says "about Curiosity [2]".
+    """
+    aim = held.aim
+    if aim.curiosity_id is not None and aim.curiosity_id in curiosity_numbers:
+        source = f"about Curiosity [{curiosity_numbers[aim.curiosity_id]}]"
+    elif aim.thread_title:
+        source = f'from the Life Thread "{aim.thread_title}"'
+    elif aim.source == LearningAimSource.CURIOSITY:
+        source = "from a Curiosity"
+    else:
+        source = "from the conversation"
+    status = aim.status.value.replace("_", " ")
+    brushed_off = ", brushed off" if held.brushed_off else ""
+    progress = describe_progress(aim)
+    return f"({source}; {status}{brushed_off}) {aim.aim}." + (
+        f" {progress}" if progress else ""
+    )
+
+
 def describe_curiosities_to_keep(
     context: CuriosityKeepingContext,
     category_names: dict[UUID, str],
@@ -1522,7 +1825,7 @@ def describe_curiosities_to_keep(
     Returns:
         Today's date, the Memory Items, Threads and Curiosities, those asked
         recently, those they asked to drop, the unmade next Move, the
-        Pattern Catalog with IDs, and the Conversation.
+        Learning Aims, the Pattern Catalog with IDs, and the Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
@@ -1548,6 +1851,13 @@ def describe_curiosities_to_keep(
         for curiosity in recently_raised
     )
     dropped_lines = "\n".join(f"- {curiosity.question}" for curiosity in asked_to_drop)
+    curiosity_numbers = {
+        curiosity.id: number for number, curiosity in context.known.items()
+    }
+    aim_lines = "\n".join(
+        f"[{number}] {describe_held_aim(held, curiosity_numbers)}"
+        for number, held in context.aims.items()
+    )
     return (
         f"Today: {snapshot.today:%A} {format_date(snapshot.today)}\n\n"
         f"What Zeph remembers about them:\n{item_lines or 'Nothing yet.'}\n\n"
@@ -1558,6 +1868,8 @@ def describe_curiosities_to_keep(
         f"They asked Zeph to drop these; never ask about them again unless they "
         f"bring it up:\n{dropped_lines or 'None.'}\n\n"
         f"A next Move Zeph had in mind but never made:\n{unmade_next_move}\n\n"
+        f"The learning aims Zeph held in this Conversation, each as it last "
+        f"stood:\n{aim_lines or 'None.'}\n\n"
         f"The Pattern Catalog, for a guess about how they act:\n"
         f"{describe_catalog_for_guesses(context.pattern_types)}\n\n"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
@@ -1579,6 +1891,7 @@ class CuriosityKeeper:
         embedder: Embedder,
         clock: Clock,
         pattern_catalog: PatternCatalogService,
+        model_call_log: ModelCallLog,
     ) -> None:
         """Set up the keeper.
 
@@ -1590,12 +1903,15 @@ class CuriosityKeeper:
             clock: Tells the current time.
             pattern_catalog: Reads the Pattern Types in the catalog now, which
                 a Pattern guess may name.
+            model_call_log: Records what the keeping did with the Learning
+                Aims, as counts, on its call.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._embedder = embedder
         self._clock = clock
         self._pattern_catalog = pattern_catalog
+        self._model_call_log = model_call_log
 
     def keep_from(
         self,
@@ -1608,9 +1924,11 @@ class CuriosityKeeper:
         The model sees the User's Memory Items, the Threads the Conversation
         touches, their waiting Curiosities, those raised in it, those raised
         recently, the next Move the Companion had in mind but never made and
-        the Pattern Catalog with IDs.
+        the Pattern Catalog with IDs, and the Learning Aims Zeph held in it.
         An unreadable answer is asked again once; if it is still unreadable
-        nothing changes.
+        only what code writes from the Learning Aims changes. How many
+        Curiosities came from the aims, and how many aims were skipped as
+        brushed off, are recorded on the keeping call.
 
         Args:
             snapshot: The User whose Conversation it was; User Memory and
@@ -1629,6 +1947,9 @@ class CuriosityKeeper:
             if curiosity.aim not in AIMS_WRITTEN_BY_CODE
         ]
         raised_here = store.list_raised_in(conversation_id)
+        reply_plans = self._repositories.reply_plans.list_for_conversation(
+            conversation_id
+        )
         threads = {
             thread.id: thread
             for thread in [
@@ -1660,6 +1981,16 @@ class CuriosityKeeper:
                 entry.pattern_type.id: entry.pattern_type
                 for entry in self._pattern_catalog.catalog()
             },
+            aims=dict(
+                enumerate(
+                    [
+                        held
+                        for held in aims_held_in(reply_plans)
+                        if held.aim.source != LearningAimSource.ENGAGING
+                    ],
+                    start=1,
+                )
+            ),
         )
         recently_raised = [
             curiosity
@@ -1673,9 +2004,7 @@ class CuriosityKeeper:
             category.id: category.name
             for category in self._repositories.memory_categories.list_all()
         }
-        unmade_next_move = describe_unmade_next_move(
-            self._repositories.reply_plans.list_for_conversation(conversation_id)
-        )
+        unmade_next_move = describe_unmade_next_move(reply_plans)
         entries = self._ask(
             snapshot,
             describe_curiosities_to_keep(
@@ -1689,14 +2018,19 @@ class CuriosityKeeper:
             ),
         )
         if entries is None:
-            logger.warning("Curiosity keeping gave no readable answer")
-            return
-        store.save_changes(
-            close_oldest_over_limit(
-                plan_curiosity_changes(entries, context),
-                waiting,
-                snapshot.settings.get(CURIOSITIES_WAITING_LIMIT),
+            logger.warning(
+                "Curiosity keeping gave no readable answer; keeping only the "
+                "learning aims"
             )
+            entries = []
+        changes = close_oldest_over_limit(
+            plan_curiosity_changes(entries, context),
+            waiting,
+            snapshot.settings.get(CURIOSITIES_WAITING_LIMIT),
+        )
+        store.save_changes(changes)
+        self._model_call_log.record_curiosity_keeping_shape(
+            snapshot, describe_curiosity_keeping_shape(changes, context)
         )
 
     def _ask(self, snapshot: UserSnapshot, description: str) -> list[Any] | None:

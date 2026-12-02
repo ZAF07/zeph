@@ -74,9 +74,8 @@ def test_a_claim_still_made_with_no_tool_called_is_never_sent(
 
     send(client, chat_model, FALSE_CLAIM, "all set, gentle it is")
 
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        seeded_settings["reply_failed_message"]
-    ]
+    [sent] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
+    assert sent in seeded_settings["reply_failed_messages"]
     assert me(client, headers)["directness"] == "balanced"
 
 

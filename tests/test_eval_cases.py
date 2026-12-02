@@ -315,6 +315,7 @@ def test_a_field_inside_a_list_entry_may_go_without_a_hint(
         "When",
         "Made-up User Memory",
         "Web Search",
+        "Before a break",
         "Earlier messages",
         "Messages and what to expect",
     ]

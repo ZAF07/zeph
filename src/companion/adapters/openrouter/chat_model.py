@@ -1,5 +1,6 @@
 import json
 import logging
+import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -27,6 +28,9 @@ logger = logging.getLogger(__name__)
 
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 CLAUDE_MAKER = "anthropic"
+FIRST_RETRY_PAUSE_SECONDS = 1.0
+TOO_MANY_REQUESTS = 429
+FIRST_SERVER_ERROR = 500
 
 AskOpenRouter = Callable[[list[dict[str, Any]], bool], dict[str, Any]]
 
@@ -391,6 +395,70 @@ def log_cached_tokens(model: str, body: dict[str, Any]) -> None:
     )
 
 
+def is_worth_retrying(error: Exception) -> bool:
+    """Say whether a failed call may succeed if tried again.
+
+    Args:
+        error: What the call raised.
+
+    Returns:
+        True for a timeout, a connection error, a 429 or a 5xx; False for
+        anything else, e.g. a 400 or 401, which fails the same way again.
+    """
+    if isinstance(error, httpx.HTTPStatusError):
+        status = error.response.status_code
+        return status == TOO_MANY_REQUESTS or status >= FIRST_SERVER_ERROR
+    return isinstance(error, httpx.TransportError)
+
+
+def retry_pause_seconds(retry: int) -> float:
+    """Say how long to wait before a retry, doubling each time.
+
+    Args:
+        retry: Which retry this is, from 1.
+
+    Returns:
+        1 second before the first retry, 2 before the second, and so on.
+    """
+    return FIRST_RETRY_PAUSE_SECONDS * float(2 ** (retry - 1))
+
+
+def send_with_retries(
+    send: Callable[[], dict[str, Any]],
+    retry_count: int,
+    sleep: Callable[[float], None],
+) -> dict[str, Any]:
+    """Send a request, trying it again after a failure worth retrying.
+
+    Args:
+        send: Sends the request once and returns the reply body.
+        retry_count: How many more times to try after the first failure.
+        sleep: Waits the given number of seconds between tries.
+
+    Returns:
+        The reply body of the first try that succeeds.
+
+    Raises:
+        Exception: What the last try raised, or what a try raised that is
+            not worth retrying.
+    """
+    tries = 1 + retry_count
+    for attempt in range(1, tries + 1):
+        try:
+            return send()
+        except Exception as error:
+            if attempt == tries or not is_worth_retrying(error):
+                raise
+            logger.warning(
+                "A call to OpenRouter failed (try %d of %d), trying again: %s",
+                attempt,
+                tries,
+                error,
+            )
+            sleep(retry_pause_seconds(attempt))
+    raise AssertionError("send_with_retries always returns or raises in its loop")
+
+
 def send_request(
     http_client: httpx.Client, api_key: str, request: dict[str, Any]
 ) -> dict[str, Any]:
@@ -422,15 +490,22 @@ def send_request(
 class OpenRouterChatModel:
     """Generates text with any model OpenRouter offers, over plain HTTP."""
 
-    def __init__(self, api_key: str, http_client: httpx.Client | None = None) -> None:
+    def __init__(
+        self,
+        api_key: str,
+        http_client: httpx.Client | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
         """Set up the adapter.
 
         Args:
             api_key: The OpenRouter API key.
             http_client: The HTTP client to use; a new one is made if not given.
+            sleep: Waits the given number of seconds between retries.
         """
         self._api_key = api_key
         self._http = http_client or new_http_client()
+        self._sleep = sleep
 
     def generate(
         self,
@@ -440,8 +515,13 @@ class OpenRouterChatModel:
         history: list[ChatLine],
         tools: Sequence[ChatTool] = (),
         message_instructions: str = "",
+        retry_count: int = 0,
     ) -> ModelAnswer:
         """Generate the next reply, calling tools first if the model wants to.
+
+        Each request to OpenRouter that fails with a timeout, a connection
+        error, a 429 or a 5xx is tried again up to `retry_count` times,
+        waiting 1 second, then 2, then 4 and so on.
 
         Args:
             model: The OpenRouter model name, sent as given, e.g.
@@ -453,20 +533,29 @@ class OpenRouterChatModel:
             tools: The tools the model may call; none by default.
             message_instructions: The instructions made for this one call,
                 read after `instructions`; "" by default.
+            retry_count: How many more times a failed request is tried; none
+                by default.
 
         Returns:
             The reply text, the tokens every round took, every tool call made
             and the model's reasoning.
 
         Raises:
-            httpx.HTTPStatusError: If OpenRouter answers with an error status.
+            httpx.HTTPStatusError: If OpenRouter answers with an error status,
+                after the last retry.
+            httpx.TransportError: If OpenRouter can't be reached in time,
+                after the last retry.
             OpenRouterReplyError: If OpenRouter answers with an error body.
         """
         return answer_with_tools(
-            lambda messages, may_call_tools: send_request(
-                self._http,
-                self._api_key,
-                build_request(model, thinking, messages, tools, may_call_tools),
+            lambda messages, may_call_tools: send_with_retries(
+                lambda: send_request(
+                    self._http,
+                    self._api_key,
+                    build_request(model, thinking, messages, tools, may_call_tools),
+                ),
+                retry_count,
+                self._sleep,
             ),
             to_openrouter_messages(model, instructions, history, message_instructions),
             tools,
