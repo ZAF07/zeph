@@ -1326,6 +1326,15 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                         ChoiceOption("asked_to_drop", "Asked to drop"),
                     ],
                 ),
+                ShapeField(
+                    "last_day_days_ahead",
+                    "Last day to ask",
+                    "How many days after the case's time its last day to be "
+                    "asked comes: 0 is today, 1 tomorrow. Leave empty for no "
+                    "last day.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=0,
+                ),
             ],
         ),
         group_list_field(
@@ -1542,6 +1551,43 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "Reply Plan: whether the reply must weave in the due Check-in. "
             "Needs “A Check-in is due” on.",
         ),
+        ShapeField(
+            "aim_from",
+            "Aim comes from",
+            "Reply Plan: where the Learning Aim it holds must come from.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("conversation", "The conversation"),
+                ChoiceOption("curiosity", "A Curiosity"),
+                ChoiceOption("thread", "A Life Thread"),
+                ChoiceOption("engaging", "Keeping it engaging"),
+            ],
+        ),
+        ShapeField(
+            "aim_status",
+            "Aim status",
+            "Reply Plan: how far the Learning Aim it holds must have got, or "
+            "that it holds none.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("learning", "Learning"),
+                ChoiceOption("learned", "Learned"),
+                ChoiceOption("set_aside", "Set aside"),
+                ChoiceOption("none", "No aim"),
+            ],
+        ),
+        yes_no_unchecked_field(
+            "aim_changed",
+            "Aim changed",
+            "Reply Plan: whether the Learning Aim must have changed in this "
+            "reply, with why.",
+        ),
+        yes_no_unchecked_field(
+            "aim_brushed_off",
+            "Aim brushed off",
+            "Reply Plan: whether the Learning Aim must be set aside because "
+            "they brushed it off.",
+        ),
         text_list_field(
             "rules",
             "Rules",
@@ -1609,6 +1655,72 @@ UNDERSTANDING_SHAPE = FormShape(
                             "Text",
                             "What the page says. A search shows it, and reading "
                             "the page gives all of it.",
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Before a break",
+            "A Conversation that ended a few hours before the case, whose last "
+            "reply held a Learning Aim still being learned. The first reply "
+            "may pick it back up. Leave empty for none.",
+            [
+                ShapeField(
+                    "before_break",
+                    "Conversation before the break",
+                    "Its messages and the aim Zeph held at its end.",
+                    FieldKind.GROUP,
+                    fields=[
+                        ShapeField(
+                            "hours_ago",
+                            "Hours ago",
+                            "How many hours before the case's time it ended. "
+                            "Keep it within Recent messages (24 hours). Empty "
+                            "means 3.",
+                            FieldKind.WHOLE_NUMBER,
+                            minimum=1,
+                        ),
+                        group_list_field(
+                            "lines",
+                            "Messages",
+                            "What was said, oldest first. Needs at least one "
+                            "message from the User.",
+                            "Message",
+                            [
+                                ShapeField(
+                                    "who",
+                                    "From",
+                                    "Who sent it.",
+                                    FieldKind.CHOICE,
+                                    required=True,
+                                    options=[
+                                        ChoiceOption("person", "The User"),
+                                        ChoiceOption("zeph", "Zeph"),
+                                    ],
+                                    default="person",
+                                ),
+                                long_text_field("text", "Text", "What it says."),
+                            ],
+                        ),
+                        long_text_field(
+                            "aim",
+                            "Aim",
+                            "What Zeph was trying to understand, e.g. "
+                            '"understand their money situation".',
+                            required=False,
+                        ),
+                        text_list_field(
+                            "learned_so_far",
+                            "Learned so far",
+                            "What Zeph had learned toward it.",
+                            "Learned",
+                        ),
+                        text_list_field(
+                            "still_missing",
+                            "Still missing",
+                            "What Zeph still wanted to learn.",
+                            "Missing",
                         ),
                     ],
                 ),

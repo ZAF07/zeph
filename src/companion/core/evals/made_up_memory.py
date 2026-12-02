@@ -4,6 +4,7 @@ from uuid import UUID, uuid4
 
 from companion.core.evals.cases import (
     EarlierLine,
+    EvalConversationBeforeBreak,
     EvalCuriosity,
     EvalMemory,
     EvalMoveOutcome,
@@ -18,6 +19,9 @@ from companion.core.models import (
     CuriosityChanges,
     CuriosityState,
     DaySummary,
+    LearningAim,
+    LearningAimSource,
+    LearningAimStatus,
     LifeThread,
     LifeThreadToSave,
     MemoryChanges,
@@ -27,6 +31,8 @@ from companion.core.models import (
     MessageKind,
     MoveOutcome,
     MoveOutcomeToSave,
+    ReplyPlan,
+    ReplyPlanForm,
     UserPortrait,
 )
 from companion.core.move_outcomes import text_to_embed
@@ -37,6 +43,7 @@ MEMORY_ITEMS_DAYS_AGO = 30
 PORTRAIT_DAYS_AGO = 1
 CURIOSITIES_DAYS_AGO = 3
 RAISED_IN_THIS_CONVERSATION_MINUTES_AGO = 2
+MADE_UP_NEED = "Just chatting"
 
 
 def open_conversation_with(
@@ -86,6 +93,81 @@ def open_conversation_with(
             )
         )
     return conversation.id
+
+
+def add_conversation_before_break(
+    repositories: Repositories,
+    user_id: UUID,
+    before_break: EvalConversationBeforeBreak,
+    now: datetime,
+) -> None:
+    """Save a Conversation that ended hours ago, its last Reply Plan holding an aim.
+
+    Its messages are a minute apart, the last one when it ended. The Reply
+    Plan of the User's last message holds the aim, still being learned, so
+    the case's first Reply Plan is shown it to pick back up. It is saved
+    as processed, so the Conversation-end steps never run on it.
+
+    Args:
+        repositories: Where Conversations and Reply Plans are stored.
+        user_id: The User's ID.
+        before_break: The Conversation and its aim.
+        now: When the case's first Message is sent.
+    """
+    ended_at = now - timedelta(hours=before_break.hours_ago)
+    started_at = ended_at - timedelta(minutes=len(before_break.lines) - 1)
+    conversation = Conversation(
+        id=uuid4(),
+        user_id=user_id,
+        started_at=started_at,
+        last_message_at=ended_at,
+        ended_at=ended_at,
+    )
+    repositories.conversations.add(conversation)
+    last_from_person: ConversationMessage | None = None
+    for number, line in enumerate(before_break.lines):
+        message = ConversationMessage(
+            id=uuid4(),
+            conversation_id=conversation.id,
+            direction=(
+                MessageDirection.INCOMING
+                if line.from_person
+                else MessageDirection.OUTGOING
+            ),
+            kind=MessageKind.TEXT,
+            content=line.text,
+            sent_at=started_at + timedelta(minutes=number),
+        )
+        repositories.conversations.add_message(message)
+        if line.from_person:
+            last_from_person = message
+    if last_from_person is None:
+        raise ValueError("The Conversation before the break has no User message")
+    aim = LearningAim(
+        aim=before_break.aim,
+        source=LearningAimSource.CONVERSATION,
+        status=LearningAimStatus.LEARNING,
+        learned_so_far=tuple(before_break.learned_so_far),
+        still_missing=tuple(before_break.still_missing),
+    )
+    repositories.reply_plans.add(
+        ReplyPlan(
+            id=uuid4(),
+            user_id=user_id,
+            conversation_id=conversation.id,
+            message_id=last_from_person.id,
+            form=ReplyPlanForm(need=MADE_UP_NEED, learning_aim=aim),
+            need=MADE_UP_NEED,
+            asked_why=False,
+            made_at=last_from_person.sent_at,
+        )
+    )
+    repositories.user_memory.save_processed_conversation(
+        conversation.id,
+        ended_at,
+        None,
+        MemoryChanges(added=[], updated=[], removed_ids=[]),
+    )
 
 
 def give_made_up_memory(
@@ -382,4 +464,9 @@ def to_curiosity(
         ),
         raised_conversation_id=open_conversation_id if raised_here else None,
         reaction=curiosity.reaction if raised_here else None,
+        not_after=(
+            None
+            if curiosity.last_day_days_ahead is None
+            else (now + timedelta(days=curiosity.last_day_days_ahead)).date()
+        ),
     )

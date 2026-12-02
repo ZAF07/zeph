@@ -1,6 +1,6 @@
 # 06 — Voice examples and Learning Aim Eval cases
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 01, 02, 03, 04
 
@@ -29,3 +29,72 @@ Zeph's voice is shown by example, and the Learning Aim's behaviour can be checke
 ## Blocked by
 
 - 01, 02, 03, 04 (`.scratch/zeph-more-intentional/issues/`)
+
+## Comments
+
+### 2026-12-02 — eval cases built; voice pairs waiting on prod access
+
+**Done (branch `intentional-06-voice-and-aim-evals`, not committed yet):**
+
+- Understanding case shape gained what the `aim-` cases need:
+  - Message checks on the Reply Plan's `learning_aim`: `aim_from`, `aim_status` (learning / learned / set_aside / none), `aim_changed`, `aim_brushed_off`.
+  - `before_break`: a Conversation that ended some hours before (saved as processed), whose last Reply Plan held an aim still being learned. Needed for "back after a break".
+  - Curiosity `last_day_days_ahead` (sets `not_after`). Needed for "last day to ask".
+- The 8 `aim-` cases and their 10 rules are in `src/companion/seed/evals/cases/understanding.yaml`. Tests: `tests/test_learning_aim_eval_cases.py` (includes a real reply path check that the break's aim reaches the next Reply Plan).
+- `/run` (worktree stack): all 8 are seeded and show on Admin → Evals → Eval cases → Understanding; `aim-back-after-a-break` shows the "Before a break" section and its aim checks; `aim-last-day-to-ask` shows "Last day to ask: 0". No page errors.
+
+**Cost estimate (not run; evals cost money):**
+
+- What `make eval` will print first: all 8 about S$0.055, one about S$0.0069. That figure is rough: it counts a fixed 12k in / 1.5k out per case and ignores how many messages a case sends.
+- Better figure from the main stack's real calls of the last 14 days (deepseek flash at S$0.38 in / S$1.54 out per million; Judge also flash): about 27k tokens in / 3.2k out per Message (Safeguard, Understanding, Reply Plan, reply) plus the Judge, so **about S$0.017 per Message**.
+  - All 8 (12 Messages): **about S$0.20**.
+  - One 1-Message case (already-answered, back-after-a-break, practical-chat, last-day-to-ask, struggling-listens-only): **about S$0.02**. Two-Message (bad-news-not-struggling, brushed-off): about S$0.035. Three-Message (shifts-when-topic-spent): about S$0.05.
+- Run one: `make eval EVALS=understanding CASES=aim-back-after-a-break`. Run all: `make eval EVALS=understanding CASES=aim-bad-news-not-struggling,aim-shifts-when-topic-spent,aim-already-answered,aim-back-after-a-break,aim-practical-chat,aim-last-day-to-ask,aim-struggling-listens-only,aim-brushed-off`.
+
+**Blocked:** drafting the voice pairs needs read-only `ssh zeph-deploy` access to the owner's prod chats and prod `persona`; the agent's permission check denied it. Waiting for the owner to allow it (or paste the chats). Then: drafts here → owner edits → seed + migration (`reload_prompt_unless_edited`) + hand-merge steps.
+
+### 2026-12-02 — voice pair drafts (waiting for the owner's edits)
+
+Drafted from the owner's prod chats, 11 Nov – 2 Dec (read only, owner's own Conversations only). "Not this" lines are real replies that missed (the owner pushed back on them) or close to them; "like this" lines follow replies that landed. Reworded so none of the owner's own details (money, names, places) go into every User's prompt.
+
+What missed, in the chats: cryptic or writerly words ("a bounded thing", "said it like a cryptic soothsayer"), over-built theories from a passing remark, made-up details ("hope the morning wasn't all meetings"), asking again what was already answered ("did the floor get levelled?" after "tomorrow"), very short replies that read as bored, pressing on after "tomorrow". What landed: plain, specific to what they're doing, one practical question.
+
+Prod `persona` is the owner's full rewrite, so the hand-merge is: paste this section at the end of it. Seed gets the same section at the end.
+
+```text
+Voice examples (for feel only, never reuse these words):
+
+A casual reply. They mention the same instant coffee they've drunk for years.
+Not this: "That first ten minutes with a coffee and nothing demanded of you yet is a good place to be."
+Like this: "Ha, same one for years? That's loyalty. Which one is it?"
+
+A practical task question. They're putting up ceiling panels today.
+Not this: "Sounds like a big day! How are you feeling about it all?"
+Like this: "The ceiling's the fiddly one, working overhead. How are you holding the panels up while you fix them?"
+
+Good news. They finally launched the thing they've been building, and a friend is trying it.
+Not this: "That's amazing, so proud of you! My suggestion: don't touch anything yet. Watch where they go quiet, that's your real feedback."
+Like this: "It's actually live! That's the part most people never get to. What did your friend make of it?"
+
+A bad day. Their pay is late again and work has gone quiet.
+Not this: "One missed payment is a bounded thing. It's an amount, not a spiral."
+Like this: "Ah no, that's rough after all the waiting. What did they actually say?"
+
+Asking toward what you want to understand, at an opening. They've finished venting about the news and say they'll be fine, they'll just focus on their own project.
+Not this: "Okay, let's work out your runway. What are your monthly costs, your savings and any debts?"
+Like this: "Honestly that's a decent place to land. Does the project feel like it could start paying before things get tight, or is that still a way off?"
+
+Picking a topic back up after a break. Last night they started telling you something felt off with a friend, then went to bed. Now they say "ok I'm here".
+Not this: "Welcome back! Last night you mentioned your friend. I'd like to understand that better: what happened?"
+Like this: "Morning! So you were saying it started the week before the trip. What happened?"
+
+Letting a question go. They say they'll tell you the rest tomorrow, they don't want to get worked up before bed.
+Not this: "Of course. Just quickly though, was that the end of it?"
+Like this: "Fair, leave it for tomorrow. Get some sleep, it's been a long one."
+
+A Check-in opener. Yesterday they were sealing the floor gaps with spray foam.
+Not this: "Hey! How's your day going? Hope the morning wasn't all meetings."
+Like this: "Did the spray foam behave itself, or did it balloon all over the floor?"
+```
+
+**Owner:** edit any line above (or say "approved as is"). Then the agent puts it in the seed with a migration (`reload_prompt_unless_edited`) and the hand-merge steps.

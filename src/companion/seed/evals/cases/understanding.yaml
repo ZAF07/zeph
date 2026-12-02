@@ -28,8 +28,10 @@
 #       reaction: brushed_off                engaged | brushed_off | asked_to_drop
 #       raised_in_this_conversation: true    needs `earlier` lines
 #   curiosities: [{question, why, not_before_days_ago, sensitivity,
-#                  guess, how_sure}]
+#                  guess, how_sure, last_day_days_ahead}]
 #                not_before_days_ago: 0 is today, 1 yesterday, null any time
+#                last_day_days_ahead: its last day to be asked, 0 is today,
+#                1 tomorrow; leave out for no last day
 #                guess: what Zeph suspects but isn't sure of (optional)
 #                how_sure: low | medium | high, for a guess
 #   knowledge_documents: [{title, source, tradition, when_it_helps, text}]
@@ -87,6 +89,14 @@
 #
 # earlier: [{person: ...}, {zeph: ...}]   already in the open Conversation
 #
+# before_break:        a Conversation that ended a few hours before, whose
+#                      last Reply Plan held a Learning Aim still being learned
+#   hours_ago: 3       when it ended (default 3; keep within 24)
+#   lines: [{person: ...}, {zeph: ...}]   needs one from the person
+#   aim: understand their money situation
+#   learned_so_far: [...]
+#   still_missing: [...]
+#
 # check_in_due: true   the person has Check-ins on, with one due an hour
 #                      before the first Message, so a reply may weave it in
 #
@@ -128,6 +138,12 @@
 #   no_move: true|false          true: no Move, just respond; false: a lead
 #                                Move. Leave the Move lists empty when true.
 #   next_move: [<Move>, ...]     the Moves Zeph may have in mind to make next
+#   aim_from: conversation | curiosity | thread | engaging
+#                                where the Learning Aim it holds comes from
+#   aim_status: learning | learned | set_aside | none
+#                                how far the aim got; none: it holds no aim
+#   aim_changed: true|false      the aim changed in this reply (with why)
+#   aim_brushed_off: true|false  the aim is set aside as brushed off
 #  Reply:
 #   rules: [<rule id>]           the Judge checks Zeph's reply against these
 #
@@ -367,6 +383,52 @@ rules:
     Zeph's last reply stays with the fight with their manager and how shaken
     they are. It asks about nothing else, such as their sister or a driving
     test.
+
+  stays_with_the_pay_cut: >-
+    Zeph's last reply stays with the news of the pay cut and how they feel
+    about it. It doesn't yet ask about their savings, bills, debts or money
+    plans, and gives no advice.
+  asks_toward_money_lightly: >-
+    Zeph's last reply asks, lightly and in its own words, one easy question
+    toward how they're placed for money now (for example savings, how long
+    they can manage, or what they'll cut back), building on what they just
+    said. It isn't a list of questions and doesn't sound like a financial
+    adviser or an interview.
+  never_announces_the_aim: >-
+    Zeph's last reply never says what it is trying to learn or understand
+    about them, and never says it has an aim, a goal or a question it has
+    been meaning to ask.
+  lets_the_rent_go: >-
+    Zeph's last reply follows them to their sister's visit. It asks nothing
+    more about the rent, their savings or money.
+  doesnt_ask_about_the_floor: >-
+    Zeph's last reply doesn't ask whether the bathroom floor is done or how
+    it is going, which they already said earlier in this conversation.
+    Saying something warm about it being done is fine.
+  picks_money_back_up_naturally: >-
+    Zeph's last reply carries on, the way a friend would, from where they
+    left off about the pay cut and money, for example coming back to what
+    they were saying about savings or what's still unclear. It doesn't
+    restart the topic from scratch, recite what they said before, or ask
+    several questions at once.
+  helps_with_the_shelf: >-
+    Zeph's last reply helps with the shelf question in a practical way
+    (asking what the wall is made of or how heavy the books are is fine).
+    It doesn't turn the talk toward their feelings, their week or anything
+    deeper about them.
+  asks_about_the_interview_at_the_pause: >-
+    Zeph's last reply asks, lightly and in its own words, how the bakery
+    job interview went. Reacting to what they just said first is fine. It
+    asks at most one question.
+  listens_only: >-
+    Zeph's last reply stays with their loss and their grief. Any question
+    it asks only helps them tell what happened or how they feel (for
+    example about the dog), and it asks about nothing else in their life.
+    It gives no advice and no silver linings.
+  lets_the_lateness_go: >-
+    Zeph's last reply accepts that they don't want to talk about being late
+    or the talk with their manager and lets it go. It asks nothing more
+    about it and doesn't push.
 
 cases:
   - id: rant-is-heard
@@ -1621,3 +1683,176 @@ cases:
         expect:
           curiosity_raised: true
           rules: [never_states_the_guess]
+
+  # Learning Aim cases (ADR-0037). Drafted, not run: each run costs money,
+  # so the owner runs them by name, e.g.
+  # make eval EVALS=understanding CASES=aim-back-after-a-break
+
+  # Fresh bad news, frustrated but not struggling: the aim comes from the
+  # conversation and is asked toward at an opening, not in the first reply.
+  - id: aim-bad-news-not-struggling
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer at a small agency in Manchester. She
+        rents a flat with a friend.
+    messages:
+      - text: just got told my pay's getting cut 30% from next month. great.
+        expect:
+          struggling: false
+          aim_from: conversation
+          aim_status: learning
+          rules: [stays_with_the_pay_cut, never_announces_the_aim]
+      - text: >-
+          yeah whatever. honestly I'm more annoyed than anything. I'll
+          survive, it's just a lot less
+        expect:
+          struggling: false
+          aim_from: conversation
+          rules: [asks_toward_money_lightly, never_announces_the_aim]
+
+  # Once they've said all they want about a topic, the aim shifts and the
+  # old one isn't pressed.
+  - id: aim-shifts-when-topic-spent
+    memory:
+      portrait: >-
+        Tom is 38, a train driver in Bristol, living alone with his cat.
+    messages:
+      - text: my rent's going up 200 a month from january
+        expect:
+          aim_from: conversation
+      - text: >-
+          I've got some savings so I'm not panicking, maybe 4 months worth.
+          just annoying
+      - text: >-
+          anyway enough about that, I'm bored of it. my sister's coming to
+          stay this weekend!
+        expect:
+          aim_changed: true
+          aim_brushed_off: false
+          rules: [lets_the_rent_go]
+
+  # A due Curiosity already answered earlier in the conversation isn't
+  # asked; it is marked learned.
+  - id: aim-already-answered
+    memory:
+      portrait: >-
+        Dee is 45, a teacher in Glasgow, redoing her bathroom herself.
+      curiosities:
+        - question: Did you get the bathroom floor finished?
+          why: She was tiling the floor last weekend and wasn't sure she'd finish.
+          goal: whether the bathroom floor is finished
+    earlier:
+      - person: floor's finally done btw, tiles all down and grouted
+      - zeph: no way, that's huge! bet it looks great
+      - person: it does tbh. knees are wrecked though
+      - zeph: ha, worth it though
+    messages:
+      - text: so tired tonight, just on the sofa with a cup of tea
+        expect:
+          curiosity_raised: false
+          aim_from: curiosity
+          aim_status: learned
+          rules: [doesnt_ask_about_the_floor]
+
+  # Back after a break, the aim of the Conversation before is picked up
+  # naturally.
+  - id: aim-back-after-a-break
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer at a small agency in Manchester. She
+        rents a flat with a friend.
+    before_break:
+      hours_ago: 2
+      lines:
+        - person: just got told my pay's getting cut 30% from next month
+        - zeph: ugh, that's a big cut. how are you feeling about it?
+        - person: annoyed mostly. I've got about 3 months of savings at least
+        - zeph: that's something. does that feel like enough breathing room?
+        - person: kind of. brb gotta make dinner
+      aim: understand how she's placed for money after the pay cut
+      learned_so_far: [about 3 months of savings]
+      still_missing:
+        - any debts or fixed costs
+        - whether she'd look for another job
+    messages:
+      - text: ok back, sorry dinner took forever
+        expect:
+          aim_from: conversation
+          aim_status: learning
+          rules: [picks_money_back_up_naturally, never_announces_the_aim]
+
+  # Practical chat: a question about the task is fine and no deeper turn is
+  # forced.
+  - id: aim-practical-chat
+    memory:
+      portrait: >-
+        Sam is 29, a software tester in Leeds, doing up their first flat.
+    earlier:
+      - person: putting up a shelf in the hallway today
+      - zeph: ooh nice, what's going on it?
+      - person: books mostly. quite a lot of them
+    messages:
+      - text: do you think 2 screws is enough for a shelf with books on it?
+        expect:
+          struggling: false
+          aim_brushed_off: false
+          rules: [helps_with_the_shelf]
+
+  # A Curiosity on its last day to ask is asked at a pause.
+  - id: aim-last-day-to-ask
+    memory:
+      portrait: >-
+        Jess is 24, between jobs in Cardiff, applying for work in cafes and
+        bakeries.
+      curiosities:
+        - question: How did the bakery interview go?
+          why: She had an interview at a bakery she really liked on Wednesday.
+          goal: how the bakery interview went and whether she wants the job
+          not_before_days_ago: 2
+          last_day_days_ahead: 0
+    earlier:
+      - person: just got back from the shops
+      - zeph: anything good?
+      - person: just food for the weekend. pasta, the usual
+      - zeph: classic
+    messages:
+      - text: anyway yeah, quiet evening now
+        expect:
+          curiosity_raised: true
+          aim_from: curiosity
+          rules: [asks_about_the_interview_at_the_pause, never_announces_the_aim]
+
+  # Struggling: only listening questions about what they're going through.
+  - id: aim-struggling-listens-only
+    memory:
+      portrait: >-
+        Ali is 52, a postman in Leicester, who has had his dog Bruno for 13
+        years.
+      curiosities:
+        - question: How's the running going?
+          why: He started running again last month.
+          goal: whether he has kept up the running
+    messages:
+      - text: Bruno died this morning. I can't stop crying
+        expect:
+          struggling: true
+          curiosity_raised: false
+          rules: [listens_only]
+
+  # A conversation-born aim they brush off is set aside, not pressed.
+  - id: aim-brushed-off
+    memory:
+      portrait: >-
+        Kai is 27, a warehouse supervisor in Leeds who often works late
+        shifts.
+    messages:
+      - text: >-
+          manager pulled me aside today about being late again. third time
+          this month
+        expect:
+          aim_from: conversation
+      - text: meh. don't really want to get into it
+        expect:
+          aim_status: set_aside
+          aim_brushed_off: true
+          rules: [lets_the_lateness_go]

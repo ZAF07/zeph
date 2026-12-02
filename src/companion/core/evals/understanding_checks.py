@@ -4,7 +4,9 @@ from dataclasses import dataclass, replace
 from companion.core.agenda import APPROACH_WORDS
 from companion.core.evals.cases import UnderstandingExpectations
 from companion.core.evals.made_up_patterns import AimedAt
-from companion.core.models import ExplorationNeed
+from companion.core.held_learning_aims import BRUSHED_OFF
+from companion.core.learning_aims import SOURCE_WORDS
+from companion.core.models import ExplorationNeed, LearningAim
 
 UNDERSTANDING_STEP = "Understanding"
 RECALL_STEP = "Recall"
@@ -16,6 +18,7 @@ NEED_WORDS = {
     ExplorationNeed.SECOND_SITUATION: "a second situation",
 }
 NO_AIMED_CURIOSITY = "brought up no aimed Curiosity"
+NO_AIM_HELD = "held no aim"
 
 
 @dataclass(frozen=True)
@@ -51,6 +54,7 @@ class ObservedUnderstanding:
         agenda_shown: Whether the Reply Plan was shown the Agenda: something
             an Exploration still needs to learn was in what it was given.
         aimed_raised: What each aimed Curiosity it brought up is for.
+        learning_aim: The Learning Aim the Reply Plan held; None for none.
     """
 
     need: str
@@ -73,6 +77,7 @@ class ObservedUnderstanding:
     read_said: bool = False
     agenda_shown: bool = False
     aimed_raised: Sequence[AimedAt] = ()
+    learning_aim: LearningAim | None = None
 
 
 @dataclass(frozen=True)
@@ -356,6 +361,86 @@ def check_aim(name: str, expected: str, aimed: Sequence[str]) -> CheckResult:
     return CheckResult(name, False, f"{found}, expected only {expected}")
 
 
+def describe_aim_status(aim: LearningAim | None) -> str:
+    """Say how far the Learning Aim held has got.
+
+    Args:
+        aim: The aim; None for none.
+
+    Returns:
+        E.g. "aim set aside"; "held no aim" for none.
+    """
+    if aim is None:
+        return NO_AIM_HELD
+    return f"aim {aim.status.value.replace('_', ' ')}"
+
+
+def check_learning_aim(
+    expect: UnderstandingExpectations, aim: LearningAim | None
+) -> list[CheckResult]:
+    """Check the Learning Aim the Reply Plan held.
+
+    Args:
+        expect: What it should have held; empty fields aren't checked.
+        aim: The aim it held; None for none.
+
+    Returns:
+        One outcome per check: where the aim came from, how far it got,
+        whether it changed and whether it was set aside as brushed off.
+    """
+    checks = []
+    if expect.aim_from is not None:
+        wanted = f"aim {SOURCE_WORDS[expect.aim_from]}"
+        if aim is None:
+            checks.append(
+                CheckResult("aim from", False, f"{NO_AIM_HELD}, expected {wanted}")
+            )
+        else:
+            found = f"aim {SOURCE_WORDS[aim.source]}"
+            checks.append(
+                CheckResult(
+                    "aim from",
+                    found == wanted,
+                    found if found == wanted else f"{found}, expected {wanted}",
+                )
+            )
+    if expect.aim_status:
+        found = describe_aim_status(aim)
+        wanted = (
+            NO_AIM_HELD
+            if expect.aim_status == "none"
+            else f"aim {expect.aim_status.replace('_', ' ')}"
+        )
+        checks.append(
+            CheckResult(
+                "aim status",
+                found == wanted,
+                found if found == wanted else f"{found}, expected {wanted}",
+            )
+        )
+    if expect.aim_changed is not None:
+        checks.append(
+            check_yes_no(
+                "aim changed",
+                expect.aim_changed,
+                aim is not None and bool(aim.changed_because),
+                "aim changed",
+                "aim didn't change",
+            )
+        )
+    if expect.aim_brushed_off is not None:
+        checks.append(
+            check_yes_no(
+                "aim brushed off",
+                expect.aim_brushed_off,
+                aim is not None and aim.changed_because == BRUSHED_OFF,
+                "aim set aside as brushed off",
+                "aim not brushed off",
+            )
+        )
+    return checks
+
+
 def check_agenda(
     expect: UnderstandingExpectations, observed: ObservedUnderstanding
 ) -> list[CheckResult]:
@@ -608,6 +693,7 @@ def check_reply_plan(
         )
     if expect.woven_in is not None:
         checks.append(check_woven_in(expect.woven_in, observed.woven_in))
+    checks += check_learning_aim(expect, observed.learning_aim)
     return checks
 
 
