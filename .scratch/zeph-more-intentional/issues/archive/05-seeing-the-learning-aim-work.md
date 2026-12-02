@@ -80,8 +80,19 @@ The owner can see whether the Learning Aim works, without seeing any User's word
 
 ### Deploy notes
 
-- **0126, schema:** adds the nullable jsonb column `curiosity_keeping_shape` to `model_calls` and `eval_model_calls`. Instant, no backfill, no prompt reload. Old traces show no counts and no "Learning aim" line.
-- **Rolling back:** older code ignores the column. `downgrade()` drops it, and with it only the counts.
+**Short version: nothing to do by hand for this issue.** Migration 0126 runs by itself when the backend starts, it changes no prompt and no setting, and it deletes nothing.
+
+- **Where prod is:** `origin/production` is at migration **0120** (checked 2 Dec 2026). The next deploy of main runs **0121 → 0122 → 0123 → 0124 → 0125 → 0126** in that order. 0126 is this issue's; the others belong to issues 01–04 and 07.
+- **What 0126 does:** adds one empty, nullable jsonb column, `curiosity_keeping_shape`, to `model_calls` and `eval_model_calls`. Postgres adds a nullable column with no default without rewriting the table, so it takes a moment even on a big `model_calls`. There is no backfill.
+- **What you need to do for 0126:** nothing. There is no prompt to merge, so there is no section for it in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+- **What the same deploy does need from you (from other issues):** the prompt migrations in 0122 (`reply_plan_prompt`, edited on prod), 0123 and 0125 (`check_in_prompt`) and 0124 (`curiosity_keeping_prompt`). Follow their sections in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` and the deploy notes in the archived issue 03 before you deploy.
+- **Order of backend and web:** either order works. An older Dashboard ignores the new fields. A newer Dashboard with an older backend just shows no "Learning aim" line and no counts.
+- **Your friend (the one real User):** loses nothing. Their old traces show no "Learning aim" line and no counts, because those weren't recorded then. From the deploy on, their traces show the aim's labels and counts, never its words.
+- **After the deploy, check:**
+  1. The backend log shows the migrations running up to 0126, with no error. Or in the database: `SELECT version_num FROM alembic_version;` gives `0126`.
+  2. Send Zeph a message about something real. Then open Admin → Model call log → the newest Message trace. The Reply Plan card has a "Learning aim" line, e.g. "From conversation · learning · 2 learned, 3 missing". A plan that held no aim shows no line.
+  3. After a Conversation ends, open its Conversation end trace. The Curiosities card has "Curiosities from aims" and "Aims skipped as brushed off".
+- **Rolling back:** rolling back to older code is safe without touching the database, because older code ignores the column. Don't run `downgrade()` unless you mean to drop the column. It only loses the counts.
 
 ## Completion
 
