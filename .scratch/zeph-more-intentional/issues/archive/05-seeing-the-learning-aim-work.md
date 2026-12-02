@@ -82,3 +82,9 @@ The owner can see whether the Learning Aim works, without seeing any User's word
 
 - **0126, schema:** adds the nullable jsonb column `curiosity_keeping_shape` to `model_calls` and `eval_model_calls`. Instant, no backfill, no prompt reload. Old traces show no counts and no "Learning aim" line.
 - **Rolling back:** older code ignores the column. `downgrade()` drops it, and with it only the counts.
+
+## Completion
+
+- Completed: 2026-12-02
+- Commits: `3808113a` "Zeph more intentional issue 05: the trace shows the Learning Aim (source, status, change, counts) and the Conversation end's Curiosities from aims and brush-offs", `9ca9c35c` "Learning aim trace: hide the line when no aim is recorded (old traces read the same); don't count a learned aim as skipped for a brush-off; status labels from a map, after review", `8a2cf529` "Intentional issue 05 done: archive the issue with evidence", `30065ed7` "Docs: the Model Call Log shows the Learning Aim's shape and the Conversation end's counts (intentional issue 05)"; merged to main in `41e3d737` "Merge branch 'intentional-05-seeing-learning-aim': the trace shows the Learning Aim and the Conversation end's counts (intentional issue 05)"
+- Checks on the final code: `uv run pytest` 2967 passed; `ruff check`, `ruff format --check`, `mypy src` clean; `pnpm lint`, `pnpm format:check`, `pnpm typecheck` clean, `pnpm test` 992 passed. On main after the merge: `ruff check`, `mypy src`, `pnpm typecheck` clean; the three trace and aim test files 43 passed, the two Vitest trace files 25 passed.
