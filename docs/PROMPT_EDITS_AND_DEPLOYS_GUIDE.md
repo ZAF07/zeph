@@ -382,3 +382,15 @@ Without the section nothing breaks: Zeph just doesn't get the examples.
    ```
 
 Without them nothing breaks: Zeph just keeps its old emoji habits.
+
+### 0130: Zeph can react to your text with an emoji (2 Dec 2026)
+
+0130 changes `response_prompt` (emojis issue 02). It reloads only if you never edited it. Prod's copy is your own rewrite (checked for 0129 on 2 Dec 2026), so 0130 keeps it and the log says "Kept the stored response_prompt". Do 0129's step 1 first. Then (step 6):
+
+1. Admin → Prompts & models → Reply → Prompt. Under "## Natural texting style", add this as the last bullet, right after the emoji bullet from 0129 ("- Use an emoji only when it fits the moment, …"). Save.
+
+   ```
+   - You can react to their text with an emoji, like tapping a ❤ or 🤣 on a friend's message. A reaction often works better than an emoji in your text. When the reaction says it all (e.g. to "ok cool 👍"), react and write no text. Don't react more than once every few replies. Never react to a serious or sad text with a playful emoji.
+   ```
+
+Without it nothing breaks: the reaction tool is still offered (its own description says when to use it) and a reply of just one friendly emoji is still sent as a reaction; Zeph just reacts less often.
