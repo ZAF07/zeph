@@ -82,4 +82,4 @@ Without step 2 nothing breaks: the tool is still offered with its own "when to u
 ## Completion
 
 - Completed: 2026-12-02
-- Commit: <filled in after merge>
+- Commit: da7a9104 (merge into main, "Merge branch 'emojis-02-zeph-reacts': Zeph can put an emoji reaction on the User's text (emojis issue 02)"). Branch commits: 2e49cb4d (reaction tool, reaction-only replies, lone friendly emoji sent as a reaction, saved row, refused reaction logged, migration 0130, tests; the earlier work squashed into one when rebasing on issue 03, which had its own `core/reactions.py`), 48843553 (reaction row uses the `reaction` message kind), 35d3338d (evidence, archive, deploy notes, message pipeline and CONTEXT.md)
