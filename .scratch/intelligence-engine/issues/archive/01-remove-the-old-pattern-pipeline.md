@@ -55,4 +55,4 @@ Clear the ground for the Intelligence Engine. The old Pattern pipeline goes, and
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: <filled in after merge>
+- Commit: 6ad56bfd (merge "Merge branch 'intelligence-01-remove-pattern-pipeline': remove the old Pattern pipeline; new empty Observation and Pattern tables (intelligence-engine issue 01)"); work in 44c7f1ac, review fixes 7ea4dced, close-out ebf98efb
