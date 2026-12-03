@@ -28,7 +28,6 @@ from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
-    KNOWLEDGE_WHEN_IT_HELPS_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -124,10 +123,6 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         shape_of(settings.get(PERSONAL_STICKER_KEEPING_PROMPT), settings)
         == CallShape.PERSONAL_STICKERS
     )
-    assert (
-        shape_of(settings.get(KNOWLEDGE_WHEN_IT_HELPS_PROMPT), settings)
-        == CallShape.KNOWLEDGE_WHEN_IT_HELPS
-    )
     assert shape_of(BROUGHT_UP_CHECK_PROMPT, settings) == CallShape.BROUGHT_UP_CHECK
     assert shape_of(CLAIM_CHECK_PROMPT, settings) == CallShape.SETTINGS_CLAIM_CHECK
     assert shape_of(ASKED_CHECK_PROMPT, settings) == CallShape.CURIOSITY_ASKED_CHECK
@@ -169,7 +164,6 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
     assert read_move_outcome_keeping_answer(keeping(MOVE_OUTCOME_KEEPING_PROMPT)) == []
     assert read_stickers_to_keep(keeping(PERSONAL_STICKER_KEEPING_PROMPT)) == []
     assert keeping(PORTRAIT_PROMPT).strip()
-    assert keeping(KNOWLEDGE_WHEN_IT_HELPS_PROMPT).strip()
     assert ask(chat_model, BROUGHT_UP_CHECK_PROMPT) == "no"
     assert ask(chat_model, CLAIM_CHECK_PROMPT) == "no"
     assert ask(chat_model, ASKED_CHECK_PROMPT) == "yes"

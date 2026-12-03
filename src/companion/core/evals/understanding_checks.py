@@ -24,10 +24,10 @@ class ObservedUnderstanding:
         raised_threads: The titles of the Life Threads it brought up.
         raised_curiosities: How many Curiosities it brought up.
         asked_why: Whether the reply was asked to gently ask why.
-        knowledge_documents: The titles of the Knowledge documents it chose
-            to search; empty when none.
-        knowledge_in_reply: The Knowledge documents whose passages reached
-            the reply's instructions.
+        knowledge_entries: The names of the knowledge entries it chose;
+            empty when none.
+        knowledge_in_reply: The knowledge entries that reached the reply's
+            instructions.
         woven_in: Whether the Reply Plan chose to weave the due Check-in
             into the reply.
         lead_move: The Move the reply led with; None for none.
@@ -50,7 +50,7 @@ class ObservedUnderstanding:
     raised_threads: list[str]
     raised_curiosities: int
     asked_why: bool
-    knowledge_documents: list[str]
+    knowledge_entries: list[str]
     knowledge_in_reply: list[str]
     woven_in: bool
     lead_move: str | None = None
@@ -287,27 +287,27 @@ def check_knowledge(
 
     Args:
         expected: Whether Knowledge must be chosen and reach the reply.
-        chosen: The titles of the documents the Understanding chose.
-        in_reply: The documents whose passages reached the reply.
+        chosen: The names of the knowledge entries the Reply Plan chose.
+        in_reply: The knowledge entries that reached the reply.
 
     Returns:
         The check's outcome.
     """
     if not chosen and not in_reply:
-        return CheckResult("knowledge", not expected, "chose no document")
-    chosen_names = ", ".join(chosen) or "no document"
+        return CheckResult("knowledge", not expected, "chose no knowledge entry")
+    chosen_names = ", ".join(chosen) or "no knowledge entry"
     if not expected:
         return CheckResult("knowledge", False, f"chose {chosen_names}, expected none")
     if not in_reply:
         return CheckResult(
             "knowledge",
             False,
-            f"chose {chosen_names}, but no passage reached the reply",
+            f"chose {chosen_names}, but none reached the reply",
         )
     return CheckResult(
         "knowledge",
         True,
-        f"chose {chosen_names}; passages from {', '.join(in_reply)} reached the reply",
+        f"chose {chosen_names}; {', '.join(in_reply)} reached the reply",
     )
 
 
@@ -597,7 +597,7 @@ def check_reply_plan(
         checks.append(
             check_knowledge(
                 expect.knowledge,
-                observed.knowledge_documents,
+                observed.knowledge_entries,
                 observed.knowledge_in_reply,
             )
         )

@@ -86,8 +86,6 @@ export const queryKeys = {
   evalCosts: ["eval-costs"],
   usage: (days: number) => ["usage", days],
   memoryCategories: ["memory-categories"],
-  knowledgeDocuments: ["knowledge-documents"],
-  knowledgeDocument: (documentId: string) => ["knowledge-document", documentId],
   stickers: ["stickers"],
   telegramConnection: ["telegram-connection"],
   sharedPhotoImage: (photoId: string) => ["shared-photo-image", photoId],

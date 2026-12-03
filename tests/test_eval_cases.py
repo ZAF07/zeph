@@ -33,21 +33,10 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
     },
     EvalName.KNOWLEDGE: {
         "question": "how does the lantern breath go?",
-        "source_question": "where does it come from?",
-        "original": {
-            "file_name": "lantern.txt",
-            "text": "Breathe in for seven counts.",
-            "title": "Lantern breath",
-            "source": "Brother Elk",
-            "tradition": "Coast",
-        },
-        "edited_text": "Breathe in for four counts.",
-        "edited_details": {
-            "title": "Night lantern",
-            "source": "Sister Fern",
-            "tradition": "Hill",
-        },
-        "replacement": {"file_name": "lantern-2.txt", "text": "Nine counts."},
+        "name": "Lantern breath",
+        "first": {"definition": "Seven counts.", "explanation": "Blue."},
+        "second": {"definition": "Four counts.", "explanation": "Red."},
+        "draft": {"definition": "Nine counts.", "explanation": "Green."},
     },
     EvalName.SETTINGS: {
         "message": "forget that I like walks",
@@ -64,7 +53,7 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
             "summaries": [],
             "threads": [{"title": "Falling-out with Mei", "story": "They argued."}],
             "curiosities": [],
-            "knowledge_documents": [],
+            "knowledge_entries": [],
         },
         "earlier": [],
         "messages": [

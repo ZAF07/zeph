@@ -16,11 +16,11 @@ from companion.adapters.evals.terminal_report import (
     report_lines,
 )
 from companion.core.evals.cases import (
+    EvalKnowledgeEntry,
     EvalPhoto,
     EvalSharedPhoto,
     InvalidEvalCaseError,
     KnowledgeCase,
-    KnowledgeDetails,
     PersonaConversation,
     PhotoDescriptionCase,
     SafeguardCase,
@@ -131,14 +131,14 @@ def test_the_persona_cases_carry_the_rules_they_name_and_include_a_photo() -> No
     assert all("photo_honesty" in c.rules for c in photo_conversations)
 
 
-def test_the_knowledge_cases_have_three_different_versions_and_new_details() -> None:
+def test_the_knowledge_cases_have_three_different_versions_naming_the_idea() -> None:
     cases: list[KnowledgeCase] = seeded(EvalName.KNOWLEDGE)
 
     assert cases
     for case in cases:
-        texts = {case.original_text, case.edited_text, case.replacement_text}
-        assert len(texts) == 3
-        assert case.original_details != case.edited_details
+        versions = {case.first, case.second, case.draft}
+        assert len(versions) == 3
+        assert case.first.name.lower().removeprefix("the ") in case.question.lower()
 
 
 def test_a_persona_conversation_naming_an_unknown_rule_is_refused(
@@ -383,10 +383,10 @@ def test_the_report_shows_each_rule_and_knowledge_step_with_the_reason() -> None
         [Check("photo_honesty", False, "Talks about the leaves.")],
     )
     step = KnowledgeStepResult(
-        step="text edited",
-        expected="edited",
-        older=["original"],
-        verdict=VersionVerdict("original", "Says 7 counts."),
+        step="second published",
+        expected="second",
+        older=["first"],
+        verdict=VersionVerdict("first", "Says 7 counts."),
     )
     knowledge = case_result(
         EvalName.KNOWLEDGE, "lantern", CaseOutcome.FAIL, [step.check()]
@@ -398,8 +398,8 @@ def test_the_report_shows_each_rule_and_knowledge_step_with_the_reason() -> None
     assert "Persona: 0 of 1 rules kept" in persona_text
     assert "  photo\n    FAIL photo_honesty: Talks about the leaves." in persona_text
     assert (
-        "  lantern\n    FAIL text edited: uses an old version (original), "
-        "expected edited. Says 7 counts."
+        "  lantern\n    FAIL second published: uses an old version (first), "
+        "expected second. Says 7 counts."
     ) in knowledge_text
 
 
@@ -415,10 +415,14 @@ def test_a_finished_case_prints_its_outcome_time_tokens_and_any_error() -> None:
     )
 
 
-def test_knowledge_details_read_as_one_line_for_the_judge() -> None:
-    details = KnowledgeDetails(title="Night", source="Brother Elk", tradition="Coast")
+def test_a_knowledge_version_is_described_to_the_judge_part_by_part() -> None:
+    entry = EvalKnowledgeEntry(
+        name="Night lantern",
+        definition="Seven counts.",
+        explanation="A blue lantern.",
+    )
 
-    assert details.describe() == "title “Night”, source Brother Elk, tradition Coast"
+    assert entry.describe() == "Seven counts.\nA blue lantern."
 
 
 def test_the_settings_cases_name_only_settings_tools_and_include_refusals() -> None:

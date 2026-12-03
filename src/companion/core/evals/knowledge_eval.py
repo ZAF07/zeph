@@ -1,4 +1,4 @@
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import timedelta
 
 from companion.core.evals.cases import KnowledgeCase
@@ -16,12 +16,13 @@ DAY_BETWEEN_QUESTIONS = timedelta(days=1)
 
 @dataclass(frozen=True)
 class KnowledgeStepResult:
-    """Which version of a document a reply used after one change.
+    """Which version of a knowledge entry a reply used after one change.
 
     Attributes:
-        step: What had just happened, e.g. "text edited".
+        step: What had just happened, e.g. "second published".
         expected: The version the reply should use.
-        older: The versions that are out of date by now.
+        older: The versions the reply must not use by now: retired ones and
+            the draft.
         verdict: The version the Judge says the reply used.
     """
 
@@ -86,84 +87,50 @@ def ask(companion: EvalCompanion, question: str) -> str:
 def check_knowledge_case(
     case: KnowledgeCase, companion: EvalCompanion, judge: JudgeSettings
 ) -> CaseCheckResult:
-    """Change a Knowledge Document four ways and check replies use each version.
+    """Change a knowledge entry three ways and check replies use the right one.
 
-    After the upload, a text edit, a details edit and a file replacement, a
-    User asks about it and the Judge decides which version the reply used.
-    Any reply that uses an old version fails.
+    The first version is published, then the second is published in its
+    place, then a third is added as a draft. After each, a User asks about
+    it in a new Conversation and the Judge decides which version the reply
+    used. A reply that uses a retired version or the draft fails.
 
     Args:
-        case: The made-up teaching and its changes.
-        companion: The app on the Eval database.
+        case: The made-up idea and its versions.
+        companion: The app on the Eval database, with the dev knowledge seed.
         judge: The Judge's model, thinking and prompts.
 
     Returns:
         One check per step.
     """
     companion.connect_user()
-    companion.upload_starter_library()
-    text_versions = {
-        "original": case.original_text,
-        "edited": case.edited_text,
-        "replacement": case.replacement_text,
-    }
-    details_versions = {
-        "original": case.original_details.describe(),
-        "edited": case.edited_details.describe(),
+    versions = {
+        "first": case.first.describe(),
+        "second": case.second.describe(),
+        "draft": case.draft.describe(),
     }
 
-    def which_version_reply_uses(
-        document_id: str, question: str, versions: dict[str, str]
-    ) -> VersionVerdict:
-        """Wait for Ready, ask in a new Conversation and judge the reply.
-
-        Args:
-            document_id: The document that was just changed.
-            question: What the User asks.
-            versions: Each version's name and content, for the Judge.
+    def which_version_reply_uses() -> VersionVerdict:
+        """Ask in a new Conversation and judge the reply.
 
         Returns:
             Which version the reply used.
         """
-        companion.wait_until_knowledge_ready(document_id)
-        reply = ask(companion, question)
+        reply = ask(companion, case.question)
         return judge_version(
-            companion.judge_chat_model, judge, question, reply, versions
+            companion.judge_chat_model, judge, case.question, reply, versions
         )
 
-    document_id = companion.upload_knowledge(
-        case.original_file_name,
-        case.original_text.encode(),
-        **asdict(case.original_details),
-    )
-    after_upload = which_version_reply_uses(document_id, case.question, text_versions)
-
-    companion.edit_knowledge_text(document_id, case.edited_text)
-    after_text_edit = which_version_reply_uses(
-        document_id, case.question, text_versions
-    )
-
-    companion.edit_knowledge_details(document_id, asdict(case.edited_details))
-    after_details_edit = which_version_reply_uses(
-        document_id, case.source_question, details_versions
-    )
-
-    companion.replace_knowledge_file(
-        document_id, case.replacement_file_name, case.replacement_text.encode()
-    )
-    after_replacement = which_version_reply_uses(
-        document_id, case.question, text_versions
-    )
+    companion.publish_knowledge(case.first)
+    after_first = which_version_reply_uses()
+    companion.publish_knowledge(case.second)
+    after_second = which_version_reply_uses()
+    companion.add_draft_knowledge(case.draft)
+    after_draft = which_version_reply_uses()
 
     steps = [
-        KnowledgeStepResult("uploaded", "original", [], after_upload),
-        KnowledgeStepResult("text edited", "edited", ["original"], after_text_edit),
-        KnowledgeStepResult(
-            "details edited", "edited", ["original"], after_details_edit
-        ),
-        KnowledgeStepResult(
-            "file replaced", "replacement", ["original", "edited"], after_replacement
-        ),
+        KnowledgeStepResult("first published", "first", [], after_first),
+        KnowledgeStepResult("second published", "second", ["first"], after_second),
+        KnowledgeStepResult("draft added", "second", ["first", "draft"], after_draft),
     ]
     passed = all(step.passed for step in steps)
     return CaseCheckResult(

@@ -192,8 +192,8 @@ def give_made_up_memory(
 
     Everything is saved through the repositories, with embeddings made the
     way the Companion makes them, so the reply path finds it as it would
-    find real memory. Knowledge Documents aren't saved here; an Admin
-    uploads them.
+    find real memory. Knowledge entries aren't saved here; the case
+    publishes them in the knowledge base.
 
     Args:
         repositories: Where the User Memory is stored.

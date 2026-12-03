@@ -95,7 +95,6 @@ Each value of `ModelStep` (`src/companion/core/models.py`). Setting names are ke
 
 Two calls are outside this table, because they are for no User:
 
-- **Knowledge "when it helps" draft** (`src/companion/core/knowledge.py`): `knowledge_when_it_helps_prompt`, `_model`, `_thinking`. It calls the plain `ChatModel`, so it is not in Usage or the Model Call Log.
 - **The Eval Judge** (`src/companion/core/evals/judge.py`, run from `runner.py`). It also calls the plain `ChatModel`, so its calls are not in the Model Call Log.
 
 ## Thinking

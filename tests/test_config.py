@@ -1,7 +1,6 @@
 import logging
 
 import pytest
-from sqlalchemy import create_engine
 
 from companion.adapters.deepseek.chat_model import DeepSeekChatModel
 from companion.adapters.deepseek.photo_viewer import DeepSeekPhotoViewer
@@ -14,8 +13,6 @@ from companion.main import (
     build_chat_model,
     build_embedder,
     build_photo_viewer,
-    build_text_extractor,
-    build_vector_store,
     build_web_search,
     quiet_http_client_logs,
     show_model_call_developer_logs,
@@ -134,30 +131,18 @@ def test_initial_admin_emails_are_split_and_lower_cased() -> None:
     )
 
 
-def test_knowledge_adapters_default_to_fastembed_pgvector_and_pypdf() -> None:
+def test_the_embedder_defaults_to_fastembed_and_the_dev_knowledge_seed_is_off() -> None:
     settings = load_settings(COMPLETE_ENVIRONMENT)
 
     assert settings.embedder_adapter == "fastembed"
-    assert settings.vector_store_adapter == "pgvector"
-    assert settings.text_extractor_adapter == "pypdf"
+    assert settings.load_knowledge_seed is False
 
 
-def test_an_unknown_knowledge_adapter_is_named_in_the_error() -> None:
-    settings = load_settings(
-        {
-            **COMPLETE_ENVIRONMENT,
-            "EMBEDDER_ADAPTER": "nope",
-            "VECTOR_STORE_ADAPTER": "nada",
-            "TEXT_EXTRACTOR_ADAPTER": "zilch",
-        }
-    )
+def test_an_unknown_embedder_is_named_in_the_error() -> None:
+    settings = load_settings({**COMPLETE_ENVIRONMENT, "EMBEDDER_ADAPTER": "nope"})
 
     with pytest.raises(UnknownAdapterError, match="EMBEDDER_ADAPTER"):
         build_embedder(settings)
-    with pytest.raises(UnknownAdapterError, match="VECTOR_STORE_ADAPTER"):
-        build_vector_store(settings, create_engine(settings.database_url))
-    with pytest.raises(UnknownAdapterError, match="TEXT_EXTRACTOR_ADAPTER"):
-        build_text_extractor(settings)
 
 
 def test_http_client_loggers_are_pinned_to_warning(

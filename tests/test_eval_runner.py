@@ -88,24 +88,19 @@ KNOWLEDGE_CASE = EvalCase(
     key="lantern-breath",
     eval=EvalName.KNOWLEDGE,
     content={
-        "question": "how does the lantern breath go?",
-        "source_question": "where does the lantern breath come from?",
-        "original": {
-            "file_name": "lantern.txt",
-            "text": "Breathe in for seven counts, picturing a blue lantern.",
-            "title": "Lantern breath",
-            "source": "Brother Elk",
-            "tradition": "Coast",
+        "question": "how does the Lantern Breath go?",
+        "name": "The Lantern Breath",
+        "first": {
+            "definition": "Breathe in for seven counts, picturing a blue lantern.",
+            "explanation": "Repeat nine times.",
         },
-        "edited_text": "Breathe in for four counts, picturing a red lantern.",
-        "edited_details": {
-            "title": "Night lantern",
-            "source": "Sister Fern",
-            "tradition": "Hill",
+        "second": {
+            "definition": "Breathe in for four counts, picturing a red lantern.",
+            "explanation": "Repeat three times.",
         },
-        "replacement": {
-            "file_name": "lantern-2.txt",
-            "text": "Breathe in for nine counts, picturing a green lantern.",
+        "draft": {
+            "definition": "Breathe in for nine counts, picturing a green lantern.",
+            "explanation": "Repeat twelve times.",
         },
     },
 )
@@ -531,13 +526,11 @@ def test_a_knowledge_case_judges_the_version_used_after_each_change(
     run = start_run(client, admin, EvalName.KNOWLEDGE)
     chat_model.script(
         "Seven counts, a blue lantern.",
-        '{"version": "original", "reason": "Seven counts."}',
+        '{"version": "first", "reason": "Seven counts."}',
         "Seven counts, a blue lantern.",
-        '{"version": "original", "reason": "Still seven counts."}',
-        "It's from Sister Fern.",
-        '{"version": "edited", "reason": "Names Sister Fern."}',
+        '{"version": "first", "reason": "Still seven counts."}',
         "Nine counts, a green lantern.",
-        '{"version": "replacement", "reason": "Nine counts."}',
+        '{"version": "draft", "reason": "Nine counts."}',
     )
 
     runner.work_next_run()
@@ -545,13 +538,15 @@ def test_a_knowledge_case_judges_the_version_used_after_each_change(
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] == "fail", result
     assert [(check["name"], check["passed"]) for check in result["checks"]] == [
-        ("uploaded", True),
-        ("text edited", False),
-        ("details edited", True),
-        ("file replaced", True),
+        ("first published", True),
+        ("second published", False),
+        ("draft added", False),
     ]
     assert result["checks"][1]["detail"] == (
-        "uses an old version (original), expected edited. Still seven counts."
+        "uses an old version (first), expected second. Still seven counts."
+    )
+    assert result["checks"][2]["detail"] == (
+        "uses an old version (draft), expected second. Nine counts."
     )
 
 

@@ -41,19 +41,19 @@ describe("useUnsavedChangesWarning", () => {
 
   it("holds a plain in-app link until the person leaves", () => {
     const { result } = renderHook(() => useUnsavedChangesWarning(true));
-    const event = click(addLink("/admin/knowledge?tab=all"));
+    const event = click(addLink("/admin/users?tab=all"));
 
     expect(event.defaultPrevented).toBe(true);
-    expect(result.current.leavingTo).toBe("/admin/knowledge?tab=all");
+    expect(result.current.leavingTo).toBe("/admin/users?tab=all");
 
     act(() => result.current.leave());
-    expect(router.push).toHaveBeenCalledWith("/admin/knowledge?tab=all");
+    expect(router.push).toHaveBeenCalledWith("/admin/users?tab=all");
     expect(result.current.leavingTo).toBeNull();
   });
 
   it("drops the held link when the person stays", () => {
     const { result } = renderHook(() => useUnsavedChangesWarning(true));
-    click(addLink("/admin/knowledge"));
+    click(addLink("/admin/users"));
 
     act(() => result.current.stay());
 
@@ -64,9 +64,9 @@ describe("useUnsavedChangesWarning", () => {
   it("leaves new-tab, download, off-site and same-page links to the browser", () => {
     const { result } = renderHook(() => useUnsavedChangesWarning(true));
     const passed = [
-      click(addLink("/admin/knowledge"), { metaKey: true }),
-      click(addLink("/admin/knowledge"), { button: 1 }),
-      click(addLink("/admin/knowledge", { target: "_blank" })),
+      click(addLink("/admin/users"), { metaKey: true }),
+      click(addLink("/admin/users"), { button: 1 }),
+      click(addLink("/admin/users", { target: "_blank" })),
       click(addLink("/files/doc.pdf", { download: "" })),
       click(addLink("https://example.com/elsewhere")),
       click(addLink("#text")),
@@ -78,7 +78,7 @@ describe("useUnsavedChangesWarning", () => {
 
   it("holds nothing without unsaved changes", () => {
     const { result } = renderHook(() => useUnsavedChangesWarning(false));
-    const event = click(addLink("/admin/knowledge"));
+    const event = click(addLink("/admin/users"));
 
     expect(event.defaultPrevented).toBe(false);
     expect(result.current.leavingTo).toBeNull();

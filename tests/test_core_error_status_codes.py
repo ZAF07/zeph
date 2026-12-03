@@ -28,12 +28,6 @@ from companion.core.helplines import (
     HelplineNotFoundError,
     InvalidHelplineError,
 )
-from companion.core.knowledge import (
-    InvalidKnowledgeDocumentError,
-    KnowledgeDocumentNotFoundError,
-    KnowledgeFileStillBeingReadError,
-    KnowledgeNotRetryableError,
-)
 from companion.core.memory_categories import (
     InvalidMemoryCategoryError,
     MemoryCategoryNotFoundError,
@@ -92,12 +86,6 @@ ERRORS_WITH_STATUS_AND_DETAIL: list[tuple[CoreError, type[CoreError], int, str]]
         "There is no sticker set called “cats”.",
     ),
     (
-        KnowledgeDocumentNotFoundError(uuid4()),
-        NotFoundError,
-        404,
-        "No such Knowledge document",
-    ),
-    (
         FeatureNotAvailableError(Feature.CHECK_INS),
         NotAllowedError,
         403,
@@ -130,12 +118,6 @@ ERRORS_WITH_STATUS_AND_DETAIL: list[tuple[CoreError, type[CoreError], int, str]]
         InvalidError,
         422,
         "Enter a sticker set name.",
-    ),
-    (
-        InvalidKnowledgeDocumentError("The file is empty."),
-        InvalidError,
-        422,
-        "The file is empty.",
     ),
     (
         LastAdminError(LAST_ADMIN_DEMOTION),
@@ -173,18 +155,6 @@ ERRORS_WITH_STATUS_AND_DETAIL: list[tuple[CoreError, type[CoreError], int, str]]
         ConflictError,
         409,
         "Goals is used by the Home page.",
-    ),
-    (
-        KnowledgeFileStillBeingReadError(uuid4()),
-        ConflictError,
-        409,
-        "The file is still being read. Try again when it’s done.",
-    ),
-    (
-        KnowledgeNotRetryableError(uuid4()),
-        ConflictError,
-        409,
-        "Only a failed document can be retried.",
     ),
     (
         StickerSetUnavailableError("cats"),

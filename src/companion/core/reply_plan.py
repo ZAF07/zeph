@@ -42,14 +42,13 @@ from companion.core.models import (
     ChatRole,
     CheckInKind,
     ChosenCheckIn,
-    ChosenKnowledgeDocument,
+    ChosenKnowledge,
     CuriosityToRaise,
     CuriosityTreatment,
     Directness,
     Feature,
-    KnowledgeDocument,
+    KnowledgeEntry,
     KnowledgeLookup,
-    KnowledgeStatus,
     LearningAim,
     ModelStep,
     MoodIntensity,
@@ -317,36 +316,34 @@ def format_allowed_moves(need: Need, moves: Sequence[Move]) -> str:
     return f"- {need.name}: {names or 'none'}"
 
 
-def number_knowledge_documents(
-    documents: Sequence[KnowledgeDocument],
-) -> dict[int, KnowledgeDocument]:
-    """Number the Knowledge documents the Reply Plan may choose from.
+def number_knowledge_entries(
+    entries: Sequence[KnowledgeEntry],
+) -> dict[int, KnowledgeEntry]:
+    """Number the knowledge entries the Reply Plan may choose from.
 
-    The numbers hold for one Reply Plan call only, since the documents can
-    change between calls.
+    The numbers hold for one Reply Plan call only, since the entries found
+    change with each message.
 
     Args:
-        documents: The documents, in the order they are listed.
+        entries: The entries, best match first.
 
     Returns:
-        The documents by number, from 1.
+        The entries by number, from 1.
     """
-    return dict(enumerate(documents, start=1))
+    return dict(enumerate(entries, start=1))
 
 
-def format_knowledge_document(number: int, document: KnowledgeDocument) -> str:
-    """Write one Knowledge document as the Reply Plan reads it.
+def format_knowledge_entry_for_choosing(number: int, entry: KnowledgeEntry) -> str:
+    """Write one knowledge entry as the Reply Plan reads it.
 
     Args:
         number: The number the Reply Plan chooses it by.
-        document: The document.
+        entry: The published knowledge version.
 
     Returns:
-        E.g. "[1] “On the breath” (Owner's notes, Mindfulness): When their
-        attention keeps drifting."
+        E.g. "[1] Perfectionism: Holding yourself to standards so high ..."
     """
-    line = f"[{number}] {document.title_with_source}"
-    return f"{line}: {document.when_it_helps}" if document.when_it_helps else line
+    return f"[{number}] {entry.name}: {entry.definition}"
 
 
 def describe_directness(
@@ -380,7 +377,7 @@ def describe_message_for_reply_plan(
     recent: RecentMessages,
     reminded: Sequence[RemindedThread],
     due: DueCuriosities,
-    knowledge_documents: dict[int, KnowledgeDocument],
+    knowledge_entries: dict[int, KnowledgeEntry],
     move_outcomes: Sequence[MoveOutcome],
     check_in_kinds: Sequence[CheckInKind] = (),
     last_conversation_where: str = "",
@@ -402,7 +399,7 @@ def describe_message_for_reply_plan(
             Companion of, then those that came to mind earlier in the
             Conversation.
         due: The Curiosities it may bring up.
-        knowledge_documents: The Knowledge documents it may choose from, by
+        knowledge_entries: The knowledge entries it may choose from, by
             number.
         move_outcomes: The User's past Move Outcomes closest to the Message,
             closest first.
@@ -422,7 +419,7 @@ def describe_message_for_reply_plan(
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, Knowledge documents, the due
+        them, the topics they asked to drop, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
         Reply Plans, earlier messages across Conversations and
@@ -446,8 +443,8 @@ def describe_message_for_reply_plan(
         format_earlier_reply_plan(reply_plan) for reply_plan in earlier
     )
     knowledge_lines = "\n".join(
-        format_knowledge_document(number, document)
-        for number, document in knowledge_documents.items()
+        format_knowledge_entry_for_choosing(number, entry)
+        for number, entry in knowledge_entries.items()
     )
     check_in_section = (
         "\n\nA Check-in with them is due. Check-in Kinds you may weave in:\n"
@@ -485,7 +482,8 @@ def describe_message_for_reply_plan(
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
-        f"\n\nKnowledge documents, with when each helps:\n"
+        f"\n\nKnowledge entries that match their latest message, with what each "
+        f"is:\n"
         f"{knowledge_lines or 'None.'}"
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
@@ -722,37 +720,31 @@ def read_curiosity_taken(value: Any, due: DueCuriosities) -> ThreadReaction | No
 
 
 def read_knowledge_lookup(
-    value: Any, by_number: dict[int, KnowledgeDocument]
+    value: Any, by_number: dict[int, KnowledgeEntry]
 ) -> KnowledgeLookup | None:
-    """Read the form's `knowledge` field: documents to search and a phrase.
+    """Read the form's `knowledge` field: the knowledge entries chosen.
 
     Args:
-        value: The field's value, e.g. {"documents": [1], "search":
-            "letting sorrow pass"}.
-        by_number: The Knowledge documents the model was shown, by number.
+        value: The field's value, e.g. [1, 3].
+        by_number: The knowledge entries the model was shown, by number.
 
     Returns:
-        The lookup, each document once; None if it names no listed number
-        or gives no phrase, so no Knowledge is searched.
+        The lookup, each entry once; None if it names no listed number, so
+        no knowledge goes into the reply.
     """
-    if not isinstance(value, dict):
+    if not isinstance(value, list):
         return None
-    numbers = value.get("documents")
-    search = value.get("search")
-    if not isinstance(numbers, list) or not isinstance(search, str):
-        return None
-    documents: dict[UUID, ChosenKnowledgeDocument] = {}
-    for listed in numbers:
+    chosen: dict[UUID, ChosenKnowledge] = {}
+    for listed in value:
         number = read_number(listed)
-        document = None if number is None else by_number.get(number)
-        if document is None:
-            continue
-        documents[document.id] = ChosenKnowledgeDocument(
-            document_id=document.id, title=document.title
-        )
-    if not documents or not search.strip():
+        entry = None if number is None else by_number.get(number)
+        if entry is not None:
+            chosen[entry.version_id] = ChosenKnowledge(
+                version_id=entry.version_id, name=entry.name
+            )
+    if not chosen:
         return None
-    return KnowledgeLookup(documents=tuple(documents.values()), search=search.strip())
+    return KnowledgeLookup(entries=tuple(chosen.values()))
 
 
 def read_check_in_choice(
@@ -783,7 +775,7 @@ def read_reply_plan_form(
     answer: str,
     reminded: Sequence[RemindedThread],
     due: DueCuriosities,
-    knowledge_documents: dict[int, KnowledgeDocument],
+    knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
 ) -> ReplyPlanForm | None:
     """Read the Reply Plan model's JSON form.
@@ -792,8 +784,8 @@ def read_reply_plan_form(
     Threads are named by their numbers in the reminded list; no held-back
     Thread is ever brought up. Curiosities are named by their numbers in the
     due list; no more are brought up than one reply may ask, and no more
-    than the Conversation may still raise. Knowledge documents are named by their
-    numbers in the Knowledge list. A missing or odd "send_photo" reads as
+    than the Conversation may still raise. Knowledge entries are named by their
+    numbers in the knowledge list. A missing or odd "send_photo" reads as
     allowed, and a missing or odd "ask_why" as not said. The Read is said
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
@@ -802,8 +794,8 @@ def read_reply_plan_form(
         answer: The model's answer.
         reminded: The Life Threads the model was shown, numbered.
         due: The Curiosities the model was shown, numbered.
-        knowledge_documents: The Knowledge documents the model was shown,
-            by number.
+        knowledge_entries: The knowledge entries the model was shown, by
+            number.
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
 
@@ -840,7 +832,7 @@ def read_reply_plan_form(
         bring_up=read_bring_up(parsed.get("bring_up"), by_number),
         left_alone=read_left_alone(parsed.get("left_alone"), by_number),
         curiosities=read_curiosities_to_raise(parsed.get("bring_up"), due),
-        knowledge=read_knowledge_lookup(parsed.get("knowledge"), knowledge_documents),
+        knowledge=read_knowledge_lookup(parsed.get("knowledge"), knowledge_entries),
         photo_fits=parsed.get("send_photo") is not False,
         ask_why=ask_why if isinstance(ask_why, bool) else None,
         where_we_are=read_form_text(parsed.get("where_we_are")),
@@ -1280,6 +1272,7 @@ class ReplyPlanService:
         due: DueCuriosities,
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
+        knowledge_candidates: Sequence[KnowledgeEntry] = (),
     ) -> PlannedReply:
         """Make and save the Reply Plan of the Conversation's newest Message.
 
@@ -1312,6 +1305,8 @@ class ReplyPlanService:
                 Message, closest first.
             check_in_kinds: The Check-in Kinds it may weave in, when code
                 allows a due Check-in; empty when none is.
+            knowledge_candidates: The published knowledge entries that match
+                the Message, best first, for it to choose from.
 
         Returns:
             The saved Reply Plan, what it adds to the reply and the Check-in
@@ -1329,9 +1324,7 @@ class ReplyPlanService:
             earlier,
             snapshot.settings.get(FOLLOW_UPS_PER_CONVERSATION),
         )
-        knowledge_documents = number_knowledge_documents(
-            self._knowledge_documents(snapshot)
-        )
+        knowledge_entries = number_knowledge_entries(knowledge_candidates)
         previous_plans = self._previous_conversation_plans(recent)
         previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
         previous_aim = last_held_aim(previous_plans)
@@ -1351,7 +1344,7 @@ class ReplyPlanService:
                 recent,
                 reminded,
                 due,
-                knowledge_documents,
+                knowledge_entries,
                 move_outcomes,
                 check_in_kinds,
                 previous_where,
@@ -1360,7 +1353,7 @@ class ReplyPlanService:
             ),
             reminded,
             due,
-            knowledge_documents,
+            knowledge_entries,
             check_in_kinds,
             past_days.append,
         )
@@ -1495,30 +1488,13 @@ class ReplyPlanService:
             working.discard(Feature.WEB_SEARCH)
         return working
 
-    def _knowledge_documents(self, snapshot: UserSnapshot) -> list[KnowledgeDocument]:
-        """List the Knowledge documents the Reply Plan may choose from.
-
-        Args:
-            snapshot: The User being answered.
-
-        Returns:
-            Every Ready document; none when Knowledge doesn't work for them.
-        """
-        if not snapshot.works(Feature.KNOWLEDGE):
-            return []
-        return [
-            document
-            for document in self._repositories.knowledge_documents.list_all()
-            if document.status == KnowledgeStatus.READY
-        ]
-
     def _ask(
         self,
         snapshot: UserSnapshot,
         description: str,
         reminded: Sequence[RemindedThread],
         due: DueCuriosities,
-        knowledge_documents: dict[int, KnowledgeDocument],
+        knowledge_entries: dict[int, KnowledgeEntry],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
     ) -> ReplyPlanForm | None:
@@ -1531,7 +1507,7 @@ class ReplyPlanService:
             description: What the model is given about the Message.
             reminded: The Life Threads it was shown, numbered.
             due: The Curiosities it was shown, numbered.
-            knowledge_documents: The Knowledge documents it was shown, by
+            knowledge_entries: The knowledge entries it was shown, by
                 number.
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
@@ -1563,7 +1539,7 @@ class ReplyPlanService:
             answer,
             reminded,
             due,
-            knowledge_documents,
+            knowledge_entries,
             check_in_kinds,
         )
         if form is None:

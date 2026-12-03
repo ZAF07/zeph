@@ -54,6 +54,7 @@ def test_worktree_env_turns_off_telegram_webhook_and_ngrok_but_keeps_evals() -> 
     )
 
     assert read_env_value(env, "TELEGRAM_WEBHOOK_REGISTER") == "false"
+    assert read_env_value(env, "LOAD_KNOWLEDGE_SEED") == "true"
     assert read_env_value(env, "COMPOSE_PROFILES") == "eval"
 
 

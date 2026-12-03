@@ -578,8 +578,7 @@ def reply_plan_answer(
     bring_up: Sequence[dict[str, Any]] = (),
     left_alone: Sequence[dict[str, Any]] = (),
     threads_touched: Sequence[int] = (),
-    knowledge_documents: Sequence[object] = (),
-    knowledge_search: str = "",
+    knowledge: object = None,
     lead_move: object = None,
     support_move: object = None,
     next_move: object = None,
@@ -606,10 +605,8 @@ def reply_plan_answer(
         left_alone: The Life Threads to leave alone, e.g. {"thread": 1,
             "reason": "..."}.
         threads_touched: The numbers of the Life Threads the message touches.
-        knowledge_documents: The listed numbers of the Knowledge documents
-            to search, or anything else a model might write there; none
-            means no Knowledge.
-        knowledge_search: The phrase to search them with.
+        knowledge: The listed numbers of the knowledge entries chosen, or
+            anything else a model might write there; None means none.
         lead_move: The lead Move's name, or anything else a model might
             write there; None for no Move.
         support_move: The supporting Move's name, the same way.
@@ -642,11 +639,6 @@ def reply_plan_answer(
     Returns:
         The form as JSON.
     """
-    knowledge = (
-        {"documents": list(knowledge_documents), "search": knowledge_search}
-        if knowledge_documents
-        else None
-    )
     answer: dict[str, Any] = {
         "where_we_are": where_we_are,
         "read": read,
@@ -677,17 +669,14 @@ def reply_plan_answer(
     return json.dumps(answer)
 
 
-DEFAULT_WHEN_IT_HELPS = "When someone wants a calm, steady practice."
-
-
 class ScriptedChatModel:
     """Chat model that returns pre-written replies and records each call.
 
-    Safeguard, memory processing, Understanding, Reply Plan, Life Thread keeping,
-    Curiosity keeping, Move Outcome keeping, Portrait writing, Personal
-    Sticker keeping, brought-up check and Knowledge "when it helps"
-    drafting calls are told apart by their instructions and kept apart from
-    reply calls, each with its own script. The Safeguard defaults to "none",
+    Safeguard, memory processing, Understanding, Reply Plan, Life Thread
+    keeping, Curiosity keeping, Move Outcome keeping, Portrait writing,
+    Personal Sticker keeping and brought-up check calls are told apart by
+    their instructions and kept apart from reply calls, each with its own
+    script. The Safeguard defaults to "none",
     the Understanding to `understanding_answer()`, the Reply Plan to
     `reply_plan_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
     keeping to none kept, arguing the other side to no better
@@ -695,8 +684,7 @@ class ScriptedChatModel:
     Portrait), the brought-up check to "no", the check that a reply asked
     its Curiosity to "yes", the check that a reply says a setting changed
     to "no", the check that a Pattern was
-    shared to not shared and drafting to
-    `DEFAULT_WHEN_IT_HELPS`, so tests about replies don't have to script
+    shared to not shared, so tests about replies don't have to script
     them too. Set
     `before_next_reply` to run something once while the next reply is being
     "written", like a User acting during a slow model call, and
@@ -713,7 +701,6 @@ class ScriptedChatModel:
         reply_plan_prompt: str = "",
         sticker_keeping_prompt: str = "",
         thread_keeping_prompt: str = "",
-        knowledge_when_it_helps_prompt: str = "",
         portrait_prompt: str = "",
         curiosity_keeping_prompt: str = "",
         move_outcome_keeping_prompt: str = "",
@@ -732,8 +719,6 @@ class ScriptedChatModel:
                 Sticker keeping call.
             thread_keeping_prompt: The instructions that mark a Life Thread
                 keeping call.
-            knowledge_when_it_helps_prompt: The instructions that mark a
-                Knowledge "when it helps" drafting call.
             portrait_prompt: The instructions that mark a Portrait writing
                 call.
             curiosity_keeping_prompt: The instructions that mark a Curiosity
@@ -748,7 +733,6 @@ class ScriptedChatModel:
         self._reply_plan_answers: list[str | Exception | ToolCall] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
-        self._when_it_helps_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
         self._curiosity_keeping_answers: list[str | Exception] = []
         self._brought_up_check_answers: list[str | Exception] = []
@@ -761,7 +745,6 @@ class ScriptedChatModel:
         self.reply_plan_prompt = reply_plan_prompt
         self.sticker_keeping_prompt = sticker_keeping_prompt
         self.thread_keeping_prompt = thread_keeping_prompt
-        self.knowledge_when_it_helps_prompt = knowledge_when_it_helps_prompt
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
         self.portrait_prompt = portrait_prompt
         self.move_outcome_keeping_prompt = move_outcome_keeping_prompt
@@ -772,7 +755,6 @@ class ScriptedChatModel:
         self.reply_plan_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
-        self.when_it_helps_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
         self.curiosity_keeping_calls: list[ChatModelCall] = []
         self.brought_up_check_calls: list[ChatModelCall] = []
@@ -907,15 +889,6 @@ class ScriptedChatModel:
         """
         self._sticker_keeping_answers.extend(answers)
 
-    def script_when_it_helps(self, *answers: str | Exception) -> None:
-        """Queue Knowledge "when it helps" drafts, one per drafting call.
-
-        Args:
-            answers: The drafts; an exception is raised instead of returned,
-                to act like a failing model.
-        """
-        self._when_it_helps_answers.extend(answers)
-
     def generate(
         self,
         model: str,
@@ -1043,17 +1016,6 @@ class ScriptedChatModel:
             self.sticker_keeping_calls.append(call)
             self.call_order.append("sticker_keeping")
             answer = self._sticker_keeping_answers.pop(0)
-        elif (
-            self.knowledge_when_it_helps_prompt
-            and instructions == self.knowledge_when_it_helps_prompt
-        ):
-            self.when_it_helps_calls.append(call)
-            self.call_order.append("when_it_helps")
-            answer = (
-                self._when_it_helps_answers.pop(0)
-                if self._when_it_helps_answers
-                else DEFAULT_WHEN_IT_HELPS
-            )
         elif instructions == ASKED_CHECK_PROMPT:
             self.asked_check_calls.append(call)
             self.call_order.append("asked_check")

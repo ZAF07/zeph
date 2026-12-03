@@ -28,9 +28,6 @@ export type FeatureSummary = { name: string; isOn: boolean };
 /** One day's bar in the Overview's messages chart, as a share of its height. */
 export type MessagesDay = { weekday: string; heightPercent: number };
 
-/** One line of the Overview's Knowledge summary. */
-export type KnowledgeLine = { label: string; value: string };
-
 /**
  * What the Admin Overview shows. Its counts have no backend yet ("To
  * build"), so every mode shows these drawn values under a "Sample data"
@@ -41,7 +38,6 @@ export type OverviewSample = {
   needsAttention: AttentionItem[];
   features: FeatureSummary[];
   messagesByDay: MessagesDay[];
-  knowledge: KnowledgeLine[];
 };
 
 /** The Overview's values, as `Admin.html` draws them. */
@@ -85,11 +81,6 @@ export const overviewSample: OverviewSample = {
       href: "/admin/usage",
     },
     {
-      text: "1 knowledge document failed to process",
-      linkLabel: "Open Knowledge",
-      href: "/admin/knowledge",
-    },
-    {
       text: "Check-ins are not working for 2 opted-in users",
       linkLabel: "Open Check-in Schedule",
       href: "/admin/check-in-schedule",
@@ -113,10 +104,5 @@ export const overviewSample: OverviewSample = {
     { weekday: "Sun", heightPercent: 48 },
     { weekday: "Mon", heightPercent: 81 },
     { weekday: "Tue", heightPercent: 76 },
-  ],
-  knowledge: [
-    { label: "Ready", value: "5 documents" },
-    { label: "Processing", value: "1 document" },
-    { label: "Failed", value: "1 document" },
   ],
 };

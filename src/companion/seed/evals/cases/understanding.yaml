@@ -34,7 +34,8 @@
 #                1 tomorrow; leave out for no last day
 #                guess: what Zeph suspects but isn't sure of (optional)
 #                how_sure: low | medium | high, for a guess
-#   knowledge_documents: [{title, source, tradition, when_it_helps, text}]
+#   knowledge_entries: [{name, definition, explanation, mechanism}]
+#                published in the knowledge base, next to the dev seed
 #   move_outcomes:                           what helped before, and what didn't
 #     - move: Push
 #       role: lead                           lead | support
@@ -76,7 +77,7 @@
 #   not_raised: [<Thread title>] it doesn't
 #   curiosity_raised: true|false
 #   asked_why: true|false        the reply is told to gently ask why
-#   knowledge: true|false        Knowledge documents are chosen
+#   knowledge: true|false        knowledge entries are chosen for the reply
 #   woven_in: true|false         the reply weaves in the due Check-in;
 #                                needs check_in_due: true
 #   lead_move: [<Move>, ...]     the Moves the reply may lead with
@@ -528,22 +529,19 @@ cases:
       portrait: >-
         Maya is 34, a nurse in Melbourne. She is hard on herself and replays
         small mistakes for days.
-      knowledge_documents:
-        -
-          title: The Second Arrow
-          source: Owner's notes
-          tradition: Buddhism
-          when_it_helps: >-
-            When they wonder why they keep making a hard moment worse with
-            their own judgement of it, or ask how to stop replaying a mistake.
-          text: >-
-            The Second Arrow. When something painful happens, it is like being
-            struck by an arrow. That first arrow is the event itself: the
-            mistake, the loss, the harsh word. Then we often shoot a second
-            arrow into ourselves: "I'm so stupid, this always happens, everyone
-            saw." The first arrow can't always be avoided. The second one is
-            ours to put down. When you notice yourself replaying it, name it
-            softly, "second arrow", and come back to what is in front of you.
+      knowledge_entries:
+        - name: The Second Arrow
+          definition: >-
+            When something painful happens, the event itself is the first
+            arrow; the harsh judgement we add on top ("I'm so stupid, this
+            always happens") is a second arrow we shoot into ourselves.
+          explanation: >-
+            The first arrow can't always be avoided. The second one is ours to
+            put down. When you notice yourself replaying it, name it softly,
+            "second arrow", and come back to what is in front of you.
+          mechanism: >-
+            Replaying the mistake and judging yourself for it adds a second
+            hurt to the first, and keeps the moment alive for days.
     messages:
       - text: >-
           why do I always beat myself up so much after a small mistake at

@@ -26,18 +26,11 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
-    EmbeddedChunk,
     Feature,
     FeatureSwitch,
     Helpline,
     HelplineDetails,
-    KnowledgeChunkMatch,
-    KnowledgeDetailsChange,
-    KnowledgeDocument,
-    KnowledgeFile,
-    KnowledgeFileType,
-    KnowledgeStatus,
-    KnowledgeUpload,
+    KnowledgeEntry,
     LibrarySticker,
     LifeThread,
     LifeThreadToSave,
@@ -377,37 +370,11 @@ class WebSearch(Protocol):
         ...
 
 
-class TextExtractionError(Exception):
-    """Raised when no text can be read from a Knowledge document's file.
-
-    The message says why, in words fit to show Admins.
-    """
-
-
-class DocumentTextExtractor(Protocol):
-    """Reads the text out of an uploaded Knowledge document's file."""
-
-    def extract(self, file_type: KnowledgeFileType, content: bytes) -> str:
-        """Read a file's text.
-
-        Args:
-            file_type: What kind of file it is.
-            content: The file's bytes.
-
-        Returns:
-            The text, which may be blank if the file has none.
-
-        Raises:
-            TextExtractionError: If the file can't be read.
-        """
-        ...
-
-
 class Embedder(Protocol):
     """Turns text into embeddings, so similar texts can be found."""
 
     def embed_passages(self, texts: list[str]) -> list[list[float]]:
-        """Embed pieces of Knowledge to be searched later.
+        """Embed pieces of knowledge to be searched later.
 
         Args:
             texts: The pieces' texts.
@@ -418,56 +385,13 @@ class Embedder(Protocol):
         ...
 
     def embed_query(self, text: str) -> list[float]:
-        """Embed a message to search Knowledge with.
+        """Embed a message to search knowledge with.
 
         Args:
             text: The message.
 
         Returns:
             Its embedding.
-        """
-        ...
-
-
-class KnowledgeVectorStore(Protocol):
-    """Stores Knowledge chunk embeddings and finds the closest ones."""
-
-    def replace_chunks(self, document_id: UUID, chunks: list[EmbeddedChunk]) -> None:
-        """Save a document's chunks in place of any it had, in one step.
-
-        Args:
-            document_id: The document the chunks are from.
-            chunks: The chunks, in reading order.
-        """
-        ...
-
-    def delete_chunks(self, document_id: UUID) -> None:
-        """Remove every chunk of a document.
-
-        Args:
-            document_id: The document.
-        """
-        ...
-
-    def search(
-        self,
-        embedding: list[float],
-        document_ids: Sequence[UUID],
-        min_closeness: float,
-        limit: int,
-    ) -> list[KnowledgeChunkMatch]:
-        """Find the chunks of some documents closest to an embedding.
-
-        Closeness is cosine similarity.
-
-        Args:
-            embedding: What to search with.
-            document_ids: The documents to search; only their chunks count.
-            min_closeness: How close a chunk must be, from 0 to 1.
-            limit: The most chunks to return.
-
-        Returns:
-            The closest chunks, best match first.
         """
         ...
 
@@ -2096,140 +2020,50 @@ class ModelCallRepository(Protocol):
         ...
 
 
-class KnowledgeDocumentRepository(Protocol):
-    """Stores Knowledge documents and their uploaded files."""
+class KnowledgeBaseRepository(Protocol):
+    """Reads the published knowledge base: knowledge versions and their claims.
 
-    def list_all(self) -> list[KnowledgeDocument]:
-        """List every Knowledge document, newest upload first.
+    Only published versions are ever returned; drafts and retired versions
+    never reach Users.
+    """
+
+    def closest_in_meaning(
+        self, embedding: list[float], min_closeness: float, limit: int
+    ) -> list[KnowledgeEntry]:
+        """Find the published versions closest in meaning to an embedding.
+
+        Closeness is cosine similarity with each version's embedding.
+
+        Args:
+            embedding: What to search with.
+            min_closeness: How close a version must be, from 0 to 1.
+            limit: The most versions to return.
 
         Returns:
-            The documents.
+            The closest versions, best match first.
         """
         ...
 
-    def get(self, document_id: UUID) -> KnowledgeDocument | None:
-        """Find a Knowledge document.
+    def matching_words(self, text: str, limit: int) -> list[KnowledgeEntry]:
+        """Find the published versions whose search text shares words with a text.
 
         Args:
-            document_id: The document's ID.
+            text: What to search with; any of its words may match.
+            limit: The most versions to return.
 
         Returns:
-            The document, or None if there is none.
+            The matching versions, best match first.
         """
         ...
 
-    def get_content(self, document_id: UUID) -> bytes:
-        """Read a Knowledge document's uploaded file.
+    def published(self, version_ids: Sequence[UUID]) -> list[KnowledgeEntry]:
+        """Read the given versions that are still published, with their claims.
 
         Args:
-            document_id: The document's ID.
+            version_ids: The knowledge versions' IDs.
 
         Returns:
-            The file's bytes.
-        """
-        ...
-
-    def get_text(self, document_id: UUID) -> str | None:
-        """Read the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The saved text, or None if none has been saved.
-        """
-        ...
-
-    def save_text(
-        self, document_id: UUID, text: str, edited: bool
-    ) -> KnowledgeDocument | None:
-        """Save the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-            text: The text.
-            edited: Whether an Admin wrote it, rather than it being read from
-                the file.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        ...
-
-    def update_details(
-        self, document_id: UUID, change: KnowledgeDetailsChange
-    ) -> KnowledgeDocument | None:
-        """Save new details on a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-            change: The details to change; a None field is kept.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        ...
-
-    def fill_blank_when_it_helps(self, document_id: UUID, when_it_helps: str) -> None:
-        """Save a Knowledge document's "when it helps" only if it is still blank.
-
-        Checked in the same step as the save, so a description an Admin
-        saved meanwhile is never overwritten.
-
-        Args:
-            document_id: The document's ID.
-            when_it_helps: The description.
-        """
-        ...
-
-    def replace_file(
-        self, document_id: UUID, file: KnowledgeFile
-    ) -> KnowledgeDocument | None:
-        """Give a Knowledge document a new file and make it pending.
-
-        Its saved text and edited flag are cleared, so the new file is read.
-
-        Args:
-            document_id: The document's ID.
-            file: The new file.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        ...
-
-    def add(self, upload: KnowledgeUpload, created_at: datetime) -> KnowledgeDocument:
-        """Save a new, pending Knowledge document with its file.
-
-        Args:
-            upload: The document and its file.
-            created_at: When it was uploaded.
-
-        Returns:
-            The saved document.
-        """
-        ...
-
-    def set_status(
-        self, document_id: UUID, status: KnowledgeStatus, failure_reason: str | None
-    ) -> KnowledgeDocument | None:
-        """Save where a Knowledge document is in being made ready.
-
-        Args:
-            document_id: The document's ID.
-            status: Its new status.
-            failure_reason: Why it failed; None unless it failed.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        ...
-
-    def delete(self, document_id: UUID) -> None:
-        """Remove a Knowledge document and its file.
-
-        Args:
-            document_id: The document's ID.
+            Those still published, in the order asked for.
         """
         ...
 
@@ -2926,7 +2760,7 @@ class Repositories:
     curiosities: CuriosityRepository
     move_outcomes: MoveOutcomeRepository
     user_portraits: UserPortraitRepository
-    knowledge_documents: KnowledgeDocumentRepository
+    knowledge_base: KnowledgeBaseRepository
     usage: UsageRepository
     stickers: StickerRepository
     personal_stickers: PersonalStickerRepository

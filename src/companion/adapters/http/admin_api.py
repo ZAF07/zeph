@@ -5,13 +5,10 @@ from uuid import UUID
 
 from fastapi import (
     APIRouter,
-    BackgroundTasks,
     Depends,
-    Form,
     HTTPException,
     Query,
     Response,
-    UploadFile,
     status,
 )
 from pydantic import BaseModel, ConfigDict, StrictBool
@@ -22,11 +19,6 @@ from companion.core.check_in_schedule import CheckInScheduleService
 from companion.core.check_ins import CheckInService, LoggedCheckIn
 from companion.core.features import FeatureService, feature_details
 from companion.core.helplines import HelplineService
-from companion.core.knowledge import (
-    MAX_UPLOAD_BYTES,
-    KnowledgeService,
-    knowledge_file_type,
-)
 from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
@@ -47,13 +39,6 @@ from companion.core.models import (
     Helpline,
     HelplineDetails,
     HoldBackReason,
-    KnowledgeDetailsChange,
-    KnowledgeDocument,
-    KnowledgeDocumentWithText,
-    KnowledgeFile,
-    KnowledgeFileType,
-    KnowledgeStatus,
-    KnowledgeUpload,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
@@ -746,49 +731,6 @@ class MemoryCategoryRequest(BaseModel):
         )
 
 
-class KnowledgeDocumentResponse(BaseModel):
-    """A Knowledge document as Admins see it, without its file."""
-
-    id: str
-    title: str
-    source: str
-    tradition: str
-    file_name: str
-    file_type: KnowledgeFileType
-    status: KnowledgeStatus
-    failure_reason: str | None
-    text_edited: bool
-    created_at: datetime
-    when_it_helps: str
-
-
-class KnowledgeDocumentWithTextResponse(KnowledgeDocumentResponse):
-    """A Knowledge document with the text replies draw on; null until read."""
-
-    text: str | None
-
-
-class KnowledgeDetailsRequest(BaseModel):
-    """Details to change on a Knowledge document; a field left out is kept."""
-
-    title: str | None = None
-    source: str | None = None
-    tradition: str | None = None
-    when_it_helps: str | None = None
-
-
-class KnowledgeTextRequest(BaseModel):
-    """The text an Admin wrote for a Knowledge document."""
-
-    text: str
-
-
-class KnowledgeDocumentsResponse(BaseModel):
-    """Every Knowledge document, newest upload first."""
-
-    documents: list[KnowledgeDocumentResponse]
-
-
 class StickerResponse(BaseModel):
     """A sticker in the Sticker Library as Admins see it."""
 
@@ -840,69 +782,6 @@ def to_sticker_response(sticker: LibrarySticker) -> StickerResponse:
         note=sticker.note,
         has_image=sticker.preview_file_id is not None,
         added_at=sticker.added_at,
-    )
-
-
-def to_knowledge_document_response(
-    document: KnowledgeDocument,
-) -> KnowledgeDocumentResponse:
-    """Describe a Knowledge document for the admin area.
-
-    Args:
-        document: The document.
-
-    Returns:
-        The response body.
-    """
-    return KnowledgeDocumentResponse(
-        id=str(document.id),
-        title=document.title,
-        source=document.source,
-        tradition=document.tradition,
-        file_name=document.file_name,
-        file_type=document.file_type,
-        status=document.status,
-        failure_reason=document.failure_reason,
-        text_edited=document.text_edited,
-        created_at=document.created_at,
-        when_it_helps=document.when_it_helps,
-    )
-
-
-def to_knowledge_document_with_text_response(
-    document_with_text: KnowledgeDocumentWithText,
-) -> KnowledgeDocumentWithTextResponse:
-    """Describe a Knowledge document and its text for the admin area.
-
-    Args:
-        document_with_text: The document and its text.
-
-    Returns:
-        The response body.
-    """
-    return KnowledgeDocumentWithTextResponse(
-        **to_knowledge_document_response(document_with_text.document).model_dump(),
-        text=document_with_text.text,
-    )
-
-
-def to_knowledge_file(file: UploadFile) -> KnowledgeFile:
-    """Read an uploaded Knowledge file, up to one byte over the size limit.
-
-    Args:
-        file: The uploaded file.
-
-    Returns:
-        The file's name, kind and bytes.
-
-    Raises:
-        InvalidKnowledgeDocumentError: If it is not text, Markdown or PDF.
-    """
-    file_name = file.filename or ""
-    return KnowledgeFile(
-        file_name=file_name,
-        file_type=knowledge_file_type(file_name),
-        content=file.file.read(MAX_UPLOAD_BYTES + 1),
     )
 
 
@@ -1430,7 +1309,6 @@ def build_admin_api_router(
     helpline_service: HelplineService,
     safeguard: Safeguard,
     memory_category_service: MemoryCategoryService,
-    knowledge_service: KnowledgeService,
     sticker_library: StickerLibraryService,
     personal_sticker_service: PersonalStickerService,
     check_in_kind_service: CheckInKindService,
@@ -1454,7 +1332,6 @@ def build_admin_api_router(
         helpline_service: Manages Helplines and the international fallback.
         safeguard: Lists Safeguard Events.
         memory_category_service: Manages Memory Categories.
-        knowledge_service: Manages the Knowledge library.
         sticker_library: Manages the Sticker Library.
         personal_sticker_service: Counts each User's Personal Stickers.
         check_in_kind_service: Manages Check-in Kinds.
@@ -2419,199 +2296,5 @@ def build_admin_api_router(
             media_type=image.media_type,
             headers={"Cache-Control": "private, max-age=86400"},
         )
-
-    @router.get("/knowledge-documents")
-    def list_knowledge_documents() -> KnowledgeDocumentsResponse:
-        """List every Knowledge document with its status.
-
-        Returns:
-            The documents, newest upload first.
-        """
-        return KnowledgeDocumentsResponse(
-            documents=[
-                to_knowledge_document_response(document)
-                for document in knowledge_service.list_documents()
-            ]
-        )
-
-    @router.post("/knowledge-documents", status_code=status.HTTP_201_CREATED)
-    def upload_knowledge_document(
-        background_tasks: BackgroundTasks,
-        file: UploadFile,
-        title: Annotated[str, Form()],
-        source: Annotated[str, Form()],
-        tradition: Annotated[str, Form()],
-    ) -> KnowledgeDocumentResponse:
-        """Upload a text, Markdown or PDF Knowledge document.
-
-        The document is saved as pending and ingested after the response is
-        sent; listing documents shows when it is ready or has failed.
-
-        Args:
-            background_tasks: Runs the ingestion after the response.
-            file: The uploaded file.
-            title: The document's title.
-            source: Who wrote or translated it.
-            tradition: The tradition it belongs to.
-
-        Returns:
-            The pending document.
-
-        Raises:
-            CoreError: 422 if the file type, file or details are not
-                valid.
-        """
-        uploaded_file = to_knowledge_file(file)
-        document = knowledge_service.upload(
-            KnowledgeUpload(
-                title=title,
-                source=source,
-                tradition=tradition,
-                file_name=uploaded_file.file_name,
-                file_type=uploaded_file.file_type,
-                content=uploaded_file.content,
-            )
-        )
-        background_tasks.add_task(knowledge_service.ingest, document.id)
-        return to_knowledge_document_response(document)
-
-    @router.get("/knowledge-documents/{document_id}")
-    def get_knowledge_document(document_id: UUID) -> KnowledgeDocumentWithTextResponse:
-        """Show a Knowledge document with the text replies draw on.
-
-        Args:
-            document_id: The document to show.
-
-        Returns:
-            The document and its text.
-
-        Raises:
-            CoreError: 404 if there is no such document.
-        """
-        document_with_text = knowledge_service.get_document(document_id)
-        return to_knowledge_document_with_text_response(document_with_text)
-
-    @router.patch("/knowledge-documents/{document_id}")
-    def update_knowledge_document_details(
-        document_id: UUID, request: KnowledgeDetailsRequest
-    ) -> KnowledgeDocumentWithTextResponse:
-        """Change a Knowledge document's title, source, tradition or "when it helps".
-
-        Takes effect straight away, with no re-indexing.
-
-        Args:
-            document_id: The document to change.
-            request: The details to change.
-
-        Returns:
-            The saved document and its text.
-
-        Raises:
-            CoreError: 404 if there is no such document; 422 if a given
-                detail is blank.
-        """
-        document_with_text = knowledge_service.update_details(
-            document_id,
-            KnowledgeDetailsChange(
-                title=request.title,
-                source=request.source,
-                tradition=request.tradition,
-                when_it_helps=request.when_it_helps,
-            ),
-        )
-        return to_knowledge_document_with_text_response(document_with_text)
-
-    @router.put("/knowledge-documents/{document_id}/text")
-    def save_knowledge_document_text(
-        background_tasks: BackgroundTasks,
-        document_id: UUID,
-        request: KnowledgeTextRequest,
-    ) -> KnowledgeDocumentWithTextResponse:
-        """Save a Knowledge document's edited text and index it again.
-
-        The document is pending until it is indexed after the response.
-
-        Args:
-            background_tasks: Runs the indexing after the response.
-            document_id: The document to change.
-            request: Its new text.
-
-        Returns:
-            The pending document and its text.
-
-        Raises:
-            CoreError: 404 if there is no such document; 409 if its file
-                is still being read; 422 if the text is blank.
-        """
-        document_with_text = knowledge_service.save_text(document_id, request.text)
-        background_tasks.add_task(knowledge_service.ingest, document_id)
-        return to_knowledge_document_with_text_response(document_with_text)
-
-    @router.put("/knowledge-documents/{document_id}/file")
-    def replace_knowledge_document_file(
-        background_tasks: BackgroundTasks, document_id: UUID, file: UploadFile
-    ) -> KnowledgeDocumentWithTextResponse:
-        """Replace a Knowledge document's file with a text, Markdown or PDF file.
-
-        The document keeps its ID, details and added date, and is pending
-        until the new file is read and indexed after the response.
-
-        Args:
-            background_tasks: Runs the reading and indexing after the response.
-            document_id: The document to change.
-            file: The new file.
-
-        Returns:
-            The pending document, with no text yet.
-
-        Raises:
-            CoreError: 404 if there is no such document; 409 if its last
-                file is still being read; 422 if the file type or file is not
-                valid.
-        """
-        document_with_text = knowledge_service.replace_file(
-            document_id, to_knowledge_file(file)
-        )
-        background_tasks.add_task(knowledge_service.ingest, document_id)
-        return to_knowledge_document_with_text_response(document_with_text)
-
-    @router.post("/knowledge-documents/{document_id}/retry")
-    def retry_knowledge_document(
-        background_tasks: BackgroundTasks, document_id: UUID
-    ) -> KnowledgeDocumentResponse:
-        """Ingest a failed Knowledge document again.
-
-        Args:
-            background_tasks: Runs the ingestion after the response.
-            document_id: The document to retry.
-
-        Returns:
-            The pending document.
-
-        Raises:
-            CoreError: 404 if there is no such document; 409 if it has
-                not failed.
-        """
-        document = knowledge_service.retry(document_id)
-        background_tasks.add_task(knowledge_service.ingest, document.id)
-        return to_knowledge_document_response(document)
-
-    @router.delete(
-        "/knowledge-documents/{document_id}", status_code=status.HTTP_204_NO_CONTENT
-    )
-    def delete_knowledge_document(document_id: UUID) -> Response:
-        """Remove a Knowledge document and its chunks.
-
-        Args:
-            document_id: The document to remove.
-
-        Returns:
-            An empty response.
-
-        Raises:
-            CoreError: 404 if there is no such document.
-        """
-        knowledge_service.delete(document_id)
-        return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     return router

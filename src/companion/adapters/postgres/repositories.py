@@ -30,6 +30,7 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
     check_in_kinds,
     check_ins,
@@ -42,7 +43,6 @@ from companion.adapters.postgres.tables import (
     day_summaries,
     feature_switches,
     helplines,
-    knowledge_documents,
     life_threads,
     life_threads_in_mind,
     memory_categories,
@@ -86,7 +86,7 @@ from companion.core.models import (
     CheckInSettings,
     CheckInShape,
     ChosenCheckIn,
-    ChosenKnowledgeDocument,
+    ChosenKnowledge,
     ConnectionToken,
     Conversation,
     ConversationMessage,
@@ -113,13 +113,7 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
-    KnowledgeDetailsChange,
-    KnowledgeDocument,
-    KnowledgeFile,
-    KnowledgeFileType,
     KnowledgeLookup,
-    KnowledgeStatus,
-    KnowledgeUpload,
     LearningAim,
     LearningAimShape,
     LearningAimSource,
@@ -701,30 +695,6 @@ def _to_shared_photo(row: Row[Any]) -> SharedPhoto:
         caption=row.caption,
         sent_at=row.sent_at,
         conversation_id=row.conversation_id,
-    )
-
-
-def _to_knowledge_document(row: Row[Any]) -> KnowledgeDocument:
-    """Turn a `knowledge_documents` row into a Knowledge document.
-
-    Args:
-        row: The database row.
-
-    Returns:
-        The document, without its file.
-    """
-    return KnowledgeDocument(
-        id=row.id,
-        title=row.title,
-        source=row.source,
-        tradition=row.tradition,
-        file_name=row.file_name,
-        file_type=KnowledgeFileType(row.file_type),
-        status=KnowledgeStatus(row.status),
-        failure_reason=row.failure_reason,
-        text_edited=row.text_edited,
-        created_at=row.created_at,
-        when_it_helps=row.when_it_helps,
     )
 
 
@@ -2516,7 +2486,7 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         form: The form.
 
     Returns:
-        The form, with each Thread's, Curiosity's and Knowledge document's
+        The form, with each Thread's, Curiosity's and knowledge version's
         ID as text, the Learning Aim's too.
     """
     values = asdict(form)
@@ -2529,9 +2499,9 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         for item in values["curiosities"]
     ]
     if values["knowledge"] is not None:
-        values["knowledge"]["documents"] = [
-            {**item, "document_id": str(item["document_id"])}
-            for item in values["knowledge"]["documents"]
+        values["knowledge"]["entries"] = [
+            {**item, "version_id": str(item["version_id"])}
+            for item in values["knowledge"]["entries"]
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
@@ -2541,26 +2511,27 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
 
 
 def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | None:
-    """Turn a saved Knowledge lookup back into one.
+    """Turn a saved knowledge lookup back into one.
+
+    A lookup saved before the knowledge base, which named Knowledge
+    Documents, reads as none.
 
     Args:
-        stored: The lookup as saved; None if no Knowledge was chosen.
+        stored: The lookup as saved; None if no knowledge was chosen.
 
     Returns:
-        The lookup; None if none was saved or it has no document left.
+        The lookup; None if none was saved or it names no knowledge entry.
     """
     if stored is None:
         return None
-    documents = tuple(
-        ChosenKnowledgeDocument(
-            document_id=UUID(item["document_id"]), title=item["title"]
-        )
-        for item in stored["documents"]
+    entries = tuple(
+        ChosenKnowledge(version_id=UUID(item["version_id"]), name=item["name"])
+        for item in stored.get("entries") or []
         if isinstance(item, dict)
     )
-    if not documents:
+    if not entries:
         return None
-    return KnowledgeLookup(documents=documents, search=stored["search"])
+    return KnowledgeLookup(entries=entries)
 
 
 def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
@@ -3996,252 +3967,6 @@ class PostgresUserMemoryRepository:
             )
             connection.execute(
                 delete(shared_photos).where(shared_photos.c.user_id == user_id)
-            )
-
-
-KNOWLEDGE_DOCUMENT_COLUMNS = [
-    column for column in knowledge_documents.c if column.name not in {"content", "text"}
-]
-
-
-class PostgresKnowledgeDocumentRepository:
-    """Stores Knowledge documents and their uploaded files in Postgres."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_all(self) -> list[KnowledgeDocument]:
-        """List every Knowledge document, newest upload first.
-
-        Returns:
-            The documents.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(*KNOWLEDGE_DOCUMENT_COLUMNS).order_by(
-                    knowledge_documents.c.created_at.desc(),
-                    knowledge_documents.c.title,
-                )
-            ).all()
-        return [_to_knowledge_document(row) for row in rows]
-
-    def get(self, document_id: UUID) -> KnowledgeDocument | None:
-        """Find a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The document, or None if there is none.
-        """
-        with self._database.connect() as connection:
-            row = connection.execute(
-                select(*KNOWLEDGE_DOCUMENT_COLUMNS).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def get_content(self, document_id: UUID) -> bytes:
-        """Read a Knowledge document's uploaded file.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The file's bytes.
-        """
-        with self._database.connect() as connection:
-            content: bytes = connection.execute(
-                select(knowledge_documents.c.content).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).scalar_one()
-        return content
-
-    def get_text(self, document_id: UUID) -> str | None:
-        """Read the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The saved text, or None if none has been saved.
-        """
-        with self._database.connect() as connection:
-            text: str | None = connection.execute(
-                select(knowledge_documents.c.text).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).scalar()
-        return text
-
-    def save_text(
-        self, document_id: UUID, text: str, edited: bool
-    ) -> KnowledgeDocument | None:
-        """Save the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-            text: The text.
-            edited: Whether an Admin wrote it, rather than it being read from
-                the file.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(text=text, text_edited=edited)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def update_details(
-        self, document_id: UUID, change: KnowledgeDetailsChange
-    ) -> KnowledgeDocument | None:
-        """Save new details on a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-            change: The details to change; a None field is kept.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        values = {
-            name: value for name, value in asdict(change).items() if value is not None
-        }
-        if not values:
-            return self.get(document_id)
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(**values)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def fill_blank_when_it_helps(self, document_id: UUID, when_it_helps: str) -> None:
-        """Save a Knowledge document's "when it helps" only if it is still blank.
-
-        Checked in the same step as the save, so a description an Admin
-        saved meanwhile is never overwritten.
-
-        Args:
-            document_id: The document's ID.
-            when_it_helps: The description.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(knowledge_documents)
-                .where(
-                    knowledge_documents.c.id == document_id,
-                    knowledge_documents.c.when_it_helps == "",
-                )
-                .values(when_it_helps=when_it_helps)
-            )
-
-    def replace_file(
-        self, document_id: UUID, file: KnowledgeFile
-    ) -> KnowledgeDocument | None:
-        """Give a Knowledge document a new file and make it pending.
-
-        Its saved text and edited flag are cleared, so the new file is read.
-
-        Args:
-            document_id: The document's ID.
-            file: The new file.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(
-                    file_name=file.file_name,
-                    file_type=file.file_type.value,
-                    content=file.content,
-                    text=None,
-                    text_edited=False,
-                    status=KnowledgeStatus.PENDING.value,
-                    failure_reason=None,
-                )
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def add(self, upload: KnowledgeUpload, created_at: datetime) -> KnowledgeDocument:
-        """Save a new, pending Knowledge document with its file.
-
-        Args:
-            upload: The document and its file.
-            created_at: When it was uploaded.
-
-        Returns:
-            The saved document.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                insert(knowledge_documents)
-                .values(
-                    id=uuid4(),
-                    title=upload.title,
-                    source=upload.source,
-                    tradition=upload.tradition,
-                    file_name=upload.file_name,
-                    file_type=upload.file_type.value,
-                    content=upload.content,
-                    status=KnowledgeStatus.PENDING.value,
-                    created_at=created_at,
-                )
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).one()
-        return _to_knowledge_document(row)
-
-    def set_status(
-        self, document_id: UUID, status: KnowledgeStatus, failure_reason: str | None
-    ) -> KnowledgeDocument | None:
-        """Save where a Knowledge document is in being made ready.
-
-        Args:
-            document_id: The document's ID.
-            status: Its new status.
-            failure_reason: Why it failed; None unless it failed.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(status=status.value, failure_reason=failure_reason)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def delete(self, document_id: UUID) -> None:
-        """Remove a Knowledge document and its file.
-
-        Args:
-            document_id: The document's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(knowledge_documents).where(
-                    knowledge_documents.c.id == document_id
-                )
             )
 
 
@@ -6499,7 +6224,7 @@ def _build_repositories(
         curiosities=PostgresCuriosityRepository(database),
         move_outcomes=PostgresMoveOutcomeRepository(database),
         user_portraits=PostgresUserPortraitRepository(database),
-        knowledge_documents=PostgresKnowledgeDocumentRepository(database),
+        knowledge_base=PostgresKnowledgeBaseRepository(database),
         usage=PostgresUsageRepository(database),
         stickers=PostgresStickerRepository(database),
         personal_stickers=PostgresPersonalStickerRepository(database),

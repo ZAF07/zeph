@@ -34,15 +34,16 @@ class ReplyService:
     come and finds the User's past Move Outcomes closest to the Message;
     then the Reply Plan
     decides what the User needs and which Moves to make, which User Memory
-    matters, which Threads and Curiosities to bring up, which Knowledge
-    documents fit and, when code allows a due Check-in, whether one of its
-    Kinds fits; then that memory, any older Conversations the Understanding
-    asked to look up and passages from the Knowledge documents the Reply
-    Plan chose are recalled; then the reply is composed, in its strict
-    priority order, a small check asks whether it brought up the Check-in
-    it was offered, and it is delivered, and the Threads and Curiosities it
-    brought up are marked raised. A struggling User is
-    offered none of their Shared Photos back unless they asked for one.
+    matters, which Threads and Curiosities to bring up, which of the
+    knowledge entries found for the Message by meaning and keyword fit and,
+    when code allows a due Check-in, whether one of its Kinds fits; then that
+    memory, any older Conversations the Understanding asked to look up and
+    the knowledge entries the Reply Plan chose are recalled; then the reply
+    is composed, in its strict priority order, a small check asks whether
+    it brought up the Check-in it was offered, and it is delivered, and the
+    Threads and Curiosities it brought up are marked raised. A struggling
+    User is offered none of their Shared Photos back unless they asked for
+    one.
     Every step reads the User from the same snapshot.
     """
 
@@ -77,8 +78,8 @@ class ReplyService:
             reply_plan: Decides what each reply does.
             memory_retrieval: Reads the User Memory and picks out what the
                 Reply Plan chose.
-            knowledge_retrieval: Finds passages in the Knowledge documents the
-                Reply Plan chose.
+            knowledge_retrieval: Finds the knowledge entries the Reply Plan
+                may choose from, and writes out those it chose.
             response_composer: Writes the Companion's reply.
             woven_check_ins: Says which Check-in Kinds the Reply Plan may
                 weave in, and saves, checks and takes back the one it chose.
@@ -156,6 +157,9 @@ class ReplyService:
             due,
             move_outcomes,
             self._woven_check_ins.kinds_to_offer(snapshot, understanding.form),
+            knowledge_candidates=self._knowledge_retrieval.candidates(
+                snapshot, message.conversation_id, understanding.form.means
+            ),
         )
         plan = planned.reply_plan.form
         attempt.raise_if_dropped()

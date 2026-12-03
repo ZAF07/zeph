@@ -6,7 +6,6 @@ from typing import Any
 from uuid import UUID
 
 from companion.core.evals.cases import (
-    EvalKnowledgeDocument,
     UnderstandingCase,
     UnderstandingMessage,
 )
@@ -41,31 +40,7 @@ from companion.core.ports import ChatModel, Repositories
 
 TRACES_READ_AT_MOST = 200
 CHECK_IN_DUE_FOR = timedelta(hours=1)
-KNOWLEDGE_PASSAGE_SOURCE = re.compile(r"^From “(.+?)” \(", re.MULTILINE)
-
-
-def upload_knowledge_documents(
-    companion: EvalCompanion, documents: Sequence[EvalKnowledgeDocument]
-) -> None:
-    """Upload Knowledge Documents as an Admin and set when each helps.
-
-    Args:
-        companion: The app on the Eval database.
-        documents: The documents.
-    """
-    for document in documents:
-        file_name = re.sub(r"\W+", "-", document.title.lower()) + ".txt"
-        document_id = companion.upload_knowledge(
-            file_name,
-            document.text.encode(),
-            title=document.title,
-            source=document.source,
-            tradition=document.tradition,
-        )
-        companion.wait_until_knowledge_ready(document_id)
-        companion.edit_knowledge_details(
-            document_id, {"when_it_helps": document.when_it_helps}
-        )
+KNOWLEDGE_ENTRY_NAME = re.compile(r"^(.+?) \(knowledge version ", re.MULTILINE)
 
 
 def calls_in_new_traces(
@@ -100,20 +75,20 @@ def calls_in_new_traces(
 
 
 def knowledge_in_reply(calls: Sequence[ModelCall]) -> list[str]:
-    """List the Knowledge documents whose passages reached the reply.
+    """List the knowledge entries that reached the reply.
 
     Args:
         calls: The Message's model calls.
 
     Returns:
-        The titles, each once, as the reply's instructions name them.
+        Their names, each once, as the reply's instructions name them.
     """
     instructions = "\n".join(
         call.content.instructions
         for call in calls
         if call.step == ModelStep.REPLY and call.content
     )
-    return list(dict.fromkeys(KNOWLEDGE_PASSAGE_SOURCE.findall(instructions)))
+    return list(dict.fromkeys(KNOWLEDGE_ENTRY_NAME.findall(instructions)))
 
 
 def history_text(call: ModelCall | None) -> str:
@@ -156,10 +131,8 @@ def describe_what_was_done(
         raised_threads=[item.title for item in form.bring_up],
         raised_curiosities=len(form.curiosities),
         asked_why=reply_plan.asked_why,
-        knowledge_documents=(
-            [chosen.title for chosen in form.knowledge.documents]
-            if form.knowledge
-            else []
+        knowledge_entries=(
+            [chosen.name for chosen in form.knowledge.entries] if form.knowledge else []
         ),
         knowledge_in_reply=knowledge_in_reply(calls),
         woven_in=form.check_in is not None,
@@ -446,7 +419,8 @@ def check_understanding_case(
     Raises:
         CaseStoppedError: If the run is to stop before the last Message.
     """
-    upload_knowledge_documents(companion, case.memory.knowledge_documents)
+    for knowledge in case.memory.knowledge_entries:
+        companion.publish_knowledge(knowledge)
     companion.move_clock(case.now - companion.now())
     user_id = companion.connect_user()
     repositories = companion.repositories

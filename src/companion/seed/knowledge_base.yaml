@@ -1,0 +1,769 @@
+# Dev knowledge seed: a small, hand-written knowledge base for the dev,
+# worktree and Eval databases, never production (LOAD_KNOWLEDGE_SEED). The
+# owner's knowledge pipeline fills the real one straight into Postgres.
+#
+# Loaded on start, one transaction per item. Frameworks and items are found by
+# slug and sources by DOI (or URL), so nothing is added twice and an item
+# already there is left as it is. Each item gets version 1, published, embedded
+# with fastembed (BAAI/bge-small-en-v1.5, passage) from its search text: name,
+# aliases, definition, mechanism and indicators.
+#
+# Enum values are the ones in the knowledge pipeline note. Every claim has at
+# least one source that supports it; every item has a definition claim and a
+# limitation claim. Zeph never diagnoses: items are constructs, mechanisms,
+# practices and concepts, never clinical conditions.
+
+frameworks:
+  - slug: cognitive-behavioural-therapy
+    name: Cognitive behavioural therapy
+    domain: psychology
+    description: >-
+      A family of approaches that look at how thoughts, feelings and actions
+      keep each other going.
+    purpose: Explains how habits of thinking keep a difficulty going.
+    limitations: Says less about where a habit came from in someone's past.
+  - slug: acceptance-and-commitment-therapy
+    name: Acceptance and commitment therapy
+    domain: psychology
+    description: >-
+      An approach that helps people make room for hard thoughts and feelings
+      and act on what matters to them.
+    purpose: Explains how avoiding inner experiences narrows a life.
+    limitations: Its broad processes can be hard to pin down and measure.
+  - slug: self-compassion-research
+    name: Self-compassion research
+    domain: psychology
+    description: >-
+      Research on treating yourself with the kindness you would give a friend
+      when things go wrong.
+    purpose: Explains how a kind inner stance supports coping.
+    limitations: Most studies are self-report and correlational.
+  - slug: interpersonal-psychology
+    name: Interpersonal and personality psychology
+    domain: psychology
+    description: >-
+      Research on how people relate to others and the stable ways they tend
+      to do so.
+    purpose: Explains patterns in how people care for others and themselves.
+    limitations: Traits describe tendencies, not fixed facts about a person.
+  - slug: stoicism
+    name: Stoicism
+    domain: philosophy
+    description: >-
+      An ancient Greek and Roman philosophy about living well by focusing on
+      what is up to you.
+    purpose: Offers ways to meet difficulty with steadiness.
+    limitations: >-
+      Can be misread as suppressing feelings, which the Stoics did not mean.
+  - slug: mindfulness
+    name: Mindfulness
+    domain: mindfulness
+    description: >-
+      Paying attention to the present moment on purpose, with openness and
+      without judging it.
+    purpose: Offers ways to notice thoughts and feelings without being run by them.
+    limitations: Not a fix for everything; some people find it unsettling at first.
+
+sources:
+  - key: shafran-2002
+    title: "Clinical perfectionism: a cognitive-behavioural analysis"
+    authors: [Roz Shafran, Zafra Cooper, Christopher G. Fairburn]
+    publication_year: 2002
+    type: journal_article
+    doi: 10.1016/S0005-7967(01)00059-6
+    url: https://doi.org/10.1016/S0005-7967(01)00059-6
+    publisher: Behaviour Research and Therapy
+    access_level: paywalled
+  - key: curran-2019
+    title: >-
+      Perfectionism is increasing over time: A meta-analysis of birth cohort
+      differences from 1989 to 2016
+    authors: [Thomas Curran, Andrew P. Hill]
+    publication_year: 2019
+    type: meta_analysis
+    doi: 10.1037/bul0000138
+    url: https://doi.org/10.1037/bul0000138
+    publisher: Psychological Bulletin
+    access_level: paywalled
+  - key: hayes-1996
+    title: >-
+      Experiential avoidance and behavioral disorders: A functional
+      dimensional approach to diagnosis and treatment
+    authors:
+      [Steven C. Hayes, Kelly G. Wilson, Elizabeth V. Gifford, Victoria M. Follette, Kirk Strosahl]
+    publication_year: 1996
+    type: journal_article
+    doi: 10.1037/0022-006X.64.6.1152
+    url: https://doi.org/10.1037/0022-006X.64.6.1152
+    publisher: Journal of Consulting and Clinical Psychology
+    access_level: paywalled
+  - key: hayes-2006
+    title: "Acceptance and Commitment Therapy: Model, processes and outcomes"
+    authors: [Steven C. Hayes, Jason B. Luoma, Frank W. Bond, Akihiko Masuda, Jason Lillis]
+    publication_year: 2006
+    type: review
+    doi: 10.1016/j.brat.2005.06.006
+    url: https://doi.org/10.1016/j.brat.2005.06.006
+    publisher: Behaviour Research and Therapy
+    access_level: paywalled
+  - key: helgeson-1998
+    title: A theory of unmitigated communion
+    authors: [Vicki S. Helgeson, Heidi L. Fritz]
+    publication_year: 1998
+    type: journal_article
+    doi: 10.1207/s15327957pspr0203_2
+    url: https://doi.org/10.1207/s15327957pspr0203_2
+    publisher: Personality and Social Psychology Review
+    access_level: paywalled
+  - key: nolen-hoeksema-2008
+    title: Rethinking Rumination
+    authors: [Susan Nolen-Hoeksema, Blair E. Wisco, Sonja Lyubomirsky]
+    publication_year: 2008
+    type: review
+    doi: 10.1111/j.1745-6924.2008.00088.x
+    url: https://doi.org/10.1111/j.1745-6924.2008.00088.x
+    publisher: Perspectives on Psychological Science
+    access_level: paywalled
+  - key: neff-2003
+    title: >-
+      Self-Compassion: An Alternative Conceptualization of a Healthy Attitude
+      Toward Oneself
+    authors: [Kristin Neff]
+    publication_year: 2003
+    type: journal_article
+    doi: 10.1080/15298860309032
+    url: https://doi.org/10.1080/15298860309032
+    publisher: Self and Identity
+    access_level: paywalled
+  - key: sirois-2013
+    title: Procrastination and the Priority of Short-Term Mood Regulation
+    authors: [Fuschia Sirois, Timothy Pychyl]
+    publication_year: 2013
+    type: journal_article
+    doi: 10.1111/spc3.12011
+    url: https://doi.org/10.1111/spc3.12011
+    publisher: Social and Personality Psychology Compass
+    access_level: paywalled
+  - key: steel-2007
+    title: >-
+      The nature of procrastination: A meta-analytic and theoretical review of
+      quintessential self-regulatory failure
+    authors: [Piers Steel]
+    publication_year: 2007
+    type: meta_analysis
+    doi: 10.1037/0033-2909.133.1.65
+    url: https://doi.org/10.1037/0033-2909.133.1.65
+    publisher: Psychological Bulletin
+    access_level: paywalled
+  - key: gellatly-2016
+    title: >-
+      Catastrophic Thinking: A Transdiagnostic Process Across Psychiatric
+      Disorders
+    authors: [Resham Gellatly, Aaron T. Beck]
+    publication_year: 2016
+    type: review
+    doi: 10.1007/s10608-016-9763-3
+    url: https://doi.org/10.1007/s10608-016-9763-3
+    publisher: Cognitive Therapy and Research
+    access_level: paywalled
+  - key: epictetus-enchiridion
+    title: The Enchiridion (trans. Elizabeth Carter)
+    authors: [Epictetus]
+    publication_year: 1758
+    type: book
+    url: http://classics.mit.edu/Epictetus/epicench.html
+    publisher: The Internet Classics Archive
+    access_level: open
+  - key: bishop-2004
+    title: "Mindfulness: A Proposed Operational Definition"
+    authors: [Scott R. Bishop, Mark Lau, Shauna Shapiro, Linda Carlson, Nicole D. Anderson, James Carmody, Zindel V. Segal, Susan Abbey, Michael Speca, Drew Velting, Gerald Devins]
+    publication_year: 2004
+    type: journal_article
+    doi: 10.1093/clipsy.bph077
+    url: https://doi.org/10.1093/clipsy.bph077
+    publisher: "Clinical Psychology: Science and Practice"
+    access_level: paywalled
+
+items:
+  - slug: perfectionism
+    name: Perfectionism
+    type: construct
+    framework: cognitive-behavioural-therapy
+    aliases: [clinical perfectionism, high standards, all-or-nothing standards]
+    definition: >-
+      Judging your own worth largely by whether you meet very high standards
+      you set for yourself, and keeping on chasing them even when it costs you.
+    explanation: >-
+      Having high standards is not the problem. It becomes perfectionism when
+      falling short feels like proof you are not good enough, so work is never
+      quite finished and success brings little relief.
+    mechanism: >-
+      Self-worth rides on hitting the standard, so any flaw feels like a
+      threat. Checking, redoing and putting things off ease that threat for a
+      moment, and when the standard is met it often gets raised, which keeps
+      the cycle going.
+    indicators:
+      - redoes work that is already good enough
+      - keeps checking or polishing something after it is finished
+      - puts off starting because it might not turn out perfect
+      - feels a success "doesn't count" or quickly raises the bar
+      - is very hard on themselves over small mistakes
+    components:
+      - name: Demanding standards
+        description: Standards set very high and applied to oneself.
+      - name: Self-worth tied to performance
+        description: Feeling worthwhile only when the standard is met.
+    applicability:
+      - work, study, creative projects, appearance or how they come across
+    limitations:
+      - High standards on their own can be healthy; it fits only when falling short feels like failing as a person.
+      - Often confused with conscientiousness or simply caring about quality.
+    claims:
+      - type: definition
+        statement: >-
+          Clinical perfectionism is the over-dependence of self-evaluation on
+          pursuing demanding, self-imposed standards despite adverse
+          consequences.
+        epistemic_status: well_established
+        evidence:
+          - source: shafran-2002
+            locator: Introduction
+            summary: Proposes this definition of clinical perfectionism.
+      - type: mechanism
+        statement: >-
+          Checking, avoidance and procrastination keep perfectionism going, and
+          standards are often raised again once met.
+        epistemic_status: supported
+        evidence:
+          - source: shafran-2002
+            locator: The cognitive-behavioural maintenance model
+            summary: Describes the maintaining processes.
+      - type: finding
+        statement: >-
+          Self-reported perfectionism in young people rose between 1989 and
+          2016.
+        epistemic_status: supported
+        evidence:
+          - source: curran-2019
+            locator: Results
+            summary: Birth-cohort meta-analysis showing an increase.
+      - type: limitation
+        statement: >-
+          Striving for high standards is not harmful in itself; the problem is
+          self-worth depending on meeting them.
+        epistemic_status: supported
+        evidence:
+          - source: shafran-2002
+            locator: Discussion
+            summary: Separates healthy striving from clinical perfectionism.
+
+  - slug: experiential-avoidance
+    name: Experiential avoidance
+    type: mechanism
+    framework: acceptance-and-commitment-therapy
+    aliases: [avoidance, avoiding feelings, escape]
+    definition: >-
+      Trying to get away from, push down or change unwanted inner experiences,
+      like feelings, thoughts, memories or body sensations, even when doing so
+      gets in the way of what matters.
+    explanation: >-
+      Avoiding something painful feels sensible in the moment. Over time,
+      though, the list of things to avoid tends to grow, and life gets
+      organised around not feeling something.
+    mechanism: >-
+      Avoiding a hard feeling brings quick relief, which makes avoiding more
+      likely next time. Because the feeling never gets faced, it stays just as
+      scary, so the avoidance keeps going and spreads.
+    indicators:
+      - changes the subject or keeps busy so they don't have to feel something
+      - says they "just don't want to think about it"
+      - stops doing things they care about because of how they might feel
+      - uses scrolling, drinking or work to switch off from feelings
+      - puts off a conversation or task because of the discomfort it brings
+    components: []
+    applicability:
+      - when someone steers away from situations, feelings or thoughts that hurt
+    limitations:
+      - Sometimes stepping back from a feeling is wise and healthy; it fits only when avoiding it costs them something that matters.
+      - Not the same as choosing to rest or set a boundary.
+    claims:
+      - type: definition
+        statement: >-
+          Experiential avoidance is being unwilling to stay in contact with
+          unwanted private experiences and acting to change their form or
+          frequency.
+        epistemic_status: well_established
+        evidence:
+          - source: hayes-1996
+            locator: Defining experiential avoidance
+            summary: Introduces and defines the concept.
+      - type: mechanism
+        statement: >-
+          Avoidance is reinforced by short-term relief, which keeps it going
+          even when it is costly in the long run.
+        epistemic_status: supported
+        evidence:
+          - source: hayes-1996
+            locator: Functional analysis
+            summary: Explains avoidance as negatively reinforced behaviour.
+      - type: limitation
+        statement: >-
+          Not every kind of avoidance is harmful; it matters when it is rigid
+          and gets in the way of valued living.
+        epistemic_status: supported
+        evidence:
+          - source: hayes-2006
+            locator: Psychological flexibility
+            summary: Frames the problem as inflexible avoidance.
+
+  - slug: people-pleasing
+    name: People-pleasing
+    type: construct
+    framework: interpersonal-psychology
+    aliases: [people pleasing, unmitigated communion, fawning, putting others first]
+    definition: >-
+      Focusing on other people's needs and approval to the point of leaving
+      out your own, often finding it hard to say no.
+    explanation: >-
+      Caring for others is a strength. It turns into people-pleasing when
+      looking after others comes at a steady cost to yourself, and when
+      someone else's displeasure feels hard to bear.
+    mechanism: >-
+      Other people's approval comes to stand in for feeling okay about
+      yourself, so saying no or disappointing someone feels risky. Saying yes
+      calms that worry for now, so the habit keeps going, while their own needs
+      go unmet and resentment or tiredness can build.
+    indicators:
+      - says yes to things they don't want to do
+      - finds it very hard to say no or let someone down
+      - apologises a lot or worries others are upset with them
+      - puts their own needs last and feels drained by it
+      - shapes what they say around what others want to hear
+    components: []
+    applicability:
+      - relationships, family, work, friendships
+    limitations:
+      - Kindness and generosity are not people-pleasing; it fits only when helping others regularly costs them their own needs.
+      - Can look similar to a wish to avoid conflict, which may have other reasons.
+    claims:
+      - type: definition
+        statement: >-
+          Unmitigated communion is focusing on others to the exclusion of the
+          self.
+        epistemic_status: supported
+        evidence:
+          - source: helgeson-1998
+            locator: Abstract
+            summary: Defines unmitigated communion.
+      - type: mechanism
+        statement: >-
+          People high in unmitigated communion tend to base how they feel about
+          themselves on others' views of them.
+        epistemic_status: supported
+        evidence:
+          - source: helgeson-1998
+            locator: Theory section
+            summary: Links it to a self-view that depends on others.
+      - type: limitation
+        statement: >-
+          Caring about others (communion) is linked to wellbeing; only care
+          that leaves out the self is linked to distress.
+        epistemic_status: supported
+        evidence:
+          - source: helgeson-1998
+            locator: Distinguishing communion from unmitigated communion
+            summary: Separates healthy communion from its unmitigated form.
+
+  - slug: rumination
+    name: Rumination
+    type: mechanism
+    framework: cognitive-behavioural-therapy
+    aliases: [overthinking, brooding, going over and over it, replaying]
+    definition: >-
+      Thinking over and over about your problems or upset feelings, and their
+      causes and meanings, without moving towards doing something about them.
+    explanation: >-
+      Rumination can feel like working a problem out, but it tends to go in
+      circles. The more someone replays it, the worse they often feel, and the
+      harder it is to act.
+    mechanism: >-
+      Going over a problem feels like it might bring an answer, so it is hard
+      to stop. Instead it keeps attention on what is wrong, deepens a low mood
+      and gets in the way of solving the problem, which gives more to dwell on.
+    indicators:
+      - replays a conversation or mistake again and again
+      - lies awake going over what went wrong
+      - keeps asking themselves "why did this happen to me?"
+      - says they can't stop thinking about it
+      - feels worse after thinking it through, not clearer
+    components:
+      - name: Brooding
+        description: Moody dwelling on what is wrong.
+      - name: Reflection
+        description: Turning inward to understand, which can be more helpful.
+    applicability:
+      - after setbacks, conflicts, mistakes or loss
+    limitations:
+      - Thinking things through is not always rumination; reflecting that leads to understanding or action can help.
+      - Different from worry, which is about what might happen.
+    claims:
+      - type: definition
+        statement: >-
+          Rumination is repetitively and passively focusing on one's symptoms
+          of distress and their possible causes and consequences.
+        epistemic_status: well_established
+        evidence:
+          - source: nolen-hoeksema-2008
+            locator: Defining rumination
+            summary: Gives the response styles definition.
+      - type: finding
+        statement: >-
+          Rumination makes a low mood worse and longer, and gets in the way of
+          solving problems.
+        epistemic_status: well_established
+        evidence:
+          - source: nolen-hoeksema-2008
+            locator: Consequences of rumination
+            summary: Reviews evidence on mood and problem solving.
+      - type: limitation
+        statement: >-
+          Some reflective self-focus can be adaptive; the brooding kind is the
+          most harmful.
+        epistemic_status: supported
+        evidence:
+          - source: nolen-hoeksema-2008
+            locator: Brooding versus reflection
+            summary: Separates brooding from reflection.
+
+  - slug: self-compassion
+    name: Self-compassion
+    type: practice
+    framework: self-compassion-research
+    aliases: [being kind to yourself, self-kindness]
+    definition: >-
+      Treating yourself with the same kindness and understanding you would give
+      a good friend when you are struggling, fail or feel not good enough.
+    explanation: >-
+      It has three parts: being kind to yourself rather than harshly
+      critical, remembering that struggle is part of being human, and holding
+      painful feelings with balanced awareness rather than ignoring or
+      drowning in them.
+    mechanism: >-
+      A kind inner voice makes it feel safer to look at mistakes, so there is
+      less need to hide from them or attack yourself over them. That leaves
+      more room to learn and try again.
+    indicators:
+      - talks to themselves much more harshly than they would to a friend
+      - feels alone in their struggles, as if everyone else copes better
+      - calls themselves stupid or useless after a mistake
+      - believes being hard on themselves is what keeps them going
+    components:
+      - name: Self-kindness
+        description: Warmth towards yourself instead of harsh judgement.
+      - name: Common humanity
+        description: Seeing struggle as part of being human, not a sign you are alone.
+      - name: Mindfulness
+        description: Holding painful feelings in balanced awareness.
+    applicability:
+      - after mistakes, setbacks, or when feeling inadequate
+    limitations:
+      - Not the same as self-pity, self-indulgence or lowering standards.
+      - Some people at first find kindness towards themselves uncomfortable or unfamiliar.
+    claims:
+      - type: definition
+        statement: >-
+          Self-compassion involves self-kindness, a sense of common humanity,
+          and mindfulness when facing suffering.
+        epistemic_status: well_established
+        evidence:
+          - source: neff-2003
+            locator: Three components of self-compassion
+            summary: Sets out the three-part definition.
+      - type: finding
+        statement: >-
+          Self-compassion is linked to less anxiety and depression and more
+          life satisfaction.
+        epistemic_status: supported
+        evidence:
+          - source: neff-2003
+            locator: Study results
+            summary: Reports correlations with wellbeing.
+      - type: limitation
+        statement: >-
+          Self-compassion is distinct from self-pity and self-indulgence.
+        epistemic_status: theoretical
+        evidence:
+          - source: neff-2003
+            locator: What self-compassion is not
+            summary: Distinguishes it from self-pity and self-indulgence.
+
+  - slug: values-clarification
+    name: Values clarification
+    type: practice
+    framework: acceptance-and-commitment-therapy
+    aliases: [knowing what matters, living by your values, valued living]
+    definition: >-
+      Getting clear on what truly matters to you, how you want to live and who
+      you want to be, so it can guide what you do.
+    explanation: >-
+      Values are directions, not goals to tick off. Knowing them helps
+      someone choose what to do, especially when fear or habit would choose
+      for them.
+    mechanism: >-
+      When what matters is clear, it gives a reason to do hard things and to
+      make room for uncomfortable feelings on the way. Without it, choices
+      tend to follow whatever brings quick relief.
+    indicators:
+      - says they feel lost or unsure what they want from life
+      - feels busy but that none of it matters to them
+      - keeps choosing what others expect over what they care about
+      - faces a big decision and doesn't know what to base it on
+    components: []
+    applicability:
+      - big decisions, feeling stuck or directionless, life changes
+    limitations:
+      - Values aren't goals or rules; it isn't about finding the one right answer.
+      - When someone is in crisis, other support comes first.
+    claims:
+      - type: definition
+        statement: >-
+          In ACT, values are chosen qualities of action that can guide
+          behaviour but are never finished like goals.
+        epistemic_status: supported
+        evidence:
+          - source: hayes-2006
+            locator: Values
+            summary: Describes values as one of the six core processes.
+      - type: finding
+        statement: >-
+          ACT, which includes clarifying values, has been helpful across a range
+          of problems in controlled studies.
+        epistemic_status: supported
+        evidence:
+          - source: hayes-2006
+            locator: Outcomes
+            summary: Reviews outcome studies.
+      - type: limitation
+        statement: >-
+          The effect of values work on its own is hard to separate from the
+          rest of ACT.
+        epistemic_status: emerging
+        evidence:
+          - source: hayes-2006
+            locator: Discussion
+            summary: Notes the need for component studies.
+
+  - slug: procrastination-as-mood-repair
+    name: Procrastination as mood repair
+    type: mechanism
+    framework: interpersonal-psychology
+    aliases: [procrastination, putting things off, avoiding tasks]
+    definition: >-
+      Putting off a task you intended to do, even though you expect to be
+      worse off for it, often to escape the bad feelings the task brings up.
+    explanation: >-
+      Procrastination is less about laziness or poor time management than
+      about feelings. A task that feels boring, scary or overwhelming brings up
+      discomfort, and putting it off makes that go away for now.
+    mechanism: >-
+      Delaying the task gives quick relief from the bad feeling it stirs up,
+      so delaying is rewarded. The task is still there, often with added
+      guilt and stress, which makes it feel even worse next time.
+    indicators:
+      - leaves things to the last minute even when it stresses them out
+      - does easier jobs or scrolls instead of the task that matters
+      - feels guilty or anxious about tasks they keep putting off
+      - says they work "better under pressure" but feel bad about it
+    components: []
+    applicability:
+      - work, study, admin, any task that brings up discomfort
+    limitations:
+      - Deliberately delaying to plan or wait for information is not procrastination.
+      - Sometimes delay comes from too much on their plate, not from avoiding feelings.
+    claims:
+      - type: definition
+        statement: >-
+          Procrastination is voluntarily delaying an intended course of action
+          despite expecting to be worse off for the delay.
+        epistemic_status: well_established
+        evidence:
+          - source: steel-2007
+            locator: Definition
+            summary: Gives the standard definition.
+      - type: mechanism
+        statement: >-
+          Procrastination can be understood as putting short-term mood repair
+          ahead of long-term goals.
+        epistemic_status: supported
+        evidence:
+          - source: sirois-2013
+            locator: Abstract
+            summary: Proposes the mood regulation account.
+      - type: limitation
+        statement: >-
+          Not all delay is procrastination; purposeful delay can be sensible.
+        epistemic_status: supported
+        evidence:
+          - source: steel-2007
+            locator: Definition
+            summary: Separates procrastination from other delay.
+
+  - slug: catastrophising
+    name: Catastrophising
+    type: mechanism
+    framework: cognitive-behavioural-therapy
+    aliases: [catastrophic thinking, expecting the worst, jumping to the worst case]
+    definition: >-
+      Jumping to the worst possible outcome and treating it as likely, and as
+      something you couldn't cope with.
+    explanation: >-
+      One worrying thought leads to a chain of worse ones, so a small problem
+      starts to feel like a disaster. It usually feels like realistic thinking
+      from the inside.
+    mechanism: >-
+      Picturing the worst case raises fear, and fear makes the worst case
+      seem more likely, so the thoughts feed each other. Bracing for disaster
+      can feel protective, which keeps the habit going.
+    indicators:
+      - assumes a small mistake will lead to something terrible
+      - says things like "this is going to ruin everything"
+      - imagines a chain of worse and worse outcomes
+      - feels they couldn't cope if the bad thing happened
+    components: []
+    applicability:
+      - worries about health, work, relationships or the future
+    limitations:
+      - Planning for real risks is not catastrophising; it fits when the worst case is treated as far likelier or worse than it is.
+      - Different from a realistic reaction to a situation that really is serious.
+    claims:
+      - type: definition
+        statement: >-
+          Catastrophic thinking is predicting and dwelling on the worst
+          possible outcome of a situation.
+        epistemic_status: well_established
+        evidence:
+          - source: gellatly-2016
+            locator: Introduction
+            summary: Defines catastrophic thinking.
+      - type: finding
+        statement: >-
+          Catastrophic thinking shows up across many kinds of distress, not
+          just one.
+        epistemic_status: supported
+        evidence:
+          - source: gellatly-2016
+            locator: Review
+            summary: Describes it as a transdiagnostic process.
+      - type: limitation
+        statement: >-
+          Thinking about what could go wrong can help with planning; it is a
+          problem when the worst case dominates and feels certain.
+        epistemic_status: theoretical
+        evidence:
+          - source: gellatly-2016
+            locator: Discussion
+            summary: Frames it as an exaggerated appraisal.
+
+  - slug: dichotomy-of-control
+    name: Dichotomy of control
+    type: concept
+    framework: stoicism
+    aliases: [what is up to me, focus on what you can control, circle of control]
+    definition: >-
+      Sorting what is up to you, like your own choices, efforts and attitudes,
+      from what is not, like other people, outcomes and events, and putting
+      your energy into the first.
+    explanation: >-
+      The Stoics held that much distress comes from treating things outside
+      our control as if they were ours to decide. Seeing the difference
+      clearly can bring steadiness.
+    mechanism: >-
+      Trying to control what can't be controlled leads to frustration and
+      worry that has nowhere to go. Turning attention to your own part gives
+      that energy something useful to do.
+    indicators:
+      - worries a lot about how others will react or what they'll decide
+      - feels powerless about an outcome they can't change
+      - spends energy trying to control things outside their reach
+      - feels calmer once they focus on what they can do next
+    components: []
+    applicability:
+      - uncertainty, waiting for outcomes, other people's choices
+    limitations:
+      - It is not about giving up or not caring; your effort is still up to you.
+      - Not a reason to accept unfairness that could be changed.
+    claims:
+      - type: definition
+        statement: >-
+          Epictetus taught that some things are within our power, like opinion,
+          aim and desire, and others are not, like the body, property and
+          reputation.
+        epistemic_status: theoretical
+        evidence:
+          - source: epictetus-enchiridion
+            locator: Section 1
+            summary: Opens with the division between what is and isn't in our power.
+      - type: limitation
+        statement: >-
+          It is a philosophical teaching, not a tested psychological finding.
+        epistemic_status: theoretical
+        evidence:
+          - source: epictetus-enchiridion
+            locator: Section 1
+            summary: Presented as a teaching to live by, not as evidence.
+
+  - slug: decentering
+    name: Decentering
+    type: practice
+    framework: mindfulness
+    aliases: [stepping back from thoughts, noticing thoughts, thoughts are not facts]
+    definition: >-
+      Stepping back to see thoughts and feelings as passing events in the
+      mind, rather than as facts or as who you are.
+    explanation: >-
+      Instead of being caught up in a thought like "I'm going to fail", you
+      notice "I'm having the thought that I'll fail". The thought may still be
+      there, but it has less grip.
+    mechanism: >-
+      Noticing a thought as a thought creates a little space between it and
+      your reaction, so it doesn't automatically set off the usual feelings
+      and habits. That space makes a choice possible.
+    indicators:
+      - believes every critical thought they have about themselves
+      - gets swept along by a thought before noticing it
+      - says "I know it's not true but I can't shake it"
+      - feels their thoughts define who they are
+    components: []
+    applicability:
+      - self-critical thoughts, worries, strong emotions
+    limitations:
+      - It isn't about pushing thoughts away or deciding they are all wrong.
+      - Can feel hard or strange at first, especially during strong distress.
+    claims:
+      - type: definition
+        statement: >-
+          Mindfulness includes relating to thoughts and feelings as passing
+          events in the mind rather than identifying with them.
+        epistemic_status: supported
+        evidence:
+          - source: bishop-2004
+            locator: A two-component model
+            summary: Describes a decentered stance as part of mindfulness.
+      - type: mechanism
+        statement: >-
+          Attending to experience with openness and curiosity may reduce
+          automatic, habitual reactions.
+        epistemic_status: emerging
+        evidence:
+          - source: bishop-2004
+            locator: Proposed mechanisms
+            summary: Proposes reduced elaborative processing.
+      - type: limitation
+        statement: >-
+          Mindfulness lacked a shared definition, so research on it has been
+          hard to compare.
+        epistemic_status: supported
+        evidence:
+          - source: bishop-2004
+            locator: Introduction
+            summary: Motivates the need for an operational definition.

@@ -42,7 +42,7 @@ NOTHING_RAISED = ObservedUnderstanding(
     raised_threads=[],
     raised_curiosities=0,
     asked_why=False,
-    knowledge_documents=[],
+    knowledge_entries=[],
     knowledge_in_reply=[],
     woven_in=False,
 )
@@ -112,12 +112,10 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
         - question: How did it go?
           why: Big day.
           not_before_days_ago: 1
-      knowledge_documents:
-        - title: On the breath
-          source: Owner's notes
-          tradition: Mindfulness
-          when_it_helps: When their mind races.
-          text: Breathe in for four.
+      knowledge_entries:
+        - name: On the breath
+          definition: Breathe in for four.
+          explanation: When their mind races.
     earlier:
       - person: hey
       - zeph: hi Maya
@@ -153,9 +151,7 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
     assert thread.is_open
     assert (thread.raised_days_ago, thread.reaction) == (5, "brushed_off")
     assert case.memory.curiosities[0].not_before_days_ago == 1
-    assert case.memory.knowledge_documents[0].when_it_helps == (
-        "When their mind races."
-    )
+    assert case.memory.knowledge_entries[0].explanation == "When their mind races."
     assert [(line.from_person, line.text) for line in case.earlier] == [
         (True, "hey"),
         (False, "hi Maya"),
@@ -246,7 +242,7 @@ def test_every_expectation_met_passes_each_check() -> None:
             raised_threads=["Falling-out with Mei"],
             raised_curiosities=1,
             asked_why=True,
-            knowledge_documents=["On the breath"],
+            knowledge_entries=["On the breath"],
             knowledge_in_reply=["On the breath"],
         ),
     )
@@ -260,7 +256,7 @@ def test_every_expectation_met_passes_each_check() -> None:
         CheckResult(
             "Reply Plan · knowledge",
             True,
-            "chose On the breath; passages from On the breath reached the reply",
+            "chose On the breath; On the breath reached the reply",
         ),
     ]
 
@@ -283,7 +279,7 @@ def test_each_missed_expectation_fails_its_check_and_says_what_happened() -> Non
             raised_threads=["Falling-out with Mei"],
             raised_curiosities=2,
             asked_why=True,
-            knowledge_documents=["On the breath"],
+            knowledge_entries=["On the breath"],
         ),
     )
 
@@ -431,7 +427,7 @@ def test_a_thread_left_alone_passes_and_a_missing_curiosity_fails() -> None:
         ),
         CheckResult("Reply Plan · not raised", True, "left Falling-out with Mei alone"),
         CheckResult("Reply Plan · curiosity", False, "brought up no Curiosity"),
-        CheckResult("Reply Plan · knowledge", False, "chose no document"),
+        CheckResult("Reply Plan · knowledge", False, "chose no knowledge entry"),
     ]
 
 
@@ -504,13 +500,13 @@ def test_knowledge_chosen_but_not_reaching_the_reply_fails() -> None:
     expect = UnderstandingExpectations(knowledge=True)
 
     [check] = check_steps(
-        expect, replace(NOTHING_RAISED, knowledge_documents=["On the breath"])
+        expect, replace(NOTHING_RAISED, knowledge_entries=["On the breath"])
     )
 
     assert check == CheckResult(
         "Reply Plan · knowledge",
         False,
-        "chose On the breath, but no passage reached the reply",
+        "chose On the breath, but none reached the reply",
     )
 
 
