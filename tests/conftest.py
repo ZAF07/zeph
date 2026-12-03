@@ -45,7 +45,11 @@ from tests.fakes import (
     FakeWebSearch,
     ScriptedChatModel,
 )
-from tests.full_run_lock import full_run_lock_file, wait_for_full_run_lock
+from tests.full_run_lock import (
+    full_run_lock_path,
+    is_full_suite_run,
+    take_full_run_lock,
+)
 
 WEBHOOK_SECRET = "test-webhook-secret"
 BOT_USERNAME = "zeph_test_bot"
@@ -79,35 +83,22 @@ class CompanionTestClient(TestClient):
         self.timer = timer
 
 
-def is_full_suite_run(config: pytest.Config) -> bool:
-    """Whether this is the main process of a whole-suite run.
-
-    A whole-suite run is plain `pytest` with no test paths given. Runs of a
-    few files, and pytest-xdist workers, are not.
-
-    Args:
-        config: This pytest process's config.
-
-    Returns:
-        True for the main process of a whole-suite run.
-    """
-    return (
-        not hasattr(config, "workerinput")
-        and config.args_source == pytest.Config.ArgsSource.TESTPATHS
-    )
-
-
 def pytest_configure(config: pytest.Config) -> None:
     """Make a whole-suite run wait its turn behind another worktree's.
 
     Args:
         config: This pytest process's config, which keeps the held lock.
     """
-    if not is_full_suite_run(config):
+    full_suite_run = is_full_suite_run(
+        test_paths_given=config.args_source != pytest.Config.ArgsSource.TESTPATHS,
+        worker_count=config.getoption("numprocesses", default=None),
+        is_xdist_worker=hasattr(config, "workerinput"),
+    )
+    if not full_suite_run:
         return
-    lock_file = full_run_lock_file()
-    if lock_file is not None:
-        config.stash[FULL_RUN_LOCK] = wait_for_full_run_lock(lock_file, sys.stderr)
+    lock_path = full_run_lock_path()
+    if lock_path is not None:
+        config.stash[FULL_RUN_LOCK] = take_full_run_lock(lock_path, sys.stderr)
 
 
 def pytest_unconfigure(config: pytest.Config) -> None:
@@ -120,9 +111,9 @@ def pytest_unconfigure(config: pytest.Config) -> None:
     postgres = config.stash.get(POSTGRES_CONTAINER, None)
     if postgres is not None:
         postgres.stop()
-    full_run_lock = config.stash.get(FULL_RUN_LOCK, None)
-    if full_run_lock is not None:
-        full_run_lock.close()
+    held_lock = config.stash.get(FULL_RUN_LOCK, None)
+    if held_lock is not None:
+        held_lock.close()
 
 
 @pytest.hookimpl(optionalhook=True)

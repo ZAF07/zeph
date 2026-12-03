@@ -32,7 +32,8 @@ Done, 3 Dec 2026 (branch `dev-env-04-faster-parallel-tests`):
 
 - **Seed YAML read with the C loader.** New `companion/adapters/seed_yaml.py` (`read_seed_yaml`); every seed reader in `src/` and the per-test reads in `tests/conftest.py` use it. `tests/adapters/test_seed_yaml.py` checks each of the 36 seed files reads exactly as `yaml.safe_load` does.
 - **Worker cap rejected after measuring.** With the YAML fix: one suite alone at 10 workers 290s, at 4 workers 372s; two at once at 4 workers 680s each. Capping hurts the one-agent case and still loses to taking turns.
-- **Full suites take turns.** A whole-suite run (plain `pytest`, no paths) takes an OS file lock in the repo's shared `.git/full-test-run.lock` in `pytest_configure` and lets go in `pytest_unconfigure`; the OS frees it if the run dies, so it never goes stale. Runs of named files and xdist workers never wait. Helpers in `tests/full_run_lock.py`, tests in `tests/test_full_run_lock.py`.
+- **Plan step 1 (worker cap) was not built, on purpose:** see the numbers above; taking turns beats it in both the one-agent and two-agent cases.
+- **Full suites take turns.** A whole-suite run (parallel `pytest`, no paths) takes an OS file lock in the repo's shared `.git/full-test-run.lock` in `pytest_configure` and lets go in `pytest_unconfigure`; the OS frees it if the run dies, so it never goes stale. Runs of named files, one-process runs (`-n 0`, e.g. `make contract`) and xdist workers never wait. `pytest -k x` or `--lf` with no paths still counts as a full run and waits. Helpers in `tests/full_run_lock.py`, tests in `tests/test_full_run_lock.py`.
 
 Evidence:
 
@@ -44,3 +45,5 @@ Evidence:
 - In the two-at-once run the second printed `Waiting for another full test run (another worktree) to finish...` and started when the first ended; both 3118 passed.
 - A two-file run started during a full run was not held: 39 passed, 8s wall.
 - `ruff check`, `ruff format --check`, `mypy` (src) clean. `mypy` on `tests/fakes.py` shows 4 errors that were already on main (file untouched; the gate is `src/`).
+
+Code review (Standards and Spec), 4 Dec 2026: no hard violations, no wrong behaviour. Fixed: the rule for when a run waits is now a tested pure function `is_full_suite_run` and leaves out one-process runs such as `make contract`; clearer names (`take_full_run_lock`, `full_run_lock_path`, `held_lock`, `waiting_message_output`); `read_seed_yaml` docstring names the `yaml.YAMLError` it raises. Checked against real runs with the lock held: `pytest -n 0` (no paths) did not wait (3s); parallel `pytest` (no paths) waited until the holder let go (37s of a 40s hold). Left as is: no fallback if a future image lacks libyaml (today's manylinux PyYAML wheels include it).
