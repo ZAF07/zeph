@@ -45,7 +45,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
       content: null,
       understanding_shape: null,
       check_in_shape: null,
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: null,
     },
@@ -68,7 +67,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
         past_look_ups: 2,
       },
       check_in_shape: null,
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: null,
     },
@@ -86,7 +84,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
       content: null,
       understanding_shape: null,
       check_in_shape: null,
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: {
         need: "Be heard",
@@ -102,8 +99,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
         read_said: false,
         check_in_kinds_offered: 4,
         check_in_kind: "A follow-up",
-        pattern_used: true,
-        pattern_offered: false,
         learning_aim: {
           source: "curiosity",
           status: "learning",
@@ -128,7 +123,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
       content: null,
       understanding_shape: null,
       check_in_shape: { kind: "A follow-up", brought_up: true },
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: null,
     },
@@ -146,7 +140,6 @@ const plainUsersTrace: ModelCallTraceDetails = {
       content: null,
       understanding_shape: null,
       check_in_shape: null,
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: null,
     },
@@ -192,7 +185,6 @@ const adminsTrace: ModelCallTraceDetails = {
       },
       understanding_shape: null,
       check_in_shape: null,
-      tagging_shape: null,
       curiosity_keeping_shape: null,
       reply_plan_shape: null,
     },
@@ -259,7 +251,6 @@ describe("ModelCallTraceView", () => {
     expect(factValue(replyPlan, "Threads held back")).toBe("1");
     expect(factValue(replyPlan, "Read formed")).toBe("Yes");
     expect(factValue(replyPlan, "Read said")).toBe("No");
-    expect(factValue(replyPlan, "Pattern")).toBe("Used, not offered");
     expect(factValue(replyPlan, "Check-in Kinds offered")).toBe("4");
     expect(factValue(replyPlan, "Check-in Kind chosen")).toBe("A follow-up");
     expect(factValue(replyPlan, "Learning aim")).toBe(
@@ -286,36 +277,6 @@ describe("ModelCallTraceView", () => {
     expect(within(reply).queryByText("Brought up")).not.toBeInTheDocument();
   });
 
-  it("shows how many Observations a tagging call wrote and code dropped", async () => {
-    const [firstCall] = plainUsersTrace.calls;
-    apiClient.getModelCallTrace.mockResolvedValue({
-      ...plainUsersTrace,
-      kind: "conversation_end",
-      calls: [
-        {
-          ...firstCall,
-          id: "c9",
-          step: "pattern_tagging",
-          understanding_shape: null,
-          reply_plan_shape: null,
-          check_in_shape: null,
-          tagging_shape: { tagged: 3, dropped: 2 },
-          curiosity_keeping_shape: null,
-        },
-      ],
-    });
-
-    renderWithQueries(<ModelCallTraceView traceId="t1" />);
-
-    const tagging = await screen.findByRole("article", {
-      name: "Pattern tagging",
-    });
-    const factValue = (label: string) =>
-      within(tagging).getByText(label).nextElementSibling?.textContent;
-    expect(factValue("Observations tagged")).toBe("3");
-    expect(factValue("Dropped by code")).toBe("2");
-  });
-
   it("shows a Conversation end's counts of Curiosities from aims and brush-offs", async () => {
     const [firstCall] = plainUsersTrace.calls;
     apiClient.getModelCallTrace.mockResolvedValue({
@@ -329,7 +290,6 @@ describe("ModelCallTraceView", () => {
           understanding_shape: null,
           reply_plan_shape: null,
           check_in_shape: null,
-          tagging_shape: null,
           curiosity_keeping_shape: {
             written_from_aims: 1,
             skipped_as_brushed_off: 1,

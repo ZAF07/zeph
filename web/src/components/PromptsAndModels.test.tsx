@@ -166,9 +166,9 @@ describe("PromptsAndModels", () => {
           ...coreServices.services[0]!,
           limits: [
             {
-              key: "pattern_keeping_days",
+              key: "days_to_read",
               label: "Days of evidence to include",
-              hint: "How many days behind the evidence Pattern keeping reads.",
+              hint: "How many days back the service reads.",
             },
           ],
         },
@@ -176,8 +176,8 @@ describe("PromptsAndModels", () => {
     });
     apiClient.getAdminSettings.mockResolvedValue({
       ...settings,
-      pattern_keeping_days: {
-        hint: "How many days behind the evidence Pattern keeping reads.",
+      days_to_read: {
+        hint: "How many days back the service reads.",
         value: 14,
         updated_at: "2026-11-01T00:00:00Z",
         updated_by: null,
@@ -191,9 +191,7 @@ describe("PromptsAndModels", () => {
     const days = card.getByLabelText("Days of evidence to include");
     expect(days).toHaveValue(14);
     expect(
-      card.getByText(
-        "How many days behind the evidence Pattern keeping reads.",
-      ),
+      card.getByText("How many days back the service reads."),
     ).toBeVisible();
     await user.clear(days);
     await user.type(days, "20");
@@ -203,7 +201,7 @@ describe("PromptsAndModels", () => {
       response_prompt: "Reply briefly.",
       response_model: "deepseek-flash",
       response_thinking: false,
-      pattern_keeping_days: 20,
+      days_to_read: 20,
     });
   });
 

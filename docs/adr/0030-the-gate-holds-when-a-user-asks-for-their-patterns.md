@@ -1,6 +1,6 @@
 # The gate holds when a User asks what patterns Zeph sees in them
 
-Status: accepted (the owner, 25 Nov 2026). Built: pattern pipeline issue 39.
+Status: superseded by ADR-0038 (4 Dec 2026): the Intelligence Engine replaces the Pattern pipeline, and this was removed in intelligence-engine issue 01. Was: accepted (the owner, 25 Nov 2026). Built: pattern pipeline issue 39.
 
 Two rules met head on. The **Read** is free: Zeph forms a view of what is going on in every reply and may say it. The ready gate is strict: code decides which Pattern may be claimed about who a User is (ADR 0024). In the running app, a User who asked "what patterns do you see in me?" while their Pattern was only suspected got it stated anyway, with named people, no Prediction and nothing recorded. A line in the Reply Plan prompt softened other replies but not this one.
 

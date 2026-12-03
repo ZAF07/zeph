@@ -19,11 +19,9 @@ class EvalName(StrEnum):
     UNDERSTANDING = "understanding"
     MOVE_OUTCOME = "move_outcome"
     DAY_SUMMARY = "day_summary"
-    TAGGING = "tagging"
-    WHOLE_PIPELINE = "whole_pipeline"
 
 
-EVALS_RUN_ONLY_WHEN_NAMED = frozenset({EvalName.WHOLE_PIPELINE})
+EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()
 
 
 def evals_run_by_default() -> list["EvalName"]:

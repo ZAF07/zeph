@@ -23,7 +23,7 @@ from tests.test_curiosities import (
     stored_curiosities,
 )
 from tests.test_curiosity_goals import row_for, store_prompts
-from tests.test_curiosity_pace_in_replies import NONE_OFFERED, raise_first, send
+from tests.test_curiosity_pace_in_replies import raise_first, send
 from tests.test_learning_aim import MONEY_AIM, saved_learning_aims
 from tests.test_life_threads import start_mei_thread
 from tests.test_needs_treat_curiosities import set_treatment
@@ -101,7 +101,7 @@ def test_a_curiosity_marked_learned_is_not_offered_again_and_closes_at_the_end(
     end_now(chat_model, clock, scheduler, seeded_settings)
 
     assert PRESENTATION in first
-    assert NONE_OFFERED in second
+    assert f"] {PRESENTATION}" not in second
     assert row_for(engine)["state"] == "closed"
 
 

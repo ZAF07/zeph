@@ -32,23 +32,17 @@ from companion.adapters.postgres.eval_repositories import (
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
 from companion.app import AppDependencies, create_app
-from companion.core.agenda import AgendaEntry, AgendaKeeper, AgendaReader
 from companion.core.evals.cases import EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
     Feature,
-    LifeThread,
-    PatternMoveCause,
     PhotoImage,
     TraceKind,
     UserSnapshot,
 )
 from companion.core.move_outcomes import MoveOutcomeKeeper
-from companion.core.observations import PatternTagger, PlannedObservations
-from companion.core.pattern_catalog import PatternCatalogService
-from companion.core.pattern_scoring import PatternScorer
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
@@ -643,94 +637,6 @@ class InProcessCompanion:
             self._repositories.conversations.list_messages(conversation_id),
         )
 
-    def turn_pattern_noticing_on(self) -> None:
-        """Turn Pattern noticing on for the made-up User.
-
-        An Admin switches it on for them, so the tagging step runs for them.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        if self._user_id is None:
-            raise EvalSetupError("Connect the User before turning Pattern noticing on")
-        require_status(
-            self._client.put(
-                f"/api/admin/users/{self._user_id}/features/pattern_noticing",
-                json={"switch": "on"},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Turning Pattern noticing on",
-        )
-
-    def turn_pattern_exploring_on(self) -> None:
-        """Turn Pattern noticing and exploring on for the made-up User.
-
-        An Admin switches each on for them. Pattern sharing stays off.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        self.turn_pattern_noticing_on()
-        self._switch_feature_on("pattern_exploring")
-
-    def turn_pattern_sharing_on(self) -> None:
-        """Turn Pattern noticing, exploring and sharing on for the made-up User.
-
-        An Admin switches each on for them, in the order they need each
-        other.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        self.turn_pattern_exploring_on()
-        self._switch_feature_on("pattern_sharing")
-
-    def score_patterns(self) -> None:
-        """Score the made-up User's Patterns from their Observations.
-
-        The scorer is built the way the app builds it for the quiet gap.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        snapshot = self._conversation_end_snapshot()
-        PatternScorer(self._repositories, self._pattern_catalog(), self._clock).score(
-            snapshot.user, snapshot.settings, PatternMoveCause.CONVERSATION_TAGGED
-        )
-
-    def keep_agenda(self, conversation_id: UUID) -> None:
-        """Keep the made-up User's Agenda as if a Conversation just ended.
-
-        The keeper is built the way the app builds it for the quiet gap.
-
-        Args:
-            conversation_id: The Conversation that just ended.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        AgendaKeeper(self._repositories, self._pattern_catalog(), self._clock).keep(
-            self._conversation_end_snapshot(), conversation_id
-        )
-
-    def read_agenda(self) -> list[AgendaEntry]:
-        """Read the made-up User's Agenda as the Reply Plan is given it.
-
-        Returns:
-            Their active Explorations with what each still needs to learn,
-            as for a User who isn't struggling.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        return AgendaReader(
-            self._repositories, self._pattern_catalog(), self._clock
-        ).read(self._conversation_end_snapshot(), struggling=False)
-
     def end_conversation(self) -> list[str]:
         """Let the made-up User's Conversation go quiet and run the scheduled work.
 
@@ -765,47 +671,6 @@ class InProcessCompanion:
                 "; ".join(["The Conversation-end steps didn't finish", *failures])
             )
         return failures
-
-    def tag_observations(
-        self, conversation_id: UUID, touched: Sequence[LifeThread]
-    ) -> PlannedObservations | None:
-        """Run the Conversation-end tagging step alone on a Conversation.
-
-        It is built the way the app builds it after Life Threads, with the
-        Model Call Log keeping full content, and runs in its own
-        Conversation-end trace.
-
-        Args:
-            conversation_id: The made-up User's ended Conversation.
-            touched: The Life Threads it touched, in the order shown.
-
-        Returns:
-            The Observations kept and those dropped; None when the step
-            didn't run or its answer couldn't be read.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        snapshot = self._conversation_end_snapshot()
-        tagger = PatternTagger(
-            self._repositories,
-            self._pattern_catalog(),
-            self._conversation_end_chat_model(),
-            ModelCallLog(
-                self._repositories,
-                self._clock,
-                content_for_everyone=True,
-                developer_logs=False,
-            ),
-            self._clock,
-        )
-        return tagger.tag_from(
-            snapshot,
-            conversation_id,
-            self._repositories.conversations.list_messages(conversation_id),
-            touched,
-        )
 
     def write_day_summary(self) -> None:
         """Run the Conversation-end Day Summary step alone, on the latest Conversation.
@@ -848,14 +713,6 @@ class InProcessCompanion:
             200,
             f"Turning {feature} on",
         )
-
-    def _pattern_catalog(self) -> PatternCatalogService:
-        """Build the service that reads the Eval database's Pattern Catalog.
-
-        Returns:
-            The service.
-        """
-        return PatternCatalogService(self._repositories.pattern_catalog)
 
     def _conversation_end_snapshot(self) -> UserSnapshot:
         """Read the made-up User as a Conversation-end step reads them.

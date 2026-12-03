@@ -24,7 +24,6 @@ from companion.core.curiosities import (
 from companion.core.life_threads import read_thread_keeping_answer
 from companion.core.models import ChatLine, ChatRole, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
-from companion.core.patterns import read_pattern_keeping_answer
 from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
@@ -33,7 +32,6 @@ from companion.core.platform_settings import (
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
-    PATTERN_KEEPING_PROMPT,
     PERSONA,
     PERSONA_OUTLOOK,
     PERSONAL_STICKER_KEEPING_PROMPT,
@@ -113,9 +111,6 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         shape_of(settings.get(LIFE_THREAD_KEEPING_PROMPT), settings)
         == CallShape.LIFE_THREADS
     )
-    assert shape_of(settings.get(PATTERN_KEEPING_PROMPT), settings) == (
-        CallShape.PATTERNS
-    )
     assert (
         shape_of(settings.get(CURIOSITY_KEEPING_PROMPT), settings)
         == CallShape.CURIOSITIES
@@ -170,7 +165,6 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
     assert decision.kind is not None
     assert read_processing_answer(keeping(MEMORY_PROCESSING_PROMPT)) is not None
     assert read_thread_keeping_answer(keeping(LIFE_THREAD_KEEPING_PROMPT)) == []
-    assert read_pattern_keeping_answer(keeping(PATTERN_KEEPING_PROMPT)) == []
     assert read_curiosity_keeping_answer(keeping(CURIOSITY_KEEPING_PROMPT)) == []
     assert read_move_outcome_keeping_answer(keeping(MOVE_OUTCOME_KEEPING_PROMPT)) == []
     assert read_stickers_to_keep(keeping(PERSONAL_STICKER_KEEPING_PROMPT)) == []

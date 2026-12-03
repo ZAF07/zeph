@@ -242,14 +242,8 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
         "read_said": False,
         "check_in_kinds_offered": 0,
         "check_in_kind": None,
-        "pattern_used": False,
-        "pattern_offered": False,
         "curiosities_offered": 0,
         "curiosity_asked": False,
-        "pattern_to_share_offered": False,
-        "pattern_share_planned": False,
-        "pattern_shared": None,
-        "agenda_aims": [],
         "learning_aim": None,
     }
     assert reply_plan["understanding_shape"] is None

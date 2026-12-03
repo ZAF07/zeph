@@ -15,8 +15,6 @@ from companion.core.platform_settings import (
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
-    PATTERN_KEEPING_PROMPT,
-    PATTERN_TAGGING_PROMPT,
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
     REPLY_PLAN_PROMPT,
@@ -53,8 +51,6 @@ class CallShape(StrEnum):
     CURIOSITY_ASKED_CHECK = "curiosity asked check"
     CONVERSATION_END = "conversation end"
     LIFE_THREADS = "life threads"
-    PATTERN_TAGGING = "pattern tagging"
-    PATTERNS = "patterns"
     CURIOSITIES = "curiosities"
     MOVE_OUTCOMES = "move outcomes"
     PORTRAIT = "portrait"
@@ -90,8 +86,6 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(UNDERSTANDING_PROMPT): CallShape.UNDERSTANDING,
         settings.get(MEMORY_PROCESSING_PROMPT): CallShape.CONVERSATION_END,
         settings.get(LIFE_THREAD_KEEPING_PROMPT): CallShape.LIFE_THREADS,
-        settings.get(PATTERN_TAGGING_PROMPT): CallShape.PATTERN_TAGGING,
-        settings.get(PATTERN_KEEPING_PROMPT): CallShape.PATTERNS,
         settings.get(CURIOSITY_KEEPING_PROMPT): CallShape.CURIOSITIES,
         settings.get(MOVE_OUTCOME_KEEPING_PROMPT): CallShape.MOVE_OUTCOMES,
         settings.get(PORTRAIT_PROMPT): CallShape.PORTRAIT,
@@ -163,8 +157,6 @@ def reply_plan_answer(need: str) -> str:
             "knowledge": None,
             "send_photo": False,
             "check_in": None,
-            "patterns_used": [],
-            "offer_pattern": None,
         }
     )
 
@@ -276,10 +268,6 @@ class LoadTestChatModel:
                 return conversation_end_answer()
             case CallShape.LIFE_THREADS:
                 return json.dumps({"threads": []})
-            case CallShape.PATTERN_TAGGING:
-                return json.dumps({"observations": []})
-            case CallShape.PATTERNS:
-                return json.dumps({"patterns": []})
             case CallShape.CURIOSITIES:
                 return json.dumps({"curiosities": []})
             case CallShape.MOVE_OUTCOMES:

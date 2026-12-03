@@ -505,7 +505,6 @@ def test_admin_sees_the_kind_and_can_edit_its_wording_but_not_what_it_does(
         False,
         False,
         True,
-        False,
     ]
     [wondering] = [
         kind for kind in list_kinds(client, admin) if kind["raises_curiosity"]
@@ -592,7 +591,6 @@ def test_an_existing_install_gets_the_wondering_kind_last(
         ("A hello", False, 0),
         ("A nudge", False, 3),
         (WONDERING, True, 4),
-        ("Something I've noticed", False, 5),
     ]
 
 
