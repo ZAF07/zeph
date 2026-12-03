@@ -3,7 +3,6 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-import yaml
 from sqlalchemy import Engine
 
 from companion.adapters.eval_case_seed import read_eval_case_seed, read_eval_image_seed
@@ -25,6 +24,7 @@ from companion.adapters.postgres.eval_repositories import (
     PostgresEvalImageRepository,
     PostgresJudgeSettingsRepository,
 )
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.adapters.telegram.chat_channel import TelegramChatChannel
 from companion.config import MissingSettingsError, Settings, load_settings
 from companion.core.evals.case_seed import add_seed_cases, add_seed_judge_settings
@@ -128,7 +128,7 @@ def prepare() -> None:
     )
     add_seed_judge_settings(
         PostgresJudgeSettingsRepository(engine),
-        yaml.safe_load(JUDGE_SEED_FILE.read_text()),
+        read_seed_yaml(JUDGE_SEED_FILE),
         build_clock(settings),
     )
     knowledge_service = KnowledgeService(

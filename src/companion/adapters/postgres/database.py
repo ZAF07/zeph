@@ -2,7 +2,6 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
 
-import yaml
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import Engine, exists, select
@@ -23,6 +22,7 @@ from companion.adapters.postgres.tables import (
     platform_settings,
     thought_experiments,
 )
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.models import (
     CopySeedSlot,
     CuriositySensitivity,
@@ -55,7 +55,7 @@ def seed_platform_settings(engine: Engine, seed_file: Path) -> None:
         engine: The database engine.
         seed_file: YAML file mapping setting keys to their starting values.
     """
-    seed_values = yaml.safe_load(seed_file.read_text())
+    seed_values = read_seed_yaml(seed_file)
     now = datetime.now(UTC)
     rows = [
         {"key": key, "value": value, "updated_at": now}
@@ -78,7 +78,7 @@ def read_copy_seed(seed_file: Path) -> list[CopySeedSlot]:
     Returns:
         Every slot the file defines.
     """
-    tabs = yaml.safe_load(seed_file.read_text())
+    tabs = read_seed_yaml(seed_file)
     return [
         CopySeedSlot(
             key=slot["key"],
@@ -139,7 +139,7 @@ def seed_helplines(engine: Engine, seed_file: Path) -> None:
         seed_file: YAML file with `countries` (country code to a list of
             Helplines) and one `international_fallback`.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     fallback = seed["international_fallback"]
     rows = [
         {
@@ -180,7 +180,7 @@ def seed_memory_categories(engine: Engine, seed_file: Path) -> None:
         seed_file: YAML file listing categories with `name`, `description`
             and `always_include`, in the order to show them.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     rows = [
         {
             "id": uuid4(),
@@ -211,7 +211,7 @@ def seed_check_in_kinds(engine: Engine, seed_file: Path) -> None:
             `shares_pattern`, in the
             order to show them.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     rows = [
         {
             "id": uuid4(),
@@ -243,7 +243,7 @@ def seed_needs(engine: Engine, seed_file: Path) -> None:
             `curiosities` (how Curiosities are treated while it is picked;
             only if they fit, when left out), in the order to show them.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     rows = [
         {
             "id": uuid4(),
@@ -277,7 +277,7 @@ def seed_thought_experiments(engine: Engine, seed_file: Path) -> None:
             `wording`, `pattern_types` (the two it tells apart),
             `sensitivity` and an optional `starter`, in order.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     now = datetime.now(UTC)
     rows = [
         {
@@ -318,8 +318,8 @@ def seed_moves(engine: Engine, moves_seed_file: Path, needs_seed_file: Path) -> 
         needs_seed_file: YAML file listing Needs, each with an optional
             `ruled_out_moves` list of Move names.
     """
-    moves_seed = yaml.safe_load(moves_seed_file.read_text())
-    needs_seed = yaml.safe_load(needs_seed_file.read_text())
+    moves_seed = read_seed_yaml(moves_seed_file)
+    needs_seed = read_seed_yaml(needs_seed_file)
     move_ids = {move["name"].lower(): uuid4() for move in moves_seed}
     move_rows = [
         {

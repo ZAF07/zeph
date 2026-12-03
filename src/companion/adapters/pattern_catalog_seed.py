@@ -4,6 +4,7 @@ from typing import Any
 
 import yaml
 
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.models import PatternTypeFile
 from companion.core.pattern_catalog import InvalidPatternCatalogError
 
@@ -38,7 +39,7 @@ def read_pattern_catalog_seed(seed_dir: Path) -> list[PatternTypeFile]:
     problems = []
     for path in sorted(seed_dir.glob("*.yaml")):
         try:
-            content = yaml.safe_load(path.read_text())
+            content = read_seed_yaml(path)
         except yaml.YAMLError:
             problems.append(f"{path.name}: the file is not valid YAML.")
             continue
