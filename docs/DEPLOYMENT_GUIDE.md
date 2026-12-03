@@ -29,7 +29,7 @@ Do these once, in order.
    git clone -b production --single-branch git@github.com:ZAF07/zeph.git ~/zeph
    ```
 
-5. **Production `.env`.** In `~/zeph`, run `cp .env.example .env` and fill it in. Different from local:
+5. **Production `.env`.** In `~/zeph`, run `cp .env.example .env` and fill it in. Leave `LOAD_KNOWLEDGE_SEED=false`: the dev knowledge seed never goes to production. Different from local:
 
    ```
    COMPOSE_PROFILES=prod

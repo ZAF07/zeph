@@ -57,7 +57,6 @@ export const adminMenuItems: AdminMenuItem[] = [
   { label: "Prompts & models", href: "/admin/prompts" },
   { label: "Safety", href: "/admin/safety" },
   { label: "Safeguard Events", href: "/admin/safeguard-events" },
-  { label: "Knowledge", href: "/admin/knowledge" },
   { label: "Memory Categories", href: "/admin/memory-categories" },
   { label: "Needs", href: "/admin/needs" },
   { label: "Moves", href: "/admin/moves" },
@@ -87,7 +86,7 @@ export function isUserItemCurrent(href: string, pathname: string): boolean {
 
 /**
  * Says whether an admin menu item is the page being viewed. An item stays
- * marked on the pages under it, like a Knowledge document's page, except
+ * marked on the pages under it, like the Evals Judge page, except
  * Overview, which every admin page sits under.
  *
  * @param href - The item's address.

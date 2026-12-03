@@ -43,7 +43,7 @@ Admin) sets `role = 'admin'`. It saves the browser profile and the user id in
 ## 3. Drive pages
 
 ```bash
-.claude/skills/run-dashboard/scripts/drive.sh /admin/knowledge shot.png
+.claude/skills/run-dashboard/scripts/drive.sh /admin/settings shot.png
 .claude/skills/run-dashboard/scripts/drive.sh /admin/persona shot.png 390
 ```
 
@@ -56,7 +56,7 @@ from `$TMPDIR/zeph-run-playwright` so it finds Playwright.
 
 Tips:
 - Accept `confirm()` dialogs with `page.on("dialog", (d) => d.accept())`.
-- The Knowledge text editor is CodeMirror: target `.cm-content`. CodeMirror
+- CodeMirror editors (e.g. Prompts & models): target `.cm-content`. CodeMirror
   only draws the lines on screen, so compare text by content, not length.
 - Use plain screenshots, not `fullPage`, to check layout at 390px:
   full-page capture resizes the window and can misalign CodeMirror's gutter.
@@ -81,7 +81,7 @@ Tips:
 ```
 
 Deletes the Clerk user, its `users` row and the saved profile. Also undo any
-data the run changed (e.g. edited Knowledge documents).
+data the run changed (e.g. edited Platform Settings).
 
 In a worktree, when your work is done, also run `make worktree-teardown`. It
 stops the worktree's stack and deletes its containers, images, network and

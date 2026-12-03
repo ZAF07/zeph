@@ -20,7 +20,7 @@ from tests.fakes import (
     reply_plan_answer,
     without_times,
 )
-from tests.knowledge_helpers import upload_document
+from tests.knowledge_base_helpers import BREATH_DEFINITION, publish_breath_entry
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
     TELEGRAM_CHAT_ID,
@@ -34,7 +34,6 @@ from tests.telegram_helpers import (
     telegram_text_update,
 )
 from tests.test_check_in_sending import send_answer, set_up_user_with_check_ins
-from tests.test_knowledge import BREATH_PASSAGES
 from tests.test_memory_retrieval import remember_some_things
 from tests.test_post_conversation import memory_contents, quiet_gap
 from tests.test_settings_via_chat import SETTINGS_TOOLS
@@ -610,88 +609,72 @@ def test_with_stickers_off_admins_still_add_stickers_in_chat(
     assert sticker["emoji"] == "🌊"
 
 
-def choose_breath_passage(chat_model: ScriptedChatModel) -> None:
-    """Have the next Reply Plan choose the breath document."""
-    chat_model.script_reply_plan(
-        reply_plan_answer(
-            knowledge_documents=[1],
-            knowledge_search="notice the breath entering",
-        )
-    )
+def choose_breath_entry(chat_model: ScriptedChatModel) -> None:
+    """Have the next Reply Plan choose the first knowledge entry listed."""
+    chat_model.script_reply_plan(reply_plan_answer(knowledge=[1]))
 
 
-def upload_breath_passage(client: TestClient, admin: dict[str, str]) -> None:
-    """Upload one Knowledge document about the breath."""
-    response = upload_document(
-        client,
-        admin,
-        "breath.md",
-        BREATH_PASSAGES[0].encode(),
-        title="On the breath",
-        source="Owner’s summary",
-        tradition="Mindfulness",
-    )
-    assert response.status_code == 201, response.text
-
-
-def test_with_knowledge_off_no_passages_go_into_the_reply(
+def test_with_knowledge_off_no_knowledge_goes_into_the_reply(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
     embedder: FakeEmbedder,
+    engine: Engine,
     seeded_settings: dict[str, Any],
 ) -> None:
     admin = owner_headers(client, auth_verifier)
-    upload_breath_passage(client, admin)
+    publish_breath_entry(engine, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
     intro = seeded_settings["reply_knowledge_intro"]
     note = unavailable_note(seeded_settings, "Knowledge")
 
-    choose_breath_passage(chat_model)
+    choose_breath_entry(chat_model)
     on = reply_call(client, chat_model, "the breath helps me")
     switch_for_everyone(client, admin, "knowledge", on=False)
     searches_before = len(embedder.queries)
-    choose_breath_passage(chat_model)
+    choose_breath_entry(chat_model)
     off = reply_call(client, chat_model, "the breath helps me")
     knowledge_searches_while_off = embedder.queries[searches_before:].count(
         "the breath helps me"
     )
     switch_for_everyone(client, admin, "knowledge", on=True)
-    choose_breath_passage(chat_model)
+    choose_breath_entry(chat_model)
     back_on = reply_call(client, chat_model, "the breath helps me")
 
-    assert BREATH_PASSAGES[0] in on.instructions
+    assert BREATH_DEFINITION in on.instructions
     assert note not in on.instructions
-    assert BREATH_PASSAGES[0] not in off.instructions
+    assert BREATH_DEFINITION not in off.instructions
     assert intro not in off.instructions
     assert knowledge_searches_while_off == 0
     assert note in off.instructions
-    assert BREATH_PASSAGES[0] in back_on.instructions
+    assert BREATH_DEFINITION in back_on.instructions
     assert note not in back_on.instructions
 
 
-def test_with_knowledge_off_for_one_user_others_still_get_passages(
+def test_with_knowledge_off_for_one_user_others_still_get_knowledge(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
 ) -> None:
     admin = connect_owner_telegram(client, auth_verifier, chat_channel)
-    upload_breath_passage(client, admin)
+    publish_breath_entry(engine, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
     user_id = maya_id(client, auth_verifier)
 
     status = switch_for_user(client, admin, user_id, "knowledge", "off")
-    choose_breath_passage(chat_model)
+    choose_breath_entry(chat_model)
     maya_call = reply_call(client, chat_model, "the breath helps me")
-    choose_breath_passage(chat_model)
+    choose_breath_entry(chat_model)
     owner_call = owner_reply_call(client, chat_model, "the breath helps me")
 
     assert status["works"] is False
     assert status["reason"] == "off_for_user"
-    assert BREATH_PASSAGES[0] not in maya_call.instructions
-    assert BREATH_PASSAGES[0] in owner_call.instructions
+    assert BREATH_DEFINITION not in maya_call.instructions
+    assert BREATH_DEFINITION in owner_call.instructions
 
 
 def test_user_memory_and_check_ins_say_when_the_user_turned_them_off(

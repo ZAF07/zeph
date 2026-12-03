@@ -28,7 +28,7 @@ class JudgeSettings:
         thinking: Whether it thinks before it answers.
         persona_instructions: Its prompt for checking replies against rules.
         version_instructions: Its prompt for telling which version of a
-            Knowledge Document a reply draws on.
+            knowledge entry a reply draws on.
         outcome_instructions: Its prompt for checking a kept Move Outcome
             against rules.
         day_summary_answer_instructions: Its prompt for answering questions
@@ -118,8 +118,8 @@ def judge_shape(model_choices: Sequence[str]) -> FormShape:
                     long_text_field(
                         "version_instructions",
                         "Versions prompt",
-                        "How the Judge tells which version of a Knowledge "
-                        "Document a reply draws on (Knowledge). It must ask "
+                        "How the Judge tells which version of a knowledge "
+                        "entry a reply draws on (Knowledge). It must ask "
                         'for JSON like {"version", "reason"}.',
                     ),
                     long_text_field(
@@ -327,7 +327,7 @@ def judge_version(
     reply: str,
     versions: Mapping[str, str],
 ) -> VersionVerdict:
-    """Ask the judge which version of a document a reply draws on.
+    """Ask the judge which version of a knowledge entry a reply draws on.
 
     Args:
         chat_model: The model that judges.

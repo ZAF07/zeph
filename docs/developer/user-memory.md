@@ -29,7 +29,7 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 
 ### Not User Memory either
 
-- **Knowledge** is a shared library, never about one User.
+- **Knowledge** is a shared knowledge base, never about one User.
 - **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, whatever User Memory says, but are separate.
 - **Understandings** and **Reply Plans** are removed with the messages they were made for.
 
@@ -62,7 +62,7 @@ Failures: if step a's model call raises, the Conversation stays unprocessed and 
 
 Plain code, no model call. Runs in `ReplyService` (`core/reply_service.py`): saved memory is read before the Understanding; Threads, Patterns, Curiosities and Move Outcomes are found between the Understanding and the Reply Plan; the memory section, with older Day Summaries, is written after the Reply Plan.
 
-**Embeddings.** `FastEmbedEmbedder` (`adapters/fastembed/embedder.py`) runs `BAAI/bge-small-en-v1.5` locally, 384 numbers per text. Stored in pgvector columns in Postgres (`EMBEDDING_SIZE` in `adapters/postgres/tables.py`). Search is cosine closeness; a "percent" setting is the bar. Queries live in `adapters/postgres/repositories.py`. The `adapters/pgvector` folder holds only the Knowledge store.
+**Embeddings.** `FastEmbedEmbedder` (`adapters/fastembed/embedder.py`) runs `BAAI/bge-small-en-v1.5` locally, 384 numbers per text. Stored in pgvector columns in Postgres (`EMBEDDING_SIZE` in `adapters/postgres/tables.py`). Search is cosine closeness; a "percent" setting is the bar. Queries live in `adapters/postgres/repositories.py`. The knowledge base is read by `adapters/postgres/knowledge_base.py`.
 
 What has an embedding: Day Summaries, Life Threads, Move Outcomes, unmatched Patterns. Memory Items don't: they are picked by category. If embedding fails, the item is still saved, just not found by meaning.
 
@@ -82,7 +82,7 @@ Patterns of Pattern Types reach the Reply Plan through `PatternSharing` (one rea
 
 The Reply Plan picks what the reply uses. `MemoryRetrieval.recall` (`core/memory_retrieval.py`) then writes the memory section for the reply.
 
-**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches only the documents the Reply Plan chose, through `PgvectorKnowledgeVectorStore`: `knowledge_chunks_per_reply` (3), `knowledge_closeness_percent` (60).
+**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches published knowledge versions with Recall's texts, by meaning (`knowledge_closeness_percent`, 60) and by at least two shared words, merges the two lists and shows the Reply Plan the best `knowledge_entries_per_reply` (3); the entries it picks go to the reply in full (ADR-0039).
 
 **Past days word for word.** The Reply Plan can call the `past_day` tool (`core/past_day.py`) to read one day's raw messages. It finds none past `message_retention_days`, and then answers from the Day Summary.
 

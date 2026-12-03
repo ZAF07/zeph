@@ -391,7 +391,6 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Move Outcome keeping",
         "User Portrait",
         "Personal Sticker keeping",
-        "Knowledge “when it helps”",
         "Check-ins",
     ]
     service = response["services"][3]

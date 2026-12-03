@@ -41,7 +41,6 @@ from companion.core.features import FeatureService
 from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
-from companion.core.knowledge import KnowledgeService
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
 from companion.core.me import MeService
@@ -65,9 +64,7 @@ from companion.core.ports import (
     ChatChannel,
     ChatModel,
     Clock,
-    DocumentTextExtractor,
     Embedder,
-    KnowledgeVectorStore,
     PhotoViewer,
     Repositories,
     Scheduler,
@@ -114,9 +111,7 @@ class AppDependencies:
         photo_viewer: Looks at the photos Users send.
         auth_verifier: Checks Dashboard bearer tokens.
         auth_accounts: Deletes accounts at the auth provider.
-        text_extractor: Reads the text out of uploaded Knowledge files.
         embedder: Turns text into embeddings.
-        knowledge_vector_store: Stores and searches Knowledge embeddings.
         web_search: Searches the web and reads pages for replies.
         clock: Tells the current time.
         scheduler: Runs the scheduled work while the app is up.
@@ -147,9 +142,7 @@ class AppDependencies:
     photo_viewer: PhotoViewer
     auth_verifier: AuthVerifier
     auth_accounts: AuthAccounts
-    text_extractor: DocumentTextExtractor
     embedder: Embedder
-    knowledge_vector_store: KnowledgeVectorStore
     web_search: WebSearch
     clock: Clock
     scheduler: Scheduler
@@ -297,7 +290,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         knowledge_retrieval=KnowledgeRetrieval(
             repositories=dependencies.repositories,
             embedder=dependencies.embedder,
-            vector_store=dependencies.knowledge_vector_store,
         ),
         response_composer=ResponseComposer(
             repositories=dependencies.repositories,
@@ -473,14 +465,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             safeguard=safeguard,
             memory_category_service=MemoryCategoryService(
                 dependencies.repositories, dependencies.clock
-            ),
-            knowledge_service=KnowledgeService(
-                repositories=dependencies.repositories,
-                text_extractor=dependencies.text_extractor,
-                embedder=dependencies.embedder,
-                vector_store=dependencies.knowledge_vector_store,
-                chat_model=dependencies.chat_model,
-                clock=dependencies.clock,
             ),
             sticker_library=sticker_library,
             personal_sticker_service=personal_sticker_service,

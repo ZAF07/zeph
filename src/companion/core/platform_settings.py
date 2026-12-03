@@ -318,13 +318,8 @@ CURIOSITY_WAIT_AGAIN_DIRECT = Setting("curiosity_wait_again_days_direct", read_d
 PORTRAIT_MODEL = Setting("portrait_model", read_text)
 PORTRAIT_THINKING = Setting("portrait_thinking", read_on_off)
 PORTRAIT_PROMPT = Setting("portrait_prompt", read_text)
-KNOWLEDGE_CHUNKS_PER_REPLY = Setting("knowledge_chunks_per_reply", read_whole_number)
+KNOWLEDGE_ENTRIES_PER_REPLY = Setting("knowledge_entries_per_reply", read_whole_number)
 KNOWLEDGE_CLOSENESS_PERCENT = Setting("knowledge_closeness_percent", read_whole_number)
-KNOWLEDGE_WHEN_IT_HELPS_MODEL = Setting("knowledge_when_it_helps_model", read_text)
-KNOWLEDGE_WHEN_IT_HELPS_THINKING = Setting(
-    "knowledge_when_it_helps_thinking", read_on_off
-)
-KNOWLEDGE_WHEN_IT_HELPS_PROMPT = Setting("knowledge_when_it_helps_prompt", read_text)
 REPLY_KNOWLEDGE_INTRO = Setting("reply_knowledge_intro", read_text)
 DAILY_MESSAGE_LIMIT = Setting("daily_message_limit", read_whole_number)
 DAILY_LIMIT_REPLY = Setting("daily_limit_reply", read_text)
@@ -704,7 +699,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         "Knowledge intro",
         SettingKind.TEXT,
         max_length=2_000,
-        hint="Put before the Knowledge passages given to each reply.",
+        hint="Put before the knowledge entries given to each reply.",
     ),
     EditableSetting(
         REPLY_FEATURES_UNAVAILABLE_NOTE.key,
@@ -1021,28 +1016,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         PERSONAL_STICKER_KEEPING_THINKING.key,
         "Personal Sticker keeping thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_PROMPT.key,
-        "Knowledge “when it helps” prompt",
-        SettingKind.TEXT,
-        hint=(
-            "Tells the drafting step how to write a Knowledge document’s “when it "
-            "helps”, which the Reply Plan reads to pick documents. Runs when a "
-            "document is made ready without one."
-        ),
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_MODEL.key,
-        "Knowledge “when it helps” model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_THINKING.key,
-        "Knowledge “when it helps” thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -1391,9 +1364,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=100,
         hint=(
-            "How close in meaning a passage must be, inside the Knowledge documents "
-            "the Reply Plan chose, for the Reply to get it. Fitting passages score "
-            "about 65–75; unrelated ones about 50."
+            "How close in meaning a knowledge entry must be to the User’s message "
+            "for the Reply Plan to be shown it; ones sharing two words with it are "
+            "shown too. Fitting entries score about 65–80, unrelated ones about 50."
+        ),
+    ),
+    EditableSetting(
+        KNOWLEDGE_ENTRIES_PER_REPLY.key,
+        "Knowledge entries per reply",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=10,
+        hint=(
+            "The most knowledge entries, best match first, the Reply Plan is "
+            "shown to choose from for each reply; 0 means none."
         ),
     ),
     EditableSetting(
@@ -1763,19 +1747,6 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=PERSONAL_STICKER_KEEPING_PROMPT.key,
         model_key=PERSONAL_STICKER_KEEPING_MODEL.key,
         thinking_key=PERSONAL_STICKER_KEEPING_THINKING.key,
-    ),
-    CoreService(
-        name="Knowledge “when it helps”",
-        runs_when="When a Knowledge document is made ready without one",
-        description=(
-            "Drafts a Knowledge document’s “when it helps” description from "
-            "its details and text. The Reply Plan reads these to decide "
-            "whether any document fits. Admins can rewrite it on the "
-            "document’s page."
-        ),
-        prompt_key=KNOWLEDGE_WHEN_IT_HELPS_PROMPT.key,
-        model_key=KNOWLEDGE_WHEN_IT_HELPS_MODEL.key,
-        thinking_key=KNOWLEDGE_WHEN_IT_HELPS_THINKING.key,
     ),
     CoreService(
         name="Check-ins",

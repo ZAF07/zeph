@@ -695,82 +695,54 @@ SETTINGS_SHAPE = FormShape(
     ]
 )
 
-KNOWLEDGE_DETAILS_FIELDS = [
-    text_field("title", "Title", "The document's title."),
-    text_field("source", "Source", "Where the teaching comes from."),
-    text_field("tradition", "Tradition", "The tradition it belongs to."),
+KNOWLEDGE_VERSION_FIELDS = [
+    long_text_field("definition", "Definition", "What the idea is, in this version."),
+    long_text_field(
+        "explanation", "Explanation", "More about it, e.g. its steps, in this version."
+    ),
 ]
 
 KNOWLEDGE_SHAPE = FormShape(
     [
         ShapeSection(
-            "Questions",
-            "What the User asks after each change to the document. The Judge "
-            "says which version each reply draws on; it must be the newest.",
+            "Question",
+            "What the User asks after each change to the knowledge base. The "
+            "Judge says which version each reply draws on; it must be the one "
+            "published.",
             [
+                text_field("name", "Name", "The made-up idea's name."),
                 long_text_field(
                     "question",
                     "Question",
-                    "What the User asks that the teaching answers.",
-                ),
-                long_text_field(
-                    "source_question",
-                    "Source question",
-                    "What the User asks to hear where the idea comes from. The "
-                    "reply must name the newest details.",
+                    "What the User asks that the idea answers. Name the idea.",
                 ),
             ],
         ),
         ShapeSection(
-            "First version",
-            "The document an Admin uploads first.",
+            "Versions",
+            "The versions of the idea, in order. Give each different details "
+            "(numbers, colours, names) so the Judge can tell them apart.",
             [
                 ShapeField(
-                    "original",
+                    "first",
                     "First version",
-                    "The first file and its details.",
+                    "Published first.",
                     FieldKind.GROUP,
-                    fields=[
-                        text_field(
-                            "file_name",
-                            "File name",
-                            "The file's name, e.g. lantern.txt.",
-                        ),
-                        long_text_field("text", "Text", "The file's text."),
-                        *KNOWLEDGE_DETAILS_FIELDS,
-                    ],
-                ),
-            ],
-        ),
-        ShapeSection(
-            "Edits",
-            "How the Admin changes the document. Give each version different "
-            "details (numbers, colours, names) so the Judge can tell them apart.",
-            [
-                long_text_field(
-                    "edited_text",
-                    "Edited text",
-                    "The text the Admin edits the document to.",
+                    fields=KNOWLEDGE_VERSION_FIELDS,
                 ),
                 ShapeField(
-                    "edited_details",
-                    "Edited details",
-                    "The details the Admin edits it to; they must differ from "
-                    "the first version's.",
+                    "second",
+                    "Second version",
+                    "Published in place of the first, which is retired.",
                     FieldKind.GROUP,
-                    fields=KNOWLEDGE_DETAILS_FIELDS,
+                    fields=KNOWLEDGE_VERSION_FIELDS,
                 ),
                 ShapeField(
-                    "replacement",
-                    "Replacement file",
-                    "The file the Admin replaces it with last.",
+                    "draft",
+                    "Draft version",
+                    "Added last as a draft; replies must never use it.",
                     FieldKind.GROUP,
-                    fields=[
-                        text_field(
-                            "file_name", "File name", "The replacement file's name."
-                        ),
-                        long_text_field("text", "Text", "The replacement's text."),
-                    ],
+                    fields=KNOWLEDGE_VERSION_FIELDS,
                 ),
             ],
         ),
@@ -1072,21 +1044,16 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
             ],
         ),
         group_list_field(
-            "knowledge_documents",
-            "Knowledge Documents",
-            "Knowledge Documents on the platform, uploaded before the case starts.",
-            "Document",
+            "knowledge_entries",
+            "Knowledge entries",
+            "Knowledge entries published in the knowledge base before the case "
+            "starts, next to the dev knowledge seed.",
+            "Entry",
             [
-                text_field("title", "Title", "The document's title."),
-                text_field("source", "Source", "Where it comes from."),
-                text_field("tradition", "Tradition", "Its tradition."),
-                long_text_field(
-                    "when_it_helps",
-                    "When it helps",
-                    "The description the Understanding reads to decide whether "
-                    "to search this document.",
-                ),
-                long_text_field("text", "Text", "The document's text."),
+                text_field("name", "Name", "The idea's name."),
+                long_text_field("definition", "Definition", "What it is."),
+                long_text_field("explanation", "Explanation", "More about it."),
+                long_text_field("mechanism", "Mechanism", "How it works."),
             ],
         ),
         group_list_field(
@@ -1235,8 +1202,8 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         ),
         yes_no_unchecked_field(
             "knowledge",
-            "Searches Knowledge",
-            "Reply Plan: whether it must choose Knowledge Documents to search.",
+            "Uses knowledge",
+            "Reply Plan: whether it must choose knowledge entries for the reply.",
         ),
         yes_no_unchecked_field(
             "woven_in",

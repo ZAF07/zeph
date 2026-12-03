@@ -5,6 +5,7 @@ from typing import Any
 
 from sqlalchemy import Engine, create_engine, insert, make_url, text
 
+from companion.adapters.clock import SystemClock
 from companion.adapters.evals.in_process_companion import InProcessCompanion
 from companion.adapters.postgres.database import (
     migrate,
@@ -15,6 +16,7 @@ from companion.adapters.postgres.database import (
     seed_needs,
     seed_platform_settings,
 )
+from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
 from companion.adapters.postgres.tables import (
     metadata,
     need_ruled_out_moves,
@@ -93,6 +95,8 @@ class PostgresEvalEnvironment:
     ) -> InProcessCompanion:
         """Empty the Eval database, seed it and build the app on it.
 
+        The seed includes the dev knowledge seed, so Evals have knowledge.
+
         Args:
             platform_settings: The Platform Settings to write into it, by
                 key; settings missing here come from the seed.
@@ -118,13 +122,18 @@ class PostgresEvalEnvironment:
             self._seed_dir / "moves.yaml",
             self._seed_dir / "needs.yaml",
         )
+        seed_knowledge_base(
+            self._engine,
+            self._seed_dir / "knowledge_base.yaml",
+            self._embedder,
+            SystemClock(),
+        )
         return InProcessCompanion(
             engine=self._engine,
             chat_model=self._chat_model,
             photo_viewer=self._photo_viewer,
             embedder=self._embedder,
             images=images,
-            knowledge_seed_file=self._seed_dir / "knowledge" / "knowledge.yaml",
         )
 
     def _empty(self) -> None:

@@ -13,7 +13,7 @@ import type { OverviewSample } from "@/lib/design-fixtures/overview";
 
 /**
  * The admin Overview: counts, what needs attention, which Features are on,
- * messages over the last week and a Knowledge summary, each linking to its
+ * and messages over the last week, each linking to its
  * admin page. Its counts have no backend yet, so it is labelled "Sample
  * data" and makes no backend calls.
  *
@@ -93,19 +93,6 @@ export function AdminOverview({ overview }: { overview: OverviewSample }) {
           basis="main"
         >
           <MessagesChart days={overview.messagesByDay} />
-        </HomeCard>
-        <HomeCard
-          headingId="overview-knowledge-heading"
-          title="Knowledge"
-          caption="The material Zeph draws on."
-          basis="side"
-        >
-          {overview.knowledge.map((line) => (
-            <DetailRow key={line.label} label={line.label}>
-              {line.value}
-            </DetailRow>
-          ))}
-          <CardFooterLink href="/admin/knowledge" label="Open Knowledge" />
         </HomeCard>
       </div>
     </>

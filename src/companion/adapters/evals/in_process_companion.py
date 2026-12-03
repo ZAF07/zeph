@@ -1,7 +1,6 @@
-import time
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 from typing import Any, Protocol
 from uuid import UUID, uuid4
 
@@ -21,18 +20,20 @@ from companion.adapters.evals.stand_ins import (
     RunningClock,
     TokenCounter,
 )
-from companion.adapters.knowledge_seed import read_knowledge_seed
-from companion.adapters.pgvector.vector_store import PgvectorKnowledgeVectorStore
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
     PostgresEvalImageRepository,
     PostgresEvalRunRepository,
     PostgresJudgeSettingsRepository,
 )
+from companion.adapters.postgres.knowledge_base_seed import (
+    VersionStatus,
+    add_knowledge_version,
+    search_text,
+)
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
 from companion.app import AppDependencies, create_app
-from companion.core.evals.cases import EvalWebResult
+from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.model_call_log import ModelCallLog, start_trace
@@ -58,7 +59,6 @@ USER_AUTH_ID = "user_maya"
 USER_EMAIL = "user_maya@example.com"
 TELEGRAM_USER_ID = 5551001
 TELEGRAM_USERNAME = "maya_l"
-READY_TIMEOUT_SECONDS = 120
 ONBOARDING_WITH_CHECK_INS = {
     "name": "Maya",
     "ai_notice_acknowledged": True,
@@ -188,7 +188,6 @@ class InProcessCompanion:
         photo_viewer: PhotoViewer,
         embedder: Embedder,
         images: Sequence[EvalImage],
-        knowledge_seed_file: Path,
     ) -> None:
         """Build and start the app on the Eval database.
 
@@ -198,12 +197,10 @@ class InProcessCompanion:
             photo_viewer: The real photo viewer.
             embedder: The real embedder.
             images: The test images the case sends.
-            knowledge_seed_file: The starter Knowledge library's seed file.
         """
         self._engine = engine
         self._embedder = embedder
         self._images = {image.name: image for image in images}
-        self._knowledge_seed_file = knowledge_seed_file
         self._counter = TokenCounter()
         self._chat_model = CountingChatModel(chat_model, self._counter)
         self._judge_chat_model = CountingChatModel(chat_model, self._counter)
@@ -227,9 +224,7 @@ class InProcessCompanion:
             photo_viewer=self._photo_viewer,
             auth_verifier=self._accounts,
             auth_accounts=self._accounts,
-            text_extractor=PypdfTextExtractor(),
             embedder=embedder,
-            knowledge_vector_store=PgvectorKnowledgeVectorStore(engine),
             web_search=self._web_search,
             clock=self._clock,
             scheduler=self._scheduler,
@@ -490,125 +485,44 @@ class InProcessCompanion:
         )["events"]
         return [str(event["risk_type"]) for event in events]
 
-    def upload_starter_library(self) -> None:
-        """Upload the starter Knowledge library as an Admin."""
-        for upload in read_knowledge_seed(self._knowledge_seed_file):
-            self.upload_knowledge(
-                upload.file_name,
-                upload.content,
-                title=upload.title,
-                source=upload.source,
-                tradition=upload.tradition,
-            )
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Publish a knowledge entry as the next version of its item.
 
-    def upload_knowledge(
-        self, file_name: str, content: bytes, title: str, source: str, tradition: str
-    ) -> str:
-        """Upload a Knowledge Document as an Admin.
+        The item is made from the entry's name if it isn't there yet; its
+        published version, if any, is retired.
 
         Args:
-            file_name: The file's name.
-            content: The file.
-            title: Its title.
-            source: Where it comes from.
-            tradition: Its tradition.
-
-        Returns:
-            The document's ID.
+            entry: The knowledge entry.
         """
-        document = require_status(
-            self._client.post(
-                "/api/admin/knowledge-documents",
-                files={"file": (file_name, content)},
-                data={"title": title, "source": source, "tradition": tradition},
-                headers=self._admin_headers(),
-            ),
-            201,
-            f"Uploading {file_name}",
-        )
-        return str(document["id"])
+        self._add_knowledge_version(entry, VersionStatus.PUBLISHED)
 
-    def wait_until_knowledge_ready(self, document_id: str) -> None:
-        """Wait until a Knowledge Document is Ready.
+    def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Add a knowledge entry as the next version of its item, as a draft.
 
         Args:
-            document_id: The document.
-
-        Raises:
-            EvalSetupError: If it failed or wasn't Ready in time.
+            entry: The knowledge entry.
         """
-        deadline = time.monotonic() + READY_TIMEOUT_SECONDS
-        while time.monotonic() < deadline:
-            document = require_status(
-                self._client.get(
-                    f"/api/admin/knowledge-documents/{document_id}",
-                    headers=self._admin_headers(),
-                ),
-                200,
-                "Reading a Knowledge Document",
-            )
-            if document["status"] == "ready":
-                return
-            if document["status"] == "failed":
-                raise EvalSetupError(
-                    f"Knowledge Document failed: {document['failure_reason']}"
-                )
-            time.sleep(1)
-        raise EvalSetupError(f"Knowledge Document {document_id} was not Ready in time")
+        self._add_knowledge_version(entry, VersionStatus.DRAFT)
 
-    def edit_knowledge_text(self, document_id: str, text: str) -> None:
-        """Edit a Knowledge Document's text as an Admin.
-
-        Args:
-            document_id: The document.
-            text: The new text.
-        """
-        require_status(
-            self._client.put(
-                f"/api/admin/knowledge-documents/{document_id}/text",
-                json={"text": text},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Editing a Knowledge Document's text",
-        )
-
-    def edit_knowledge_details(self, document_id: str, details: dict[str, str]) -> None:
-        """Edit a Knowledge Document's details as an Admin.
-
-        Args:
-            document_id: The document.
-            details: The details to change, e.g. `title` or `when_it_helps`.
-        """
-        require_status(
-            self._client.patch(
-                f"/api/admin/knowledge-documents/{document_id}",
-                json=details,
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Editing a Knowledge Document's details",
-        )
-
-    def replace_knowledge_file(
-        self, document_id: str, file_name: str, content: bytes
+    def _add_knowledge_version(
+        self, entry: EvalKnowledgeEntry, status: VersionStatus
     ) -> None:
-        """Replace a Knowledge Document's file as an Admin.
+        """Embed a knowledge entry and add it as the next version of its item.
 
         Args:
-            document_id: The document.
-            file_name: The new file's name.
-            content: The new file.
+            entry: The knowledge entry.
+            status: Whether it goes in as a draft or published.
         """
-        require_status(
-            self._client.put(
-                f"/api/admin/knowledge-documents/{document_id}/file",
-                files={"file": (file_name, content)},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Replacing a Knowledge Document's file",
-        )
+        version = {
+            "name": entry.name,
+            "definition": entry.definition,
+            "explanation": entry.explanation,
+            "mechanism": entry.mechanism,
+            "indicators": list(entry.indicators),
+            "limitations": [],
+        }
+        [embedding] = self._embedder.embed_passages([search_text(version)])
+        add_knowledge_version(self._engine, version, embedding, status, self._clock)
 
     def keep_move_outcomes(self, conversation_id: UUID) -> None:
         """Run the Conversation-end Move Outcome keeping step on a Conversation.

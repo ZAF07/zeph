@@ -19,7 +19,7 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
     knowledge: {
       label: "Knowledge",
       checks:
-        "After each change to a Knowledge Document, replies use the newest version.",
+        "After a new version of a knowledge entry is published, replies use it; a draft version is never used.",
     },
     settings: {
       label: "Settings",

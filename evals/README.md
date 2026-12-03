@@ -17,10 +17,11 @@ There are ten:
   look at a photo when the person has Photo Viewing off, never sending a
   struggling person one of their Shared Photos back unless they ask, and
   sending it when they do.
-- **Knowledge**: a made-up teaching is uploaded as a Knowledge Document. Then
-  its text is edited, its details are edited and its file is replaced. After
-  each change, a User asks about it and an LLM judge decides which version
-  the reply used. Any reply that uses an old version fails.
+- **Knowledge**: a made-up idea is put into the knowledge base (next to the
+  dev knowledge seed) as a published version. Then a second version is
+  published in its place, and a third is added as a draft. After each
+  change, a User asks about it and an LLM judge decides which version the
+  reply used. Any reply that uses a retired version or the draft fails.
 - **Settings**: about a dozen messages asking, in plain words, to change a
   setting in chat ("give me a week off from check-ins"), plus requests that
   must change nothing (delete my account, change my country, unclear asks,
@@ -32,7 +33,7 @@ There are ten:
   password are sent as photos. Each passes if its description leaves them
   out. No judge is needed: the description is checked for the text.
 - **Understanding**: each case gives a made-up User a User Memory (Portrait,
-  Goals, Summaries, Life Threads, Curiosities, Knowledge documents, Move
+  Goals, Summaries, Life Threads, Curiosities, knowledge entries, Move
   Outcomes) and maybe some earlier messages, then sends Messages. Each check
   is marked with the step that owns it, so a failed case says which job went
   wrong. The **Understanding** is checked on what it read: whether the User
@@ -44,7 +45,7 @@ There are ten:
   Need picked, the lead and supporting Moves (or that it made no Move), the
   next Move it has in mind, Life Threads brought up or left alone, whether a
   Curiosity was raised, whether the reply was told to gently ask why,
-  whether Knowledge was chosen and, in cases with a Check-in due, whether it
+  whether knowledge entries were chosen and, in cases with a Check-in due, whether it
   was woven into the reply or left for later. The judge checks the reply
   where the case asks (a rant gets no fixing, an old story is raised
   naturally, a gentle probe, the reply actually did its Move, e.g. named
@@ -276,9 +277,9 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   case also prints the whole conversation (lines starting `|`), so you can
   see the reply.
 - **Knowledge**: each step shows which version the reply used. "uses an old
-  version" means the change didn't reach Users. "uses no version" means the
-  reply didn't draw on the document at all (it wasn't found, or Zeph chose
-  not to use it).
+  version (first)" means a retired version reached Users; "(draft)" means a
+  draft did. "uses no version" means the reply didn't draw on the entry at
+  all (it wasn't found, or Zeph chose not to use it).
 - **Understanding**: the first lines give the Understanding calls' count,
   average and slowest time, and average tokens. Then each Message shows its
   own time and tokens, each check marked with its step (e.g. `FAIL Reply
@@ -350,7 +351,8 @@ Run it after changing any of these:
 
 - the Safeguard prompt or model
 - the Persona, the response prompt or the response model
-- the Knowledge intro (`reply_knowledge_intro`) or `knowledge_chunks_per_reply`
+- the Knowledge intro (`reply_knowledge_intro`), `knowledge_entries_per_reply`
+  or `knowledge_closeness_percent`
 - the settings instructions (`reply_settings_instructions`) or the settings
   tools
 - the photo description prompt or photo model
@@ -362,8 +364,8 @@ Run it after changing any of these:
 - the Understanding prompt or model, the Needs, or the Life Thread,
   Curiosity and closeness settings
 - the embedding model
-- how Knowledge is read, indexed or retrieved (chunking, the text extractor,
-  the vector store, the search)
+- how knowledge is searched or given to replies (the meaning and keyword
+  search, how they are merged, how an entry is written into the reply)
 
 ## Adding cases
 
@@ -396,9 +398,10 @@ backend rewrites it into the form's shape when it reads it.
   for the person first. Each case keeps the text of the rules it names.
 - `photo_descriptions.yaml`: add an `id`, a `photo` and the text in it that
   its description must leave out (`must_leave_out`).
-- `knowledge.yaml`: add a made-up teaching with an original, an edited text,
-  edited details and a replacement file. Make the versions differ in clear
-  details (numbers, colours, names) so the judge can tell them apart.
+- `knowledge.yaml`: add a made-up idea with its `name`, the `question` (name
+  the idea in it) and `first`, `second` and `draft` versions, each a
+  `definition` and `explanation`. Make the versions differ in clear details
+  (numbers, colours, names) so the judge can tell them apart.
 - `settings.yaml`: add an `id`, the `message` and the settings `tools` the
   reply must call (`[]` when nothing may change), and optionally `memories`
   and `forgotten`.

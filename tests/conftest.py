@@ -10,7 +10,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url, text
 from testcontainers.community.postgres import PostgresContainer
 
-from companion.adapters.pgvector.vector_store import PgvectorKnowledgeVectorStore
 from companion.adapters.postgres.database import (
     migrate,
     seed_check_in_kinds,
@@ -28,7 +27,6 @@ from companion.adapters.postgres.eval_repositories import (
     PostgresJudgeSettingsRepository,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
 from companion.adapters.seed_yaml import read_seed_yaml
 from companion.app import AppDependencies, create_app
 from tests.fakes import (
@@ -66,7 +64,7 @@ CHECK_IN_KINDS_SEED_FILE = SEED_DIR / "check_in_kinds.yaml"
 NEEDS_SEED_FILE = SEED_DIR / "needs.yaml"
 MOVES_SEED_FILE = SEED_DIR / "moves.yaml"
 JUDGE_SEED_FILE = SEED_DIR / "evals" / "judge.yaml"
-KNOWLEDGE_SEED_FILE = SEED_DIR / "knowledge" / "knowledge.yaml"
+KNOWLEDGE_BASE_SEED_FILE = SEED_DIR / "knowledge_base.yaml"
 
 
 class CompanionTestClient(TestClient):
@@ -213,7 +211,7 @@ def engine(database_url: str) -> Iterator[Engine]:
                 "TRUNCATE users, telegram_connections, connection_tokens, "
                 "conversations, conversation_messages, platform_settings, copy_slots, "
                 "helplines, safeguard_events, memory_categories, memory_items, "
-                "day_summaries, knowledge_documents, knowledge_chunks, "
+                "day_summaries, frameworks, knowledge_items, sources, "
                 "daily_usage, stickers, check_in_kinds, check_ins, "
                 "feature_switches, user_feature_switches, shared_photos, "
                 "personal_stickers, pending_auth_account_deletions, needs, moves, "
@@ -298,9 +296,6 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         reply_plan_prompt=seeded_settings["reply_plan_prompt"],
         sticker_keeping_prompt=seeded_settings["personal_sticker_keeping_prompt"],
         thread_keeping_prompt=seeded_settings["life_thread_keeping_prompt"],
-        knowledge_when_it_helps_prompt=seeded_settings[
-            "knowledge_when_it_helps_prompt"
-        ],
         portrait_prompt=seeded_settings["portrait_prompt"],
         curiosity_keeping_prompt=seeded_settings["curiosity_keeping_prompt"],
         move_outcome_keeping_prompt=seeded_settings["move_outcome_keeping_prompt"],
@@ -324,7 +319,7 @@ def client(
     """A test client for the backend wired with fakes and the real database.
 
     Replies run through the real core services, as in production. Knowledge
-    uses the real pgvector store and text extractor with a fake embedder. The
+    uses the real knowledge base tables with a fake embedder. The
     app is started, so its scheduler has the tick.
     """
 
@@ -339,9 +334,7 @@ def client(
         photo_viewer=photo_viewer,
         auth_verifier=auth_verifier,
         auth_accounts=auth_verifier,
-        text_extractor=PypdfTextExtractor(),
         embedder=embedder,
-        knowledge_vector_store=PgvectorKnowledgeVectorStore(engine),
         web_search=web_search,
         clock=clock,
         scheduler=scheduler,

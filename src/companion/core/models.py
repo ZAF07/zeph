@@ -1510,29 +1510,27 @@ class CuriosityToRaise:
 
 
 @dataclass(frozen=True)
-class ChosenKnowledgeDocument:
-    """A Knowledge document the Reply Plan chose to search.
+class ChosenKnowledge:
+    """A knowledge entry the Reply Plan chose for a reply.
 
     Attributes:
-        document_id: The document's ID.
-        title: Its title, when it was chosen.
+        version_id: The published knowledge version's ID.
+        name: Its knowledge item's name, when it was chosen.
     """
 
-    document_id: UUID
-    title: str
+    version_id: UUID
+    name: str
 
 
 @dataclass(frozen=True)
 class KnowledgeLookup:
-    """The Knowledge the Reply Plan chose to search for a reply.
+    """The knowledge entries the Reply Plan chose for a reply.
 
     Attributes:
-        documents: The Knowledge documents to search.
-        search: The phrase to search them with.
+        entries: The chosen entries, each once.
     """
 
-    documents: tuple[ChosenKnowledgeDocument, ...]
-    search: str
+    entries: tuple[ChosenKnowledge, ...]
 
 
 @dataclass(frozen=True)
@@ -1639,7 +1637,7 @@ class ReplyPlanForm:
         bring_up: The Life Threads to bring up, and how.
         left_alone: The Life Threads to leave alone, and why.
         curiosities: The Curiosities to bring up, and how.
-        knowledge: The Knowledge to search; None when no Knowledge fits.
+        knowledge: The knowledge entries chosen; None when none fits.
         photo_fits: Whether the reply may send one of the User's Shared
             Photos.
         ask_why: Whether the reply should gently ask why they feel as they
@@ -1892,155 +1890,53 @@ class UserPortrait:
     written_at: datetime
 
 
-class KnowledgeFileType(StrEnum):
-    """The kinds of file a Knowledge document can be uploaded as."""
+@dataclass(frozen=True)
+class KnowledgeClaim:
+    """One statement a knowledge version makes.
 
-    TEXT = "text"
-    MARKDOWN = "markdown"
-    PDF = "pdf"
+    Attributes:
+        type: What kind of statement it is: "definition", "mechanism",
+            "finding" or "limitation".
+        statement: The statement.
+        epistemic_status: How well it is backed, e.g. "well_established".
+    """
 
-
-class KnowledgeStatus(StrEnum):
-    """Where a Knowledge document is in being made ready for replies."""
-
-    PENDING = "pending"
-    READY = "ready"
-    FAILED = "failed"
+    type: str
+    statement: str
+    epistemic_status: str
 
 
 @dataclass(frozen=True)
-class KnowledgeUpload:
-    """A Knowledge document as an Admin uploads it.
+class KnowledgeEntry:
+    """A published knowledge version, as replies draw on it.
 
     Attributes:
-        title: Its title, e.g. "Dhammapada".
-        source: Who wrote or translated it, e.g. "Seneca, trans. Gummere".
-        tradition: The tradition it belongs to, e.g. "Buddhism".
-        file_name: The uploaded file's name.
-        file_type: What kind of file it is.
-        content: The file's bytes.
+        version_id: The knowledge version's ID.
+        slug: Its knowledge item's slug, e.g. "perfectionism".
+        name: Its knowledge item's name, e.g. "Perfectionism".
+        version: Its version number, from 1.
+        framework: The name of the school of thought it is from, if any.
+        definition: What it is, in plain English.
+        explanation: More about it, in plain English.
+        mechanism: How it works, if given.
+        limitations: When it doesn't fit, or what it is confused with.
+        claims: Its statements: definitions, then mechanisms, findings and
+            limitations.
+        sources: The sources its claims rest on, e.g. "Self-Compassion
+            (Neff, 2003)".
     """
 
-    title: str
-    source: str
-    tradition: str
-    file_name: str
-    file_type: KnowledgeFileType
-    content: bytes
-
-
-@dataclass(frozen=True)
-class KnowledgeFile:
-    """A file an Admin gives a Knowledge document in place of its old one.
-
-    Attributes:
-        file_name: The file's name.
-        file_type: What kind of file it is.
-        content: The file's bytes.
-    """
-
-    file_name: str
-    file_type: KnowledgeFileType
-    content: bytes
-
-
-@dataclass(frozen=True)
-class KnowledgeDetailsChange:
-    """Details an Admin changes on a Knowledge document; None keeps one.
-
-    Attributes:
-        title: Its new title.
-        source: Who wrote or translated it.
-        tradition: The tradition it belongs to.
-        when_it_helps: When the document fits what a User needs.
-    """
-
-    title: str | None = None
-    source: str | None = None
-    tradition: str | None = None
-    when_it_helps: str | None = None
-
-
-@dataclass(frozen=True)
-class KnowledgeDocument:
-    """A document in the Knowledge library, without its file.
-
-    Attributes:
-        id: Our ID for the document.
-        title: Its title.
-        source: Who wrote or translated it.
-        tradition: The tradition it belongs to.
-        file_name: The uploaded file's name.
-        file_type: What kind of file it was.
-        status: Whether it is pending, ready for replies, or failed.
-        failure_reason: Why it failed, as Admins are told; None unless failed.
-        text_edited: Whether an Admin edited its text since it was last read
-            from its file.
-        created_at: When it was uploaded.
-        when_it_helps: When it fits what a User needs, as the Understanding
-            reads it; "" until drafted or written by an Admin.
-    """
-
-    id: UUID
-    title: str
-    source: str
-    tradition: str
-    file_name: str
-    file_type: KnowledgeFileType
-    status: KnowledgeStatus
-    failure_reason: str | None
-    text_edited: bool
-    created_at: datetime
-    when_it_helps: str
-
-    @property
-    def title_with_source(self) -> str:
-        """Write the document's title with who wrote it and its tradition.
-
-        Returns:
-            E.g. "“On the breath” (Owner's notes, Mindfulness)".
-        """
-        return f"“{self.title}” ({self.source}, {self.tradition})"
-
-
-@dataclass(frozen=True)
-class KnowledgeDocumentWithText:
-    """A Knowledge document with the text replies draw on.
-
-    Attributes:
-        document: The document.
-        text: The text read from its file or edited by an Admin; None until
-            its file has been read.
-    """
-
-    document: KnowledgeDocument
-    text: str | None
-
-
-@dataclass(frozen=True)
-class EmbeddedChunk:
-    """One piece of a Knowledge document, with its embedding.
-
-    Attributes:
-        text: The piece's text.
-        embedding: Its embedding, from the embedder.
-    """
-
-    text: str
-    embedding: list[float]
-
-
-@dataclass(frozen=True)
-class KnowledgeChunkMatch:
-    """A Knowledge chunk found by a search, best match first.
-
-    Attributes:
-        document_id: The document the chunk is from.
-        text: The chunk's text.
-    """
-
-    document_id: UUID
-    text: str
+    version_id: UUID
+    slug: str
+    name: str
+    version: int
+    framework: str | None
+    definition: str
+    explanation: str
+    mechanism: str | None
+    limitations: tuple[str, ...] = ()
+    claims: tuple[KnowledgeClaim, ...] = ()
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -129,7 +129,8 @@ def build_worktree_env(main_env_text: str, ports: Ports, project_name: str) -> s
 
     Keeps every secret, and replaces the keys that must differ per stack:
     ports, the addresses built from them, the Compose project, the profiles
-    (the eval-runner but no ngrok) and Telegram webhook registration.
+    (the eval-runner but no ngrok) and Telegram webhook registration. A
+    worktree is never production, so it loads the dev knowledge seed.
 
     Args:
         main_env_text: The main folder's `.env` contents.
@@ -148,6 +149,7 @@ def build_worktree_env(main_env_text: str, ports: Ports, project_name: str) -> s
         "NEXT_PUBLIC_API_URL": f"http://localhost:{ports.backend}",
         "DASHBOARD_URL": f"http://localhost:{ports.web}",
         "TELEGRAM_WEBHOOK_REGISTER": "false",
+        "LOAD_KNOWLEDGE_SEED": "true",
     }
     kept_lines = [
         line

@@ -115,6 +115,7 @@ const settings: AdminSettings = {
   follow_ups_per_conversation: seeded(3),
   curiosity_brush_offs_to_back_off: seeded(2),
   curiosity_back_off_days: seeded(3),
+  knowledge_entries_per_reply: seeded(3),
   knowledge_closeness_percent: seeded(60),
   photo_retry_count: seeded(2),
   model_retry_count: seeded(2),
@@ -540,6 +541,21 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       knowledge_closeness_percent: 70,
+    });
+  });
+
+  it("shows and saves the knowledge entries per reply", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const entries = await screen.findByLabelText("Knowledge entries per reply");
+    expect(entries).toHaveValue(3);
+
+    await user.clear(entries);
+    await user.type(entries, "5");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      knowledge_entries_per_reply: 5,
     });
   });
 

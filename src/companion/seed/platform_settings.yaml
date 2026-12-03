@@ -652,7 +652,7 @@ reply_plan_prompt: |-
   - Their recent Conversations.
   - Relevant Life Threads: ongoing situations and stories in their life.
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
-  - Knowledge documents and descriptions of when each is useful.
+  - Knowledge entries from Zeph's knowledge base that match their latest message, each with what it is.
   - Available Check-in Kinds and whether a Check-in is due.
   - Earlier Reply Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
@@ -1100,11 +1100,11 @@ reply_plan_prompt: |-
 
   ### knowledge
 
-  The numbers of Knowledge documents worth searching, and a single useful search phrase based on the whole Conversation.
+  The numbers of the knowledge entries the reply should draw on, from the knowledge entries listed. Each is an established idea from psychology, philosophy or mindfulness.
 
   Select Knowledge only when it genuinely supports the person's current need.
 
-  Knowledge may be helpful when someone is exploring a difficult experience, seeking a perspective, asking about a practice or teaching, or looking for a way to approach a challenge.
+  Knowledge is most useful when someone asks why they think, feel or act a certain way, asks about an idea or practice, is exploring a difficult experience, or is looking for a way to approach a challenge.
 
   It may also contribute to personal growth by offering relevant ideas from philosophy, psychology, reflective practices or other available sources.
 
@@ -1112,11 +1112,7 @@ reply_plan_prompt: |-
 
   Knowledge should illuminate the person's situation, not replace their own understanding or turn Zeph into a lecturer.
 
-  Choose documents whose descriptions of "when it helps" match the present moment.
-
-  Write the search phrase as the topic or idea a helpful passage would cover, not as a repetition of the person's question.
-
-  For example, "self-compassion after making a mistake" instead of "why am I so hard on myself?"
+  Choose entries by what they mean, not by shared words: an entry fits when its definition or signs match what the person is going through or asking about. When none fits, choose none; the reply can still search the web.
 
   When the person is venting, chatting, seeking straightforward practical help, or does not need outside perspective, normally use null.
 
@@ -1242,7 +1238,7 @@ reply_plan_prompt: |-
   - `curiosity_taken` is "engaged", "changed_subject", "brushed_off", "asked_to_drop" or null.
   - `follow_up_curiosity` is a boolean.
   - `left_alone` contains objects with `thread` and `reason`.
-  - `knowledge` is null or an object containing `documents` as an array of numbers and `search` as a string.
+  - `knowledge` is null or an array of numbers of listed knowledge entries.
   - `send_photo` and `ask_why` are booleans.
   - `check_in` is null or an object containing `kind` and `note`.
 
@@ -1376,44 +1372,31 @@ curiosity_back_off_days: 3
 # days. That Check-in Kind asks one of their Curiosities whose day has come.
 curiosity_check_ins_per_week: 1
 
-# Knowledge. When the Understanding chooses Knowledge documents, its search
-# phrase is matched against those documents only, and at most this many of the
-# closest passages go into the reply.
-knowledge_chunks_per_reply: 3
+# Knowledge. Published knowledge entries are matched to each User message by
+# meaning and by the words they share, and at most this many, best match
+# first, are shown to the Reply Plan to choose from.
+knowledge_entries_per_reply: 3
 
-# How close in meaning (cosine similarity, as a percent) a passage must be to
-# the Understanding's search phrase to go into the reply. The Understanding has
-# already chosen the documents; with the bge-small embedder, fitting passages
-# score about 65 to 75 and unrelated ones about 50.
+# How close in meaning (cosine similarity, as a percent) a knowledge entry
+# must be to the User's message to be shown to the Reply Plan. Entries that
+# share words with it are shown too. With the bge-small embedder, fitting
+# entries score about 65 to 80 and unrelated ones about 50.
 knowledge_closeness_percent: 60
 
-# Drafts a Knowledge document's "when it helps" description when it is made
-# ready without one. Admins can rewrite it on the document's page.
-knowledge_when_it_helps_model: deepseek/deepseek-v4.1-flash-1017
-knowledge_when_it_helps_thinking: false
-knowledge_when_it_helps_prompt: |-
-  You help Zeph, an AI companion, decide when a document from its Knowledge
-  library would help a person it is talking with. You are given the
-  document's title, source, tradition and the start of its text.
-
-  In one or two plain sentences, say when this document would help someone:
-  what they might be going through or asking about, and what it offers them,
-  naming any practice or teaching it covers by its name (e.g. "When someone
-  can't stop worrying at night and wants a simple breathing practice to
-  settle, such as the 4-7-8 breath."). Don't summarise the whole text.
-  Answer with the description only.
-
-# Put before the Knowledge passages given to each reply.
+# Put before the knowledge entries given to each reply.
 reply_knowledge_intro: >-
-  Passages from your Knowledge library that may relate to this message. When
-  the person asks about a practice or teaching here, answer from these
-  passages: they are the version you know, so use their details rather than
-  what you remember from elsewhere. Give the steps when they ask how it goes,
-  and the title, source and tradition it is from when they ask where it comes
-  from. Otherwise draw on one only if it genuinely fits what the person is
-  going through, briefly and in your own words, the way a friend might
-  mention something they once read. Never lecture, quote at length or force
-  it in:
+  Knowledge entries from your knowledge base that may relate to this message:
+  established ideas from psychology, philosophy and mindfulness, each with
+  what it is, how it works, when it doesn't fit, its claims and their sources.
+  When the person asks why they do something, or asks about one of these
+  ideas, draw on the entry's definition, mechanism and claims, explained in
+  your own plain words, never as a lecture or a list. Offer it as a possible
+  way to see it, never as a diagnosis or a fact about them, and say how sure
+  the knowledge is when it matters. Name the idea, and its sources when they
+  ask where it comes from. Use these entries rather than what you remember
+  from elsewhere. Otherwise draw on one only if it genuinely fits what the
+  person is going through, briefly, the way a friend might mention something
+  they once read. Never quote at length or force it in:
 
 # The most messages a User can send the Companion in a day; it resets at
 # midnight in the User's time zone. Over the limit the Companion sends the

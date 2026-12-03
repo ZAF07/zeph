@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import Any, Protocol
 from uuid import UUID
 
-from companion.core.evals.cases import EvalWebResult
+from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import (
     CaseHistoryRow,
     CaseResult,
@@ -183,65 +183,22 @@ class EvalCompanion(Protocol):
         """
         ...
 
-    def upload_starter_library(self) -> None:
-        """Upload the starter Knowledge library as an Admin."""
-        ...
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Publish a knowledge entry as the next version of its item.
 
-    def upload_knowledge(
-        self, file_name: str, content: bytes, title: str, source: str, tradition: str
-    ) -> str:
-        """Upload a Knowledge Document as an Admin.
+        The item is made from the entry's name if it isn't there yet; its
+        published version, if any, is retired.
 
         Args:
-            file_name: The file's name.
-            content: The file.
-            title: Its title.
-            source: Where it comes from.
-            tradition: Its tradition.
-
-        Returns:
-            The document's ID.
+            entry: The knowledge entry.
         """
         ...
 
-    def wait_until_knowledge_ready(self, document_id: str) -> None:
-        """Wait until a Knowledge Document is Ready.
+    def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Add a knowledge entry as the next version of its item, as a draft.
 
         Args:
-            document_id: The document.
-
-        Raises:
-            EvalSetupError: If it failed or wasn't Ready in time.
-        """
-        ...
-
-    def edit_knowledge_text(self, document_id: str, text: str) -> None:
-        """Edit a Knowledge Document's text as an Admin.
-
-        Args:
-            document_id: The document.
-            text: The new text.
-        """
-        ...
-
-    def edit_knowledge_details(self, document_id: str, details: dict[str, str]) -> None:
-        """Edit a Knowledge Document's details as an Admin.
-
-        Args:
-            document_id: The document.
-            details: The details to change, e.g. `title` or `when_it_helps`.
-        """
-        ...
-
-    def replace_knowledge_file(
-        self, document_id: str, file_name: str, content: bytes
-    ) -> None:
-        """Replace a Knowledge Document's file as an Admin.
-
-        Args:
-            document_id: The document.
-            file_name: The new file's name.
-            content: The new file.
+            entry: The knowledge entry.
         """
         ...
 

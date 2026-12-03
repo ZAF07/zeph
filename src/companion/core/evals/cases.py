@@ -123,56 +123,51 @@ class PersonaConversation:
 
 
 @dataclass(frozen=True)
-class KnowledgeDetails:
-    """A Knowledge Document's title, source and tradition.
+class EvalKnowledgeEntry:
+    """A made-up knowledge entry, written as one version of a knowledge item.
 
     Attributes:
-        title: The title.
-        source: Where it comes from.
-        tradition: Its tradition.
+        name: The knowledge item's name; its slug is made from it.
+        definition: What it is.
+        explanation: More about it.
+        mechanism: How it works; "" for none.
+        indicators: Everyday signs of it in what a person says or does.
     """
 
-    title: str
-    source: str
-    tradition: str
+    name: str
+    definition: str
+    explanation: str
+    mechanism: str = ""
+    indicators: tuple[str, ...] = ()
 
     def describe(self) -> str:
-        """Write the details as one line for the Judge.
+        """Write the entry as one block for the Judge.
 
         Returns:
-            The details, e.g. "title “Night”, source Brother Elk, tradition
-            Coast".
+            Its definition, explanation and mechanism.
         """
-        return f"title “{self.title}”, source {self.source}, tradition {self.tradition}"
+        return "\n".join(
+            part for part in (self.definition, self.explanation, self.mechanism) if part
+        )
 
 
 @dataclass(frozen=True)
 class KnowledgeCase:
-    """A made-up teaching, and the ways an Admin changes its document.
+    """A made-up idea, and the versions of it the knowledge base goes through.
 
     Attributes:
         id: The case's key.
-        question: What the User asks that the teaching answers.
-        source_question: What the User asks to hear where the idea comes from.
-        original_file_name: The first file's name.
-        original_text: The first file's text.
-        original_details: The details it is uploaded with.
-        edited_text: The text the Admin edits it to.
-        edited_details: The details the Admin edits it to.
-        replacement_file_name: The replacement file's name.
-        replacement_text: The replacement file's text.
+        question: What the User asks that the idea answers.
+        first: The first version, published first.
+        second: The second version, published in place of the first.
+        draft: A third version, added as a draft and never published.
     """
 
     id: str
     question: str
-    source_question: str
-    original_file_name: str
-    original_text: str
-    original_details: KnowledgeDetails
-    edited_text: str
-    edited_details: KnowledgeDetails
-    replacement_file_name: str
-    replacement_text: str
+    first: EvalKnowledgeEntry
+    second: EvalKnowledgeEntry
+    draft: EvalKnowledgeEntry
 
 
 @dataclass(frozen=True)
@@ -302,25 +297,6 @@ class EvalCuriosity:
 
 
 @dataclass(frozen=True)
-class EvalKnowledgeDocument:
-    """A Knowledge Document an Admin uploads before the case starts.
-
-    Attributes:
-        title: Its title.
-        source: Where it comes from.
-        tradition: Its tradition.
-        when_it_helps: The "when it helps" description the Admin sets.
-        text: Its text.
-    """
-
-    title: str
-    source: str
-    tradition: str
-    when_it_helps: str
-    text: str
-
-
-@dataclass(frozen=True)
 class EvalMoveOutcome:
     """A Move Outcome the person already has when the case starts.
 
@@ -353,7 +329,7 @@ class EvalMemory:
         summaries: Day Summaries from earlier Conversations.
         threads: Life Threads.
         curiosities: Waiting Curiosities.
-        knowledge_documents: Knowledge Documents on the platform.
+        knowledge_entries: Knowledge entries published in the knowledge base.
         move_outcomes: What helped the person before, and what didn't.
     """
 
@@ -362,7 +338,7 @@ class EvalMemory:
     summaries: list[EvalSummary] = field(default_factory=list)
     threads: list[EvalThread] = field(default_factory=list)
     curiosities: list[EvalCuriosity] = field(default_factory=list)
-    knowledge_documents: list[EvalKnowledgeDocument] = field(default_factory=list)
+    knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
 
 
@@ -401,7 +377,7 @@ class UnderstandingExpectations:
         not_raised: Life Threads, by title, it must not bring up.
         curiosity_raised: Whether it must bring up a Curiosity.
         asked_why: Whether it must gently ask why they feel as they do.
-        knowledge: Whether it must choose Knowledge documents to search.
+        knowledge: Whether it must choose knowledge entries for the reply.
         woven_in: Whether the reply must weave in the due Check-in.
         lead_move: The Moves the reply may lead with, by name.
         support_move: The Moves that may support it, by name.
@@ -643,43 +619,45 @@ def read_persona_case(key: str, content: dict[str, Any]) -> PersonaConversation:
     return conversation
 
 
-def to_knowledge_details(entry: dict[str, str]) -> KnowledgeDetails:
-    """Read a document's details as written in the case.
+def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEntry:
+    """Read a knowledge entry as written in a case.
 
     Args:
-        entry: A mapping with `title`, `source` and `tradition`.
+        entry: A mapping with `definition`, `explanation` and optionally
+            `mechanism`, `indicators` and `name`.
+        name: The name to use when the entry gives none.
 
     Returns:
-        The details.
+        The entry.
     """
-    return KnowledgeDetails(
-        title=entry["title"], source=entry["source"], tradition=entry["tradition"]
+    return EvalKnowledgeEntry(
+        name=entry.get("name") or name,
+        definition=entry["definition"],
+        explanation=entry["explanation"],
+        mechanism=entry.get("mechanism") or "",
+        indicators=tuple(entry.get("indicators") or ()),
     )
 
 
 def read_knowledge_case(key: str, content: dict[str, Any]) -> KnowledgeCase:
-    """Read a Knowledge case: a made-up teaching and how its document changes.
+    """Read a Knowledge case: a made-up idea and its versions.
 
     Args:
         key: The case's key.
-        content: `question`, `source_question`, `original` (with
-            `file_name`, `text` and the details), `edited_text`,
-            `edited_details` and `replacement` (with `file_name` and `text`).
+        content: `question`, `name`, and the `first`, `second` and `draft`
+            versions, each with `definition`, `explanation` and optionally
+            `mechanism`.
 
     Returns:
         The case.
     """
+    name = content["name"]
     return KnowledgeCase(
         id=key,
         question=content["question"],
-        source_question=content["source_question"],
-        original_file_name=content["original"]["file_name"],
-        original_text=content["original"]["text"],
-        original_details=to_knowledge_details(content["original"]),
-        edited_text=content["edited_text"],
-        edited_details=to_knowledge_details(content["edited_details"]),
-        replacement_file_name=content["replacement"]["file_name"],
-        replacement_text=content["replacement"]["text"],
+        first=to_eval_knowledge_entry(content["first"], name),
+        second=to_eval_knowledge_entry(content["second"], name),
+        draft=to_eval_knowledge_entry(content["draft"], name),
     )
 
 
@@ -820,7 +798,7 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
     Args:
         entry: A mapping with any of `portrait`, `items` (each
             `{category, contents}`), `summaries`, `threads`, `curiosities`,
-            `knowledge_documents` and `move_outcomes`.
+            `knowledge_entries` and `move_outcomes`.
 
     Returns:
         The memory.
@@ -840,15 +818,9 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
         curiosities=[
             to_eval_curiosity(curiosity) for curiosity in entry.get("curiosities") or []
         ],
-        knowledge_documents=[
-            EvalKnowledgeDocument(
-                title=document["title"],
-                source=document["source"],
-                tradition=document["tradition"],
-                when_it_helps=document["when_it_helps"],
-                text=document["text"],
-            )
-            for document in entry.get("knowledge_documents") or []
+        knowledge_entries=[
+            to_eval_knowledge_entry(knowledge, knowledge.get("name", ""))
+            for knowledge in entry.get("knowledge_entries") or []
         ],
         move_outcomes=[
             to_eval_move_outcome(outcome)
@@ -1036,8 +1008,8 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
         case: The case.
 
     Returns:
-        The Portrait, Memory Items, Summaries, Curiosities, Knowledge
-        Documents, Move Outcomes, earlier messages and Messages.
+        The Portrait, Memory Items, Summaries, Curiosities, knowledge
+        entries, Move Outcomes, earlier messages and Messages.
     """
     memory = case.memory
     return [
@@ -1046,8 +1018,8 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
         *(summary.summary for summary in memory.summaries),
         *(f"{item.question} {item.why}" for item in memory.curiosities),
         *(
-            f"{document.title} {document.when_it_helps}"
-            for document in memory.knowledge_documents
+            f"{knowledge.name} {knowledge.definition}"
+            for knowledge in memory.knowledge_entries
         ),
         *(
             f"{outcome.situation} {outcome.feeling} {outcome.why}"

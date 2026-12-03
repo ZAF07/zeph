@@ -11,7 +11,6 @@ from companion.core.models import ChatLine, ModelAnswer, PhotoImage, PlatformSet
 from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
-    KNOWLEDGE_WHEN_IT_HELPS_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -32,7 +31,6 @@ TOKENS_PER_CALL = 100
 ANSWERED_CALL_LOG_PREFIX = "Load test: answered a "
 CANNED_REPLY = "That sounds like a lot. What part of it is weighing on you most?"
 CANNED_PORTRAIT = "Someone busy at work who likes to talk things through."
-CANNED_WHEN_IT_HELPS = "When someone wants a calm, steady practice."
 CANNED_PHOTO_DESCRIPTION = "A photo of a mug of tea on a wooden table."
 CANNED_CHECK_IN = "hey, just thinking of you. how's today going?"
 FALLBACK_NEED = "Be heard"
@@ -55,7 +53,6 @@ class CallShape(StrEnum):
     MOVE_OUTCOMES = "move outcomes"
     PORTRAIT = "portrait"
     PERSONAL_STICKERS = "personal stickers"
-    KNOWLEDGE_WHEN_IT_HELPS = "knowledge when it helps"
 
 
 def random_wait() -> float:
@@ -90,9 +87,6 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(MOVE_OUTCOME_KEEPING_PROMPT): CallShape.MOVE_OUTCOMES,
         settings.get(PORTRAIT_PROMPT): CallShape.PORTRAIT,
         settings.get(PERSONAL_STICKER_KEEPING_PROMPT): CallShape.PERSONAL_STICKERS,
-        settings.get(KNOWLEDGE_WHEN_IT_HELPS_PROMPT): (
-            CallShape.KNOWLEDGE_WHEN_IT_HELPS
-        ),
         BROUGHT_UP_CHECK_PROMPT: CallShape.BROUGHT_UP_CHECK,
         CLAIM_CHECK_PROMPT: CallShape.SETTINGS_CLAIM_CHECK,
         ASKED_CHECK_PROMPT: CallShape.CURIOSITY_ASKED_CHECK,
@@ -276,8 +270,6 @@ class LoadTestChatModel:
                 return json.dumps({"stickers_to_keep": []})
             case CallShape.PORTRAIT:
                 return CANNED_PORTRAIT
-            case CallShape.KNOWLEDGE_WHEN_IT_HELPS:
-                return CANNED_WHEN_IT_HELPS
             case CallShape.REPLY:
                 return CANNED_REPLY
 

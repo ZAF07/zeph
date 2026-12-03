@@ -273,6 +273,11 @@ const fieldSections: {
     heading: "Knowledge",
     fields: [
       {
+        key: "knowledge_entries_per_reply",
+        label: "Knowledge entries per reply",
+        unit: "entries",
+      },
+      {
         key: "knowledge_closeness_percent",
         label: "Knowledge closeness bar",
         unit: "%",

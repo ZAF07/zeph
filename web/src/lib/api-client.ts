@@ -830,49 +830,6 @@ export type MemoryCategoryInput = {
   always_include: boolean;
 };
 
-/** The kinds of file a Knowledge document can be. */
-export type KnowledgeFileType = "text" | "markdown" | "pdf";
-
-/** Where a Knowledge document is in being made ready for replies. */
-export type KnowledgeStatus = "pending" | "ready" | "failed";
-
-/** A document in the Knowledge library, without its file. */
-export type KnowledgeDocument = {
-  id: string;
-  title: string;
-  source: string;
-  tradition: string;
-  file_name: string;
-  file_type: KnowledgeFileType;
-  status: KnowledgeStatus;
-  failure_reason: string | null;
-  text_edited: boolean;
-  created_at: string;
-  /** When it fits what a User needs, as the Understanding reads it; "" until drafted. */
-  when_it_helps: string;
-};
-
-/** A Knowledge document with the text replies draw on; null until read. */
-export type KnowledgeDocumentWithText = KnowledgeDocument & {
-  text: string | null;
-};
-
-/** Details to change on a Knowledge document; a field left out is kept. */
-export type KnowledgeDetailsChange = {
-  title?: string;
-  source?: string;
-  tradition?: string;
-  when_it_helps?: string;
-};
-
-/** A Knowledge document as an Admin uploads it. */
-export type KnowledgeUpload = {
-  file: File;
-  title: string;
-  source: string;
-  tradition: string;
-};
-
 /** A sticker in the Sticker Library; Zeph only sends it once it has a note. */
 export type Sticker = {
   id: string;
@@ -1413,25 +1370,6 @@ export type ApiClient = {
   ) => Promise<MemoryCategory>;
   archiveMemoryCategory: (id: string) => Promise<MemoryCategory>;
   restoreMemoryCategory: (id: string) => Promise<MemoryCategory>;
-  listKnowledgeDocuments: () => Promise<KnowledgeDocument[]>;
-  getKnowledgeDocument: (id: string) => Promise<KnowledgeDocumentWithText>;
-  updateKnowledgeDocumentDetails: (
-    id: string,
-    change: KnowledgeDetailsChange,
-  ) => Promise<KnowledgeDocumentWithText>;
-  saveKnowledgeDocumentText: (
-    id: string,
-    text: string,
-  ) => Promise<KnowledgeDocumentWithText>;
-  replaceKnowledgeDocumentFile: (
-    id: string,
-    file: File,
-  ) => Promise<KnowledgeDocumentWithText>;
-  uploadKnowledgeDocument: (
-    upload: KnowledgeUpload,
-  ) => Promise<KnowledgeDocument>;
-  retryKnowledgeDocument: (id: string) => Promise<KnowledgeDocument>;
-  deleteKnowledgeDocument: (id: string) => Promise<void>;
   listStickers: () => Promise<Sticker[]>;
   importStickerSet: (setName: string) => Promise<number>;
   saveStickerNote: (id: string, note: string) => Promise<Sticker>;
@@ -1908,56 +1846,6 @@ export function createApiClient(
         `/api/admin/memory-categories/${id}/restore`,
         "POST",
       ),
-    listKnowledgeDocuments: async () =>
-      (
-        await request<{ documents: KnowledgeDocument[] }>(
-          "/api/admin/knowledge-documents",
-        )
-      ).documents,
-    getKnowledgeDocument: (id) =>
-      request<KnowledgeDocumentWithText>(
-        `/api/admin/knowledge-documents/${id}`,
-      ),
-    updateKnowledgeDocumentDetails: (id, change) =>
-      request<KnowledgeDocumentWithText>(
-        `/api/admin/knowledge-documents/${id}`,
-        "PATCH",
-        change,
-      ),
-    saveKnowledgeDocumentText: (id, text) =>
-      request<KnowledgeDocumentWithText>(
-        `/api/admin/knowledge-documents/${id}/text`,
-        "PUT",
-        { text },
-      ),
-    replaceKnowledgeDocumentFile: (id, file) => {
-      const form = new FormData();
-      form.append("file", file);
-      return request<KnowledgeDocumentWithText>(
-        `/api/admin/knowledge-documents/${id}/file`,
-        "PUT",
-        form,
-      );
-    },
-    uploadKnowledgeDocument: (upload) => {
-      const form = new FormData();
-      form.append("file", upload.file);
-      form.append("title", upload.title);
-      form.append("source", upload.source);
-      form.append("tradition", upload.tradition);
-      return request<KnowledgeDocument>(
-        "/api/admin/knowledge-documents",
-        "POST",
-        form,
-      );
-    },
-    retryKnowledgeDocument: (id) =>
-      request<KnowledgeDocument>(
-        `/api/admin/knowledge-documents/${id}/retry`,
-        "POST",
-      ),
-    deleteKnowledgeDocument: (id) =>
-      request<void>(`/api/admin/knowledge-documents/${id}`, "DELETE"),
     listStickers: async () =>
       (await request<{ stickers: Sticker[] }>("/api/admin/stickers")).stickers,
     importStickerSet: async (setName) =>

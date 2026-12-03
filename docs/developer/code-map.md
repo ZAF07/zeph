@@ -19,7 +19,7 @@ Where things live, how they connect, and how to add to them. For what Zeph does,
 | `src/companion/eval_runner.py` | The Eval service: works queued Eval Runs one at a time. |
 | `src/companion/eval_terminal.py` | `make eval`: queues an Eval Run and prints it. |
 | `src/companion/pattern_matching_terminal.py` | `make match-patterns`: matches Patterns with no Pattern Type to the catalog. |
-| `src/companion/seed/` | Seed data in YAML: Platform Settings, Copy, Helplines, Memory Categories, Check-in Kinds, Needs, Moves, Thought Experiments, the Pattern Catalog, Knowledge, Eval Cases. |
+| `src/companion/seed/` | Seed data in YAML: Platform Settings, Copy, Helplines, Memory Categories, Check-in Kinds, Needs, Moves, Thought Experiments, the Pattern Catalog, the dev knowledge base seed, Eval Cases. |
 | `src/companion/core/` | Business logic, flat (see the table below). |
 | `src/companion/core/evals/` | The Evals: cases, runs, the Judge, one file per Eval, and their own ports (`core/evals/ports.py`). |
 | `src/companion/adapters/` | One folder per outside thing (see below). |
@@ -33,18 +33,16 @@ Where things live, how they connect, and how to add to them. For what Zeph does,
 | Folder or file | Wraps | Implements |
 |---|---|---|
 | `postgres/` | Postgres (SQLAlchemy). Tables in `tables.py`, repositories in `repositories.py`, migrations in `migrations/` | `Repositories`, `Transaction`, the Eval repositories |
-| `pgvector/` | pgvector search | `KnowledgeVectorStore` |
 | `telegram/` | Telegram. `webhook.py` is the route Telegram posts to; `chat_channel.py` sends | `ChatChannel` |
 | `openrouter/` | OpenRouter (the main model provider) | `ChatModel`, `PhotoViewer` |
 | `deepseek/` | DeepSeek direct, the backup (ADR 0028) | `ChatModel`, `PhotoViewer` |
 | `chat_tools.py` | The tool loop shared by both model adapters | — |
 | `clerk/` | Clerk | `AuthVerifier`, `AuthAccounts` |
 | `fastembed/` | A local embedding model | `Embedder` |
-| `pypdf/` | Reading text out of uploaded PDFs | `DocumentTextExtractor` |
 | `tavily/` | Tavily web search | `WebSearch` |
 | `http/` | FastAPI routes for the Dashboard and Admin pages | — (drives core) |
 | `clock.py`, `scheduler.py`, `timer.py`, `user_work_queue.py` | The system clock, the in-process scheduler loop, waits, per-User work threads | `Clock`, `Scheduler`, `Timer`, `UserWorkQueue` |
-| `*_seed.py` | Reading seed files (Pattern Catalog, Knowledge, Eval Cases) | — |
+| `*_seed.py` | Reading seed files (Pattern Catalog, Eval Cases; `postgres/knowledge_base_seed.py` loads the dev knowledge base) | — |
 | `load_test/` | Free stand-ins for `make load-test` | several |
 | `evals/` | Running the app in-process for Evals, with stand-ins | — |
 
@@ -62,7 +60,7 @@ Where things live, how they connect, and how to add to them. For what Zeph does,
 | Curiosities and Thought Experiments | `curiosities.py`, `curiosity_pace.py`, `thought_experiments.py`, `starter_thought_experiments.py` | What Zeph wants to ask, how often, and the Thought Experiments it puts to Users. |
 | Check-ins | `check_ins.py`, `check_in_decision.py`, `check_in_kinds.py`, `check_in_schedule.py`, `woven_check_ins.py` | Check-in settings, deciding and sending due Check-ins, Check-in Kinds, the Admin schedule, Woven-in Check-ins. |
 | Safety | `safeguard.py`, `helplines.py` | The Safeguard checks every text for crisis and sends the Crisis Reply; Helplines per country. |
-| Dashboard and Admin services | `users.py`, `me.py`, `home.py`, `admin_users.py`, `copy.py`, `needs.py`, `moves.py`, `telegram_connection.py`, `knowledge.py` | What the Dashboard pages read and change: the User's profile, Home, Admins, Copy, Needs, Moves, Telegram Connection, Knowledge. |
+| Dashboard and Admin services | `users.py`, `me.py`, `home.py`, `admin_users.py`, `copy.py`, `needs.py`, `moves.py`, `telegram_connection.py` | What the Dashboard pages read and change: the User's profile, Home, Admins, Copy, Needs, Moves, Telegram Connection. |
 | Platform and settings | `platform_settings.py`, `features.py`, `settings_changes.py`, `model_call_log.py`, `usage.py`, `user_snapshot.py`, `timing.py` | Platform Settings, Feature switches, who changed a setting, the Model Call Log, Usage and the Daily Message Limit, User snapshots, a User's local time and day. |
 | Building blocks | `ports.py`, `models.py`, `errors.py` | Ports, domain types, error kinds (see below). |
 
@@ -70,7 +68,7 @@ Where things live, how they connect, and how to add to them. For what Zeph does,
 
 **`core/ports.py`.** Ports are `Protocol` classes. Three kinds:
 
-- Outside services: `ChatModel`, `PhotoViewer`, `ChatChannel`, `WebSearch`, `Embedder`, `KnowledgeVectorStore`, `DocumentTextExtractor`, `AuthVerifier`, `AuthAccounts`.
+- Outside services: `ChatModel`, `PhotoViewer`, `ChatChannel`, `WebSearch`, `Embedder`, `AuthVerifier`, `AuthAccounts`.
 - Running things over time: `Clock`, `Scheduler`, `Timer`, `UserWorkQueue`.
 - Storage: one repository per area (`UserRepository`, `ConversationRepository`, `PatternRepository`, …).
 
