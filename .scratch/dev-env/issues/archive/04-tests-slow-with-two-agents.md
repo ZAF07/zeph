@@ -1,6 +1,6 @@
 # 04 — Backend tests slow the machine when two agents run them at once
 
-Status: in-progress
+Status: completed
 
 ## Problem
 
@@ -47,3 +47,10 @@ Evidence:
 - `ruff check`, `ruff format --check`, `mypy` (src) clean. `mypy` on `tests/fakes.py` shows 4 errors that were already on main (file untouched; the gate is `src/`).
 
 Code review (Standards and Spec), 4 Dec 2026: no hard violations, no wrong behaviour. Fixed: the rule for when a run waits is now a tested pure function `is_full_suite_run` and leaves out one-process runs such as `make contract`; clearer names (`take_full_run_lock`, `full_run_lock_path`, `held_lock`, `waiting_message_output`); `read_seed_yaml` docstring names the `yaml.YAMLError` it raises. Checked against real runs with the lock held: `pytest -n 0` (no paths) did not wait (3s); parallel `pytest` (no paths) waited until the holder let go (37s of a 40s hold). Left as is: no fallback if a future image lacks libyaml (today's manylinux PyYAML wheels include it).
+
+## Completion
+
+- Completed: 2026-12-04
+- Commits: 23098f7f "Faster backend tests with two agents: read seed YAML with the C loader, full suites take turns", review fixes 3903ffeb "Dev env issue 04 review fixes: tested full-run rule that skips one-process runs, clearer lock names"
+- Merged from `dev-env-04-faster-parallel-tests` in 59500b22 "Merge branch 'dev-env-04-faster-parallel-tests': faster backend tests with two agents (dev-env issue 04)". `make check-python` green on the rebased branch before the merge: ruff, format and mypy clean, 3123 passed in 342s.
+- Confirmed cause: two full suites at once oversubscribed the 10 cores (20 workers) and about half of each test's time was seeding, a large part of it pure-Python YAML parsing. Fix: C YAML loader, and parallel whole-suite runs take turns through `.git/full-test-run.lock`.
