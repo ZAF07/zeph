@@ -45,7 +45,6 @@ logger = logging.getLogger(__name__)
 
 LIST_MEMORIES_TOOL = "list_memories"
 DELETE_DATA_TOOL = "start_deleting_my_data"
-CONTESTED_GATHERING_TOOL = "turn_noting_on_disagreed_patterns_on_or_off"
 CLAIM_CHECK_PROMPT = (
     "You check whether a reply tells someone that one of their settings was "
     "changed. You are given the settings the reply's tools can change and the "
@@ -359,19 +358,6 @@ class ReplySettingsTools:
                 run=self._change_directness,
             ),
             ChatTool(
-                name=CONTESTED_GATHERING_TOOL,
-                description=(
-                    "Turn on or off whether you keep quietly noting what the "
-                    "person says that fits something you noticed about them "
-                    "and they disagreed with. Off when they ask you to stop "
-                    "looking for it or to let it go for good; on when they "
-                    "say you may keep an eye out. Either way you never bring "
-                    "it up again unless they do."
-                ),
-                parameters=ON_OR_OFF_PARAMETERS,
-                run=self._turn_contested_gathering_on_or_off,
-            ),
-            ChatTool(
                 name=LIST_MEMORIES_TOOL,
                 description=(
                     "List what you remember about the person and the stories "
@@ -609,35 +595,6 @@ class ReplySettingsTools:
             f"struggling. {TELL_THEM}"
         )
 
-    def _turn_contested_gathering_on_or_off(self, arguments: dict[str, Any]) -> str:
-        """Turn on or off noting evidence for a Pattern the User disagreed with.
-
-        Args:
-            arguments: The model's arguments, with "on".
-
-        Returns:
-            What the model is told back.
-        """
-        turn_on = arguments.get("on")
-        if not isinstance(turn_on, bool):
-            return f"Say true for on or false for off. {NOTHING_CHANGED}"
-        self._users.update_preferences(
-            self._user(),
-            PreferenceChanges(contested_gathering_enabled=turn_on),
-            changed_by=ChangedBy.CHAT,
-        )
-        if turn_on:
-            return (
-                "You may keep quietly noting what fits something they "
-                "disagreed with. You still never bring it up unless they do. "
-                f"{TELL_THEM}"
-            )
-        return (
-            "You no longer note anything new for something they disagreed "
-            "with, and you never bring it up unless they do. What you noted "
-            f"before is kept; they can delete it on the Dashboard. {TELL_THEM}"
-        )
-
     def _list_memories(self, arguments: dict[str, Any]) -> str:
         """List the User's Memory Items, then their Life Threads, by number.
 
@@ -767,9 +724,7 @@ class SettingsTools:
         """Pick the settings tools for a reply to a User.
 
         Deleting the account, changing country and disconnecting Telegram
-        have no tool: they are only on the Dashboard. The tool for noting
-        evidence on a Pattern they disagreed with is offered only while
-        Pattern sharing works for them.
+        have no tool: they are only on the Dashboard.
 
         Args:
             snapshot: The User being replied to.
@@ -793,12 +748,7 @@ class SettingsTools:
             offer,
         )
         if snapshot.works(Feature.SETTINGS_IN_CHAT):
-            tools = [
-                tool
-                for tool in reply_tools.tools
-                if tool.name != CONTESTED_GATHERING_TOOL
-                or snapshot.works(Feature.PATTERN_SHARING)
-            ]
+            tools = list(reply_tools.tools)
             instructions = REPLY_SETTINGS_INSTRUCTIONS
         else:
             tools = [

@@ -244,7 +244,10 @@ def test_a_picked_curiosity_is_part_of_the_plan_not_an_optional_extra(
     assert all(asked_at < heading_at for heading_at in later_headings)
     assert "It is part of the plan, not an extra to leave out" in instructions
     assert "something you've been wondering" not in instructions
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (1, True)
+    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (
+        2,
+        True,
+    )
 
 
 def test_a_reply_asks_at_most_one_curiosity(

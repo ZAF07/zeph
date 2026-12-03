@@ -5,11 +5,6 @@ from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.agenda import (
-    AgendaEntry,
-    describe_agenda,
-    describe_open_needs_for_reply,
-)
 from companion.core.curiosities import (
     DueCuriosities,
     NumberedCuriosity,
@@ -22,7 +17,6 @@ from companion.core.curiosities import (
     offered_under,
     why_none_asked,
 )
-from companion.core.familiarity import describe_familiarity
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -62,8 +56,6 @@ from companion.core.models import (
     Move,
     MoveOutcome,
     Need,
-    PatternPicked,
-    PatternState,
     ReplyPlan,
     ReplyPlanForm,
     ReplyPlanShape,
@@ -76,19 +68,6 @@ from companion.core.models import (
 )
 from companion.core.move_outcomes import describe_move_outcome
 from companion.core.past_day import PastDayTool
-from companion.core.pattern_sharing import (
-    ContestedPattern,
-    PatternToShare,
-    ToldPatternInMind,
-    describe_contested,
-    describe_pattern_to_share,
-    describe_told,
-    format_asked_for_patterns_for_reply,
-    format_named_pattern_for_reply,
-    format_pattern_to_share_for_reply,
-    format_raised_pattern_for_reply,
-)
-from companion.core.patterns import RemindedPattern, describe_patterns_in_mind
 from companion.core.platform_settings import (
     CURIOSITY_HELD_WHEN_ASKING_WHY,
     FOLLOW_UPS_PER_CONVERSATION,
@@ -116,7 +95,6 @@ from companion.core.woven_check_ins import WovenCheckIn
 logger = logging.getLogger(__name__)
 
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
-SHARES_A_PATTERN_INSTEAD = "The reply tells them a Pattern instead."
 NO_REPLY_PLAN = "The Reply Plan couldn't be made."
 
 
@@ -175,8 +153,6 @@ class PlannedReply:
             none.
         shape: Its shape as recorded in the Model Call Log; None when not
             kept.
-        pattern_to_share: The ready Pattern the reply is to share; None
-            for none.
     """
 
     reply_plan: ReplyPlan
@@ -185,7 +161,6 @@ class PlannedReply:
     may_send_photo: bool = True
     check_in: WovenCheckIn | None = None
     shape: ReplyPlanShape | None = None
-    pattern_to_share: PatternToShare | None = None
 
 
 def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
@@ -409,11 +384,6 @@ def describe_message_for_reply_plan(
     move_outcomes: Sequence[MoveOutcome],
     check_in_kinds: Sequence[CheckInKind] = (),
     last_conversation_where: str = "",
-    patterns: Sequence[RemindedPattern] = (),
-    agenda: Sequence[AgendaEntry] = (),
-    pattern_to_share: PatternToShare | None = None,
-    contested: Sequence[ContestedPattern] = (),
-    told: Sequence[ToldPatternInMind] = (),
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
 ) -> str:
@@ -441,14 +411,6 @@ def describe_message_for_reply_plan(
         last_conversation_where: Where the previous Conversation among the
             Recent Messages was when its last Reply Plan was made; "" if
             none.
-        patterns: The Patterns in mind, numbered.
-        agenda: The User's active Explorations; empty while Pattern
-            exploring doesn't work for them or they are struggling.
-        pattern_to_share: The ready Pattern code offers it to share; None
-            for none.
-        contested: The Patterns the User disagreed with, numbered.
-        told: The Patterns the Companion told them that it may build on
-            and name, numbered, with where each last showed up.
         previous_conversation_aim: The last Learning Aim of the previous
             Conversation among the Recent Messages; None for none.
         check_in_aim: The Learning Aim the Check-in they are replying to
@@ -456,14 +418,11 @@ def describe_message_for_reply_plan(
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
-        (left out while they are struggling), how well the Companion knows
-        them (their Familiarity), Needs, Moves and which each
+        (left out while they are struggling), Needs, Moves and which each
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
-        Patterns in mind, the ready Pattern it may share, the Patterns it
-        told them and those the User disagreed with, due Curiosities and
-        how each Need treats them, the topics they asked to drop, the
-        Agenda with its earlier tries, Knowledge documents, the due
+        User's open Curiosities whose time has come and how each Need treats
+        them, the topics they asked to drop, Knowledge documents, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
         Reply Plans, earlier messages across Conversations and
@@ -507,7 +466,6 @@ def describe_message_for_reply_plan(
         f"How you understood their latest message:\n"
         f"{describe_understanding(understanding)}\n\n"
         f"{describe_directness(snapshot.user.directness, understanding)}"
-        f"{describe_familiarity(snapshot.user.familiarity)}"
         f"Needs:\n{need_lines}\n"
         f"Fallback Need: {fallback.name}\n\n"
         f"Moves:\n{move_lines or 'None.'}\n\n"
@@ -521,18 +479,11 @@ def describe_message_for_reply_plan(
         f"\n\nLife Threads in mind: those this message reminds you of, open "
         f"ones first, then those from earlier in this Conversation:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}"
-        f"\n\nPatterns in mind: what you've noticed keeps showing up across "
-        f"their life. An unmatched one is only your guess: your Read may think "
-        f"with it, but never offer it or say it as a pattern:\n"
-        f"{describe_patterns_in_mind(patterns)}"
-        f"{describe_pattern_to_share(pattern_to_share)}"
-        f"{describe_told(told)}"
-        f"{describe_contested(contested)}"
-        f"\n\nThings you've been wondering about them, whose time has come:\n"
+        f"\n\nTheir open Curiosities: things you've been wondering about them, "
+        f"whose time has come:\n"
         f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
-        f"{describe_agenda(agenda, snapshot.user.time_zone)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge documents, with when each helps:\n"
         f"{knowledge_lines or 'None.'}"
@@ -668,128 +619,6 @@ def read_left_alone(
             reason=read_form_text(entry.get("reason")),
         )
     return tuple(chosen.values())
-
-
-def read_pattern_picked(
-    value: Any, by_number: dict[int, RemindedPattern]
-) -> PatternPicked | None:
-    """Find the Pattern in mind a number in the form names.
-
-    Args:
-        value: The number, as the model wrote it.
-        by_number: The Patterns in mind, by number.
-
-    Returns:
-        The Pattern; None if the value isn't one of their numbers.
-    """
-    number = read_number(value)
-    item = None if number is None else by_number.get(number)
-    if item is None:
-        return None
-    return PatternPicked(pattern_id=item.pattern.id, pattern=item.pattern.pattern)
-
-
-def read_pattern_offered(
-    value: Any, by_number: dict[int, RemindedPattern]
-) -> PatternPicked | None:
-    """Find the Pattern in mind the form offers, if it may be offered.
-
-    Only a confirmed Pattern may be: an unmatched one is never offered as a
-    Pattern, whatever the model wrote.
-
-    Args:
-        value: The number, as the model wrote it.
-        by_number: The Patterns in mind, by number.
-
-    Returns:
-        The Pattern; None if the value isn't the number of a confirmed one.
-    """
-    number = read_number(value)
-    item = None if number is None else by_number.get(number)
-    if item is None or item.pattern.state != PatternState.CONFIRMED:
-        return None
-    return PatternPicked(pattern_id=item.pattern.id, pattern=item.pattern.pattern)
-
-
-def read_pattern_to_share(
-    value: Any, offered: PatternToShare | None
-) -> PatternPicked | None:
-    """Read whether the form shares the ready Pattern code offered.
-
-    Args:
-        value: The `share_pattern` field's value.
-        offered: The ready Pattern code offered; None for none.
-
-    Returns:
-        The Pattern, with its approved wording; None unless one was offered
-        and the form says true.
-    """
-    if offered is None or value is not True:
-        return None
-    return PatternPicked(
-        pattern_id=offered.pattern.id, pattern=offered.pattern_type.approved_wording
-    )
-
-
-def read_pattern_raised(
-    value: Any, contested: Sequence[ContestedPattern]
-) -> PatternPicked | None:
-    """Find the Pattern the form says the User raised themselves.
-
-    Args:
-        value: The `raised_pattern` field's value: a number.
-        contested: The Patterns the User disagreed with, numbered.
-
-    Returns:
-        The Pattern, with its approved wording; None if the value isn't one
-        of their numbers.
-    """
-    number = read_number(value)
-    for item in contested:
-        if item.number == number:
-            return PatternPicked(
-                pattern_id=item.pattern.id,
-                pattern=item.pattern_type.approved_wording,
-            )
-    return None
-
-
-def read_pattern_named(
-    value: Any, told: Sequence[ToldPatternInMind]
-) -> PatternPicked | None:
-    """Find the told Pattern the form links today's story to.
-
-    Args:
-        value: The `named_pattern` field's value: a number.
-        told: The Patterns the Companion told the User, numbered.
-
-    Returns:
-        The Pattern, with the wording it is shown in; None if the value
-        isn't one of their numbers.
-    """
-    number = read_number(value)
-    for item in told:
-        if item.number == number:
-            return PatternPicked(pattern_id=item.pattern.id, pattern=item.wording)
-    return None
-
-
-def read_patterns_picked(
-    value: Any, by_number: dict[int, RemindedPattern]
-) -> tuple[PatternPicked, ...]:
-    """Find the Patterns in mind a list of numbers in the form names.
-
-    Args:
-        value: The field's value: a list of Pattern numbers.
-        by_number: The Patterns in mind, by number.
-
-    Returns:
-        The Patterns, each once; unknown numbers are skipped.
-    """
-    if not isinstance(value, list):
-        return ()
-    found = (read_pattern_picked(number, by_number) for number in value)
-    return tuple(dict.fromkeys(item for item in found if item))
 
 
 def read_curiosities_to_raise(
@@ -956,10 +785,6 @@ def read_reply_plan_form(
     due: DueCuriosities,
     knowledge_documents: dict[int, KnowledgeDocument],
     check_in_kinds: Sequence[CheckInKind] = (),
-    patterns: Sequence[RemindedPattern] = (),
-    pattern_to_share: PatternToShare | None = None,
-    contested: Sequence[ContestedPattern] = (),
-    told: Sequence[ToldPatternInMind] = (),
 ) -> ReplyPlanForm | None:
     """Read the Reply Plan model's JSON form.
 
@@ -971,14 +796,7 @@ def read_reply_plan_form(
     numbers in the Knowledge list. A missing or odd "send_photo" reads as
     allowed, and a missing or odd "ask_why" as not said. The Read is said
     only when there is one and "say_read" is true. A Check-in is chosen only
-    from the Kinds offered. Patterns are named by their numbers in the
-    Patterns in mind; one is offered only when the Read is said, and an
-    offered one counts as used. A Pattern is shared only when code offered
-    a ready one, and always when code offered one and the form says they
-    asked what patterns the Companion sees in them. One the User disagreed
-    with is talked about only when the form names it as raised by them,
-    and one the Companion told them is named only from the list shown. A
-    missing or odd Learning Aim reads as none.
+    from the Kinds offered. A missing or odd Learning Aim reads as none.
 
     Args:
         answer: The model's answer.
@@ -988,10 +806,6 @@ def read_reply_plan_form(
             by number.
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
-        patterns: The Patterns in mind the model was shown, numbered.
-        pattern_to_share: The ready Pattern code offered it; None for none.
-        contested: The Patterns the User disagreed with, numbered.
-        told: The Patterns the Companion told them, numbered.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -1012,14 +826,6 @@ def read_reply_plan_form(
     read = read_form_text(parsed.get("read"))
     say_read = bool(read) and parsed.get("say_read") is True
     by_number = {item.number: item for item in reminded}
-    patterns_by_number = {item.number: item for item in patterns}
-    offered = (
-        read_pattern_offered(parsed.get("offer_pattern"), patterns_by_number)
-        if say_read
-        else None
-    )
-    used = read_patterns_picked(parsed.get("patterns_used"), patterns_by_number)
-    asked_for_patterns = parsed.get("asked_for_patterns") is True
     form = ReplyPlanForm(
         need=need,
         guidance=read_form_text(parsed.get("guidance")),
@@ -1041,14 +847,6 @@ def read_reply_plan_form(
         read=read,
         say_read=say_read,
         check_in=read_check_in_choice(parsed.get("check_in"), check_in_kinds),
-        patterns_used=tuple(dict.fromkeys([*used, *([offered] if offered else [])])),
-        pattern_offered=offered,
-        pattern_to_share=read_pattern_to_share(
-            asked_for_patterns or parsed.get("share_pattern"), pattern_to_share
-        ),
-        pattern_raised=read_pattern_raised(parsed.get("raised_pattern"), contested),
-        pattern_named=read_pattern_named(parsed.get("named_pattern"), told),
-        asked_for_patterns=asked_for_patterns,
         curiosity_not_asked_why=read_form_text(parsed.get("no_curiosity_why")),
         curiosity_taken=read_curiosity_taken(parsed.get("curiosity_taken"), due),
         follow_up_curiosity=(
@@ -1071,9 +869,8 @@ def settle_curiosities(
 ) -> ReplyPlanForm:
     """Hold the form's Curiosities to what the picked Need and the reply allow.
 
-    A reply that tells them a Pattern asks no Curiosity, and when Admins
-    hold Curiosities back from a reply that asks why, such a reply asks
-    none too. Under a Need that asks Curiosities by default, a reply that
+    When Admins hold Curiosities back from a reply that asks why, such a
+    reply asks none. Under a Need that asks Curiosities by default, a reply that
     asks none of those offered keeps the reason. Following up the Curiosity
     asked earlier in the Conversation is held by the same rules, never
     happens under a Need that never asks one, and gives way to asking a new
@@ -1084,9 +881,9 @@ def settle_curiosities(
         form: The form, as read.
         need: The Need the reply follows.
         due: The Curiosities the reply may ask under that Need.
-        held_back_why: Why the reply holds Curiosities back: it tells them
-            a Pattern, or it asks why they feel as they do while Admins
-            hold Curiosities back from such a reply; "" when it doesn't.
+        held_back_why: Why the reply holds Curiosities back: it asks why
+            they feel as they do while Admins hold Curiosities back from
+            such a reply; "" when it doesn't.
 
     Returns:
         The form, asking a Curiosity only when one was offered under the
@@ -1310,8 +1107,6 @@ def format_reply_guidance(
     left_alone_section: str,
     curiosities_section: str,
     past_days: Sequence[str] = (),
-    open_needs_line: str = "",
-    pattern_section: str = "",
     dropped_topics_section: str = "",
 ) -> ReplyGuidance:
     """Write what the Reply Plan adds to the reply's instructions.
@@ -1328,22 +1123,16 @@ def format_reply_guidance(
         left_alone_section: The Life Threads to leave alone; "" if none.
         curiosities_section: The Curiosity to ask; "" if none.
         past_days: What each call of the past-day tool read, in order.
-        open_needs_line: What the Agenda still wants to learn, given when a
-            lead or supporting Move asks a question; "" otherwise.
-        pattern_section: The ready Pattern to tell them, or the Pattern
-            they disagreed with and raised themselves; "" for neither.
         dropped_topics_section: The topics they asked Zeph to drop; "" if
             none.
 
     Returns:
         The Threads to leave alone and the topics they asked to drop as
         boundaries; the Need and how to reply,
-        the Read when the plan says to give it now with the Pattern it
-        offers, if any, the lead and supporting
+        the Read when the plan says to give it now, the lead and supporting
         Moves and how to make them, the guidance, the mood, the note, the
-        Pattern to tell them, the Threads to bring up and the Curiosity to
-        ask as the plan; and the past days it read, with what the reply
-        remembers.
+        Threads to bring up and the Curiosity to ask as the plan; and the
+        past days it read, with what the reply remembers.
     """
     lines = [f"What they need from you right now: {need.name}.", need.how_to_reply]
     if plan.say_read:
@@ -1351,21 +1140,12 @@ def format_reply_guidance(
             "Your Read of what is really going on, to give in this reply as your "
             f"view, never as fact: {plan.read}"
         )
-    if plan.pattern_offered:
-        lines.append(
-            "It comes from something you've noticed keeps showing up in their "
-            f"life: {plan.pattern_offered.pattern} Offer it as what you notice "
-            '("here\'s what I notice…"), never as fact, and let them say '
-            "whether it fits."
-        )
     if picked.lead:
         lines.append(f"Lead with: {picked.lead.name}. {picked.lead.how_to_do_it}")
     if picked.support:
         lines.append(
             f"Support it with: {picked.support.name}. {picked.support.how_to_do_it}"
         )
-    if open_needs_line and picked.asks_a_question:
-        lines.append(open_needs_line)
     if plan.guidance:
         lines.append(plan.guidance)
     if understanding.mood:
@@ -1375,7 +1155,7 @@ def format_reply_guidance(
     if ask_why_note:
         lines.append(ask_why_note)
     reply_plan = "\n".join(lines)
-    for section in (pattern_section, threads_section, curiosities_section):
+    for section in (threads_section, curiosities_section):
         if section:
             reply_plan += f"\n\n{section}"
     past_days_section = (
@@ -1391,42 +1171,6 @@ def format_reply_guidance(
     )
 
 
-def format_pattern_for_reply(
-    form: ReplyPlanForm,
-    offered: PatternToShare | None,
-    contested: Sequence[ContestedPattern],
-    told: Sequence[ToldPatternInMind] = (),
-) -> str:
-    """Write the reply's section on the Pattern it tells them or talks about.
-
-    Args:
-        form: The form the reply follows.
-        offered: The ready Pattern code offered; None for none.
-        contested: The Patterns the User disagreed with, numbered.
-        told: The Patterns the Companion told them, numbered.
-
-    Returns:
-        How to tell them the ready Pattern, when the form shares it; else
-        how to talk about the one they disagreed with and raised
-        themselves; else what to say when they ask what patterns the
-        Companion sees in them; else how to link today's story to a
-        Pattern it told them; "" for none of these.
-    """
-    if form.pattern_to_share is not None and offered is not None:
-        return format_pattern_to_share_for_reply(offered)
-    if form.pattern_raised is not None:
-        for raised in contested:
-            if raised.pattern.id == form.pattern_raised.pattern_id:
-                return format_raised_pattern_for_reply(raised)
-    if form.asked_for_patterns:
-        return format_asked_for_patterns_for_reply(told)
-    if form.pattern_named is not None:
-        for named in told:
-            if named.pattern.id == form.pattern_named.pattern_id:
-                return format_named_pattern_for_reply(named)
-    return ""
-
-
 def describe_reply_plan_shape(
     need: Need,
     picked: PickedMoves,
@@ -1434,8 +1178,6 @@ def describe_reply_plan_shape(
     reminded: Sequence[RemindedThread],
     check_in_kinds_offered: int = 0,
     curiosities_offered: int = 0,
-    pattern_to_share_offered: bool = False,
-    agenda: Sequence[AgendaEntry] = (),
 ) -> ReplyPlanShape:
     """Describe the shape of a Reply Plan for the Model Call Log.
 
@@ -1447,19 +1189,14 @@ def describe_reply_plan_shape(
         check_in_kinds_offered: How many Check-in Kinds it could weave in.
         curiosities_offered: How many Curiosities it could ask under the
             Need.
-        pattern_to_share_offered: Whether code offered it a ready Pattern
-            to share.
-        agenda: The Agenda entries it was given.
 
     Returns:
         The Need, the lead, supporting and next Moves' names, how many Life
         Threads were reminded, brought up, left alone and held back,
         whether a Read was formed and said, how many Check-in Kinds were
-        offered and which it chose, whether a Pattern was used and
-        offered, how many Curiosities were offered and whether one is
-        asked, whether a ready Pattern was offered and is to be shared,
-        each Agenda entry's kind of aim and the Learning Aim's shape; never
-        any words.
+        offered and which it chose, how many Curiosities were offered and
+        whether one is asked, and the Learning Aim's shape; never any
+        words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1477,13 +1214,8 @@ def describe_reply_plan_shape(
         read_said=form.say_read,
         check_in_kinds_offered=check_in_kinds_offered,
         check_in_kind=form.check_in.kind if form.check_in else None,
-        pattern_used=bool(form.patterns_used),
-        pattern_offered=form.pattern_offered is not None,
         curiosities_offered=curiosities_offered,
         curiosity_asked=bool(form.curiosities),
-        pattern_to_share_offered=pattern_to_share_offered,
-        pattern_share_planned=form.pattern_to_share is not None,
-        agenda_aims=tuple(entry.kind for entry in agenda),
         learning_aim=(
             describe_learning_aim_shape(form.learning_aim)
             if form.learning_aim
@@ -1503,8 +1235,7 @@ class ReplyPlanService:
     asks a question and was made in the previous reply), which Move it means
     to make next and why, which Memory Categories and Knowledge matter,
     which Life Threads to bring up or leave alone, which Curiosity to ask
-    (as the picked Need treats them), which
-    Patterns in mind its Read is built on and whether to offer one, whether a
+    (as the picked Need treats them), whether a
     Shared Photo may be sent, whether to ask why and, when a Check-in is
     due, whether one of its Kinds fits this reply. It sees this
     Conversation's earlier Reply Plans with where the Conversation was, the
@@ -1549,11 +1280,6 @@ class ReplyPlanService:
         due: DueCuriosities,
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
-        patterns: Sequence[RemindedPattern] = (),
-        agenda: Sequence[AgendaEntry] = (),
-        pattern_to_share: PatternToShare | None = None,
-        contested: Sequence[ContestedPattern] = (),
-        told: Sequence[ToldPatternInMind] = (),
     ) -> PlannedReply:
         """Make and save the Reply Plan of the Conversation's newest Message.
 
@@ -1568,12 +1294,10 @@ class ReplyPlanService:
         Curiosity. No Curiosity is raised under a Need that never asks one,
         or, while Admins hold Curiosities back then, in a reply that asks why;
         under a Need that asks by default, why none was asked is saved
-        with the form. A reply that tells them a ready Pattern asks nothing
-        else: no asking why, no Curiosity and no Move that asks a question.
-        An unreadable form or a
+        with the form. An unreadable form or a
         failed call falls back to the fallback Need with no Moves and no
         Memory Categories, so the reply still goes, with no Life Thread,
-        no Curiosity brought up, no Check-in and no Pattern shared.
+        no Curiosity brought up and no Check-in.
 
         Args:
             snapshot: The User being answered.
@@ -1588,20 +1312,10 @@ class ReplyPlanService:
                 Message, closest first.
             check_in_kinds: The Check-in Kinds it may weave in, when code
                 allows a due Check-in; empty when none is.
-            patterns: The Patterns in mind, numbered.
-            agenda: The User's active Explorations; empty while Pattern
-                exploring doesn't work for them or they are struggling. A
-                lead or supporting Move that asks a question is told its
-                open needs.
-            pattern_to_share: The ready Pattern code offers it to share;
-                None for none.
-            contested: The Patterns the User disagreed with, numbered.
-            told: The Patterns the Companion told them that it may build
-                on and name, numbered.
 
         Returns:
-            The saved Reply Plan, what it adds to the reply, the Check-in
-            it chose and the Pattern it is to share.
+            The saved Reply Plan, what it adds to the reply and the Check-in
+            it chose.
         """
         conversation_id = recent.conversation_id
         needs = self._repositories.needs.list_all()
@@ -1641,11 +1355,6 @@ class ReplyPlanService:
                 move_outcomes,
                 check_in_kinds,
                 previous_where,
-                patterns,
-                agenda,
-                pattern_to_share,
-                contested,
-                told,
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
             ),
@@ -1654,10 +1363,6 @@ class ReplyPlanService:
             knowledge_documents,
             check_in_kinds,
             past_days.append,
-            patterns,
-            pattern_to_share,
-            contested,
-            told,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1665,10 +1370,7 @@ class ReplyPlanService:
         else:
             form = model_form
             need = find_need(needs, form.need)
-        shares_pattern = form.pattern_to_share is not None
-        asked_why = not shares_pattern and should_ask_why(
-            understanding.form, form, earlier
-        )
+        asked_why = should_ask_why(understanding.form, form, earlier)
         due_under_need = offered_under(need, due)
         held_by_asking_why = asked_why and snapshot.settings.get(
             CURIOSITY_HELD_WHEN_ASKING_WHY
@@ -1677,15 +1379,10 @@ class ReplyPlanService:
             form,
             need,
             due_under_need,
-            SHARES_A_PATTERN_INSTEAD
-            if shares_pattern
-            else (ASKS_WHY_INSTEAD if held_by_asking_why else ""),
+            ASKS_WHY_INSTEAD if held_by_asking_why else "",
         )
         asks_another_question = (
-            asked_why
-            or bool(form.curiosities)
-            or form.follow_up_curiosity
-            or shares_pattern
+            asked_why or bool(form.curiosities) or form.follow_up_curiosity
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1713,8 +1410,6 @@ class ReplyPlanService:
             reminded,
             len(check_in_kinds),
             len(due_under_need.offered),
-            pattern_to_share is not None,
-            agenda,
         )
         self._model_call_log.record_reply_plan_shape(snapshot, shape)
         ask_why_note = snapshot.settings.get(REPLY_ASK_WHY_NOTE) if asked_why else ""
@@ -1735,15 +1430,12 @@ class ReplyPlanService:
                     due.following_up if form.follow_up_curiosity else None,
                 ),
                 past_days,
-                describe_open_needs_for_reply(agenda),
-                format_pattern_for_reply(form, pattern_to_share, contested, told),
                 format_dropped_topics_for_reply(due),
             ),
             asks_a_question=asks_another_question or picked.asks_a_question,
             may_send_photo=may_send_photo(understanding.form, form),
             check_in=woven_check_in_from_plan(snapshot, form, check_in_kinds),
             shape=shape,
-            pattern_to_share=pattern_to_share if shares_pattern else None,
         )
 
     def _previous_conversation_plans(self, recent: RecentMessages) -> list[ReplyPlan]:
@@ -1829,10 +1521,6 @@ class ReplyPlanService:
         knowledge_documents: dict[int, KnowledgeDocument],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
-        patterns: Sequence[RemindedPattern] = (),
-        pattern_to_share: PatternToShare | None = None,
-        contested: Sequence[ContestedPattern] = (),
-        told: Sequence[ToldPatternInMind] = (),
     ) -> ReplyPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1848,11 +1536,6 @@ class ReplyPlanService:
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
                 tool read.
-            patterns: The Patterns in mind it was shown, numbered.
-            pattern_to_share: The ready Pattern code offered it; None for
-                none.
-            contested: The Patterns the User disagreed with, numbered.
-            told: The Patterns the Companion told them, numbered.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1882,10 +1565,6 @@ class ReplyPlanService:
             due,
             knowledge_documents,
             check_in_kinds,
-            patterns,
-            pattern_to_share,
-            contested,
-            told,
         )
         if form is None:
             logger.warning(

@@ -59,8 +59,6 @@ const onboardedUser: Me = {
   photo_viewing_enabled: true,
   photo_viewing_available: true,
   directness: "balanced",
-  contested_gathering_enabled: true,
-  pattern_sharing_works: false,
   personal_stickers_available: true,
   onboarding_completed_at: "2026-11-11T09:00:00Z",
   role: "user",
@@ -263,9 +261,7 @@ describe("AccountSettings", () => {
     renderWithQueries(<AccountSettings copy={editedCopy} />);
 
     expect(
-      await screen.findByText(
-        "Messages are otherwise kept for 14 days. Quotes Zeph keeps as evidence stay until you delete them.",
-      ),
+      await screen.findByText("Messages are otherwise kept for 14 days."),
     ).toBeInTheDocument();
   });
 
@@ -283,11 +279,7 @@ describe("AccountSettings", () => {
       />,
     );
 
-    expect(
-      await screen.findByText(
-        "Kept for just 1 day. Quotes Zeph keeps as evidence stay until you delete them.",
-      ),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Kept for just 1 day.")).toBeInTheDocument();
   });
 
   it("deletes the User's data only after confirming in the dialog", async () => {
@@ -513,45 +505,6 @@ describe("AccountSettings", () => {
         /what it thinks is really going on, and how it asks you things/,
       ),
     ).toBeInTheDocument();
-  });
-
-  it("hides the switch for noticing after a disagreement until Pattern sharing works", async () => {
-    renderWithQueries(<AccountSettings copy={seedCopy()} />);
-
-    await screen.findByRole("region", { name: "How direct Zeph is" });
-    expect(
-      screen.queryByRole("region", { name: "Keep noticing after I disagree" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("shows the switch for noticing after a disagreement, on, and saves it off", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...onboardedUser,
-      pattern_sharing_works: true,
-      changed_in_chat: { contested_gathering: "2026-11-07T09:00:00Z" },
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<AccountSettings copy={seedCopy()} />);
-
-    const section = await screen.findByRole("region", {
-      name: "Keep noticing after I disagree",
-    });
-    expect(
-      within(section).getByText(/it never brings it up again unless you do/),
-    ).toBeInTheDocument();
-    expect(
-      within(section).getByText("Changed in chat · 7 Nov"),
-    ).toBeInTheDocument();
-    const gathering = within(section).getByRole("switch", {
-      name: "Keep noticing after I disagree",
-    });
-    expect(gathering).toBeChecked();
-
-    await user.click(gathering);
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      contested_gathering_enabled: false,
-    });
   });
 
   it("saves a new directness straight away", async () => {

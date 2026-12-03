@@ -1,6 +1,6 @@
 # Free Agenda places aim at parts of life and unmatched Patterns
 
-Status: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 05. Amended the same day (issue 07): one place is always kept for a part of life, see below. Builds on ADR-0034; extends ADR-0024.
+Status: superseded by ADR-0038 (4 Dec 2026): the Intelligence Engine replaces the Pattern pipeline, and this was removed in intelligence-engine issue 01. Was: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 05. Amended the same day (issue 07): one place is always kept for a part of life, see below. Builds on ADR-0034; extends ADR-0024.
 
 The Agenda only held Explorations of Patterns of a Pattern Type. A new User has none, and a User whose stories are all about one part of life only gets questions about that part. When a chat was practical (van electrics), Zeph never turned toward the person, so tagging had nothing to work with. Meanwhile unmatched Patterns ("chooses the hardest version of things") were real signals that only shaped the Read.
 

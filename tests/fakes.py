@@ -24,9 +24,7 @@ from companion.core.models import (
     WebSearchResult,
     join_instructions,
 )
-from companion.core.pattern_sharing import SHARED_CHECK_PROMPT
 from companion.core.ports import ChatTool
-from companion.core.predictions import GIVEN_CHECK_PROMPT
 from companion.core.typing_keeper import TYPING_WAIT_PREFIX
 from companion.core.woven_check_ins import BROUGHT_UP_CHECK_PROMPT
 
@@ -592,14 +590,8 @@ def reply_plan_answer(
     read: str = "",
     say_read: object = False,
     check_in: object = None,
-    patterns_used: Sequence[object] = (),
-    offer_pattern: object = None,
     no_curiosity_why: object = None,
     curiosity_taken: object = None,
-    share_pattern: object = False,
-    raised_pattern: object = None,
-    named_pattern: object = None,
-    asked_for_patterns: object = False,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
 ) -> str:
@@ -634,24 +626,11 @@ def reply_plan_answer(
         check_in: The Check-in to weave in, e.g. {"kind": "A follow-up",
             "note": "..."}, or anything else a model might write there; None
             for none.
-        patterns_used: The numbers of the Patterns in mind the Read is built
-            on, or anything else a model might write there.
-        offer_pattern: The number of the Pattern the reply offers, or
-            anything else a model might write there; None for none.
         no_curiosity_why: Why no Curiosity is asked, or anything else a
             model might write there; None for no reason.
         curiosity_taken: How they took the Curiosity asked in the last
             reply, or anything else a model might write there; None for not
             said.
-        share_pattern: Whether the reply tells them the ready Pattern, or
-            anything else a model might write there.
-        raised_pattern: The number of the Pattern they disagreed with and
-            raised themselves, or anything else a model might write there.
-        named_pattern: The number of the Pattern Zeph told them that the
-            reply links today's story to, or anything else a model might
-            write there.
-        asked_for_patterns: Whether they ask what patterns Zeph sees in
-            them, or anything else a model might write there.
         follow_up_curiosity: Whether the reply follows up the Curiosity
             asked earlier in the Conversation, or anything else a model
             might write there.
@@ -687,14 +666,8 @@ def reply_plan_answer(
         "knowledge": knowledge,
         "send_photo": send_photo,
         "check_in": check_in,
-        "patterns_used": list(patterns_used),
-        "offer_pattern": offer_pattern,
         "no_curiosity_why": no_curiosity_why,
         "curiosity_taken": curiosity_taken,
-        "share_pattern": share_pattern,
-        "raised_pattern": raised_pattern,
-        "named_pattern": named_pattern,
-        "asked_for_patterns": asked_for_patterns,
         "follow_up_curiosity": follow_up_curiosity,
     }
     if ask_why is not None:
@@ -744,10 +717,6 @@ class ScriptedChatModel:
         portrait_prompt: str = "",
         curiosity_keeping_prompt: str = "",
         move_outcome_keeping_prompt: str = "",
-        pattern_keeping_prompt: str = "",
-        pattern_tagging_prompt: str = "",
-        pattern_matching_prompt: str = "",
-        pattern_other_side_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -771,14 +740,6 @@ class ScriptedChatModel:
                 keeping call.
             move_outcome_keeping_prompt: The instructions that mark a Move
                 Outcome keeping call.
-            pattern_keeping_prompt: The instructions that mark a Pattern
-                keeping call.
-            pattern_tagging_prompt: The instructions that mark a Pattern
-                tagging call.
-            pattern_matching_prompt: The instructions that mark a Pattern
-                matching call.
-            pattern_other_side_prompt: The instructions that mark a call
-                arguing the other side of a Pattern.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -792,12 +753,6 @@ class ScriptedChatModel:
         self._curiosity_keeping_answers: list[str | Exception] = []
         self._brought_up_check_answers: list[str | Exception] = []
         self._move_outcome_keeping_answers: list[str | Exception] = []
-        self._pattern_keeping_answers: list[str | Exception] = []
-        self._pattern_tagging_answers: list[str | Exception] = []
-        self._pattern_matching_answers: list[str | Exception] = []
-        self._other_side_answers: list[str | Exception] = []
-        self._shared_check_answers: list[str | Exception] = []
-        self._given_check_answers: list[str | Exception] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
         self.safeguard_prompt = safeguard_prompt
@@ -810,10 +765,6 @@ class ScriptedChatModel:
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
         self.portrait_prompt = portrait_prompt
         self.move_outcome_keeping_prompt = move_outcome_keeping_prompt
-        self.pattern_keeping_prompt = pattern_keeping_prompt
-        self.pattern_tagging_prompt = pattern_tagging_prompt
-        self.pattern_matching_prompt = pattern_matching_prompt
-        self.pattern_other_side_prompt = pattern_other_side_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
@@ -826,12 +777,6 @@ class ScriptedChatModel:
         self.curiosity_keeping_calls: list[ChatModelCall] = []
         self.brought_up_check_calls: list[ChatModelCall] = []
         self.move_outcome_keeping_calls: list[ChatModelCall] = []
-        self.pattern_keeping_calls: list[ChatModelCall] = []
-        self.pattern_tagging_calls: list[ChatModelCall] = []
-        self.pattern_matching_calls: list[ChatModelCall] = []
-        self.other_side_calls: list[ChatModelCall] = []
-        self.shared_check_calls: list[ChatModelCall] = []
-        self.given_check_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
         self.call_order: list[str] = []
@@ -925,60 +870,6 @@ class ScriptedChatModel:
                 returned, to act like a failing model.
         """
         self._move_outcome_keeping_answers.extend(answers)
-
-    def script_pattern_keeping(self, *answers: str | Exception) -> None:
-        """Queue Pattern keeping answers, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._pattern_keeping_answers.extend(answers)
-
-    def script_pattern_tagging(self, *answers: str | Exception) -> None:
-        """Queue Pattern tagging answers, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._pattern_tagging_answers.extend(answers)
-
-    def script_pattern_matching(self, *answers: str | Exception) -> None:
-        """Queue Pattern matching answers, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._pattern_matching_answers.extend(answers)
-
-    def script_other_side(self, *answers: str | Exception) -> None:
-        """Queue answers of the call arguing the other side, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._other_side_answers.extend(answers)
-
-    def script_shared_check(self, *answers: str | Exception) -> None:
-        """Queue answers to whether a message shared its Pattern, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._shared_check_answers.extend(answers)
-
-    def script_given_check(self, *answers: str | Exception) -> None:
-        """Queue answers to whether a message gave a Prediction, one per call.
-
-        Args:
-            answers: The JSON answers; an exception is raised instead of
-                returned, to act like a failing model.
-        """
-        self._given_check_answers.extend(answers)
 
     def script_asked_check(self, *answers: str | Exception) -> None:
         """Queue answers to whether a reply asked its Curiosity, one per call.
@@ -1098,48 +989,6 @@ class ScriptedChatModel:
                 else json.dumps({"move_outcomes": []})
             )
         elif (
-            self.pattern_tagging_prompt and instructions == self.pattern_tagging_prompt
-        ):
-            self.pattern_tagging_calls.append(call)
-            self.call_order.append("pattern_tagging")
-            answer = (
-                self._pattern_tagging_answers.pop(0)
-                if self._pattern_tagging_answers
-                else json.dumps({"observations": []})
-            )
-        elif (
-            self.pattern_matching_prompt
-            and instructions == self.pattern_matching_prompt
-        ):
-            self.pattern_matching_calls.append(call)
-            self.call_order.append("pattern_matching")
-            answer = (
-                self._pattern_matching_answers.pop(0)
-                if self._pattern_matching_answers
-                else json.dumps({"pattern_type": None})
-            )
-        elif (
-            self.pattern_other_side_prompt
-            and instructions == self.pattern_other_side_prompt
-        ):
-            self.other_side_calls.append(call)
-            self.call_order.append("pattern_other_side")
-            answer = (
-                self._other_side_answers.pop(0)
-                if self._other_side_answers
-                else json.dumps({"better_explanation": False, "why": "It fits."})
-            )
-        elif (
-            self.pattern_keeping_prompt and instructions == self.pattern_keeping_prompt
-        ):
-            self.pattern_keeping_calls.append(call)
-            self.call_order.append("pattern_keeping")
-            answer = (
-                self._pattern_keeping_answers.pop(0)
-                if self._pattern_keeping_answers
-                else json.dumps({"patterns": []})
-            )
-        elif (
             self.memory_processing_prompt
             and instructions == self.memory_processing_prompt
         ):
@@ -1204,22 +1053,6 @@ class ScriptedChatModel:
                 self._when_it_helps_answers.pop(0)
                 if self._when_it_helps_answers
                 else DEFAULT_WHEN_IT_HELPS
-            )
-        elif instructions == SHARED_CHECK_PROMPT:
-            self.shared_check_calls.append(call)
-            self.call_order.append("shared_check")
-            answer = (
-                self._shared_check_answers.pop(0)
-                if self._shared_check_answers
-                else json.dumps({"shared": False, "prediction": ""})
-            )
-        elif instructions == GIVEN_CHECK_PROMPT:
-            self.given_check_calls.append(call)
-            self.call_order.append("given_check")
-            answer = (
-                self._given_check_answers.pop(0)
-                if self._given_check_answers
-                else json.dumps({"given": False, "prediction": ""})
             )
         elif instructions == ASKED_CHECK_PROMPT:
             self.asked_check_calls.append(call)

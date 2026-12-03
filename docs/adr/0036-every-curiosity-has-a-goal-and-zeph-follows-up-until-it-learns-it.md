@@ -2,6 +2,8 @@
 
 Status: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issues 02 and 03 (Pattern guesses). Amends ADR-0017 and ADR-0026.
 
+Changed by ADR-0038 (4 Dec 2026): Pattern guesses and the Agenda are gone (old Pattern guesses became open guesses), and partly or not learned waits `curiosity_wait_again_days` (the renamed `exploration_wait_days`). The rest stands.
+
 In production a Curiosity's "why" was backstory ("the conversation ended before…"), not what Zeph wanted to learn, and once asked it counted as done, even when the answer was vague. Only "guess" Curiosities carried a guess, and those were small facts ("Is your girlfriend Malaysian?"). A short answer or a change of subject counted as a brush-off, so two of them made Zeph back off from someone who may just text briefly.
 
 We now give every Curiosity a goal and, where Zeph has one, a guess, and Zeph keeps following up until it learns the goal, the User brushes it off, or the moment changes.

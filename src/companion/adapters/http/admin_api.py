@@ -31,7 +31,6 @@ from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     AdminCheckInChanges,
-    AimKind,
     ChatSetting,
     CheckInFrequency,
     CheckInKind,
@@ -41,7 +40,6 @@ from companion.core.models import (
     CheckInScheduleEntry,
     CheckInStatus,
     CuriosityTreatment,
-    Familiarity,
     Feature,
     FeatureReason,
     FeatureStatus,
@@ -73,7 +71,6 @@ from companion.core.models import (
     MoveDirection,
     Need,
     NeedDetails,
-    PatternState,
     PauseLength,
     ReplyPlanShape,
     RiskType,
@@ -113,9 +110,6 @@ class AdminUserResponse(BaseModel):
     life_thread_count: int
     move_outcome_count: int
     has_portrait: bool
-    pattern_counts: dict[PatternState, int]
-    kept_quote_count: int
-    familiarity: Familiarity
 
 
 class HeldBackResponse(BaseModel):
@@ -403,9 +397,8 @@ class SafeguardEventsResponse(BaseModel):
 class CheckInKindResponse(BaseModel):
     """A Check-in Kind as Admins see it, with its fixed behaviour.
 
-    `sends_shared_photo`, `raises_curiosity` and `shares_pattern` say
-    whether it sends a Shared Photo, asks a Curiosity or shares a ready
-    Pattern; Admins can't change them.
+    `sends_shared_photo` and `raises_curiosity` say whether it sends a
+    Shared Photo or asks a Curiosity; Admins can't change them.
     """
 
     id: str
@@ -413,7 +406,6 @@ class CheckInKindResponse(BaseModel):
     description: str
     sends_shared_photo: bool
     raises_curiosity: bool
-    shares_pattern: bool
 
 
 class CheckInKindOverviewResponse(CheckInKindResponse):
@@ -626,7 +618,7 @@ class LearningAimShapeResponse(BaseModel):
 
 
 class ReplyPlanShapeResponse(BaseModel):
-    """The shape of a Reply Plan: the Need, Move names, counts, Read and Pattern facts.
+    """The shape of a Reply Plan: the Need, Move names, counts and Read facts.
 
     Never any words.
     """
@@ -644,14 +636,8 @@ class ReplyPlanShapeResponse(BaseModel):
     read_said: bool
     check_in_kinds_offered: int
     check_in_kind: str | None
-    pattern_used: bool
-    pattern_offered: bool
     curiosities_offered: int | None
     curiosity_asked: bool | None
-    pattern_to_share_offered: bool | None
-    pattern_share_planned: bool | None
-    pattern_shared: bool | None
-    agenda_aims: list[AimKind] | None
     learning_aim: LearningAimShapeResponse | None
 
 
@@ -660,13 +646,6 @@ class CheckInShapeResponse(BaseModel):
 
     kind: str
     brought_up: bool
-
-
-class TaggingShapeResponse(BaseModel):
-    """How many Observations a Pattern tagging call wrote and code dropped."""
-
-    tagged: int
-    dropped: int
 
 
 class CuriosityKeepingShapeResponse(BaseModel):
@@ -693,7 +672,6 @@ class ModelCallResponse(BaseModel):
     understanding_shape: UnderstandingShapeResponse | None
     check_in_shape: CheckInShapeResponse | None
     reply_plan_shape: ReplyPlanShapeResponse | None
-    tagging_shape: TaggingShapeResponse | None
     curiosity_keeping_shape: CuriosityKeepingShapeResponse | None
 
 
@@ -943,7 +921,6 @@ def to_check_in_kind_response(kind: CheckInKind) -> CheckInKindResponse:
         description=kind.description,
         sends_shared_photo=kind.sends_shared_photo,
         raises_curiosity=kind.raises_curiosity,
-        shares_pattern=kind.shares_pattern,
     )
 
 
@@ -1197,14 +1174,8 @@ def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeRespons
         read_said=shape.read_said,
         check_in_kinds_offered=shape.check_in_kinds_offered,
         check_in_kind=shape.check_in_kind,
-        pattern_used=shape.pattern_used,
-        pattern_offered=shape.pattern_offered,
         curiosities_offered=shape.curiosities_offered,
         curiosity_asked=shape.curiosity_asked,
-        pattern_to_share_offered=shape.pattern_to_share_offered,
-        pattern_share_planned=shape.pattern_share_planned,
-        pattern_shared=shape.pattern_shared,
-        agenda_aims=list(shape.agenda_aims) if shape.agenda_aims is not None else None,
         learning_aim=(
             to_learning_aim_shape_response(shape.learning_aim)
             if shape.learning_aim
@@ -1273,13 +1244,6 @@ def to_model_call_response(call: ModelCall) -> ModelCallResponse:
         reply_plan_shape=(
             to_reply_plan_shape_response(call.reply_plan_shape)
             if call.reply_plan_shape
-            else None
-        ),
-        tagging_shape=(
-            TaggingShapeResponse(
-                tagged=call.tagging_shape.tagged, dropped=call.tagging_shape.dropped
-            )
-            if call.tagging_shape
             else None
         ),
         curiosity_keeping_shape=(
@@ -1418,9 +1382,6 @@ def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
         messages_sent=overview.messages_sent,
         life_thread_count=overview.life_thread_count,
         move_outcome_count=overview.move_outcome_count,
-        pattern_counts=dict(overview.pattern_counts),
-        kept_quote_count=overview.kept_quote_count,
-        familiarity=overview.user.familiarity,
         has_portrait=overview.has_portrait,
     )
 

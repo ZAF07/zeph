@@ -143,52 +143,10 @@ FEATURES: tuple[FeatureDetails, ...] = (
         ),
         in_reply_note=False,
     ),
-    FeatureDetails(
-        feature=Feature.PATTERN_NOTICING,
-        name="Pattern noticing",
-        description=(
-            "When a Conversation ends, Zeph notes what the User said that is "
-            "evidence for or against a Pattern Type in the Pattern Catalog, "
-            "with their exact words. It is silent: nothing reaches a reply. "
-            "It works only while User Memory works. Turning it off deletes "
-            "nothing."
-        ),
-        on_by_default=False,
-        in_reply_note=False,
-    ),
-    FeatureDetails(
-        feature=Feature.PATTERN_EXPLORING,
-        name="Pattern exploring",
-        description=(
-            "Zeph keeps an Agenda of what it is trying to learn about a User's "
-            "suspected Patterns and asks aimed Curiosities to learn it, coming "
-            "back later by a different Approach when an answer says little. It "
-            "works "
-            "only while Pattern noticing works. Turning it off deletes nothing."
-        ),
-        on_by_default=False,
-        needs=Feature.PATTERN_NOTICING,
-        in_reply_note=False,
-    ),
-    FeatureDetails(
-        feature=Feature.PATTERN_SHARING,
-        name="Pattern sharing",
-        description=(
-            "Zeph tells a User a Pattern once code finds it ready, as its "
-            "view, with their own quotes and one Prediction to test, in chat "
-            "or as a Check-in. It works only while Pattern exploring works. "
-            "Turning it off shares nothing and ready Patterns wait."
-        ),
-        on_by_default=False,
-        needs=Feature.PATTERN_EXPLORING,
-        in_reply_note=False,
-    ),
 )
 
 NEEDED_FEATURE_OFF_REASONS = {
     Feature.STICKERS: FeatureReason.STICKERS_OFF,
-    Feature.PATTERN_NOTICING: FeatureReason.PATTERN_NOTICING_OFF,
-    Feature.PATTERN_EXPLORING: FeatureReason.PATTERN_EXPLORING_OFF,
 }
 
 

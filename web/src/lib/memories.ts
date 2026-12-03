@@ -33,11 +33,9 @@ export const memoriesTabs = [
   "memories",
   "about",
   "threads",
-  "patterns",
   "helps",
   "summaries",
   "photos",
-  "quotes",
 ] as const;
 
 /** One tab of the Memories page. */

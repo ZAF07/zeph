@@ -78,16 +78,6 @@ function drawnSetting(
   };
 }
 
-/** Pattern keeping's two limit rows, as `AdminPrompts.html` draws them. */
-const patternThreadsLimit = {
-  label: "Closest Threads to include",
-  hint: "How many of the User’s other Threads, closest in meaning, Pattern keeping is given.",
-};
-const patternDaysLimit = {
-  label: "Days of evidence to include",
-  hint: "How many days behind the evidence Pattern keeping reads, as messages or Day Summaries.",
-};
-
 /** The prompts, models, thinking switches and limits drawn in `AdminPrompts.html`. */
 const promptSettings: AdminSettings = {
   understanding_prompt: drawnSetting(
@@ -110,17 +100,9 @@ const promptSettings: AdminSettings = {
   ),
   response_model: drawnSetting("deepseek-chat", modelHint),
   response_thinking: drawnSetting(false, thinkingHint),
-  pattern_keeping_prompt: drawnSetting(
-    "Start a suspected Pattern only when the same way of acting\nshows in two or more Threads. Confirm or close one from how\nthe User took a view Zeph offered.",
-    "What counts as a Pattern. It runs once a Conversation ends, after Life Threads are kept.",
-  ),
-  pattern_keeping_model: drawnSetting("deepseek-reasoner", modelHint),
-  pattern_keeping_thinking: drawnSetting(true, thinkingHint),
-  pattern_keeping_threads: drawnSetting(8, patternThreadsLimit.hint),
-  pattern_keeping_days: drawnSetting(14, patternDaysLimit.hint),
 };
 
-/** The four core services drawn in `AdminPrompts.html`, in its order. */
+/** The core services drawn in `AdminPrompts.html` that still run, in its order. */
 const coreServices: CoreServices = {
   services: [
     {
@@ -158,21 +140,6 @@ const coreServices: CoreServices = {
       extra_prompts: [],
       extra_prompt_groups: [],
       limits: [],
-    },
-    {
-      name: "Pattern keeping",
-      runs_when: "Conversation end · after Life Threads",
-      description:
-        "Looks across Life Threads for the same way of thinking, feeling or acting, and keeps it as a Pattern.",
-      prompt_key: "pattern_keeping_prompt",
-      model_key: "pattern_keeping_model",
-      thinking_key: "pattern_keeping_thinking",
-      extra_prompts: [],
-      extra_prompt_groups: [],
-      limits: [
-        { key: "pattern_keeping_threads", ...patternThreadsLimit },
-        { key: "pattern_keeping_days", ...patternDaysLimit },
-      ],
     },
   ],
   model_choices: ["deepseek-chat", "deepseek-reasoner"],
