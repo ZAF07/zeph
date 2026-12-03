@@ -643,26 +643,28 @@ def remove_old_evals(connection: sa.Connection) -> None:
     """Remove the Tagging and Whole-pipeline Evals and the Agenda's cases.
 
     The two Evals' cases and results go whatever an Admin changed, since the
-    Evals are gone; a run keeps its other Evals. The Understanding cases about
-    the Agenda go unless an Admin edited or archived one, which is kept and
-    logged.
+    Evals are gone; one an Admin edited or archived is logged in full first,
+    so the edit isn't silently lost. A run keeps its other Evals. The
+    Understanding cases about the Agenda go unless an Admin edited or
+    archived one, which is kept and logged.
 
     Args:
         connection: The migration's database connection.
     """
     evals = {"evals": list(REMOVED_EVALS)}
-    edited = connection.execute(
+    changed_by_an_admin = connection.execute(
         sa.text(
-            "SELECT count(*) FROM eval_cases WHERE eval = ANY(:evals) "
-            "AND (edited OR archived)"
+            "SELECT key, content::text AS content FROM eval_cases "
+            "WHERE eval = ANY(:evals) AND (edited OR archived) ORDER BY key"
         ),
         evals,
-    ).scalar_one()
-    if edited:
+    ).all()
+    for case in changed_by_an_admin:
         logger.warning(
-            "Removed %s edited or archived Tagging or Whole-pipeline Eval "
-            "Cases with their Evals.",
-            edited,
+            "Removed the Eval Case %s with its Eval, which is gone. An Admin "
+            "edited or archived it; its content was:\n%s",
+            case.key,
+            case.content,
         )
     connection.execute(
         sa.text("DELETE FROM eval_case_results WHERE eval = ANY(:evals)"), evals

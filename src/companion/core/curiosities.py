@@ -2003,20 +2003,42 @@ class CuriosityKeeper:
         self._model_call_log.record_curiosity_keeping_shape(
             snapshot, describe_curiosity_keeping_shape(changes, context)
         )
-        gap = gap_to_fill(
+        self._fill_a_gap(
+            user_id,
             categories,
-            self._repositories.user_memory.list_items(user_id),
-            store.list_waiting(user_id),
+            list(context.items.values()),
             asked_to_drop,
+            context.now,
         )
-        if gap is not None:
-            store.save_changes(
-                CuriosityChanges(
-                    added=[fill_a_gap_curiosity(gap, user_id, context.now)],
-                    updated=[],
-                    reactions={},
-                )
+
+    def _fill_a_gap(
+        self,
+        user_id: UUID,
+        categories: Sequence[MemoryCategory],
+        items: Sequence[MemoryItem],
+        asked_to_drop: Sequence[Curiosity],
+        now: datetime,
+    ) -> None:
+        """Write a Fill a gap Curiosity when none is waiting and Zeph knows little.
+
+        Args:
+            user_id: The User whose Conversation ended.
+            categories: Every Memory Category, in order.
+            items: The User's Memory Items.
+            asked_to_drop: The Curiosities they asked Zeph to drop.
+            now: When it is written.
+        """
+        store = self._repositories.curiosities
+        gap = gap_to_fill(categories, items, store.list_waiting(user_id), asked_to_drop)
+        if gap is None:
+            return
+        store.save_changes(
+            CuriosityChanges(
+                added=[fill_a_gap_curiosity(gap, user_id, now)],
+                updated=[],
+                reactions={},
             )
+        )
 
     def _ask(self, snapshot: UserSnapshot, description: str) -> list[Any] | None:
         """Ask the model about the Curiosities, once more if it can't be read.

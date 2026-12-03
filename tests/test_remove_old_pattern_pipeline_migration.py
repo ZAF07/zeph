@@ -223,6 +223,7 @@ def test_the_two_evals_go_and_an_unedited_agenda_case_goes(
     assert "agenda-unclear-story-asked" not in keys
     assert "agenda-counter-test-asked" in keys
     assert "Kept the stored Eval Case agenda-counter-test-asked" in caplog.text
+    assert "Removed the Eval Case a-tagging-case" in caplog.text
     [run] = rows(engine, "SELECT evals, cases_snapshot FROM eval_runs")
     assert run.evals == ["understanding"]
     assert [case["key"] for case in run.cases_snapshot] == ["an-understanding-case"]
