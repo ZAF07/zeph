@@ -2,8 +2,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-import yaml
-
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.case_shapes import CASE_SHAPES, image_names
 from companion.core.evals.cases import InvalidEvalCaseError, require_unique_keys
 from companion.core.evals.models import EvalCase, EvalImage, EvalName
@@ -269,7 +268,7 @@ def read_eval_case_file(
         InvalidEvalCaseError: If two cases share a key, or a case names a
             rule its file doesn't define or an image that isn't there.
     """
-    content = yaml.safe_load(cases_file.read_text())
+    content = read_seed_yaml(cases_file)
     if name == EvalName.PERSONA:
         cases = persona_cases(content)
     elif name == EvalName.UNDERSTANDING:

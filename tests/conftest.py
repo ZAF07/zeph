@@ -1,11 +1,11 @@
 import os
+import sys
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 import pytest
-import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url, text
 from testcontainers.community.postgres import PostgresContainer
@@ -31,6 +31,7 @@ from companion.adapters.postgres.eval_repositories import (
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.app import AppDependencies, create_app
 from tests.fakes import (
     FakeAuthVerifier,
@@ -44,12 +45,18 @@ from tests.fakes import (
     FakeWebSearch,
     ScriptedChatModel,
 )
+from tests.full_run_lock import (
+    full_run_lock_path,
+    is_full_suite_run,
+    take_full_run_lock,
+)
 
 WEBHOOK_SECRET = "test-webhook-secret"
 BOT_USERNAME = "zeph_test_bot"
 DASHBOARD_URL = "http://dashboard.test"
 INITIAL_ADMIN_EMAIL = "owner@example.com"
 POSTGRES_CONTAINER = pytest.StashKey[PostgresContainer]()
+FULL_RUN_LOCK = pytest.StashKey[TextIO]()
 os.environ.setdefault("TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE", "/var/run/docker.sock")
 
 SEED_DIR = Path(__file__).parent.parent / "src/companion/seed"
@@ -76,15 +83,37 @@ class CompanionTestClient(TestClient):
         self.timer = timer
 
 
-def pytest_unconfigure(config: pytest.Config) -> None:
-    """Stop the test run's Postgres once the run is over, if it was started.
+def pytest_configure(config: pytest.Config) -> None:
+    """Make a whole-suite run wait its turn behind another worktree's.
 
     Args:
-        config: This pytest process's config, which keeps the container.
+        config: This pytest process's config, which keeps the held lock.
+    """
+    full_suite_run = is_full_suite_run(
+        test_paths_given=config.args_source != pytest.Config.ArgsSource.TESTPATHS,
+        worker_count=config.getoption("numprocesses", default=None),
+        is_xdist_worker=hasattr(config, "workerinput"),
+    )
+    if not full_suite_run:
+        return
+    lock_path = full_run_lock_path()
+    if lock_path is not None:
+        config.stash[FULL_RUN_LOCK] = take_full_run_lock(lock_path, sys.stderr)
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    """Stop the test run's Postgres, then let the next full run go.
+
+    Args:
+        config: This pytest process's config, which keeps the container and
+            the full-run lock.
     """
     postgres = config.stash.get(POSTGRES_CONTAINER, None)
     if postgres is not None:
         postgres.stop()
+    held_lock = config.stash.get(FULL_RUN_LOCK, None)
+    if held_lock is not None:
+        held_lock.close()
 
 
 @pytest.hookimpl(optionalhook=True)
@@ -207,7 +236,7 @@ def engine(database_url: str) -> Iterator[Engine]:
     seed_moves(engine, MOVES_SEED_FILE, NEEDS_SEED_FILE)
     seed_thought_experiments(engine, THOUGHT_EXPERIMENTS_SEED_FILE)
     PostgresJudgeSettingsRepository(engine).add_missing(
-        yaml.safe_load(JUDGE_SEED_FILE.read_text()), datetime.now(UTC)
+        read_seed_yaml(JUDGE_SEED_FILE), datetime.now(UTC)
     )
     yield engine
     engine.dispose()
@@ -342,5 +371,5 @@ def client(
 @pytest.fixture
 def seeded_settings() -> dict[str, Any]:
     """The platform settings from the seed file, as a fresh install has them."""
-    settings: dict[str, Any] = yaml.safe_load(SEED_FILE.read_text())
+    settings: dict[str, Any] = read_seed_yaml(SEED_FILE)
     return settings

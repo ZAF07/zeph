@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import yaml
-
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.knowledge import knowledge_file_type
 from companion.core.models import KnowledgeUpload
 
@@ -16,7 +15,7 @@ def read_knowledge_seed(seed_file: Path) -> list[KnowledgeUpload]:
     Returns:
         The documents with their files, in the order listed.
     """
-    seed = yaml.safe_load(seed_file.read_text())
+    seed = read_seed_yaml(seed_file)
     return [
         KnowledgeUpload(
             title=document["title"],
