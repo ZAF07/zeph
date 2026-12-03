@@ -75,4 +75,4 @@ Standards and Spec reviews ran on 8ec28db9. Fixed: `VECTOR_STORE_ADAPTER`/`TEXT_
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: (merge to be filled in); work in 407416d7 "Intelligence engine issue 02: knowledge base replaces Knowledge Documents" (implementation and review fixes, squashed for the rebase onto issue 01)
+- Commit: 48f92f1b (merge "Merge branch 'intelligence-02-knowledge-base': knowledge base replaces Knowledge Documents (intelligence-engine issue 02)"); work in 407416d7 "Intelligence engine issue 02: knowledge base replaces Knowledge Documents" (implementation and review fixes, squashed for the rebase onto issue 01), close-out 994888b4 "Intelligence engine issue 02: evidence, criteria ticked, issue archived"
