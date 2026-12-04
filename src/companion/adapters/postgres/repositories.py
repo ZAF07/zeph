@@ -3386,7 +3386,7 @@ class PostgresCuriosityRepository:
             ).all()
         return [_to_curiosity(row) for row in rows]
 
-    def list_with_formulation(self, user_id: UUID) -> list[Curiosity]:
+    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
         """List every one of a User's Curiosities that shares or explores a Formulation.
 
         Args:

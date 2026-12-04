@@ -535,3 +535,38 @@ def test_two_brush_offs_stop_a_formulation_being_brought_up(
     assert formulation_curiosities(engine) == []
     shown = reply_plan_sees(client, chat_model, "anyway, how are you")
     assert PLEASING_HYPOTHESIS not in shown
+
+
+def test_the_keeping_model_is_never_shown_a_waiting_share_curiosity(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    version_id = publish_pleasing(engine, embedder)
+    seed_formulation(engine, clock, version_id)
+    end_conversation(
+        client, chat_model, clock, scheduler, seeded_settings, "long day today", []
+    )
+    clock.advance(timedelta(days=1))
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "another long day",
+        [{"curiosity": 1, "close": True}],
+    )
+
+    keeping_saw = chat_model.curiosity_keeping_calls[-1].history[0].text
+    assert PLEASING_HYPOTHESIS not in keeping_saw
+    [share] = formulation_curiosities(engine)
+    assert share["state"] == "waiting"

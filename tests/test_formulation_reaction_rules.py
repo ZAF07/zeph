@@ -197,3 +197,18 @@ def test_a_held_back_formulation_is_never_picked_to_share() -> None:
     assert (
         pick_to_share([held], by_id, {held.knowledge_version_id}, LIMITS, NOW) is None
     )
+
+
+def test_a_brush_off_is_not_a_reaction_for_the_next_share() -> None:
+    two_at_once = replace(LIMITS, exploring_at_once=2)
+    brushed_off = apply_reaction(
+        formulation(status=EXPLORING, shared_at=NOW - timedelta(days=10)),
+        BRUSHED_OFF,
+        counts(supporting=2),
+        NOW - timedelta(days=9),
+    )
+
+    assert brushed_off.reacted_at is None
+    assert not share_ready(
+        formulation(), counts(supporting=2), [brushed_off], limits=two_at_once
+    )

@@ -1382,10 +1382,11 @@ class Formulation:
         recognised_at: When the User said it fits; None if they haven't.
         rejected_at: When the User said it doesn't fit; None if they
             haven't. A rejected Formulation is never reopened.
-        reacted_at: When the User last reacted to it in any way; None if
-            they haven't since it was shared.
-        brush_offs: How many times in a row the User brushed it off since
-            the newest support it had then.
+        reacted_at: When the User last recognised it, rejected it or said
+            they were unsure; None if they haven't. A brush-off doesn't
+            count.
+        brush_offs: How many times the User brushed it off since the
+            newest support it had then.
         brushed_off_at: When the User last brushed it off; None if they
             haven't.
     """

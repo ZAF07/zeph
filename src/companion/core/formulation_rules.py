@@ -151,6 +151,21 @@ def count_evidence_by_formulation(
     }
 
 
+def counts_for(
+    formulation: Formulation, counts_by_id: Mapping[UUID, EvidenceCounts]
+) -> EvidenceCounts:
+    """Find one Formulation's evidence, added up.
+
+    Args:
+        formulation: The Formulation.
+        counts_by_id: Evidence, added up, by Formulation ID.
+
+    Returns:
+        Its evidence; none when it has no assessed Observations.
+    """
+    return counts_by_id.get(formulation.id, NO_EVIDENCE)
+
+
 def strength_of(counts: EvidenceCounts) -> int:
     """Say how strong a Formulation's evidence is.
 
@@ -297,7 +312,7 @@ def plan_statuses(
         if not is_open(formulation):
             continue
         updated = with_status_from_evidence(
-            formulation, counts_by_id.get(formulation.id, NO_EVIDENCE), now
+            formulation, counts_for(formulation, counts_by_id), now
         )
         if updated != formulation:
             changed.append(updated)
@@ -307,7 +322,7 @@ def plan_statuses(
         if is_open(formulation):
             continue
         reopened = with_status_from_evidence(
-            formulation, counts_by_id.get(formulation.id, NO_EVIDENCE), now
+            formulation, counts_for(formulation, counts_by_id), now
         )
         if is_open(reopened) and has_room(
             reopened.pattern_id, open_by_id.values(), limits
@@ -358,11 +373,11 @@ def admit(
     weakest = min(
         hypothesised,
         key=lambda formulation: (
-            strength_of(counts_by_id.get(formulation.id, NO_EVIDENCE)),
+            strength_of(counts_for(formulation, counts_by_id)),
             formulation.created_at,
         ),
     )
-    if strength > strength_of(counts_by_id.get(weakest.id, NO_EVIDENCE)):
+    if strength > strength_of(counts_for(weakest, counts_by_id)):
         return Admission(admitted=True, replaced=weakest)
     return Admission(admitted=False)
 
@@ -414,17 +429,16 @@ def ready_to_share(
         for other in others
     ):
         return False
-    shared_before = [other for other in others if other.shared_at is not None]
-    newest_shared = max(
-        shared_before, key=lambda other: other.shared_at or now, default=None
-    )
-    if (
-        newest_shared is not None
-        and not had_a_reaction(newest_shared)
-        and newest_shared.shared_at is not None
-        and newest_shared.shared_at > now - limits.next_share_after
-    ):
-        return False
+    shared_before = [
+        (other.shared_at, other) for other in others if other.shared_at is not None
+    ]
+    if shared_before:
+        newest_shared_at, newest_shared = max(shared_before, key=lambda pair: pair[0])
+        if (
+            not had_a_reaction(newest_shared)
+            and newest_shared_at > now - limits.next_share_after
+        ):
+            return False
     exploring = [
         other for other in others if other.status == FormulationStatus.EXPLORING
     ]
@@ -438,8 +452,8 @@ def had_a_reaction(formulation: Formulation) -> bool:
         formulation: The Formulation.
 
     Returns:
-        True when they recognised it, rejected it, or reacted in any other
-        way since it was shared.
+        True when they recognised it, rejected it, or said they were
+        unsure. A brush-off is not a reaction.
     """
     return any(
         moment is not None
@@ -451,6 +465,26 @@ def had_a_reaction(formulation: Formulation) -> bool:
     )
 
 
+def support_since_last_brush_off(
+    formulation: Formulation, counts: EvidenceCounts
+) -> bool:
+    """Say whether support for a Formulation came after its last brush-off.
+
+    Args:
+        formulation: The Formulation.
+        counts: Its evidence, added up.
+
+    Returns:
+        True when it was brushed off and its newest supporting Observation
+        was said after that.
+    """
+    return (
+        formulation.brushed_off_at is not None
+        and counts.newest_supporting_at is not None
+        and counts.newest_supporting_at > formulation.brushed_off_at
+    )
+
+
 def is_held_back(formulation: Formulation, counts: EvidenceCounts) -> bool:
     """Say whether brush-offs hold a Formulation back from being brought up.
 
@@ -459,16 +493,13 @@ def is_held_back(formulation: Formulation, counts: EvidenceCounts) -> bool:
         counts: Its evidence, added up.
 
     Returns:
-        True when the User brushed it off at least 2 times in a row and no
-        Observation that supports it was said after the last brush-off.
+        True when the User brushed it off at least 2 times since its
+        newest support and no Observation that supports it was said after
+        the last brush-off.
     """
     if formulation.brush_offs < FEWEST_BRUSH_OFFS_TO_HOLD_BACK:
         return False
-    return not (
-        counts.newest_supporting_at is not None
-        and formulation.brushed_off_at is not None
-        and counts.newest_supporting_at > formulation.brushed_off_at
-    )
+    return not support_since_last_brush_off(formulation, counts)
 
 
 def is_sayable(formulation: Formulation, counts: EvidenceCounts) -> bool:
@@ -506,25 +537,26 @@ def apply_reaction(
 
     Returns:
         It with the reaction recorded: recognised sets `recognised_at`,
-        rejected sets `rejected_at` (Set aside for good), a brush-off
-        counts one more since its newest support, starting again from one
-        when support came after the last brush-off. Every reaction sets
-        `reacted_at`.
+        rejected sets `rejected_at` (Set aside for good) and unsure only
+        `reacted_at`, which the other two set too. A brush-off is not a
+        reaction: it counts one more brush-off since the newest support,
+        starting again from one when support came after the last one.
     """
+    if reaction == FormulationReaction.BRUSHED_OFF:
+        brush_offs = (
+            1
+            if support_since_last_brush_off(formulation, counts)
+            else formulation.brush_offs + 1
+        )
+        return replace(
+            formulation, brush_offs=brush_offs, brushed_off_at=now, updated_at=now
+        )
     reacted = replace(formulation, reacted_at=now, updated_at=now)
     if reaction == FormulationReaction.RECOGNISED:
         return replace(reacted, recognised_at=formulation.recognised_at or now)
     if reaction == FormulationReaction.REJECTED:
         return replace(reacted, rejected_at=formulation.rejected_at or now)
-    if reaction == FormulationReaction.UNSURE:
-        return reacted
-    support_since_last = (
-        formulation.brushed_off_at is not None
-        and counts.newest_supporting_at is not None
-        and counts.newest_supporting_at > formulation.brushed_off_at
-    )
-    brush_offs = 1 if support_since_last else formulation.brush_offs + 1
-    return replace(reacted, brush_offs=brush_offs, brushed_off_at=now)
+    return reacted
 
 
 def pick_to_share(
@@ -553,20 +585,20 @@ def pick_to_share(
         for formulation in formulations
         if ready_to_share(
             formulation,
-            counts_by_id.get(formulation.id, NO_EVIDENCE),
+            counts_for(formulation, counts_by_id),
             formulations,
             published_version_ids,
             limits,
             now,
         )
-        and not is_held_back(formulation, counts_by_id.get(formulation.id, NO_EVIDENCE))
+        and not is_held_back(formulation, counts_for(formulation, counts_by_id))
     ]
     if not ready:
         return None
     return min(
         ready,
         key=lambda formulation: (
-            -strength_of(counts_by_id.get(formulation.id, NO_EVIDENCE)),
+            -strength_of(counts_for(formulation, counts_by_id)),
             formulation.created_at,
         ),
     )

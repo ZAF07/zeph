@@ -6,8 +6,10 @@ from uuid import uuid4
 from companion.core.formulation_curiosities import (
     FIND_OUT_PREFIX,
     FormulationCuriosityContext,
+    UsersFormulations,
     explore_curiosity,
     formulations_brought_up,
+    ignored_reactions,
     mark_shared,
     next_to_explore,
     plan_formulation_curiosities,
@@ -42,12 +44,14 @@ from tests.test_formulation_rules import (
 
 TODAY = date(2026, 12, 1)
 WAIT = timedelta(days=3)
+REPLY_WINDOW = timedelta(hours=24)
 
 
 def context(
     formulations: list[Formulation],
     counts_by_id: dict[Any, EvidenceCounts] | None = None,
-    with_formulation: list[Curiosity] | None = None,
+    formulation_curiosities: list[Curiosity] | None = None,
+    published: bool = True,
 ) -> FormulationCuriosityContext:
     """Build what the Formulation Curiosities are planned from."""
     return FormulationCuriosityContext(
@@ -55,14 +59,19 @@ def context(
         now=NOW,
         today=TODAY,
         wait_before_exploring=WAIT,
-        formulations=formulations,
-        counts_by_id=counts_by_id
-        if counts_by_id is not None
-        else {f.id: counts(supporting=3) for f in formulations},
+        users_formulations=UsersFormulations(
+            formulations=formulations,
+            counts_by_id=counts_by_id
+            if counts_by_id is not None
+            else {f.id: counts(supporting=3) for f in formulations},
+        ),
         patterns_by_id={},
-        published_version_ids={f.knowledge_version_id for f in formulations},
+        published_version_ids=(
+            {f.knowledge_version_id for f in formulations} if published else set()
+        ),
         limits=LIMITS,
-        with_formulation=with_formulation or [],
+        formulation_curiosities=formulation_curiosities or [],
+        reply_window=REPLY_WINDOW,
     )
 
 
@@ -84,7 +93,9 @@ def test_nothing_new_is_written_while_a_formulation_curiosity_waits() -> None:
     ready = formulation()
     waiting = share_curiosity(ready, None, USER_ID, NOW)
 
-    changes = plan_formulation_curiosities(context([ready], with_formulation=[waiting]))
+    changes = plan_formulation_curiosities(
+        context([ready], formulation_curiosities=[waiting])
+    )
 
     assert changes.added == []
     assert changes.updated == []
@@ -95,7 +106,7 @@ def test_a_waiting_share_for_a_formulation_already_shared_is_closed() -> None:
     stale = share_curiosity(replace(exploring, status=HYPOTHESISED), None, USER_ID, NOW)
 
     changes = plan_formulation_curiosities(
-        context([exploring], with_formulation=[stale])
+        context([exploring], formulation_curiosities=[stale])
     )
 
     assert [c.state for c in changes.updated] == [CuriosityState.CLOSED]
@@ -108,7 +119,7 @@ def test_a_waiting_curiosity_for_a_set_aside_formulation_is_closed() -> None:
     waiting = explore_curiosity(rejected, "Why?", USER_ID, NOW, TODAY)
 
     changes = plan_formulation_curiosities(
-        context([rejected], with_formulation=[waiting])
+        context([rejected], formulation_curiosities=[waiting])
     )
 
     assert [c.id for c in changes.updated] == [waiting.id]
@@ -119,7 +130,9 @@ def test_a_waiting_curiosity_for_a_held_back_formulation_is_closed() -> None:
     held = shared(brush_offs=2, brushed_off_at=NOW - timedelta(hours=1))
     waiting = explore_curiosity(held, "Why?", USER_ID, NOW, TODAY)
 
-    changes = plan_formulation_curiosities(context([held], with_formulation=[waiting]))
+    changes = plan_formulation_curiosities(
+        context([held], formulation_curiosities=[waiting])
+    )
 
     assert [c.id for c in changes.updated] == [waiting.id]
     assert changes.added == []
@@ -222,9 +235,8 @@ def test_planned_reactions_save_the_reaction_and_the_new_status() -> None:
     by_id = {recognised.id: counts(supporting=3), untouched.id: counts(supporting=2)}
 
     [changed] = plan_reactions(
-        [recognised, untouched],
+        UsersFormulations([recognised, untouched], by_id),
         {recognised.id: FormulationReaction.RECOGNISED},
-        by_id,
         LIMITS,
         NOW,
     )
@@ -248,3 +260,72 @@ def test_only_sayable_formulations_can_be_named_in_a_said_read() -> None:
     )
     assert read_formulations_said([1], in_mind, False) == ()
     assert read_formulations_said("1", in_mind, True) == ()
+
+
+def test_a_waiting_share_no_longer_ready_is_closed() -> None:
+    ready = formulation()
+    waiting = share_curiosity(ready, None, USER_ID, NOW)
+
+    changes = plan_formulation_curiosities(
+        context([ready], formulation_curiosities=[waiting], published=False)
+    )
+
+    assert [c.id for c in changes.updated] == [waiting.id]
+    assert changes.added == []
+
+
+def check_in_curiosity(stored: Formulation, hours_ago: int) -> Curiosity:
+    """A Share Curiosity a Check-in raised some hours ago, answered by no one."""
+    return replace(
+        share_curiosity(stored, None, USER_ID, NOW),
+        state=CuriosityState.RAISED,
+        raised_at=NOW - timedelta(hours=hours_ago),
+    )
+
+
+def test_a_check_in_still_awaiting_a_reply_holds_back_a_new_curiosity() -> None:
+    exploring = shared()
+    awaiting = check_in_curiosity(exploring, hours_ago=2)
+
+    changes = plan_formulation_curiosities(
+        context([exploring], formulation_curiosities=[awaiting])
+    )
+
+    assert changes.added == []
+    assert changes.judged == []
+
+
+def test_an_ignored_check_in_is_a_brush_off_and_closed() -> None:
+    exploring = shared()
+    ignored = check_in_curiosity(exploring, hours_ago=30)
+
+    assert ignored_reactions([ignored], NOW, REPLY_WINDOW) == {
+        exploring.id: FormulationReaction.BRUSHED_OFF
+    }
+    assert (
+        ignored_reactions(
+            [check_in_curiosity(exploring, hours_ago=2)], NOW, REPLY_WINDOW
+        )
+        == {}
+    )
+    changes = plan_formulation_curiosities(
+        context([exploring], formulation_curiosities=[ignored])
+    )
+    assert [(c.id, c.state) for c in changes.judged] == [
+        (ignored.id, CuriosityState.CLOSED)
+    ]
+    [explore] = changes.added
+    assert explore.aim == CuriosityAim.EXPLORE_FORMULATION
+
+
+def test_a_raised_curiosity_a_conversation_answered_is_closed() -> None:
+    exploring = shared()
+    answered = replace(
+        check_in_curiosity(exploring, hours_ago=2), raised_conversation_id=uuid4()
+    )
+
+    changes = plan_formulation_curiosities(
+        context([exploring], formulation_curiosities=[answered])
+    )
+
+    assert [c.id for c in changes.judged] == [answered.id]

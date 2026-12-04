@@ -1,11 +1,11 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypeGuard
 from uuid import UUID
 
 from companion.core.formulation_rules import (
-    NO_EVIDENCE,
     EvidenceCounts,
+    counts_for,
     is_sayable,
 )
 from companion.core.models import (
@@ -54,6 +54,18 @@ class FormulationsInMind:
 NO_FORMULATIONS_IN_MIND = FormulationsInMind()
 
 
+def is_whole_number(value: Any) -> TypeGuard[int]:
+    """Say whether a value a model wrote is a whole number, not true or false.
+
+    Args:
+        value: The value.
+
+    Returns:
+        True for an int that isn't a bool.
+    """
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def formulations_in_mind(
     formulations: Sequence[Formulation],
     counts_by_id: Mapping[UUID, EvidenceCounts],
@@ -72,7 +84,7 @@ def formulations_in_mind(
     sayable = [
         formulation
         for formulation in formulations
-        if is_sayable(formulation, counts_by_id.get(formulation.id, NO_EVIDENCE))
+        if is_sayable(formulation, counts_for(formulation, counts_by_id))
     ]
     return FormulationsInMind(
         sayable=dict(enumerate(sayable, start=1)),
@@ -166,9 +178,7 @@ def read_formulations_said(
         return ()
     said: list[UUID] = []
     for number in value:
-        if isinstance(number, bool) or not isinstance(number, int):
-            continue
-        formulation = in_mind.sayable.get(number)
+        formulation = in_mind.sayable.get(number) if is_whole_number(number) else None
         if formulation is not None and formulation.id not in said:
             said.append(formulation.id)
     return tuple(said)
