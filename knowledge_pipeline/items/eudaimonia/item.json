@@ -1,0 +1,850 @@
+{
+  "framework": {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  "item": {
+    "slug": "eudaimonia",
+    "name": "Eudaimonia",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Eudaimonia (Greek, usually translated \"happiness\" or \"flourishing\") is Aristotle's name for the highest good in a human life: living and acting well over a whole life, in line with virtue (good traits of character, like courage, honesty or kindness, put into action). In his sense it is a way of living, not a feeling. Psychology's \"eudaimonic well-being\" borrows the word for a separate, modern idea: how much meaning and growth people report in their own lives.",
+    "explanation": "Aristotle noticed that almost everyone wants a good life but people disagree about what it is: pleasure, money or status. His answer was that living well is something you do across a whole life, not a mood you are in at one moment. As a lens, it can help a person move from \"Am I happy right now?\" to \"What would living well look like for me, by my own values?\" Zeph could explore what the person cares about for its own sake rather than as a means to something else, which of their qualities and abilities they want to use or grow, and how much of what weighs on them is luck they could not control. It is a question the person may choose to ask about their own life, never a score Zeph gives it.",
+    "mechanism": "Aristotle argued that living well grows out of character built by habit, together with practical wisdom (good judgement about what to do in a real situation), so it is partly something people can practise. He also held that it needs some outside goods, such as friends, some money and good fortune, and that great loss can take it away, so it is partly out of a person's hands. He saw pleasure as coming with acting well rather than being the aim. These are a philosopher's views about how a good life works, not tested findings.",
+    "components": [
+      {
+        "name": "Doing, not feeling",
+        "description": "In Aristotle's sense, living well is a way of acting, not a mood; good feelings tend to come with it but are not what it is."
+      },
+      {
+        "name": "Acting with virtue",
+        "description": "Aristotle held that living well means using good traits of character, like courage, honesty or kindness, guided by practical wisdom (good judgement about what to do in the moment)."
+      },
+      {
+        "name": "A whole life",
+        "description": "Aristotle looked at a complete life, not one good day: \"one swallow does not make spring\"."
+      },
+      {
+        "name": "Outside goods and luck",
+        "description": "Friends, some money and good fortune, which Aristotle thought a good life also needs and which no one fully controls."
+      }
+    ],
+    "indicators": [
+      "says they have the job, the money or the good times they wanted, but life still feels empty or pointless",
+      "asks whether chasing a promotion, followers or status is worth it, and wonders what would be worth doing for its own sake",
+      "talks about wanting to use their abilities more fully or become the kind of person they respect, not just to feel better",
+      "is weighing an easy or fun option against a harder one that feels more worthwhile, like a night out versus helping a friend move",
+      "writes off their whole life as wasted after one bad year, one failure or a loss they could not control",
+      "feels guilty about rest or enjoyment, as if having fun means they are not living properly"
+    ],
+    "applicability": [
+      "When someone asks what the point of it all is, or what a good life would be for them, especially after getting things they thought would make them happy.",
+      "When they are torn between what is easy or pleasant now and what feels more worthwhile, and want help thinking it through, not a verdict.",
+      "When they judge their whole life by one setback, loss or bad year: Aristotle looked at a whole life and admitted luck plays a part.",
+      "When they feel guilty about rest or enjoyment: Aristotle did not set pleasure against a good life.",
+      "Only when the person is reflecting on their own life and values. Zeph offers it as a question they can ask themselves, never as a measure it applies to them."
+    ],
+    "limitations": [
+      "Never a ruling on a life. Zeph must never use this idea to suggest someone's life is not good enough, rank one life above another, or say what a good life is. \"Good life\" views that judge lives by an outside standard are charged with elitism (looking down on how others choose to live). Aristotle's own picture left out slaves and women and ranked the philosopher's life highest, and he admitted luck plays a part. The person decides what living well means for them.",
+      "Not a deeper or richer feeling of happiness; that is a common misreading. Happiness as a feeling (good mood, being satisfied with life) is about how someone feels; eudaimonia in Aristotle's sense is about how a whole life is lived. Someone can feel low while living by what matters to them, or feel good and still wonder what it is all for.",
+      "Psychology's \"eudaimonic well-being\" is not Aristotle's eudaimonia. It is a modern idea built from people rating their own lives (for example on purpose, growth and good relationships), and it has been measured in at least 45 different ways. A high or low score is never a verdict on whether someone's life is going well.",
+      "Whether \"eudaimonic\" well-being (meaning and growth) and \"hedonic\" well-being (pleasure and good mood) are really two different things is unsettled. One large international study found people's ratings of the two almost the same; other researchers find them related but distinct. Zeph should not present meaning and pleasure as rivals, nor as one thing.",
+      "Common myths to correct: Aristotle did not think pleasure is bad or that a good life means giving up enjoyment; he called the virtuous life the most pleasant. Nor did he think anyone with the right mindset can flourish whatever happens; he held that great misfortune can damage a life. The popular claim that meaningful living is better for your genes or immune system rests on one disputed study and should not be repeated.",
+      "Often confused with nearby ideas. The golden mean is Aristotle's account of what a single virtue is (a middle point between too much and too little); eudaimonia is the good life those virtues serve. Aristotle's kinds of friendship describe one of the outside goods he thought a good life needs, not the whole of it. Meaning or purpose in life is one part that psychology measures, not the whole idea. All-or-nothing thinking is the thinking habit of seeing things as total success or total failure; when someone writes off their whole life after one setback, eudaimonia instead offers the whole-life view and the reminder that luck plays a part.",
+      "The psychology evidence here comes mostly from US students and US surveys, and the study comparing pleasure-seeking with growth-seeking is one small set of student studies. Zeph should never say research shows meaningful activities make people happier in the long run."
+    ],
+    "aliases": [
+      "eudaemonia",
+      "eudemonia",
+      "flourishing",
+      "human flourishing",
+      "the good life",
+      "living well",
+      "doing well"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "aristotle-ne-1095a",
+      "title": "Nicomachean Ethics, 1095a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1095a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1095a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1097b",
+      "title": "Nicomachean Ethics, 1097b (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1097b",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1097b",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1098a",
+      "title": "Nicomachean Ethics, 1098a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1098a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1098a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1099a",
+      "title": "Nicomachean Ethics, 1099a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1099a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1099a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1099b",
+      "title": "Nicomachean Ethics, 1099b (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1099b",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1099b",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1100a",
+      "title": "Nicomachean Ethics, 1100a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1100a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1100a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1177a",
+      "title": "Nicomachean Ethics, 1177a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1177a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1177a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "entry_updated": "2026-08-11",
+        "first_published": "2001-05-01"
+      }
+    },
+    {
+      "key": "sep-happiness",
+      "title": "Happiness",
+      "authors": [
+        "Dan Haybron"
+      ],
+      "publication_year": 2020,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/happiness/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "entry_updated": "2020-05-28",
+        "first_published": "2011-07-06"
+      }
+    },
+    {
+      "key": "sep-well-being",
+      "title": "Well-Being",
+      "authors": [
+        "Roger Crisp"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/well-being/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "entry_updated": "2026-01-13",
+        "first_published": "2001-11-06"
+      }
+    },
+    {
+      "key": "sep-aristotle-politics",
+      "title": "Aristotle's Political Theory",
+      "authors": [
+        "F. Miller"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-politics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "entry_updated": "2022-07-01",
+        "first_published": "1998-07-01"
+      }
+    },
+    {
+      "key": "ryan-martela-2016",
+      "title": "Eudaimonia as a way of living: Connecting Aristotle with self-determination theory",
+      "authors": [
+        "R. M. Ryan",
+        "F. Martela"
+      ],
+      "publication_year": 2016,
+      "type": "book_chapter",
+      "doi": "10.1007/978-3-319-42445-3_7",
+      "url": "https://doi.org/10.1007/978-3-319-42445-3_7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Eudaimonic Well-Being",
+        "editor": "J. Vittersø",
+        "pages": "109-122"
+      }
+    },
+    {
+      "key": "ryan-deci-2001",
+      "title": "On happiness and human potentials: A review of research on hedonic and eudaimonic well-being",
+      "authors": [
+        "R. M. Ryan",
+        "E. L. Deci"
+      ],
+      "publication_year": 2001,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.52.1.141",
+      "url": "https://doi.org/10.1146/annurev.psych.52.1.141",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "kashdan-2008",
+      "title": "Reconsidering happiness: The costs of distinguishing between hedonics and eudaimonia",
+      "authors": [
+        "T. B. Kashdan",
+        "R. Biswas-Diener",
+        "L. A. King"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1080/17439760802303044",
+      "url": "https://doi.org/10.1080/17439760802303044",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "waterman-2008",
+      "title": "Reconsidering happiness: A eudaimonist's perspective",
+      "authors": [
+        "A. S. Waterman"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1080/17439760802303002",
+      "url": "https://doi.org/10.1080/17439760802303002",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "waterman-1993",
+      "title": "Two conceptions of happiness: Contrasts of personal expressiveness (eudaimonia) and hedonic enjoyment",
+      "authors": [
+        "A. S. Waterman"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.64.4.678",
+      "url": "https://doi.org/10.1037/0022-3514.64.4.678",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "disabato-2016",
+      "title": "Different types of well-being? A cross-cultural examination of hedonic and eudaimonic well-being",
+      "authors": [
+        "D. J. Disabato",
+        "F. R. Goodman",
+        "T. B. Kashdan",
+        "J. L. Short",
+        "A. Jarden"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/pas0000209",
+      "url": "https://doi.org/10.1037/pas0000209",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "huta-ryan-2010",
+      "title": "Pursuing pleasure or virtue: The differential and overlapping well-being benefits of hedonic and eudaimonic motives",
+      "authors": [
+        "V. Huta",
+        "R. M. Ryan"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-009-9171-4",
+      "url": "https://doi.org/10.1007/s10902-009-9171-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Aristotle argued that eudaimonia (usually translated \"happiness\" or \"flourishing\") is the highest human good: always chosen for its own sake, never as a means. Most people, he said, agree on the name but disagree on what it is: pleasure, wealth or honour.",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Happiness\" is a disputed translation; eudaimonia is closer to living well than to feeling happy."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1095a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1095a",
+          "evidence_summary": "Most people agree on the name and equate it with the good life or doing well, but dispute what it is: pleasure, wealth or honour.",
+          "source_excerpt": "what constitutes happiness is a matter of dispute"
+        },
+        {
+          "source": "aristotle-ne-1097b",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1097b",
+          "evidence_summary": "Happiness is chosen always for its own sake and never as a means.",
+          "source_excerpt": "we always choose it for its own sake and never as a means to something else"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Eudaimonia is the highest good, living well.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-happiness",
+          "stance": "supports",
+          "source_locator": "Section 1.2",
+          "evidence_summary": "Translating eudaimonia as \"happiness\" is disputed.",
+          "source_excerpt": "has long been a source of controversy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Aristotle's \"function argument\" (his argument from what a human being is for) concludes that the human good is actively using the powers of the mind in line with virtue (excellence of character and mind), over a complete life: \"one swallow does not make spring, nor does one fine day\".",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Wording differs between translations; this follows Rackham's \"excellence or virtue\"."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1098a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1098a",
+          "evidence_summary": "The good of a person is the active use of the soul's powers in line with excellence or virtue, over a complete lifetime.",
+          "source_excerpt": "to be happy takes a complete lifetime; for one swallow does not make spring, nor does one fine day"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Sums up the function argument: the good is activity of the reasoning part of the soul in line with virtue.",
+          "source_excerpt": "activity of the rational part of the soul in accordance with virtue"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "For Aristotle, eudaimonia is not a mood or feeling but how a whole life goes: living well \"consists in doing something\", not in being in a certain state. It is a judgement of a life as a whole.",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Living well is a matter of doing, not of a state of mind.",
+          "source_excerpt": "Living well consists in doing something, not just being in a certain state or condition"
+        },
+        {
+          "source": "sep-happiness",
+          "stance": "supports",
+          "source_locator": "Section 1.1",
+          "evidence_summary": "Separates happiness as a state of mind from happiness as a life that goes well for the person living it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ryan-martela-2016",
+          "stance": "supports",
+          "source_locator": "Chapter text",
+          "evidence_summary": "Eudaimonia was a judgement of a life as a whole, not a feeling.",
+          "source_excerpt": "was not a mere subjective feeling. It was an evaluation of life as a whole"
+        },
+        {
+          "source": "aristotle-ne-1098a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1098a",
+          "evidence_summary": "Happiness is judged over a whole life.",
+          "source_excerpt": "to be happy takes a complete lifetime"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Aristotle thought pleasure comes with good activity rather than being its aim: he called the life of active virtue \"essentially pleasant\", and held that a pleasure is good when the activity it goes with is good.",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Aristotle's two accounts of pleasure (Books VII and X) differ in detail."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1099a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1099a",
+          "evidence_summary": "The life of active virtue is pleasant in itself.",
+          "source_excerpt": "the life of active virtue is essentially pleasant"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 8",
+          "evidence_summary": "A pleasure is good or bad depending on the activity it goes with.",
+          "source_excerpt": "A pleasure's goodness derives from the goodness of its associated activity"
+        },
+        {
+          "source": "sep-happiness",
+          "stance": "supports",
+          "source_locator": "Section 4.3",
+          "evidence_summary": "Aristotle took the virtuous life to be the most pleasant kind of life.",
+          "source_excerpt": "the most pleasant kind of life there is"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Aristotle argued that living well comes from character built by habit together with practical wisdom (good judgement about what to do in a real situation): happiness is \"won by virtue and by some kind of study or practice\", not simply handed out.",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Aristotle's view of how good character is learned, not a tested account.",
+        "Always read with FC-006: it never means a good life is fully up to the person."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1099b",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1099b",
+          "evidence_summary": "Happiness comes through virtue and practice, not as a gift.",
+          "source_excerpt": "is won by virtue and by some kind of study or practice"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 4 and 5.1",
+          "evidence_summary": "Virtue is built by habit and is fully developed only together with practical wisdom.",
+          "source_excerpt": "Ethical virtue is fully developed only when it is combined with practical wisdom"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "Aristotle also held that eudaimonia needs outside goods (friends, some wealth, standing, even good birth and children) and that great misfortune can take it away. So, on his view, living well is partly outside a person's control.",
+      "scope": "Aristotle's Nicomachean Ethics (Rackham's translation) and how philosophy scholars read it. A philosopher's view, not a study finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Scholars weigh luck differently; Aristotle also says a good person is never made wretched."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1099a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1099a",
+          "evidence_summary": "Happiness needs outside goods as well.",
+          "source_excerpt": "happiness also requires external goods in addition"
+        },
+        {
+          "source": "aristotle-ne-1099b",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1099b",
+          "evidence_summary": "Friends, wealth and political power are tools for acting well; good birth, children and looks also matter.",
+          "source_excerpt": "good birth, satisfactory children, and personal beauty"
+        },
+        {
+          "source": "aristotle-ne-1100a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics 1100a",
+          "evidence_summary": "Great misfortune, like Priam's, rules out calling someone happy.",
+          "source_excerpt": "no one calls a man happy who meets with misfortunes like Priam's"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Losing children or friends through death, and other bad luck, can take away living well.",
+          "source_excerpt": "Happenstance can rob even the most excellent human beings of happiness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Aristotle's picture of the good life was narrow: he ranked a life of study highest, denied slaves \"any measure of happiness\", and held that natural slaves (people he thought were slaves by nature) cannot deliberate (weigh up choices) and that women's deliberation is \"without authority\".",
+      "scope": "Aristotle's ethics and politics, as read in the primary text and by philosophy scholars.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "For women, the sources give his view of their judgement and role, not of their happiness directly.",
+        "Shows the idea has blind spots, not that it is worthless."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1177a",
+          "stance": "supports",
+          "source_locator": "Nicomachean Ethics X.6, 1177a",
+          "evidence_summary": "Denies slaves any share of happiness.",
+          "source_excerpt": "no one allows a slave any measure of happiness, any more than a life of his own"
+        },
+        {
+          "source": "sep-aristotle-politics",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Aristotle held natural slaves lack a deliberating power and women's is without authority; his arguments are weak.",
+          "source_excerpt": "Aristotle's arguments about slaves and women appear so weak that some commentators take them to be ironic"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 4 and 10",
+          "evidence_summary": "Only free males are said to be born able to become fully virtuous; contemplation is perfect happiness.",
+          "source_excerpt": "All free males are born with the potential to become ethically virtuous and practically wise"
+        },
+        {
+          "source": "ryan-martela-2016",
+          "stance": "supports",
+          "source_locator": "Chapter text",
+          "evidence_summary": "Calls Aristotle's choices of the best life and who could live it historically conditioned limits.",
+          "source_excerpt": "historically conditioned limitations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "definition",
+      "statement": "In psychology, \"eudaimonic well-being\" is a modern idea that borrows Aristotle's word: well-being as meaning, growing as a person and functioning fully. It is set against \"hedonic\" well-being, which is about pleasure, good mood and being satisfied with life.",
+      "scope": "Psychology research on well-being, which mostly uses questionnaires.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is not a test of Aristotle's idea.",
+        "Calling life satisfaction \"hedonic\" is itself disputed."
+      ],
+      "evidence": [
+        {
+          "source": "ryan-deci-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hedonic well-being is about pleasure and avoiding pain; eudaimonic well-being is about meaning, self-realisation and full functioning.",
+          "source_excerpt": "focuses on meaning and self-realization"
+        },
+        {
+          "source": "sep-happiness",
+          "stance": "supports",
+          "source_locator": "Section 3.1",
+          "evidence_summary": "Psychology's eudaimonic research is contrasted with hedonic research, and that contrast may mislead.",
+          "source_excerpt": "The assimilation of subjective well-being to the 'hedonic' realm may be misleading"
+        },
+        {
+          "source": "kashdan-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Researchers separate eudaimonic happiness (meaning, purpose, growth) from hedonic happiness (good mood, low bad mood, life satisfaction).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "One paper of four small student studies suggests that seeking pleasure went more with good mood and feeling carefree, and seeking growth and doing one's best went more with meaning. People high in both reported the most well-being overall.",
+      "scope": "Undergraduates, most of them female and White, in four studies from one lab; people rated themselves.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Links, not causes: the first three studies measured people, they did not change anything.",
+        "One paper from one lab; never say \"research shows\"."
+      ],
+      "evidence": [
+        {
+          "source": "huta-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Studies 1-3 and Discussion",
+          "evidence_summary": "Pleasure-seeking related more to good mood and carefreeness, growth-seeking more to meaning; people high in both scored highest on most well-being measures.",
+          "source_excerpt": "related more to positive affect and carefreeness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Whether eudaimonic and hedonic well-being are two different things is contested. One large international study found ratings of the two almost the same (latent correlation, an estimate of how closely they go together, of .96 out of 1); other researchers find them related but distinct.",
+      "scope": "Questionnaire studies on both sides; the international study looked at 7 world regions.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "All the evidence on both sides comes from people rating themselves.",
+        "Even the international study says eudaimonic measures may hold some sense of meaningful goals that pleasure measures lack."
+      ],
+      "evidence": [
+        {
+          "source": "disabato-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A latent correlation of .96 between the two kinds of well-being, with similar results in 7 world regions; one overall construct fits better.",
+          "source_excerpt": "A latent correlation of .96 presents negligible evidence for the discriminant validity"
+        },
+        {
+          "source": "kashdan-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Eudaimonia is poorly defined, and the two overlap.",
+          "source_excerpt": "eudaimonia is not well-defined and lacks consistent measurement"
+        },
+        {
+          "source": "waterman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the two are related but distinct.",
+          "source_excerpt": "inter-related but reliably distinguishable and qualitatively distinct conceptions of happiness"
+        },
+        {
+          "source": "waterman-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two student studies the two were strongly linked but could be told apart.",
+          "source_excerpt": "related but distinguishable"
+        },
+        {
+          "source": "huta-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Pleasure-seeking and growth-seeking had overlapping and distinct links with well-being.",
+          "source_excerpt": "overlapping and distinct niches"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Psychology's eudaimonic measures are people's own ratings of their lives and feelings, while Aristotle meant a judgement of how a whole life goes. So a high or low well-being score is not a verdict on whether someone's life is going well.",
+      "scope": "All questionnaire-based research on eudaimonic well-being.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A point about concepts, not something that has been tested."
+      ],
+      "evidence": [
+        {
+          "source": "ryan-martela-2016",
+          "stance": "supports",
+          "source_locator": "Chapter text",
+          "evidence_summary": "A eudaimonic way of living may lead to good feelings but is not itself a feeling.",
+          "source_excerpt": "A eudaimonic way of living may cause subjective well-being, but it is not a type of subjective experience"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Aristotle's terms for living well are not just descriptions of a state of mind.",
+          "source_excerpt": "not simply descriptions of someone's state of mind"
+        },
+        {
+          "source": "disabato-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Its findings hold for well-being measured by self-report.",
+          "source_excerpt": "when measured as self-reported subjective and psychological well-being"
+        },
+        {
+          "source": "huta-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Self-report measures can be biased.",
+          "source_excerpt": "susceptible to retrospective biases, self-presentation biases, and lack of insight"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "\"Good life\" views that judge lives by an outside standard are charged with elitism (looking down on how others live): they say some things are good for people even if they would not enjoy them. So this idea must never be used to judge that someone's life is not good enough.",
+      "scope": "Every use of this item: a lens a person may use on their own life, never a measure Zeph applies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Defenders reply that a standard can be held without judging people; the objection is philosophical.",
+        "Aristotle's own version left out whole groups (FC-008) and admitted luck plays a part (FC-006)."
+      ],
+      "evidence": [
+        {
+          "source": "sep-well-being",
+          "stance": "supports",
+          "source_locator": "Sections 1 and 4.3",
+          "evidence_summary": "Aristotle-style accounts are a kind of objective list theory, which is charged with elitism for saying things are good for people they would not enjoy.",
+          "source_excerpt": "certain things are good for people, even if those people will not enjoy them"
+        },
+        {
+          "source": "waterman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists the charge that eudaimonic research is potentially elitist, and replies to it.",
+          "source_excerpt": "potentially elitist"
+        },
+        {
+          "source": "sep-aristotle-politics",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Aristotle's exclusion of slaves and women was argued without evidence.",
+          "source_excerpt": "without evidence"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Bad luck can take living well away even from the best people.",
+          "source_excerpt": "Happenstance can rob even the most excellent human beings of happiness"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+  }
+}

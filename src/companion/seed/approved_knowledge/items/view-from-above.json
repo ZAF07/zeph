@@ -1,0 +1,615 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "view-from-above",
+    "name": "The view from above",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "An imagination exercise from ancient philosophy: you picture yourself raised high above the earth, and stretched across long spans of time, and look back at human affairs, your own worry included, as one small part of a much larger whole. It changes the scale you look from, not the story you tell about the event, and it still looks straight at the problem.",
+    "explanation": "From the inside, a worry can fill the whole view: one awkward meeting, one bad comment or one row with a friend seems to be all there is. The view from above asks someone to rise, in their mind, over the room, the city and the whole earth, and to look forward and back in time, then see where the worry sits in that bigger picture. People reach for it when they feel stuck too close to something and want to see it in proportion. Zeph could explore, gently and only if the person is open to it: how this might look in a few years, who will still be thinking about it, what still matters when seen from far away, and what part of it they can still act on. The aim is proportion and connection to a bigger whole, never telling someone their trouble does not count.",
+    "mechanism": "In the notes of Marcus Aurelius (a Roman emperor who wrote down Stoic exercises for himself), the exercise is meant to loosen the grip of opinions, above all about fame, praise and things that disturb you: he writes that many troubles lie wholly in your own judgement, and that you gain \"ample room\" by taking in the whole cosmos and all of time. No study tests the exercise itself. Related techniques studied today suggest possible routes: looking back at an upsetting memory as an observer, rather than reliving it, goes with weaker reactions, and imagining how a stressor will look in the distant future seems to ease distress mainly by drawing attention to how it will pass.",
+    "components": [
+      {
+        "name": "Rising in space",
+        "description": "Picturing yourself lifted high above, until your street, your country and then the earth look small, and human affairs below look like one busy scene among many."
+      },
+      {
+        "name": "Stretching time",
+        "description": "Picturing the long stretches of time before and after now, so that this week, and the praise or blame in it, sits as one short moment in a much longer story."
+      }
+    ],
+    "indicators": [
+      "says one awkward moment at work \"will follow me forever\" or that \"everyone will remember this\"",
+      "keeps checking what people think of a post, review or talk, and is stung for days by one bad comment",
+      "says this week's deadline, exam or row is \"the end of the world\" and can't picture anything past it",
+      "says they'll still be embarrassed about this in ten years",
+      "says \"I can't see the wood for the trees\" or asks how to \"zoom out\" from something that has taken over their thoughts"
+    ],
+    "applicability": [
+      "When someone is caught up in a worry about reputation, praise, blame or a slight, and it seems to fill their whole view.",
+      "When they treat a short-lived pressure (a deadline, an exam, an argument) as if it were permanent or the only thing that exists.",
+      "When they say they want to \"zoom out\", \"see the bigger picture\" or get some perspective, and are calm enough to try an imagination exercise.",
+      "When a person is drawn to Stoic ideas and wants a concrete practice for putting a worry in proportion."
+    ],
+    "limitations": [
+      "Don't sound dismissive. Marcus's own Greek in Meditations 12.24 says that from above you would \"look down on\" human affairs, and ends \"these are what our vanity is about\"; 6.36 says \"all things are small\", so the exercise can slide into contempt. Zeph offers it as an invitation the person can turn down, and lets them do the zooming out. Zeph never says their worry is small or \"doesn't matter in the grand scheme\".",
+      "When it may not fit, and when to stop. Don't offer it for fresh grief or pain, danger, or real harm or injustice the person can act on. Don't push it on someone who describes replaying the event as if it's happening again: in one study of students, after an awe video, people who tend to relive upsetting events from the inside reacted to a later stressful task as if it was more than they could handle (a \"threat\" response), and awe at threatening things brings fear and powerlessness. If the person says picturing something vast makes them feel scared, powerless, smaller or more alone, stop and go back to how they feel.",
+      "A common misreading is \"it's all tiny anyway, so nothing matters\" or \"Stoics shouldn't care\". In fact Marcus tells himself to live as a citizen of the cosmic city (a member of one shared world with everyone in it) and act justly, and Hadot reads people as parts of one whole who do good to each other. The aim is proportion and connection, not indifference to people.",
+      "Often confused with look-alikes. Stoic \"examining impressions\" questions one judgement up close (\"is this bad, or is it my opinion of it?\"); the view from above changes the scale of the whole scene. Cognitive reappraisal, in the sense of finding a new meaning for an event, changes the story; distancing changes where you look from. Looking back at one memory as an observer is a near view, not a cosmic one, and \"this too shall pass\" is only the time half. Avoidance means not looking at the problem; this exercise still looks at it.",
+      "No controlled study tests the view from above itself. The evidence comes from related moves (an observer view, a future view, imagined distance, awe, vast time), mostly short one-session lab studies using people's own ratings, often with students. Zeph should say related techniques suggest it may help, never that it is proven.",
+      "A match is a hypothesis, not a fact about the person. Worry about what others think can be about a real cost, like a job or a friendship, that deserves practical attention rather than perspective."
+    ],
+    "aliases": [
+      "the view from above",
+      "view from on high",
+      "cosmic perspective",
+      "zooming out",
+      "seeing the bigger picture",
+      "Marcus Aurelius's view from above"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "marcus-meditations-leopold",
+      "title": "M. Antoninus Imperator Ad Se Ipsum (Greek text of the Meditations)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2008.01.0641",
+      "publisher": "B. G. Teubner (Leipzig)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "editor": "J. H. Leopold",
+        "language": "Ancient Greek",
+        "host": "Perseus Digital Library, Tufts University"
+      }
+    },
+    {
+      "key": "marcus-meditations-long",
+      "title": "The Meditations",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1862,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Antoninus/meditations.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long",
+        "host": "The Internet Classics Archive"
+      }
+    },
+    {
+      "key": "sep-marcus-aurelius",
+      "title": "Marcus Aurelius",
+      "authors": [
+        "Rachana Kamtekar"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 2010,
+        "entry_updated": "2025-03-31"
+      }
+    },
+    {
+      "key": "iep-hadot",
+      "title": "Pierre Hadot (1922—2010)",
+      "authors": [
+        "Matthew Sharpe"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/hadot/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "section": "5d. The View from Above",
+        "first_published": "2011-10-10",
+        "entry_updated": "2026-11-06",
+        "dates_from": "IEP WordPress API (iep.utm.edu/wp-json/wp/v2/posts?slug=hadot: date and modified); the page itself shows no date"
+      }
+    },
+    {
+      "key": "kamtekar-bmcr-1998",
+      "title": "Review of Pierre Hadot, The Inner Citadel: The Meditations of Marcus Aurelius, translated by Michael Chase",
+      "authors": [
+        "Rachana Kamtekar"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://bmcr.brynmawr.edu/?p=21320",
+      "publisher": "Bryn Mawr Classical Review",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Bryn Mawr Classical Review",
+        "review_number": "1998.11.35"
+      }
+    },
+    {
+      "key": "kross-2005",
+      "title": "When asking \"why\" does not hurt: Distinguishing rumination from reflective processing of negative emotions",
+      "authors": [
+        "Ethan Kross",
+        "Ozlem Ayduk",
+        "Walter Mischel"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2005.01600.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2005.01600.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "ayduk-kross-2010",
+      "title": "From a distance: Implications of spontaneous self-distancing for adaptive self-reflection",
+      "authors": [
+        "Özlem Ayduk",
+        "Ethan Kross"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0019205",
+      "url": "https://doi.org/10.1037/a0019205",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kucuktas-st-jacques-2024",
+      "title": "The influence of shifts in visual perspective on emotion in event memories: A meta-analytical review",
+      "authors": [
+        "Selen Küçüktaş",
+        "Peggy L. St. Jacques"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.3758/s13423-024-02611-3",
+      "url": "https://doi.org/10.3758/s13423-024-02611-3",
+      "publisher": "Springer",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychonomic Bulletin & Review"
+      }
+    },
+    {
+      "key": "bruehlman-senecal-ayduk-2015",
+      "title": "This too shall pass: Temporal distance and the regulation of emotional distress",
+      "authors": [
+        "Emma Bruehlman-Senecal",
+        "Ozlem Ayduk"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/a0038324",
+      "url": "https://doi.org/10.1037/a0038324",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "bruehlman-senecal-2016",
+      "title": "Taking the long view: Implications of individual differences in temporal distancing for affect, stress reactivity, and well-being",
+      "authors": [
+        "Emma Bruehlman-Senecal",
+        "Özlem Ayduk",
+        "Oliver P. John"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000103",
+      "url": "https://doi.org/10.1037/pspp0000103",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "powers-labar-2019",
+      "title": "Regulating emotion through distancing: A taxonomy, neurocognitive model, and supporting meta-analysis",
+      "authors": [
+        "John P. Powers",
+        "Kevin S. LaBar"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.neubiorev.2018.04.023",
+      "url": "https://doi.org/10.1016/j.neubiorev.2018.04.023",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "gordon-2017",
+      "title": "The dark side of the sublime: Distinguishing a threat-based variant of awe",
+      "authors": [
+        "Amie M. Gordon",
+        "Jennifer E. Stellar",
+        "Craig L. Anderson",
+        "Galen D. McNeil",
+        "Daniel Loew",
+        "Dacher Keltner"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000120",
+      "url": "https://doi.org/10.1037/pspp0000120",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "le-2019",
+      "title": "When a small self means manageable obstacles: Spontaneous self-distancing predicts divergent effects of awe during a subsequent performance stressor",
+      "authors": [
+        "Phuong Q. Le",
+        "Thomas L. Saltsman",
+        "Mark D. Seery",
+        "Deborah E. Ward",
+        "Cheryl L. Kondrak",
+        "Veronica M. Lamarche"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2018.07.010",
+      "url": "https://doi.org/10.1016/j.jesp.2018.07.010",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "The view from above means deliberately imagining yourself raised high above the earth, and across long stretches of time, to look at human affairs, your own worry included, as one small part of a much larger whole.",
+      "scope": "The exercise as Marcus Aurelius describes it in his Meditations and as two scholarly encyclopedias read it.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The Meditations were private notes, not a manual; turning them into a modern exercise is an interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 12.24, 9.30, 7.48, 4.3, 6.36 (Leopold's Greek text)",
+          "evidence_summary": "12.24: if you were suddenly lifted up on high and looked down on human affairs; 9.30 and 7.48: look down from above; 4.3: the earth is a point, with boundless time on either side; 6.36: the present is a point of eternity.",
+          "source_excerpt": "μετέωρος ἐξαρθεὶς κατασκέψαιο τὰ ἀνθρώπεια"
+        },
+        {
+          "source": "iep-hadot",
+          "stance": "supports",
+          "source_locator": "Section 5d, The View from Above",
+          "evidence_summary": "Describes students reconsidering how small their lives and actions look from an enlarged, cosmic perspective.",
+          "source_excerpt": "how small, or ant-like, their lives and actions appear from an enlarged, or cosmic, perspective"
+        },
+        {
+          "source": "sep-marcus-aurelius",
+          "stance": "supports",
+          "source_locator": "Marcus's techniques for seeing things in their cosmic context",
+          "evidence_summary": "Marcus recommends placing each thing back in its cosmic context; we are tiny, temporary parts of the cosmos.",
+          "source_excerpt": "the reintegration of each thing into its cosmic context"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "In Marcus's notes the aim is to loosen the grip of opinions, above all about fame, praise and what disturbs you. In 9.32 he says many troubles lie wholly in your own judgement, and you gain \"ample room\" by taking in the whole cosmos and all of time.",
+      "scope": "Marcus Aurelius's own account of why he does the exercise; a philosophical aim, not a tested effect.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Marcus does not name grudges in these notes; \"what disturbs you\" is the closest he comes."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 9.32, 9.30, 4.3 (Leopold's Greek text)",
+          "evidence_summary": "9.32: many troubles lie wholly in your judgement and you gain ample room by taking in the cosmos and eternity; 9.30: those who praise you now will soon blame you; 4.3: the emptiness of fame.",
+          "source_excerpt": "ὅλα ἐπὶ τῇ ὑπολήψει σου κείμενα, καὶ πολλὴν εὐρυχωρίαν"
+        },
+        {
+          "source": "marcus-meditations-long",
+          "stance": "supports",
+          "source_locator": "Book 9.32 (George Long's 1862 translation)",
+          "evidence_summary": "Long's English of 9.32: you can remove many troubles because they lie in your opinion.",
+          "source_excerpt": "Thou canst remove out of the way many useless things among those which disturb thee, for they lie entirely in thy opinion"
+        },
+        {
+          "source": "iep-hadot",
+          "stance": "supports",
+          "source_locator": "Section 5d, The View from Above",
+          "evidence_summary": "The view from above works against the false weight our self-interest and passions give to particular events.",
+          "source_excerpt": "the erroneous significance our self-interest and passions prompt us to assign to particular episodes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "Lab studies suggest that thinking about an upsetting memory from a distanced, observer's view, rather than reliving it through your own eyes, lowers how strongly you react. In one research line the benefit went with seeing the event in a new way, not with avoiding it.",
+      "scope": "Short lab studies of people recalling an upsetting or anger-provoking memory, mostly measured by their own ratings. A related technique, not the view from above.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is a near, observer view of one event, not a cosmic view.",
+        "The \"not avoidance\" result comes from people who stepped back on their own, so it shows a link, not a proven cause.",
+        "The effect in the meta-analysis (a study that pools many studies) was small."
+      ],
+      "evidence": [
+        {
+          "source": "kross-2005",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "After recalling an anger-provoking experience, a self-distanced focus let people reflect without stirring up strong negative feeling again; Study 2 linked this to a more abstract way of seeing the event.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ayduk-kross-2010",
+          "stance": "supports",
+          "source_locator": "Three studies; mediation analyses",
+          "evidence_summary": "More spontaneous self-distancing went with less emotional and heart-and-blood-pressure reaction, through seeing the experience in a new way rather than avoiding it.",
+          "source_excerpt": "less recounting relative to reconstruing) rather than avoidance"
+        },
+        {
+          "source": "kucuktas-st-jacques-2024",
+          "stance": "supports",
+          "source_locator": "Meta-analysis results (12 publications, 49 effects)",
+          "evidence_summary": "Shifting a memory from your own eyes to an observer-like view reduced emotion, a small effect; the reverse shift did not.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Studies suggest that imagining how a recent stressor will look in the distant future reduces distress, mainly by drawing attention to how the event will pass. People who habitually take this long view report more wellbeing.",
+      "scope": "Two papers of seven studies each, from one lab. Some studies measured people's habits by questionnaire rather than testing an instruction. Only the time half of the view from above.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The habit result is questionnaire data, so it shows a link, not a cause.",
+        "One lab, which also produced the observer-view studies."
+      ],
+      "evidence": [
+        {
+          "source": "bruehlman-senecal-ayduk-2015",
+          "stance": "supports",
+          "source_locator": "Seven studies; general discussion",
+          "evidence_summary": "Taking a distant-future view of recent stressors reduced emotional distress, through a focus on how the event will pass.",
+          "source_excerpt": "reduces emotional distress"
+        },
+        {
+          "source": "bruehlman-senecal-2016",
+          "stance": "supports",
+          "source_locator": "Seven studies; abstract",
+          "evidence_summary": "The habit of looking at stressors from a distance in time predicted a more positive pattern of feelings and stress reactions; many results held after allowing for people's general habit of rethinking events.",
+          "source_excerpt": "predicts a more positive profile of affective experiences and stress-reactivity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "No controlled study tests the Stoic view from above itself. The evidence comes from related moves (observer view, future view, imagined distance, awe, vast time), mostly in short, one-session lab studies using people's own ratings, often with students.",
+      "scope": "All the modern evidence cited in this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study\" rests on two searches, so a study could have been missed."
+      ],
+      "evidence": [
+        {
+          "source": "powers-labar-2019",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Distancing effects are mostly shown with self-report, little training and short-term outcomes; more long-term research is needed.",
+          "source_excerpt": "most commonly and consistently demonstrated through measures of self-report with minimal training and short-term outcome evaluation"
+        },
+        {
+          "source": "kucuktas-st-jacques-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes limits to how well an observer view regulates emotion; the effect was small.",
+          "source_excerpt": "there are also limits in the effectiveness of this strategy in regulating emotional experiences"
+        },
+        {
+          "source": "le-2019",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "An example of a typical sample: 182 introductory psychology students in one lab session.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Feeling small before something vast is not always calming. Awe at threatening things brings fear and powerlessness. In one study, after an awe video, people who tend to relive upsetting events reacted to a later task as if it was more than they could handle (a \"threat\" response).",
+      "scope": "Awe studies; the second study is 182 introductory psychology students, measured through heart and blood-vessel responses during a short speech about a setback.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The idea that obstacles or abilities \"seem small\" is the authors' guess, not something they measured.",
+        "That study found no sign that awe made people care less about the stressor."
+      ],
+      "evidence": [
+        {
+          "source": "gordon-2017",
+          "stance": "supports",
+          "source_locator": "Studies on threat-based awe",
+          "evidence_summary": "Threat-based awe brought more fear; positive awe raised momentary wellbeing and threat-based awe did not, partly through feeling powerless.",
+          "source_excerpt": "partially mediated by increased feelings of powerlessness"
+        },
+        {
+          "source": "le-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "After an awe video, people who tend to step back showed a challenge response to a stressful task; people who tend to relive events from the inside showed a threat response.",
+          "source_excerpt": "for participants who self-immersed, awe predicted relative threat (less manageable stressor)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Marcus's own words can sound dismissive. In his Greek, 12.24 says that from above you would look down on (despise) human affairs, ending \"these are what our vanity is about\"; 6.36 says \"all things are small\". Taken alone, the exercise can slide into contempt.",
+      "scope": "The ancient text; the risk of using the exercise carelessly.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Reading the contempt as aimed at vanity and show, not at people's suffering, rests on the last line of 12.24 and an encyclopedia's account of a related technique.",
+        "Some English translations soften 12.24, so do not rely on a translation for its meaning."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 12.24 and 6.36 (Leopold's Greek text)",
+          "evidence_summary": "12.24 says you will look down on human affairs and closes \"on these things is our vanity\"; 6.36 says all things are small.",
+          "source_excerpt": "ὅτι καταφρονήσεις ... ἐπὶ τούτοις ὁ τῦφος"
+        },
+        {
+          "source": "sep-marcus-aurelius",
+          "stance": "supports",
+          "source_locator": "Discussion of Meditations xi.2",
+          "evidence_summary": "Marcus uses contempt on purpose: describing a thing in bare physical terms leads one to despise it.",
+          "source_excerpt": "leads one to despise the thing so analyzed"
+        },
+        {
+          "source": "marcus-meditations-long",
+          "stance": "qualifies",
+          "source_locator": "Book 12.24 (George Long's 1862 translation)",
+          "evidence_summary": "Long's translation drops the contempt and ends \"Are these things to be proud of?\". It is not the Greek's meaning, and quoting it would hide the risk.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Emotion researchers class distancing as one of two main reappraisal tactics (ways of changing how you see an event): reinterpretation changes what an event means, while distancing changes where you look at it from, farther away in space or time, or as an observer.",
+      "scope": "A way of sorting emotion strategies proposed in one review; terms vary across the field.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Helps tell the view from above apart from finding a new meaning for an event, and from Stoic examining of one judgement up close."
+      ],
+      "evidence": [
+        {
+          "source": "powers-labar-2019",
+          "stance": "supports",
+          "source_locator": "Taxonomy section",
+          "evidence_summary": "Distancing is one of two main reappraisal tactics; reinterpretation changes the meaning, distancing the viewpoint; lists spatial, temporal, objective and hypothetical distancing.",
+          "source_excerpt": "Distancing refers to one of the two main reappraisal tactics for emotion regulation, the other being reinterpretation"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Classification of strategies",
+          "evidence_summary": "Places perspective taking under cognitive change, beside reappraising the event and reappraising the emotional response.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "A common reading is \"it's all tiny, so nothing matters\". In fact Marcus tells himself to live as a citizen of the cosmic city (one shared world) and act justly, and Hadot reads people as parts of one whole who do good to each other. The aim is proportion and connection, not indifference.",
+      "scope": "Correcting a popular misreading of Stoicism.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Where the misreading comes from (popular Stoic self-help) is inferred, not documented."
+      ],
+      "evidence": [
+        {
+          "source": "sep-marcus-aurelius",
+          "stance": "supports",
+          "source_locator": "Discussion of Meditations x.15 and x.11",
+          "evidence_summary": "Marcus says to live as a citizen of the cosmic city, act justly and regard other people as most his own.",
+          "source_excerpt": "acting justly and loving what is allotted one"
+        },
+        {
+          "source": "kamtekar-bmcr-1998",
+          "stance": "supports",
+          "source_locator": "Review of The Inner Citadel, BMCR 1998.11.35",
+          "evidence_summary": "Reports Hadot's view that we are parts of a whole made of all human beings and the cosmos, which grounds doing good for others.",
+          "source_excerpt": "we are parts of a Whole, constituted by the totality of human beings as well as by the totality of the cosmos"
+        },
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 9.30 and 12.24 (Leopold's Greek text)",
+          "evidence_summary": "The smallness in these notes is aimed at fame, praise and vanity, not at people.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+  }
+}
