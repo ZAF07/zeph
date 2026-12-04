@@ -167,7 +167,7 @@ describe("AdminUsers", () => {
       panel.getByText("Formulations, exploring").nextSibling,
     ).toHaveTextContent("1");
     expect(
-      panel.getByText("Formulations, supported and relevant").nextSibling,
+      panel.getByText("Formulations, supported").nextSibling,
     ).toHaveTextContent("5");
     expect(
       panel.getByText("Formulations, set aside").nextSibling,

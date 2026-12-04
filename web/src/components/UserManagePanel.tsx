@@ -24,7 +24,7 @@ type RoleNote = { text: string; isError: boolean };
 const formulationStatuses: { id: FormulationStatus; label: string }[] = [
   { id: "hypothesised", label: "hypothesised" },
   { id: "exploring", label: "exploring" },
-  { id: "supported_and_relevant", label: "supported and relevant" },
+  { id: "supported_and_relevant", label: "supported" },
   { id: "set_aside", label: "set aside" },
 ];
 
