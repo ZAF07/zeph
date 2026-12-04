@@ -1,0 +1,577 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "equanimity",
+    "name": "Equanimity",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Equanimity (Pali upekkhā) is evenness of mind, used in two different senses: in the Buddhist divine abidings, a fairness that sees all beings as equal (the four \"divine abidings\", or brahmavihāras, are qualities of heart spread toward others); in psychology, an even-minded stance toward one's own experiences, whether pleasant, unpleasant or neutral. In neither sense is it indifference, numbness or pushing feelings down.",
+    "explanation": "From the inside, the lack of it can feel like being pushed around: a kind word lifts the whole day, a sharp one wrecks it, and a strong feeling seems to demand action right now. Researchers who study it say feelings still come, sometimes strongly; what they suggest changes is how far the person is swept along by them. Zeph could explore which ups and downs carry the person away most, what they feel they must do the moment a feeling hits, and what it is like when they let a strong feeling be there without acting on it. If the person is curious about the Buddhist sense, Zeph could explore how evenly they find it to wish well to friends, strangers and people they find hard. It is a way of looking at things, never an instruction to \"stay calm\" or to care less.",
+    "mechanism": "The two senses are explained differently. The Buddhist texts describe meditators spreading \"a heart full of equanimity\" to the whole world and say that meditating on it gives up aversion; the classic commentary, the Visuddhimagga, says it shows as \"the quieting of resentment and approval\". That is the tradition's account, not a tested effect. In psychology, one research group suggests equanimity works by \"decoupling\" (pulling apart) wanting and not-wanting from how pleasant or unpleasant something feels, so choices can follow values and goals rather than comfort; their own trial backed the less-reacting part but not the accepting part. Other researchers have proposed, as an idea still to be tested, that it shows mostly in timing: a feeling arises, maybe strongly, and the person lets go of it and comes back to their usual state sooner.",
+    "components": [
+      {
+        "name": "Letting experience be",
+        "description": "Being open to pleasant and unpleasant experiences without grabbing at them or trying to escape them. One questionnaire (the ES-16) and one research group's model count this \"acceptance\" as one part; another questionnaire splits equanimity differently."
+      },
+      {
+        "name": "Not reacting on autopilot",
+        "description": "Noticing the pull to act on a feeling without being driven by it. One questionnaire (the ES-16) and one research group's model count this as the second part; another questionnaire splits equanimity differently."
+      },
+      {
+        "name": "Fairness toward others (traditional sense)",
+        "description": "In the Buddhist texts, seeing friends, strangers and difficult people as equal, without resentment or favouritism. This is a separate idea from the first two, not a third part of the same thing."
+      }
+    ],
+    "indicators": [
+      "says they have to act on a feeling the moment it hits, like firing off an angry text or quitting on the spot",
+      "says one comment from a boss or partner, praise or criticism, makes or wrecks their whole week",
+      "says they can't help reacting when someone is rude to them, and it throws off the rest of their day",
+      "keeps reaching for something pleasant (scrolling, snacks, shopping) whenever they feel bored or low, even when it pulls them away from what they actually want to be doing",
+      "can't relax or let an uncomfortable feeling in the body just be there, and keeps trying to make it stop",
+      "asks how to stay steady through ups and downs without shutting their feelings off or going cold",
+      "describes a strong feeling coming up, letting it be there without acting on it, and it easing"
+    ],
+    "applicability": [
+      "When a person is pulled up and down by praise and blame, gain and loss, or pleasant and unpleasant feelings, and says they want to feel steadier.",
+      "When they feel they must act on a feeling straight away, and acting on it keeps causing them trouble.",
+      "When they ask about the Buddhist idea of equanimity, or have mixed it up with not caring, or ask how to wish people well more evenly; say which of the two senses is meant.",
+      "Only after the person's feelings have been heard, and offered as something to wonder about together, not as a way to make the feeling go away.",
+      "Not when the person describes ongoing harm, unfair treatment or danger to them or someone else, and not when they say they have stopped caring or feel numb (see limitations)."
+    ],
+    "limitations": [
+      "Not indifference, numbness or not caring. The Visuddhimagga (a classic fifth-century commentary) calls worldly indifference, which ignores faults and virtues, equanimity's \"near enemy\" (something that looks like it but is not it), and scholars and researchers describe equanimity as clear, aware and caring. Apathy can look the same from outside, which is why researchers say a good measure must tell the two apart. Myth: \"equanimity means not caring, being unbothered or detached\"; the English words \"indifference\" and \"detachment\" helped spread it. If someone says \"I just don't care any more\" or feels numb or flat, never treat that as equanimity; it may be exhaustion or low mood.",
+      "Not pushing feelings down. Not the same as emotional suppression (hiding the outward signs of a feeling; see that item), which can look calm from outside while the feeling goes on inside. Researchers say it \"does not mean suppressing emotions\": fear when another driver cuts in is fitting because it makes us brake; the point is not to keep dwelling in it after the danger has passed. Myth: \"an equanimous person doesn't feel strong emotions\". In the psychology sense, feelings still come; it is about not being swept along. Never present feeling less, or not feeling, as the goal.",
+      "Not always the right response, and never standing by while someone is harmed. In one discourse (AN 5.166) the Buddha rebukes Ānanda for doing nothing while a senior monk is harassed; the scholar and monk Anālayo translates the rebuke as \"would you indeed look on with equanimity…?\" and reads it as showing that some moments call for compassion instead. Myth: \"staying calm and neutral is always the wise response\". When someone describes ongoing harm, unfair treatment or danger to them or another person, never suggest calm, equanimity or \"not reacting\".",
+      "The traditional sense (fairness toward other beings) and the psychology sense (evenness toward one's own experience) are not the same, and research sometimes runs them together. One scholar also notes the texts use the word for mental balance toward whatever arises; that is still a teaching, not the psychology sense. Say which one is meant, and don't use the research to back the teaching or the teaching to back the research. One scholar also notes the same Pali word can mean a neutral feeling tone (neither pleasant nor unpleasant), which is not the quality trained.",
+      "The psychology is young. There is no agreed definition, until recently there were no dedicated questionnaires, and the scales split it in different ways. Studies are few and small: in one trial, mindfulness training lowered reacting to unpleasant experience only in those who responded to it, and did not raise acceptance as expected. Questionnaire scores go with less depression, anxiety and stress, but these are one-time self-reports, and one lab's trials tested acceptance training, not equanimity. Never say equanimity causes better well-being, and never promise a feeling will pass faster.",
+      "Overlaps with nearby items. On one questionnaire, equanimity scores track non-attachment scores closely (a correlation of .71, where 1 would mean they move in perfect step), and no source draws a tested line between them. As items, non-attachment is about how wants, outcomes and views are held, while only this item covers the traditional fairness toward other beings. Impermanence is the teaching that things change; one discourse (AN 8.6) links seeing that gain, loss, praise and blame don't last with not being taken over by them, though it never uses the word \"equanimity\". Mindfulness can be present without equanimity, and some researchers think the useful part is already covered by \"acceptance\" and \"non-judgment\" (noticing without labelling things good or bad).",
+      "Writer's caution, not a sourced claim: the commentary's idea that \"beings are owners of their deeds\" must never be turned into \"people deserve what happens to them\".",
+      "A match is a hypothesis to explore with the person, never a fact about them. Being shaken by praise, criticism or a strong feeling is ordinary, not a flaw to fix."
+    ],
+    "aliases": [
+      "upekkhā",
+      "upekkha",
+      "upeksha",
+      "even-mindedness",
+      "evenness of mind",
+      "mental balance",
+      "equipoise",
+      "staying steady",
+      "keeping an even keel"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "sujato-mn-7",
+      "title": "Vatthūpama Sutta: The Simile of the Cloth (MN 7), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/mn7/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "sujato-mn-62",
+      "title": "Mahārāhulovāda Sutta: The Longer Advice to Rāhula (MN 62), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/mn62/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "sujato-an-5-166",
+      "title": "Nirodha Sutta: Cessation (AN 5.166), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/an5.166/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "visuddhimagga-nanamoli",
+      "title": "The Path of Purification (Visuddhimagga)",
+      "authors": [
+        "Bhadantācariya Buddhaghosa"
+      ],
+      "publication_year": 2011,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Ñāṇamoli",
+        "edition": "Revised third online edition, 2011 (Access to Insight)"
+      }
+    },
+    {
+      "key": "nyanaponika-1993",
+      "title": "The Four Sublime States: Contemplations on Love, Compassion, Sympathetic Joy and Equanimity",
+      "authors": [
+        "Nyanaponika Thera"
+      ],
+      "publication_year": 1993,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/nyanaponika/wheel006.html",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "series": "The Wheel Publication No. 6",
+        "edition": "Access to Insight edition"
+      }
+    },
+    {
+      "key": "analayo-2021",
+      "title": "Relating equanimity to mindfulness",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-021-01671-z",
+      "url": "https://doi.org/10.1007/s12671-021-01671-z",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "desbordes-2015",
+      "title": "Moving beyond mindfulness: Defining equanimity as an outcome measure in meditation and contemplative research",
+      "authors": [
+        "Gaëlle Desbordes",
+        "Tim Gard",
+        "Elizabeth A. Hoge",
+        "Britta K. Hölzel",
+        "Catherine Kerr",
+        "Sara W. Lazar",
+        "Andrew Olendzki",
+        "David R. Vago"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1007/s12671-013-0269-8",
+      "url": "https://doi.org/10.1007/s12671-013-0269-8",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "pmcid": "PMC4350240"
+      }
+    },
+    {
+      "key": "hadash-2016",
+      "title": "The decoupling model of equanimity: Theory, measurement, and test in a mindfulness intervention",
+      "authors": [
+        "Yuval Hadash",
+        "Natalie Segev",
+        "Galia Tanay",
+        "Pavel Goldstein",
+        "Amit Bernstein"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-016-0564-2",
+      "url": "https://doi.org/10.1007/s12671-016-0564-2",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "shoham-2018",
+      "title": "Examining the decoupling model of equanimity in mindfulness training: An intensive experience sampling study",
+      "authors": [
+        "Adi Shoham",
+        "Yuval Hadash",
+        "Amit Bernstein"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/2167702618770446",
+      "url": "https://doi.org/10.1177/2167702618770446",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science"
+      }
+    },
+    {
+      "key": "rogers-2021",
+      "title": "Development and validation of the Equanimity Scale-16",
+      "authors": [
+        "Holly T. Rogers",
+        "Alice G. Shires",
+        "Bruno A. Cayoun"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-020-01503-6",
+      "url": "https://doi.org/10.1007/s12671-020-01503-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "juneau-2020",
+      "title": "Reliability and validity of an equanimity questionnaire: The two-factor equanimity scale (EQUA-S)",
+      "authors": [
+        "Catherine Juneau",
+        "Nicolas Pellerin",
+        "Elliott Trives",
+        "Matthieu Ricard",
+        "Rébecca Shankland",
+        "Michael Dambrun"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.7717/peerj.9405",
+      "url": "https://doi.org/10.7717/peerj.9405",
+      "publisher": "PeerJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PeerJ"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In the early Buddhist texts, equanimity (upekkhā) is one of four \"divine abidings\" (brahmavihāras: love, compassion, rejoicing in others' joy, equanimity). Meditators spread \"a heart full of equanimity\" to the whole world, and the texts say meditating on it gives up aversion.",
+      "scope": "What the early Pali discourses (suttas, the Buddha's recorded teachings) and the classic commentary teach, in one translator's version, with one scholar's reading that agrees.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "This is a teaching, not a tested psychological finding.",
+        "Wording differs by source: the sutta says equanimity gives up \"aversion\"; the commentary says it wards off \"greed or resentment\"."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-mn-7",
+          "stance": "supports",
+          "source_locator": "MN 7, segment mn7:16.1",
+          "evidence_summary": "Meditators spread a heart full of equanimity in every direction, to the whole world.",
+          "source_excerpt": "They meditate spreading a heart full of equanimity to one direction"
+        },
+        {
+          "source": "sujato-mn-62",
+          "stance": "supports",
+          "source_locator": "MN 62, segments mn62:18.1–21.2",
+          "evidence_summary": "After love, compassion and rejoicing, Rāhula is told to meditate on equanimity, which gives up aversion.",
+          "source_excerpt": "Meditate on equanimity. For when you meditate on equanimity any aversion will be given up"
+        },
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §97 (PDF p. 312)",
+          "evidence_summary": "Lists the four divine abidings; equanimity's purpose is warding off greed or resentment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "p. 2638",
+          "evidence_summary": "Equanimity toward others is the last of the four divine abodes and builds on love, compassion and sympathetic joy.",
+          "source_excerpt": "is the last of the four divine abodes or immeasurables"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The classic commentary, the Visuddhimagga, defines this equanimity as neutrality toward beings: seeing them as equal, shown as \"the quieting of resentment and approval\". It says it goes wrong when it turns into the \"equanimity of unknowing\", a worldly indifference.",
+      "scope": "The traditional sense only: a fifth-century commentary in one English translation, with one modern scholar's reading.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A later commentary, not the Buddha's discourses.",
+        "The commentary roots it in seeing that \"beings are owners of their deeds\"; never turn that into \"people deserve what happens to them\"."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §96 (PDF p. 312)",
+          "evidence_summary": "Defines equanimity as neutrality toward beings, seeing equality in them; it fails when it produces worldly indifference.",
+          "source_excerpt": "It is manifested as the quieting of resentment and approval"
+        },
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "p. 2636",
+          "evidence_summary": "The divine-abode equanimity involves others, toward friends, enemies and strangers, not just one's own reactions.",
+          "source_excerpt": "involves others as well and is not just about one's own internal reactions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "In psychology, equanimity is an even-minded stance toward one's own experiences. Desbordes and colleagues define it as an even-minded state or tendency \"toward all experiences or objects\", pleasant, unpleasant or neutral, and propose it as an outcome for meditation research.",
+      "scope": "A working definition from a review, shared in outline by research groups in the US, Israel and France.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A proposed definition, not an agreed one; the groups differ in detail."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Definition section (PMC4350240)",
+          "evidence_summary": "Defines equanimity as an even-minded state or tendency toward all experiences, whatever their pleasant, unpleasant or neutral tone.",
+          "source_excerpt": "an even-minded mental state or dispositional tendency toward all experiences or objects"
+        },
+        {
+          "source": "hadash-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A separate group models equanimity as pulling wanting and not-wanting apart from how pleasant or unpleasant experience feels.",
+          "source_excerpt": null
+        },
+        {
+          "source": "juneau-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A third group's questionnaire finds an even-minded state of mind as one of its two parts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "limitation",
+      "statement": "The traditional equanimity (fairness toward other beings) and the psychology version (evenness toward one's own experience) are different ideas, and research sometimes runs them together. As the scholar and monk Anālayo puts it, \"These types of equanimity are not the same.\"",
+      "scope": "How the word is used across Buddhist texts and modern research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One scholar argues this, with one worked example; he adds that the two may be related."
+      ],
+      "evidence": [
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "pp. 2636–2637",
+          "evidence_summary": "Shows a research paper merging the divine-abode equanimity with the mindfulness kind, and says they need to be told apart.",
+          "source_excerpt": "These types of equanimity are not the same"
+        },
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §96 (PDF p. 312)",
+          "evidence_summary": "The divine abiding is defined toward beings, not toward one's own feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "One research group suggests equanimity works by \"decoupling\" (pulling apart) wanting and not-wanting from how pleasant or unpleasant an experience feels. It shows as accepting experience whatever its tone and reacting less on autopilot, so wanting can follow values and goals rather than comfort.",
+      "scope": "One lab's model, tested with adults new to meditation.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The lab's own trial supported the less-reacting part but not the accepting part.",
+        "The two papers are from the same lab, so they don't confirm each other independently."
+      ],
+      "evidence": [
+        {
+          "source": "hadash-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines equanimity as decoupling desire from the pleasant or unpleasant tone of experience, shown by acceptance and less automatic reacting.",
+          "source_excerpt": "the decoupling of desire (wanting and not wanting) from the hedonic tone"
+        },
+        {
+          "source": "shoham-2018",
+          "stance": "supports",
+          "source_locator": "Abstract; p. 704",
+          "evidence_summary": "Suggests mindfulness may decouple desire from the tone of experience, so wanting follows values, long-term goals or care for others.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rogers-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Restates the decoupling model and builds its scale's two parts, acceptance and non-reactivity, partly on it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Researchers have proposed, as an idea still to be tested, that equanimity shows most in timing: feelings still arise, perhaps even strongly, but the person lets go of them sooner and returns to their usual state faster.",
+      "scope": "A proposal in one review; no study cited tests it.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never promise a person their feelings will pass faster."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section on measuring equanimity (PMC4350240)",
+          "evidence_summary": "Proposes that equanimity's main sign is faster letting go of the first emotional response and a quicker return to baseline.",
+          "source_excerpt": "the emotional response to a given stimulus may become larger, though more transient"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Equanimity is not indifference, apathy, cold dullness or not caring. The Visuddhimagga calls worldly indifference, which ignores faults and virtues, its \"near enemy\" (it looks alike but is not it). Scholars and researchers describe equanimity as clear, aware and caring.",
+      "scope": "Both the traditional and the psychology sense.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Apathy\" is modern researchers' word; the commentary says \"equanimity of unknowing\". \"Numbness\" is a plain gloss, not a source's word."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §101 (PDF p. 313)",
+          "evidence_summary": "Names the worldly equanimity of unknowing as the near enemy, since both ignore faults and virtues.",
+          "source_excerpt": "since both share in ignoring faults and virtues"
+        },
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "p. 2639",
+          "evidence_summary": "Says equanimity is not indifference that ignores what is happening, but an attitude of clarity and freedom.",
+          "source_excerpt": "not a form of indifference by way of ignoring what is happening"
+        },
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section distinguishing equanimity from indifference (PMC4350240)",
+          "evidence_summary": "Buddhist texts separate equanimity from indifference, which is warned against as its near enemy; equanimity includes care.",
+          "source_excerpt": "includes a sense of care and attentiveness rather than indifference"
+        },
+        {
+          "source": "rogers-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Equanimity should not be mistaken for indifference or apathy, which Buddhist scholars call its near enemy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nyanaponika-1993",
+          "stance": "supports",
+          "source_locator": "Section on Equanimity",
+          "evidence_summary": "Describes equanimity as alert presence of mind, guarded by compassion from cold indifference.",
+          "source_excerpt": "Compassion guards equanimity from falling into a cold indifference"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Equanimity is not suppressing feelings. Researchers say it \"does not mean suppressing emotions\": fear when another driver cuts in is fitting, since it makes us brake; the point is not to keep dwelling in it once the danger has passed.",
+      "scope": "The psychology sense, from one review, with a scholar and a scale study that agree.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The clearest statement comes from one review."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section distinguishing equanimity from indifference (PMC4350240)",
+          "evidence_summary": "Equanimity does not mean suppressing emotions; fear while driving is fitting, but dwelling after the danger has passed is not.",
+          "source_excerpt": "does not mean suppressing emotions or giving up the affective coloring of our life experiences"
+        },
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "p. 2639",
+          "evidence_summary": "Equanimity is not ignoring experience but taking in fully what is there.",
+          "source_excerpt": "involves the ability to apperceive fully what is there"
+        },
+        {
+          "source": "rogers-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Notes that earlier research measured the accepting side of equanimity partly as less thought suppression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Equanimity is not always the right response. In one discourse (AN 5.166) the Buddha rebukes Ānanda for doing nothing while a senior monk is harassed. The scholar and monk Anālayo, who translates it as \"look on with equanimity\", reads this as showing some situations call for compassion instead.",
+      "scope": "One discourse and one scholar's reading of it, with a Chinese parallel text.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Translations differ: Sujato has \"just watch\"; \"look on with equanimity\" is Anālayo's translation.",
+        "Never suggest calm or equanimity to someone describing ongoing harm, unfair treatment or danger."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-an-5-166",
+          "stance": "supports",
+          "source_locator": "AN 5.166, segments an5.166:11.1–11.3",
+          "evidence_summary": "The Buddha rebukes Ānanda for watching while a senior monk is harassed, asking if he has no compassion.",
+          "source_excerpt": "How can you just watch while a senior mendicant is being harassed?"
+        },
+        {
+          "source": "analayo-2021",
+          "stance": "supports",
+          "source_locator": "pp. 2637–2638",
+          "evidence_summary": "Equanimity is not necessarily better than the other three abidings; at times a situation calls for compassion instead.",
+          "source_excerpt": "at times such equanimity may not be the appropriate choice"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}

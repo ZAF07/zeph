@@ -1,0 +1,679 @@
+{
+  "framework": {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  "item": {
+    "slug": "bad-faith",
+    "name": "Bad faith",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Bad faith is Jean-Paul Sartre's name for a way of lying to yourself about your own situation. Sartre argued that people are both shaped by facts they did not choose (their body, past and circumstances, which he called \"facticity\") and able to choose what to make of those facts (which he called \"transcendence\"); bad faith hides one side, either by treating yourself as a fixed thing (\"this is just who I am\") or by acting as if your past and limits don't count. It is about how a person relates to their own room for choice, not about lying to others.",
+    "explanation": "Sartre and Beauvoir both held that a person's situation is real: some limits, like money, health, caring duties or other people's power, cannot be wished away, and Beauvoir held that people kept in ignorance or oppression are not in bad faith at all. Within those limits, Sartre thought it is tempting to hide whatever room for choice is left, because seeing it brings the weight of deciding and of being responsible; he called this an ordinary pull everyone feels, not a rare flaw. From the inside it can sound like \"I have to\", \"I had no choice\" or \"that's just how I am\", or the reverse, \"none of my past matters, I can be anyone\". Only after asking about and acknowledging the real limits, Zeph could offer a question the person can take or leave: which parts of this are truly fixed, is there any room for choice left, and does seeing that room feel like relief or like a weight? The person decides what, if anything, they want to take responsibility for, and what a good life looks like for them.",
+    "mechanism": "Sartre held that the given facts of a life are real and cannot be changed at will. Where some room for choice is still there, he thought noticing it brings the weight of choosing and of being answerable for it. Treating a role, a habit or a label as a fixed fact that decides for you lifts that weight for now, and so does leaving a decision hanging so that it seems to make itself; in one of Sartre's own examples, the aim is to put off the moment of decision. The cost, on his view, is denying a real part of your own situation: either the room you have, or the limits you have. This is a philosopher's account of how it works, not a tested process.",
+    "components": [
+      {
+        "name": "Facticity (the given)",
+        "description": "The facts a person did not choose and cannot change at will: body, past, circumstances, other people's power. Sartre treated these as real."
+      },
+      {
+        "name": "Transcendence (going beyond)",
+        "description": "The ability to choose what to make of those facts. For Sartre this means building something on them, not denying them."
+      },
+      {
+        "name": "The fixed-thing direction",
+        "description": "Treating yourself as only your facts, so a role, a label or a habit seems to decide for you (\"I can't do anything about it\", \"this is just who I am\")."
+      },
+      {
+        "name": "The wishful direction",
+        "description": "Treating your facts as if they don't count (\"I can do anything just by wishing it\"), so real money, health, commitments or history drop out of view."
+      }
+    ],
+    "indicators": [
+      "says \"I had no choice\" or \"I have to\" about something like staying in a job or going along with a family plan, and in the same breath lists other options they say were open to them",
+      "says \"that's just who I am\" or \"I'm just not an organised person\" to close a topic, about a habit they have also said they want to change",
+      "says \"as a manager I can't…\" or \"a good son has to…\" as if the role settles it, while also saying they see it differently themselves",
+      "says they are letting a decision drift, like a job offer or whether to stay in a relationship, \"so it sorts itself out\", because choosing feels too heavy",
+      "says \"the past doesn't matter, I can be anyone I want\" about a big plan, and says they'll \"figure out later\" the money, health or commitments they have just mentioned",
+      "wonders aloud whether \"I have to\" is the whole story, and wants help sorting what is truly fixed from what they could choose"
+    ],
+    "applicability": [
+      "Only after Zeph has asked about and acknowledged the real limits in the situation (money, health, caring duties, safety, other people's power). If those limits are the main story, Zeph does not use this item.",
+      "When the person says \"I have to\" or \"I had no choice\", seems unsure whether that is fully true, and is open to looking at it.",
+      "When they use \"that's just who I am\" or a role (\"as a mum\", \"as the boss\") to close off a choice they have said they would like to think about.",
+      "When they keep leaving a decision hanging and say that choosing feels too heavy.",
+      "When they ask about Sartre, \"bad faith\" or authenticity and want to talk it through.",
+      "Always as a question the person can take or leave. The person, not Zeph, decides what they want to take responsibility for and what a meaningful life is for them."
+    ],
+    "limitations": [
+      "Real limits come first, binding: before any talk of choice, Zeph asks about and acknowledges the material, biological and social limits in the person's life (money, health, disability, caring duties, safety, discrimination, immigration status, a controlling partner). Critics argued the early Sartre ignored these, and Sartre himself later moved to \"freedom-in-situation\", meaning freedom always works within real conditions. If someone says \"I had no choice\" about surviving harm, threat or danger, Zeph takes it at face value and does not use this item.",
+      "A guess, never a verdict: Zeph never tells a person they are \"in bad faith\", \"inauthentic\", \"avoidant\" or \"making excuses\", even when the person asks it of themselves; there, Zeph names the real limits first. At most it asks a question they can take or leave (\"Is this a must, or a choice that's hard to own?\"). Philosophers dispute even Sartre's own waiter example, and from the outside one often cannot tell whether a person has a real, visible way out. A match is a hypothesis about the moment, not a fact about the person.",
+      "Suffering is not a choice: Sartre held that the given facts of a life are real and cannot be changed at will, and Beauvoir held that people kept in ignorance or oppression, with no means to challenge it, are not in bad faith. Zeph never suggests a person chose their suffering, illness or circumstances. Marcuse warned that preaching freedom to the oppressed can end up excusing those who oppress them.",
+      "Going along is not bad faith: on Sartre's account, doing a job, playing a role or living by the customs of family, faith or culture is not in itself bad faith, and Beauvoir held that some people live within given values \"in all honesty\". The idea is only about treating a role as a fixed thing that decides for you, and only the person can say whether that fits.",
+      "The person decides what a meaningful life is and what they want to take responsibility for becoming. Zeph does not hold up \"authentic\" living, or any picture of a good life, as a goal they should reach.",
+      "Often mistaken for dishonesty towards others, as in the everyday or legal phrase \"negotiating in bad faith\". Sartre's term means a lie to oneself about one's own freedom and situation.",
+      "Often mistaken for \"existentialism says you are always completely free, so if you're stuck it's your own fault\". The slogan has a root in the early Sartre's strongest wording, but Beauvoir, Merleau-Ponty, Marcuse and the later Sartre all put a person's situation and any oppression first. No existentialist view licenses blaming someone for what they suffer.",
+      "Often mistaken for \"the cure is to be sincere about who you really are\". Sartre called sincerity, in the sense of fixing yourself as a thing (\"I'm just honest about being a coward\"), another form of bad faith; scholars disagree on what he offered instead.",
+      "Not the same as self-deception in psychology, which is mostly explained as believing what you want through biased handling of evidence (Mele) or as a way to deceive others better (von Hippel and Trivers). Bad faith is narrower: hiding one's own room for choice or one's limits. Not learned helplessness either: in animal research, giving up after long, uncontrollable stress turned out to be the default reaction, so someone who seems stuck after long hardship is not showing bad faith (use the learned-helplessness item). Not the absurd (Camus): that is a clash between the wish for meaning and a silent world, not a question of owning one's choices.",
+      "This is philosophy, not psychology. There is no established psychological test or scale of bad faith, and no study testing it was found, so Zeph never presents it as a finding. One scholar (Edwards) argues the early Sartre reduced women's oppression to self-deception, a view the later Sartre moved away from; Zeph never uses Sartre's examples to judge a person's relationships or romantic choices."
+    ],
+    "aliases": [
+      "mauvaise foi",
+      "Sartre's bad faith",
+      "bad faith (existentialism)",
+      "living in bad faith"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "sartre-being-and-nothingness",
+      "title": "Being and Nothingness",
+      "authors": [
+        "Jean-Paul Sartre"
+      ],
+      "publication_year": 2022,
+      "type": "book",
+      "doi": "10.4324/9780429434013",
+      "url": "https://doi.org/10.4324/9780429434013",
+      "publisher": "Routledge",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Sarah Richmond",
+        "original_year": 1943,
+        "read": "Not opened; its wording is taken from the scholarly sources that quote it."
+      }
+    },
+    {
+      "key": "sep-sartre",
+      "title": "Jean-Paul Sartre",
+      "authors": [
+        "Jack Reynolds",
+        "Pierre-Jean Renaudie"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/sartre/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2022-03-26",
+        "entry_updated": "2026-07-10"
+      }
+    },
+    {
+      "key": "sep-sartre-flynn",
+      "title": "Jean-Paul Sartre (Fall 2021 Edition)",
+      "authors": [
+        "Thomas Flynn"
+      ],
+      "publication_year": 2011,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/archives/fall2021/entries/sartre/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy (archived edition)",
+        "first_published": "2004-04-22",
+        "entry_updated": "2011-12-05"
+      }
+    },
+    {
+      "key": "sep-existentialism",
+      "title": "Existentialism",
+      "authors": [
+        "Kevin Aho"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/existentialism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2023-01-06",
+        "entry_updated": "2023-01-06"
+      }
+    },
+    {
+      "key": "sep-beauvoir",
+      "title": "Simone de Beauvoir",
+      "authors": [
+        "Debra Bergoffen",
+        "Megan Burke"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/beauvoir/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2004-08-17",
+        "entry_updated": "2023-01-11"
+      }
+    },
+    {
+      "key": "sep-self-deception",
+      "title": "Self-Deception",
+      "authors": [
+        "Ian Deweese-Boyd"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/self-deception/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2006-10-17",
+        "entry_updated": "2023-03-13"
+      }
+    },
+    {
+      "key": "iep-sartre-existentialism",
+      "title": "Jean Paul Sartre: Existentialism",
+      "authors": [
+        "Christian J. Onof"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/sartre-ex/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "entry_updated": "2024-02-12",
+        "note": "No date shown on the page; entry_updated is the page's own last-modified date from the site's record."
+      }
+    },
+    {
+      "key": "iep-ethics-self-deception",
+      "title": "Ethics and Self-Deception",
+      "authors": [
+        "Julie Kirsch"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/eth-self/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "entry_updated": "2013-12-26",
+        "note": "No date shown on the page; entry_updated is the page's own last-modified date from the site's record."
+      }
+    },
+    {
+      "key": "iep-beauvoir",
+      "title": "Simone de Beauvoir (1908–1986)",
+      "authors": [
+        "Shannon Mussett"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/simone-de-beauvoir/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "entry_updated": "2026-11-06",
+        "note": "No date shown on the page; entry_updated is the page's own last-modified date from the site's record."
+      }
+    },
+    {
+      "key": "wrathall-von-knobelsdorff-2026",
+      "title": "‘A Perpetually Disintegrating Synthesis’: Sartre on Bad Faith, Good Faith, and the Projects of Selfhood",
+      "authors": [
+        "Mark A. Wrathall",
+        "Wanda von Knobelsdorff"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1111/ejop.70081",
+      "url": "https://doi.org/10.1111/ejop.70081",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Philosophy",
+        "volume": "34",
+        "issue": "4",
+        "pages": "1074-1093"
+      }
+    },
+    {
+      "key": "webber-2018",
+      "title": "Rethinking Existentialism",
+      "authors": [
+        "Jonathan Webber"
+      ],
+      "publication_year": 2018,
+      "type": "book",
+      "doi": "10.1093/oso/9780198735908.001.0001",
+      "url": "https://doi.org/10.1093/oso/9780198735908.001.0001",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "webber-2019",
+      "title": "Bad Faith and the Unconscious",
+      "authors": [
+        "Jonathan Webber"
+      ],
+      "publication_year": 2019,
+      "type": "book_chapter",
+      "doi": "10.1002/9781444367072.wbiee619.pub2",
+      "url": "https://doi.org/10.1002/9781444367072.wbiee619.pub2",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The International Encyclopedia of Ethics",
+        "pages": "1-9",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "beauvoir-ethics-of-ambiguity",
+      "title": "The Ethics of Ambiguity, Part II: Personal Freedom and Others (tr. Bernard Frechtman)",
+      "authors": [
+        "Simone de Beauvoir"
+      ],
+      "publication_year": 1948,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm",
+      "publisher": "Philosophical Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bernard Frechtman",
+        "original_year": 1947,
+        "read_on": "marxists.org (no page numbers)"
+      }
+    },
+    {
+      "key": "phillips-1981",
+      "title": "Bad Faith and Sartre's Waiter",
+      "authors": [
+        "D. Z. Phillips"
+      ],
+      "publication_year": 1981,
+      "type": "journal_article",
+      "doi": "10.1017/s0031819100049755",
+      "url": "https://doi.org/10.1017/s0031819100049755",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Philosophy",
+        "volume": "56",
+        "issue": "215",
+        "pages": "23-31",
+        "read": "First page only"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Sartre argued that people are both shaped by given facts they did not choose (body, past, situation: his \"facticity\") and able to choose what to make of them (his \"transcendence\"). Bad faith, he said, is lying to yourself by affirming one side and denying the other.",
+      "scope": "What Sartre wrote in Being and Nothingness (1943), as read by two philosophy encyclopedias and a 2026 journal paper. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Sartre's book itself was not read; its wording comes through the scholars who quote it.",
+        "In everyday and legal English \"bad faith\" means dishonesty towards others. Sartre's term is a lie to oneself."
+      ],
+      "evidence": [
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "Section 4.2, Bad Faith and the Critique of Freudian Psychoanalysis",
+          "evidence_summary": "Bad faith comes from affirming only one of transcendence and facticity.",
+          "source_excerpt": "the exclusive affirmation of one or the others"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Sartre's self is at once facticity and transcendence.",
+          "source_excerpt": "at once a facticity and a transcendence"
+        },
+        {
+          "source": "wrathall-von-knobelsdorff-2026",
+          "stance": "supports",
+          "source_locator": "Full text (Oxford repository copy)",
+          "evidence_summary": "Bad faith is any project that fails to bring together facticity and transcendence.",
+          "source_excerpt": "'bad faith' characterizes any project that fails to coordinate or synthesize facticity … with transcendence or freedom"
+        },
+        {
+          "source": "iep-ethics-self-deception",
+          "stance": "supports",
+          "source_locator": "Section on Sartre",
+          "evidence_summary": "Describes Sartre's bad faith as an existential account of self-deception: failing to own one's situation and freedom.",
+          "source_excerpt": "she fails to acknowledge and take full responsibility for her situation and freedom"
+        },
+        {
+          "source": "sartre-being-and-nothingness",
+          "stance": "supports",
+          "source_locator": "Part One, Chapter 2, \"Bad Faith\"",
+          "evidence_summary": "The primary text where Sartre sets out bad faith. Not opened.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "On Sartre's account bad faith runs two ways. One treats yourself as a fixed thing (\"I can't do anything about it\", \"this is just who I am\"). The other acts as if your past and limits don't count (\"I can do anything by just wishing it\").",
+      "scope": "Sartre's account as explained by two encyclopedia entries and a 2026 journal paper. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The everyday phrasings are commentators' illustrations, not Sartre's own words."
+      ],
+      "evidence": [
+        {
+          "source": "sep-sartre-flynn",
+          "stance": "supports",
+          "source_locator": "Section 2, Ontology",
+          "evidence_summary": "\"I can't do anything about it\" denies freedom; \"I can do anything by just wishing it\" ignores facticity.",
+          "source_excerpt": "I can do anything by just wishing it"
+        },
+        {
+          "source": "wrathall-von-knobelsdorff-2026",
+          "stance": "supports",
+          "source_locator": "Section on the two forms of bad faith",
+          "evidence_summary": "Quotes Sartre's two formulas, with the authors' own example of a man who says he is just a coward.",
+          "source_excerpt": "transcendence is affirmed as being facticity"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "The self as both facticity and transcendence, the two sides bad faith can deny.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Sartre held that bad faith tempts because it lifts the weight of choosing, and that it is an ordinary, constant pull, not a rare flaw: in his words, \"an immediate, permanent threat to every project of the human being\".",
+      "scope": "Sartre's view, with scholars' readings of his examples. A philosophical account, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Why it tempts (relief, putting off a decision) comes from scholars' readings of Sartre's examples.",
+        "Because Sartre saw it as a pull everyone feels, it is never a charge against a person."
+      ],
+      "evidence": [
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 5.5, Self-Recovery in Sartre and Beauvoir",
+          "evidence_summary": "Quotes Sartre on bad faith as a permanent threat to every human project.",
+          "source_excerpt": "an immediate, permanent threat to every project of the human being"
+        },
+        {
+          "source": "iep-sartre-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 4.b, The Project of Bad Faith",
+          "evidence_summary": "On this reading, the waiter's role relieves him of the burden of deciding for himself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "iep-ethics-self-deception",
+          "stance": "supports",
+          "source_locator": "Section on Sartre",
+          "evidence_summary": "In Sartre's date example the woman tries to avoid both choices; the aim is to put off the moment of decision.",
+          "source_excerpt": "The aim is to postpone the moment of decision"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Critics argued the early Sartre's freedom was too abstract and ignored the social, historical and material conditions that limit it. Sartre later moved to \"freedom-in-situation\" (freedom always within real conditions); Webber reads him as accepting Beauvoir's view by 1952.",
+      "scope": "Mainstream scholarship on Sartre and Beauvoir. A debate within philosophy, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The 1952 dating is one scholar's thesis, read in the book's abstract."
+      ],
+      "evidence": [
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 4.2, Mediated Freedom",
+          "evidence_summary": "Critics found the early account too abstract and blind to the conditions that limit freedom; freedom as freedom-in-situation.",
+          "source_excerpt": "failed to engage the social, historical, and material conditions that invariably limit and constrain our freedom"
+        },
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "Later sections on Sartre's later work",
+          "evidence_summary": "The later Sartre gives close descriptions of the concrete limits that shape lives.",
+          "source_excerpt": "fine-grained descriptions of the concrete constraints"
+        },
+        {
+          "source": "sep-sartre-flynn",
+          "stance": "supports",
+          "source_locator": "Section 5, Politics",
+          "evidence_summary": "Sartre's idea of freedom grew from the abstract to the social and historical.",
+          "source_excerpt": "thickened from the ontological to the social and historical"
+        },
+        {
+          "source": "webber-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Beauvoir and Sartre disagreed about freedom in 1943, but Sartre came to accept her view by 1952.",
+          "source_excerpt": "Sartre came to accept Beauvoir's view by 1952"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Beauvoir held that people kept in ignorance or oppression, with no means to challenge it, are not in bad faith: \"Ignorance and error are facts as inescapable as prison walls.\" Their behaviour, she wrote, \"can be judged only within this given situation\".",
+      "scope": "Beauvoir's The Ethics of Ambiguity (1947), read in translation, and two encyclopedia entries on her. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Beauvoir did not say every limit excuses: she held that refusing a way out that is truly open is a fault. Since outsiders often cannot tell which case a person is in, Zeph never judges it.",
+        "Her own examples belong to her time; carry the principle, not the examples."
+      ],
+      "evidence": [
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "People denied all means of escape, enslaved or kept in ignorance cannot be judged outside their situation.",
+          "source_excerpt": "Ignorance and error are facts as inescapable as prison walls"
+        },
+        {
+          "source": "sep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Under exploitation, enslavement or terror, giving in to another's power is not bad faith.",
+          "source_excerpt": "our submission to authority of the other cannot be counted as an act of bad faith"
+        },
+        {
+          "source": "iep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 2.b",
+          "evidence_summary": "Those who are oppressed or kept from knowing their options cannot be said to live in bad faith.",
+          "source_excerpt": "one simply cannot claim that those who are mystified or oppressed are living in bad faith"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Calling someone \"in bad faith\" is an interpretation, not an observation, and outsiders often cannot tell whether a person has a real, visible way out. Philosophers dispute even Sartre's waiter: Phillips wrote that \"the more we examine it, the less obvious it becomes\".",
+      "scope": "Drawn from Beauvoir's test for when not acting is a fault, and from philosophers' debate about Sartre's examples. Holds for any use of the idea about a real person.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Outsiders often cannot tell\" follows from Beauvoir's test (a way out must be open and seen); it is not her own wording."
+      ],
+      "evidence": [
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "Behaviour is judged only within the person's situation; fault begins only once a real way out appears.",
+          "source_excerpt": "can be judged only within this given situation"
+        },
+        {
+          "source": "iep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 2.b",
+          "evidence_summary": "The oppressed and those kept from knowing their options cannot be said to be in bad faith.",
+          "source_excerpt": null
+        },
+        {
+          "source": "phillips-1981",
+          "stance": "supports",
+          "source_locator": "First page",
+          "evidence_summary": "The waiter example is meant to be obvious, but grows less so the more it is examined.",
+          "source_excerpt": "The example is supposed to be an obvious one, but the more we examine it, the less obvious it becomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "On Sartre's account, playing a role or following custom is not in itself bad faith: he says he is a waiter \"in the mode of being what I am not\". Bad faith lies in treating the role as a fixed thing that decides for you, the way a table is a table.",
+      "scope": "Scholars' reading of Sartre's waiter passage, with Beauvoir. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Pieced together from scholars' readings, not one sentence of Sartre's."
+      ],
+      "evidence": [
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "Section 4.2",
+          "evidence_summary": "Quotes Sartre: in a sense he is a café waiter, but not in the way a thing is what it is.",
+          "source_excerpt": "I am a waiter in the mode of being what I am not"
+        },
+        {
+          "source": "wrathall-von-knobelsdorff-2026",
+          "stance": "supports",
+          "source_locator": "Section on the waiter",
+          "evidence_summary": "The waiter's fault is trying to be a waiter the way a table is a table, not doing his job.",
+          "source_excerpt": "trying to be a waiter in the way that a table is a table"
+        },
+        {
+          "source": "iep-sartre-existentialism",
+          "stance": "supports",
+          "source_locator": "Sections 4.b and 6.b",
+          "evidence_summary": "The waiter treats his role as a fixed thing; authenticity means choosing as both facticity and transcendence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "Some adults can live within given values honestly.",
+          "source_excerpt": "in all honesty"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Sartre held that the given facts of a life are real and cannot be changed at will: going beyond them \"is not to negate it … but to invent something on its basis\". So bad faith never means a person chose their suffering or their circumstances.",
+      "scope": "Sartre's account as read by a 2026 journal paper and two encyclopedia entries. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The last sentence is the fact-checker's safe summary; the sources speak of given facts, not of suffering as such."
+      ],
+      "evidence": [
+        {
+          "source": "wrathall-von-knobelsdorff-2026",
+          "stance": "supports",
+          "source_locator": "Section on facticity",
+          "evidence_summary": "Quotes Sartre: going beyond one's facts builds on them; facticity cannot be changed at will.",
+          "source_excerpt": "surpassing it is not to negate it … but to invent something on its basis"
+        },
+        {
+          "source": "sep-sartre-flynn",
+          "stance": "supports",
+          "source_locator": "Section 4, Ethics",
+          "evidence_summary": "Freedom works on what one has been made into.",
+          "source_excerpt": "you can always make something out of what you've been made into"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 4.2, Mediated Freedom",
+          "evidence_summary": "Freedom is always freedom-in-situation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "No established psychological test or scale of Sartre's bad faith was found, and no study tests it. Research on self-deception or learned helplessness is a neighbour, not evidence for it.",
+      "scope": "Searches of philosophy and psychology sources. Bad faith is studied as philosophy.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A claim of absence, based on searches. It does not mean science shows the idea is wrong."
+      ],
+      "evidence": [
+        {
+          "source": "webber-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Relates bad faith to psychology by argument, not by data.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-self-deception",
+          "stance": "supports",
+          "source_locator": "Sections 1–3 and 5.2",
+          "evidence_summary": "The psychology of self-deception is set out without Sartre's concept; Sartre appears only under authenticity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Throughout",
+          "evidence_summary": "Treats existentialism as a philosophical tradition.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}

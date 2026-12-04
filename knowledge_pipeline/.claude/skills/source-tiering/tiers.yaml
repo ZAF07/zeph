@@ -63,6 +63,7 @@ domains:
     - nhs.uk
     - nimh.nih.gov
     - greatergood.berkeley.edu
+    - ggia.berkeley.edu # Greater Good in Action, the same centre's practice site
     - scientificamerican.com
     - bbc.co.uk
     - theguardian.com
@@ -72,6 +73,7 @@ domains:
     - nps.gov # US National Park Service history pages (e.g. a Lincoln speech excerpt); context only
     - sciencedaily.com # reposts university press releases; context only
     - news.ku.edu # University of Kansas news office press releases; context only
+    - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
   "4":
     - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
     - selfdeterminationtheory.org # Center for Self-Determination Theory: the theory's founders' own site (scales, author copies); tier a hosted journal paper by its journal
@@ -94,12 +96,14 @@ domains:
     - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
     - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
+    - minerva.mic.ul.ie # Minerva: An Internet Journal of Philosophy (ISSN 1393-614X); closed open-access journal, review policy not stated on its site
   "5":
     - wikipedia.org
     - britannica.com
     - simplypsychology.org
     - verywellmind.com
     - healthline.com
+    - webmd.com # consumer health reference; finding sources only
   "6":
     - psychologytoday.com
     - medium.com
@@ -110,6 +114,7 @@ domains:
     - psytests.org # unattributed online test aggregator
     - handinhandparenting.org # parenting-coaching organisation blog
     - ted.com # popular talks, not peer-reviewed
+    - positivepsychology.com # commercial blog selling therapist courses and worksheets; leads and myths only
     - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
   CONTAINER:
     - doi.org
@@ -120,6 +125,7 @@ domains:
     - books.google.com
     - academia.edu
     - europepmc.org
+    - openlibrary.org # library catalogue records; tier the book they list
     - gutenberg.org
     - ebi.ac.uk
     - zenodo.org
@@ -142,6 +148,11 @@ domains:
     - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
     - pure.johnshopkins.edu # Johns Hopkins research portal: tier the item it lists (a journal article = its journal's tier)
     - ppw.kuleuven.be # KU Leuven psychology faculty: hosts author PDFs of published papers; tier the item
+    - marxists.org # Marxists Internet Archive: hosts transcriptions of published translations (e.g. Beauvoir tr. Frechtman, Sartre tr. Mairet); tier the edition
+    - cuke.com # Suzuki Roshi archive run by his biographer: hosts Zen Mind, Beginner's Mind text and talk transcripts; tier the item (the trade book = T4)
+    - otani.repo.nii.ac.jp # Otani University repository: hosts The Eastern Buddhist journal PDFs; tier the item (a journal translation = T1)
+    - warwick.ac.uk # University of Warwick pages: tier the item (e.g. a teaching compilation of quotations = tier of the quoted work)
+    - opus.lib.uts.edu.au # University of Technology Sydney repository: hosts author copies; tier the deposited item (a journal article = its journal's tier)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
@@ -183,6 +194,9 @@ doi_prefixes:
     - "10.1523" # Society for Neuroscience (Journal of Neuroscience)
     - "10.1126" # AAAS (Science)
     - "10.1586" # Expert Reviews journals (Taylor & Francis)
+    - "10.4259" # Journal of Indian and Buddhist Studies (Japanese Association of Indian and Buddhist Studies, J-STAGE)
+    - "10.5465" # Academy of Management journals (e.g. Academy of Management Review)
+    - "10.7717" # PeerJ (peer-reviewed open-access journal)
   "2":
     - "10.4324" # Routledge books
     # 10.1525 (University of California Press) is deliberately NOT listed: it covers UC Press books (T2)
