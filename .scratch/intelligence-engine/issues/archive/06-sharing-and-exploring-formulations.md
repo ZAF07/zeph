@@ -65,4 +65,4 @@ Close the loop.
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: <filled in after the merge>
+- Commit: d6cfde77 (merge "Merge branch 'intelligence-06-sharing': Zeph shares and explores Formulations, and records reactions (intelligence-engine issue 06)"); work in 62f23a17 "Intelligence engine issue 06: Zeph shares and explores Formulations, and records reactions (Share/Explore Curiosities, sharing on send, the Read from Formulations, reactions at Conversation end, Understanding Eval cases, ADR 0041)", 4de3a58a "Intelligence engine issue 06: review fixes (an ignored Check-in is a brush-off; a brush-off is not a reaction for the next share; a waiting Share is re-checked for readiness; a Check-in awaiting a reply holds back the next; the keeping model never sees waiting Formulation Curiosities; Formulations read once per Conversation end)", close-out a06a7232 "Intelligence engine issue 06: evidence, criteria ticked, issue archived; Formulation reaction in CONTEXT.md"
