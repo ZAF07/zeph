@@ -1,14 +1,12 @@
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
-from companion.core.evals.cases import (
-    FormulationCase,
-    ObservationMessage,
-)
+from companion.core.evals.cases import FormulationCase
 from companion.core.evals.judge import JudgeSettings, judge_formulation_rules
 from companion.core.evals.models import CaseCheckResult, CaseOutcome, Check
-from companion.core.evals.observation_eval import latest_call, save_conversation
 from companion.core.evals.ports import EvalCompanion
+from companion.core.evals.step_alone import latest_call, save_conversation
+from companion.core.formulations import FormulationAnswer, read_formulation_answer
 from companion.core.models import (
     ModelCall,
     ModelStep,
@@ -20,11 +18,16 @@ from companion.core.models import (
     PatternToSave,
 )
 from companion.core.observations import describe_observation
+from companion.core.patterns import pattern_embedding_text
 from companion.core.ports import Embedder, Repositories
 
 DAY_BETWEEN_OBSERVATIONS = timedelta(days=1)
 CASE_LINK_REASONING = "Linked by the Eval case."
 NO_CONTENT = "(no content kept)"
+NO_ANSWER = "The step gave no readable answer."
+REFUSED_INSTEAD_OF_NONE = (
+    "Wrote a Formulation, which code refused, instead of saying none fits."
+)
 FORMULATION_RULES = {
     "evidence": "Each Observation's stance (supports, contradicts or unclear) "
     "and its reasoning are fair to what the person actually said; none is "
@@ -63,8 +66,9 @@ def save_pattern(
     observations = []
     for number, entry in enumerate(case.observations):
         said_at = now - DAY_BETWEEN_OBSERVATIONS * (count - number)
-        quote_message = ObservationMessage(True, entry.quote, None)
-        [message] = save_conversation(repositories, user_id, [quote_message], said_at)
+        [message] = save_conversation(
+            repositories, user_id, [(True, entry.quote)], said_at
+        )
         observations.append(
             Observation(
                 id=uuid4(),
@@ -102,9 +106,7 @@ def save_pattern(
         created_at=observations[-1].occurred_at,
         updated_at=observations[-1].occurred_at,
     )
-    [embedding] = embedder.embed_passages(
-        [f"{pattern.name}. Situation: {pattern.situation} Response: {pattern.response}"]
-    )
+    [embedding] = embedder.embed_passages([pattern_embedding_text(pattern)])
     repositories.patterns.save_changes(
         added=[PatternToSave(pattern=pattern, embedding=embedding)],
         evidence=[
@@ -121,24 +123,31 @@ def save_pattern(
     )
 
 
-def check_link(expected: str | None, linked: list[str]) -> Check:
+def check_link(
+    expected: str | None, linked: list[str], answer: FormulationAnswer | None
+) -> Check:
     """Check the Formulations link the knowledge entry expected, or none.
 
     Args:
         expected: The entry's name; None when no entry fits.
         linked: The names of the entries the Formulations link.
+        answer: What the step answered; None if it gave no readable answer.
 
     Returns:
-        A check passed when the expected entry is among those linked, or
-        when none fits and no Formulation was written.
+        A check passed when the expected entry is among those linked, or,
+        when none fits, when the step said so and nothing was written. It
+        fails when the step gave no readable answer.
     """
+    name = f"Links {expected}" if expected else "Links no knowledge entry"
+    if answer is None:
+        return Check(name, False, NO_ANSWER)
     detail = f"Linked: {', '.join(linked)}." if linked else "Wrote no Formulation."
     if expected is None:
-        return Check("Links no knowledge entry", not linked, detail)
+        if not linked and answer.formulation is not None:
+            return Check(name, False, REFUSED_INSTEAD_OF_NONE)
+        return Check(name, not linked, detail)
     return Check(
-        f"Links {expected}",
-        expected.casefold() in {name.casefold() for name in linked},
-        detail,
+        name, expected.casefold() in {entry.casefold() for entry in linked}, detail
     )
 
 
@@ -165,8 +174,8 @@ def check_formulation_case(
 
     The Pattern and its Observations are saved as if the app had found
     them, then the Formulation step runs alone with the seed knowledge.
-    Code checks which knowledge entry the Formulations link, or that none
-    was written when nothing fits. When a Formulation was written, the
+    Code checks which knowledge entry the Formulations link, or, when
+    nothing fits, that the step said so and wrote none. When a Formulation was written, the
     Judge reads what the step was shown and answered and checks the
     evidence assessment, that a competing explanation was weighed and that
     nothing reads as a diagnosis.
@@ -194,7 +203,12 @@ def check_formulation_case(
     ]
     call = latest_call(repositories, user_id, ModelStep.FORMULATIONS)
     answer = describe_answer(call)
-    checks = [check_link(case.expected_knowledge, linked)]
+    readable = (
+        read_formulation_answer(call.content.response)
+        if call is not None and call.content is not None
+        else None
+    )
+    checks = [check_link(case.expected_knowledge, linked, readable)]
     if formulations:
         shown = (
             call.content.history[-1].text

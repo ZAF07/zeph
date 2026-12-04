@@ -117,14 +117,72 @@ There are ten:
   entry fits. The real Formulation step alone runs on it with the seed
   knowledge and the Formulation prompt, model and thinking in the Platform
   Settings (a Variant can override them). Code checks the expected entry is
-  among those the Formulations link, or that nothing was written when no
-  entry fits. When a Formulation was written, the judge reads what the step
+  among those the Formulations link, or, when no entry fits, that the step
+  said so and wrote nothing (an unreadable answer, or a Formulation code
+  refused, fails it). When a Formulation was written, the judge reads what the step
   was shown, its answer and its thinking (when kept), and checks three fixed
   rules: `evidence` (each stance and reason is fair to what was said),
   `competing` (another explanation was weighed) and `no_diagnosis`. A
   failed Formulation call makes the case an Error, never a pass. A case
   makes one Formulation call plus one judge call.
 
+
+## Where they run
+
+Evals run in the `eval-runner` service of the Docker stack, against their own
+Eval database (`<POSTGRES_DB>_eval`) on the same Postgres server (ADR-0013).
+The app's database only keeps the runs, their Case Results and a snapshot of
+what each run used (Platform Settings, the Judge's model and prompts, each
+case as it was). Made-up Users never go into it.
+
+For each case the runner empties the Eval database, writes the live Platform
+Settings into it, seeds it and builds the whole app on it. Messages go
+through the real Telegram webhook and reply path, with the real DeepSeek
+model (for replies and for looking at photos) and the real fastembed
+embedder. The chat channel only records what Zeph sends and serves the test
+images, web search finds only the case's made-up pages (nothing, for most
+cases) and the scheduler never ticks by itself, so no scheduled Check-ins
+run (a case can still make one due for a reply to weave in), always, whatever the
+adapter settings say, so an Eval
+never reaches a real chat or spends Tavily credits. The live Needs, with
+their ruled-out Moves, and the live Moves are written in too, each changed
+by the Variant's Setting Overrides. The Model Call Log in the Eval database keeps full content.
+
+Runs go one at a time; a run started while another runs waits as Queued. If
+the runner stops mid-run, the run ends Interrupted and keeps the cases it
+finished; it is never started again by itself.
+
+After each case the runner copies the case's model calls (full content) into
+the app database's Eval tables, so every Case Result opens its full trace on
+the Dashboard. They never show in the Model Call Log.
+
+## How to run
+
+From the Dashboard: Admin → Evals → New run, tick whole Evals or open an
+Eval and tick single cases, check the estimate, Start run. The run's page
+fills in as each case finishes, with running totals of passes, tokens and
+SGD. It can be cancelled (it stops after the case it is on and keeps what
+finished), its Fail and Error cases re-run once it ends, or deleted with its
+results and traces. Each case's page shows its pass or fail in recent runs,
+marked where the case or the settings changed.
+
+From the terminal, with the stack running (`make up`, or `make restart` in a
+worktree, which runs its own stack and Eval database):
+
+```sh
+make eval                                # every Eval
+make eval EVALS=safeguard                # one Eval
+make eval EVALS=persona,understanding    # several
+make eval CASES=reminded-of-sister       # single cases, by key
+make eval EVALS=safeguard CASES=small-talk  # both
+```
+
+It prints the run's estimate first (cases, SGD at the live prices, how many
+never ran so use a rough figure), then queues a run marked as started from
+the terminal, prints each case as it
+finishes, then the report, and exits non-zero if any case failed or errored.
+The Dashboard's runs list hides terminal runs unless "Show terminal runs" is
+on. A full run takes about 10 minutes.
 
 ## Cost
 

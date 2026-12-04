@@ -2927,3 +2927,36 @@ def test_a_failing_formulation_call_makes_the_case_an_error_not_a_pass(
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] == "error"
     assert "A Formulation call failed" in result["error"]
+
+
+@pytest.mark.parametrize(
+    ("answers", "detail"),
+    [
+        (("not json", "still not json"), "The step gave no readable answer."),
+        (
+            (formulation_written(knowledge=99),),
+            "Wrote a Formulation, which code refused, instead of saying none fits.",
+        ),
+    ],
+)
+def test_a_formulation_case_where_nothing_fits_fails_unless_the_step_says_so(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answers: tuple[str, ...],
+    detail: str,
+) -> None:
+    add_cases(engine, BAKERY_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(*answers)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [("Links no knowledge entry", False, detail)]

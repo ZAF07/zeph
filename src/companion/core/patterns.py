@@ -377,6 +377,21 @@ def plan_new_patterns(
     return PatternChanges(new_patterns=patterns, evidence=evidence)
 
 
+def pattern_embedding_text(pattern: Pattern) -> str:
+    """Write the text a Pattern is embedded from, to be found by meaning.
+
+    Args:
+        pattern: The Pattern.
+
+    Returns:
+        Its name, situation and response, e.g. "Says yes then resents it.
+        Situation: ... Response: ..."
+    """
+    return (
+        f"{pattern.name}. Situation: {pattern.situation} Response: {pattern.response}"
+    )
+
+
 def describe_pattern(pattern: Pattern) -> str:
     """Write a Pattern on one line, for a model.
 
@@ -545,11 +560,7 @@ class PatternKeeper:
             return
         embeddings = (
             self._embedder.embed_passages(
-                [
-                    f"{pattern.name}. Situation: {pattern.situation} "
-                    f"Response: {pattern.response}"
-                    for pattern in changes.new_patterns
-                ]
+                [pattern_embedding_text(pattern) for pattern in changes.new_patterns]
             )
             if changes.new_patterns
             else []

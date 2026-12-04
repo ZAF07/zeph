@@ -1562,6 +1562,8 @@ MOVE_OUTCOME_SHAPE = FormShape(
     ]
 )
 
+USER_OR_ZEPH_OPTIONS = [ChoiceOption("person", "User"), ChoiceOption("zeph", "Zeph")]
+
 DAY_SUMMARY_SHAPE = FormShape(
     [
         ShapeSection(
@@ -1583,10 +1585,7 @@ DAY_SUMMARY_SHAPE = FormShape(
                             "",
                             FieldKind.CHOICE,
                             required=True,
-                            options=[
-                                ChoiceOption("person", "User"),
-                                ChoiceOption("zeph", "Zeph"),
-                            ],
+                            options=USER_OR_ZEPH_OPTIONS,
                             default="person",
                         ),
                         ShapeField(
@@ -1660,10 +1659,7 @@ OBSERVATION_SHAPE = FormShape(
                             "",
                             FieldKind.CHOICE,
                             required=True,
-                            options=[
-                                ChoiceOption("person", "User"),
-                                ChoiceOption("zeph", "Zeph"),
-                            ],
+                            options=USER_OR_ZEPH_OPTIONS,
                             default="person",
                         ),
                         ShapeField(
