@@ -50,7 +50,12 @@
     {
       "key": "covin-2011",
       "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
-      "authors": ["Roger Covin", "David J. A. Dozois", "Adam Ogniewicz", "Pamela M. Seeds"],
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Adam Ogniewicz",
+        "Pamela M. Seeds"
+      ],
       "publication_year": 2011,
       "type": "journal_article",
       "doi": "10.1521/ijct.2011.4.3.297",
@@ -58,12 +63,21 @@
       "publisher": "Guilford Press",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "International Journal of Cognitive Therapy"}
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
     },
     {
       "key": "kaplan-2017",
       "title": "The Cognitive Distortions Questionnaire (CD-Quest): Validation in a sample of adults with social anxiety disorder",
-      "authors": ["Simona C. Kaplan", "Amanda S. Morrison", "Philippe R. Goldin", "Thomas M. Olino", "Richard G. Heimberg", "James J. Gross"],
+      "authors": [
+        "Simona C. Kaplan",
+        "Amanda S. Morrison",
+        "Philippe R. Goldin",
+        "Thomas M. Olino",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
       "publication_year": 2017,
       "type": "journal_article",
       "doi": "10.1007/s10608-017-9838-9",
@@ -71,12 +85,16 @@
       "publisher": "Springer",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Cognitive Therapy and Research"}
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
     },
     {
       "key": "leahy-intro",
       "title": "Introduction: Fundamentals of Cognitive Therapy",
-      "authors": ["Robert L. Leahy"],
+      "authors": [
+        "Robert L. Leahy"
+      ],
       "publication_year": 1997,
       "type": "book_chapter",
       "doi": null,
@@ -84,12 +102,17 @@
       "publisher": "Jason Aronson",
       "access_level": "open",
       "publication_status": "published",
-      "metadata": {"book": "Practicing Cognitive Therapy: A Guide to Interventions"}
+      "metadata": {
+        "book": "Practicing Cognitive Therapy: A Guide to Interventions"
+      }
     },
     {
       "key": "kenny-depaulo-1993",
       "title": "Do people know how others view them? An empirical and theoretical account",
-      "authors": ["David A. Kenny", "Bella M. DePaulo"],
+      "authors": [
+        "David A. Kenny",
+        "Bella M. DePaulo"
+      ],
       "publication_year": 1993,
       "type": "review",
       "doi": "10.1037/0033-2909.114.1.145",
@@ -97,12 +120,18 @@
       "publisher": "American Psychological Association",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Psychological Bulletin"}
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
     },
     {
       "key": "christensen-2003",
       "title": "Social anxiety and interpersonal perception: A social relations model analysis",
-      "authors": ["P. Niels Christensen", "Murray B. Stein", "Alexandra Means-Christensen"],
+      "authors": [
+        "P. Niels Christensen",
+        "Murray B. Stein",
+        "Alexandra Means-Christensen"
+      ],
       "publication_year": 2003,
       "type": "journal_article",
       "doi": "10.1016/s0005-7967(03)00064-0",
@@ -110,12 +139,19 @@
       "publisher": "Elsevier",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Behaviour Research and Therapy"}
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
     },
     {
       "key": "boothby-2018",
       "title": "The liking gap in conversations: Do people like us more than we think?",
-      "authors": ["Erica J. Boothby", "Gus Cooney", "Gillian M. Sandstrom", "Margaret S. Clark"],
+      "authors": [
+        "Erica J. Boothby",
+        "Gus Cooney",
+        "Gillian M. Sandstrom",
+        "Margaret S. Clark"
+      ],
       "publication_year": 2018,
       "type": "journal_article",
       "doi": "10.1177/0956797618783714",
@@ -123,12 +159,18 @@
       "publisher": "SAGE Publications",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Psychological Science"}
+      "metadata": {
+        "journal": "Psychological Science"
+      }
     },
     {
       "key": "wolf-2021",
       "title": "The development of the liking gap: Children older than 5 years think that partners evaluate them less positively than they evaluate their partners",
-      "authors": ["Wouter Wolf", "Amanda Nafe", "Michael Tomasello"],
+      "authors": [
+        "Wouter Wolf",
+        "Amanda Nafe",
+        "Michael Tomasello"
+      ],
       "publication_year": 2021,
       "type": "journal_article",
       "doi": "10.1177/0956797620980754",
@@ -136,12 +178,17 @@
       "publisher": "SAGE Publications",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Psychological Science"}
+      "metadata": {
+        "journal": "Psychological Science"
+      }
     },
     {
       "key": "rapee-heimberg-1997",
       "title": "A cognitive-behavioral model of anxiety in social phobia",
-      "authors": ["Ronald M. Rapee", "Richard G. Heimberg"],
+      "authors": [
+        "Ronald M. Rapee",
+        "Richard G. Heimberg"
+      ],
       "publication_year": 1997,
       "type": "journal_article",
       "doi": "10.1016/s0005-7967(97)00022-3",
@@ -149,12 +196,16 @@
       "publisher": "Elsevier",
       "access_level": "paywalled",
       "publication_status": "published",
-      "metadata": {"journal": "Behaviour Research and Therapy"}
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
     },
     {
       "key": "hofmann-2007",
       "title": "Cognitive factors that maintain social anxiety disorder: A comprehensive model and its treatment implications",
-      "authors": ["Stefan G. Hofmann"],
+      "authors": [
+        "Stefan G. Hofmann"
+      ],
       "publication_year": 2007,
       "type": "journal_article",
       "doi": "10.1080/16506070701421313",
@@ -162,12 +213,21 @@
       "publisher": "Taylor & Francis",
       "access_level": "open",
       "publication_status": "published",
-      "metadata": {"journal": "Cognitive Behaviour Therapy"}
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
     },
     {
       "key": "ozdel-2014",
       "title": "Measuring cognitive errors using the Cognitive Distortions Scale (CDS): Psychometric properties in clinical and non-clinical samples",
-      "authors": ["Kadir Özdel", "Ibrahim Taymur", "Seher Olga Guriz", "Riza Gokcer Tulaci", "Erkan Kuru", "Mehmet Hakan Turkcapar"],
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Riza Gokcer Tulaci",
+        "Erkan Kuru",
+        "Mehmet Hakan Turkcapar"
+      ],
       "publication_year": 2014,
       "type": "journal_article",
       "doi": "10.1371/journal.pone.0105956",
@@ -175,12 +235,17 @@
       "publisher": "Public Library of Science",
       "access_level": "open",
       "publication_status": "published",
-      "metadata": {"journal": "PLoS ONE"}
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
     },
     {
       "key": "sep-folk-psychology",
       "title": "Folk Psychology as a Theory",
-      "authors": ["Daniel Hutto", "Ian Ravenscroft"],
+      "authors": [
+        "Daniel Hutto",
+        "Ian Ravenscroft"
+      ],
       "publication_year": 2025,
       "type": "website",
       "doi": null,
@@ -188,7 +253,9 @@
       "publisher": "Stanford Encyclopedia of Philosophy",
       "access_level": "open",
       "publication_status": "published",
-      "metadata": {"first_published": 1997}
+      "metadata": {
+        "first_published": 1997
+      }
     }
   ],
   "claims": [
@@ -415,5 +482,9 @@
         }
       ]
     }
-  ]
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T05:29:17.323295+00:00"
+  }
 }

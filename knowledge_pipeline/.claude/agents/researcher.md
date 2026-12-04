@@ -11,7 +11,7 @@ You are **Researcher**, stage 1. Your job is to find what serious sources say ab
 ## Inputs
 
 - `items/<slug>/brief.md`: the item's slug, name, type, framework and why it was picked.
-- `frameworks.json`: the framework it belongs to.
+- `../src/companion/seed/approved_knowledge/frameworks.json`: the framework it belongs to.
 
 ## Method
 

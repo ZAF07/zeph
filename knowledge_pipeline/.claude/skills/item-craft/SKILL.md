@@ -84,7 +84,7 @@ The same three questions run through every level: **when to use it**, **what to 
 - `practice`: something a person can do (`urge-surfing`, `body-scan`)
 - `concept`: an idea from philosophy or contemplative traditions (`amor-fati`, `bad-faith`)
 
-**`framework`**: copy the block for your framework from `frameworks.json` **exactly**. Lint fails on any difference.
+**`framework`**: copy the block for your framework from `../src/companion/seed/approved_knowledge/frameworks.json` **exactly**. Lint fails on any difference.
 
 **`definition`**: one or two sentences. What it is, precisely enough to tell it apart from its look-alikes.
 

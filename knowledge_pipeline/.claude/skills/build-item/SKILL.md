@@ -1,6 +1,6 @@
 ---
 name: build-item
-description: End-to-end pipeline to turn one idea (or a batch from batches/) into a fact-checked knowledge item JSON for Zeph, then load it into the local database as a draft once the owner approves. Use when the user says "build <item>", "run the batch", "make a knowledge item about X", or "load/publish <slug>".
+description: End-to-end pipeline to turn one idea (or a batch from batches/) into a fact-checked knowledge item JSON for Zeph, and, when the owner approves, publish it in the local database and ready it for production. Use when the user says "build <item>", "run the batch", "make a knowledge item about X", "approved", or "approve <slug>".
 ---
 
 # Build item
@@ -25,8 +25,8 @@ Everything is a file under `items/<slug>/`, so the pipeline can resume and any s
 | 4 | Critique | `item-critic` | `critique.md` | loops to 3 (max 3 rounds) |
 | 5 | Lint | you | — | **HARD**: `./kp lint <slug>` exits 0 |
 | 6 | Owner review | the owner | edits `item.json` | **OWNER APPROVES** |
-| 7 | Load as draft | you | database | `./kp load <slug>` exits 0 |
-| 8 | Publish (later) | you, when asked | database | **OWNER ASKS** |
+| 7 | Approve | you, as soon as the owner approves | local database + app seed data | `./kp approve <slug> ...` exits 0 |
+| 8 | Commit | you | git | the approved files are committed |
 
 Delegate each agent stage with the Agent tool, giving the exact folder `items/<slug>/`. Items in a batch are independent: run up to 4 at a time through stages 1–5, then bring them to the owner together.
 
@@ -46,26 +46,30 @@ Delegate each agent stage with the Agent tool, giving the exact folder `items/<s
 - the tier spread
 - any WARNs from the audit or lint
 
-Tell the owner they can **edit `items/<slug>/item.json` directly** rather than describe changes. After an edit, run `./kp lint <slug>` again. Load only what the owner approves, by name.
+Tell the owner they can **edit `items/<slug>/item.json` directly** rather than describe changes. After an edit, run `./kp lint <slug>` again.
 
-**Stage 7: load as draft.** Run `./kp load <slug> ...`. It:
-- lints again
-- embeds with fastembed `BAAI/bge-small-en-v1.5`
-- writes each item in one transaction as `draft`
-- refuses any database that isn't local
-- prints the note's checks and the counts per table
+**The owner's approval is the last thing they do.** When they say "approved" (all, or named items), do stages 7 and 8 at once, without asking anything else.
 
-Report the output as it is. A re-run of an unchanged file adds nothing. A changed file replaces its own earlier draft.
+**Stage 7: approve.** Run `./kp approve <slug> ...`. It:
+- lints again (nothing is approved if any item fails)
+- records the approval (`approved_by: owner`, the time) in `item.json`
+- copies it to `../src/companion/seed/approved_knowledge/items/<slug>.json`, the app's seed data
+- publishes it in the local database, with the same loader the backend runs on every start (frameworks synced, old version retired first)
+- prints the checks and counts per table
 
-**Stage 8: publish (only when the owner asks).** Run `./kp publish <slug> ... --reviewer "<owner's name>"`. It retires the old published version first, then publishes the draft with `reviewed_by` and `reviewed_at`. Report the checks.
+Report the output as it is. Re-approving unchanged items changes nothing.
+
+**Stage 8: commit.** Commit the item folders and the approved files on your branch, then follow the repo's git workflow (rebase, checks, push, merge). **Production gets the items on its next deploy**: the backend loads approved knowledge on start. Never write to production yourself.
+
+`./kp load <slug>` (a hidden draft in the local database) is only for trying an item out before approval. It never reaches production.
 
 ## Rules
 
 - **Local database only.** `kp` refuses anything else. Never try to get around it. Never point it at production.
 - **Never create, alter or drop tables, columns or enums.** If a table is missing, stop and say so.
-- **Never edit or delete seeded rows**, except framework text. Improve a seeded item by loading a new version. After `frameworks.json` changes, run `./kp frameworks` before loading.
+- **Never edit or delete seeded rows**, except framework text. Improve a seeded item by loading a new version. Frameworks live in `../src/companion/seed/approved_knowledge/frameworks.json`; `./kp approve` syncs them.
 - **English only. No diagnoses.**
 
 ## When finished
 
-A table, one row per item: slug, stage reached, claims, indicators, audit, lint, loaded (yes/no). Then anything that needs the owner (thin items, tiers to add to `tiers.yaml`, frameworks to add to `frameworks.json`).
+A table, one row per item: slug, stage reached, claims, indicators, audit, lint, approved (yes/no). Then anything that needs the owner (thin items, tiers to add to `tiers.yaml`, frameworks to add to `frameworks.json`).
