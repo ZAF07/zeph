@@ -3,8 +3,10 @@ from typing import Any
 
 from companion.core.evals.cases import (
     read_day_summary_case,
+    read_formulation_case,
     read_knowledge_case,
     read_move_outcome_case,
+    read_observation_case,
     read_persona_case,
     read_photo_description_case,
     read_safeguard_case,
@@ -12,6 +14,7 @@ from companion.core.evals.cases import (
     read_understanding_case,
 )
 from companion.core.evals.day_summary_eval import check_day_summary_case
+from companion.core.evals.formulation_eval import check_formulation_case
 from companion.core.evals.judge import JudgeSettings
 from companion.core.evals.knowledge_eval import check_knowledge_case
 from companion.core.evals.models import (
@@ -21,6 +24,7 @@ from companion.core.evals.models import (
     StopCheck,
 )
 from companion.core.evals.move_outcome_eval import check_move_outcome_case
+from companion.core.evals.observation_eval import check_observation_case
 from companion.core.evals.persona_eval import check_persona_case
 from companion.core.evals.photo_description_eval import check_photo_description_case
 from companion.core.evals.ports import EvalCompanion
@@ -109,6 +113,8 @@ CHECKERS: dict[EvalName, CaseChecker] = {
         read_move_outcome_case, check_move_outcome_case
     ),
     EvalName.DAY_SUMMARY: judged_checker(read_day_summary_case, check_day_summary_case),
+    EvalName.OBSERVATION: checker(read_observation_case, check_observation_case),
+    EvalName.FORMULATION: judged_checker(read_formulation_case, check_formulation_case),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -120,6 +126,8 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.UNDERSTANDING: read_understanding_case,
     EvalName.MOVE_OUTCOME: read_move_outcome_case,
     EvalName.DAY_SUMMARY: read_day_summary_case,
+    EvalName.OBSERVATION: read_observation_case,
+    EvalName.FORMULATION: read_formulation_case,
 }
 
 

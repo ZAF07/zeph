@@ -98,6 +98,28 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
             }
         ],
     },
+    EvalName.OBSERVATION: {
+        "messages": [
+            {"who": "person", "expect": "none", "text": "hey!"},
+            {"who": "zeph", "expect": "none", "text": "Hey! How's your week?"},
+            {"who": "person", "expect": "emotion", "text": "I feel drained."},
+        ],
+    },
+    EvalName.FORMULATION: {
+        "name": "Says yes then resents it",
+        "description": "They agree to more, then feel resentful.",
+        "situation": "Someone asks them to take on more.",
+        "response": "They say yes without pushing back.",
+        "observations": [
+            {
+                "type": "behaviour",
+                "stance": "supports",
+                "description": "They covered a shift though they had plans.",
+                "quote": "I said yes to covering Sam's shift again.",
+            }
+        ],
+        "expected_knowledge": "People-pleasing",
+    },
 }
 
 
@@ -117,6 +139,10 @@ EDITS: dict[EvalName, dict[str, Any]] = {
             }
         ]
     },
+    EvalName.OBSERVATION: {
+        "messages": [{"who": "person", "expect": "none", "text": "thanks!"}]
+    },
+    EvalName.FORMULATION: {"expected_knowledge": ""},
 }
 
 
@@ -410,6 +436,23 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             },
             "messages.1.time",
             "Comes before the message above it",
+        ),
+        (
+            EvalName.OBSERVATION,
+            {
+                "messages": [
+                    {"who": "person", "expect": "none", "text": "hi"},
+                    {"who": "zeph", "expect": "belief", "text": "hey"},
+                ]
+            },
+            "messages.1.expect",
+            "Zeph's lines give no Observation",
+        ),
+        (
+            EvalName.OBSERVATION,
+            {"messages": [{"who": "zeph", "expect": "none", "text": "hey"}]},
+            "messages",
+            "Add at least one message from the User.",
         ),
     ],
 )

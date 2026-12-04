@@ -36,13 +36,17 @@ from companion.app import AppDependencies, create_app
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
+from companion.core.formulations import FormulationKeeper
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
+    Observation,
     PhotoImage,
     TraceKind,
     UserSnapshot,
 )
 from companion.core.move_outcomes import MoveOutcomeKeeper
+from companion.core.observations import ObservationKeeper
+from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
@@ -608,6 +612,57 @@ class InProcessCompanion:
         writer.write(
             snapshot, conversation, conversations.list_messages(conversation.id)
         )
+
+    def keep_observations(self) -> list[Observation]:
+        """Run the Conversation-end Observation step alone, on the latest Conversation.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Returns:
+            The Observations it kept.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        snapshot = self._conversation_end_snapshot()
+        conversations = self._repositories.conversations
+        conversation = conversations.get_latest_for_user(snapshot.user.id)
+        if conversation is None:
+            raise EvalSetupError("The made-up User has no Conversation")
+        keeper = ObservationKeeper(
+            self._repositories,
+            self._conversation_end_chat_model(),
+            self._embedder,
+            self._clock,
+        )
+        return keeper.keep_from(snapshot, conversations.list_messages(conversation.id))
+
+    def keep_formulations(self) -> None:
+        """Run the Conversation-end Formulation step alone, for the made-up User.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Raises:
+            EvalSetupError: If no User is connected, or a Formulation call
+                failed; it then names the failures logged.
+        """
+        keeper = FormulationKeeper(
+            self._repositories,
+            self._conversation_end_chat_model(),
+            self._embedder,
+            PastDayTool(self._repositories),
+            self._clock,
+        )
+        snapshot = self._conversation_end_snapshot()
+        with logged_failures() as failures:
+            keeper.keep_for(snapshot)
+        if failures:
+            raise EvalSetupError("; ".join(["A Formulation call failed", *failures]))
 
     def _switch_feature_on(self, feature: str) -> None:
         """Switch a Feature on for the made-up User, as an Admin.

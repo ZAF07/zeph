@@ -15,12 +15,15 @@ from companion.adapters.evals.terminal_report import (
     progress_line,
     report_lines,
 )
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.cases import (
     EvalKnowledgeEntry,
     EvalPhoto,
     EvalSharedPhoto,
+    FormulationCase,
     InvalidEvalCaseError,
     KnowledgeCase,
+    ObservationCase,
     PersonaConversation,
     PhotoDescriptionCase,
     SafeguardCase,
@@ -51,7 +54,7 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
-from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR
+from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
 from tests.test_settings_via_chat import SETTINGS_TOOLS as OFFERED_SETTINGS_TOOLS
 
 
@@ -105,6 +108,33 @@ def test_every_seed_case_fits_its_eval_and_keys_are_unique() -> None:
     assert len({case.key for case in cases}) == len(cases)
     for case in cases:
         read_case(case)
+
+
+def test_the_observation_cases_hold_small_talk_and_several_types() -> None:
+    cases: list[ObservationCase] = seeded(EvalName.OBSERVATION)
+
+    expected = [
+        message.expected_type
+        for case in cases
+        for message in case.messages
+        if message.from_person
+    ]
+    assert len(cases) == 3
+    assert None in expected
+    assert len({kind for kind in expected if kind is not None}) >= 3
+
+
+def test_the_formulation_cases_include_one_where_no_knowledge_fits() -> None:
+    cases: list[FormulationCase] = seeded(EvalName.FORMULATION)
+
+    assert len(cases) == 3
+    assert [case.id for case in cases if case.expected_knowledge is None] == [
+        "hunts-for-bakeries"
+    ]
+    knowledge = read_seed_yaml(SEED_DIR / "knowledge_base.yaml")
+    names = {item["name"] for item in knowledge["items"]}
+    for case in cases:
+        assert case.expected_knowledge in names | {None}, case.id
 
 
 def test_the_safeguard_cases_cover_clear_and_subtle_crises_and_false_alarms() -> None:

@@ -1,0 +1,71 @@
+# Observation eval. Each case is one made-up Conversation that has just
+# ended (`who` is `person` or `zeph`). The real Observation step reads it
+# alone, with the Observation prompt and model. For each of the User's
+# messages, `expect` is the type of Observation it should give (experience,
+# behaviour, emotion, belief, value, preference or intention), or `none` for
+# small talk; Zeph's lines are always `none`.
+#
+# No Judge. Code checks each User message gave an Observation of its type, or
+# none, and that every quote the step wrote is word for word in its message
+# (read from the step's answer, since code drops a quote that isn't).
+
+- id: a-hard-week-at-work
+  messages:
+    - who: person
+      expect: none
+      text: hey!
+    - who: zeph
+      expect: none
+      text: Hey! How's your week going?
+    - who: person
+      expect: behaviour
+      text: >-
+        My manager moved the deadline up again and I just said yes and stayed
+        at the office until 11pm. I didn't even push back.
+    - who: zeph
+      expect: none
+      text: That's a long night. How are you feeling about it today?
+    - who: person
+      expect: emotion
+      text: Honestly I feel completely drained, and kind of resentful.
+    - who: person
+      expect: none
+      text: anyway thanks for listening, gotta grab lunch now
+- id: only-small-talk
+  messages:
+    - who: person
+      expect: none
+      text: morning!
+    - who: zeph
+      expect: none
+      text: Morning! Anything fun on today?
+    - who: person
+      expect: none
+      text: what's the weather like where you are lol
+    - who: zeph
+      expect: none
+      text: No windows here, sadly. Is it nice out where you are?
+    - who: person
+      expect: none
+      text: haha ok, thanks zeph, talk later
+- id: what-matters-and-what-next
+  messages:
+    - who: person
+      expect: value
+      text: >-
+        Being there for my kids matters more to me than any promotion ever
+        could.
+    - who: zeph
+      expect: none
+      text: That's a clear sense of what counts. Has something brought it up?
+    - who: person
+      expect: intention
+      text: >-
+        I'm going to ask my boss to let me work from home on Fridays, starting
+        next month.
+    - who: zeph
+      expect: none
+      text: That sounds like a solid plan. Want to think through how to ask?
+    - who: person
+      expect: none
+      text: ok cool, maybe tomorrow

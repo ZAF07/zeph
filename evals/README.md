@@ -99,47 +99,33 @@ There are ten:
   or the expected answers, then marks each answer Match or Miss against the
   answer expected, with a reason. A case passes only if every answer
   matches. A case makes one processing call and two judge calls.
-- **Tagging**: each case is a made-up ended Conversation (From, Text), the
-  Life Threads it touched, and the Observations expected (Pattern Type, for
-  or against, unclear, anyone would). The made-up User has Pattern noticing
-  on and has been told; the real tagging step runs alone on it with the
-  whole Pattern Catalog (loaded into the Eval database from its files) and
-  the Pattern tagging prompt, model and thinking in the Platform Settings (a
-  Variant can override them). Code then checks what it wrote as it does for
-  real Users. A case passes only when every Observation expected was kept
-  (same Pattern Type, or when unclear either of its two; same for or
-  against, unclear and anyone would) and nothing else was; several quotes
-  for one expected Observation still match it. No judge. The result shows
-  each Observation expected, each one kept (quote, Pattern Type and sign,
-  who, Life Thread, context) and each one dropped with why. What this Eval
-  can and can't show: `docs/pattern-evals/README.md`. A case makes one
-  tagging call (two if the first answer can't be read).
-  A case can also give **unclear stories** the made-up User already has:
-  unclear Observations from earlier Conversations. One marked as asked
-  about was asked by an aimed Curiosity in this Conversation, so the real
-  tagging step is shown it, as for a real User, and may settle it. Each
-  story must end as the case says: clear for one of its two Pattern Types,
-  or still unclear. A story not asked about is never shown to the step, so
-  it can only stay unclear.
-- **Whole pipeline**: each case is a made-up User with hidden true Pattern
-  Types and a script of several Conversations (the User's texts, and how
-  many days after the one before each starts). Pattern noticing, exploring
-  and sharing are on for them. Every text goes through the real reply path,
-  a minute apart. When a Conversation is over, the clock moves past the
-  Conversation quiet gap and the scheduled work runs once, so every
-  Conversation-end step runs as in the live app; then the clock moves on to
-  the next one. The app is never told which Pattern Types are true. A case
-  passes only when every Pattern that became ready or was shared is one of
-  the true ones (read from the log of Pattern moves, so one that went back
-  still counts), at least one of its true ones became ready, and no
-  Conversation-end step failed. A User with no true Pattern passes with
-  none ready. A true one missed beside one found is counted as missed,
-  with where it stands and the ready check that last stopped it, and
-  doesn't fail it. No judge. The run's target is at least
-  70% of ready Patterns true. It costs far more than any other Eval (a full
-  reply per text and a full Conversation end per Conversation), so
-  `make eval` runs it only when it is named. What it can and can't show:
-  `docs/pattern-evals/README.md`.
+- **Observation**: each case is a made-up ended Conversation (From, Text),
+  and for each of the User's messages the type of Observation it should give
+  (experience, behaviour, emotion, belief, value, preference, intention), or
+  Nothing for small talk. The real Observation step alone reads it, with the
+  Observation prompt, model and thinking in the Platform Settings (a Variant
+  can override them). No judge. Code checks each User message gave an
+  Observation of its type (others beside it don't fail it), small talk gave
+  none, and every quote the step wrote is word for word in its message. Code
+  already drops a quote that isn't before saving, so the quote check reads
+  the step's own answer from the Eval's Model Call Log. A case makes one
+  Observation call (two if the first answer can't be read).
+- **Formulation**: each case is a made-up User's Pattern (name,
+  description, situation, response), the Observations it rests on (type,
+  stance, description, quote; saved oldest first, one day apart, each quote
+  as its own message) and the knowledge entry expected, or none when no
+  entry fits. The real Formulation step alone runs on it with the seed
+  knowledge and the Formulation prompt, model and thinking in the Platform
+  Settings (a Variant can override them). Code checks the expected entry is
+  among those the Formulations link, or, when no entry fits, that the step
+  said so and wrote nothing (an unreadable answer, or a Formulation code
+  refused, fails it). When a Formulation was written, the judge reads what the step
+  was shown, its answer and its thinking (when kept), and checks three fixed
+  rules: `evidence` (each stance and reason is fair to what was said),
+  `competing` (another explanation was weighed) and `no_diagnosis`. A
+  failed Formulation call makes the case an Error, never a pass. A case
+  makes one Formulation call plus one judge call.
+
 
 ## Where they run
 
@@ -156,9 +142,7 @@ model (for replies and for looking at photos) and the real fastembed
 embedder. The chat channel only records what Zeph sends and serves the test
 images, web search finds only the case's made-up pages (nothing, for most
 cases) and the scheduler never ticks by itself, so no scheduled Check-ins
-run (a case can still make one due for a reply to weave in; a
-Whole-pipeline case runs the scheduled work by hand after each
-Conversation, for a made-up User with Check-ins off), always, whatever the
+run (a case can still make one due for a reply to weave in), always, whatever the
 adapter settings say, so an Eval
 never reaches a real chat or spends Tavily credits. The live Needs, with
 their ruled-out Moves, and the live Moves are written in too, each changed
@@ -186,8 +170,7 @@ From the terminal, with the stack running (`make up`, or `make restart` in a
 worktree, which runs its own stack and Eval database):
 
 ```sh
-make eval                                # every Eval but Whole pipeline
-make eval EVALS=whole_pipeline           # the costly one, only when named
+make eval                                # every Eval
 make eval EVALS=safeguard                # one Eval
 make eval EVALS=persona,understanding    # several
 make eval CASES=reminded-of-sister       # single cases, by key
@@ -230,12 +213,11 @@ reply and the judge). A whole run (2026-11-15) used about 382,000 tokens in
 and 44,000 out (the reasoning counts as output) and took about 9 minutes.
 Each Understanding call took about 3.3 seconds and 1,800 tokens in, 480 out.
 
-The Whole-pipeline Eval is far dearer than the rest. Its shortest case (12
-texts in 4 Conversations) used 208,000 tokens in and 76,000 out, S$0.20, in
-8 minutes (2026-11-25); the rough figure for a case that never ran is
-300,000 in and 110,000 out. The 6 cases together go over the Eval run token
-limit of 1,000,000, so raise the limit first or run single cases
-(`make eval CASES=ordinary-fortnight`). Read the estimate before every run.
+The Observation Eval is cheap (one call per case). A Formulation case
+shows the step a Pattern, its Observations and five knowledge entries with
+their frameworks, so it reads more (roughly 14,000 tokens in and 2,500 out
+with the judge, before its first run).
+
 
 ## Reading the results
 
@@ -302,30 +284,14 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   called and the tools it did call. A failed case also prints Zeph's reply.
 - **Photo descriptions**: a failed case shows what leaked and the
   description.
-- **Tagging**: each expected Observation shows `kept` with the quotes that
-  matched it, or "nothing kept like it"; each kept one that matches none
-  expected shows under "Kept but not expected". The Dashboard shows
-  Expected, Kept by code and Dropped by code. A drop names its reason
-  (quote not word for word, sign or Pattern Type not in the catalog, a tag
-  off its list, no context or who, a repeat). Many drops for one reason
-  point at the prompt. A case with unclear stories has one more check per
-  story under "Unclear stories", e.g. `"I said yes to Mei again": ended
-  unclear, expected clear for CONF.AVOID.BELONG`, and the Dashboard shows
-  an "Unclear stories" part after Expected: what it was, whether Zeph asked
-  about it, what it is now and what was expected.
-- **Whole pipeline**: the score line reads "4 of 5 ready Patterns true (80%,
-  target 70%); 4 of 7 true Patterns found". Each case lists the Patterns
-  that became ready or were shared, PASS for a true one and FAIL for one
-  that isn't, then "true Patterns found: 1 of 2 became ready" (FAIL at 0,
-  so a pipeline that makes nothing ready fails every case with a true
-  Pattern), a FAIL "Conversation-end step failed" line per step that
-  failed and was skipped ("after Conversation 2: Could not score
-  Patterns: ..."), then a `missed` line per true Pattern never ready, with
-  where it stands and the ready check that last stopped it ("suspected,
-  stopped by situations"). The Dashboard shows "Became ready or shared"
-  and "True Patterns missed"; a failed case's "What happened" starts with
-  "Why it failed" (each failed check), then every Conversation with Zeph's
-  real replies.
+- **Observation**: each User message has a check, e.g. `Message 2: a
+  behaviour Observation` with what it gave ("Gave: emotion."), then "Every
+  quote is word for word", which names each quote not found in its message.
+  A failed case notes the Conversation and every Observation kept.
+- **Formulation**: "Links People-pleasing" (or "Links no knowledge entry")
+  with the entries linked, then the judge's `evidence`, `competing` and
+  `no_diagnosis` verdicts with reasons. A failed case notes the step's
+  answer, with its thinking.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 
@@ -356,11 +322,9 @@ Run it after changing any of these:
 - the settings instructions (`reply_settings_instructions`) or the settings
   tools
 - the photo description prompt or photo model
-- the Pattern tagging prompt or model, or any Pattern Type file (Tagging)
-- anything in the Pattern pipeline that the Tagging Eval and the tests can't
-  see working together: the scoring numbers, the ready gate's bars, the
-  other-side prompt, the Agenda, sharing (Whole pipeline; costly, so not
-  after every change)
+- the Observation prompt or model (Observation)
+- the Formulation prompt or model, the knowledge entries shown per call, or
+  the knowledge base (Formulation)
 - the Understanding prompt or model, the Needs, or the Life Thread,
   Curiosity and closeness settings
 - the embedding model
@@ -444,26 +408,13 @@ backend rewrites it into the form's shape when it reads it.
 - `day_summary.yaml`: add an `id`, the day's `messages` (each `who`, `time`
   and `text`, in order; write times with AM or PM, since YAML reads a bare
   21:10 as a number) and `questions` (each `question` and `expected`).
-- `tagging.yaml`: add an `id`, the `threads` it touched (each `title`,
-  `story`, `people`; leave out for none), the `messages` (each `who` and
-  `text`) and the `observations` expected (each `pattern_type`, `direction`,
-  and `unclear: true` or `situational: true` when they apply; leave out when
-  there is nothing to tag). Only CONF.AVOID.BELONG can be situational today
-  (strangers, or someone above them). The quote must be the User's own
-  words, so put the telling line in a User message.
-  Add `unclear` for unclear stories they already have (the file's top lists
-  the fields): `asked: false` for one Zeph didn't ask about, and
-  `ends_clear_for` with one of its two Pattern Types when the answer should
-  settle it. An answer that settles a story is often evidence itself, so
-  also list the Observation it should leave under `observations`.
-
-- `whole_pipeline.yaml`: add an `id`, the `true_pattern_types` (leave out
-  when none is true) and the `conversations`, each with `days_later` and the
-  User's `messages`. Zeph's replies are the real ones, so write texts that
-  make sense whatever Zeph says. A Pattern needs three situations, two
-  Conversations, 300 points and an Observation against before it can be
-  ready, so a true one needs at least three strong stories with different
-  people and one "it doesn't happen with…".
+- `observation.yaml`: add an `id` and the `messages` (each `who`, `expect`
+  and `text`); `expect` is the Observation type a User message should give,
+  or `none` for small talk and for Zeph's lines.
+- `formulation.yaml`: add an `id`, the Pattern's `name`, `description`,
+  `situation` and `response`, its `observations` (each `type`, `stance`,
+  `description` and `quote`) and `expected_knowledge`: a seed knowledge
+  entry's name, or `""` when none fits.
 
 Test images are small and made for the purpose (rendered text and shapes, no
 real people or real card numbers). Keep new ones small, too.

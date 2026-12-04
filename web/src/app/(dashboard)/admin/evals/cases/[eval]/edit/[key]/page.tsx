@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AdminPageHeader } from "@/components/AdminPageHeader";
 import { cardLink } from "@/components/card-styles";
 import { EvalCaseEditor } from "@/components/EvalCaseEditor";
-import { evalDetails, toEvalName } from "@/lib/evals";
+import { caseOf, evalDetails, toEvalName } from "@/lib/evals";
 
 /**
  * The admin page for editing one Eval Case.
@@ -34,7 +34,7 @@ export default async function AdminEditEvalCasePage({
       </Link>
       <AdminPageHeader
         title={caseKey}
-        lead={`A ${evalDetails[evalName].label} case. ${evalDetails[evalName].checks}`}
+        lead={`${caseOf(evalName)}. ${evalDetails[evalName].checks}`}
       />
       <EvalCaseEditor evalName={evalName} caseKey={caseKey} />
     </>

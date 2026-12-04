@@ -1562,6 +1562,8 @@ MOVE_OUTCOME_SHAPE = FormShape(
     ]
 )
 
+USER_OR_ZEPH_OPTIONS = [ChoiceOption("person", "User"), ChoiceOption("zeph", "Zeph")]
+
 DAY_SUMMARY_SHAPE = FormShape(
     [
         ShapeSection(
@@ -1583,10 +1585,7 @@ DAY_SUMMARY_SHAPE = FormShape(
                             "",
                             FieldKind.CHOICE,
                             required=True,
-                            options=[
-                                ChoiceOption("person", "User"),
-                                ChoiceOption("zeph", "Zeph"),
-                            ],
+                            options=USER_OR_ZEPH_OPTIONS,
                             default="person",
                         ),
                         ShapeField(
@@ -1626,6 +1625,146 @@ DAY_SUMMARY_SHAPE = FormShape(
     ]
 )
 
+OBSERVATION_TYPE_OPTIONS = [
+    ChoiceOption("experience", "Experience"),
+    ChoiceOption("behaviour", "Behaviour"),
+    ChoiceOption("emotion", "Emotion"),
+    ChoiceOption("belief", "Belief"),
+    ChoiceOption("value", "Value"),
+    ChoiceOption("preference", "Preference"),
+    ChoiceOption("intention", "Intention"),
+]
+
+OBSERVATION_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Conversation",
+            "One made-up Conversation that has ended. The real Observation step "
+            "reads it alone, with the Eval database's Observation prompt and "
+            "model. No Judge: code checks each message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "What the User and Zeph said, in order. For each of the "
+                    "User's messages, pick the type of Observation it should "
+                    "give, or Nothing for small talk. The case passes when each "
+                    "message gives an Observation of its type (or none) and "
+                    "every quote the step wrote is word for word.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        ShapeField(
+                            "expect",
+                            "Should give",
+                            "The Observation type this message should give. "
+                            "Nothing for small talk and for Zeph's lines.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption("none", "Nothing"),
+                                *OBSERVATION_TYPE_OPTIONS,
+                            ],
+                            default="none",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+    ]
+)
+
+FORMULATION_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Pattern",
+            "The made-up User's Pattern: their own recurring situation and how "
+            "they respond. The real Formulation step explains it alone, with "
+            "the seed knowledge and the Eval database's Formulation prompt and "
+            "model.",
+            [
+                text_field("name", "Name", "A short plain name, a few words."),
+                long_text_field(
+                    "description", "Description", 'What it is, about "they".'
+                ),
+                text_field(
+                    "situation", "Situation", "The kind of situation it shows up in."
+                ),
+                text_field("response", "Response", "How they respond in it."),
+            ],
+        ),
+        ShapeSection(
+            "Observations",
+            "What the User said that the Pattern rests on, oldest first, one "
+            "day apart. Each quote is saved as the message it came from.",
+            [
+                group_list_field(
+                    "observations",
+                    "Observations",
+                    "Each Observation linked to the Pattern, with its stance. "
+                    "The step assesses each one again for the Formulation.",
+                    "Observation",
+                    [
+                        ShapeField(
+                            "type",
+                            "Type",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=OBSERVATION_TYPE_OPTIONS,
+                            default="experience",
+                        ),
+                        ShapeField(
+                            "stance",
+                            "Stance",
+                            "What it says about the Pattern.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption("supports", "Supports"),
+                                ChoiceOption("contradicts", "Contradicts"),
+                                ChoiceOption("unclear", "Unclear"),
+                            ],
+                            default="supports",
+                        ),
+                        text_field("description", "Description", ""),
+                        long_text_field("quote", "Quote", "The User's exact words."),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Expected knowledge",
+            "Which knowledge entry the Formulation should be grounded in. Code "
+            "checks the link; the Judge then checks the evidence assessment, "
+            "that a competing explanation was weighed and that nothing reads "
+            "as a diagnosis.",
+            [
+                text_field(
+                    "expected_knowledge",
+                    "Knowledge entry",
+                    "The name of the seed knowledge entry a Formulation should "
+                    "link, e.g. People-pleasing. Leave empty when no entry "
+                    "fits: the case then passes only if no Formulation is "
+                    "written.",
+                    required=False,
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -1635,4 +1774,6 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.UNDERSTANDING: UNDERSTANDING_SHAPE,
     EvalName.MOVE_OUTCOME: MOVE_OUTCOME_SHAPE,
     EvalName.DAY_SUMMARY: DAY_SUMMARY_SHAPE,
+    EvalName.OBSERVATION: OBSERVATION_SHAPE,
+    EvalName.FORMULATION: FORMULATION_SHAPE,
 }

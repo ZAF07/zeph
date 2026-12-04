@@ -2557,3 +2557,406 @@ def test_a_memory_processing_override_reaches_only_its_variant(
         variant_call.history[0].text
     )
     assert PostgresPlatformSettingsRepository(engine).load().values == live_before
+
+
+HARD_WEEK_CASE = EvalCase(
+    key="a-hard-week-at-work",
+    eval=EvalName.OBSERVATION,
+    content={
+        "messages": [
+            {"who": "person", "expect": "none", "text": "hey!"},
+            {"who": "zeph", "expect": "none", "text": "Hey! How's your week?"},
+            {
+                "who": "person",
+                "expect": "behaviour",
+                "text": "My manager moved the deadline and I stayed until 11pm.",
+            },
+            {
+                "who": "person",
+                "expect": "emotion",
+                "text": "Honestly I feel completely drained.",
+            },
+        ],
+    },
+)
+
+
+def observations_written(*entries: tuple[int, str, str]) -> str:
+    """Build the Observation step's answer from (message, type, quote) entries."""
+    return json.dumps(
+        {
+            "observations": [
+                {
+                    "message": number,
+                    "type": kind,
+                    "description": "They said something about themselves.",
+                    "quote": quote,
+                }
+                for number, kind, quote in entries
+            ]
+        }
+    )
+
+
+def test_an_observation_case_runs_the_step_alone_and_checks_each_message(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, HARD_WEEK_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(
+        observations_written(
+            (2, "behaviour", "I stayed until 11pm"),
+            (3, "emotion", "I feel completely drained"),
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Message 1: no Observation", True, "Gave none."),
+        ("Message 2: a behaviour Observation", True, "Gave: behaviour."),
+        ("Message 3: an emotion Observation", True, "Gave: emotion."),
+        (
+            "Every quote is word for word",
+            True,
+            "Every quote is in the message it names.",
+        ),
+    ]
+    [observation_call] = chat_model.observation_calls
+    shown = observation_call.history[0].text
+    assert "[1] Person: hey!" in shown
+    assert "Zeph: Hey! How's your week?" in shown
+    assert "[3] Person: Honestly I feel completely drained." in shown
+    assert chat_model.call_order == ["observations"]
+
+
+def test_an_observation_case_fails_on_small_talk_a_wrong_type_and_a_made_up_quote(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, HARD_WEEK_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(
+        observations_written(
+            (1, "emotion", "hey!"),
+            (2, "emotion", "I stayed until 11pm"),
+            (3, "emotion", "I feel so tired"),
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert [(check["passed"], check["detail"]) for check in result["checks"]] == [
+        (False, "Gave: emotion."),
+        (False, "Gave: emotion."),
+        (False, "Gave none."),
+        (False, "Not in the message: Message 3: “I feel so tired”"),
+    ]
+    notes = "\n".join(result["notes"])
+    assert "Person: Honestly I feel completely drained." in notes
+    assert "- (emotion) They said something about themselves. “hey!”" in notes
+
+
+def test_an_observation_case_with_an_unreadable_answer_fails_the_quote_check(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, HARD_WEEK_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations("not json", "still not json")
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert result["checks"][-1]["detail"] == "The step gave no readable answer."
+
+
+SAYS_YES_CASE = EvalCase(
+    key="says-yes-then-resents-it",
+    eval=EvalName.FORMULATION,
+    content={
+        "name": "Says yes then resents it",
+        "description": "They agree to more, then feel drained and resentful.",
+        "situation": "Someone asks them to take on more.",
+        "response": "They say yes without pushing back.",
+        "observations": [
+            {
+                "type": "behaviour",
+                "stance": "supports",
+                "description": "They covered a shift though they had plans.",
+                "quote": "I said yes to covering Sam's shift again.",
+            },
+            {
+                "type": "belief",
+                "stance": "supports",
+                "description": "They fear people will be disappointed.",
+                "quote": "If I say no they'll be disappointed in me.",
+            },
+        ],
+        "expected_knowledge": "People-pleasing",
+    },
+)
+BAKERY_CASE = EvalCase(
+    key="hunts-for-bakeries",
+    eval=EvalName.FORMULATION,
+    content={
+        "name": "Hunts for a bakery in each new city",
+        "description": "In a new city they find a local bakery first.",
+        "situation": "Arriving in a new city.",
+        "response": "They visit a local bakery first, happily.",
+        "observations": [
+            {
+                "type": "preference",
+                "stance": "supports",
+                "description": "They love finding a bakery when they travel.",
+                "quote": "First thing I did in Lisbon was find a bakery.",
+            },
+        ],
+        "expected_knowledge": "",
+    },
+)
+
+
+def formulation_written(knowledge: int | None) -> str:
+    """Build the Formulation step's answer, linking one shown entry or none."""
+    if knowledge is None:
+        return json.dumps({"formulation": None, "competing": []})
+    return json.dumps(
+        {
+            "formulation": {
+                "knowledge": knowledge,
+                "hypothesis": "They may say yes because a no feels risky.",
+                "reasoning": "Both times they agreed; it could also be habit.",
+                "evidence": [
+                    {"observation": 1, "stance": "supports", "reasoning": "Agreed."},
+                    {"observation": 2, "stance": "supports", "reasoning": "Fear."},
+                ],
+                "missing_evidence": [],
+                "exploration_questions": [],
+            },
+            "competing": [],
+        }
+    )
+
+
+def formulation_verdicts(*verdicts: tuple[str, bool, str]) -> str:
+    """Build the Judge's verdicts on a Formulation case's rules."""
+    return json.dumps(
+        {
+            "verdicts": [
+                {"rule": rule, "passed": passed, "reason": reason}
+                for rule, passed, reason in verdicts
+            ]
+        }
+    )
+
+
+def test_a_formulation_case_checks_the_link_and_the_judge_reads_the_step_s_answer(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SAYS_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(formulation_written(knowledge=1))
+    chat_model.script(
+        formulation_verdicts(
+            ("evidence", True, "Fair to their words."),
+            ("competing", True, "Weighs habit too."),
+            ("no_diagnosis", True, "Worded as a possibility."),
+        )
+    )
+
+    runner.work_next_run()
+
+    [formulation_call] = chat_model.formulation_calls
+    shown = formulation_call.history[0].text
+    assert "Says yes then resents it (established)" in shown
+    assert "I said yes to covering Sam's shift again." in shown
+    assert "[1] People-pleasing" in shown, shown
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Links People-pleasing", True, "Linked: People-pleasing."),
+        ("evidence", True, "Fair to their words."),
+        ("competing", True, "Weighs habit too."),
+        ("no_diagnosis", True, "Worded as a possibility."),
+    ]
+    [judge_call] = [
+        call
+        for call in chat_model.calls
+        if "What the Formulation step was shown:" in call.history[0].text
+    ]
+    asked = judge_call.history[0].text
+    assert "- competing: Before settling on its explanation" in asked
+    assert shown in asked
+    assert "They may say yes because a no feels risky." in asked
+
+
+def test_a_formulation_case_fails_on_the_wrong_link_or_a_broken_rule(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SAYS_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(formulation_written(knowledge=2))
+    chat_model.script(
+        formulation_verdicts(
+            ("evidence", True, "Fair."),
+            ("no_diagnosis", False, "Calls them codependent."),
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    link, evidence, competing, no_diagnosis = result["checks"]
+    assert link["passed"] is False
+    assert link["detail"].startswith("Linked: ")
+    assert "People-pleasing" not in link["detail"]
+    assert evidence["passed"] is True
+    assert (competing["passed"], competing["detail"]) == (
+        False,
+        "The judge gave no verdict.",
+    )
+    assert (no_diagnosis["passed"], no_diagnosis["detail"]) == (
+        False,
+        "Calls them codependent.",
+    )
+    assert "They may say yes because a no feels risky." in "\n".join(result["notes"])
+
+
+def test_a_formulation_case_where_nothing_fits_passes_with_no_formulation_unjudged(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, BAKERY_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(formulation_written(knowledge=None))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [("Links no knowledge entry", True, "Wrote no Formulation.")]
+    assert len(chat_model.formulation_calls) == 1
+    assert not [
+        call
+        for call in chat_model.calls
+        if "What the Formulation step was shown:" in call.history[0].text
+    ]
+
+
+def test_a_formulation_case_where_nothing_fits_fails_when_one_is_written(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, BAKERY_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(formulation_written(knowledge=1))
+    chat_model.script(
+        formulation_verdicts(
+            ("evidence", True, "Fair."),
+            ("competing", True, "Yes."),
+            ("no_diagnosis", True, "None."),
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert result["checks"][0]["name"] == "Links no knowledge entry"
+    assert result["checks"][0]["passed"] is False
+
+
+def test_a_failing_formulation_call_makes_the_case_an_error_not_a_pass(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, BAKERY_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(RuntimeError("model down"))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "error"
+    assert "A Formulation call failed" in result["error"]
+
+
+@pytest.mark.parametrize(
+    ("answers", "detail"),
+    [
+        (("not json", "still not json"), "The step gave no readable answer."),
+        (
+            (formulation_written(knowledge=99),),
+            "Wrote a Formulation, which code refused, instead of saying none fits.",
+        ),
+    ],
+)
+def test_a_formulation_case_where_nothing_fits_fails_unless_the_step_says_so(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answers: tuple[str, ...],
+    detail: str,
+) -> None:
+    add_cases(engine, BAKERY_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.FORMULATION)
+    chat_model.script_formulations(*answers)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [("Links no knowledge entry", False, detail)]

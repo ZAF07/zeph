@@ -864,7 +864,9 @@ export type EvalName =
   | "photo_descriptions"
   | "understanding"
   | "move_outcome"
-  | "day_summary";
+  | "day_summary"
+  | "observation"
+  | "formulation";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

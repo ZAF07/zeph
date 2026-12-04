@@ -44,7 +44,28 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Writes a Day Summary from a made-up day with the live memory processing prompt. The Judge then answers each question from the Summary alone, and the case passes only if every answer matches.",
     },
+    observation: {
+      label: "Observation",
+      checks:
+        "Runs the Observation step alone on a made-up Conversation. Each User message gives an Observation of the right type, small talk gives none, and every quote is word for word.",
+    },
+    formulation: {
+      label: "Formulation",
+      checks:
+        "Runs the Formulation step alone on a made-up Pattern with the seed knowledge. It links the right knowledge entry, or none when nothing fits; the Judge checks the evidence, a competing explanation and that nothing reads as a diagnosis.",
+    },
   };
+
+/**
+ * Names an Eval's case with "A" or "An" in front, as a sentence starts.
+ *
+ * @param evalName - The Eval.
+ * @returns E.g. "A Persona case" or "An Observation case".
+ */
+export function caseOf(evalName: EvalName): string {
+  const label = evalDetails[evalName].label;
+  return `${/^[AEIOU]/.test(label) ? "An" : "A"} ${label} case`;
+}
 
 /** Every Eval, in the order shown. */
 export const evalOrder = Object.keys(evalDetails) as EvalName[];
