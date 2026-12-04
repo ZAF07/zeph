@@ -34,3 +34,6 @@ Close the loop.
 - Docs: update Curiosity, Read and Check-in Kind in `CONTEXT.md`; add an ADR "The ERD's moves are Curiosities" (updates ADR 0026 and 0036); update `docs/message-pipeline/README.md`.
 
 ## Comments
+
+- 4 Dec 2026 (from issue 04): the plain rules are in `core/formulation_rules.py`. `ready_to_share` holds the share rules and has no caller yet. `formulations.shared_at`, `recognised_at` and `rejected_at` exist and nothing writes them yet; `formulation_status` reads them. Still to decide here: the "next is shared only after a reaction or after 14 days" rule, the 2 brush-offs rule, and how a recognised Formulation that was set aside by evidence comes back (today it reopens as Hypothesised with `shared_at` cleared).
+
