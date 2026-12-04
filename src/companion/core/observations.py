@@ -29,7 +29,6 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 OBSERVATION_TYPES = {observation_type.value for observation_type in ObservationType}
-OPTIONAL_PARTS = ("situation", "behaviour", "thought", "emotion", "outcome")
 
 
 def read_observation_answer(answer: str) -> list[Any] | None:
@@ -123,7 +122,11 @@ def plan_observations(
                 source_excerpt=quote,
                 occurred_at=message.sent_at,
                 created_at=now,
-                **{part: read_text(entry, part) for part in OPTIONAL_PARTS},
+                situation=read_text(entry, "situation"),
+                behaviour=read_text(entry, "behaviour"),
+                thought=read_text(entry, "thought"),
+                emotion=read_text(entry, "emotion"),
+                outcome=read_text(entry, "outcome"),
             )
         )
     return planned
@@ -140,11 +143,14 @@ def describe_observation(observation: Observation) -> str:
         They stayed late again. Situation: the deadline moved. Emotion:
         resentful."
     """
-    parts = [
-        f"{part.capitalize()}: {value}."
-        for part in OPTIONAL_PARTS
-        if (value := getattr(observation, part))
-    ]
+    named_parts = {
+        "Situation": observation.situation,
+        "Behaviour": observation.behaviour,
+        "Thought": observation.thought,
+        "Emotion": observation.emotion,
+        "Outcome": observation.outcome,
+    }
+    parts = [f"{name}: {value}." for name, value in named_parts.items() if value]
     return " ".join([f"({observation.type.value}) {observation.description}", *parts])
 
 

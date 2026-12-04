@@ -137,7 +137,29 @@ def pattern_status(
     return PatternStatus.EMERGING
 
 
-def with_standing(
+def shown_status(
+    pattern: Pattern, now: datetime, fade_after: timedelta
+) -> PatternStatus:
+    """Work out the status to show for a Pattern between Conversation ends.
+
+    A Pattern's stored status is set when one of the User's Conversations
+    ends, so a User who has gone quiet still sees it fade on time.
+
+    Args:
+        pattern: The Pattern as stored.
+        now: The current time.
+        fade_after: How long without new support before it is Faded.
+
+    Returns:
+        Faded when its newest supporting Observation is older than
+        `fade_after`; else its stored status.
+    """
+    if pattern.last_observed_at < now - fade_after:
+        return PatternStatus.FADED
+    return pattern.status
+
+
+def with_status_from_evidence(
     pattern: Pattern,
     supporting: Sequence[SupportingObservation],
     now: datetime,
@@ -291,8 +313,9 @@ def plan_new_patterns(
     """Turn the new Patterns the model wrote into ones that are safe to save.
 
     A Pattern is skipped when it has no name, description, situation or
-    response, when fewer than 2 known Observations support it, or when none
-    of them is new.
+    response, when fewer than 2 known Observations support it, or when they
+    are not from both the Conversation that just ended and an earlier one,
+    so one story told once never makes a Pattern.
 
     Args:
         entries: The new Patterns, as the model wrote them.
@@ -321,6 +344,7 @@ def plan_new_patterns(
             or response is None
             or len(supporting) < FEWEST_OBSERVATIONS_FOR_A_PATTERN
             or not shown.new_ids & supporting.keys()
+            or not supporting.keys() - shown.new_ids
         ):
             continue
         times = [observation.occurred_at for observation, _ in supporting.values()]
@@ -519,12 +543,16 @@ class PatternKeeper:
         changes = plan_new_patterns(answer.new_patterns, shown, user_id, now)
         if not links and not changes.new_patterns:
             return
-        embeddings = self._embedder.embed_passages(
-            [
-                f"{pattern.name}. Situation: {pattern.situation} "
-                f"Response: {pattern.response}"
-                for pattern in changes.new_patterns
-            ]
+        embeddings = (
+            self._embedder.embed_passages(
+                [
+                    f"{pattern.name}. Situation: {pattern.situation} "
+                    f"Response: {pattern.response}"
+                    for pattern in changes.new_patterns
+                ]
+            )
+            if changes.new_patterns
+            else []
         )
         patterns.save_changes(
             added=[
@@ -554,14 +582,14 @@ class PatternKeeper:
             updated
             for pattern in patterns.list_for_user(user_id)
             if (
-                updated := with_standing(
+                updated := with_status_from_evidence(
                     pattern, supporting_by_pattern.get(pattern.id, []), now, fade_after
                 )
             )
             != pattern
         ]
         if changed:
-            patterns.update_standing(changed)
+            patterns.update_statuses(changed)
 
     def _ask(self, snapshot: UserSnapshot, description: str) -> PatternAnswer | None:
         """Ask the model about the Observations, once more if it can't be read.

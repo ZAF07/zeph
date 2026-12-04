@@ -1244,11 +1244,11 @@ class LifeThreadRepository(Protocol):
 class ObservationRepository(Protocol):
     """Stores the Observations drawn from what each User said."""
 
-    def add_many(self, observations: Sequence[ObservationToSave]) -> None:
+    def add_many(self, observations_to_save: Sequence[ObservationToSave]) -> None:
         """Save new Observations, each with its embedding.
 
         Args:
-            observations: The Observations to save.
+            observations_to_save: The Observations to save.
         """
         ...
 
@@ -1333,16 +1333,19 @@ class PatternRepository(Protocol):
         """
         ...
 
-    def update_standing(self, patterns: Sequence[Pattern]) -> None:
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
         """Store some Patterns' status and first and last observed times.
 
         Args:
-            patterns: The Patterns, with their new status and times.
+            changed: The Patterns, with their new status and times.
         """
         ...
 
     def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
         """Delete one of a User's Patterns, with its evidence.
+
+        The Observations linked to it and to no other Pattern are deleted
+        too.
 
         Args:
             user_id: The User's ID.

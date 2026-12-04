@@ -6360,7 +6360,7 @@ class PostgresPatternRepository:
                     )
                 )
 
-    def update_standing(self, changed: Sequence[Pattern]) -> None:
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
         """Store some Patterns' status and first and last observed times.
 
         Args:
@@ -6382,6 +6382,9 @@ class PostgresPatternRepository:
     def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
         """Delete one of a User's Patterns, with its evidence.
 
+        The Observations linked to it and to no other Pattern are deleted
+        too.
+
         Args:
             user_id: The User's ID.
             pattern_id: The Pattern's ID.
@@ -6389,13 +6392,35 @@ class PostgresPatternRepository:
         Returns:
             True if it was deleted; False if the User has no such Pattern.
         """
+        other_links = pattern_evidence.alias("other_links")
+        only_this_patterns_observations = (
+            select(pattern_evidence.c.observation_id)
+            .where(pattern_evidence.c.pattern_id == pattern_id)
+            .where(
+                ~select(other_links.c.id)
+                .where(
+                    other_links.c.observation_id == pattern_evidence.c.observation_id,
+                    other_links.c.pattern_id != pattern_id,
+                )
+                .exists()
+            )
+        )
         with self._database.begin() as connection:
-            deleted = connection.execute(
-                delete(patterns)
+            owned = connection.execute(
+                select(patterns.c.id)
                 .where(patterns.c.user_id == user_id, patterns.c.id == pattern_id)
-                .returning(patterns.c.id)
+                .with_for_update()
             ).first()
-        return deleted is not None
+            if owned is None:
+                return False
+            connection.execute(
+                delete(observations).where(
+                    observations.c.user_id == user_id,
+                    observations.c.id.in_(only_this_patterns_observations),
+                )
+            )
+            connection.execute(delete(patterns).where(patterns.c.id == pattern_id))
+        return True
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Patterns, with their evidence.

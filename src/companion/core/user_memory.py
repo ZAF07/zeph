@@ -1,4 +1,5 @@
 import logging
+from dataclasses import replace
 from uuid import UUID, uuid4
 
 from companion.core.errors import NotFoundError
@@ -16,9 +17,11 @@ from companion.core.models import (
     User,
     UserPortrait,
 )
+from companion.core.patterns import shown_status
 from companion.core.platform_settings import (
     ONBOARDING_NAME_MEMORY_CATEGORY,
     ONBOARDING_REASONS_MEMORY_CATEGORY,
+    PATTERN_FADE,
 )
 from companion.core.ports import Clock, Repositories
 
@@ -196,12 +199,18 @@ class UserMemoryService:
         Returns:
             The Patterns.
         """
-        return self._repositories.patterns.list_for_user(user_id)
+        now = self._clock.now()
+        fade_after = self._repositories.platform_settings.load().get(PATTERN_FADE)
+        return [
+            replace(pattern, status=shown_status(pattern, now, fade_after))
+            for pattern in self._repositories.patterns.list_for_user(user_id)
+        ]
 
     def delete_pattern(self, user_id: UUID, pattern_id: UUID) -> None:
-        """Delete one of a User's Patterns, with its evidence links.
+        """Delete one of a User's Patterns, so Zeph forgets it.
 
-        The Observations it rested on are kept.
+        Its evidence links go with it, and so do the Observations linked
+        to it and to no other Pattern, so it isn't built again from them.
 
         Args:
             user_id: The User's ID.

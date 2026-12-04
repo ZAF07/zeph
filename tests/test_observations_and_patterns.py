@@ -475,7 +475,7 @@ def test_a_pattern_fades_without_new_support_and_comes_back_with_it(
     ]
 
 
-def test_a_user_deletes_a_pattern_and_keeps_its_observations(
+def test_a_deleted_pattern_takes_the_observations_only_it_rested_on(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -497,9 +497,61 @@ def test_a_user_deletes_a_pattern_and_keeps_its_observations(
     assert response.status_code == 204
     assert patterns_on_dashboard(client, headers) == []
     assert stored_evidence(engine) == []
-    assert len(stored_observations(engine)) == 2
+    assert stored_observations(engine) == []
     again = client.delete(f"/api/patterns/{pattern['id']}", headers=headers)
     assert again.status_code == 404
+
+
+def test_a_pattern_shows_as_faded_to_a_user_who_has_gone_quiet(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    headers = auth_headers(auth_verifier, "user_maya")
+    have_two_conversations_that_make_a_pattern(
+        client, chat_model, clock, scheduler, seeded_settings
+    )
+
+    clock.advance(timedelta(days=seeded_settings["pattern_fade_days"] + 1))
+
+    assert [item["status"] for item in patterns_on_dashboard(client, headers)] == [
+        "faded"
+    ]
+
+
+def test_one_conversation_alone_never_starts_a_pattern(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    headers = auth_headers(auth_verifier, "user_maya")
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        DEADLINE_STORY,
+        observation_answer(
+            observed("I stayed late and said nothing"),
+            observed("My manager moved the deadline again", type="experience"),
+        ),
+        pattern_answer(new_patterns=[says_yes_pattern(1, 2)]),
+    )
+
+    assert len(chat_model.pattern_calls) == 1
+    assert patterns_on_dashboard(client, headers) == []
 
 
 def test_a_user_cannot_see_or_delete_another_users_pattern(

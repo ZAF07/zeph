@@ -19,7 +19,8 @@ from companion.core.patterns import (
     plan_links,
     plan_new_patterns,
     read_pattern_answer,
-    with_standing,
+    shown_status,
+    with_status_from_evidence,
 )
 
 USER_ID = uuid4()
@@ -155,10 +156,27 @@ def test_situations_are_counted_ignoring_case_spacing_and_missing_ones() -> None
     assert count_situations(evidence) == 2
 
 
+@pytest.mark.parametrize(
+    ("days_since_last_observed", "status"),
+    [
+        (1, PatternStatus.ESTABLISHED),
+        (90, PatternStatus.ESTABLISHED),
+        (91, PatternStatus.FADED),
+    ],
+)
+def test_a_pattern_is_shown_faded_once_its_fade_time_has_passed(
+    days_since_last_observed: int, status: PatternStatus
+) -> None:
+    stored = pattern(PatternStatus.ESTABLISHED)
+    now = stored.last_observed_at + timedelta(days=days_since_last_observed)
+
+    assert shown_status(stored, now, FADE_AFTER) == status
+
+
 def test_standing_sets_status_and_observed_times_from_the_evidence() -> None:
     evidence = supporting(4, ["work", "family"], days_ago=2)
 
-    updated = with_standing(pattern(), evidence, NOW, FADE_AFTER)
+    updated = with_status_from_evidence(pattern(), evidence, NOW, FADE_AFTER)
 
     assert updated.status == PatternStatus.ESTABLISHED
     assert updated.first_observed_at == NOW - timedelta(days=5)
@@ -173,7 +191,7 @@ def test_standing_leaves_an_unchanged_pattern_as_it_was() -> None:
         SupportingObservation(PATTERN_ID, "work", stored.last_observed_at),
     ]
 
-    assert with_standing(stored, evidence, NOW, FADE_AFTER) is stored
+    assert with_status_from_evidence(stored, evidence, NOW, FADE_AFTER) is stored
 
 
 def test_two_observations_one_new_start_an_emerging_pattern_both_supporting() -> None:
@@ -210,17 +228,22 @@ def test_two_observations_one_new_start_an_emerging_pattern_both_supporting() ->
         [supports(1), {"observation": 2}],
         [supports(2), supports(3)],
         [supports(1), supports(True)],
+        [supports(1), supports(4)],
         "1, 2",
     ],
 )
-def test_a_pattern_needs_two_known_observations_and_one_of_them_new(
+def test_a_pattern_needs_known_observations_both_new_and_earlier(
     observations: Any,
 ) -> None:
     new, earlier, older = observation(), observation(3), observation(9)
 
-    changes = plan_new_patterns(
-        [new_pattern(observations)], shown([new], [earlier, older]), USER_ID, NOW
+    also_new = observation()
+    numbered = ShownObservations(
+        by_number={1: new, 2: earlier, 3: older, 4: also_new},
+        new_ids=frozenset({new.id, also_new.id}),
     )
+
+    changes = plan_new_patterns([new_pattern(observations)], numbered, USER_ID, NOW)
 
     assert changes.new_patterns == []
     assert changes.evidence == []
@@ -232,7 +255,7 @@ def test_a_pattern_with_a_missing_part_is_skipped(missing: str) -> None:
 
     changes = plan_new_patterns(
         [entry, "not an object"],
-        shown([observation(), observation()], []),
+        shown([observation()], [observation(3)]),
         USER_ID,
         NOW,
     )

@@ -1724,10 +1724,10 @@ pattern_prompt: |-
 
   2. Start a new Pattern only when at least 2 of the numbered Observations
      show a similar situation and a similar response, and no Pattern you
-     were given already covers it. The Observations may be new or earlier,
-     but at least one must be new. One story told once is never a Pattern,
-     however strong. Two Observations from the same single event are one
-     story, not a Pattern. For a new Pattern give:
+     were given already covers it. At least one must be a new Observation
+     and at least one an earlier one, so it has shown up in more than one
+     Conversation. One story told once is never a Pattern, however strong,
+     and new Observations alone never make one. For a new Pattern give:
      - "name": a short plain name, a few words
      - "description": what it is, in one or two sentences about "they"
      - "situation": the kind of situation it shows up in
