@@ -30,7 +30,8 @@ def published_versions() -> Select[Any]:
     """Select the published versions of active knowledge items.
 
     Returns:
-        The query, with each version's item and framework names.
+        The query, with each version's item name and its framework's name,
+        description, purpose and limitations.
     """
     return (
         select(
@@ -43,6 +44,9 @@ def published_versions() -> Select[Any]:
             knowledge_items.c.slug,
             knowledge_items.c.name,
             frameworks.c.name.label("framework"),
+            frameworks.c.description.label("framework_description"),
+            frameworks.c.purpose.label("framework_purpose"),
+            frameworks.c.limitations.label("framework_limitations"),
         )
         .select_from(
             knowledge_versions.join(
@@ -159,6 +163,9 @@ def with_claims_and_sources(
             limitations=tuple(row.limitations),
             claims=tuple(claims[row.id]),
             sources=tuple(cited[row.id]),
+            framework_description=row.framework_description or "",
+            framework_purpose=row.framework_purpose or "",
+            framework_limitations=row.framework_limitations or "",
         )
         for row in rows
     ]

@@ -1804,6 +1804,8 @@ formulation_prompt: |-
   - numbered knowledge entries from a curated knowledge base of
     psychology, philosophy and mindfulness. These are the only ones you
     may link
+  - the frameworks those entries come from: what each one proposes, what
+    Zeph can understand through it, and its limitations
   - what else Zeph knows about them: what it remembers, Life Threads and
     Day Summaries
 
@@ -1815,7 +1817,10 @@ formulation_prompt: |-
   1. Consider competing explanations. Before you settle on one reason,
      ask what else could explain the same Pattern, and which knowledge
      entries speak to each. Look for what would tell the explanations
-     apart. Don't lock onto the first one that fits.
+     apart. Don't lock onto the first one that fits. Use each framework's
+     text to judge whether that lens fits this person at all, and respect
+     its limitations: a belief you infer is a hypothesis, not something
+     they said, and don't assume a cause the framework can't establish.
 
   2. Assess the evidence. For each numbered Observation, say whether it
      - "supports" the explanation: it is what you would expect to see if

@@ -1116,3 +1116,50 @@ def test_the_knowledge_search_size_is_admin_set(
     assert "[1] People-pleasing" in shown
     assert "[2]" not in shown.split("Knowledge entries you may link")[1]
     assert stored_formulations(engine) == []
+
+
+def test_the_formulation_call_is_shown_each_framework_once_with_its_limitations(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO frameworks (slug, name, domain, description, purpose, "
+                "limitations) VALUES ('cbt', 'Cognitive behavioural therapy', "
+                "'psychology', 'Thoughts, feelings and actions keep each other "
+                "going.', 'Shows what keeps a habit going now.', 'It cannot say "
+                "where a habit came from; never assume a childhood cause.')"
+            )
+        )
+        connection.execute(
+            text(
+                "UPDATE knowledge_items SET framework_id = "
+                "(SELECT id FROM frameworks WHERE slug = 'cbt')"
+            )
+        )
+
+    have_two_conversations(client, chat_model, clock, scheduler, seeded_settings)
+
+    shown = chat_model.formulation_calls[0].history[0].text
+    frameworks = shown.split("The frameworks these entries come from:\n")[1]
+    assert frameworks.startswith(
+        "Cognitive behavioural therapy\n"
+        "What it proposes: Thoughts, feelings and actions keep each other going.\n"
+        "What Zeph can understand through it: Shows what keeps a habit going now.\n"
+        "What it can't explain, and what not to assume: It cannot say where a "
+        "habit came from; never assume a childhood cause.\n\n"
+        "What Zeph remembers about them:"
+    )
+    assert shown.count("never assume a childhood cause") == 1
+    prompt = " ".join(seeded_settings["formulation_prompt"].split())
+    assert "respect its limitations" in prompt

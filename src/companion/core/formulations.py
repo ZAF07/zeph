@@ -669,6 +669,34 @@ def describe_personal_evidence(
     )
 
 
+def describe_frameworks(entries: Sequence[KnowledgeEntry]) -> str:
+    """Write the frameworks some knowledge entries come from, each one once.
+
+    Args:
+        entries: The knowledge entries shown.
+
+    Returns:
+        Each framework's name with what it proposes, what Zeph can
+        understand through it and its limitations, leaving out what isn't
+        written; "None." when no entry has a framework with any of them.
+    """
+    described: dict[str, str] = {}
+    for entry in entries:
+        if entry.framework is None or entry.framework in described:
+            continue
+        named_parts = {
+            "What it proposes": entry.framework_description,
+            "What Zeph can understand through it": entry.framework_purpose,
+            "What it can't explain, and what not to assume": (
+                entry.framework_limitations
+            ),
+        }
+        parts = [f"{name}: {text}" for name, text in named_parts.items() if text]
+        if parts:
+            described[entry.framework] = "\n".join([entry.framework, *parts])
+    return "\n\n".join(described.values()) or "None."
+
+
 def describe_formulation_call(
     call: FormulationCall,
     stances_by_observation: Mapping[UUID, EvidenceStance],
@@ -688,7 +716,8 @@ def describe_formulation_call(
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
         there is none), the Pattern's other Formulations, the knowledge
-        entries that may be linked, and the personal evidence.
+        entries that may be linked, the frameworks they come from, each
+        once, and the personal evidence.
     """
     work = call.work
     so_far = (
@@ -710,6 +739,8 @@ def describe_formulation_call(
         f"Other Formulations of this Pattern:\n"
         f"{describe_other_formulations(work, call.formulations)}\n\n"
         f"Knowledge entries you may link (only these):\n{knowledge or 'None.'}\n\n"
+        f"The frameworks these entries come from:\n"
+        f"{describe_frameworks(list(call.knowledge_by_number.values()))}\n\n"
         f"{describe_personal_evidence(personal, time_zone)}"
     )
 

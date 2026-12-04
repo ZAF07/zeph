@@ -2214,6 +2214,12 @@ class KnowledgeEntry:
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
             (Neff, 2003)".
+        framework_description: What its framework proposes about behaviour
+            and its mechanisms; "" if not written or it has no framework.
+        framework_purpose: What Zeph can understand or investigate through
+            its framework; "" if not written.
+        framework_limitations: What its framework can't explain, and what
+            Zeph should avoid assuming; "" if not written.
     """
 
     version_id: UUID
@@ -2227,6 +2233,9 @@ class KnowledgeEntry:
     limitations: tuple[str, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
+    framework_description: str = ""
+    framework_purpose: str = ""
+    framework_limitations: str = ""
 
 
 @dataclass(frozen=True)
