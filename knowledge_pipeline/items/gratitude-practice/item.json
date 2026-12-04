@@ -1,0 +1,547 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "gratitude-practice",
+    "name": "Gratitude practice",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A gratitude practice is a short exercise, done on purpose and often repeated, that turns attention to good things a person has received or has in their life: listing them, thanking someone in writing or in person, or imagining life without them. It is about felt appreciation, not feeling that you owe someone something back.",
+    "explanation": "Some days the bad stuff fills the whole picture, and the good things that went fine, or the people who helped, slip out of view. A gratitude practice is a small, deliberate way of bringing them back into view, for example writing down three things that went well, or sending a thank-you message to someone who was kind. It tends to give a small lift, mostly in good feeling, and other upbeat activities may help about as much. Zeph could explore whether anything went fine today that got lost, whether there is someone the person never properly thanked, and whether they would like to try a small exercise, as an offer, never a duty.",
+    "mechanism": "The idea is that it steers attention and memory toward what is going well and adds a little good feeling, which may help people cope. These routes are proposed, not firmly tested: a replication suggests that writing about any good things in your own life may work about as well.",
+    "components": [
+      {
+        "name": "Counting blessings or \"three good things\"",
+        "description": "Writing down a few things that went well or that they are grateful for, sometimes with why each one happened."
+      },
+      {
+        "name": "Thank-you letter or text",
+        "description": "Writing to someone to thank them for something they did."
+      },
+      {
+        "name": "Gratitude visit",
+        "description": "Writing a thank-you letter to someone who was especially kind and was never properly thanked, then delivering it in person."
+      },
+      {
+        "name": "Mental subtraction",
+        "description": "Imagining how a good thing in their life, such as meeting a partner, might never have happened."
+      }
+    ],
+    "indicators": [
+      "says \"nothing good ever happens to me\" or calls the day a total write-off, though they mentioned things that went fine",
+      "mentions someone who helped them a lot but says they never really thanked them",
+      "wants to thank someone but holds back because it would be \"awkward\" or \"they won't care\"",
+      "says their life is good on paper but the good parts don't seem to register",
+      "asks for a small, concrete thing to try to feel a bit better, and sounds open to it"
+    ],
+    "applicability": [
+      "When a person is in an ordinary low patch and says the good parts of their life or day have slipped out of view.",
+      "When they mention someone who was kind to them and wish they had said thank you.",
+      "When they ask for something small and practical to try, and seem open to it. Offer it, don't prescribe it."
+    ],
+    "limitations": [
+      "Not a treatment for depression or anxiety: effects on low mood and worry are small and often no better than other activities, and it is not a substitute for proven help. Don't offer it to someone in acute distress or grief who wants to be heard.",
+      "Not a fix that works for everyone: it helps many people a little, depending on the person and setting, and \"just be grateful\" can feel dismissive to someone who is struggling. How much it helps differs between countries, and no one knows why; never assume it will work less well for someone because of their background.",
+      "Don't suggest it to someone describing mistreatment. Studies of troubled marriages found that positive habits in general (forgiveness, positive thinking, kindness) went with worse outcomes over time. Those studies did not test gratitude itself, so this is caution, not a finding about gratitude.",
+      "Often confused with indebtedness, an uneasy sense of owing something back; in studies of imagined scenarios, when a giver expects a return, people feel more indebted and less grateful, and the exercises can stir a little of that feeling too. Also not the same as looking forward to a hopeful future: in one small study, imagining a \"best possible self\" lifted mood more than counting blessings.",
+      "Myths to correct: evidence that it improves physical health is mixed and thin (some studies found self-reported sleep improved). No one knows the best frequency either: in one small study once a week helped and three times a week did not, while another found a daily version helped.",
+      "A match is a hypothesis, not a fact about the person: someone who says nothing good happens may be describing a really hard stretch, not overlooking the good."
+    ],
+    "aliases": [
+      "gratitude journaling",
+      "gratitude journal",
+      "counting blessings",
+      "three good things",
+      "gratitude letter",
+      "gratitude visit",
+      "mental subtraction",
+      "being thankful"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "wood-2010",
+      "title": "Gratitude and well-being: A review and theoretical integration",
+      "authors": [
+        "Alex M. Wood",
+        "Jeffrey J. Froh",
+        "Adam W. A. Geraghty"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2010.03.005",
+      "url": "https://doi.org/10.1016/j.cpr.2010.03.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "mccullough-2002",
+      "title": "The grateful disposition: A conceptual and empirical topography",
+      "authors": [
+        "Michael E. McCullough",
+        "Robert A. Emmons",
+        "Jo-Ann Tsang"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.82.1.112",
+      "url": "https://doi.org/10.1037/0022-3514.82.1.112",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "emmons-mccullough-2003",
+      "title": "Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life",
+      "authors": [
+        "Robert A. Emmons",
+        "Michael E. McCullough"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.2.377",
+      "url": "https://doi.org/10.1037/0022-3514.84.2.377",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "seligman-2005",
+      "title": "Positive psychology progress: Empirical validation of interventions",
+      "authors": [
+        "Martin E. P. Seligman",
+        "Tracy A. Steen",
+        "Nansook Park",
+        "Christopher Peterson"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.60.5.410",
+      "url": "https://doi.org/10.1037/0003-066x.60.5.410",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "koo-2008",
+      "title": "It's a wonderful life: Mentally subtracting positive events improves people's affective states, contrary to their affective forecasts",
+      "authors": [
+        "Minkyung Koo",
+        "Sara B. Algoe",
+        "Timothy D. Wilson",
+        "Daniel T. Gilbert"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0013316",
+      "url": "https://doi.org/10.1037/a0013316",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "coles-2026",
+      "title": "A multinational megastudy of the effects of gratitude practices on subjective well-being",
+      "authors": [
+        "N. A. Coles",
+        "A. V. Dang",
+        "S. Oishi",
+        "M. E. McCullough"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.2537789123",
+      "url": "https://doi.org/10.1073/pnas.2537789123",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences"
+      }
+    },
+    {
+      "key": "lyubomirsky-2005",
+      "title": "Pursuing happiness: The architecture of sustainable change",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Kennon M. Sheldon",
+        "David Schkade"
+      ],
+      "publication_year": 2005,
+      "type": "review",
+      "doi": "10.1037/1089-2680.9.2.111",
+      "url": "https://doi.org/10.1037/1089-2680.9.2.111",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology"
+      }
+    },
+    {
+      "key": "mongrain-2012",
+      "title": "Do positive psychology exercises work? A replication of Seligman et al. (2005)",
+      "authors": [
+        "Myriam Mongrain",
+        "Tracy Anselmo-Matthews"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.21839",
+      "url": "https://doi.org/10.1002/jclp.21839",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "choi-2025",
+      "title": "A meta-analysis of the effectiveness of gratitude interventions on well-being across cultures",
+      "authors": [
+        "H. Choi",
+        "Y. Cha",
+        "M. E. McCullough",
+        "N. A. Coles",
+        "S. Oishi"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1073/pnas.2425193122",
+      "url": "https://doi.org/10.1073/pnas.2425193122",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences"
+      }
+    },
+    {
+      "key": "davis-2016",
+      "title": "Thankful for the little things: A meta-analysis of gratitude interventions",
+      "authors": [
+        "Don E. Davis",
+        "Elise Choe",
+        "Joel Meyers",
+        "Nathaniel Wade",
+        "Kristin Varjas",
+        "Allison Gifford",
+        "Everett L. Worthington"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1037/cou0000107",
+      "url": "https://doi.org/10.1037/cou0000107",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Counseling Psychology"
+      }
+    },
+    {
+      "key": "dickens-2017",
+      "title": "Using gratitude to promote positive change: A series of meta-analyses investigating the effectiveness of gratitude interventions",
+      "authors": [
+        "Leah R. Dickens"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1080/01973533.2017.1323638",
+      "url": "https://doi.org/10.1080/01973533.2017.1323638",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Basic and Applied Social Psychology"
+      }
+    },
+    {
+      "key": "cregg-cheavens-2021",
+      "title": "Gratitude interventions: Effective self-help? A meta-analysis of the impact on symptoms of depression and anxiety",
+      "authors": [
+        "David R. Cregg",
+        "Jennifer S. Cheavens"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10902-020-00236-6",
+      "url": "https://doi.org/10.1007/s10902-020-00236-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "white-2019",
+      "title": "Meta-analyses of positive psychology interventions: The effects are much smaller than previously reported",
+      "authors": [
+        "Carmela A. White",
+        "Bob Uttl",
+        "Mark D. Holder"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pone.0216588",
+      "url": "https://doi.org/10.1371/journal.pone.0216588",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Gratitude is the feeling of having received something good, often from another person. As a lasting trait, it is a habit of noticing and appreciating the good things in life.",
+      "scope": "Adults in questionnaire and review research, mostly in Western countries.",
+      "limitations": [
+        "Researchers draw the line between the narrow sense (thanks to someone who helped) and the broad sense (appreciating life in general) in different places."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes gratitude as including both thanks after help from others and a habit of focusing on and appreciating the good in life.",
+          "source_excerpt": "a habitual focusing on and appreciating the positive aspects of life"
+        },
+        {
+          "source": "mccullough-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four studies on the disposition toward gratitude, measured with self- and observer ratings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Gratitude practices are short exercises people can repeat: listing things they are grateful for, writing a thank-you letter or text, delivering a thank-you letter in person, or imagining life without a good thing.",
+      "scope": "The exercises as defined and used in research studies, mostly with adults and students.",
+      "limitations": [
+        "In the well-known \"three good things\" version, people also write down why each good thing happened."
+      ],
+      "evidence": [
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uses a gratitude-listing condition, done weekly or daily.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method (interventions)",
+          "evidence_summary": "Describes the gratitude visit and the three good things exercise.",
+          "source_excerpt": "write and then deliver a letter of gratitude in person"
+        },
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Has people write about how a good event might never have happened.",
+          "source_excerpt": "might never have happened"
+        },
+        {
+          "source": "coles-2026",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Tests six practices including a gratitude list, letter, text and mental subtraction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "The idea is that gratitude may help by steering attention and memory toward what is going well, adding good feeling and helping people cope. These routes are proposed, not firmly tested; any writing about good things in your own life may work about as well.",
+      "scope": "Theory from reviews of research with adults and students.",
+      "limitations": [
+        "No study cited here tests these routes directly.",
+        "A replication points to a general effect of thinking about good things about yourself, not something special to gratitude."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discusses possible routes from gratitude to well-being, including biases in attention, coping and positive feeling.",
+          "source_excerpt": "schematic biases, coping, positive affect, and broaden-and-build principles"
+        },
+        {
+          "source": "lyubomirsky-2005",
+          "stance": "supports",
+          "source_locator": "Section on intentional activities",
+          "evidence_summary": "Proposes, as theory, that gratitude may counter getting used to good things.",
+          "source_excerpt": "may directly counteract the effects of hedonic adaptation"
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests exercises work through a common factor of bringing to mind positive, self-relevant information.",
+          "source_excerpt": "activation of positive, self-relevant information"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "well_established",
+      "statement": "Across many trials, gratitude exercises raise well-being by a small amount, most clearly in positive mood.",
+      "scope": "Adults and students in trials from many countries; mostly self-reported mood, often with short follow-up.",
+      "limitations": [
+        "\"Small\" means a modest average lift; some people gain more, some none."
+      ],
+      "evidence": [
+        {
+          "source": "choi-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis with its plan published in advance, 163 samples (24,804 people, 28 countries): a small overall rise in well-being, larger for positive mood, and it held up after checking for unpublished null results.",
+          "source_excerpt": "small overall increases in well-being"
+        },
+        {
+          "source": "davis-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effects on psychological well-being against alternative and activity-matched comparisons.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dickens-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gratitude interventions improve some outcomes, including happiness, but not others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Gratitude exercises are often no better than other pleasant or active exercises. Against an active comparison they did about the same, and they did not reliably reduce anxiety.",
+      "scope": "Meta-analyses and a replication trial, mostly in non-clinical adults and students.",
+      "limitations": [
+        "The key comparison with active exercises rests on only 9 studies."
+      ],
+      "evidence": [
+        {
+          "source": "davis-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Performed as well as, but not better than, a psychologically active comparison; the anxiety effect was not reliable.",
+          "source_excerpt": "performed as well as, but not better than, a psychologically active comparison"
+        },
+        {
+          "source": "dickens-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concludes the special benefits of gratitude may be overstated.",
+          "source_excerpt": "Their unique benefits may be overemphasized in the literature"
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A pleasant dummy exercise (a placebo) raised happiness just like the gratitude exercises.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "For depression and anxiety, as measured by questionnaires, gratitude exercises have only a small effect. A review of 27 studies with 3,675 people found a small effect just after the exercises and at follow-up.",
+      "scope": "Mostly non-clinical samples; few studies of people seeking help for low mood or anxiety.",
+      "limitations": [
+        "Positive exercises in general often show no clear effect on depression once researchers correct for small studies tending to report bigger results."
+      ],
+      "evidence": [
+        {
+          "source": "cregg-cheavens-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 27 studies (3,675 people): a small effect on depression and anxiety scores just after the exercises and at follow-up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "white-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For positive exercises in general, effects on depression were uneven and usually not clear once researchers corrected for small studies tending to report bigger results.",
+          "source_excerpt": "variable, dependent on outliers, and generally not statistically significant"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "A famous 2005 study found \"three good things\" each night for a week raised happiness and eased low mood for six months, and a gratitude visit gave a big boost for a month. A later replication disagreed: a dummy exercise (a placebo) raised happiness too.",
+      "scope": "The 2005 study used self-selected visitors to a happiness website; the replication used a broader sample with a better control.",
+      "limitations": [
+        "The 2005 study analysed only the 411 of 577 people who finished every follow-up.",
+        "In the replication the exercises did no better than the control on low mood over time."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Three good things raised happiness and lowered low mood scores for six months; the gratitude visit gave large changes for one month; self-selected web sample.",
+          "source_excerpt": "caused large positive changes for one month"
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Replication with a pleasant dummy exercise (a placebo): it also gave lasting happiness gains, and the exercises did not beat the control on low mood.",
+          "source_excerpt": "did not exceed the control condition in producing changes in depression over time"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

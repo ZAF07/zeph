@@ -1,0 +1,625 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "should-statements",
+    "name": "\"Should\" statements",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "The habit of thinking that things (yourself, other people, how life goes) should or must be a certain way, and judging what happens by how it should be rather than by what is: \"I should get at least a 90\", \"I must be funny and interesting when I'm out with people\". The target is the rigid, absolute rule that leaves no room for \"I'd prefer\", not having values or standards as such.",
+    "explanation": "A should may not feel like a rule to the person holding it; it can feel like a plain fact about how things ought to be. So a good result can still feel like a failure (an 85 when they \"should\" get 90), and a broken rule about someone else can keep a person stuck on what that person should have done. Zeph could gently explore what exactly the rule is, whether it is a value the person truly holds or a demand with no exceptions, and what the softer version (\"I'd really like to, but I don't have to\") would sound like to them. It can also help to ask how the rule feels when it is broken, without assuming which feeling comes. Zeph could also ask what the rule does for them, and what they would fear if they let it go. The aim is to look at the rule with them, never to tell them their standards are wrong.",
+    "mechanism": "In Rational Emotive Behaviour Therapy (REBT, a form of CBT), the trouble starts when a want (\"I want to do well\") is turned into an absolute demand (\"so I must\"). When life falls short of a must, the gap is judged as something that should not be, rather than as a let-down. One theory suggests that falling short of a standard you hold for yourself tends to bring guilt and self-contempt, though a large review found this exact match of rule to feeling weak. REBT treats the demand as the core belief behind distress; the main review found demands only modestly linked to low mood and anxiety, so whether they are the root is disputed. A related idea from motivation research: doing things because you feel you \"should\", to avoid guilt or anxiety, goes with putting in more effort but also with more anxiety and coping worse with failure (found mainly in schoolchildren). So a should can feel like it keeps standards up, even as it adds pressure.",
+    "components": [
+      {
+        "name": "Rule about yourself",
+        "description": "A demand on your own results or behaviour, often about achievement (\"I should get at least a 90\", \"I must be funny when I'm out\")."
+      },
+      {
+        "name": "Rule about other people",
+        "description": "A demand on how someone else ought to act (\"he should have known\"), held as if they had agreed to it."
+      },
+      {
+        "name": "Rule about how life should go",
+        "description": "A demand that events or circumstances be a certain way, so what happens is judged against that rather than taken as it is."
+      },
+      {
+        "name": "Demand instead of preference",
+        "description": "The absolute, no-exceptions form (\"must\", \"have to\") where a flexible want (\"I'd like to, but I don't have to\") would fit."
+      }
+    ],
+    "indicators": [
+      "is upset by a good result because it isn't the mark they \"should\" have got, e.g. an 85 when they \"should get at least a 90\"",
+      "says they must be funny and interesting when out with friends, then judges the whole evening by whether they were",
+      "reacts to a small slip at work with \"I should never make mistakes like this\"",
+      "says \"I should be over this by now\" or \"I shouldn't feel this way\" about their own feelings",
+      "says \"must\" or \"have to\" about things that are really wishes, like \"I have to get this promotion\"",
+      "keeps coming back to what a partner, friend or colleague \"should have\" done, as if a rule had been broken"
+    ],
+    "applicability": [
+      "When a person judges themselves, someone else or a situation by how it \"should\" or \"must\" be, and that judgement seems to be what keeps them upset.",
+      "When they are hard on themselves after a result that others would see as fine, especially at work, school or exams.",
+      "When they hold someone close to an unspoken rule and keep returning to the fact that it was broken.",
+      "When \"must\", \"have to\" or \"ought to\" keeps coming up in how they talk about something they care about."
+    ],
+    "limitations": [
+      "Not every should is a problem. Values, duties and preferences are normal, and guilt after breaking a standard you truly accept can be fitting. Zeph should not treat someone's standards as a thinking error just because the word \"should\" appears.",
+      "A common belief is that the word \"should\" is the problem and you can just swap it for \"could\". The correction: CBT and REBT target rigid, absolute demands, not the word; a flexible \"I'd like to\" or a value someone truly holds is fine, and no study was found that tests swapping the word. Zeph should not offer word-swapping as the fix.",
+      "Often confused with perfectionism, where self-worth hangs on meeting demanding standards, and with regret (\"I shouldn't have said that\"), which clinicians list separately. Zeph should tell these apart and never call someone a perfectionist.",
+      "Zeph should not assume which feeling a should brings, e.g. guilt for rules about yourself or resentment for rules about others; the research does not back a fixed match. In one student study, shoulds did not predict how angry people felt after being provoked.",
+      "The links between shoulds and distress are modest and come mostly from one-off questionnaires of students or people in treatment in Western countries, so they show links, not causes. Duty and obligation may carry different weight across cultures. A match is a possibility to explore, not a fact about the person."
+    ],
+    "aliases": [
+      "shoulds",
+      "should statements",
+      "must statements",
+      "musts and oughts",
+      "demandingness",
+      "rigid rules"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "covin-2011",
+      "title": "Measuring Cognitive Errors: Initial Development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "kaplan-2017",
+      "title": "The Cognitive Distortions Questionnaire (CD-Quest): Validation in a Sample of Adults with Social Anxiety Disorder",
+      "authors": [
+        "Simona C. Kaplan",
+        "Amanda S. Morrison",
+        "Philippe R. Goldin",
+        "Thomas M. Olino",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-017-9838-9",
+      "url": "https://doi.org/10.1007/s10608-017-9838-9",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "leahy-intro",
+      "title": "Introduction: Fundamentals of Cognitive Therapy",
+      "authors": [
+        "Robert L. Leahy"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://www.cognitivetherapynyc.com/wp-content/uploads/2021/02/arosnonintro.pdf",
+      "publisher": "Jason Aronson",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Practicing Cognitive Therapy: A Guide to Interventions"
+      }
+    },
+    {
+      "key": "turner-2016",
+      "title": "Rational Emotive Behavior Therapy (REBT), Irrational and Rational Beliefs, and the Mental Health of Athletes",
+      "authors": [
+        "Martin J. Turner"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2016.01423",
+      "url": "https://doi.org/10.3389/fpsyg.2016.01423",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "visla-2016",
+      "title": "Irrational Beliefs and Psychological Distress: A Meta-Analysis",
+      "authors": [
+        "Andreea Vîslă",
+        "Christoph Flückiger",
+        "Martin grosse Holtforth",
+        "Daniel David"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1159/000441231",
+      "url": "https://doi.org/10.1159/000441231",
+      "publisher": "Karger",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics"
+      }
+    },
+    {
+      "key": "higgins-1987",
+      "title": "Self-discrepancy: A theory relating self and affect",
+      "authors": [
+        "E. Tory Higgins"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.94.3.319",
+      "url": "https://doi.org/10.1037/0033-295X.94.3.319",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "mason-2019",
+      "title": "Self-discrepancy theory as a transdiagnostic framework: A meta-analysis of self-discrepancy and psychopathology",
+      "authors": [
+        "Tyler B. Mason",
+        "Kathryn E. Smith",
+        "Allison Engwall",
+        "Alisson Lass",
+        "Michael Mead",
+        "Morgan Sorby",
+        "Kayla Bjorlie",
+        "Timothy J. Strauman",
+        "Stephen Wonderlich"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000186",
+      "url": "https://doi.org/10.1037/bul0000186",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "martin-dahlen-2004",
+      "title": "Irrational Beliefs and the Experience and Expression of Anger",
+      "authors": [
+        "Ryan C. Martin",
+        "Eric R. Dahlen"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1023/B:JORE.0000011574.44362.8f",
+      "url": "https://doi.org/10.1023/B:JORE.0000011574.44362.8f",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: a cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/S0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "ozdel-2014",
+      "title": "Measuring Cognitive Errors Using the Cognitive Distortions Scale (CDS): Psychometric Properties in Clinical and Non-Clinical Samples",
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Riza Gökcer Tulaci",
+        "Erkan Kuru",
+        "Mehmet Hakan Turkcapar"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0105956",
+      "url": "https://doi.org/10.1371/journal.pone.0105956",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "ryan-deci-2000",
+      "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+      "authors": [
+        "Richard M. Ryan",
+        "Edward L. Deci"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066X.55.1.68",
+      "url": "https://doi.org/10.1037/0003-066X.55.1.68",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "ryan-connell-1989",
+      "title": "Perceived locus of causality and internalization: Examining reasons for acting in two domains",
+      "authors": [
+        "Richard M. Ryan",
+        "James P. Connell"
+      ],
+      "publication_year": 1989,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.57.5.749",
+      "url": "https://doi.org/10.1037/0022-3514.57.5.749",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "\"Should\" statements are the habit of thinking that things (yourself, other people, how life goes) should or must be a certain way, and judging what happens by how it should be rather than by what is.",
+      "scope": "Used across CBT research and practice; the research wording comes from questionnaires tested with students and adults with social anxiety.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Research definitions are short questionnaire wordings; the \"rather than what is\" part comes from a clinician's teaching table."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 9",
+          "evidence_summary": "Defines should statements as thinking things should or must be a certain way, with examples about exam marks and social life.",
+          "source_excerpt": "People sometimes think that things should or must be a certain way"
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "CD-Quest, item 11",
+          "evidence_summary": "Lists should statements, including musts, ought tos and have tos, as a distortion item.",
+          "source_excerpt": "should statements ('musts,' 'ought tos,' and 'have tos')"
+        },
+        {
+          "source": "leahy-intro",
+          "stance": "supports",
+          "source_locator": "Table 1, item 9 \"Shoulds\"",
+          "evidence_summary": "Clinician's plain wording: judging events by how things should be rather than what is.",
+          "source_excerpt": "You interpret events in terms of how things should be rather than simply focusing on what is."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In Rational Emotive Behaviour Therapy (REBT, a form of CBT), the problem is \"demandingness\": turning a want into an absolute demand (\"I want to succeed, so I must\"). The healthier version is a flexible preference (\"I want to succeed, but I don't have to\").",
+      "scope": "This is what REBT theory says; it describes the idea, not evidence that the idea is right.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Whether demands are the core of distress is disputed (see the contested claim on demandingness)."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Section on irrational and rational beliefs",
+          "evidence_summary": "Describes demandingness as the primary irrational belief and the rational alternative as a flexible preference.",
+          "source_excerpt": "I want to be successful but that does not mean I have to be"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines demandingness as absolutistic, inflexible requirements, one of four REBT irrational belief types.",
+          "source_excerpt": "absolutistic/inflexible requirements"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "One theory suggests that falling short of a standard you yourself believe you ought to meet tends to bring guilt and self-contempt, while falling short of what others expect brings fear. A large review found these exact pairings did not hold up well.",
+      "scope": "Theory (Higgins 1987) tested in a review of 70 studies, mostly questionnaire-based.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Use only as \"one theory suggests\"; never as a rule that self-shoulds bring guilt.",
+        "The theory's \"resentment\" is about other people's demands on you, not your demands on others."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "Actual/own versus ought/own discrepancy section",
+          "evidence_summary": "Predicts guilt, self-contempt and unease from falling short of your own ought standards, and fear from falling short of others'.",
+          "source_excerpt": "guilt, self-contempt, and uneasiness"
+        },
+        {
+          "source": "mason-2019",
+          "stance": "contradicts",
+          "source_locator": "Discussion",
+          "evidence_summary": "Across 70 studies, ideal gaps linked to depression and anxiety more than ought gaps, against the theory; the specific emotion pairings were not supported.",
+          "source_excerpt": "contrary to the tenets"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Doing things because you feel you \"should\" (to avoid guilt or anxiety, or to feel worthy) is what one motivation theory calls a rule taken in but not fully accepted as your own. It goes with more effort, but also more anxiety and coping worse with failure.",
+      "scope": "Schoolchildren; same lab; the link to CBT 'shoulds' is a bridge, not the researchers' own.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is about why someone acts, not the same thing as judging events by \"should\"."
+      ],
+      "evidence": [
+        {
+          "source": "ryan-deci-2000",
+          "stance": "supports",
+          "source_locator": "Section on internalization and integration",
+          "evidence_summary": "Describes introjected regulation as a rule taken in but not fully accepted, acted on to avoid guilt or anxiety; it goes with more effort but more anxiety and poorer coping with failure.",
+          "source_excerpt": "involves taking in a regulation but not fully accepting it as one's own"
+        },
+        {
+          "source": "ryan-connell-1989",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Identifies introjected reasons as one of four ordered types of reasons for children's achievement behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "The research suggests rigid \"musts\" on their own have only small-to-modest links with low mood and anxiety; \"I can't stand it\" beliefs link more strongly.",
+      "scope": "Few samples for demands (8 for depression, 9 for anxiety) in one meta-analysis, plus two Canadian student studies; self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links, not causes.",
+        "Questionnaires may not capture demands well."
+      ],
+      "evidence": [
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Demandingness r = 0.19 with depression (k = 8) and r = 0.32 with anxiety (k = 9); frustration intolerance had the highest link.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2, results",
+          "evidence_summary": "Should-statement items correlated weakly (r = .00 to .19) and then modestly (r = .12 to .24) with depression and trait anxiety.",
+          "source_excerpt": "fairly poor predictors of depression symptoms and trait anxiety in Study 1"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "Whether rigid demands are the root of distress is disputed. REBT holds that rigid demands (\"demandingness\") are the core belief; the main review pooling many studies (a meta-analysis) did not find this, and its authors say the idea should be retired or measured anew.",
+      "scope": "REBT theory versus one meta-analysis of mostly self-report studies.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The negative finding may reflect weak measures of demands rather than a wrong theory."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Section on irrational beliefs",
+          "evidence_summary": "States REBT's view that demandingness is the primary irrational belief, from which the others follow.",
+          "source_excerpt": "the primary irrational belief"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "contradicts",
+          "source_locator": "Discussion",
+          "evidence_summary": "Demandingness was not the strongest link to distress; authors say its central role should be retired or measured differently.",
+          "source_excerpt": "either the centrality of demandingness is retired as a viable hypothesis, or new methods to assess demandingness as part of a tacit/implicit process need to be developed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In one study of 161 US college students who heard an anger-provoking recording, holding shoulds for yourself went with putting-down thoughts about others, but did not predict how angry they felt; \"I can't stand it\" thinking did.",
+      "scope": "One student study; abstract only.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The shoulds link to putting-down thoughts did not hold once general anger-proneness was taken into account.",
+        "Do not use this as evidence that shoulds make people angry."
+      ],
+      "evidence": [
+        {
+          "source": "martin-dahlen-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only low frustration tolerance predicted state anger; self-directed shoulds linked to derogatory thoughts; only awfulising added prediction beyond trait anger.",
+          "source_excerpt": "Only awfulizing had incremental validity over trait anger"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Not every \"should\" is a problem. Values, duties and preferences are normal, and guilt after breaking a standard you truly accept can be fitting. What the theories target is the rigid, absolute version that allows no room for \"I'd prefer\".",
+      "scope": "Drawn from theory papers, not a study testing where healthy standards end and rigid demands begin.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Section on rational beliefs",
+          "evidence_summary": "Wanting is rational; the problem is the leap from want to must. Preferences are flexible and non-extreme.",
+          "source_excerpt": "flexible, non-extreme, and logical"
+        },
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "Actual/own versus ought/own discrepancy section",
+          "evidence_summary": "Guilt follows when people believe they broke a standard they personally accept.",
+          "source_excerpt": "a personally accepted (i.e., legitimate) moral standard"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Demandingness is defined as absolute, inflexible requirements, not standards as such.",
+          "source_excerpt": "absolutistic/inflexible requirements"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Most evidence comes from questionnaires filled in once, mostly by students or people in treatment in Western countries, so it shows links, not causes. The questionnaires mostly measure one general tendency to distorted thinking, so shoulds are hard to measure on their own.",
+      "scope": "Applies to the research on shoulds and irrational beliefs generally.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Duty and obligation may carry different weight across cultures; do not treat should thinking as a universal problem."
+      ],
+      "evidence": [
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Studies were nearly all self-report, mostly correlational, mostly Western and mostly non-clinical or subclinical.",
+          "source_excerpt": "predominantly in a Western cultural context"
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The scale is best read as one general score; predictions from single items were not robust.",
+          "source_excerpt": "a unitary scale"
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Results, factor analysis",
+          "evidence_summary": "A one-factor model fit; should-statement items cross-loaded on two factors in the non-clinical sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "Results and discussion",
+          "evidence_summary": "Supports a single-factor structure for the CD-Quest; self-report only.",
+          "source_excerpt": "unitary factor structure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Shoulds overlap with nearby patterns: rules for yourself often sit inside perfectionism (self-worth hanging on meeting demanding standards), and clinicians list past-tense shoulds (\"I shouldn't have said that\") as regret, a separate pattern.",
+      "scope": "A conceptual point by scale authors and clinicians, not tested.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The regret part rests only on a clinician's list.",
+        "Never call someone a perfectionist."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Authors see should statements as reflecting parts of perfectionism.",
+          "source_excerpt": "should statements both reflect aspects of perfectionism"
+        },
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines clinical perfectionism as self-evaluation depending too much on pursuing demanding self-imposed standards despite costs.",
+          "source_excerpt": "the overdependence of self-evaluation on the determined pursuit (and achievement) of self-imposed personally demanding standards"
+        },
+        {
+          "source": "leahy-intro",
+          "stance": "supports",
+          "source_locator": "Table 1, item 13 \"Regret orientation\"",
+          "evidence_summary": "Lists regret orientation (\"I shouldn't have said that\") as separate from shoulds.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Myth: \"The word 'should' is the problem; just swap it for 'could'.\" Correction: CBT and REBT target rigid, absolute demands, not the word. A flexible \"I'd like to\" or a value you truly hold is fine, and no study was found that tests swapping the word.",
+      "scope": "Correction rests on theory; no study tests word-swapping either way.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Usable only as a correction, never as advice to swap the word."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Section on rational beliefs",
+          "evidence_summary": "The target is the move from want to must; the rational version keeps the want.",
+          "source_excerpt": "I want to be successful but that does not mean I have to be"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Demandingness is about absolute, inflexible requirements, not wording.",
+          "source_excerpt": "absolutistic/inflexible requirements"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "emotional-reasoning",
+    "name": "Emotional reasoning",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Treating a feeling as proof that something is true, and using it in place of outside evidence: \"I feel anxious, so there must be danger\", or \"I feel like a failure, so I must be one\". It is about drawing a conclusion from a feeling, not about having the feeling.",
+    "explanation": "From the inside, the feeling is so strong that it seems to settle the question: it does not feel like a guess, it feels like knowing. Someone can list facts that point the other way, such as praise from their boss, and still end with \"but I feel useless, so I am\". People may do this because asking \"how do I feel about this?\" is a normal, quick way to judge things, and a feeling can carry real information. Zeph could gently explore what the feeling is, what conclusion the person has drawn from it, what else (apart from the feeling) points for or against that conclusion, and whether something unrelated, like a bad day or poor sleep, might be adding to the feeling. The aim is to keep the feeling and check the conclusion, never to tell the person their feeling is wrong.",
+    "mechanism": "Researchers think emotional reasoning may help keep worry going. Using feelings as information is a normal shortcut, so it is easy to trust. But when the feeling is taken as proof that a frightening thought is right, that can raise the fear further, and the stronger fear then seems like even more proof. In this loop false alarms are hard to spot, so the belief can survive even when the facts disagree. People also tend to assume a feeling is about whatever they are thinking of, even when something unrelated caused it. This is a proposed model; whether it causes problems or just goes along with them is not known.",
+    "components": [],
+    "indicators": [
+      "says \"I feel like a failure, so I must be one\" right after describing something that went fine",
+      "says \"I know my boss said it was good, but I still feel useless\" and trusts the feeling over what they were told",
+      "says \"I feel left out, so they must not want me there\" about friends, a partner or family, with no other sign",
+      "takes their nerves before a flight, meeting or doctor's visit as a sign that something will go wrong",
+      "uses how strongly they feel something as the reason it must be true (\"I wouldn't feel this bad if it wasn't real\")",
+      "says \"I've felt awful all day, so something must be wrong between us\" when the bad mood started with something else, like poor sleep or a hard day at work"
+    ],
+    "applicability": [
+      "When a person reaches a conclusion about themselves, others or a situation, and the main reason they give is how they feel (\"I just feel it\", \"I feel like...so...\").",
+      "When they list facts that point one way but still conclude the other way because of a feeling, for example feeling rejected by friends or a partner despite reassurance.",
+      "When nerves or dread before an event are being read as a warning that it will go badly."
+    ],
+    "limitations": [
+      "Feelings are not useless evidence. A feeling caused by the thing being judged can carry real information, and attending to it can be wise. The problem is treating a feeling as the only proof, or reading a feeling from an unrelated cause as being about the thing. Zeph must never suggest the person ignore or distrust their feelings.",
+      "Common myth: \"if I feel it this strongly, it must be true.\" Feeling something strongly does not make it true; in studies, people with anxiety problems rated a story as more dangerous when the character felt anxious, even when the facts said it was safe. Pair this with the point above so it never becomes \"ignore your feelings\".",
+      "Common myth: \"CBT says feelings are irrational, so ignore them.\" CBT does not say that; a feeling caused by the thing itself can be good information, and the issue is letting it be the only evidence.",
+      "Do not use the old \"rainy weather makes people rate their whole life worse\" study as an example: a survey of over 1 million Americans and nine larger replications found little or no such effect.",
+      "The \"I feel like a failure, so I am one\" example explains the idea only. There is no good evidence that people with low mood or depression reason this way more, and this item is never a sign of depression or any condition.",
+      "Often confused with thought-action fusion, which is believing that having a thought makes it more likely to happen or is as bad as doing it; that is about thoughts, not feelings. Also distinct from taking one's own avoiding or checking as proof of danger (\"I avoid it, so it must be dangerous\"), which uses behaviour rather than a feeling as the evidence. Can also look like mind-reading (\"they must not want me there\"). The deciding sign is what the conclusion rests on: here it is a feeling (\"I feel left out, so...\"); with mind-reading it is a guess about what others think from a look, a reply or a silence.",
+      "The evidence is small: mostly one research family, small samples, and people rating characters in written stories rather than their own lives. It is one of the harder thinking patterns to measure. Whether it causes anxiety problems is not known, and research on reducing it is at an early stage, so Zeph should not promise that spotting it, or naming the real cause of a feeling, will make the person feel better.",
+      "A match is a hypothesis to explore with the person, never a fact about them. Their conclusion may be right; the feeling may be pointing at something real."
+    ],
+    "aliases": [
+      "ex-consequentia reasoning",
+      "treating feelings as facts",
+      "feelings as facts",
+      "if I feel it, it must be true"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "berle-2016",
+      "title": "Does emotional reasoning change during cognitive behavioural therapy for anxiety?",
+      "authors": [
+        "Daniel Berle",
+        "Michelle L. Moulds",
+        "Vladan Starcevic",
+        "Denise Milicevic",
+        "Anthony Hannan",
+        "Erin Dale",
+        "Kirupamani Viswasam",
+        "Vlasios Brakoulias"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2015.1115892",
+      "url": "https://doi.org/10.1080/16506073.2015.1115892",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "lommen-2013",
+      "title": "Reducing emotional reasoning: An experimental manipulation in individuals with fear of spiders",
+      "authors": [
+        "Miriam J. J. Lommen",
+        "Iris M. Engelhard",
+        "Marcel A. van den Hout",
+        "Arnoud Arntz"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2013.795482",
+      "url": "https://doi.org/10.1080/02699931.2013.795482",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "paredes-mealla-2022",
+      "title": "Is there evidence that emotional reasoning processing underlies emotional disorders in adults? A systematic review",
+      "authors": [
+        "Marta Paredes-Mealla",
+        "Verónica Martínez-Borba",
+        "Marta Miragall",
+        "Azucena García-Palacios",
+        "Rosa M. Baños",
+        "Carlos Suso-Ribera"
+      ],
+      "publication_year": 2022,
+      "type": "review",
+      "doi": "10.1007/s12144-022-03884-4",
+      "url": "https://doi.org/10.1007/s12144-022-03884-4",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Psychology"
+      }
+    },
+    {
+      "key": "berle-moulds-2013-plos",
+      "title": "Emotional reasoning processes and dysphoric mood: Cross-sectional and prospective relationships",
+      "authors": [
+        "Daniel Berle",
+        "Michelle L. Moulds"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0067359",
+      "url": "https://doi.org/10.1371/journal.pone.0067359",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "berle-moulds-2013-bjc",
+      "title": "An experimental investigation of emotional reasoning processes in depression",
+      "authors": [
+        "Daniel Berle",
+        "Michelle L. Moulds"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1111/bjc.12019",
+      "url": "https://doi.org/10.1111/bjc.12019",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "kaplan-2017",
+      "title": "The Cognitive Distortions Questionnaire (CD-Quest): Validation in a sample of adults with social anxiety disorder",
+      "authors": [
+        "Simona C. Kaplan",
+        "Amanda S. Morrison",
+        "Philippe R. Goldin",
+        "Thomas M. Olino",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-017-9838-9",
+      "url": "https://doi.org/10.1007/s10608-017-9838-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "ozdel-2014",
+      "title": "Measuring cognitive errors using the Cognitive Distortions Scale (CDS): Psychometric properties in clinical and non-clinical samples",
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Rıza Gökçer Tulaci",
+        "Erkan Kuru",
+        "Mehmet Hakan Turkcapar"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0105956",
+      "url": "https://doi.org/10.1371/journal.pone.0105956",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "engelhard-arntz-2005",
+      "title": "The fallacy of ex-consequentia reasoning and the persistence of PTSD",
+      "authors": [
+        "Iris M. Engelhard",
+        "Arnoud Arntz"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2004.11.004",
+      "url": "https://doi.org/10.1016/j.jbtep.2004.11.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "verwoerd-2013",
+      "title": "\"If I feel disgusted, I must be getting ill\": Emotional reasoning in the context of contamination fear",
+      "authors": [
+        "Johan Verwoerd",
+        "Peter J. de Jong",
+        "Ineke Wessel",
+        "Wiljo J. van Hout"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2012.11.005",
+      "url": "https://doi.org/10.1016/j.brat.2012.11.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "schwarz-2012",
+      "title": "Feelings-as-information theory",
+      "authors": [
+        "Norbert Schwarz"
+      ],
+      "publication_year": 2012,
+      "type": "book_chapter",
+      "doi": "10.4135/9781446249215.n15",
+      "url": "https://doi.org/10.4135/9781446249215.n15",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Theories of Social Psychology: Volume 1",
+        "pages": "289-308",
+        "read_via": "author's 2010 preprint"
+      }
+    },
+    {
+      "key": "clore-huntsinger-2007",
+      "title": "How emotions inform judgment and regulate thought",
+      "authors": [
+        "Gerald L. Clore",
+        "Jeffrey R. Huntsinger"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1016/j.tics.2007.08.005",
+      "url": "https://doi.org/10.1016/j.tics.2007.08.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Cognitive Sciences"
+      }
+    },
+    {
+      "key": "arntz-1995",
+      "title": "\"If I feel anxious, there must be danger\": Ex-consequentia reasoning in inferring danger in anxiety disorders",
+      "authors": [
+        "Arnoud Arntz",
+        "Mirjam Rauner",
+        "Marcel van den Hout"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1016/0005-7967(95)00032-s",
+      "url": "https://doi.org/10.1016/0005-7967(95)00032-s",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "muris-2003",
+      "title": "The emotional reasoning heuristic in children",
+      "authors": [
+        "Peter Muris",
+        "Harald Merckelbach",
+        "Iris van Spauwen"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(02)00005-0",
+      "url": "https://doi.org/10.1016/s0005-7967(02)00005-0",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "engelhard-2002",
+      "title": "A longitudinal study of \"intrusion-based reasoning\" and posttraumatic stress disorder after exposure to a train disaster",
+      "authors": [
+        "Iris M. Engelhard",
+        "Marcel A. van den Hout",
+        "Arnoud Arntz",
+        "Richard J. McNally"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(02)00018-9",
+      "url": "https://doi.org/10.1016/s0005-7967(02)00018-9",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "morren-2008",
+      "title": "Emotional reasoning and parent-based reasoning in non-clinical children, and their prospective relationships with anxiety symptoms",
+      "authors": [
+        "Mattijn Morren",
+        "Peter Muris",
+        "Merel Kindt",
+        "Erik Schouten",
+        "Marcel van den Hout"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1007/s10578-007-0091-4",
+      "url": "https://doi.org/10.1007/s10578-007-0091-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Psychiatry and Human Development"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Emotional reasoning means using your feelings, rather than outside evidence, to reach conclusions about yourself and the world, for example \"If I feel anxious, there must be danger.\"",
+      "scope": "Adults and children in research on anxiety and low mood; defined by clinicians and researchers.",
+      "limitations": [
+        "Research definitions are short, and the idea is mostly measured by asking people to rate written stories."
+      ],
+      "evidence": [
+        {
+          "source": "berle-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines emotional reasoning as using feelings rather than objective evidence to form conclusions.",
+          "source_excerpt": "the use of subjective emotions, rather than objective evidence, to form conclusions about oneself and the world"
+        },
+        {
+          "source": "lommen-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gives the classic example of inferring danger from feeling anxious.",
+          "source_excerpt": "If I feel anxious, there must be danger"
+        },
+        {
+          "source": "paredes-mealla-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Systematic review: feelings, not objective evidence, are used as a source of information.",
+          "source_excerpt": null
+        },
+        {
+          "source": "berle-moulds-2013-plos",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Uses the same definition as Berle et al. 2016.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A standard questionnaire describes it as believing something is true because it \"feels\" that way: a man whose boss praises his work but who feels like a failure starts to believe he is one.",
+      "scope": "An example written by questionnaire authors to explain the idea, not an observed finding.",
+      "limitations": [
+        "This example explains the idea only. It is not evidence that people with low mood or depression reason this way more (see FC-012)."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 4 (emotional reasoning)",
+          "evidence_summary": "The scale item defines emotional reasoning and gives the failure and rejection examples.",
+          "source_excerpt": "People can believe something to be true because it 'feels' that way."
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "Item list and factor loading table",
+          "evidence_summary": "A separate questionnaire (CD-Quest) also has emotional reasoning as its item 4.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Researchers think it may keep worry going: fear is taken as proof the frightening thought is right, which raises the fear, so false alarms are not spotted and the belief survives even when the facts disagree.",
+      "scope": "A proposed model from research on anxiety, PTSD and contamination fear.",
+      "limitations": [
+        "Its own authors call the causal data tentative. Never say it causes anxiety."
+      ],
+      "evidence": [
+        {
+          "source": "engelhard-arntz-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes a vicious circle in which fear is used to confirm thoughts of doom, so false alarms are missed; calls causal data tentative.",
+          "source_excerpt": "false alarms are not recognized and irrational beliefs are maintained"
+        },
+        {
+          "source": "verwoerd-2013",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Argues the tendency hampers spotting false alarms and may confirm the feared thing's threat.",
+          "source_excerpt": "This tendency logically hampers the identification of false alarms"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "People often seem to use feelings as information when judging something, as if asking \"How do I feel about this?\", and tend to assume a feeling is about whatever they are thinking of, even when something unrelated caused it.",
+      "scope": "Everyday moods in social psychology studies; this is the normal process, and emotional reasoning is a distorted case of it.",
+      "limitations": [
+        "The theory comes mainly from one close collaboration, and how big these effects are in everyday life is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "schwarz-2012",
+          "stance": "supports",
+          "source_locator": "Chapter text (read via the author's 2010 preprint)",
+          "evidence_summary": "People ask how they feel about something and assume their feelings are about what they are focused on.",
+          "source_excerpt": "How do I feel about this?"
+        },
+        {
+          "source": "clore-huntsinger-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review: feelings serve as information about the value of whatever comes to mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In one study, adults with anxiety disorders rated written scenarios as more dangerous when the character felt anxious, even when the facts said it was safe; the 24 controls went by the facts.",
+      "scope": "162 adults with anxiety disorders and 24 controls, rating story characters, not their own lives.",
+      "limitations": [
+        "One study with a small control group.",
+        "The effect was not limited to each person's own fear."
+      ],
+      "evidence": [
+        {
+          "source": "arntz-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Patients were influenced by anxiety response information as well as objective danger; controls were not.",
+          "source_excerpt": "anxiety patients were not only influenced by objective danger information, but also by anxiety response information"
+        },
+        {
+          "source": "paredes-mealla-2022",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Review confirms healthy controls were less influenced by anxiety information in this study.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People report doing it more in social situations, with friends, partners or family, than in work or school situations.",
+      "scope": "Canadian students and Turkish hospital interns and outpatients, by self-report on one questionnaire.",
+      "limitations": [
+        "Based on how often people say they do it, not on watching what they do."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In two student samples, emotional reasoning was reported more often in social situations.",
+          "source_excerpt": "more frequently in social situations"
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In interns and outpatients, emotional reasoning occurred more in the interpersonal domain.",
+          "source_excerpt": "occurred more frequently in the interpersonal domain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Evidence that emotional reasoning is stronger in low mood or depression is weak: mildly depressed adults did not differ from others, and in students it went with low mood only a little and did not predict later low mood.",
+      "scope": "A few small studies from one lab; the depressed group was mostly mildly depressed.",
+      "limitations": [
+        "Never say people with low mood or depression do this more."
+      ],
+      "evidence": [
+        {
+          "source": "berle-moulds-2013-bjc",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Currently depressed and non-depressed adults did not differ significantly.",
+          "source_excerpt": "Emotional reasoning does not appear to characterize mild to moderate levels of depression"
+        },
+        {
+          "source": "berle-moulds-2013-plos",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Links with depressive symptoms were small, not significant after allowing for anxiety, and did not predict symptoms 8 weeks later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "paredes-mealla-2022",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Findings for depression are less promising and need more study.",
+          "source_excerpt": "less promising in the case of depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Feelings are not useless evidence: a feeling caused by the thing you are judging can carry real information. The problem is treating a feeling as proof, or reading a feeling from an unrelated cause as being about the thing.",
+      "scope": "Social psychology theory and the clinical definition.",
+      "limitations": [
+        "Rests mainly on one theory's split between feelings caused by the thing and feelings from elsewhere."
+      ],
+      "evidence": [
+        {
+          "source": "schwarz-2012",
+          "stance": "supports",
+          "source_locator": "Chapter text (read via the author's 2010 preprint)",
+          "evidence_summary": "Feelings caused by the thing being judged give valid information; feelings from unrelated sources can mislead.",
+          "source_excerpt": "integral feelings provide valid information"
+        },
+        {
+          "source": "clore-huntsinger-2007",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "What matters is the information a feeling carries.",
+          "source_excerpt": "the information conveyed by affect is crucial"
+        },
+        {
+          "source": "paredes-mealla-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The concern is feelings used rather than objective evidence, not feelings as such.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is unclear whether only anxious people do this: healthy adults showed none in the first study, but students and ordinary children showed it too, and one team suggests most people do it to some degree.",
+      "scope": "Small, varied samples and tasks: adult patients, students and schoolchildren.",
+      "limitations": [
+        "The student study did not find the anxiety version of the effect."
+      ],
+      "evidence": [
+        {
+          "source": "arntz-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Healthy controls went by objective danger information only.",
+          "source_excerpt": null
+        },
+        {
+          "source": "berle-moulds-2013-plos",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Both low and high low-mood students showed it.",
+          "source_excerpt": "emotional reasoning may characterise all individuals to a greater or lesser extent"
+        },
+        {
+          "source": "muris-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found a general emotional reasoning effect in ordinary schoolchildren.",
+          "source_excerpt": "a general emotional reasoning effect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Whether emotional reasoning causes anxiety problems, or just goes along with them, is not established.",
+      "scope": "Few long-term studies, all small.",
+      "limitations": [
+        "Use \"linked to\" or \"may help keep going\", never \"causes\"."
+      ],
+      "evidence": [
+        {
+          "source": "paredes-mealla-2022",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The study designs make causal conclusions impossible.",
+          "source_excerpt": "impossible to generate causal inferences"
+        },
+        {
+          "source": "engelhard-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A related reasoning style did not significantly predict later PTSD symptoms once early symptoms were allowed for.",
+          "source_excerpt": null
+        },
+        {
+          "source": "morren-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In children, the link from emotional reasoning to later anxiety depended on age and changed direction.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

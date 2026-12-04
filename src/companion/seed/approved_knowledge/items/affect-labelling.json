@@ -1,0 +1,552 @@
+{
+  "framework": {
+    "slug": "emotion-regulation-research",
+    "name": "Emotion regulation research",
+    "domain": "psychology",
+    "description": "Research on how people influence which emotions they have, when, how strongly, and how they show them, through strategies such as choosing situations, shifting attention, reinterpreting events or suppressing expression, each with different short- and long-term effects.",
+    "purpose": "Identify how a person tends to handle strong feelings, what each strategy gets them in the moment and what it costs over time, and explore whether a different strategy would fit the situation better.",
+    "limitations": "No strategy is good or bad in every situation; what helps depends on the context and the goal. Much evidence comes from lab tasks and questionnaires. Culture shapes which ways of handling feelings are expected. Zeph should not assume a person 'can't regulate' their emotions or that a strong feeling is a problem."
+  },
+  "item": {
+    "slug": "affect-labelling",
+    "name": "Naming feelings (affect labelling)",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Putting a feeling into words in a brief act, like \"I feel scared\" or \"that's anger\", without trying to change the feeling. It is a short naming, not venting, going over the feeling again and again, or rethinking what the situation means.",
+    "explanation": "It means pausing to find a word for what is there, rather than telling the whole story or trying to fix the feeling. Researchers who study it describe any calming as a side effect of naming, not the goal. Some people find that putting a word to it takes a little of the edge off; studies disagree on whether it changes how people feel, and in some studies people felt slightly worse. Zeph could gently ask what word fits the feeling, notice whether naming it seems to help this person or not, and respect it if they would rather not name it.",
+    "mechanism": "Nobody knows why naming a feeling would help, if it does. In one study, naming what a picture showed worked as well as naming the feeling, so the emotion word may not be the key part. Brain-scan studies link naming emotions in faces or pictures with lower activity on average in the amygdala (a brain region involved in fast emotional responses), but these are small, correlational findings that do not show cause.",
+    "components": [],
+    "indicators": [
+      "tells a whole upsetting story in detail (\"and then he said... and then I...\") but never says what they felt",
+      "says they feel \"bad\", \"off\" or \"weird\" and can't say more about it",
+      "is about to face something they dread (a talk, a hard phone call) and is trying to push the fear away",
+      "is caught up in a strong wave of panic, anger or dread right now, mid-conversation",
+      "keeps going round the same hurt or angry thoughts and asks what to do with the feeling"
+    ],
+    "applicability": [
+      "When a person is describing a hard moment in detail but hasn't said what they feel, and a light \"what word fits that?\" might help them notice it.",
+      "When they are about to face something they fear, as one small thing to try: in two small trials, naming fear while facing it went with a calmer body, even though the fear felt the same.",
+      "When someone is caught up in a strong feeling right now, as a light offer (\"is there a word for what's hitting you?\"), never as a way to calm down: studies disagree on whether naming eases a feeling, and if it seems to make things worse, let it go.",
+      "When the person says they expect naming a feeling will only make it worse: Zeph can say lots of people expect that, and that it may be true for them, without pushing."
+    ],
+    "limitations": [
+      "Whether naming a feeling changes how you feel is contested. Some small studies found a slight drop in upset; others, including a 2026 replication, found no benefit and sometimes slightly worse feelings. Zeph must never promise it will make someone feel better or calm down.",
+      "Correction to a common belief: it's sometimes said you can \"name it to tame it\". The research is more mixed than that: effects are small and inconsistent, show mainly in body measures, and naming can get in the way of rethinking a situation.",
+      "Correction to a common belief: naming a feeling does not \"switch off the amygdala\" or \"the fear centre\". Brain activity was somewhat lower on average in small groups, and the amygdala is not just a fear centre.",
+      "Naming a feeling just before trying to see the situation differently, or just before accepting it, made those strategies work less well in two labs. Zeph should not put \"name it\" straight before a reframe, and should not interrupt someone who is already reframing to ask them to name the feeling.",
+      "Most studies had people pick a word for a picture or face, not name their own feelings about their own life. One small study suggests naming your own reaction may not work the same way. Applying it to a real problem in a chat goes beyond the evidence.",
+      "It may dull pleasant feelings too (one small study), so it is not something to suggest during a happy moment.",
+      "Often confused with venting or going over a feeling again and again (rumination). In one experiment, venting anger while thinking about the person who caused it left people angrier, and rumination is linked to depression. Naming is brief, so it should not be stretched into \"talk it all out\".",
+      "Often confused with emotional granularity: a lasting skill of telling feelings apart precisely (\"disappointed\" rather than \"bad\"). Granularity is measured over days; naming is a one-off act, and evidence about one is not evidence about the other.",
+      "Not the same as expressive writing (writing at length about feelings over several sessions), which has its own, separate evidence.",
+      "If someone doesn't want to name or talk about their feelings, Zeph should not tell them their worry is wrong; in some studies naming did raise unpleasant feelings. Norms about saying feelings out loud also differ across cultures."
+    ],
+    "aliases": [
+      "affect labeling",
+      "emotion naming",
+      "emotion labelling",
+      "emotion labeling",
+      "putting feelings into words",
+      "naming your feelings",
+      "name it to tame it"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "lieberman-2007",
+      "title": "Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli",
+      "authors": [
+        "Matthew D. Lieberman",
+        "Naomi I. Eisenberger",
+        "Molly J. Crockett",
+        "Sabrina M. Tom",
+        "Jennifer H. Pfeifer",
+        "Baldwin M. Way"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2007.01916.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2007.01916.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "lieberman-2011",
+      "title": "Subjective responses to emotional stimuli during labeling, reappraisal, and distraction",
+      "authors": [
+        "Matthew D. Lieberman",
+        "Tristen K. Inagaki",
+        "Golnaz Tabibnia",
+        "Molly J. Crockett"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0023503",
+      "url": "https://doi.org/10.1037/a0023503",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "torre-lieberman-2018",
+      "title": "Putting feelings into words: Affect labeling as implicit emotion regulation",
+      "authors": [
+        "Jared B. Torre",
+        "Matthew D. Lieberman"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1177/1754073917742706",
+      "url": "https://doi.org/10.1177/1754073917742706",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion Review"
+      }
+    },
+    {
+      "key": "kircanski-2012",
+      "title": "Feelings into words: Contributions of language to exposure therapy",
+      "authors": [
+        "Katharina Kircanski",
+        "Matthew D. Lieberman",
+        "Michelle G. Craske"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0956797612443830",
+      "url": "https://doi.org/10.1177/0956797612443830",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "niles-2015",
+      "title": "Affect labeling enhances exposure effectiveness for public speaking anxiety",
+      "authors": [
+        "Andrea N. Niles",
+        "Michelle G. Craske",
+        "Matthew D. Lieberman",
+        "Christopher Hur"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2015.03.004",
+      "url": "https://doi.org/10.1016/j.brat.2015.03.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "nook-2021",
+      "title": "Emotion naming impedes both cognitive reappraisal and mindful acceptance strategies of emotion regulation",
+      "authors": [
+        "Erik C. Nook",
+        "Ajay B. Satpute",
+        "Kevin N. Ochsner"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s42761-021-00036-y",
+      "url": "https://doi.org/10.1007/s42761-021-00036-y",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Affective Science"
+      }
+    },
+    {
+      "key": "constantinou-2014",
+      "title": "Can words heal? Using affect labeling to reduce the effects of unpleasant cues on symptom reporting",
+      "authors": [
+        "Elena Constantinou",
+        "Maaike Van Den Houte",
+        "Katleen Bogaerts",
+        "Ilse Van Diest",
+        "Omer Van den Bergh"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2014.00807",
+      "url": "https://doi.org/10.3389/fpsyg.2014.00807",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "ariely-2026",
+      "title": "Affect labeling and reappraisal as an emotion regulation strategy",
+      "authors": [
+        "Y. Ariely",
+        "A. Mokady",
+        "N. Reggev",
+        "G. E. Anholt"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1007/s42761-026-00362-z",
+      "url": "https://doi.org/10.1007/s42761-026-00362-z",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Affective Science"
+      }
+    },
+    {
+      "key": "bushman-2002",
+      "title": "Does venting anger feed or extinguish the flame? Catharsis, rumination, distraction, anger, and aggressive responding",
+      "authors": [
+        "Brad J. Bushman"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1177/0146167202289002",
+      "url": "https://doi.org/10.1177/0146167202289002",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-2008",
+      "title": "Rethinking rumination",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Blair E. Wisco",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "url": "https://doi.org/10.1111/j.1745-6924.2008.00088.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Affect labelling means putting a feeling into words: naming your own feeling, or the feeling in a face or scene (\"I feel scared\", \"angry\"), as a brief act, without trying to change the feeling.",
+      "scope": "How the term is used across independent research groups in the US and Belgium.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Research tasks range from picking a word for a picture to saying a sentence about your own fear, so \"labelling\" covers several different acts."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2007",
+          "stance": "supports",
+          "source_locator": "Opening paragraph",
+          "evidence_summary": "Defines affect labelling as putting feelings into words.",
+          "source_excerpt": "Putting feelings into words (affect labeling)"
+        },
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Uses the same definition of affect labelling.",
+          "source_excerpt": "affect labeling (i.e., putting feelings into words)"
+        },
+        {
+          "source": "nook-2021",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "An independent group calls it emotion naming; participants said aloud the main emotion they felt for each image.",
+          "source_excerpt": null
+        },
+        {
+          "source": "constantinou-2014",
+          "stance": "supports",
+          "source_locator": "Introduction and method",
+          "evidence_summary": "An independent Belgian group uses emotion labelling for naming the feeling a picture evokes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Researchers who study it describe affect labelling as \"incidental\" or \"implicit\" emotion regulation: any calming would be a side effect of naming, not the goal, and people don't experience it as trying to manage the feeling.",
+      "scope": "A framing from one research group (the Lieberman lab); other groups use it but have not tested it separately.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Whether any regulation happens at all is contested (see the finding on felt emotion)."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concludes that affect labelling is best described as an incidental emotion regulation process.",
+          "source_excerpt": "affect labeling is best described as an incidental emotion regulation process"
+        },
+        {
+          "source": "torre-lieberman-2018",
+          "stance": "supports",
+          "source_locator": "Title and abstract",
+          "evidence_summary": "Review that frames affect labelling as implicit emotion regulation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "Whether naming a feeling changes how you feel is contested. Some small lab studies found it slightly lowered how upset people said they felt looking at upsetting pictures. Others, including a 2026 replication, found no benefit, and some found people felt slightly worse.",
+      "scope": "Small samples, mostly university students looking at upsetting pictures in a lab or online.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The positive effects were tiny (about 0.2 to 0.4 points on a 0 to 8 scale) and mostly from one lab.",
+        "There is no published meta-analysis (a study pooling many studies) of the effect on how people feel.",
+        "In the 2026 study labels were typed, not spoken; whether that matters has not been tested."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Studies 1 to 4",
+          "evidence_summary": "In four studies of 22 to 46 undergraduates, distress was slightly lower while labelling than while just watching; reappraisal reduced it much more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "constantinou-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In 61 students, labelling lowered self-rated unpleasantness and arousal compared with just viewing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nook-2021",
+          "stance": "contradicts",
+          "source_locator": "Studies 1 and 2, Discussion",
+          "evidence_summary": "Naming versus just looking made no significant difference to how people felt.",
+          "source_excerpt": "merely naming emotions does not change affective responses to images"
+        },
+        {
+          "source": "ariely-2026",
+          "stance": "contradicts",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "In two online studies (226 people), naming was no better than looking, and naming alone raised unpleasant feelings compared with each person's baseline; no benefit 1 to 2 days later.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In two small trials, fearful volunteers who put their fear into words while facing it (a spider, giving a speech) showed a calmer body response (less skin sweating) afterwards than others, but did not report feeling less afraid.",
+      "scope": "Volunteers screened for spider or public-speaking fear, mostly female students; not people in treatment.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both trials come from the same lab; in the spider trial the experimenters knew which group people were in.",
+        "This is not evidence that naming fear makes people feel less afraid, and not an instruction to face fears."
+      ],
+      "evidence": [
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "88 spider-fearful adults who labelled their fear had lower skin conductance a week later than other groups, but no difference in self-reported fear.",
+          "source_excerpt": "did not differ from the other groups in self-reported fear"
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In 100 people anxious about public speaking, choosing \"I feel ___\" words before each speech lowered skin conductance and heart rate more than exposure alone.",
+          "source_excerpt": "No effect was found for self-report measures"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "Nobody knows why naming a feeling would help, if it does. In one study, naming what a picture showed (not a feeling) worked as well as naming the feeling, so the emotion word may not be the key part.",
+      "scope": "Lab studies of labelling pictures.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The result that naming the content worked as well comes from one study of 61 students."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that how affect labelling produces its benefit is largely unknown.",
+          "source_excerpt": "the mechanisms by which affect labeling produces this benefit remain largely unknown"
+        },
+        {
+          "source": "constantinou-2014",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Labelling the picture's content reduced unpleasant feelings as much as labelling the emotion.",
+          "source_excerpt": "Labeling, either emotional or non-emotional, significantly reduced experienced affect"
+        },
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Labelling and distraction produced similar reductions in distress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Naming a feeling just before trying to see the situation differently, or just before accepting the feeling, made those strategies work less well. Two independent labs found this.",
+      "scope": "Lab picture studies, in person and online; not tested with real-life problems.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "In the 2026 study the effect was gone 1 to 2 days later."
+      ],
+      "evidence": [
+        {
+          "source": "nook-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "People who named their emotions before reappraising, or before accepting, felt worse than those who did not name first.",
+          "source_excerpt": "Participants who named their emotions before reappraising reported feeling worse than those who regulated without naming"
+        },
+        {
+          "source": "ariely-2026",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2, Discussion",
+          "evidence_summary": "A separate group replicated the finding in two studies and suggests labelling may lock in emerging feelings.",
+          "source_excerpt": "may solidify emerging emotions and limit emotional regulation flexibility"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "limitation",
+      "statement": "In most lab studies, \"labelling\" meant picking a word for a picture or face (for example \"crying\" rather than \"bomb\" for a photo of someone crying), not describing your own feelings about your own life.",
+      "scope": "The affect labelling lab literature.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A few studies did have people name their own feeling, so this is the usual pattern, not every study."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Participants chose which of two words matched the picture, such as \"crying\" or \"bomb\".",
+          "source_excerpt": null
+        },
+        {
+          "source": "lieberman-2007",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "30 adults labelled emotional faces, compared with labelling gender.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "During exposure, participants chose from options after \"I feel ___\" on a screen.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The evidence is narrow: small samples, mostly US students or screened-fearful volunteers, short picture or exposure tasks, mostly one research group, and no published meta-analysis of the effect on feelings. Effects show more in body measures than in what people report.",
+      "scope": "The affect labelling literature as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No cross-cultural test was found."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Method, Studies 1 to 4",
+          "evidence_summary": "Samples of 22 to 46 undergraduates per study.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Participants and Discussion",
+          "evidence_summary": "80% female, 92% students; benefit only on body measures, not self-report.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "88 volunteers, 82% female, experimenters not blind; authors call for a larger clinical sample over a longer time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nook-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Notes that not all studies have found the effect.",
+          "source_excerpt": "not all studies have found this effect, suggesting the presence of hidden moderators"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Naming a feeling is not venting or dwelling on it. In one experiment, people who vented anger by hitting a punching bag while thinking of the person who angered them ended up angrier and more aggressive. Going over feelings again and again is linked to depression.",
+      "scope": "One lab experiment with students; the rumination evidence is mostly from studies following people over time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rumination is linked to depression; these studies do not show it causes it."
+      ],
+      "evidence": [
+        {
+          "source": "bushman-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The group that vented while thinking about the person who angered them was the most angry and aggressive; the group that did nothing was the least.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination predicts the start of depression and is linked to anxiety, binge eating and drinking, and self-harm.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

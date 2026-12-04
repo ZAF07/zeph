@@ -75,8 +75,24 @@
     "slug": "existentialism",
     "name": "Existentialism",
     "domain": "philosophy",
-    "description": "A philosophy holding that people are free to choose and responsible for what they make of their lives, that meaning is made rather than given, and that the anxiety of freedom leads people to hide from their choices.",
-    "purpose": "Help a person notice where they treat a choice as no choice, where they hide behind roles or other people's expectations, and explore what they want to take responsibility for and what would make their life meaningful to them.",
-    "limitations": "Can understate how much money, health, discrimination, other people and circumstances really limit choice. A philosophical view, not a tested theory. Zeph should not suggest a person is simply choosing their suffering or blame them for constraints they did not choose."
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  {
+    "slug": "epicureanism",
+    "name": "Epicureanism",
+    "domain": "philosophy",
+    "description": "An ancient Greek philosophy holding that a good life is a calm and pleasant one, reached by understanding which desires are natural and easy to meet, enjoying simple pleasures and friendship, and letting go of needless fears.",
+    "purpose": "Help a person look at what they want and fear, and ask which wants actually add to a calm life and which keep them chasing.",
+    "limitations": "An ancient view of the good life, not a tested treatment. \"Pleasure\" here means calm and freedom from pain, not indulgence, and the advice to withdraw from public life does not suit everyone. Zeph should offer it as one way of seeing things."
   }
 ]

@@ -1,0 +1,417 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "evening-review",
+    "name": "The evening review",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A short Stoic practice at the end of the day, best known from Seneca (On Anger 3.36): going back over what you did and said, hiding nothing, noting what went well and what went badly, and drawing a rule for next time. It looks at your own conduct, good and bad, to change it; it is not a gratitude list or a confession.",
+    "explanation": "Seneca describes waiting until the lamp is out, then going over his whole day. He borrows Sextius's three questions: \"What bad habit have you cured to-day? What fault have you resisted? In what respect are you better?\" His tone is firm but forgiving: he names a slip plainly, says \"I will pardon you this time\", and turns it into a rule for the future. This is a philosophy practice to offer, not a method shown to work on its own. Zeph could explore what the person did today that they would like to repeat, one moment they would handle differently, what rule they would take from it, and whether they can look at it without beating themselves up.",
+    "mechanism": "In Seneca's account the review works by making daily conduct answerable: he claims anger becomes easier to control when it knows it must face a judge every day. The aim was moral improvement, fewer faults and a life more in line with your principles, not feeling better, though Seneca says calm sleep follows. Scholars read it as a check on how well you kept principles you already hold, aimed at changing what you do. One well-known reading, Michel Foucault's, sees Seneca less as a judge and more as an administrator adjusting the day's accounts; this is one interpretation and is disputed, and the text itself uses courtroom words. Related research suggests going over things helps more when it stays concrete and specific than when it turns into abstract self-judging, but no study tests the evening review itself.",
+    "components": [
+      {
+        "name": "Look back over the whole day",
+        "description": "Going over what you did and said, from start to end, hiding and skipping nothing."
+      },
+      {
+        "name": "Sextius's questions",
+        "description": "Asking what bad habit you cured, what fault you resisted, and in what way you are better."
+      },
+      {
+        "name": "Praise and correct",
+        "description": "Noting what went well as well as what went badly; in Seneca's words the mind is \"either praised or admonished\"."
+      },
+      {
+        "name": "Pardon",
+        "description": "Naming a slip plainly, then letting it go: \"See that you never do that again; I will pardon you this time.\""
+      },
+      {
+        "name": "A rule for next time",
+        "description": "Turning each slip into a practical rule for the future, such as thinking about whether someone can take a hard truth before saying it."
+      }
+    ],
+    "indicators": [
+      "says they keep making the same mistake, like snapping at a partner or saying yes to too much at work, and want to break the habit",
+      "says they lost their temper today or argued too hotly with someone, and wants to handle it better next time",
+      "says they told someone a hard truth too bluntly and it backfired",
+      "asks how to learn from their days or be \"a bit better each day\"",
+      "only ever remembers what went wrong in a day and never stops to notice what they did well",
+      "goes over a slip from today calling themselves \"so stupid\", but draws no lesson from it and doesn't move on"
+    ],
+    "applicability": [
+      "When a person wants to change a habit in how they act (temper, bluntness, overcommitting) and is looking for a simple daily way to keep track of it.",
+      "When a person asks how to reflect on their days, learn from them or build a reflection habit.",
+      "When a person is harsh with themselves about a mistake, as a firm but forgiving way to look at it: name it, pardon it, take one rule forward."
+    ],
+    "limitations": [
+      "Not shown to work on its own. A common claim is that \"science shows the Stoic evening review improves wellbeing\"; it does not. No study we know of tests the review by itself; one small trial of a Stoic package that included a daily review found less self-reported rumination, with caveats.",
+      "Not harsh self-judgement: Seneca reviews honestly, pardons himself and draws a rule for next time. But it is not a self-care exercise meant to make you feel better about your day either. Seneca's aim was to become a better person; a gentle tone serves that aim. Zeph may offer a gentler modern version but should say it is a modern take, not Seneca's purpose.",
+      "Often confused with rumination (anxious, circular going over of problems) and with \"Three Good Things\", which lists only what went well. The review is about your own conduct, good and bad, and ends in a rule for next time. It is also not a confession or a search for a hidden \"true self\". For someone whose reflecting is already anxious and circular, more reflection may not help: related research suggests reflecting a lot is not the same as learning from it. A single hard slip, looked at once, is a fair fit; if going over things is already a long-running, circular habit, check that with the person before suggesting more reflection.",
+      "Look-alikes from other Stoics: Marcus Aurelius's morning exercise (Meditations 2.1) looks forward to the day, not back on it. Epictetus (Discourses 4.6) mocks a courtier who uses an old set of nightly self-review questions to scold himself for failing to flatter, which suggests a review is only as good as the standard you hold yourself to.",
+      "For someone whose mind races at night, a review at bedtime could add to it; repetitive thinking at bedtime is linked to taking longer to fall asleep. A match is a possibility to explore with the person, never a fact about them."
+    ],
+    "aliases": [
+      "evening examination",
+      "nightly review",
+      "Stoic evening review",
+      "Seneca's evening review",
+      "end-of-day review",
+      "daily self-examination"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "seneca-de-ira-basore-1928",
+      "title": "Moral Essays, Vol. I: De Ira (On Anger), Book 3 (tr. John W. Basore)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1928,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/moralessayswithe01seneuoft",
+      "publisher": "Loeb Classical Library / Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "John W. Basore"
+      }
+    },
+    {
+      "key": "seneca-on-anger-stewart-1900",
+      "title": "On Anger (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": null,
+      "url": "https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart/text/on-anger",
+      "publisher": "Standard Ebooks",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 2007
+      }
+    },
+    {
+      "key": "sellars-2018",
+      "title": "Roman Stoic Mindfulness: An Ancient Technology of the Self",
+      "authors": [
+        "John Sellars"
+      ],
+      "publication_year": 2018,
+      "type": "book_chapter",
+      "doi": "10.4324/9781315102269-2",
+      "url": "https://doi.org/10.4324/9781315102269-2",
+      "publisher": "Routledge",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Ethics and Self-Cultivation: Historical and Contemporary Perspectives",
+        "editors": "Matthew Dennis and Sander Werkhoven",
+        "pages": "15-29"
+      }
+    },
+    {
+      "key": "watkins-2008",
+      "title": "Constructive and unconstructive repetitive thought",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1037/0033-2909.134.2.163",
+      "url": "https://doi.org/10.1037/0033-2909.134.2.163",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "maclellan-derakshan-2021",
+      "title": "The Effects of Stoic Training and Adaptive Working Memory Training on Emotional Vulnerability in High Worriers",
+      "authors": [
+        "Alan MacLellan",
+        "Nazanin Derakshan"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-020-10183-4",
+      "url": "https://doi.org/10.1007/s10608-020-10183-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "The evening review is a short practice at the end of the day: going back over what you did and said, hiding and skipping nothing, noting what went well and badly, and drawing a lesson for next time. Its best-known account is Seneca, On Anger 3.36.",
+      "scope": "Seneca's own text and modern scholars' reading of it.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Noting what went well\" rests on one phrase; all of Seneca's own worked examples are slips.",
+        "Setting a small aim for tomorrow is a modern addition; Seneca draws rules for \"the future\"."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.1-4, pp. 338-341",
+          "evidence_summary": "Seneca describes reviewing his whole day each evening, concealing and omitting nothing, and drawing rules for the future.",
+          "source_excerpt": "I scan the whole of my day and retrace all my deeds and words. I conceal nothing from myself, I omit nothing"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "The same passage in a second named translation.",
+          "source_excerpt": "I pass the whole day in review before myself, and repeat all that I have said and done"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Calls On Anger 3.36 a famous passage where Seneca examines himself every evening.",
+          "source_excerpt": "Seneca tells his readers how he, every evening, examines himself"
+        },
+        {
+          "source": "sellars-2018",
+          "stance": "supports",
+          "source_locator": "Section on Seneca's evening review",
+          "evidence_summary": "Describes it as a technique of self-examination at the end of each day for identifying and addressing faults.",
+          "source_excerpt": "a process of self-examination at the end of each day"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Seneca says he took the habit from Sextius, who asked himself each night: \"What bad habit have you cured to-day? What fault have you resisted? In what respect are you better?\"",
+      "scope": "Seneca's report of Sextius, a Roman philosopher of the time of Augustus.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Wording differs between translations (\"fault\" or \"vice\")."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.1",
+          "evidence_summary": "Seneca reports Sextius's three nightly questions.",
+          "source_excerpt": "What bad habit have you cured to-day? What fault have you resisted? In what respect are you better?"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "The same three questions in Stewart's translation.",
+          "source_excerpt": "what vice have you checked? in what respect are you better?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "In Seneca's account the review is firm but forgiving, not punishing. He names specific slips, pardons himself (\"I will pardon you this time\"), says he need not shrink from his mistakes, and turns each into a rule for next time.",
+      "scope": "Seneca's own description in On Anger 3.36; how others have practised it may differ.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The same passage uses courtroom words (a judge, \"the bar of self\"), and soon after he calls himself \"Madman\"; \"kind\" is a modern word for it, not Seneca's."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.2-4",
+          "evidence_summary": "Seneca addresses his slips, pardons himself, and says the mind is either praised or admonished.",
+          "source_excerpt": "See that you never do that again; I will pardon you this time"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Same passage: he need not fear his shortcomings since he can pardon them.",
+          "source_excerpt": "why should I be afraid of any of my shortcomings, when it is in my power to say, 'I pardon you this time'"
+        },
+        {
+          "source": "sellars-2018",
+          "stance": "supports",
+          "source_locator": "Section on Seneca's evening review",
+          "evidence_summary": "Seneca is not confessing sins but identifying faults and addressing them.",
+          "source_excerpt": "identifying his faults and addressing them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Seneca's aim was moral improvement: fewer faults, less anger, a life more in line with his principles. Feeling better was not the point of the exercise, though he says calm sleep follows it.",
+      "scope": "Seneca and the Roman Stoics, as read by modern scholars.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Using the review to soothe yourself is a modern adaptation; it can be offered but should not be credited to Seneca."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.1-2",
+          "evidence_summary": "Sextius's questions are about faults cured and being better; Seneca says anger becomes more controllable under daily review.",
+          "source_excerpt": "In what respect are you better?"
+        },
+        {
+          "source": "sellars-2018",
+          "stance": "supports",
+          "source_locator": "Section on Roman Stoic attention",
+          "evidence_summary": "Roman Stoic practice aimed at ethical self-transformation, unlike modern versions aimed at overcoming distress.",
+          "source_excerpt": "ethical self-transformation, unlike its modern counterpart, which is primarily aimed at overcoming distress"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Sections 2.1 and 3.2",
+          "evidence_summary": "Seneca writes for people trying to move forward toward the ideal of a good life.",
+          "source_excerpt": "seriously trying their best to move forward"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Scholars read the review as a check on how well you lived by principles you already hold, aimed at changing what you do. It was not a confession of sins or a search for a hidden \"true self\".",
+      "scope": "Modern scholarly readings of Seneca.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast with confession starts with Foucault; some scholars accept only the weaker point that Seneca cared about shaping his own life."
+      ],
+      "evidence": [
+        {
+          "source": "sellars-2018",
+          "stance": "supports",
+          "source_locator": "Section on Seneca's evening review",
+          "evidence_summary": "Seneca is not uncovering a hidden truth about himself; the self is something to be shaped.",
+          "source_excerpt": "something to be moulded rather than uncovered"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Seneca's concern with shaping one's own life is widely accepted; it does not revise Stoic ideas about the soul.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.4",
+          "evidence_summary": "The review ends in practical rules for future conduct.",
+          "source_excerpt": "after this don't have encounters with ignorant people"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "One well-known reading, Michel Foucault's, sees Seneca less as a judge passing sentence and more as an administrator checking the day's accounts: no penance, mistakes as poor tactics to adjust. This is one interpretation, and scholars dispute how far such readings go.",
+      "scope": "A debate among historians of philosophy about Seneca's text.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Seneca's own text uses courtroom words (\"judge\", \"the bar of self\"), which cut against this reading.",
+        "Foucault's exact words are known here only through Sellars and a lecture transcript."
+      ],
+      "evidence": [
+        {
+          "source": "sellars-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of Foucault (2016: 31)",
+          "evidence_summary": "Reports Foucault's view that Seneca was simply noting mistakes, not confessing sins.",
+          "source_excerpt": "the motivation was not a confession of sins but rather the more mundane task of simply noting mistakes"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "qualifies",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Says readings inspired by Foucault are debated; the strong version is forcefully critiqued, the weaker therapeutic reading widely accepted.",
+          "source_excerpt": "is forcefully critiqued by Inwood"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "Related research suggests going over things can help or harm depending on how you do it. Concrete, specific thinking about what happened tends to be constructive; abstract, judging thinking (\"why can't I handle things better?\") tends not to be.",
+      "scope": "Mostly lab studies of failures and mood, summarised in one large review; not a study of any evening practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The helpful \"concrete\" condition was noticing moment-by-moment experience, not planning what to do next time.",
+        "Says nothing directly about the evening review."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract and section on level of construal",
+          "evidence_summary": "Whether repetitive thought helps depends partly on abstract versus concrete processing; self-critical, evaluative thinking is the unhelpful kind.",
+          "source_excerpt": "Why can't I handle things better?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "No study we know of tests the evening review on its own. One small randomised trial (45 high worriers) of a Stoic package that included a daily review found less self-reported rumination than a control, but the groups differed at the start.",
+      "scope": "Research on modern Stoic practices up to 2021.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The trial's daily review was a guided online journal, not necessarily at night, and was mixed with other exercises.",
+        "Earlier Stoic Week data are uncontrolled surveys."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Method and Discussion",
+          "evidence_summary": "Stoic training included reviewing the day's actions; small sample; effects on rumination with a caveat about group differences at baseline; calls the field nascent.",
+          "source_excerpt": "any effects found may be as a result of regression towards the mean"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

@@ -69,7 +69,12 @@ domains:
     - nytimes.com
     - health.harvard.edu
     - theconversation.com
+    - nps.gov # US National Park Service history pages (e.g. a Lincoln speech excerpt); context only
+    - sciencedaily.com # reposts university press releases; context only
+    - news.ku.edu # University of Kansas news office press releases; context only
   "4":
+    - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
+    - selfdeterminationtheory.org # Center for Self-Determination Theory: the theory's founders' own site (scales, author copies); tier a hosted journal paper by its journal
     - self-compassion.org
     - contextualscience.org
     - beckinstitute.org
@@ -82,6 +87,13 @@ domains:
     - cognitivetherapynyc.com # Robert Leahy's own practice site
     - donaldrobertson.name # Donald Robertson's own site (Stoicism/CBT author)
     - lsa.umich.edu # University of Michigan press releases about its own researchers' studies
+    - psychologytools.com # commercial CBT worksheet and therapist-resource vendor
+    - drdansiegel.com # Dan Siegel's own site (trade books, coined "name it to tame it")
+    - mq.edu.au # Macquarie Centre for Emotional Health: questionnaire forms hosted by the measure's own developers
+    - viacharacter.org # VIA Institute on Character: sells the VIA strengths survey; hosts its staff's papers
+    - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
+    - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
+    - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
   "5":
     - wikipedia.org
     - britannica.com
@@ -96,6 +108,9 @@ domains:
     - reddit.com
     - quora.com
     - psytests.org # unattributed online test aggregator
+    - handinhandparenting.org # parenting-coaching organisation blog
+    - ted.com # popular talks, not peer-reviewed
+    - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
   CONTAINER:
     - doi.org
     - archive.org
@@ -118,6 +133,15 @@ domains:
     - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
     - wikisource.org # transcriptions of public-domain editions; tier the edition
     - standardebooks.org # public-domain translations; tier the edition
+    - research-portal.uu.nl # Utrecht University repository: tier the deposited item
+    - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
+    - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
+    - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
+    - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
+    - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
+    - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
+    - pure.johnshopkins.edu # Johns Hopkins research portal: tier the item it lists (a journal article = its journal's tier)
+    - ppw.kuleuven.be # KU Leuven psychology faculty: hosts author PDFs of published papers; tier the item
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
@@ -153,5 +177,13 @@ doi_prefixes:
     - "10.1207" # Lawrence Erlbaum journals, now SAGE and Taylor & Francis
     - "10.2466" # Psychological Reports, now SAGE
     - "10.47626" # Trends in Psychiatry and Psychotherapy
+    - "10.1097" # Wolters Kluwer / Lippincott journals (e.g. Psychosomatic Medicine)
+    - "10.1073" # PNAS (Proceedings of the National Academy of Sciences)
+    - "10.1186" # BioMed Central (BMC journals)
+    - "10.1523" # Society for Neuroscience (Journal of Neuroscience)
+    - "10.1126" # AAAS (Science)
+    - "10.1586" # Expert Reviews journals (Taylor & Francis)
   "2":
     - "10.4324" # Routledge books
+    # 10.1525 (University of California Press) is deliberately NOT listed: it covers UC Press books (T2)
+    # and the journal Collabra (T1). Its doi.org links resolve as CONTAINER; write the item's own tier.

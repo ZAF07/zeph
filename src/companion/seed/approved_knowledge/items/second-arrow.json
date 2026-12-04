@@ -1,0 +1,478 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "second-arrow",
+    "name": "The second arrow",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "An image from the Sallatha Sutta (SN 36.6), a short Buddhist text: when an ordinary person is in bodily pain, they also sorrow, lament and resist it, so they are hit twice, first by the pain and then by a second arrow of mental pain on top. The trained person still feels the bodily pain but not the second arrow.",
+    "explanation": "From the inside, the second arrow is everything that piles onto a pain: resisting it, lamenting it, grabbing at anything that might make it stop. The text frames this as the ordinary untrained response, something people can learn to meet differently, not a failing. People now often apply the image to emotional hurt too; then the hurt itself is always the first arrow, and the second is the extra layer, like \"I shouldn't feel this\" or a spiral about what it means. Zeph could gently explore what the first arrow is, what has piled on top of it, and whether any of that layer could ease a little, while fully honouring the first hurt.",
+    "mechanism": "The text teaches that three deep habits fire the second arrow: resisting the pain, reaching for pleasure because it seems the only way out, and not seeing that feelings come and go. Resisting and escaping can feel like the only move in the moment, but in the text they add a second pain to the first. Training does not remove the bodily pain; it lets someone feel it without the added layer.",
+    "components": [
+      {
+        "name": "First arrow",
+        "description": "The pain itself. In the text this is bodily pain; in the modern emotional use it is the hurt, grief or fear itself. Nobody adds it."
+      },
+      {
+        "name": "Second arrow",
+        "description": "The extra mental pain on top: sorrowing, lamenting, getting distraught, or (in the emotional use) judging oneself for hurting and spiralling about what it means."
+      },
+      {
+        "name": "Resisting the pain",
+        "description": "The text's \"aversion\": pushing against the pain and wanting it gone."
+      },
+      {
+        "name": "Escape through pleasure",
+        "description": "Reaching for pleasure because it seems the only way out of pain."
+      },
+      {
+        "name": "Not seeing feelings come and go",
+        "description": "Not understanding how feelings arise and pass, which the text names as the third driver."
+      }
+    ],
+    "indicators": [
+      "gets furious at the pain itself each time it flares (\"why won't this just go away\")",
+      "reaches for a drink, food, shopping or endless scrolling to get away from pain, as if it were the only way out",
+      "says \"I shouldn't feel this way\" or is angry at themselves for being upset about something that hurt",
+      "says the thing itself is bad, but the spiral on top of it is what's really wrecking them"
+    ],
+    "applicability": [
+      "When a person is in bodily pain (an injury, an illness, a long ache) and describes a lot of distress or resisting on top of the pain itself.",
+      "When someone notices the difference themselves: \"the thing is bad, but it's the spiral on top that's getting me\".",
+      "As a gently offered modern application when someone is judging or fighting their own hurt (\"I shouldn't be this upset\"), always naming the hurt itself as the first arrow."
+    ],
+    "limitations": [
+      "A contemplative idea from one short text, not a tested therapy. In the text the first arrow is bodily pain; using it for emotional hurt is a modern application and should be named as one.",
+      "Grief, sadness or hurt about a real loss is never a second arrow to drop. The hurt is always the first arrow; only an extra layer on top of it could be a second.",
+      "Never imply that someone chooses, causes or deserves their suffering. The text speaks of training, not blame. \"It's not your fault\" is Zeph's own stance, not a quote from the Buddha. It also does not mean someone should put up with a harmful situation.",
+      "\"Pain is inevitable, suffering is optional\" is often misattributed to the Buddha; it is not in this text. Freedom from the second arrow is a matter of degree reached through long training, not an option anyone can just pick.",
+      "Wanting to recover, seeking treatment or fighting an illness is not the second arrow; the idea is about the extra layer of resisting the pain, not about trying to get better.",
+      "Mindfulness or the right attitude does not make pain go away: in the text the trained person still feels the bodily pain. Don't promise relief.",
+      "Often confused with pain catastrophising (a measured pattern of dwelling on, magnifying and feeling helpless about pain) and with experiential avoidance from acceptance and commitment therapy (ACT) (trying to escape unpleasant inner experiences). They resemble parts of the second arrow but are not the same idea."
+    ],
+    "aliases": [
+      "two arrows",
+      "the two darts",
+      "second dart",
+      "Sallatha Sutta",
+      "Salla Sutta",
+      "the arrow sutta"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "bodhi-sn-36-6",
+      "title": "Sallatha Sutta: The Dart (SN 36.6), tr. Bhikkhu Bodhi",
+      "authors": [
+        "Bhikkhu Bodhi"
+      ],
+      "publication_year": 2000,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://suttacentral.net/sn36.6/en/bodhi",
+      "publisher": "Wisdom Publications (hosted on SuttaCentral)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Connected Discourses of the Buddha",
+        "translator": "Bhikkhu Bodhi"
+      }
+    },
+    {
+      "key": "sujato-sn-36-6",
+      "title": "Sallatha Sutta: An Arrow (SN 36.6), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn36.6/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "thanissaro-sn-36-6",
+      "title": "Sallatha Sutta: The Arrow (SN 36.6), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 1997,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn36/sn36.006.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu"
+      }
+    },
+    {
+      "key": "analayo-2018",
+      "title": "The Challenge of Pain",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://www.buddhistinquiry.org/article/the-challenge-of-pain/",
+      "publisher": "Barre Center for Buddhist Studies",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Insight Journal",
+        "volume": "44",
+        "pages": "11-20"
+      }
+    },
+    {
+      "key": "nicolardi-2022",
+      "title": "The Two Arrows of Pain: Mechanisms of Pain Related to Meditation and Mental States of Aversion and Identification",
+      "authors": [
+        "Valentina Nicolardi",
+        "Luca Simione",
+        "Domenico Scaringi",
+        "Peter Malinowski",
+        "Juliana Yordanova",
+        "Vasil Kolev",
+        "Federica Mauro",
+        "Fabio Giommi",
+        "Henk P. Barendregt",
+        "Salvatore M. Aglioti",
+        "Antonino Raffone"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-021-01797-0",
+      "url": "https://doi.org/10.1007/s12671-021-01797-0",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "ford-2018",
+      "title": "The psychological health benefits of accepting negative emotions and thoughts: Laboratory, diary, and longitudinal evidence",
+      "authors": [
+        "Brett Q. Ford",
+        "Phoebe Lam",
+        "Oliver P. John",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000157",
+      "url": "https://doi.org/10.1037/pspp0000157",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "price-2000",
+      "title": "Psychological and Neural Mechanisms of the Affective Dimension of Pain",
+      "authors": [
+        "Donald D. Price"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1126/science.288.5472.1769",
+      "url": "https://doi.org/10.1126/science.288.5472.1769",
+      "publisher": "American Association for the Advancement of Science",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Science"
+      }
+    },
+    {
+      "key": "du-plessis-just-2022",
+      "title": "Mindfulness—it's not what you think: Toward critical reconciliation with progressive self-development practices",
+      "authors": [
+        "Erik Mygind du Plessis",
+        "Sine Nørholm Just"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1177/1350508421995755",
+      "url": "https://doi.org/10.1177/1350508421995755",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Organization"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In the Sallatha Sutta (SN 36.6), an ordinary person touched by bodily pain also sorrows, laments and gets distraught, so they feel two pains, bodily and mental, like someone hit by one arrow and then straight away by a second.",
+      "scope": "What the Sallatha Sutta (SN 36.6) teaches, in three translations that agree; no scholarly commentary beyond one paper and one practitioner-journal essay.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is what an old Buddhist text teaches, not a tested psychological finding.",
+        "The text is also called the Salla Sutta; translations say \"arrow\" or \"dart\"."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, opening simile",
+          "evidence_summary": "The untaught person sorrows and laments over painful feeling and so feels two feelings, bodily and mental, like a man struck by a second dart.",
+          "source_excerpt": "He feels two feelings—a bodily one and a mental one."
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, opening simile",
+          "evidence_summary": "Painful physical feelings lead the unlearned person to sorrow and lament; two feelings, like being struck by a second arrow.",
+          "source_excerpt": "It's like a person who is struck with an arrow, only to be struck with a second arrow"
+        },
+        {
+          "source": "thanissaro-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6",
+          "evidence_summary": "Same structure: the uninstructed person feels two pains, physical and mental.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of SN 36.6",
+          "evidence_summary": "Reads the first dart as physical pain and the second as the painful feelings from our mental reaction to it.",
+          "source_excerpt": "the first dart of physical pain leads on to the second dart of the painful feelings caused by our mental reaction to the pain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The teaching does not promise freedom from pain. The trained person in the text still feels the bodily pain (\"one feeling, bodily, not mental\"); they are just not hit by the second arrow.",
+      "scope": "What the Sallatha Sutta (SN 36.6) teaches, in three translations that agree; no scholarly commentary beyond one paper and one practitioner-journal essay.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The closing verse is translated in very different ways; this claim rests on the prose, not the verse."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the instructed disciple",
+          "evidence_summary": "The instructed disciple feels one feeling, bodily and not mental, like a man struck by one dart only.",
+          "source_excerpt": "He feels one feeling—a bodily one, not a mental one."
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the learned disciple",
+          "evidence_summary": "The learned disciple experiences one feeling: physical, not mental.",
+          "source_excerpt": "They experience one feeling: physical, not mental."
+        },
+        {
+          "source": "thanissaro-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6",
+          "evidence_summary": "The instructed disciple feels one pain: physical, but not mental.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nicolardi-2022",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Peer-reviewed paper quotes the sutta: the trained person experiences one bodily feeling, not a mental one.",
+          "source_excerpt": "It is one kind of feeling he experiences, a bodily one, but not a mental feeling"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "The text says what drives the second arrow: resisting the pain, reaching for pleasure because it seems the only way out of pain, and not seeing how feelings come and go. It calls these deep habits \"underlying tendencies\".",
+      "scope": "What the Sallatha Sutta (SN 36.6) teaches, in three translations that agree; no scholarly commentary beyond one paper and one practitioner-journal essay.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is what the text teaches, not a tested mechanism. Say \"the text teaches\", not \"research shows\".",
+        "Modern examples of escape (a drink, food, scrolling) are illustrations, not the text's own words."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, middle section",
+          "evidence_summary": "The untaught person harbours aversion to pain, seeks delight in sensual pleasure as the only known escape, and does not understand how feelings arise and pass.",
+          "source_excerpt": "does not know of any escape from painful feeling other than sensual pleasure"
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, middle section",
+          "evidence_summary": "When touched by painful feeling they resist it; the underlying tendency for aversion lies behind this.",
+          "source_excerpt": "When they're touched by painful feeling, they resist it."
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of SN 36.6",
+          "evidence_summary": "The untrained mind wants to get away from pain as fast as it can, and sensual indulgence seems the only option.",
+          "source_excerpt": "Sensual indulgence appears to be the only option"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "mechanism",
+      "statement": "Applied to emotional pain (a modern extension, not the text), the hurt itself is the first arrow and nobody adds it. The second arrow is an extra layer on top: judging oneself for hurting, fighting the feeling, or spiralling about what it means.",
+      "scope": "A modern application of the image to emotional hurt; supported only by analogy and by questionnaire studies on judging one's own feelings.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Not in the text. Always offer it as a way of looking, never as a fact about the person.",
+        "Grief, sadness, fear and hurt always belong to the first arrow."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2018",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "People who habitually accept rather than judge their own negative feelings report less negative emotion under stress and better mental health months later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "price-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pain science describes feelings about what pain means for the future as building on top of the pain itself.",
+          "source_excerpt": "emotions associated with future implications, termed secondary affect"
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of unpleasant mental feelings",
+          "evidence_summary": "Some painful mental feelings are wholesome and are not to be avoided.",
+          "source_excerpt": "not all unpleasant feelings are to be avoided"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "In the text, the first arrow is bodily pain, and sorrow and lamenting are part of the second. Using the image for emotional hurts, like a loss or a rejection, goes beyond the text; it is a later, modern application.",
+      "scope": "What the Sallatha Sutta (SN 36.6) teaches, in three translations that agree; no scholarly commentary beyond one paper and one practitioner-journal essay.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Read literally, the text would count a mourner's grief as a second arrow. Zeph must never use it that way."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, opening simile",
+          "evidence_summary": "In the text, sorrowing and lamenting come as a second, mental feeling on top of the bodily pain.",
+          "source_excerpt": "He feels two feelings—a bodily one and a mental one."
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, opening simile",
+          "evidence_summary": "The text's subject is painful physical feelings.",
+          "source_excerpt": "They experience two feelings: physical and mental."
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of unpleasant mental feelings",
+          "evidence_summary": "Shows the tradition itself does not treat all mental pain as a mistake.",
+          "source_excerpt": "not all unpleasant feelings are to be avoided"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "In the text, full freedom from the second arrow belongs to a deeply trained \"noble disciple\". For anyone else it is a direction of practice and a matter of degree, not a switch to flip.",
+      "scope": "What the text describes (two end states) plus one scholar's reading of the space between them.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"A matter of degree\" is Anālayo's reading; the text only describes the two ends."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the instructed disciple and verse",
+          "evidence_summary": "The one free of the second dart is the instructed noble disciple, detached from suffering.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the learned disciple and verse",
+          "evidence_summary": "Freedom from the second arrow belongs to the learned noble disciple.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of practice",
+          "evidence_summary": "Mindfulness helps lessen and eventually fully avoid the second dart.",
+          "source_excerpt": "helps diminish and eventually completely avoid the second dart"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "It is a misreading to say that someone who is suffering is choosing it, causing it or deserves it. The text describes how ordinary people respond to pain and offers training, not blame.",
+      "scope": "A correction to popular readings; binding for how Zeph uses the idea.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, verse",
+          "evidence_summary": "The second arrow is how an ordinary person responds; the difference is one of skill, with no language of fault.",
+          "source_excerpt": "This is the great difference of skill between the attentive one and the ordinary"
+        },
+        {
+          "source": "du-plessis-just-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Summarises critics' warning that self-development practices can turn social causes of suffering into personal problems.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of SN 36.6",
+          "evidence_summary": "The second dart is the reaction of an untrained mind, met by training.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

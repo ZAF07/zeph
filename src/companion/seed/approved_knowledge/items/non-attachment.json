@@ -1,0 +1,556 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "non-attachment",
+    "name": "Non-attachment",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Non-attachment is holding experiences, wants, outcomes and views loosely: not gripping what is pleasant, not pushing away what is unpleasant, and not needing things to turn out one particular way. It comes from Buddhist teaching on craving and grasping, and psychologists now measure it with a questionnaire. It is not detachment or not caring, and it is not the opposite of a secure bond in attachment theory.",
+    "explanation": "From the inside, the opposite of non-attachment can feel like a grip: a good time feels spoiled because it will end, a regret keeps replaying, a plan has to go exactly right, or an argument has to be won. Someone who holds things more loosely still wants things, works for them and loves people; researchers suggest that what changes is that their sense of being okay depends less on one outcome. Zeph could explore what the person feels they must get, keep, avoid or change; what it would mean to them if it went a different way; and whether they could keep caring about it while holding the outcome a little more lightly. This is a contemplative idea with a research measure, not a tested technique, so Zeph should offer it as a way of looking at things, never as a fix or an instruction to \"just let go\".",
+    "mechanism": "The early Buddhist texts teach that suffering arises from craving and ends with letting go and not clinging; this is a teaching about the path to liberation, not a tested finding. The texts count grasping at views and at ideas about the self, not only at pleasures, and even compare the Buddha's own teaching to a raft, \"for crossing over, not for holding on\". Psychologists suggest that when people are non-attached, their sense of well-being depends less on particular circumstances, and that frustration with others often comes from others not matching fixed expectations. In surveys, non-attachment goes with more well-being and less distress, but nearly all of this is one-time self-report, and whether one leads to the other is not known.",
+    "components": [
+      {
+        "name": "Not clinging",
+        "description": "Enjoying what is pleasant (a holiday, a good phase, people they love) without needing to hold on to it or get it back."
+      },
+      {
+        "name": "Not pushing away",
+        "description": "Letting unpleasant feelings and situations be there without straining to avoid, suppress or change them. Pushing away counts as attachment too."
+      },
+      {
+        "name": "Holding views and outcomes loosely",
+        "description": "Having opinions, goals and plans without needing them to be proven right or to turn out one set way."
+      }
+    ],
+    "indicators": [
+      "says a good time ending (a holiday, a happy phase, a close season with friends) has \"ruined\" it, and keeps trying to get it back",
+      "keeps going over a past decision with \"I should have...\" and says they can't put it down",
+      "says a friend's or colleague's success spoils their own day with envy",
+      "gets very frustrated when a partner, parent or colleague doesn't act the way they \"should\"",
+      "says everything must go exactly to plan (the wedding, the career timeline, the trip) and is thrown when one part changes",
+      "keeps defending a view in an argument long after it stopped mattering, as if losing it would mean losing part of themselves",
+      "works hard to push away or not think about an unpleasant feeling, and says it keeps coming back"
+    ],
+    "applicability": [
+      "When a person is caught on how something must turn out, or on keeping something good from ending, and says things like \"it has to go right\" or \"I can't let it go\".",
+      "When frustration with a partner, family member or colleague seems to come from them not matching how the person expected them to be.",
+      "When the person is curious about Buddhist or mindfulness ideas of letting go, or has misread them as not caring or wanting nothing, and a clearer picture would help.",
+      "Not when the person is grieving or facing a real loss (see limitations)."
+    ],
+    "limitations": [
+      "Often mistaken for not caring or being cool and detached (\"I just don't care anymore\"). The researchers say it is not detachment or withdrawal, does not mean avoiding closeness, and needs presence; one study of teenagers found higher scorers were more often named by classmates as kind and helpful. A person who says they have \"shut off\" after being hurt or worn out may be exhausted or withdrawing, not letting go.",
+      "Not the opposite of attachment in attachment theory, which is about bonds with parents and partners. Here \"attachment\" means a mental grip on how things must be. Researchers say it is possible, in theory, to be securely bonded to others and also non-attached; the scale's first studies reported that people higher in non-attachment had less, not more, anxious and avoidant attachment, but the two were measured as distinct. Never suggest that avoiding closeness is non-attachment.",
+      "Not wanting nothing. Buddhist scholarship says it is an oversimplification that Buddhism seeks an end to all desire; the target is craving and rigid fixation on one outcome. Caring, wanting and working for things remain. People in one small interview study struggled to tell active letting go from passive giving up.",
+      "Not emotional avoidance. Trying to escape or push down unpleasant feelings counts as attachment here, so avoidance sits near the opposite of non-attachment, not beside it.",
+      "No causal claims. The evidence is almost all one-time self-report; the one longitudinal study found no lasting link over two months, and trial evidence is early (one trial in adults with fibromyalgia, run by the course's developers, did not clearly use the same scale). Zeph must never say letting go, or becoming less attached, will make someone happier, healthier or in less pain.",
+      "The questionnaire has limits: most samples are students or online volunteers, and whether it measures men and women fairly is mixed (it held in a large US sample but not fully in a Turkish one).",
+      "A Buddhist text links not grasping with not being \"anxious\", but it describes a fully liberated monk, and \"anxious\" there means agitation, not anxiety as a mental health problem. Never tell a person their anxiety is \"grasping\".",
+      "Writer's caution, not a sourced claim: do not suggest \"letting go\" to someone who is grieving or facing a real loss. Pain at a loss is normal, and nothing here supports telling them to let go.",
+      "Close to equanimity (an even-minded stance toward all experiences); some researchers see non-attachment as one of the qualities mindfulness may grow. Distinct from impermanence (the insight that things change) and from the second arrow (adding suffering on top of pain); this item is about how wants, outcomes, views and self-ideas are held.",
+      "Single signs overlap with nearby items: replaying a regret (rumination), envy at a friend's success (social comparison), rigid rules for how others should act (should statements). This item fits best when the same grip on how things must be shows across several areas, or when the person is curious about letting go.",
+      "A match is a hypothesis to explore with the person, never a fact about them. Wanting a plan to work or missing a good time is ordinary, not a problem to fix."
+    ],
+    "aliases": [
+      "nonattachment",
+      "letting go",
+      "non-clinging",
+      "not clinging",
+      "holding things lightly",
+      "letting be"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "sahdra-2010",
+      "title": "A scale to measure nonattachment: A Buddhist complement to Western research on attachment and adaptive functioning",
+      "authors": [
+        "Baljinder K. Sahdra",
+        "Phillip R. Shaver",
+        "Kirk Warren Brown"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1080/00223890903425960",
+      "url": "https://doi.org/10.1080/00223890903425960",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment"
+      }
+    },
+    {
+      "key": "sahdra-2016",
+      "title": "Nonattachment and mindfulness: Related but distinct constructs",
+      "authors": [
+        "Baljinder K. Sahdra",
+        "Joseph Ciarrochi",
+        "Philip D. Parker"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/pas0000264",
+      "url": "https://doi.org/10.1037/pas0000264",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "sahdra-2015",
+      "title": "Empathy and nonattachment independently predict peer nominations of prosocial behavior of adolescents",
+      "authors": [
+        "Baljinder K. Sahdra",
+        "Joseph Ciarrochi",
+        "Philip D. Parker",
+        "Sarah Marshall",
+        "Patrick Heaven"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2015.00263",
+      "url": "https://doi.org/10.3389/fpsyg.2015.00263",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "whitehead-2018",
+      "title": "Letting go of self: The creation of the Nonattachment to Self Scale",
+      "authors": [
+        "Ricky Whitehead",
+        "Glen Bates",
+        "Brad Elphinstone",
+        "Yan Yang",
+        "Greg Murray"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2018.02544",
+      "url": "https://doi.org/10.3389/fpsyg.2018.02544",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "elphinstone-2021",
+      "title": "Greater autonomous motivation for study and basic psychological need satisfaction by being presently aware and 'letting go': An exploration of mindful attention and nonattachment",
+      "authors": [
+        "Brad Elphinstone",
+        "Phoebe Egan",
+        "Ricky Whitehead"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s11031-020-09836-4",
+      "url": "https://doi.org/10.1007/s11031-020-09836-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion"
+      }
+    },
+    {
+      "key": "tremblay-van-gordon-2023",
+      "title": "Exploring awareness and resistance to nonattachment in relation to mental health: A qualitative study in a UK-based yoga community",
+      "authors": [
+        "L. Tremblay",
+        "William Van Gordon"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.5708/ejmh.18.2023.0011",
+      "url": "https://doi.org/10.5708/ejmh.18.2023.0011",
+      "publisher": "Semmelweis University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Mental Health"
+      }
+    },
+    {
+      "key": "ho-2022",
+      "title": "Nonattachment mediates the associations between mindfulness, well-being, and psychological distress: A meta-analytic structural equation modeling approach",
+      "authors": [
+        "C. Y. Y. Ho",
+        "B. C. L. Yu",
+        "W. W. S. Mak"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1016/j.cpr.2022.102175",
+      "url": "https://doi.org/10.1016/j.cpr.2022.102175",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "yu-2025",
+      "title": "Does mindfulness facilitate letting be? A longitudinal investigation of nonattachment as a mediator in the association between mindfulness, well-being, and affect at trait and state levels",
+      "authors": [
+        "B. C. L. Yu",
+        "J. C. K. Ng",
+        "F. H. N. Chio",
+        "W. W. S. Mak"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1111/aphw.12634",
+      "url": "https://doi.org/10.1111/aphw.12634",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being"
+      }
+    },
+    {
+      "key": "akyil-2025",
+      "title": "Adaptation of the Non-Attachment Scale (NAS-7) and its associations with hope, social connectedness, and life satisfaction",
+      "authors": [
+        "Y. Akyil",
+        "A. Caglar",
+        "B. Erdinc"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1186/s40359-025-03840-4",
+      "url": "https://doi.org/10.1186/s40359-025-03840-4",
+      "publisher": "BioMed Central",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Psychology"
+      }
+    },
+    {
+      "key": "sujato-sn-56-11",
+      "title": "Dhammacakkappavattana Sutta: Rolling Forth the Wheel of Dhamma (SN 56.11), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn56.11/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "sujato-mn-9",
+      "title": "Sammaditthi Sutta: Right View (MN 9), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/mn9/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "velez-iep-buddha",
+      "title": "Buddha (c. 500s B.C.E.)",
+      "authors": [
+        "Abraham Velez de Cea"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/buddha/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year given is the year it was read."
+      }
+    },
+    {
+      "key": "siderits-sep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Mark Siderits"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2011; substantive revision 2023."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Psychologists Sahdra, Shaver and Brown (2010) built the Nonattachment Scale from Buddhist scholarship. They describe non-attachment as \"release from mental fixations\": not being stuck on ideas, images or things, and not feeling inner pressure to get, keep, avoid or change them.",
+      "scope": "The research construct; the scale was built and first tested by its developers.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Only \"release from mental fixations\" was read in the original; the fuller wording is known as later researchers quote it, so treat it as a paraphrase.",
+        "\"Fixation\" here means a mental grip on how things must be, not obsession in a clinical sense."
+      ],
+      "evidence": [
+        {
+          "source": "sahdra-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introduces a scale for the Buddhist idea of non-attachment, based on Buddhist scholarship.",
+          "source_excerpt": "The Buddhist notion of 'nonattachment' (release from mental fixations)"
+        },
+        {
+          "source": "whitehead-2018",
+          "stance": "supports",
+          "source_locator": "Study 1 (quoting Sahdra et al. 2010, p. 118)",
+          "evidence_summary": "As later researchers quote it, non-attachment is not being fixated on ideas, images or sensory objects, and not feeling inner pressure to acquire, hold, avoid or change.",
+          "source_excerpt": "not feeling an internal pressure to acquire, hold, avoid, or change"
+        },
+        {
+          "source": "elphinstone-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes attachment in this research as mental fixation on how ourselves, others or life need to be.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In later research, non-attachment is a flexible, balanced way of relating to experiences without clinging to them or pushing them down. Holding on to the pleasant and pushing away the unpleasant both count as attachment.",
+      "scope": "How the scale's developers and later research teams define the idea.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A definition set by the scale's developers and adopted by other labs, rather than tested against rivals."
+      ],
+      "evidence": [
+        {
+          "source": "sahdra-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines non-attachment as relating to experiences without clinging to or suppressing them.",
+          "source_excerpt": "a flexible, balanced way of relating to one's experiences without clinging to or suppressing them"
+        },
+        {
+          "source": "sahdra-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Gives the same definition: relating to experiences without clinging to or suppressing them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elphinstone-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes reduced clinging to desirable experiences or avoidance of negative ones, and no need for experience to be any particular way.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tremblay-van-gordon-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes non-attachment as a flexible, balanced way of relating to experiences without needing to cling to or suppress them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The early Buddhist texts teach that suffering arises from craving (for sensual pleasures, for continued existence, for non-existence), and that it ends by \"giving it away, letting it go, releasing it, and not clinging to it\".",
+      "scope": "What the early Buddhist texts teach; a teaching about the path to liberation, not a finding tested on people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Letting go\" in the texts means the complete ending of craving, far beyond everyday letting go."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-sn-56-11",
+          "stance": "supports",
+          "source_locator": "Segment 4.7",
+          "evidence_summary": "States the ending of suffering as the complete fading away of craving.",
+          "source_excerpt": "giving it away, letting it go, releasing it, and not clinging to it"
+        },
+        {
+          "source": "sujato-mn-9",
+          "stance": "supports",
+          "source_locator": "Segments 16.2-16.3, 17.2",
+          "evidence_summary": "Names craving as the origin of suffering, in three kinds.",
+          "source_excerpt": "craving for sensual pleasures, craving for continued existence, and craving for nonexistence"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Names the three kinds of craving and the third noble truth as the ending of craving.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Reads the teaching as attachments, in the form of desire and aversion, forming from identifying things as 'I' and 'mine'.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Researchers suggest that a non-attached person's sense of well-being is \"noncontingent\", not dependent on things going a set way, and that frustration with others often comes less from what others do than from it not matching fixed expectations.",
+      "scope": "A proposal from the research, not a tested mechanism.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The \"noncontingent\" line is from Sahdra et al. (2010) as later researchers quote it.",
+        "The frustration point rests on one interview study known only through another paper's summary."
+      ],
+      "evidence": [
+        {
+          "source": "tremblay-van-gordon-2023",
+          "stance": "supports",
+          "source_locator": "Introduction (quoting Sahdra et al. 2010, p. 118)",
+          "evidence_summary": "As quoted: when people are non-attached, their sense of well-being does not depend on particular circumstances.",
+          "source_excerpt": "their perceived sense of well-being is noncontingent"
+        },
+        {
+          "source": "elphinstone-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Summarises interviews where highly attached people reported frustration when others failed to meet high expectations, and suggests the mismatch with expectation drives the frustration.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Non-attachment is not detachment or not caring. The scale's authors say it is not detachment or dissociation, does not mean avoiding closeness to others, and needs presence. Buddhist scholarship likewise says letting go is not an absence of love and compassion.",
+      "scope": "A boundary drawn by the idea's researchers and by Buddhist scholarship.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A boundary set by definition; the direct test of it is thin."
+      ],
+      "evidence": [
+        {
+          "source": "sahdra-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Says non-attachment is not detachment or dissociation and not a lack of connectedness or avoidance of closeness.",
+          "source_excerpt": "Nonattachment is also not the same as detachment or dissociation from one's own thoughts or feelings"
+        },
+        {
+          "source": "whitehead-2018",
+          "stance": "supports",
+          "source_locator": "Discriminant validity",
+          "evidence_summary": "Says non-attachment is not a detached state and needs presence and self-reflection.",
+          "source_excerpt": "nonattachment does not represent a detached state and requires presence and self-reflectiveness"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Says the Buddha's ideal of letting go is not the absence of all emotion, including love and compassion, but of emotions tied to craving, aversion and delusion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "A meta-analysis of 41 one-time survey data sets (24,704 people) found non-attachment linked to more well-being and less distress, even allowing for mindfulness.",
+      "scope": "Adults answering questionnaires at a single time point; mixed samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "All one-time self-report data: it shows a link, not that one causes the other.",
+        "Effect sizes were not read, so do not say how strong the link is."
+      ],
+      "evidence": [
+        {
+          "source": "ho-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pools 41 cross-sectional data sets and finds non-attachment linked to more well-being and less distress after controlling for mindfulness.",
+          "source_excerpt": "Forty-one independent cross-sectional data sets with 24,704 individuals"
+        },
+        {
+          "source": "sahdra-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a US nationally representative sample, the short scale added to predicting life satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Whether non-attachment causes well-being is unknown. The evidence is almost all one-time self-report. The one longitudinal test (two months, mostly non-meditators) found links only at the same moment, not later.",
+      "scope": "The research on non-attachment and well-being as a whole.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The longitudinal study is one study, read in abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "ho-2022",
+          "stance": "supports",
+          "source_locator": "Discussion / abstract",
+          "evidence_summary": "Notes the findings are cross-sectional and calls for longitudinal and experimental work to establish causal relations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yu-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindfulness did not predict well-being two months later through non-attachment; links held only when measured at the same time.",
+          "source_excerpt": "the beneficial effect could not be sustained over time among people who are largely non-meditators"
+        },
+        {
+          "source": "akyil-2025",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Calls for multi-wave longitudinal and experimental designs to test causal pathways.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}
