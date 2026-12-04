@@ -1,0 +1,646 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "urge-surfing",
+    "name": "Urge surfing",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A short mindfulness practice for a single urge or craving: picture it as a wave that rises, peaks and falls, and \"ride\" it by staying aware of the thoughts and body sensations as it comes and goes, without fighting it and without giving in. Unlike pushing the craving out of mind or turning attention elsewhere, it keeps attention on the urge itself, and unlike relaxation it does not try to make the urge calmer or weaker.",
+    "explanation": "In the moment, a craving for a cigarette, a drink, a snack or the phone can feel like an order that has to be obeyed, or like pressure that will keep building until they give in. Urge surfing asks the person to stop and look at the urge instead: where it sits in the body, what thoughts come with it, and how it changes from moment to moment, while they neither act on it nor wrestle with it. People reach for it when fighting a craving has worn them out and giving in keeps undoing a change they want to make. Zeph could explore what usually sets the urge off, what the person tells themselves when it arrives (\"I really want this\", \"I'm weak\"), what fighting it or giving in has been like, and whether they would like to try watching one urge next time to see what it actually does.",
+    "mechanism": "Relapse prevention, an approach to helping people keep a change in drinking, drug use or smoking, teaches that an urge is a learned reaction to things once linked with using (a place, a smell, a mood), not proof of what someone really wants, and that an urge not acted on rises and then falls rather than building without end. Urge surfing is meant to let people learn this for themselves, and its aim is to change how they respond to an urge, not to make the urge weaker. Why mindfulness strategies help with cravings, when they do, is not settled: their developers credit acceptance and awareness, while a review argues that quick drops in craving may come from simply keeping the mind busy and later drops from not acting on urges, neither unique to mindfulness.",
+    "components": [
+      {
+        "name": "Notice the urge",
+        "description": "Spot the urge as it starts, and where it is felt in the body and in thoughts, instead of acting on autopilot."
+      },
+      {
+        "name": "Picture it as a wave",
+        "description": "Imagine the urge as an ocean wave that rises, crests and falls, with the breath as a surfboard to ride it."
+      },
+      {
+        "name": "Stay with it as it changes",
+        "description": "Keep watching the thoughts and sensations as the urge builds, peaks and fades, as an observer."
+      },
+      {
+        "name": "Neither fight nor give in",
+        "description": "Do not push the urge away and do not act on it; let it be there and keep watching what it does."
+      }
+    ],
+    "indicators": [
+      "says they keep giving in to a craving they are trying to cut down on, like a cigarette, a drink, a snack or scrolling their phone, and want a way through the moment itself",
+      "says an urge feels like it will keep building until they give in (\"I can't stand it unless I have one\")",
+      "takes a strong craving as proof they \"really want it\"",
+      "says once they walk past the shop, the bar or the biscuit tin, they've given in before they even notice the pull",
+      "says fighting the craving or trying not to think about it wears them out and hasn't worked, and asks for another way to handle it",
+      "has cut down or stopped something, and says the cravings that still come feel like they'll win unless they keep fighting them"
+    ],
+    "applicability": [
+      "When someone says they want to cut down on a habit (smoking, drinking, snacking, phone use) and the hard part is the moment a craving hits.",
+      "When someone treats an urge as an order they must obey, or as proof of what they really want, or says it feels like it will never stop unless they give in.",
+      "When someone has tried to fight cravings or push them out of mind and is looking for another way to handle them.",
+      "Offer it as one thing to try for the next urge, not as a cure, and check how it went. Before offering it for alcohol or drugs, check for the warning signs in the limitations below."
+    ],
+    "limitations": [
+      "Safety limit: urge surfing is a coping skill for single cravings, not a treatment for addiction or for withdrawal (the shaking, sweating, anxiety, seeing things or fits that can come when a body used to alcohol or another drug goes without it). Anyone who may be dependent on alcohol or other drugs, or gets withdrawal signs (like shaking or sweating) when they go without, should get medical help before stopping or cutting down, because stopping suddenly can be dangerous. Zeph should point them to a doctor or addiction service when there are signs of dependence or withdrawal, or when use keeps growing despite their efforts, and to urgent help in any crisis or if they mention thoughts of suicide. The programme it comes from was tested only on people who had already finished treatment and been checked by a doctor.",
+      "The evidence for urge surfing on its own is thin. One small study of student smokers found they smoked fewer cigarettes over the next week, though their urges were no weaker; a chocolate study found it did no better than a relaxation exercise; and the one trial in teenagers who drank, compared with a group waiting to get it, did not show a clear effect. Most testing is of bigger programmes that include it, like mindfulness-based relapse prevention (MBRP, an 8-week group course for adults after addiction treatment), and reviews find those programmes' benefits small or uncertain. Those results must not be credited to urge surfing. Few studies even reported harms, so whether it can cause any has not been well tested.",
+      "A common belief is that urge surfing makes cravings weaker or makes them go away. In studies of brief instructions, how strong the urge felt usually did not change; what changed, if anything, was whether people acted on it. Zeph should not promise the craving will fade, and should never say how long an urge lasts.",
+      "A common belief is that accepting a craving always beats fighting it. Not so: in one smoking study, pushing cravings away cut smoking as much over a week, and some smokers felt better able to cope that way; an acceptance approach raised food cravings in people least drawn to food. Pushing thoughts away can also backfire: in one diary study, a week of pushing away thoughts of smoking was followed by more smoking. Neither approach always wins, so Zeph should respect what already works for the person.",
+      "Often confused with look-alikes. Thought suppression pushes the urge out of mind; emotional suppression hides a feeling from other people; distraction turns attention elsewhere; relaxation tries to calm the urge down. Urge surfing watches the urge. Defusion, seeing a craving thought as \"just a thought\", is close, and did better than acceptance strategies in two small chocolate studies. A breathing space is a general three-step pause, not aimed at one urge, and the second arrow is a way of seeing the extra pain we add on top of pain, not a technique for urges.",
+      "Wanting something is not a problem in itself: someone who mentions a craving for a snack or a drink may simply want one. Zeph should offer this only when the person wants to change the habit, and treat a match as a possibility to explore, not a fact about them."
+    ],
+    "aliases": [
+      "surfing the urge",
+      "riding the wave",
+      "riding out a craving",
+      "urge riding",
+      "craving surfing"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "larimer-1999",
+      "title": "Relapse prevention: An overview of Marlatt's cognitive-behavioral model",
+      "authors": [
+        "Mary E. Larimer",
+        "Rebekka S. Palmer",
+        "G. Alan Marlatt"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6760427/",
+      "publisher": "National Institute on Alcohol Abuse and Alcoholism",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Alcohol Research & Health"
+      }
+    },
+    {
+      "key": "hendershot-2011",
+      "title": "Relapse prevention for addictive behaviors",
+      "authors": [
+        "Christian S. Hendershot",
+        "Katie Witkiewitz",
+        "William H. George",
+        "G. Alan Marlatt"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1186/1747-597X-6-17",
+      "url": "https://doi.org/10.1186/1747-597X-6-17",
+      "publisher": "BioMed Central",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Substance Abuse Treatment, Prevention, and Policy",
+        "pmc": "PMC3163190"
+      }
+    },
+    {
+      "key": "witkiewitz-bowen-donovan-2011",
+      "title": "Moderating effects of a craving intervention on the relation between negative mood and heavy drinking following treatment for alcohol dependence",
+      "authors": [
+        "Katie Witkiewitz",
+        "Sarah Bowen",
+        "Dennis M. Donovan"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022282",
+      "url": "https://doi.org/10.1037/a0022282",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "pmc": "PMC3157314"
+      }
+    },
+    {
+      "key": "jenkins-tapper-2014",
+      "title": "Resisting chocolate temptation using a brief mindfulness strategy",
+      "authors": [
+        "Kim T. Jenkins",
+        "Katy Tapper"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/bjhp.12050",
+      "url": "https://doi.org/10.1111/bjhp.12050",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Health Psychology",
+        "accepted_manuscript": "City Research Online"
+      }
+    },
+    {
+      "key": "kamboj-2017",
+      "title": "Ultra-brief mindfulness training reduces alcohol consumption in at-risk drinkers: A randomized double-blind active-controlled experiment",
+      "authors": [
+        "Sunjeev K. Kamboj",
+        "Damla Irez",
+        "Shirley Serfaty",
+        "Emily Thomas",
+        "Ravi K. Das",
+        "Tom P. Freeman"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1093/ijnp/pyx064",
+      "url": "https://doi.org/10.1093/ijnp/pyx064",
+      "publisher": "Oxford University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Neuropsychopharmacology",
+        "pmc": "PMC5737497"
+      }
+    },
+    {
+      "key": "bowen-marlatt-2009",
+      "title": "Surfing the urge: Brief mindfulness-based intervention for college student smokers",
+      "authors": [
+        "Sarah Bowen",
+        "Alan Marlatt"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0017127",
+      "url": "https://doi.org/10.1037/a0017127",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Addictive Behaviors"
+      }
+    },
+    {
+      "key": "witkiewitz-2013",
+      "title": "Mindfulness-based relapse prevention for substance craving",
+      "authors": [
+        "Katie Witkiewitz",
+        "Sarah Bowen",
+        "Haley Douglas",
+        "Sharon H. Hsu"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.addbeh.2012.04.001",
+      "url": "https://doi.org/10.1016/j.addbeh.2012.04.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Addictive Behaviors"
+      }
+    },
+    {
+      "key": "tapper-2018",
+      "title": "Mindfulness and craving: Effects and mechanisms",
+      "authors": [
+        "Katy Tapper"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2017.11.003",
+      "url": "https://doi.org/10.1016/j.cpr.2017.11.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "rogojanski-2011-mindfulness",
+      "title": "Coping with cigarette cravings: Comparison of suppression versus mindfulness-based strategies",
+      "authors": [
+        "Jenny Rogojanski",
+        "Lisa C. Vettese",
+        "Martin M. Antony"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-010-0038-x",
+      "url": "https://doi.org/10.1007/s12671-010-0038-x",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "rogojanski-2011-anxiety",
+      "title": "Role of sensitivity to anxiety symptoms in responsiveness to mindfulness versus suppression strategies for coping with smoking cravings",
+      "authors": [
+        "Jenny Rogojanski",
+        "Lisa C. Vettese",
+        "Martin M. Antony"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.20774",
+      "url": "https://doi.org/10.1002/jclp.20774",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "forman-2007",
+      "title": "A comparison of acceptance- and control-based strategies for coping with food cravings: An analog study",
+      "authors": [
+        "Evan M. Forman",
+        "Kimberly L. Hoffman",
+        "Kathleen B. McGrath",
+        "James D. Herbert",
+        "Lynn L. Brandsma",
+        "Michael R. Lowe"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2007.04.004",
+      "url": "https://doi.org/10.1016/j.brat.2007.04.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "bowen-2014",
+      "title": "Relative efficacy of mindfulness-based relapse prevention, standard relapse prevention, and treatment as usual for substance use disorders: A randomized clinical trial",
+      "authors": [
+        "Sarah Bowen",
+        "Katie Witkiewitz",
+        "Seema L. Clifasefi",
+        "Joel Grow",
+        "Neharika Chawla",
+        "Sharon H. Hsu",
+        "Haley A. Carroll",
+        "Erin Harrop",
+        "Susan E. Collins",
+        "M. Kathleen Lustyk",
+        "Mary E. Larimer"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1001/jamapsychiatry.2013.4546",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2013.4546",
+      "publisher": "American Medical Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JAMA Psychiatry"
+      }
+    },
+    {
+      "key": "nice-cg115",
+      "title": "Alcohol-use disorders: diagnosis, assessment and management of harmful drinking (high-risk drinking) and alcohol dependence (CG115)",
+      "authors": [
+        "National Institute for Health and Care Excellence"
+      ],
+      "publication_year": 2011,
+      "type": "guideline",
+      "doi": null,
+      "url": "https://www.nice.org.uk/guidance/cg115",
+      "publisher": "National Institute for Health and Care Excellence",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": "2011-02-23",
+        "entry_updated": "2014-10-21"
+      }
+    },
+    {
+      "key": "nhs-alcohol-use-disorder",
+      "title": "Alcohol-use disorder",
+      "authors": [
+        "NHS"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.nhs.uk/conditions/alcohol-use-disorder/",
+      "publisher": "NHS",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "NHS (nhs.uk)",
+        "entry_updated": "2026-04-24"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Urge surfing means picturing an urge or craving as a wave that rises, peaks and falls, and riding it: staying aware of the thoughts and body sensations as it comes and goes, without fighting it and without giving in to it.",
+      "scope": "How relapse prevention and mindfulness programmes describe it, for alcohol, drugs, smoking and food cravings; also described by research teams outside its developers' group.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Most descriptions come from its developers' group, and the exact instructions differ a little between studies."
+      ],
+      "evidence": [
+        {
+          "source": "larimer-1999",
+          "stance": "supports",
+          "source_locator": "Specific intervention strategies (urge surfing)",
+          "evidence_summary": "People are taught to picture the urge as a wave, watch it rise and fall as an observer, and ride it rather than struggle against it or give in.",
+          "source_excerpt": "to visualize the urge or craving as a wave, watching it rise and fall as an observer"
+        },
+        {
+          "source": "hendershot-2011",
+          "stance": "supports",
+          "source_locator": "Full text (PMC3163190)",
+          "evidence_summary": "Urges are seen as like an ocean wave that rises, crests and falls; the person attends to thoughts and sensations as the urge peaks and subsides.",
+          "source_excerpt": "analogous to an ocean wave that rises, crests, and diminishes"
+        },
+        {
+          "source": "witkiewitz-bowen-donovan-2011",
+          "stance": "supports",
+          "source_locator": "Full text (PMC3157314)",
+          "evidence_summary": "People are taught to ride urges without fighting or giving in; quotes the instruction of mindfulness-based relapse prevention (MBRP) to picture the urge as a wave and use the breath as a surfboard.",
+          "source_excerpt": "without fighting or giving in to the urge"
+        },
+        {
+          "source": "jenkins-tapper-2014",
+          "stance": "supports",
+          "source_locator": "Introduction (accepted manuscript)",
+          "evidence_summary": "An independent team describes urge surfing as being aware of urges and surfing them rather than sinking or giving in.",
+          "source_excerpt": "described as 'riding the wave' of urges or cravings"
+        },
+        {
+          "source": "kamboj-2017",
+          "stance": "supports",
+          "source_locator": "Introduction (PMC5737497)",
+          "evidence_summary": "An independent team names urge surfing as an example of attending to craving as it arises, grows and fades, without trying to get rid of it.",
+          "source_excerpt": "nonjudgementally attending to the arising of craving, its intensification, and gradual diminution"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Relapse prevention (help to keep a change in drinking or drug use) teaches that an urge is a learned reaction to cues (places, smells, moods) once linked with using, not proof of what someone wants, and that urges not acted on rise and fall rather than build without end.",
+      "scope": "The teaching of relapse prevention for alcohol and drug use, also described by an independent team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is what the model teaches, not a measured result. No study found measures how long urges last, so Zeph should say \"relapse prevention teaches\", never that urges always pass, and never give a time."
+      ],
+      "evidence": [
+        {
+          "source": "larimer-1999",
+          "stance": "supports",
+          "source_locator": "Specific intervention strategies (urge surfing)",
+          "evidence_summary": "Urges are a normal learned response to cues; the person should not take them as a sign of their desire to drink; urges not acted on peak and subside rather than build without end.",
+          "source_excerpt": "rather than building interminably"
+        },
+        {
+          "source": "hendershot-2011",
+          "stance": "supports",
+          "source_locator": "Full text (PMC3163190)",
+          "evidence_summary": "Urges and cravings are labelled as passing events that need not be acted on automatically.",
+          "source_excerpt": "urges/cravings are labeled as transient events that need not be acted upon reflexively"
+        },
+        {
+          "source": "kamboj-2017",
+          "stance": "supports",
+          "source_locator": "Introduction (PMC5737497)",
+          "evidence_summary": "People learn they can watch urges that normally trigger automatic action without reacting to them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "The aim of urge surfing is to change how a person responds to an urge, not to make the urge weaker or make it go away.",
+      "scope": "The stated aim in studies of brief mindfulness instructions and of mindfulness-based relapse prevention.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A stated aim. A few small, short studies fit it, but they do not prove that this is how it works."
+      ],
+      "evidence": [
+        {
+          "source": "bowen-marlatt-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindfulness techniques may not reduce urges to smoke at first but may change the response to them.",
+          "source_excerpt": "may not initially reduce urges to smoke but may change the response to urges"
+        },
+        {
+          "source": "kamboj-2017",
+          "stance": "supports",
+          "source_locator": "Introduction and Methods (PMC5737497)",
+          "evidence_summary": "Mindfulness approaches do not aim to remove or change craving; the instructions did not mention reducing craving.",
+          "source_excerpt": "do not aim to dispel or otherwise alter craving"
+        },
+        {
+          "source": "witkiewitz-2013",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Craving exercises in mindfulness-based relapse prevention ask people to stay with the experience without making it worse, giving in to it, or trying to suppress it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In one small study of 123 undergraduate smokers shown things linked with smoking, brief instructions based on urge surfing did not make urges weaker, but this group smoked fewer cigarettes over the next 7 days than a group given no instructions.",
+      "scope": "Undergraduate smokers interested in changing their smoking but not in a quit programme; one session, 7-day follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; the authors call the results preliminary. Smoking was self-reported, and the comparison group got no instructions at all, so it was not compared with any other way of coping."
+      ],
+      "evidence": [
+        {
+          "source": "bowen-marlatt-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Groups did not differ on urges; the mindfulness group smoked fewer cigarettes over a 7-day follow-up.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In a study of 137 university students trying to eat less chocolate, an urge-surfing handout and a 5-minute practice did no better than a relaxation exercise at cutting how much chocolate they ate over 5 days.",
+      "scope": "University students; chocolate only; 5 days.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One short study of one food. It is the only test found of urge surfing alone against an active comparison, and it found no effect."
+      ],
+      "evidence": [
+        {
+          "source": "jenkins-tapper-2014",
+          "stance": "supports",
+          "source_locator": "Abstract; Methods and Table 2 (accepted manuscript)",
+          "evidence_summary": "The acceptance arm's handout described urge surfing; there were no differences in chocolate eaten between the acceptance and relaxation control groups.",
+          "source_excerpt": "There were no differences in chocolate consumption between the acceptance and control groups"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Few studies test urge surfing on its own; most test it inside bigger programmes. The studies of it alone are small, short (days to weeks), mostly with students, and rely on people's own reports.",
+      "scope": "The studies found on urge surfing and brief mindfulness strategies for craving; not a dedicated review of urge surfing.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Built from the studies found, so a study that was missed could exist."
+      ],
+      "evidence": [
+        {
+          "source": "witkiewitz-bowen-donovan-2011",
+          "stance": "supports",
+          "source_locator": "Discussion (limitations)",
+          "evidence_summary": "The craving module that included urge surfing had several parts, so the authors could not tell which part helped; it was not randomly assigned and all measures were self-report.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kamboj-2017",
+          "stance": "supports",
+          "source_locator": "Introduction (PMC5737497)",
+          "evidence_summary": "The effects of mindfulness strategies on their own remain unclear.",
+          "source_excerpt": "the isolated effects of mindfulness strategies per se remain unclear"
+        },
+        {
+          "source": "tapper-2018",
+          "stance": "supports",
+          "source_locator": "Review of 30 experimental studies",
+          "evidence_summary": "Studies of brief mindfulness strategies for craving are mostly single-session lab or short field studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bowen-marlatt-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The authors call their own results preliminary.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "mechanism",
+      "statement": "Why mindfulness strategies help with cravings is contested. Developers of mindfulness-based relapse prevention (an 8-week group course) credit acceptance and awareness; a review argues quick drops in craving may come from keeping the mind busy, and later drops from not acting on urges.",
+      "scope": "Mindfulness strategies and programmes for craving in general, not urge surfing alone.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The acceptance evidence is self-report with no waitlist group (a group that gets nothing yet) and a short follow-up; the review's account is a reading of mixed lab studies. Zeph should not say it works because of acceptance, or because it distracts."
+      ],
+      "evidence": [
+        {
+          "source": "tapper-2018",
+          "stance": "supports",
+          "source_locator": "Abstract and Conclusions",
+          "evidence_summary": "Immediate drops in craving likely come from working memory load (keeping the mind busy) and need not beat other strategies; medium-term drops may come from extinction (unlearning the link through not acting).",
+          "source_excerpt": "will not necessarily be superior to alternative strategies"
+        },
+        {
+          "source": "witkiewitz-2013",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "A combined measure of acceptance, awareness and not judging oneself accounted for the link between mindfulness-based relapse prevention and lower craving; the authors note self-report, a short follow-up and no untreated group to compare with.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Accepting cravings does not suit everyone. In one smoking study, pushing cravings away cut smoking as much over 7 days, and smokers easily alarmed by signs of anxiety felt more able to cope that way; an acceptance approach raised food cravings in people least drawn to food.",
+      "scope": "Small, short studies: one group of 61 smokers (two papers) followed for 7 days, and 98 undergraduates followed for 48 hours with chocolates.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The smoking study had no group without a strategy, so it does not show that either strategy works. Neither study tested urge surfing by name: one used a mindfulness strategy, the other an acceptance package."
+      ],
+      "evidence": [
+        {
+          "source": "rogojanski-2011-mindfulness",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both the suppression and the mindfulness groups smoked less at 7 days; only mindfulness improved mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rogojanski-2011-anxiety",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In the same sample, smokers more easily alarmed by signs of anxiety felt more able to cope when told to push cravings away.",
+          "source_excerpt": null
+        },
+        {
+          "source": "forman-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acceptance-based strategies helped those most drawn to food but brought greater cravings in those least drawn to food.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Urge surfing is a coping skill, not a treatment for addiction or withdrawal. Its programme was tested only on people who had finished treatment and were medically cleared. Anyone who may be dependent on alcohol, or gets withdrawal signs like shaking, needs medical help before cutting down.",
+      "scope": "Everyone. The trial rules show who the programme was tested on; the medical advice is from NICE and the NHS.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Stopping suddenly when dependent on alcohol can be dangerous. People at serious withdrawal risk or suicide risk were left out of the trials, so this is not a tool for a crisis."
+      ],
+      "evidence": [
+        {
+          "source": "witkiewitz-2013",
+          "stance": "supports",
+          "source_locator": "Methods (participants)",
+          "evidence_summary": "Participants had finished intensive treatment in the previous 2 weeks and been cleared by a doctor; people at serious risk of withdrawal or suicide were left out.",
+          "source_excerpt": "medically cleared"
+        },
+        {
+          "source": "bowen-2014",
+          "stance": "supports",
+          "source_locator": "Abstract; Methods",
+          "evidence_summary": "Participants had completed initial treatment and been cleared by a doctor for further care; people with suicidal thoughts were left out.",
+          "source_excerpt": "successfully completed initial treatment"
+        },
+        {
+          "source": "nice-cg115",
+          "stance": "supports",
+          "source_locator": "Recommendations on assisted withdrawal",
+          "evidence_summary": "NICE advises considering an assessment for medically assisted withdrawal for heavy drinkers, and considering a hospital or residential stay for it when there are risk factors such as past withdrawal fits.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nhs-alcohol-use-disorder",
+          "stance": "supports",
+          "source_locator": "Treatment and withdrawal",
+          "evidence_summary": "Stopping drinking suddenly can be very dangerous for people dependent on alcohol; get medical help before stopping or cutting down if you get withdrawal signs, like shaking or sweating, when you go without.",
+          "source_excerpt": "It can be very dangerous to stop drinking suddenly if you're dependent on alcohol"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}

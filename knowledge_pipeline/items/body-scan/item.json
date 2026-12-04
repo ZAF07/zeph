@@ -1,0 +1,755 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "body-scan",
+    "name": "Body scan",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A mindfulness practice, usually done lying down (though many people sit), in which a person moves their attention slowly through the body, part by part, and notices whatever sensations are there, pleasant, unpleasant or neutral, without judging them or trying to change them. Unlike progressive muscle relaxation it never tenses or relaxes muscles on purpose, and unlike a quick breathing check-in it is a longer, set-aside tour of the whole body, region by region.",
+    "explanation": "From the inside it is like slowly moving a spotlight from the feet up to the head, noticing warmth, pressure, tingling, aches or tightness in each place and letting them be as they are. People may be drawn to it when they feel cut off from their body, notice tension only once it hurts, or feel caught up in fighting a pain. It comes from MBSR (Mindfulness-Based Stress Reduction, an 8-week group mindfulness course). Zeph could explore what the person notices in their body when things get hard, whether they want to feel calmer or simply to notice more, and how they feel about turning their attention inward at all. Zeph offers it only as an invitation: the person chooses whether to try it, for how long, lying or sitting, and can stop at any moment.",
+    "mechanism": "One idea about how it may help comes from Jon Kabat-Zinn, who founded MBSR: calmly watching a body sensation, without the alarmed, judging reaction that usually comes with it, may loosen the link between the two, so a sensation such as pain causes less suffering even when it stays. This is an idea, not a proven cause. It came from an early study of a whole 10-week course with no comparison group, and one small trial fits it: a single 10-minute body scan eased how upsetting pain felt, in the clinic only, while the pain itself stayed as strong. Relaxation often comes along, and the body's response differs in part from other relaxing activities, but relaxing is not the aim.",
+    "components": [
+      {
+        "name": "Settle in",
+        "description": "Lie down or sit, whichever feels better. In MBSR it is usually done lying down, but many people prefer to sit."
+      },
+      {
+        "name": "Move through the body",
+        "description": "Bring attention to one part of the body at a time, step by step, for example from the feet up to the head."
+      },
+      {
+        "name": "Notice what is there",
+        "description": "In each part, notice the sensations as they are: pleasant, unpleasant or neutral."
+      },
+      {
+        "name": "Let it be",
+        "description": "Don't judge the sensations or try to change them. Relaxation may come or it may not; either way the practice is working as meant."
+      }
+    ],
+    "indicators": [
+      "says they live in their head and don't really notice their body until something aches or hurts",
+      "lives with long-lasting pain, says bracing against it or dreading the next flare-up feels as bad as the pain itself, and wants something to do with the sensation, not just a new way to think about it",
+      "says they lie awake with a busy mind and want something slow to do in bed, longer than a few breaths, that doesn't ask them to make themselves relax",
+      "says relaxation exercises leave them feeling they've failed, because they can't make their body relax on command",
+      "mentions a body scan from an app or a mindfulness course and asks whether they are \"doing it right\" because they didn't feel calm"
+    ],
+    "applicability": [
+      "When someone says they feel cut off from their body or only notice tension once it turns into aches, and has 10 to 20 minutes to lie down or sit. Offer it as a way to notice more, not as a stress cure.",
+      "When someone with long-lasting pain describes fighting or dreading it. Offer it as a way to meet the sensation without the fight, and share Kabat-Zinn's idea as an idea; never say it reduces pain. In the one trial, the eased distress showed only in the clinic, not at home, so Zeph promises nothing. Keep it short and optional, and stop or turn attention outward if focusing on the pain makes it feel more alarming. It does not replace the person's own pain care.",
+      "At bedtime, as something calm to try in bed, never as a sleep treatment: evidence that it helps sleep is weak.",
+      "When someone got frustrated that a relaxation exercise didn't relax them, or thinks they did a body scan wrong because they didn't feel calm. Explain that the aim is to notice what is there, and calm may or may not come.",
+      "Always as an invitation with choice: ask first, offer a shorter version, say they can lie or sit and can stop, open their eyes or move at any time, and check afterwards how it felt."
+    ],
+    "limitations": [
+      "When it may not fit, and when to stop: if focusing on the body leaves someone feeling flooded, panicky or on edge, or numb, unreal or far away (what researchers call dissociation), or brings back painful memories, they should stop. Gentle options are to open the eyes, move, or turn attention to sounds outside the body. For meditation in general, lasting bad effects were linked with feeling flooded or on edge, and with feeling numb or far away. These options are sensible readings of the research, not tested rules.",
+      "After trauma or abuse, hold back, or keep it short and clearly optional, and suggest a trained teacher or therapist. Whether the body scan itself is risky after trauma is contested: some researchers suggest changing it or leaving it out for survivors of childhood sexual abuse, while one small trial in veterans with post-traumatic stress (lasting distress after a frightening event) found it was followed by less distress, and a trauma-aware course used it to help people steady themselves. Zeph must not say it is safe for everyone, or that it is harmful.",
+      "The evidence for the practice on its own is thin. The one study pooling its trials found only a small effect on mindfulness, low study quality and no clear health benefit, and against other calm activities it usually does no better. Most studies are small, short and mostly with students or healthy young adults. The stronger results people quote come from whole MBSR or MBCT (Mindfulness-Based Cognitive Therapy) courses and cannot be credited to the body scan.",
+      "Someone who keeps checking their body for signs of illness may find close attention to sensations unsettling. Whether the body scan makes health worry better or worse has not been tested, so offer it gently and drop it if the checking grows.",
+      "Often confused with look-alikes. Progressive muscle relaxation tenses and releases muscles to make the body relax; the body scan only notices. The three-minute breathing space is a quick check-in anchored on the breath, used in the middle of the day. Affect labelling puts feelings into words; the body scan stays with body sensations and doesn't name emotions. Yoga nidra and guided imagery add pictures or intentions; the body scan has none.",
+      "A common belief is that it is a relaxation exercise and you did it wrong if you didn't relax. In fact its aim is to notice whatever is there; calm may come or not.",
+      "A common belief is that research proves the body scan reduces stress and fixes sleep. On its own its effects are small and mixed, the sleep evidence is weakest, and the strong results belong to whole courses.",
+      "A common belief is that it is the Buddha's original technique, passed down unchanged. According to the scholar Anālayo, sweeping attention through the body cannot be traced in the early Buddhist texts; it probably developed much later and became a practice of its own in colonial-era Burma."
+    ],
+    "aliases": [
+      "body scan meditation",
+      "body-scan",
+      "mindful body scan",
+      "body sweep",
+      "sweeping",
+      "body awareness meditation"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "dreeben-2013",
+      "title": "The MBSR body scan in clinical practice",
+      "authors": [
+        "Samuel J. Dreeben",
+        "Michelle H. Mamberg",
+        "Paul Salmon"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-013-0212-z",
+      "url": "https://doi.org/10.1007/s12671-013-0212-z",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "abstract_read_at": "Bridgewater State University repository record (vc.bridgew.edu)"
+      }
+    },
+    {
+      "key": "sauer-zavala-2013",
+      "title": "Comparing mindfulness-based intervention strategies: Differential effects of sitting meditation, body scan, and mindful yoga",
+      "authors": [
+        "Shannon E. Sauer-Zavala",
+        "Erin C. Walsh",
+        "Tory A. Eisenlohr-Moul",
+        "Emily L. B. Lykins"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-012-0139-9",
+      "url": "https://doi.org/10.1007/s12671-012-0139-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "analayo-2020",
+      "title": "Buddhist antecedents to the body scan meditation",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-019-01259-8",
+      "url": "https://doi.org/10.1007/s12671-019-01259-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "published_online": "2019-12-27",
+        "read_as": "author's pre-copyedit PDF"
+      }
+    },
+    {
+      "key": "fischer-2017",
+      "title": "Improvement of interoceptive processes after an 8-week body scan intervention",
+      "authors": [
+        "Dana Fischer",
+        "Matthias Messner",
+        "Olga Pollatos"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.3389/fnhum.2017.00452",
+      "url": "https://doi.org/10.3389/fnhum.2017.00452",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Human Neuroscience"
+      }
+    },
+    {
+      "key": "ussher-2014",
+      "title": "Immediate effects of a brief mindfulness-based body scan on patients with chronic pain",
+      "authors": [
+        "Michael Ussher",
+        "Amy Spatz",
+        "Claire Copland",
+        "Andrew Nicolaou",
+        "Abbey Cargill",
+        "Nina Amini-Tabrizi",
+        "Lance M. McCracken"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1007/s10865-012-9466-5",
+      "url": "https://doi.org/10.1007/s10865-012-9466-5",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavioral Medicine",
+        "issue": "37(1), 2014",
+        "published_online": "2012-11-06"
+      }
+    },
+    {
+      "key": "schwerdtfeger-2025",
+      "title": "Two weeks to tune in: Evaluating the effects of a short-term body scan on interoception",
+      "authors": [
+        "Andreas R. Schwerdtfeger",
+        "Bernhard Weber",
+        "Christian Rominger"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1111/aphw.70073",
+      "url": "https://doi.org/10.1111/aphw.70073",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being"
+      }
+    },
+    {
+      "key": "ditto-2006",
+      "title": "Short-term autonomic and cardiovascular effects of mindfulness body scan meditation",
+      "authors": [
+        "Blaine Ditto",
+        "Marie Eclache",
+        "Natalie Goldman"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1207/s15324796abm3203_9",
+      "url": "https://doi.org/10.1207/s15324796abm3203_9",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "kabat-zinn-1982",
+      "title": "An outpatient program in behavioral medicine for chronic pain patients based on the practice of mindfulness meditation: Theoretical considerations and preliminary results",
+      "authors": [
+        "Jon Kabat-Zinn"
+      ],
+      "publication_year": 1982,
+      "type": "journal_article",
+      "doi": "10.1016/0163-8343(82)90026-3",
+      "url": "https://doi.org/10.1016/0163-8343(82)90026-3",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "General Hospital Psychiatry"
+      }
+    },
+    {
+      "key": "gan-2022",
+      "title": "The effects of body scan meditation: A systematic review and meta-analysis",
+      "authors": [
+        "Ruochen Gan",
+        "Liuyi Zhang",
+        "Shulin Chen"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1111/aphw.12366",
+      "url": "https://doi.org/10.1111/aphw.12366",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being"
+      }
+    },
+    {
+      "key": "johles-2023",
+      "title": "Is a brief body scan helpful for adolescent athletes' sleep problems and anxiety symptoms?",
+      "authors": [
+        "Lis Johles",
+        "Annika Norell",
+        "Carolina Lundqvist",
+        "Markus Jansson-Fröjmark",
+        "Kirsten Mehlig"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-023-02149-w",
+      "url": "https://doi.org/10.1007/s12671-023-02149-w",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "aras-2023",
+      "title": "A brief body scan mindfulness practice has no positive effect on the recovery of heart rate variability and cognitive tasks in female professional basketball players",
+      "authors": [
+        "Dicle Aras",
+        "Aysberg Samil Onlu",
+        "Tugay Durmus",
+        "Caner Cengiz",
+        "Damla Guler",
+        "Yagmur Guler",
+        "Alkan Ugurlu",
+        "Monira I. Aldhahi",
+        "Mehmet Gülü"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2023.1196066",
+      "url": "https://doi.org/10.3389/fpsyg.2023.1196066",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "canby-2025",
+      "title": "Childhood trauma and subclinical PTSD symptoms predict adverse effects and worse outcomes across two mindfulness-based programs for active depression",
+      "authors": [
+        "Nicholas K. Canby",
+        "Elizabeth A. Cosby",
+        "Roman Palitsky",
+        "Deanna M. Kaplan",
+        "Josie Lee",
+        "Golnoosh Mahdavi",
+        "Adrian A. Lopez",
+        "Roberta E. Goldman",
+        "Kristina Eichel",
+        "Jared R. Lindahl",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0318499",
+      "url": "https://doi.org/10.1371/journal.pone.0318499",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE",
+        "pmc": "PMC11781677",
+        "conflict_of_interest": "Britton and Lindahl are paid for meditation-safety trainings (declared)"
+      }
+    },
+    {
+      "key": "colgan-2016",
+      "title": "The body scan and mindful breathing among veterans with PTSD: Type of intervention moderates the relationship between changes in mindfulness and post-treatment depression",
+      "authors": [
+        "Dana Dharmakaya Colgan",
+        "Michael Christopher",
+        "Paul Michael",
+        "Helané Wahbeh"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-015-0453-0",
+      "url": "https://doi.org/10.1007/s12671-015-0453-0",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "kelly-garland-2016",
+      "title": "Trauma-informed mindfulness-based stress reduction for female survivors of interpersonal violence: Results from a stage I RCT",
+      "authors": [
+        "Amber Kelly",
+        "Eric L. Garland"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.22273",
+      "url": "https://doi.org/10.1002/jclp.22273",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology",
+        "pmc": "PMC4806391"
+      }
+    },
+    {
+      "key": "cebolla-2017",
+      "title": "Unwanted effects: Is there a negative side of meditation? A multicentre survey",
+      "authors": [
+        "Ausiàs Cebolla",
+        "Marcelo Demarzo",
+        "Patricia Martins",
+        "Joaquim Soler",
+        "Javier Garcia-Campayo"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0183137",
+      "url": "https://doi.org/10.1371/journal.pone.0183137",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "britton-2021",
+      "title": "Defining and measuring meditation-related adverse effects in mindfulness-based programs",
+      "authors": [
+        "Willoughby B. Britton",
+        "Jared R. Lindahl",
+        "David J. Cooper",
+        "Nicholas K. Canby",
+        "Roman Palitsky"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/2167702621996340",
+      "url": "https://doi.org/10.1177/2167702621996340",
+      "publisher": "SAGE",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science",
+        "pmc": "PMC8845498"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "The body scan is a mindfulness practice in which a person moves attention step by step through the body and notices the sensations in each part as they are, pleasant, unpleasant or neutral, without judging them or trying to change them.",
+      "scope": "How MBSR teachers and researchers from four separate groups describe the standard practice.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The descriptions come from teachers and researchers who use the practice, and the wording varies a little."
+      ],
+      "evidence": [
+        {
+          "source": "dreeben-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the body scan as a body-focused attention practice that encourages awareness and acceptance of inner states, whether positive, negative or neutral, rather than change.",
+          "source_excerpt": "a somatically oriented, attention-focusing practice"
+        },
+        {
+          "source": "sauer-zavala-2013",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "In the body scan, people move attention through the parts of the body one after another without judging.",
+          "source_excerpt": "participants sequentially and non-judgmentally focus their attention on parts of the body"
+        },
+        {
+          "source": "analayo-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes the body scan as systematically sweeping through the body while staying aware without reacting.",
+          "source_excerpt": "Throughout, the emphasis is on being aware without reactivity"
+        },
+        {
+          "source": "fischer-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the body scan as a method from MBSR that increases attention to body sensations.",
+          "source_excerpt": "a method stemming from mindfulness-based stress reduction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "In MBSR it is usually done lying down, though many people choose to sit. Studies have tested single 10-minute sessions and daily recorded body scans for 2 to 8 weeks, 20 minutes a day in one study.",
+      "scope": "Formats used in MBSR and in research studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are formats used in studies, not tested amounts; no study shows a best length."
+      ],
+      "evidence": [
+        {
+          "source": "analayo-2020",
+          "stance": "supports",
+          "source_locator": "Body scan in MBSR section",
+          "evidence_summary": "The body scan is usually practised lying down; citing Ussher et al., a large majority of participants chose to sit.",
+          "source_excerpt": "the body scan is usually practiced in the prone posture"
+        },
+        {
+          "source": "ussher-2014",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Used a 10-minute audio-recorded body scan.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fischer-2017",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A 20-minute recorded body scan each day for 8 weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schwerdtfeger-2025",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A daily recorded body scan for 2 weeks.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "definition",
+      "statement": "The body scan is not a relaxation technique like progressive muscle relaxation (tensing and releasing muscles): its aim is to notice what is there, not to make the body relax. Relaxation often comes along, and the body's response differs in part from other relaxing activities.",
+      "scope": "The aim is a teaching stance from MBSR writers; the body-response comparison comes from two small lab studies with 32 and 30 healthy young adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The body-response difference is from one paper's two small studies, which found both similarities and differences. Zeph should say no more than \"a somewhat different body response\"."
+      ],
+      "evidence": [
+        {
+          "source": "dreeben-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sets the body scan apart from many body-focused clinical techniques because it stresses present-moment awareness rather than change.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2020",
+          "stance": "supports",
+          "source_locator": "Body scan in MBSR section",
+          "evidence_summary": "Lying down brings relaxation, but the body scan is not merely about relaxation, and body changes during it differ from mere relaxation.",
+          "source_excerpt": "This does not mean, however, that the body scan is merely about relaxation."
+        },
+        {
+          "source": "ditto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1 and 2",
+          "evidence_summary": "Compared with progressive muscle relaxation, a wait-list or a recorded novel, a heart-rhythm measure rose more during the body scan than during other relaxing activities, with both similarities and differences.",
+          "source_excerpt": "both similarities and differences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "One idea, from MBSR's founder Jon Kabat-Zinn, is that calm, detached watching of body sensations \"uncouples\" raw pain from the alarmed, judging reaction to it, which may ease suffering even when the pain stays. In one small trial a body scan eased pain-related distress but not pain severity.",
+      "scope": "People with long-lasting pain: an early study of 51 people in a whole 10-week course, and one trial of 55 adults.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Kabat-Zinn's idea came from an early study of a whole 10-week course with no comparison group, not of the body scan alone, and he founded MBSR. Zeph says \"one idea is\", never \"it works by\".",
+        "In the trial the effect showed only in the clinic, not when the body scan was repeated at home. Zeph never says the body scan reduces pain."
+      ],
+      "evidence": [
+        {
+          "source": "kabat-zinn-1982",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that detached observation of body sensations appears to separate the sensory side of pain from the alarm reaction to it; the author notes the study was uncontrolled.",
+          "source_excerpt": "This appears to cause an 'uncoupling' of the sensory dimension of the pain experience from the affective/evaluative alarm reaction"
+        },
+        {
+          "source": "ussher-2014",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "After a 10-minute body scan, pain-related distress fell compared with a reading, in the clinic; pain severity did not change.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "The one meta-analysis (a study that pools the results of many studies) of the body scan on its own, covering 14 randomised trials, found only a small effect on mindfulness compared with no practice, low study quality, and no clear improvement in health.",
+      "scope": "Randomised trials (people assigned to groups by chance) of the body scan alone, with no limit on who took part.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A single pooled study of small, low-quality trials whose results varied a lot; nothing newer pools the body scan alone.",
+        "The authors concluded that a body scan alone is not effective enough to improve health. Zeph should treat any benefit of the practice on its own as modest and uncertain."
+      ],
+      "evidence": [
+        {
+          "source": "gan-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "14 randomised trials; small effect on mindfulness against no-practice comparison groups (g = 0.27), low study quality, results that varied a lot, no clear benefit on health outcomes.",
+          "source_excerpt": "A sole body scan meditation is not effective enough to improve health-related outcomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Compared with other calm activities, such as relaxation training, guided imagery, an audiobook or a nature documentary, the body scan usually shows no extra benefit.",
+      "scope": "Single small studies, each on a different outcome: adolescent athletes, young adults, and nine professional female basketball players.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Each comparison is one small study; the basketball study had only nine people and one session."
+      ],
+      "evidence": [
+        {
+          "source": "johles-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 206 adolescent athletes, body scan and relaxation did not differ for anxiety or sleep problems.",
+          "source_excerpt": "did not differ by intervention type or duration"
+        },
+        {
+          "source": "schwerdtfeger-2025",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Body scan and guided imagery groups both improved on sensing body signals, with no difference between them.",
+          "source_excerpt": "guided imagery and similar approaches may yield comparable effects"
+        },
+        {
+          "source": "fischer-2017",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Heartbeat-sensing accuracy rose in both the body scan and the audiobook group.",
+          "source_excerpt": "irrespective of the condition"
+        },
+        {
+          "source": "aras-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One 10-minute body scan gave no extra benefit over a nature documentary for recovery after exercise, a thinking task or effort ratings.",
+          "source_excerpt": "no additional benefits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Most evidence people quote for mindfulness comes from whole 8-week courses (MBSR, or MBCT, Mindfulness-Based Cognitive Therapy) in which the body scan is one part. Those results cannot be credited to the body scan alone, which is much less studied.",
+      "scope": "A framing point made by several research teams studying the body scan.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A framing statement, not a single test. Zeph should not quote course results for the single practice."
+      ],
+      "evidence": [
+        {
+          "source": "gan-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "MBSR has been shown to work across many groups, but the impact of a single practice on its own remains unclear.",
+          "source_excerpt": "the impact of a sole mindfulness-based intervention (MBI) remains unclear"
+        },
+        {
+          "source": "ussher-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "MBSR is usually an intensive 8-week course; the effects of very brief practices are unknown.",
+          "source_excerpt": "The effects of very brief mindfulness interventions are unknown"
+        },
+        {
+          "source": "sauer-zavala-2013",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Very few studies have looked at the separate effects of the different parts of these programmes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dreeben-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The body scan is central to MBSR but has had little study on its own.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Whether the body scan itself is risky after trauma is contested. Some suggest changing it or leaving it out for survivors of childhood sexual abuse; one trial in veterans with post-traumatic stress (lasting distress after a frightening event) found it was followed by less of it and less low mood.",
+      "scope": "Expert suggestions on one side; on the other, small studies in 102 veterans with post-traumatic stress (lasting distress after a frightening event), 45 women survivors of violence, and a survey of meditators.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Neither side directly tests whether the body scan harms trauma survivors. The caution is a reported suggestion, not a finding; the reassuring data come from small, screened or self-selected groups.",
+        "A trauma-informed MBSR course used the body scan to help people steady themselves, and a meditator survey linked body-awareness practice with fewer unwanted effects. Zeph must not say the body scan is safe for everyone, nor that focusing on the body causes flashbacks."
+      ],
+      "evidence": [
+        {
+          "source": "canby-2025",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Reports that some researchers suggest leaving out or changing the body scan, especially for survivors of childhood sexual abuse.",
+          "source_excerpt": "some researchers have suggested exclusion or modification of the body scan meditation especially for survivors of childhood sexual abuse"
+        },
+        {
+          "source": "colgan-2016",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "102 veterans with post-traumatic stress were assigned by chance to body scan, mindful breathing, slow breathing or sitting quietly; post-traumatic stress and low mood fell in the two mindfulness groups, not in the others.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kelly-garland-2016",
+          "stance": "qualifies",
+          "source_locator": "Method (full text)",
+          "evidence_summary": "In trauma-informed MBSR, participants learned to spot dissociation or high arousal and to use mindful breathing or the body scan to steady themselves.",
+          "source_excerpt": "to use techniques like mindful breathing or the body scan to modulate fight/flight/freeze responses"
+        },
+        {
+          "source": "cebolla-2017",
+          "stance": "qualifies",
+          "source_locator": "Results",
+          "evidence_summary": "In a self-selected survey, body-awareness practice was linked with unwanted effects less than focused-attention practice.",
+          "source_excerpt": "The practice of body awareness was associated with UEs to a lesser extent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Signs to stop: for meditation in general, lasting bad effects were linked with feeling flooded, panicky or on edge, and with dissociation (feeling numb, unreal or far away). Suggested trauma-aware changes: shorter practices, a clear choice to take part, and learning to spot dissociation.",
+      "scope": "Meditation in general, not the body scan specifically: one trial of an 8-week mindfulness course, expert reviews, and one pilot course for women survivors of violence.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The warning signs come from one trial, and the changes are expert suggestions and one small pilot, not compared head to head with the usual practice.",
+        "Stopping, opening the eyes, moving or turning attention outward are sensible readings of this research, not tested rules. Where trauma is mentioned, Zeph suggests a trained teacher or therapist."
+      ],
+      "evidence": [
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 96 people taking an 8-week MBCT course, lasting bad effects occurred in 6 to 14% and were linked with signs of feeling flooded or on edge, and of dissociation.",
+          "source_excerpt": "were associated with signs of dysregulated arousal (hyperarousal and dissociation)"
+        },
+        {
+          "source": "canby-2025",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Lists suggested trauma-sensitive changes: shorter practice, smaller groups, one-to-one talks with the teacher about triggers, and wording that stresses the choice to take part.",
+          "source_excerpt": "shorter durations of meditation practice, smaller group sizes, and one-on-one conversations with the mindfulness teacher about triggers"
+        },
+        {
+          "source": "kelly-garland-2016",
+          "stance": "supports",
+          "source_locator": "Method; Results",
+          "evidence_summary": "Pilot trial of trauma-informed MBSR in 45 women survivors of interpersonal violence; participants were taught to recognise dissociation and too much arousal.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Recommendations",
+          "evidence_summary": "Recommends checking mental health and trauma history and support before mindfulness programmes.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}

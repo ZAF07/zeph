@@ -1,0 +1,575 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "beginners-mind",
+    "name": "Beginner's mind",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Beginner's mind (in Japanese, shoshin) is an attitude from Zen and mindfulness teaching: looking at a familiar person, problem or place as if for the first time, instead of only through what you expect from past experience. It sets aside the feeling of already knowing how something is, never the person's knowledge, skill or view; you keep what you know and look again.",
+    "explanation": "With people and situations we know well, we often stop seeing them and see only our idea of them: \"I know how this conversation will go\", \"he's always like that\", \"this job is the same every day\". Shunryu Suzuki, a Zen teacher, taught that \"in the beginner's mind there are many possibilities, but in the expert's there are few\", and in MBSR (Mindfulness-Based Stress Reduction, an 8-week mindfulness course) Jon Kabat-Zinn suggests trying it with a partner, a child or a co-worker: are you seeing this person freshly, or only your own thoughts about them? It is offered as an extra way of looking, not as a correction of what the person thinks. Zeph could explore what the person already expects to happen, what they might notice if they did not assume it, and whether there is anything about this familiar person or problem they have not looked at in a while.",
+    "mechanism": "How it works is a proposal, not a tested finding. Bishop and colleagues, the psychologists who wrote a widely used working definition of mindfulness, proposed that when attention is not busy piling thought on thought, more of it is left for what is actually here, so people may notice things they did not expect because they bring fewer fixed beliefs about what should be there. Related research on problem solving suggests why fresh looking can matter: in the Einstellung effect (also called the \"set\" effect, where a habit of mind gets set), a familiar first idea blocks a better one, even in experts. No study has tested beginner's mind itself.",
+    "components": [
+      {
+        "name": "As if for the first time",
+        "description": "Meeting something familiar, a person, a problem, a place, as though seeing it new."
+      },
+      {
+        "name": "Setting the filter aside",
+        "description": "Noticing the expectations and beliefs from past experience that colour what you see, and looking past them for a moment, without throwing them away."
+      },
+      {
+        "name": "Curiosity",
+        "description": "Wanting to find out what is actually here, rather than confirming what you already think."
+      }
+    ],
+    "indicators": [
+      "says \"I already know how this will go\" about another talk with a partner, parent or boss, and wishes it could go differently",
+      "keeps trying the same fix with a teenager or a work problem that isn't working now, and says they see it exactly the way they always have",
+      "describes someone close in fixed terms (\"she always…\", \"he's just like that\") and says things between them feel stuck",
+      "says a job, route or place they know well has gone \"same old\" and they have stopped really noticing it, whether it is pleasant or not",
+      "says they are stuck on a familiar problem and asks \"what am I missing?\" or says they want to look at it with fresh eyes"
+    ],
+    "applicability": [
+      "When someone is stuck in a fixed view of a familiar person or situation and says they want to see it differently.",
+      "When someone keeps repeating an approach that used to work and is no longer working.",
+      "When someone says something familiar (a relationship, a job, a home) has become flat or automatic, and they want to look at it again rather than only enjoy it more.",
+      "When someone mentions \"beginner's mind\", \"shoshin\" or \"fresh eyes\", so Zeph can explain what it does and does not mean.",
+      "Only as an invitation the person can take or leave, never as a reply to something they know or have lived."
+    ],
+    "limitations": [
+      "It targets the feeling of already knowing, never the person's knowledge, expertise or view. Zeph never uses it to dismiss what someone says, what they have lived, or what a doctor or other expert they trust has told them, least of all about safety, health or money. In MBSR it sits beside trusting your own experience and authority.",
+      "Not \"forget what you know and start from a blank slate\" (a common myth from popular \"shoshin\" writing). You keep what you know and look again without assuming it already tells you everything. Related research on chess suggests expertise itself makes people less prone to getting stuck on a familiar idea, not more.",
+      "Not proven to make people more creative or flexible (a common myth from popular articles). No study tests beginner's mind itself; the nearest evidence is one small study of mindfulness training on a puzzle. Zeph says \"related research suggests…\", never that beginner's mind works.",
+      "Not only for beginners, a stage you grow out of (a myth from the literal name). Suzuki called keeping it \"the goal of practice\". Dōgen, a 13th-century Japanese Zen teacher of the Sōtō school, taught, in one English translation, that practice is the same \"without choosing between beginner and experienced practicer\".",
+      "Not savouring or gratitude practice. Savouring is about enjoying and stretching out good moments, and gratitude about appreciating good things and the people behind them; beginner's mind only asks you to look without assuming, whether what you see is pleasant or not.",
+      "Not Ellen Langer's \"mindfulness\", a separate line of psychology research that ran alongside meditation-based mindfulness for over 30 years, with different goals, measures and methods. Reviewers call the two \"creative\" and \"meditative\" mindfulness; beginner's mind belongs to the meditative one.",
+      "Not the personality trait openness to experience, nor trait curiosity or intellectual humility (seeing that your beliefs might be wrong). Those are steady tendencies measured by questionnaires; beginner's mind is an attitude you take on purpose, in this moment. Someone low in openness can still try it.",
+      "In Zen it belongs to a whole way of life and lifelong practice, including ethics, not a quick trick for fresh thinking. Modern mindfulness borrows Buddhist terms and can thin them out; here Zeph borrows one small piece of it.",
+      "A match is a possibility to explore, never a fact about the person. Someone who says \"I know how this will go\" may be right, because they know that person well, and a fixed view can be a fair reading of a real pattern, such as ongoing harm."
+    ],
+    "aliases": [
+      "shoshin",
+      "beginners mind",
+      "beginner mind",
+      "fresh eyes",
+      "seeing things as if for the first time"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "suzuki-zmbm-prologue",
+      "title": "Zen Mind, Beginner's Mind: Prologue",
+      "authors": [
+        "Shunryu Suzuki"
+      ],
+      "publication_year": 1970,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://www.cuke.com/bibliography/ZMBM/prologue.html",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Zen Mind, Beginner's Mind",
+        "website": "cuke.com (Shunryu Suzuki archive)",
+        "read_at": "Web text of the Prologue on cuke.com; edition and page numbers not shown"
+      }
+    },
+    {
+      "key": "kabat-zinn-1990",
+      "title": "Full Catastrophe Living",
+      "authors": [
+        "Jon Kabat-Zinn"
+      ],
+      "publication_year": 1990,
+      "type": "book",
+      "doi": null,
+      "url": "https://openlibrary.org/books/OL2205801M",
+      "publisher": "Delacorte Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "chapter": "The Foundations of Mindfulness Practice: Attitudes and Commitment",
+        "read_at": "Chapter as reproduced in an MBSR standards-of-practice appendix; edition and page numbers not shown there"
+      }
+    },
+    {
+      "key": "bishop-2004",
+      "title": "Mindfulness: A proposed operational definition",
+      "authors": [
+        "Scott R. Bishop",
+        "Mark Lau",
+        "Shauna Shapiro",
+        "Linda Carlson",
+        "Nicole D. Anderson",
+        "James Carmody",
+        "Zindel V. Segal",
+        "Susan Abbey",
+        "Michael Speca",
+        "Drew Velting",
+        "Gerald Devins"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1093/clipsy.bph077",
+      "url": "https://doi.org/10.1093/clipsy.bph077",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology: Science and Practice",
+        "volume": "11",
+        "issue": "3",
+        "pages": "230-241"
+      }
+    },
+    {
+      "key": "ishii-2022",
+      "title": "Suzuki Shunryū's Zen thought and traditional Sōtō scholarship: The roots of Sōtō Zen in North America",
+      "authors": [
+        "Seijun Ishii"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.4259/ibk.71.1_227",
+      "url": "https://doi.org/10.4259/ibk.71.1_227",
+      "publisher": "Japanese Association of Indian and Buddhist Studies",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Indian and Buddhist Studies (Indogaku Bukkyogaku Kenkyu)",
+        "volume": "71",
+        "issue": "1",
+        "read_at": "Abstract only (J-STAGE)"
+      }
+    },
+    {
+      "key": "bilalic-2008-cognition",
+      "title": "Why good thoughts block better ones: The mechanism of the pernicious Einstellung (set) effect",
+      "authors": [
+        "Merim Bilalić",
+        "Peter McLeod",
+        "Fernand Gobet"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.cognition.2008.05.005",
+      "url": "https://doi.org/10.1016/j.cognition.2008.05.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition",
+        "volume": "108",
+        "issue": "3",
+        "pages": "652-661"
+      }
+    },
+    {
+      "key": "bilalic-2008-cogpsych",
+      "title": "Inflexibility of experts—Reality or myth? Quantifying the Einstellung effect in chess masters",
+      "authors": [
+        "Merim Bilalić",
+        "Peter McLeod",
+        "Fernand Gobet"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.cogpsych.2007.02.001",
+      "url": "https://doi.org/10.1016/j.cogpsych.2007.02.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Psychology",
+        "volume": "56",
+        "issue": "2",
+        "pages": "73-102"
+      }
+    },
+    {
+      "key": "dane-2010",
+      "title": "Reconsidering the trade-off between expertise and flexibility: A cognitive entrenchment perspective",
+      "authors": [
+        "Erik Dane"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.5465/amr.35.4.zok579",
+      "url": "https://doi.org/10.5465/amr.35.4.zok579",
+      "publisher": "Academy of Management",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Academy of Management Review",
+        "volume": "35",
+        "issue": "4",
+        "pages": "579-603"
+      }
+    },
+    {
+      "key": "greenberg-2012",
+      "title": "\"Mind the trap\": Mindfulness practice reduces cognitive rigidity",
+      "authors": [
+        "Jonathan Greenberg",
+        "Keren Reiner",
+        "Nachshon Meiran"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0036206",
+      "url": "https://doi.org/10.1371/journal.pone.0036206",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE",
+        "volume": "7",
+        "issue": "5",
+        "article": "e36206"
+      }
+    },
+    {
+      "key": "lau-2006",
+      "title": "The Toronto Mindfulness Scale: Development and validation",
+      "authors": [
+        "Mark A. Lau",
+        "Scott R. Bishop",
+        "Zindel V. Segal",
+        "Tom Buis",
+        "Nicole D. Anderson",
+        "Linda Carlson",
+        "Shauna Shapiro",
+        "James Carmody",
+        "Susan Abbey",
+        "Gerald Devins"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.20326",
+      "url": "https://doi.org/10.1002/jclp.20326",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology",
+        "volume": "62",
+        "issue": "12",
+        "pages": "1445-1467"
+      }
+    },
+    {
+      "key": "siegling-petrides-2016",
+      "title": "Zeroing in on mindfulness facets: Similarities, validity, and dimensionality across three independent measures",
+      "authors": [
+        "Alex B. Siegling",
+        "K. V. Petrides"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0153073",
+      "url": "https://doi.org/10.1371/journal.pone.0153073",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "volume": "11",
+        "issue": "4",
+        "article": "e0153073"
+      }
+    },
+    {
+      "key": "kashdan-2009",
+      "title": "The Curiosity and Exploration Inventory-II: Development, factor structure, and psychometrics",
+      "authors": [
+        "Todd B. Kashdan",
+        "Matthew W. Gallagher",
+        "Paul J. Silvia",
+        "Beate P. Winterstein",
+        "William E. Breen",
+        "Daniel Terhar",
+        "Michael F. Steger"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2009.04.011",
+      "url": "https://doi.org/10.1016/j.jrp.2009.04.011",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality",
+        "volume": "43",
+        "issue": "6",
+        "pages": "987-998"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "In MBSR (an 8-week mindfulness course), Kabat-Zinn lists beginner's mind as one of seven attitudes of mindfulness: \"a mind that is willing to see everything as if for the first time\", free of expectations from past experience, tried with familiar people and problems.",
+      "scope": "The MBSR teaching of the course's founder, in his book for the public.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Read in a reproduced copy of the chapter; edition and page not shown.",
+        "Kabat-Zinn says the attitudes support each other, but beginner's mind is separate from acceptance and non-judging."
+      ],
+      "evidence": [
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 3, Beginner's Mind",
+          "evidence_summary": "Names beginner's mind as an attitude of mindfulness and suggests trying it with a spouse, children or co-workers: seeing them freshly or only your thoughts about them.",
+          "source_excerpt": "a mind that is willing to see everything as if for the first time"
+        },
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "p. 233",
+          "evidence_summary": "Independently uses \"as if for the first time\" for beginner's mind within mindfulness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "A widely cited working definition of mindfulness (Bishop and colleagues, 2004) names beginner's mind: observing things \"as if for the first time\", rather than \"through the filter of our beliefs, assumptions, expectations, and desires\", with curiosity, openness and acceptance.",
+      "scope": "A definition agreed by one group of psychologists, used widely in mindfulness research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A proposed definition, not a measured finding."
+      ],
+      "evidence": [
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "pp. 232-233",
+          "evidence_summary": "Sets out a two-part model of mindfulness whose second part is an orientation of curiosity, openness and acceptance, and names the quality of observing as if for the first time beginner's mind.",
+          "source_excerpt": "direct observation of various objects as if for the first time, a quality that is often referred to as 'beginner's mind'"
+        },
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 3",
+          "evidence_summary": "The MBSR source the definition draws on uses the same wording.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Shunryu Suzuki, a Zen teacher, taught that beginner's mind is an open, \"empty\" mind, \"ready for anything\": \"In the beginner's mind there are many possibilities, but in the expert's there are few.\" For him keeping it is \"the goal of practice\", not a first stage.",
+      "scope": "Suzuki's own teaching, from a book of his edited talks; psychology's definition confirms the core meaning, not his wording.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A teacher's view, said as \"Suzuki taught…\", not a tested fact.",
+        "Wording differs slightly between editions."
+      ],
+      "evidence": [
+        {
+          "source": "suzuki-zmbm-prologue",
+          "stance": "supports",
+          "source_locator": "Prologue (web text, no page numbers)",
+          "evidence_summary": "Suzuki describes the empty, open beginner's mind and calls keeping it the goal of practice.",
+          "source_excerpt": "In the beginner's mind there are many possibilities"
+        },
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "p. 233",
+          "evidence_summary": "Confirms the core meaning, observing as if for the first time, independently of Suzuki.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ishii-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Places Zen Mind, Beginner's Mind as the first collection of Suzuki's talks and his teaching in traditional Sōtō Zen scholarship; does not discuss beginner's mind itself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "Bishop and colleagues proposed, without testing it, that when attention is not busy piling thought on thought, more is free for what is here, so practice might help people notice things in unexpected places, since they bring fewer fixed beliefs about what should be there.",
+      "scope": "A prediction in a paper defining mindfulness; no test of it was found.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Said as \"researchers proposed\", never \"studies show\"."
+      ],
+      "evidence": [
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "p. 233",
+          "evidence_summary": "Says the beginner's-mind quality could be measured on tasks needing people to spot things in unexpected settings, and predicts practice should help.",
+          "source_excerpt": "The prediction is that mindfulness practice should facilitate the identification of objects in unexpected contexts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Related research suggests a familiar first idea can block a better one (the Einstellung, or \"set\", effect), in experts too. Chess experts who had found one solution said they were looking for a better one, but their eyes kept going back to the one they had.",
+      "scope": "Lab studies of chess problems from one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Research on problem solving, not on beginner's mind.",
+        "Both papers come from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "bilalic-2008-cognition",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Eye tracking showed experts kept looking at features tied to the solution they already had, while saying they were looking for a better one.",
+          "source_excerpt": "Having found one solution, expert chess players reported that they were looking for a better one"
+        },
+        {
+          "source": "bilalic-2008-cogpsych",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A familiar solution produced the Einstellung effect even in experts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Related research suggests expertise is not simply rigidity. A familiar but worse solution pulled chess experts down to the level of much weaker players, yet \"the more expert they were, the less prone they were\". A theory paper argues expertise need not mean inflexibility.",
+      "scope": "Chess experiments from one lab, plus one theory paper with no data.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The theory paper is an argument, not evidence that anything works."
+      ],
+      "evidence": [
+        {
+          "source": "bilalic-2008-cogpsych",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The familiar solution reduced experts to about the level of players three standard deviations (a measure of spread) lower in skill, but more expertise meant less of the effect.",
+          "source_excerpt": "the more expert they were, the less prone they were to the effect"
+        },
+        {
+          "source": "dane-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues that the inflexibility linked to expertise depends on setting and attention and can be avoided.",
+          "source_excerpt": "the inflexibility-related limitations of expertise can be circumvented"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "One small Israeli paper found mindfulness practice linked to less rigid solving of a water-jar puzzle: 12 experienced meditators vs 15 newcomers, and 27 adults given an 8-session course vs 26 on a waiting list. The authors linked this to beginner's mind.",
+      "scope": "Two small experiments from one lab; only in the second were people put into groups by chance.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "It tests mindfulness training, not beginner's mind; the link is the authors' framing.",
+        "Small samples, a waiting-list comparison, and no replication found."
+      ],
+      "evidence": [
+        {
+          "source": "greenberg-2012",
+          "stance": "supports",
+          "source_locator": "Experiments 1 and 2; Discussion",
+          "evidence_summary": "Mindfulness groups showed less rigid problem solving on a water-jar puzzle; the authors name small samples and a waiting-list control as limits.",
+          "source_excerpt": "lend support to the notion that mindfulness involves cultivation of a 'beginner's mind'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "No study measures or tests beginner's mind itself; writing on it is mostly reflections. The nearest measures are a \"curiosity\" part of one mindfulness questionnaire (wanting to learn more about one's experience) and questionnaires of how curious someone generally is, which are not measures of it.",
+      "scope": "A PubMed search (December 2026) plus the nearest questionnaires.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence found by searching one database; the term can appear inside papers without being indexed."
+      ],
+      "evidence": [
+        {
+          "source": "lau-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The Toronto Mindfulness Scale has two parts, Curiosity and Decentering (stepping back to see thoughts as passing events); scores rose with meditation experience and after an 8-week MBSR course.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siegling-petrides-2016",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Describes the scale's Curiosity part as wanting to learn more about one's experiences.",
+          "source_excerpt": "Stance of wanting to learn more about one's experiences"
+        },
+        {
+          "source": "kashdan-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A trait curiosity questionnaire, developed with students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Beginner's mind does not mean \"your experience, expertise or view doesn't count\". Suzuki taught that what closes it is the self-satisfied sense of already knowing, not knowledge. In MBSR it sits beside trusting \"your own authority\". Related research suggests more expertise means less getting stuck.",
+      "scope": "Two teachers' books and adjacent chess research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Kabat-Zinn warns of expertise \"which often thinks it knows more than it does\": overconfidence, not skill. Zeph never turns this against the person."
+      ],
+      "evidence": [
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 4, Trust",
+          "evidence_summary": "Urges trusting one's own intuition and authority rather than discounting one's feelings because others say differently.",
+          "source_excerpt": null
+        },
+        {
+          "source": "suzuki-zmbm-prologue",
+          "stance": "supports",
+          "source_locator": "Prologue (web text, no page numbers)",
+          "evidence_summary": "Warns against self-centred thoughts and against saying \"I know what Zen is\", not against knowing things.",
+          "source_excerpt": "All self-centered thoughts limit our vast mind."
+        },
+        {
+          "source": "bilalic-2008-cogpsych",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More expert players were less prone to getting stuck on the familiar solution.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dane-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues that the limits of expertise can be avoided without giving expertise up.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}
