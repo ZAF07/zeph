@@ -90,9 +90,9 @@
       "key": "goetz-2016",
       "title": "The functional value of preventive and restorative safety behaviors: A systematic review of the literature",
       "authors": [
-        "Ariel R. Goetz",
+        "Amy R. Goetz",
         "Taylor P. Davine",
-        "Sarah G. Siwiec",
+        "Stephan G. Siwiec",
         "Han-Joo Lee"
       ],
       "publication_year": 2016,
@@ -150,7 +150,7 @@
       "key": "gray-2019",
       "title": "Sub-types of safety behaviours and their effects on social anxiety disorder",
       "authors": [
-        "Emma Gray",
+        "Emily Gray",
         "Esther T. Beierl",
         "David M. Clark"
       ],
@@ -169,7 +169,7 @@
       "key": "dabas-2023",
       "title": "The impact of particular safety behaviours on perceived likeability and authenticity during interpersonal interactions in social anxiety disorder",
       "authors": [
-        "Gursharan Dabas",
+        "Grishma Dabas",
         "Karen Rowa",
         "Irena Milosevic",
         "David A. Moscovitch",
@@ -286,7 +286,7 @@
       "key": "gorman-2023",
       "title": "Reducing safety behaviors to prevent anxious symptoms: A pre-registered prevention intervention study",
       "authors": [
-        "Elizabeth L. Gorman",
+        "Ellen L. Gorman",
         "Jason T. Goodson",
         "Gerald J. Haeffel"
       ],
@@ -674,6 +674,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
   }
 }

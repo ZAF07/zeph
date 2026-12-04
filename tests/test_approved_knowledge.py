@@ -170,6 +170,24 @@ def test_a_source_stored_with_a_capitalised_doi_is_reused(
     assert passed, report
 
 
+def test_corrected_author_names_reach_a_source_already_stored(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    load_approved_item(engine, approved(example_item()), embedder)
+    corrected = example_item()
+    corrected["sources"][0]["authors"] = ["Corrected Name", "Second Author"]
+
+    load_approved_item(engine, approved(corrected), embedder)
+
+    with engine.connect() as connection:
+        stored = connection.execute(
+            select(sources.c.authors).where(
+                sources.c.doi == corrected["sources"][0]["doi"].lower()
+            )
+        ).scalar_one()
+    assert stored == ["Corrected Name", "Second Author"]
+
+
 def test_two_loaders_at_once_add_it_once(
     engine: Engine, embedder: FakeEmbedder
 ) -> None:

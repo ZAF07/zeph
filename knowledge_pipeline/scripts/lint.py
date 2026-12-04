@@ -56,6 +56,8 @@ def lint_item(
                 source.get("title", ""),
                 source.get("publication_year"),
                 fetch_work,
+                authors=source.get("authors", []),
+                author_note=(source.get("metadata") or {}).get("author_note", ""),
             )
             problems += [f"sources[{source['key']}]: {p}" for p in check.problems]
             warnings += [f"sources[{source['key']}]: {w}" for w in check.warnings]

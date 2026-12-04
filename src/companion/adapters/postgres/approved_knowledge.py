@@ -288,7 +288,9 @@ def find_or_add_source(connection: Connection, source: dict[str, Any]) -> UUID:
     """Find a source by DOI, or by URL when it has none, or add it.
 
     DOIs are matched ignoring case, so a source an older seed stored with
-    capitals is reused rather than added a second time.
+    capitals is reused rather than added a second time. A found source takes
+    the approved file's author names, so a corrected name reaches a database
+    that already holds the source.
 
     Args:
         connection: The open transaction.
@@ -303,6 +305,12 @@ def find_or_add_source(connection: Connection, source: dict[str, Any]) -> UUID:
         select(sources.c.id).where(match)
     ).scalar_one_or_none()
     if found is not None:
+        if source.get("authors"):
+            connection.execute(
+                update(sources)
+                .where(sources.c.id == found, sources.c.authors != source["authors"])
+                .values(authors=source["authors"])
+            )
         return found
     added: UUID = connection.execute(
         insert(sources)
