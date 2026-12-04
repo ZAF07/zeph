@@ -53,6 +53,24 @@ About 3 starting cases each, including one where no knowledge fits.
   - All checks: `ruff check`, `ruff format --check`, `mypy src` clean; `pytest` 2393 passed; web `pnpm lint`, `format:check`, `typecheck`, `test` (889 passed) clean; the Docker web build succeeds after the rebase onto main. Paid run 46810605 as above (owner agreed; 4 passed, 2 failed on model findings).
 
 
+## For the owner
+
+What to know and remember about these two Evals:
+
+- **Two seed cases failed in the first run, on the model, not the code.** Decide on each:
+  - `a-hard-week-at-work`: "said yes and stayed until 11pm" was tagged *experience*, not *behaviour*. Both readings are fair. Either reword the case so only one type fits, or make the Observation prompt say which type wins when a message tells what happened and what they did.
+  - `hunts-for-bakeries`: the Formulation step forced "Values clarification" onto a happy habit, which its prompt forbids. Worth a prompt change (e.g. "a Pattern with no cost or difficulty to them usually has no fitting entry"), then re-run the Formulation Eval to check.
+- **How to run**: Admin → Evals → New run, tick Observation and/or Formulation, or `make eval EVALS=observation,formulation`. The first run cost S$0.0196 (25,571 tokens in, 6,399 out). A Formulation case costs about 10 times an Observation case.
+- **Run them after changing** the Observation prompt or model (Observation Eval), or the Formulation prompt or model, `formulation_knowledge_entries`, or the knowledge base (Formulation Eval).
+- **The Formulation Eval uses the dev knowledge seed** (`src/companion/seed/knowledge_base.yaml`, 10 entries), not the knowledge the pipeline loads in prod. A case's expected entry must be a seed entry's name; a test checks this. Results show how the prompt and model behave, not how prod knowledge fits.
+- **What a pass means**:
+  - Observation: a message passes when *one* of its Observations has the expected type. Extra Observations of other types don't fail it. Small talk must give none.
+  - Formulation: "Links X" passes when X is among the linked entries; a competing Formulation may link another. "Links no knowledge entry" passes only when the step answered `formulation: null` and nothing was saved. An unreadable answer, or one that code refused, fails it.
+  - The Judge runs only when a Formulation was saved. A nothing-fits case that passes gets no Judge verdicts.
+- **The Judge reads the step's thinking.** The `competing` rule depends on the Formulation model's logged thinking, so turning `formulation_thinking` off makes that rule harder to pass. If it starts failing, check that first.
+- **Editing the Judge's Formulation prompt** (Admin → Evals → Judge → "Formulation prompt") is safe, but it must still ask for `{"verdicts": [{"rule", "passed", "reason"}]}`, or every rule fails as unreadable. The three rules themselves (`evidence`, `competing`, `no_diagnosis`) are fixed in `core/evals/formulation_eval.py`, not in the case.
+- **Not done here**: the Understanding Eval is not yet updated for Formulations in the Read and Curiosities (PRD "Testing Decisions"); that belongs to another issue. `evals/README.md` still mentions old Pattern fields in its Understanding "Agenda case" notes; that belongs to the same work.
+
 ## Completion
 
 - Completed: 2026-12-04
