@@ -67,6 +67,7 @@ This issue does **not** share anything with the User yet (issue 06 does).
   - A call shows at most 20 of a Pattern's Observations; an unreadable answer is asked again once, so the cap of 3 can mean up to 6 model requests.
   - A local knowledge pipeline run that deletes a knowledge version a Formulation links will now fail; retire the version instead.
   - Code review: Spec found that a Formulation replaced in the same call that started it was still saved (fixed, with a test), that a refused update was asked again forever (fixed) and that new Formulations left unassessed Observations without a row (fixed). Standards found a misplaced TSDoc and a delete that didn't recheck the status (fixed); left as they are: short local names, `ready_to_share` having no caller until issue 06, helpers borrowed from `life_threads.py` and `patterns.py`.
+- **To revisit (the owner, 4 Dec 2026):** the rule that says when a Formulation is ready to share: it is Hypothesised, its knowledge version is still published, at least 2 Observations support it, no contradicting Observation is newer than its newest supporting one, no other Formulation was shared in the last 7 days, and only 1 is being explored at a time (`ready_to_share` in `core/formulation_rules.py`; the numbers are the Platform Settings `formulation_share_gap_days` and `formulations_exploring_at_once`). The owner wants to look at this rule again once all the intelligence-engine issues are complete.
 
 ## Completion
 
