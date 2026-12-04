@@ -5,8 +5,8 @@ import sys
 from dotenv import dotenv_values
 from sqlalchemy import create_engine
 
+from companion.adapters.postgres.approved_knowledge import sync_frameworks
 from knowledge_pipeline.scripts.database import local_database_url
-from knowledge_pipeline.scripts.knowledge_writer import update_frameworks
 from knowledge_pipeline.scripts.paths import ENV_FILE, FRAMEWORKS_FILE
 
 
@@ -28,7 +28,7 @@ def main(arguments: list[str]) -> int:
     engine = create_engine(local_database_url(dotenv_values(ENV_FILE), parsed.host))
     print(f"Database: {engine.url.render_as_string(hide_password=True)}")
     blocks = json.loads(FRAMEWORKS_FILE.read_text("utf-8"))
-    for slug, action in update_frameworks(engine, blocks):
+    for slug, action in sync_frameworks(engine, blocks):
         print(f"{action:<9} {slug}")
     return 0
 

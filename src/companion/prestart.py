@@ -2,6 +2,7 @@ import sys
 from collections.abc import Callable
 
 from companion.adapters.eval_case_seed import read_eval_case_seed, read_eval_image_seed
+from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.database import (
     migrate,
     seed_check_in_kinds,
@@ -23,6 +24,7 @@ from companion.adapters.telegram.chat_channel import TelegramChatChannel
 from companion.config import MissingSettingsError, Settings, load_settings
 from companion.core.evals.case_seed import add_seed_cases, add_seed_judge_settings
 from companion.main import (
+    APPROVED_KNOWLEDGE_DIR,
     CHECK_IN_KINDS_SEED_FILE,
     COPY_SEED_FILE,
     EVAL_CASES_DIR,
@@ -85,7 +87,8 @@ def prepare() -> None:
     follow its seed file while keeping Admin-edited text, adding new Eval
     Cases by key with their images, and Judge settings not stored yet,
     and, outside production where `LOAD_KNOWLEDGE_SEED` is on, the dev
-    knowledge seed) and registers the Telegram webhook unless turned off.
+    knowledge seed), loads the owner's approved knowledge in every
+    environment, and registers the Telegram webhook unless turned off.
     """
     settings = load_settings()
     migrate(settings.database_url)
@@ -119,6 +122,10 @@ def prepare() -> None:
             build_clock(settings),
         ),
     )
+    for outcome in load_approved_knowledge(
+        engine, APPROVED_KNOWLEDGE_DIR, build_embedder(settings)
+    ):
+        print(f"Approved knowledge {outcome.slug}: {outcome.action} v{outcome.version}")
     engine.dispose()
     register_telegram_webhook(
         settings, TelegramChatChannel(settings.telegram_bot_token).register_webhook

@@ -1,11 +1,17 @@
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from knowledge_pipeline.scripts.approve import approve_item
 from knowledge_pipeline.scripts.item_rules import item_problems
 from knowledge_pipeline.scripts.lint import lint_item
 from tests.knowledge_pipeline.helpers import example_item, write_item_folder
+
+APPROVED_AT = datetime(2026, 12, 4, 9, 0, tzinfo=UTC)
+LATER = datetime(2026, 12, 5, 9, 0, tzinfo=UTC)
 
 
 def test_the_example_item_passes(tmp_path: Path) -> None:
@@ -175,3 +181,45 @@ def test_an_unknown_framework_fails(tmp_path: Path) -> None:
     problems, _ = lint_item(folder, None)
 
     assert "framework 'astrology' is not in frameworks.json." in problems
+
+
+def test_approving_records_the_approval_and_copies_the_item(tmp_path: Path) -> None:
+    folder = write_item_folder(tmp_path, example_item())
+    approved_dir = tmp_path / "approved"
+
+    approved_file = approve_item(folder, approved_dir, "owner", APPROVED_AT)
+
+    approved = json.loads(approved_file.read_text("utf-8"))
+    assert approved_file.name == "catastrophising-example.json"
+    assert approved["approval"] == {
+        "approved_by": "owner",
+        "approved_at": "2026-12-04T09:00:00+00:00",
+    }
+    assert json.loads((folder / "item.json").read_text("utf-8")) == approved
+
+
+def test_re_approving_unchanged_content_keeps_the_first_approval(
+    tmp_path: Path,
+) -> None:
+    folder = write_item_folder(tmp_path, example_item())
+    approved_dir = tmp_path / "approved"
+    approve_item(folder, approved_dir, "owner", APPROVED_AT)
+
+    approved_file = approve_item(folder, approved_dir, "someone", LATER)
+
+    approval = json.loads(approved_file.read_text("utf-8"))["approval"]
+    assert approval["approved_by"] == "owner"
+
+
+def test_approving_changed_content_records_a_new_approval(tmp_path: Path) -> None:
+    folder = write_item_folder(tmp_path, example_item())
+    approved_dir = tmp_path / "approved"
+    approve_item(folder, approved_dir, "owner", APPROVED_AT)
+    item = json.loads((folder / "item.json").read_text("utf-8"))
+    item["version"]["definition"] = "Leaping to the worst case."
+    (folder / "item.json").write_text(json.dumps(item), "utf-8")
+
+    approved_file = approve_item(folder, approved_dir, "owner", LATER)
+
+    approval = json.loads(approved_file.read_text("utf-8"))["approval"]
+    assert approval["approved_at"] == LATER.isoformat()

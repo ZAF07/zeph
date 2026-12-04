@@ -1,0 +1,490 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "mind-reading",
+    "name": "Mind-reading",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Assuming you know what someone else is thinking, usually that they think badly of you, even though they have not said anything negative (\"She thinks I'm stupid\"). It is about feeling sure of another person's thoughts without real evidence, not about the normal skill of reading people.",
+    "explanation": "From the inside, it does not feel like a guess. It feels like simply knowing: the boss's short email means she is annoyed, the friend's quiet evening means he is bored of you. Zeph could explore what the person thinks the other person is thinking, what they actually saw or heard that points to it, what else that same sign could mean, and whether there is any way to check.",
+    "mechanism": "Research on how people think others see them suggests these guesses come mostly from how people see themselves, not from what others actually show, so someone who feels awkward tends to assume others see them as awkward. In CBT (cognitive behavioural therapy, a common talking therapy) models of social anxiety, a negative reading of how one is being judged raises worry, and holding back, playing it safe and replaying the moment afterwards then feed more worry about the next social situation.",
+    "components": [],
+    "indicators": [
+      "says \"she thinks I'm stupid\" or \"he thinks I'm a loser\" when the other person has said nothing negative",
+      "decides a friend or partner is annoyed or has gone off them after a short or late reply",
+      "leaves a chat or first meeting sure the other person found them boring, though nothing was said",
+      "says colleagues or people at a party must see them as awkward or useless, the same way they see themselves",
+      "stays quiet in a meeting or turns down an invite because \"they'll think I'm an idiot\"",
+      "says \"I don't need to ask, I know what they think\", then keeps replaying the exchange afterwards"
+    ],
+    "applicability": [
+      "When a person describes what a friend, partner, family member or boss \"thinks\" of them and it is negative, but they can point to little the other person actually said or did.",
+      "When they read a lot into a small or unclear sign (a short message, a quiet moment, a look) and treat their reading as certain.",
+      "When worry about being judged is stopping them speaking up, asking, or going to something social. People report this more in relationships than at work or school."
+    ],
+    "limitations": [
+      "A mind-reading thought can be true or partly true: some people do think badly of us. The issue is being certain without evidence, so Zeph should not tell the person they are wrong, only explore how sure they can be.",
+      "Not the same as the normal, useful skill of grasping what others think and feel (sometimes also called \"mindreading\" or theory of mind). Reading people is not a fault.",
+      "Not a psychic power: in everyday use \"mind reading\" can mean telepathy, but here it only means a confident guess about someone's thoughts.",
+      "Often confused with the \"illusion of transparency\" (feeling that others can see your nerves or a lie), which is about others reading you, not you reading them. Nerves usually show less than people think, but they can still show.",
+      "Not the same as expecting a partner to know what you want without being told. That is the reverse, and studies disagree on whether that belief harms relationships.",
+      "Most evidence is from questionnaires and from social anxiety research, so Zeph should not say mind-reading causes depression or anxiety. The worry loop comes from models built for social anxiety disorder and may fit everyday worry about being judged only loosely. A match does not mean the person has social anxiety; it is a possibility to explore, not a fact about the person."
+    ],
+    "aliases": [
+      "mindreading",
+      "mind reading",
+      "assuming what others think",
+      "negative assumptions about what others think"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Adam Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "kaplan-2017",
+      "title": "The Cognitive Distortions Questionnaire (CD-Quest): Validation in a sample of adults with social anxiety disorder",
+      "authors": [
+        "Simona C. Kaplan",
+        "Amanda S. Morrison",
+        "Philippe R. Goldin",
+        "Thomas M. Olino",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-017-9838-9",
+      "url": "https://doi.org/10.1007/s10608-017-9838-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "leahy-intro",
+      "title": "Introduction: Fundamentals of Cognitive Therapy",
+      "authors": [
+        "Robert L. Leahy"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://www.cognitivetherapynyc.com/wp-content/uploads/2021/02/arosnonintro.pdf",
+      "publisher": "Jason Aronson",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Practicing Cognitive Therapy: A Guide to Interventions"
+      }
+    },
+    {
+      "key": "kenny-depaulo-1993",
+      "title": "Do people know how others view them? An empirical and theoretical account",
+      "authors": [
+        "David A. Kenny",
+        "Bella M. DePaulo"
+      ],
+      "publication_year": 1993,
+      "type": "review",
+      "doi": "10.1037/0033-2909.114.1.145",
+      "url": "https://doi.org/10.1037/0033-2909.114.1.145",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "christensen-2003",
+      "title": "Social anxiety and interpersonal perception: A social relations model analysis",
+      "authors": [
+        "P. Niels Christensen",
+        "Murray B. Stein",
+        "Alexandra Means-Christensen"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(03)00064-0",
+      "url": "https://doi.org/10.1016/s0005-7967(03)00064-0",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "boothby-2018",
+      "title": "The liking gap in conversations: Do people like us more than we think?",
+      "authors": [
+        "Erica J. Boothby",
+        "Gus Cooney",
+        "Gillian M. Sandstrom",
+        "Margaret S. Clark"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618783714",
+      "url": "https://doi.org/10.1177/0956797618783714",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "wolf-2021",
+      "title": "The development of the liking gap: Children older than 5 years think that partners evaluate them less positively than they evaluate their partners",
+      "authors": [
+        "Wouter Wolf",
+        "Amanda Nafe",
+        "Michael Tomasello"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/0956797620980754",
+      "url": "https://doi.org/10.1177/0956797620980754",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "rapee-heimberg-1997",
+      "title": "A cognitive-behavioral model of anxiety in social phobia",
+      "authors": [
+        "Ronald M. Rapee",
+        "Richard G. Heimberg"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(97)00022-3",
+      "url": "https://doi.org/10.1016/s0005-7967(97)00022-3",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "hofmann-2007",
+      "title": "Cognitive factors that maintain social anxiety disorder: A comprehensive model and its treatment implications",
+      "authors": [
+        "Stefan G. Hofmann"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1080/16506070701421313",
+      "url": "https://doi.org/10.1080/16506070701421313",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "ozdel-2014",
+      "title": "Measuring cognitive errors using the Cognitive Distortions Scale (CDS): Psychometric properties in clinical and non-clinical samples",
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Riza Gokcer Tulaci",
+        "Erkan Kuru",
+        "Mehmet Hakan Turkcapar"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0105956",
+      "url": "https://doi.org/10.1371/journal.pone.0105956",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "sep-folk-psychology",
+      "title": "Folk Psychology as a Theory",
+      "authors": [
+        "Daniel Hutto",
+        "Ian Ravenscroft"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/folkpsych-theory/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 1997
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Mind-reading means assuming you know what other people are thinking, usually that they think badly of you, without real evidence, even when they have said nothing negative (e.g. \"She thinks I'm stupid\").",
+      "scope": "The standard CBT meaning, used on distortion questionnaires with students and adults with social anxiety; the everyday wording comes from a CBT clinician's handbook.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Research definitions are short questionnaire wordings, so the edges of the idea are not sharply drawn."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 1 (mindreading)",
+          "evidence_summary": "Describes mindreading as assuming others are thinking negatively about you, even though they have not said anything negative.",
+          "source_excerpt": "People will sometimes assume that others are thinking negatively about them. This might occur even though the other person has not said anything negative."
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "CD-Quest item list (item 8, mind reading)",
+          "evidence_summary": "Lists mind reading as one of the CD-Quest distortions, with the example \"she thinks I'm stupid\".",
+          "source_excerpt": null
+        },
+        {
+          "source": "leahy-intro",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "A CBT clinician's everyday wording: assuming you know what people think without enough evidence of their thoughts.",
+          "source_excerpt": "You assume that you know what people think without having sufficient evidence of their thoughts."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Research on how people think others see them suggests people work this out mainly from how they see themselves, not from the feedback others give. They are better at knowing how people see them in general than how one particular person does.",
+      "scope": "Social psychology studies of mostly students in small groups, plus one study of socially anxious adults. Not studies of the CBT term mind-reading itself.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one 1993 review of 8 studies (569 people); no newer meta-analysis was found.",
+        "The review's authors present this as their reading of the data, so it is a likely explanation, not a proven cause."
+      ],
+      "evidence": [
+        {
+          "source": "kenny-depaulo-1993",
+          "stance": "supports",
+          "source_locator": "Abstract; review of 8 social relations model studies",
+          "evidence_summary": "Argues people judge how others view them from their own self-view rather than from feedback; general accuracy is better than accuracy about one person.",
+          "source_excerpt": "people determine how others view them not from the feedback that they receive from others but from their own self-perceptions"
+        },
+        {
+          "source": "christensen-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Socially anxious adults' beliefs about how others saw them followed their own self-view more than others' actual ratings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "After talking with someone new, people tend to underrate how much the other person liked them and enjoyed the talk (the \"liking gap\"). It showed up with lab strangers, first-year dorm mates over months and workshop members, and in children from about age 5.",
+      "scope": "Conversations with new people; mostly US samples, one study in children aged 4 to 11.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These studies did not measure mind-reading; they show our guesses about what new people think of us tend to run negative.",
+        "It is an average gap, so it does not mean any one person's negative guess is wrong."
+      ],
+      "evidence": [
+        {
+          "source": "boothby-2018",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1 to 5",
+          "evidence_summary": "Across lab strangers, dorm mates (lasting months) and workshop members, people underestimated how much their partners liked them.",
+          "source_excerpt": "systematically underestimated how much their conversation partners liked them"
+        },
+        {
+          "source": "wolf-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent lab found the liking gap in US children, starting around age 5 and growing with age.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "In therapy models of social anxiety, a biased reading of how one is being judged keeps the anxiety going, and avoidance, \"safety behaviours\" (playing it safe) and replaying events afterwards feed more social worry next time.",
+      "scope": "Models built for social anxiety disorder; may apply more loosely to everyday worry about being judged.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are theories supported by data, not tests of mind-reading itself."
+      ],
+      "evidence": [
+        {
+          "source": "rapee-heimberg-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Biased processing of social and evaluative information raises anxiety in social situations and helps maintain social phobia.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hofmann-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with social anxiety overestimate the cost of social encounters and use avoidance and safety behaviours, followed by replaying the event, which leads to more worry in future.",
+          "source_excerpt": "avoidance and safety behaviors, followed by post-event rumination, which leads to further social apprehension in the future"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "People report mind-reading more often in social situations (friends, partners, family) than in achievement situations (school or work).",
+      "scope": "Students and, in one study, depressed outpatients, answering the same questionnaire.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Each item comes with an example story, so people may be rating the story rather than their own thinking."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Results, Studies 1 and 2",
+          "evidence_summary": "Mindreading was reported more often in social than in achievement situations in two student studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Mind reading was more frequent in the interpersonal domain in both non-clinical and depressed samples.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "A mind-reading thought can be true or partly true: some people do think badly of us, and people have some real sense of how others generally see them. The problem is certainty without evidence, not that the guess must be wrong.",
+      "scope": "Applies to anyone; the point about general accuracy comes from studies of mostly students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"can be true\" point comes from a CBT writer; the research support is indirect.",
+        "His suggestion that \"bias\" may fit better than \"distortion\" is one writer's view."
+      ],
+      "evidence": [
+        {
+          "source": "leahy-intro",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Notes that automatic thoughts are sometimes true or partly true, and suggests speaking of biases rather than distortions.",
+          "source_excerpt": "'automatic thoughts' are sometimes true or partly true"
+        },
+        {
+          "source": "kenny-depaulo-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People are fairly good at knowing how others generally view them, so their sense of others' views is not simply wrong.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Most evidence on mind-reading and other thinking errors comes from one-time self-report questionnaires in students or people in treatment, so it shows links, not causes, and may not hold for everyone.",
+      "scope": "The distortion questionnaire studies behind this item.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Questionnaires ask people how often they think this way, which is not a direct measure of the thinking itself."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The scale asks people to estimate frequency, is not a direct measure of thinking errors, and used student samples only.",
+          "source_excerpt": "the CDS is not a direct measure of cognitive errors"
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "A perceived bias cannot be ruled out and results cannot be generalised to all groups.",
+          "source_excerpt": "these results cannot be generalized to all clinical and non-clinical populations"
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Validity was checked only with self-report measures, in an unusual sample.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "In philosophy and child development research, \"mindreading\" means the normal, useful ability to grasp what others think and feel. The therapy term is narrower: assuming others think badly of you without evidence.",
+      "scope": "A point about words; applies wherever the term is used.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sep-folk-psychology",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Uses \"mindread\" for the everyday capacity to understand others' minds.",
+          "source_excerpt": "is underwritten by capacities to mentalize or 'mindread'"
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 1 (mindreading)",
+          "evidence_summary": "Gives the narrower CBT sense: assuming others think negatively about you.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T05:29:17.323295+00:00"
+  }
+}

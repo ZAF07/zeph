@@ -5,7 +5,9 @@ REPO_ROOT = PIPELINE_DIR.parent
 ITEMS_DIR = PIPELINE_DIR / "items"
 TIERS_FILE = PIPELINE_DIR / ".claude" / "skills" / "source-tiering" / "tiers.yaml"
 ENV_FILE = REPO_ROOT / ".env"
-FRAMEWORKS_FILE = PIPELINE_DIR / "frameworks.json"
+APPROVED_DIR = REPO_ROOT / "src" / "companion" / "seed" / "approved_knowledge"
+FRAMEWORKS_FILE = APPROVED_DIR / "frameworks.json"
+APPROVED_ITEMS_DIR = APPROVED_DIR / "items"
 
 ITEM_FILE_NAME = "item.json"
 LEDGER_FILE_NAME = "fact-check.md"

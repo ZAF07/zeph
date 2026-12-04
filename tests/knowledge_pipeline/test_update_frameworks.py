@@ -2,9 +2,9 @@ from datetime import UTC, datetime
 
 from sqlalchemy import Engine, select
 
+from companion.adapters.postgres.approved_knowledge import sync_frameworks
 from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
 from companion.adapters.postgres.tables import frameworks
-from knowledge_pipeline.scripts.knowledge_writer import update_frameworks
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import FakeClock, FakeEmbedder
 
@@ -46,7 +46,7 @@ def test_seeded_frameworks_get_the_new_text_and_new_ones_are_added(
         FakeClock(datetime(2026, 12, 1, tzinfo=UTC)),
     )
 
-    outcomes = update_frameworks(engine, [CBT, NEW])
+    outcomes = sync_frameworks(engine, [CBT, NEW])
 
     assert outcomes == [
         ("cognitive-behavioural-therapy", "updated"),
@@ -60,8 +60,8 @@ def test_seeded_frameworks_get_the_new_text_and_new_ones_are_added(
 
 
 def test_running_it_again_changes_nothing(engine: Engine) -> None:
-    update_frameworks(engine, [CBT])
+    sync_frameworks(engine, [CBT])
 
-    assert update_frameworks(engine, [CBT]) == [
+    assert sync_frameworks(engine, [CBT]) == [
         ("cognitive-behavioural-therapy", "unchanged")
     ]

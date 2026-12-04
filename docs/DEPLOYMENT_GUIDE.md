@@ -90,7 +90,7 @@ git push origin production
 Every push to `production` runs `.github/workflows/deploy.yml` (repo → **Actions → Deploy**):
 
 1. **Checks:** `make check`. If any check fails, nothing is deployed.
-2. **Deploy:** logs into the server as `deploy` over SSH and, in `~/zeph`, moves `production` forward to the commit that passed the checks (`git fetch` and `git merge --ff-only`), then runs `docker compose up -d --build`. The server builds the images itself, so build-time values like `NEXT_PUBLIC_API_URL` come from its own `.env`. Migrations run when the backend starts.
+2. **Deploy:** logs into the server as `deploy` over SSH and, in `~/zeph`, moves `production` forward to the commit that passed the checks (`git fetch` and `git merge --ff-only`), then runs `docker compose up -d --build`. The server builds the images itself, so build-time values like `NEXT_PUBLIC_API_URL` come from its own `.env`. Migrations run when the backend starts, and so does the loading of approved knowledge (new items from `src/companion/seed/approved_knowledge/`, ADR-0041).
 3. **Health check:** calls `/health` on the live domain (`PRODUCTION_URL` in the workflow) for up to about 2.5 minutes. If it never answers, the run fails.
 
 Only one deploy runs at a time. A push made while a deploy is running waits for it to finish. If several pushes wait, only the newest one deploys; the ones in between are skipped. Each deploy brings a few seconds of downtime while containers restart.

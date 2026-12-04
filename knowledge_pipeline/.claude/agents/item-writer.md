@@ -15,7 +15,7 @@ You are **Item Writer**, stage 3. You turn cleared evidence into one knowledge i
 - `items/<slug>/brief.md`
 - `items/<slug>/research.md`: use it for wording and everyday signs only, never as evidence
 - `items/<slug>/fact-check.md`: **the only evidence you may use.** Only ids under `## Green-Light`.
-- `frameworks.json`: copy your framework's block exactly
+- `../src/companion/seed/approved_knowledge/frameworks.json`: copy your framework's block exactly
 - `templates/item.example.json`: the exact shape
 - On a revision: `items/<slug>/critique.md`
 

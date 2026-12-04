@@ -1,7 +1,6 @@
 from datetime import UTC, datetime
 from typing import Any
 
-import pytest
 from sqlalchemy import Engine, func, select, text
 
 from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
@@ -13,17 +12,10 @@ from companion.adapters.postgres.tables import (
     knowledge_versions,
     sources,
 )
-from knowledge_pipeline.scripts.knowledge_writer import (
-    PublishError,
-    final_checks,
-    load_item,
-    publish_item,
-)
+from knowledge_pipeline.scripts.knowledge_writer import final_checks, load_item
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import FakeClock, FakeEmbedder
 from tests.knowledge_pipeline.helpers import example_item
-
-NOW = datetime(2026, 12, 4, 9, 0, tzinfo=UTC)
 
 
 def versions_of(engine: Engine, slug: str) -> list[tuple[int, str, str | None]]:
@@ -115,54 +107,6 @@ def test_a_seeded_item_gets_a_new_draft_and_its_published_version_is_untouched(
         (2, "draft", None),
     ]
     assert count(engine, frameworks) == frameworks_before
-
-
-def test_publishing_retires_the_old_version_first(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    seed_knowledge_base(
-        engine,
-        KNOWLEDGE_BASE_SEED_FILE,
-        embedder,
-        FakeClock(datetime(2026, 12, 1, tzinfo=UTC)),
-    )
-    improved = example_item()
-    improved["item"]["slug"] = "catastrophising"
-    load_item(engine, improved, embedder)
-
-    version = publish_item(engine, "catastrophising", "Owner", NOW)
-
-    assert version == 2
-    assert versions_of(engine, "catastrophising") == [
-        (1, "retired", "dev knowledge seed"),
-        (2, "published", "Owner"),
-    ]
-    passed, report = final_checks(engine)
-    assert passed, report
-
-
-def test_publishing_marks_its_evidence_reviewed(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    load_item(engine, example_item(), embedder)
-
-    publish_item(engine, "catastrophising-example", "Owner", NOW)
-
-    with engine.connect() as connection:
-        statuses = set(
-            connection.execute(select(claim_evidence.c.review_status)).scalars()
-        )
-    assert statuses == {"reviewed"}
-
-
-def test_an_item_without_a_draft_is_not_published(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    load_item(engine, example_item(), embedder)
-    publish_item(engine, "catastrophising-example", "Owner", NOW)
-
-    with pytest.raises(PublishError):
-        publish_item(engine, "catastrophising-example", "Owner", NOW)
 
 
 def test_the_final_checks_report_counts(engine: Engine, embedder: FakeEmbedder) -> None:

@@ -29,7 +29,7 @@ Aim for a mix of types: patterns people fall into (`construct`, `mechanism`), th
    - overlaps
    - anything with thin evidence (one quick search: is there a review, or a primary text?)
    - anything only a clinician would see
-3. For each survivor, name its framework from `frameworks.json`. If none fits, propose a new framework (slug, name, domain, description, purpose, limitations) for the owner to approve into `frameworks.json`.
+3. For each survivor, name its framework from `../src/companion/seed/approved_knowledge/frameworks.json`. If none fits, propose a new framework (slug, name, domain, description, purpose, limitations) for the owner to approve; once approved, add it to `../src/companion/seed/approved_knowledge/frameworks.json`.
 
 ## Output: `batches/<YYYY-MM-DD>-<name>.md`
 
