@@ -114,6 +114,18 @@ conversations = Table(
     Column("last_message_at", DateTime(timezone=True), nullable=False),
     Column("ended_at", DateTime(timezone=True)),
     Column("processed_at", DateTime(timezone=True)),
+    Column(
+        "awaits_intelligence_backfill",
+        Boolean,
+        nullable=False,
+        server_default="false",
+    ),
+    Index(
+        "ix_conversations_awaits_intelligence_backfill",
+        "user_id",
+        "started_at",
+        postgresql_where=text("awaits_intelligence_backfill"),
+    ),
 )
 
 conversation_messages = Table(
