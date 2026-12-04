@@ -16,10 +16,12 @@ from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
     FakeClock,
+    FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
     reply_plan_answer,
 )
+from tests.knowledge_base_helpers import publish_breath_entry
 from tests.telegram_helpers import (
     OWNER_AUTH_ID,
     TELEGRAM_USER_ID,
@@ -148,12 +150,13 @@ def set_up_user_with_every_kind_of_data(
 def add_observation_with_its_pattern(
     engine: Engine, user_id: str, clock: FakeClock
 ) -> None:
-    """Give a User an Observation from their latest text, and a Pattern it supports.
+    """Give a User an Observation, a Pattern it supports and a Formulation of it.
 
-    Code that writes these comes with intelligence-engine issue 03, so the
-    rows are written straight into the tables.
+    The rows are written straight into the tables, so the test doesn't
+    depend on the steps that write them.
     """
-    observation_id, pattern_id = uuid4(), uuid4()
+    observation_id, pattern_id, formulation_id = uuid4(), uuid4(), uuid4()
+    knowledge_version_id = publish_breath_entry(engine, FakeEmbedder())
     embedding = "[" + ",".join(["0.1"] * 384) + "]"
     with engine.begin() as connection:
         message_id = connection.execute(
@@ -211,6 +214,35 @@ def add_observation_with_its_pattern(
                 "now": clock.now(),
             },
         )
+        connection.execute(
+            text(
+                "INSERT INTO formulations (id, user_id, pattern_id, "
+                "knowledge_version_id, hypothesis, reasoning, status, created_at, "
+                "updated_at) VALUES (:id, :user_id, :pattern_id, "
+                ":knowledge_version_id, 'A fresh start may feel like a clean "
+                "slate.', 'They said so.', 'hypothesised', :now, :now)"
+            ),
+            {
+                "id": formulation_id,
+                "user_id": user_id,
+                "pattern_id": pattern_id,
+                "knowledge_version_id": knowledge_version_id,
+                "now": clock.now(),
+            },
+        )
+        connection.execute(
+            text(
+                "INSERT INTO formulation_evidence (id, formulation_id, "
+                "observation_id, stance, reasoning, created_at) VALUES (:id, "
+                ":formulation_id, :observation_id, 'supports', 'Fits.', :now)"
+            ),
+            {
+                "id": uuid4(),
+                "formulation_id": formulation_id,
+                "observation_id": observation_id,
+                "now": clock.now(),
+            },
+        )
 
 
 def pattern_evidence_count(engine: Engine) -> int:
@@ -218,6 +250,15 @@ def pattern_evidence_count(engine: Engine) -> int:
     with engine.connect() as connection:
         count: int = connection.execute(
             text("SELECT count(*) FROM pattern_evidence")
+        ).scalar_one()
+    return count
+
+
+def formulation_evidence_count(engine: Engine) -> int:
+    """Count every Formulation's evidence rows, which hold no User ID of their own."""
+    with engine.connect() as connection:
+        count: int = connection.execute(
+            text("SELECT count(*) FROM formulation_evidence")
         ).scalar_one()
     return count
 
@@ -309,6 +350,7 @@ def test_delete_my_data_removes_every_kind_of_data_but_keeps_the_account(
     tables_without_test_data = [table for table, count in before.items() if count == 0]
     assert tables_without_test_data == []
     assert pattern_evidence_count(engine) == 1
+    assert formulation_evidence_count(engine) == 1
     kept_before = rows_per_table(engine, user_id, list(TABLES_KEPT_BY_DELETE_MY_DATA))
 
     response = client.delete("/api/me/data", headers=headers)
@@ -321,6 +363,7 @@ def test_delete_my_data_removes_every_kind_of_data_but_keeps_the_account(
     )
     assert message_count(engine) == 0
     assert pattern_evidence_count(engine) == 0
+    assert formulation_evidence_count(engine) == 0
     assert memory_contents(client, headers) == {}
     summaries = client.get("/api/day-summaries", headers=headers).json()
     assert summaries == {"summaries": []}
@@ -406,6 +449,7 @@ def test_delete_account_removes_the_user_and_their_auth_account(
     assert rows_per_table(engine, user_id, every_table) == dict.fromkeys(every_table, 0)
     assert message_count(engine) == 0
     assert pattern_evidence_count(engine) == 0
+    assert formulation_evidence_count(engine) == 0
     assert client.get("/api/me", headers=headers).status_code == 401
     assert_treated_as_unknown_telegram_user(
         client, chat_channel, chat_model, seeded_settings

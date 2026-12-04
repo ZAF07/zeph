@@ -158,6 +158,10 @@ export type PlatformContent = {
 };
 
 /** A User as Admins see them: activity counts, never message text. */
+/** Where a Formulation is; code sets it, never a model. */
+export type FormulationStatus =
+  "hypothesised" | "exploring" | "supported_and_relevant" | "set_aside";
+
 export type AdminUser = {
   id: string;
   name: string | null;
@@ -170,6 +174,9 @@ export type AdminUser = {
   life_thread_count: number;
   move_outcome_count: number;
   has_portrait: boolean;
+  observation_count: number;
+  pattern_count: number;
+  formulation_counts: Record<FormulationStatus, number>;
 };
 
 /** A User's role after a change. */
@@ -656,6 +663,7 @@ export type ModelStep =
   | "life_threads"
   | "observations"
   | "patterns"
+  | "formulations"
   | "curiosities"
   | "move_outcomes"
   | "curiosity_asked_check"

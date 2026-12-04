@@ -183,6 +183,36 @@ const fieldSections: {
         unit: "days",
       },
       {
+        key: "formulation_calls_per_conversation_end",
+        label: "Most Formulation calls per Conversation end",
+        unit: "calls",
+      },
+      {
+        key: "formulation_knowledge_entries",
+        label: "Knowledge entries shown per Formulation",
+        unit: "entries",
+      },
+      {
+        key: "formulations_open_per_pattern",
+        label: "Most open Formulations per Pattern",
+        unit: "Formulations",
+      },
+      {
+        key: "formulations_open_per_user",
+        label: "Most open Formulations per User",
+        unit: "Formulations",
+      },
+      {
+        key: "formulations_exploring_at_once",
+        label: "Most Formulations being explored at once",
+        unit: "Formulations",
+      },
+      {
+        key: "formulation_share_gap_days",
+        label: "Days between shared Formulations",
+        unit: "days",
+      },
+      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",

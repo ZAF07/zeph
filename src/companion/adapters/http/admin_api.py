@@ -36,6 +36,7 @@ from companion.core.models import (
     FeatureReason,
     FeatureStatus,
     FeatureSwitch,
+    FormulationStatus,
     Helpline,
     HelplineDetails,
     HoldBackReason,
@@ -95,6 +96,9 @@ class AdminUserResponse(BaseModel):
     life_thread_count: int
     move_outcome_count: int
     has_portrait: bool
+    observation_count: int
+    pattern_count: int
+    formulation_counts: dict[FormulationStatus, int]
 
 
 class HeldBackResponse(BaseModel):
@@ -1262,6 +1266,12 @@ def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
         life_thread_count=overview.life_thread_count,
         move_outcome_count=overview.move_outcome_count,
         has_portrait=overview.has_portrait,
+        observation_count=overview.observation_count,
+        pattern_count=overview.pattern_count,
+        formulation_counts={
+            status: overview.formulation_counts.get(status.value, 0)
+            for status in FormulationStatus
+        },
     )
 
 

@@ -7,6 +7,7 @@ from uuid import UUID
 
 from companion.core.models import (
     AccountIdentity,
+    AssessedObservation,
     ChannelSticker,
     ChatLine,
     CheckIn,
@@ -28,6 +29,8 @@ from companion.core.models import (
     DaySummary,
     Feature,
     FeatureSwitch,
+    Formulation,
+    FormulationChanges,
     Helpline,
     HelplineDetails,
     KnowledgeEntry,
@@ -55,6 +58,7 @@ from companion.core.models import (
     ObservationToSave,
     Pattern,
     PatternEvidence,
+    PatternObservation,
     PatternToSave,
     PersonalSticker,
     PhotoImage,
@@ -1363,6 +1367,80 @@ class PatternRepository(Protocol):
         """
         ...
 
+    def list_observations(self, user_id: UUID) -> list[PatternObservation]:
+        """List the Observations linked to each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per link, whatever its stance, the Observation said
+            first first.
+        """
+        ...
+
+    def mark_formulation_checked(
+        self, pattern_ids: Sequence[UUID], checked_at: datetime
+    ) -> None:
+        """Note that the Formulation step looked for knowledge that fits some Patterns.
+
+        Args:
+            pattern_ids: The Patterns' IDs.
+            checked_at: When it looked.
+        """
+        ...
+
+
+class FormulationRepository(Protocol):
+    """Stores each User's Formulations and the evidence for and against them."""
+
+    def list_for_user(self, user_id: UUID) -> list[Formulation]:
+        """List a User's Formulations, whatever their status.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Formulations, the first written first.
+        """
+        ...
+
+    def list_assessed(self, user_id: UUID) -> list[AssessedObservation]:
+        """List the Observations assessed for each of a User's Formulations.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per evidence link of each of their Formulations.
+        """
+        ...
+
+    def save_changes(self, changes: FormulationChanges) -> None:
+        """Save what one Formulation call changed, all of it or none.
+
+        Args:
+            changes: The Formulations to start, write again and remove, and
+                the evidence links to add.
+        """
+        ...
+
+    def update_statuses(self, changed: Sequence[Formulation]) -> None:
+        """Store some Formulations' status and when they were shared.
+
+        Args:
+            changed: The Formulations, with their new status.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Formulations, with their evidence.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
 
 class MoveOutcomeRepository(Protocol):
     """Stores each User's Move Outcomes, found by meaning."""
@@ -2172,6 +2250,15 @@ class KnowledgeBaseRepository(Protocol):
         """
         ...
 
+    def last_published_at(self) -> datetime | None:
+        """Tell when a knowledge version was last published.
+
+        Returns:
+            When the newest published version was reviewed, or written if
+            it has no review time; None if nothing is published.
+        """
+        ...
+
 
 class UsageRepository(Protocol):
     """Stores what each User used on each day."""
@@ -2862,6 +2949,7 @@ class Repositories:
     life_threads: LifeThreadRepository
     observations: ObservationRepository
     patterns: PatternRepository
+    formulations: FormulationRepository
     curiosities: CuriosityRepository
     move_outcomes: MoveOutcomeRepository
     user_portraits: UserPortraitRepository

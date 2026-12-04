@@ -87,6 +87,14 @@ def test_admin_sees_every_user_with_counts_but_no_message_text(
         "life_thread_count": 0,
         "move_outcome_count": 0,
         "has_portrait": False,
+        "observation_count": 0,
+        "pattern_count": 0,
+        "formulation_counts": {
+            "hypothesised": 0,
+            "exploring": 0,
+            "supported_and_relevant": 0,
+            "set_aside": 0,
+        },
     }
     assert rows["user_ren@example.com"]["telegram_connected"] is False
     assert rows["user_ren@example.com"]["messages_sent"] == 0

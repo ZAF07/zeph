@@ -22,6 +22,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "life_threads", label: "Life Threads" },
   { id: "observations", label: "Observations" },
   { id: "patterns", label: "Patterns" },
+  { id: "formulations", label: "Formulations" },
   { id: "curiosities", label: "Curiosities" },
   { id: "move_outcomes", label: "Move Outcomes" },
   { id: "curiosity_asked_check", label: "Curiosity asked check" },

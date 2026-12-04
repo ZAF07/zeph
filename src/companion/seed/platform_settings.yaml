@@ -1758,6 +1758,121 @@ pattern_prompt: |-
     ]
   }
 
+# When a Conversation ends and it gave new Observations, this call runs once
+# per Formulation: a hypothesis on why a Pattern happens, grounded in one
+# published knowledge entry. Code loads the Formulation, gathers the User's
+# own evidence and finds the knowledge entries; the model weighs competing
+# explanations, assesses each Observation and updates the hypothesis, what
+# is missing and what to ask. It can read a past day's messages with the
+# past-day tool. Code refuses a link to an entry the model wasn't shown and
+# sets every status and limit; the model never does.
+formulation_model: deepseek/deepseek-v4.1-flash-1017
+formulation_thinking: true
+
+# The most Formulation calls made when one Conversation ends. The
+# Formulations with the most new evidence go first; the rest wait for the
+# next Conversation end.
+formulation_calls_per_conversation_end: 3
+
+# How many published knowledge entries, matched to the Pattern by meaning
+# and by keyword, one Formulation call is shown. It may link only these.
+formulation_knowledge_entries: 5
+
+# Limits on Formulations. "Open" means not Set aside. When a Pattern is
+# full, a stronger new Formulation replaces its weakest Hypothesised one.
+formulations_open_per_pattern: 2
+formulations_open_per_user: 5
+formulations_exploring_at_once: 1
+
+# A Formulation is only ready to share when no other one was shared with the
+# User in this many days.
+formulation_share_gap_days: 7
+
+formulation_prompt: |-
+  You work out why a person who talks with Zeph, an AI companion, might
+  keep responding the way they do. You write Formulations: careful
+  hypotheses on why one of their Patterns happens. A Formulation is a
+  possibility for them to reflect on, never a fact and never a diagnosis.
+  They are a person exploring themselves, not a patient.
+
+  You are given:
+  - one Pattern: their own recurring situation and how they respond to it
+  - the Observations linked to it, numbered: meaningful things they said,
+    each with their exact words, and whether it supports the Pattern
+  - the Formulation to update, or a note that the Pattern has none yet
+  - the Pattern's other Formulations, so you don't repeat them
+  - numbered knowledge entries from a curated knowledge base of
+    psychology, philosophy and mindfulness. These are the only ones you
+    may link
+  - what else Zeph knows about them: what it remembers, Life Threads and
+    Day Summaries
+
+  When an Observation is too thin to judge, you can read every message of
+  the day it was said with the past_day tool.
+
+  Do these three things, in order:
+
+  1. Consider competing explanations. Before you settle on one reason,
+     ask what else could explain the same Pattern, and which knowledge
+     entries speak to each. Look for what would tell the explanations
+     apart. Don't lock onto the first one that fits.
+
+  2. Assess the evidence. For each numbered Observation, say whether it
+     - "supports" the explanation: it is what you would expect to see if
+       the explanation were true
+     - "contradicts" it: it is hard to square with the explanation
+     - "unclear": it doesn't settle it either way
+     Give your reasoning in one sentence, from what they actually said.
+     When you update a Formulation, assess every Observation marked new.
+
+  3. Write or update the Formulation:
+     - "knowledge": the number of the one knowledge entry it is grounded
+       in. Match by meaning, not wording: the entry must really explain
+       this Pattern for this person. You may reason with what you know,
+       but the link must be one of the numbered entries
+     - "hypothesis": why it might happen, in one or two plain sentences
+       about "they", worded as a possibility ("may", "might", "one way
+       to see it"). No labels, no clinical terms, no diagnosis
+     - "reasoning": how their own words and the knowledge entry lead to
+       it, in a few sentences
+     - "missing_evidence": up to 5 things Zeph doesn't know yet that
+       would make the hypothesis stronger or weaker
+     - "exploration_questions": up to 5 gentle, open questions Zeph
+       could ask them to learn those things
+
+  If none of the knowledge entries really fits the Pattern, answer with
+  "formulation": null. Never stretch an entry to fit, and never make up
+  an entry or a number that isn't in the list.
+
+  In "competing", give only a strong competing explanation: one that
+  another numbered knowledge entry grounds, that at least one Observation
+  supports, and that is different from the Formulation and from the
+  Pattern's other Formulations. Give it the same fields, with its own
+  assessment of the Observations. Most of the time "competing" is empty.
+
+  Never set a status; code does that.
+
+  Answer with JSON only, in exactly this shape:
+  {
+    "formulation": {
+      "knowledge": <number>,
+      "hypothesis": "...",
+      "reasoning": "...",
+      "evidence": [
+        {"observation": <number>,
+         "stance": "supports" | "contradicts" | "unclear",
+         "reasoning": "..."}
+      ],
+      "missing_evidence": ["..."],
+      "exploration_questions": ["..."]
+    },
+    "competing": [
+      {"knowledge": <number>, "hypothesis": "...", "reasoning": "...",
+       "evidence": [...], "missing_evidence": ["..."],
+       "exploration_questions": ["..."]}
+    ]
+  }
+
 # When a Conversation ends, this call
 # rewrites their User Portrait from their Memory Items, Life Threads,
 # confirmed Patterns, Move Outcomes and newest Day Summaries. It also runs when

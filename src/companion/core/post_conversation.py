@@ -6,6 +6,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.curiosities import CuriosityKeeper
+from companion.core.formulations import FormulationKeeper
 from companion.core.life_threads import LifeThreadKeeper
 from companion.core.memory_retrieval import format_time
 from companion.core.model_call_log import start_trace
@@ -664,9 +665,10 @@ class PostConversationProcessor:
     all of that day's messages; everything else is learned from the
     Conversation that ended only, so nothing is learned twice. It changes
     their Memory Items, keeps the photos that matter to them as Shared
-    Photos, updates their Life Threads, writes their Observations and
-    links them to their Patterns, keeps their Curiosities and Move Outcomes
-    and then rewrites their User Portrait. Each Day Summary records
+    Photos, updates their Life Threads, writes their Observations, links
+    them to their Patterns and writes Formulations on why each Pattern
+    happens, keeps their Curiosities and Move Outcomes and then rewrites
+    their User Portrait. Each Day Summary records
     how their mood moved and what the Companion offered and how it landed,
     and is embedded, so it can be found by meaning however old it is.
     Separately from User Memory, it keeps the User's Personal Stickers.
@@ -681,6 +683,7 @@ class PostConversationProcessor:
         life_thread_keeper: LifeThreadKeeper,
         observation_keeper: ObservationKeeper,
         pattern_keeper: PatternKeeper,
+        formulation_keeper: FormulationKeeper,
         curiosity_keeper: CuriosityKeeper,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
@@ -703,6 +706,8 @@ class PostConversationProcessor:
                 about themselves, in their exact words.
             pattern_keeper: Links new Observations to the User's Patterns
                 and sets each Pattern's status.
+            formulation_keeper: Writes and updates the User's Formulations
+                and sets each one's status.
             curiosity_keeper: Writes, updates and closes the User's
                 Curiosities.
             move_outcome_keeper: Keeps what was learned about each Move made.
@@ -716,6 +721,7 @@ class PostConversationProcessor:
         self._life_thread_keeper = life_thread_keeper
         self._observation_keeper = observation_keeper
         self._pattern_keeper = pattern_keeper
+        self._formulation_keeper = formulation_keeper
         self._curiosity_keeper = curiosity_keeper
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
@@ -735,11 +741,13 @@ class PostConversationProcessor:
         again once, and if it is still unreadable nothing is saved, so a bad
         answer is never retried forever. Once the Conversation is marked
         processed, its Life Threads are kept, then its Observations are
-        written and linked to the User's Patterns (with no new Observations
-        the Pattern model isn't called), then its Curiosities are kept while
-        the Curiosities Feature works, then its Move Outcomes, and then the
-        User Portrait is rewritten; if any of them fails, the failure is
-        logged and not tried again, so nothing is ever added twice.
+        written and linked to the User's Patterns and their Formulations are
+        written and updated (with no new Observations neither the Pattern
+        model nor the Formulation model is called), then its Curiosities are
+        kept while the Curiosities Feature works, then its Move Outcomes, and
+        then the User Portrait is rewritten; if any of them fails, the
+        failure is logged and not tried again, so nothing is ever added
+        twice.
 
         Args:
             conversation: The ended Conversation.
@@ -762,7 +770,10 @@ class PostConversationProcessor:
             return
         self._day_memory_writer.write(snapshot, conversation, messages)
         self._keep_life_threads(snapshot, conversation.id, messages)
-        self._keep_patterns(snapshot, self._keep_observations(snapshot, messages))
+        new_observations = self._keep_observations(snapshot, messages)
+        self._keep_patterns(snapshot, new_observations)
+        if new_observations:
+            self._keep_formulations(snapshot)
         if snapshot.works(Feature.CURIOSITIES):
             self._keep_curiosities(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
@@ -823,6 +834,17 @@ class PostConversationProcessor:
             self._pattern_keeper.keep_from(snapshot, new_observations)
         except Exception:
             logger.exception("Could not keep Patterns")
+
+    def _keep_formulations(self, snapshot: UserSnapshot) -> None:
+        """Keep the User's Formulations, logging a failure instead of raising.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+        """
+        try:
+            self._formulation_keeper.keep_for(snapshot)
+        except Exception:
+            logger.exception("Could not keep Formulations")
 
     def _write_portrait(self, snapshot: UserSnapshot) -> None:
         """Rewrite the User's Portrait, logging a failure instead of raising.

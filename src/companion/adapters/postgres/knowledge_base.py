@@ -1,6 +1,7 @@
 import re
 from collections import defaultdict
 from collections.abc import Sequence
+from datetime import datetime
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
@@ -279,3 +280,21 @@ class PostgresKnowledgeBaseRepository:
                 by_id[version_id] for version_id in version_ids if version_id in by_id
             ]
             return with_claims_and_sources(connection, ordered)
+
+    def last_published_at(self) -> datetime | None:
+        """Tell when a knowledge version was last published.
+
+        Returns:
+            When the newest published version was reviewed, or written if
+            it has no review time; None if nothing is published.
+        """
+        published_at = func.coalesce(
+            knowledge_versions.c.reviewed_at, knowledge_versions.c.created_at
+        )
+        with self._database.connect() as connection:
+            newest: datetime | None = connection.execute(
+                select(func.max(published_at)).where(
+                    knowledge_versions.c.status == VersionStatus.PUBLISHED
+                )
+            ).scalar_one()
+        return newest
