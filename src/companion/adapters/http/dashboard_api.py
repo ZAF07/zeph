@@ -28,6 +28,8 @@ from companion.core.models import (
     MoveResult,
     MoveRole,
     OnboardingAnswers,
+    Pattern,
+    PatternStatus,
     PauseLength,
     PersonalSticker,
     PreferenceChanges,
@@ -276,6 +278,23 @@ class LifeThreadsResponse(BaseModel):
     threads: list[LifeThreadResponse]
 
 
+class PatternResponse(BaseModel):
+    """A Pattern: the User's own situation and response, and how well supported."""
+
+    id: str
+    name: str
+    description: str
+    situation: str
+    response: str
+    status: PatternStatus
+
+
+class PatternsResponse(BaseModel):
+    """A User's Patterns: Established first, then Emerging, then Faded."""
+
+    patterns: list[PatternResponse]
+
+
 class MoveOutcomeResponse(BaseModel):
     """What was learned about one Move: the moment, how it went and why."""
 
@@ -373,6 +392,25 @@ def to_life_thread_response(thread: LifeThread) -> LifeThreadResponse:
         story=thread.story,
         is_open=thread.is_open,
         updated_at=thread.updated_at,
+    )
+
+
+def to_pattern_response(pattern: Pattern) -> PatternResponse:
+    """Describe a Pattern for the Dashboard.
+
+    Args:
+        pattern: The Pattern.
+
+    Returns:
+        Its name, description, situation, response and status.
+    """
+    return PatternResponse(
+        id=str(pattern.id),
+        name=pattern.name,
+        description=pattern.description,
+        situation=pattern.situation,
+        response=pattern.response,
+        status=pattern.status,
     )
 
 
@@ -1061,6 +1099,44 @@ def build_dashboard_api_router(
             CoreError: 404 if the User has no such Life Thread.
         """
         user_memory_service.delete_thread(user.id, thread_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @router.get("/patterns")
+    def list_patterns(
+        user: Annotated[User, Depends(current_user)],
+    ) -> PatternsResponse:
+        """Return the User's Patterns: Established, then Emerging, then Faded.
+
+        Args:
+            user: The signed-in User.
+
+        Returns:
+            The Patterns.
+        """
+        return PatternsResponse(
+            patterns=[
+                to_pattern_response(pattern)
+                for pattern in user_memory_service.list_patterns(user.id)
+            ]
+        )
+
+    @router.delete("/patterns/{pattern_id}", status_code=status.HTTP_204_NO_CONTENT)
+    def delete_pattern(
+        user: Annotated[User, Depends(current_user)], pattern_id: UUID
+    ) -> Response:
+        """Delete one of the User's Patterns.
+
+        Args:
+            user: The signed-in User.
+            pattern_id: The Pattern's ID.
+
+        Returns:
+            An empty response.
+
+        Raises:
+            CoreError: 404 if the User has no such Pattern.
+        """
+        user_memory_service.delete_pattern(user.id, pattern_id)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     @router.get("/move-outcomes")

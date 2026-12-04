@@ -20,6 +20,7 @@ from sqlalchemy import (
     func,
     or_,
     select,
+    true,
     tuple_,
     update,
 )
@@ -53,6 +54,7 @@ from companion.adapters.postgres.tables import (
     need_ruled_out_moves,
     needs,
     observations,
+    pattern_evidence,
     patterns,
     pending_auth_account_deletions,
     personal_stickers,
@@ -104,6 +106,7 @@ from companion.core.models import (
     DailyUsage,
     DaySummary,
     Directness,
+    EvidenceStance,
     Feature,
     FeatureSwitch,
     GuessKind,
@@ -145,7 +148,14 @@ from companion.core.models import (
     Need,
     NeedDetails,
     NextDueTimeChange,
+    Observation,
+    ObservationToSave,
+    ObservationType,
     OfferedTool,
+    Pattern,
+    PatternEvidence,
+    PatternStatus,
+    PatternToSave,
     PersonalSticker,
     PlatformSettings,
     RepliedToSender,
@@ -159,6 +169,7 @@ from companion.core.models import (
     SaidReadUnclear,
     SharedPhoto,
     StoredSetting,
+    SupportingObservation,
     TelegramConnection,
     ThreadLeftAlone,
     ThreadReaction,
@@ -6028,6 +6039,71 @@ def _to_move_outcome(row: Row[Any]) -> MoveOutcome:
     )
 
 
+OBSERVATION_COLUMNS = [
+    column for column in observations.c if column.name != "embedding"
+]
+PATTERN_COLUMNS = [column for column in patterns.c if column.name != "embedding"]
+PATTERN_STATUS_ORDER = case(
+    {
+        PatternStatus.ESTABLISHED.value: 0,
+        PatternStatus.EMERGING.value: 1,
+        PatternStatus.FADED.value: 2,
+    },
+    value=patterns.c.status,
+)
+
+
+def _to_observation(row: Row[Any]) -> Observation:
+    """Turn an `observations` row into an Observation.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Observation.
+    """
+    return Observation(
+        id=row.id,
+        user_id=row.user_id,
+        message_id=row.message_id,
+        type=ObservationType(row.type),
+        description=row.description,
+        source_excerpt=row.source_excerpt,
+        occurred_at=row.occurred_at,
+        created_at=row.created_at,
+        situation=row.situation,
+        behaviour=row.behaviour,
+        thought=row.thought,
+        emotion=row.emotion,
+        outcome=row.outcome,
+    )
+
+
+def _to_pattern(row: Row[Any]) -> Pattern:
+    """Turn a `patterns` row into a Pattern.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Pattern.
+    """
+    return Pattern(
+        id=row.id,
+        user_id=row.user_id,
+        name=row.name,
+        description=row.description,
+        situation=row.situation,
+        response=row.response,
+        status=PatternStatus(row.status),
+        first_observed_at=row.first_observed_at,
+        last_observed_at=row.last_observed_at,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        reported_outcome=row.reported_outcome,
+    )
+
+
 class PostgresObservationRepository:
     """Stores Observations in Postgres, each with its embedding."""
 
@@ -6038,6 +6114,89 @@ class PostgresObservationRepository:
             database: Where to run queries: the engine, or one transaction.
         """
         self._database = database
+
+    def add_many(self, observations_to_save: Sequence[ObservationToSave]) -> None:
+        """Save new Observations, each with its embedding.
+
+        Args:
+            observations_to_save: The Observations to save.
+        """
+        if not observations_to_save:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(observations).values(
+                    [
+                        {
+                            "id": to_save.observation.id,
+                            "user_id": to_save.observation.user_id,
+                            "message_id": to_save.observation.message_id,
+                            "type": to_save.observation.type.value,
+                            "description": to_save.observation.description,
+                            "situation": to_save.observation.situation,
+                            "behaviour": to_save.observation.behaviour,
+                            "thought": to_save.observation.thought,
+                            "emotion": to_save.observation.emotion,
+                            "outcome": to_save.observation.outcome,
+                            "source_excerpt": to_save.observation.source_excerpt,
+                            "embedding": to_save.embedding,
+                            "occurred_at": to_save.observation.occurred_at,
+                            "created_at": to_save.observation.created_at,
+                        }
+                        for to_save in observations_to_save
+                    ]
+                )
+            )
+
+    def list_closest_earlier(
+        self,
+        user_id: UUID,
+        observation_ids: Sequence[UUID],
+        limit_each: int,
+        limit: int,
+    ) -> list[Observation]:
+        """Find a User's other Observations closest in meaning to some of theirs.
+
+        Args:
+            user_id: The User's ID; only their Observations are searched.
+            observation_ids: The Observations to search with; they are
+                never returned themselves.
+            limit_each: The most to find for each one searched with.
+            limit: The most to return in all.
+
+        Returns:
+            The Observations found, each once, the closest to the first one
+            searched with first.
+        """
+        if not observation_ids or limit_each < 1 or limit < 1:
+            return []
+        searched_with = observations.alias("searched_with")
+        closest = (
+            select(*OBSERVATION_COLUMNS)
+            .where(
+                observations.c.user_id == user_id,
+                observations.c.id.not_in(list(observation_ids)),
+            )
+            .order_by(
+                observations.c.embedding.cosine_distance(searched_with.c.embedding),
+                observations.c.created_at,
+            )
+            .limit(limit_each)
+            .lateral("closest")
+        )
+        statement = (
+            select(closest)
+            .select_from(searched_with.join(closest, true()))
+            .where(
+                searched_with.c.user_id == user_id,
+                searched_with.c.id.in_(list(observation_ids)),
+            )
+            .order_by(searched_with.c.created_at, searched_with.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        found = {row.id: _to_observation(row) for row in rows}
+        return list(found.values())[:limit]
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Observations, with their Pattern evidence.
@@ -6061,6 +6220,207 @@ class PostgresPatternRepository:
             database: Where to run queries: the engine, or one transaction.
         """
         self._database = database
+
+    def list_for_user(self, user_id: UUID) -> list[Pattern]:
+        """List a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Patterns: Established first, then Emerging, then Faded,
+            the latest observed first in each.
+        """
+        statement = (
+            select(*PATTERN_COLUMNS)
+            .where(patterns.c.user_id == user_id)
+            .order_by(
+                PATTERN_STATUS_ORDER,
+                patterns.c.last_observed_at.desc(),
+                patterns.c.id,
+            )
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [_to_pattern(row) for row in rows]
+
+    def list_evidence_for(
+        self, observation_ids: Sequence[UUID]
+    ) -> list[PatternEvidence]:
+        """List the Pattern evidence some Observations already have.
+
+        Args:
+            observation_ids: The Observations' IDs.
+
+        Returns:
+            Their links to Patterns.
+        """
+        if not observation_ids:
+            return []
+        statement = (
+            select(pattern_evidence)
+            .where(pattern_evidence.c.observation_id.in_(list(observation_ids)))
+            .order_by(pattern_evidence.c.created_at, pattern_evidence.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            PatternEvidence(
+                id=row.id,
+                pattern_id=row.pattern_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                reasoning=row.reasoning,
+                created_at=row.created_at,
+            )
+            for row in rows
+        ]
+
+    def list_supporting(self, user_id: UUID) -> list[SupportingObservation]:
+        """List what supports each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per supporting Observation of each of their Patterns.
+        """
+        statement = (
+            select(
+                pattern_evidence.c.pattern_id,
+                observations.c.situation,
+                observations.c.occurred_at,
+            )
+            .select_from(
+                pattern_evidence.join(patterns).join(
+                    observations,
+                    observations.c.id == pattern_evidence.c.observation_id,
+                )
+            )
+            .where(
+                patterns.c.user_id == user_id,
+                pattern_evidence.c.stance == EvidenceStance.SUPPORTS.value,
+            )
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            SupportingObservation(
+                pattern_id=row.pattern_id,
+                situation=row.situation,
+                occurred_at=row.occurred_at,
+            )
+            for row in rows
+        ]
+
+    def save_changes(
+        self, added: Sequence[PatternToSave], evidence: Sequence[PatternEvidence]
+    ) -> None:
+        """Save new Patterns and new evidence links together, or neither.
+
+        A link to a Pattern the User deleted meanwhile is left out, and a
+        link a pair already has is kept as it was.
+
+        Args:
+            added: The Patterns to start, each with its embedding.
+            evidence: The links to add, to new or stored Patterns.
+        """
+        with self._database.begin() as connection:
+            if added:
+                connection.execute(
+                    insert(patterns).values(
+                        [
+                            {
+                                **asdict(to_save.pattern),
+                                "status": to_save.pattern.status.value,
+                                "embedding": to_save.embedding,
+                            }
+                            for to_save in added
+                        ]
+                    )
+                )
+            stored_pattern_ids = set(
+                connection.execute(
+                    select(patterns.c.id)
+                    .where(patterns.c.id.in_({link.pattern_id for link in evidence}))
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            links = [
+                {**asdict(link), "stance": link.stance.value}
+                for link in evidence
+                if link.pattern_id in stored_pattern_ids
+            ]
+            if links:
+                connection.execute(
+                    insert(pattern_evidence)
+                    .values(links)
+                    .on_conflict_do_nothing(
+                        constraint="uq_pattern_evidence_pattern_observation"
+                    )
+                )
+
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
+        """Store some Patterns' status and first and last observed times.
+
+        Args:
+            changed: The Patterns, with their new status and times.
+        """
+        with self._database.begin() as connection:
+            for pattern in changed:
+                connection.execute(
+                    update(patterns)
+                    .where(patterns.c.id == pattern.id)
+                    .values(
+                        status=pattern.status.value,
+                        first_observed_at=pattern.first_observed_at,
+                        last_observed_at=pattern.last_observed_at,
+                        updated_at=pattern.updated_at,
+                    )
+                )
+
+    def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
+        """Delete one of a User's Patterns, with its evidence.
+
+        The Observations linked to it and to no other Pattern are deleted
+        too.
+
+        Args:
+            user_id: The User's ID.
+            pattern_id: The Pattern's ID.
+
+        Returns:
+            True if it was deleted; False if the User has no such Pattern.
+        """
+        other_links = pattern_evidence.alias("other_links")
+        only_this_patterns_observations = (
+            select(pattern_evidence.c.observation_id)
+            .where(pattern_evidence.c.pattern_id == pattern_id)
+            .where(
+                ~select(other_links.c.id)
+                .where(
+                    other_links.c.observation_id == pattern_evidence.c.observation_id,
+                    other_links.c.pattern_id != pattern_id,
+                )
+                .exists()
+            )
+        )
+        with self._database.begin() as connection:
+            owned = connection.execute(
+                select(patterns.c.id)
+                .where(patterns.c.user_id == user_id, patterns.c.id == pattern_id)
+                .with_for_update()
+            ).first()
+            if owned is None:
+                return False
+            connection.execute(
+                delete(observations).where(
+                    observations.c.user_id == user_id,
+                    observations.c.id.in_(only_this_patterns_observations),
+                )
+            )
+            connection.execute(delete(patterns).where(patterns.c.id == pattern_id))
+        return True
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Patterns, with their evidence.

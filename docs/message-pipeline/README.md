@@ -60,7 +60,9 @@ flowchart TD
 
     subgraph END[Conversation end, in order]
       E1[a. Day Summary, Memory Items, Shared Photos] --> E2[b. Life Threads]
-      E2 --> E4[d. Curiosities<br/>then code writes a Fill a gap one]
+      E2 --> E3[c. Observations<br/>model; code checks each quote]
+      E3 --> E3B[c2. Patterns<br/>model links; code sets status<br/>no model call without new Observations]
+      E3B --> E4[d. Curiosities<br/>then code writes a Fill a gap one]
       E4 --> E5[e. Move Outcomes]
       E5 --> E6[f. User Portrait]
     end
@@ -193,6 +195,20 @@ After the quiet gap (Admin-set), these run in order, each using what the earlier
 
 - *Removed 4 Dec 2026 (intelligence-engine issue 01, ADR-0038): b2. Pattern tagging, b3. Pattern scoring, b4. the ready gate (and its "Other side" call), c. Patterns (`pattern_keeping_prompt`), c2. Familiarity, d2. the Agenda and d3. starter Thought Experiments, with their prompts, settings, the Patterns tab and the kept quotes on the Memories page. A Conversation end now runs: a. Day Summary, Memory Items, Shared Photos → b. Life Threads → d. Curiosities (then code writes a Fill a gap one) → e. Move Outcomes → f. User Portrait. The Intelligence Engine adds Observations and Patterns after Life Threads (issue 03) and Formulations after them (issue 04). The old steps' history is in `docs/pattern-pipeline/README.md`.*
 
+### c. Observations
+
+- **What:** the meaningful things the User said about themselves in the Conversation, each from one message with their exact words. Small talk gives none.
+- **Why:** everything the Intelligence Engine later says about a User must rest on what they actually said.
+- **How:** one model call, then code drops any Observation whose quote isn't word for word in its message.
+- *Built (4 Dec 2026, intelligence-engine issue 03): `ObservationKeeper` in `core/observations.py`. The model sees the whole Conversation, the User's messages with text numbered (`[2] Person: …`, their exact text) and Zeph's lines without a number, as context only. Each Observation names one message number, one of the 7 types (experience, behaviour, emotion, belief, value, preference, intention), a description, the quote, and where the User said them the situation, behaviour, thought, emotion and outcome. `plan_observations` drops one with an unknown message, an unknown type, no description, or a quote that isn't an exact part of that message's text (`quote_is_in_message`: character for character, so a changed capital letter or apostrophe drops it). Each kept one is embedded (its type, description and parts; fastembed passages) and saved in `observations` with `occurred_at` = when the message was sent. If the embedder fails nothing is saved (the column is required). An unreadable answer is asked again once. Message Retention deletes the message row and the foreign key empties `message_id`; the quote (`source_excerpt`) stays (ADR-0027). Prompt, model and thinking are the Platform Settings `observation_prompt`, `observation_model`, `observation_thinking`; Model Call Log step `observations`.*
+
+### c2. Patterns
+
+- **What:** links the new Observations to the User's Patterns (supports, contradicts or unclear, with reasoning), and starts a Pattern when at least 2 Observations share a similar situation and response.
+- **Why:** a Pattern is what the User keeps doing in a kind of situation; one story told once is never one.
+- **How:** one model call, only when the Conversation gave new Observations; then code sets every Pattern's status.
+- *Built (4 Dec 2026, intelligence-engine issue 03): `PatternKeeper` in `core/patterns.py`. The model is shown, with one numbering, the new Observations, then the User's earlier Observations closest in meaning (the 3 closest to each new one by embedding, at most 12, one query), each with the links it already has, and all the User's Patterns, numbered. It answers with `links` (Observation number, Pattern number, stance, reasoning) and `new_patterns` (name, description, situation, response, optional reported outcome, and the Observations it rests on, each with reasoning). Code (`plan_links`, `plan_new_patterns`) skips a link with an unknown number, stance or no reasoning, or one the pair already has; a new Pattern needs all four texts and at least 2 known Observations, at least one new and at least one earlier (so one Conversation alone never starts a Pattern), and its Observations are saved as supporting evidence in `pattern_evidence`. New Patterns are embedded (name, situation, response). Then `pattern_status` sets each of the User's Patterns: **Faded** when its newest supporting Observation is older than the Platform Setting `pattern_fade_days` (90), else **Established** with 4 or more supporting Observations from at least 2 different situations, else **Emerging**. This runs at every Conversation end, also with no new Observations (no model call then), so a Pattern fades on time and one new supporting Observation brings it back. Prompt, model and thinking are `pattern_prompt`, `pattern_model`, `pattern_thinking`; Model Call Log step `patterns`. Users see and delete their Patterns on the Memories page's Patterns tab (`GET` and `DELETE /api/patterns`); deleting one removes its evidence links and the Observations linked to it and to no other Pattern, so it isn't built again from them. The tab shows a Pattern as Faded once its newest supporting Observation is older than the fade time, also between Conversation ends (`shown_status`). Limits: "different situations" is counted from the Observations' `situation` text, ignoring case and spacing (Observations hold no Life Thread link), so two wordings of one situation count as two; an Observation with no situation adds none. The stored status of a User who never chats again stays as last set (only the tab shows it Faded). Formulations (issue 04) come after this step.*
+
 ### d. Curiosities
 
 - **What:** questions to ask later: follow-ups (including how a commitment went, once its day has passed), gaps, look-backs, an unmade next Move.
@@ -245,6 +261,8 @@ Every prompt is an Admin-editable Platform Setting (key in `platform_settings`),
 | Check-in on its own | `check_in_prompt` | **yes** | Check-in Kinds, recent Check-ins, Shared Photos, due Curiosities (never a Fill a gap one), memory, the last unfinished learning aim | `core/check_ins.py` |
 | Conversation end a. | `memory_processing_prompt` | no | Memory Categories, current Memory Items, photos sent, moods through the day, the day's earlier Conversations, the Conversation that just ended. Writes the Day Summary. | `core/post_conversation.py` |
 | Conversation end b. | `life_thread_keeping_prompt` | no | Today, the Threads it may touch, the Conversation | `core/life_threads.py` |
+| Conversation end c. | `observation_prompt` | no | The Conversation, the User's messages numbered with their exact text | `core/observations.py` |
+| Conversation end c2. | `pattern_prompt` | no | The new Observations, the earlier ones closest in meaning with the links they have, the User's Patterns | `core/patterns.py` |
 | Conversation end d. | `curiosity_keeping_prompt` | no | Today, Memory Items, Threads touched, Curiosities waiting (with "not before" and "ask by" days) or raised, each with its goal and kind of guess, those asked recently, the unmade next Move, the Conversation | `core/curiosities.py` |
 | Conversation end e. | `move_outcome_keeping_prompt` | no | The Moves each Reply Plan made, with the Understanding's mood, the Conversation | `core/move_outcomes.py` |
 | Conversation end f. | `portrait_prompt` | no | Memory Items, Threads, Move Outcomes, recent Summaries | `core/user_portrait.py` |

@@ -86,6 +86,7 @@ const settings: AdminSettings = {
   ),
   life_threads_closeness_percent: seeded(68),
   life_thread_brushed_off_wait_days: seeded(14),
+  pattern_fade_days: seeded(90),
   curiosity_wait_again_days_gentle: seeded(
     5,
     "Days Zeph waits before asking a gentle User about it again.",

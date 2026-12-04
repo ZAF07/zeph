@@ -1,4 +1,5 @@
 import logging
+from dataclasses import replace
 from uuid import UUID, uuid4
 
 from companion.core.errors import NotFoundError
@@ -12,12 +13,15 @@ from companion.core.models import (
     MemoryItem,
     MemorySource,
     MoveOutcome,
+    Pattern,
     User,
     UserPortrait,
 )
+from companion.core.patterns import shown_status
 from companion.core.platform_settings import (
     ONBOARDING_NAME_MEMORY_CATEGORY,
     ONBOARDING_REASONS_MEMORY_CATEGORY,
+    PATTERN_FADE,
 )
 from companion.core.ports import Clock, Repositories
 
@@ -40,6 +44,12 @@ class LifeThreadNotFoundError(MemoryNotFoundError):
     """Raised when a User has no Life Thread with that ID."""
 
     shown_message = "Life Thread not found"
+
+
+class PatternNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Pattern with that ID."""
+
+    shown_message = "Pattern not found"
 
 
 class MoveOutcomeNotFoundError(MemoryNotFoundError):
@@ -179,6 +189,38 @@ class UserMemoryService:
         if not self._repositories.life_threads.delete(user_id, thread_id):
             raise LifeThreadNotFoundError
         self._rewrite_portrait(user_id)
+
+    def list_patterns(self, user_id: UUID) -> list[Pattern]:
+        """List a User's Patterns: Established, then Emerging, then Faded.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Patterns.
+        """
+        now = self._clock.now()
+        fade_after = self._repositories.platform_settings.load().get(PATTERN_FADE)
+        return [
+            replace(pattern, status=shown_status(pattern, now, fade_after))
+            for pattern in self._repositories.patterns.list_for_user(user_id)
+        ]
+
+    def delete_pattern(self, user_id: UUID, pattern_id: UUID) -> None:
+        """Delete one of a User's Patterns, so Zeph forgets it.
+
+        Its evidence links go with it, and so do the Observations linked
+        to it and to no other Pattern, so it isn't built again from them.
+
+        Args:
+            user_id: The User's ID.
+            pattern_id: The Pattern's ID.
+
+        Raises:
+            PatternNotFoundError: If the User has no such Pattern.
+        """
+        if not self._repositories.patterns.delete(user_id, pattern_id):
+            raise PatternNotFoundError
 
     def list_move_outcomes(self, user_id: UUID) -> list[MoveOutcome]:
         """List a User's Move Outcomes, newest made first.

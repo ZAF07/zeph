@@ -178,6 +178,11 @@ const fieldSections: {
         unit: "days",
       },
       {
+        key: "pattern_fade_days",
+        label: "Days before a Pattern fades",
+        unit: "days",
+      },
+      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",

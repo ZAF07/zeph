@@ -51,6 +51,11 @@ from companion.core.models import (
     Need,
     NeedDetails,
     NextDueTimeChange,
+    Observation,
+    ObservationToSave,
+    Pattern,
+    PatternEvidence,
+    PatternToSave,
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
@@ -62,6 +67,7 @@ from companion.core.models import (
     SharedPhoto,
     StickerImage,
     StoredSetting,
+    SupportingObservation,
     TelegramConnection,
     Understanding,
     UnderstandingShape,
@@ -1238,6 +1244,36 @@ class LifeThreadRepository(Protocol):
 class ObservationRepository(Protocol):
     """Stores the Observations drawn from what each User said."""
 
+    def add_many(self, observations_to_save: Sequence[ObservationToSave]) -> None:
+        """Save new Observations, each with its embedding.
+
+        Args:
+            observations_to_save: The Observations to save.
+        """
+        ...
+
+    def list_closest_earlier(
+        self,
+        user_id: UUID,
+        observation_ids: Sequence[UUID],
+        limit_each: int,
+        limit: int,
+    ) -> list[Observation]:
+        """Find a User's other Observations closest in meaning to some of theirs.
+
+        Args:
+            user_id: The User's ID; only their Observations are searched.
+            observation_ids: The Observations to search with; they are
+                never returned themselves.
+            limit_each: The most to find for each one searched with.
+            limit: The most to return in all.
+
+        Returns:
+            The Observations found, each once, the closest to the first one
+            searched with first.
+        """
+        ...
+
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Observations, with their Pattern evidence.
 
@@ -1249,6 +1285,76 @@ class ObservationRepository(Protocol):
 
 class PatternRepository(Protocol):
     """Stores each User's Patterns: their own situation and response."""
+
+    def list_for_user(self, user_id: UUID) -> list[Pattern]:
+        """List a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Patterns: Established first, then Emerging, then Faded,
+            the latest observed first in each.
+        """
+        ...
+
+    def list_evidence_for(
+        self, observation_ids: Sequence[UUID]
+    ) -> list[PatternEvidence]:
+        """List the Pattern evidence some Observations already have.
+
+        Args:
+            observation_ids: The Observations' IDs.
+
+        Returns:
+            Their links to Patterns.
+        """
+        ...
+
+    def list_supporting(self, user_id: UUID) -> list[SupportingObservation]:
+        """List what supports each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per supporting Observation of each of their Patterns.
+        """
+        ...
+
+    def save_changes(
+        self, added: Sequence[PatternToSave], evidence: Sequence[PatternEvidence]
+    ) -> None:
+        """Save new Patterns and new evidence links together, or neither.
+
+        Args:
+            added: The Patterns to start, each with its embedding.
+            evidence: The links to add, to new or stored Patterns.
+        """
+        ...
+
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
+        """Store some Patterns' status and first and last observed times.
+
+        Args:
+            changed: The Patterns, with their new status and times.
+        """
+        ...
+
+    def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
+        """Delete one of a User's Patterns, with its evidence.
+
+        The Observations linked to it and to no other Pattern are deleted
+        too.
+
+        Args:
+            user_id: The User's ID.
+            pattern_id: The Pattern's ID.
+
+        Returns:
+            True if it was deleted; False if the User has no such Pattern.
+        """
+        ...
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Patterns, with their evidence.

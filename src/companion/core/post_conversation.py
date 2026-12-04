@@ -24,6 +24,7 @@ from companion.core.models import (
     MemorySource,
     MessageDirection,
     ModelStep,
+    Observation,
     PlatformSettings,
     SharedPhoto,
     TraceKind,
@@ -31,6 +32,8 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.move_outcomes import MoveOutcomeKeeper
+from companion.core.observations import ObservationKeeper
+from companion.core.patterns import PatternKeeper
 from companion.core.personal_stickers import PersonalStickerKeeper
 from companion.core.platform_settings import (
     MEMORY_PROCESSING_MODEL,
@@ -662,9 +665,9 @@ class PostConversationProcessor:
     all of that day's messages; everything else is learned from the
     Conversation that ended only, so nothing is learned twice. It changes
     their Memory Items, keeps the photos that matter to them as Shared
-    Photos, updates their Life Threads, keeps
-    their Curiosities and Move Outcomes and then rewrites their User
-    Portrait. Each Day Summary records
+    Photos, updates their Life Threads, writes their Observations and
+    links them to their Patterns, keeps their Curiosities and Move Outcomes
+    and then rewrites their User Portrait. Each Day Summary records
     how their mood moved and what the Companion offered and how it landed,
     and is embedded, so it can be found by meaning however old it is.
     Separately from User Memory, it keeps the User's Personal Stickers.
@@ -677,6 +680,8 @@ class PostConversationProcessor:
         chat_model: UsageRecordingChatModel,
         personal_sticker_keeper: PersonalStickerKeeper,
         life_thread_keeper: LifeThreadKeeper,
+        observation_keeper: ObservationKeeper,
+        pattern_keeper: PatternKeeper,
         curiosity_keeper: CuriosityKeeper,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
@@ -695,6 +700,10 @@ class PostConversationProcessor:
             personal_sticker_keeper: Keeps the stickers the User sent whose
                 meaning was clear.
             life_thread_keeper: Starts and adds to the User's Life Threads.
+            observation_keeper: Writes the meaningful things the User said
+                about themselves, in their exact words.
+            pattern_keeper: Links new Observations to the User's Patterns
+                and sets each Pattern's status.
             curiosity_keeper: Writes, updates and closes the User's
                 Curiosities.
             move_outcome_keeper: Keeps what was learned about each Move made.
@@ -706,6 +715,8 @@ class PostConversationProcessor:
         self._user_snapshots = user_snapshots
         self._personal_sticker_keeper = personal_sticker_keeper
         self._life_thread_keeper = life_thread_keeper
+        self._observation_keeper = observation_keeper
+        self._pattern_keeper = pattern_keeper
         self._curiosity_keeper = curiosity_keeper
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
@@ -725,10 +736,12 @@ class PostConversationProcessor:
         and the photos to keep as Shared Photos; an unreadable answer is asked
         again once, and if it is still unreadable nothing is saved, so a bad
         answer is never retried forever. Once the Conversation is marked
-        processed, its Life Threads are kept, then its Curiosities while the
-        Curiosities Feature works, then its Move Outcomes, and then the User
-        Portrait is rewritten; if any of them fails, the failure is logged and
-        not tried again, so nothing is ever added twice.
+        processed, its Life Threads are kept, then its Observations are
+        written and linked to the User's Patterns (with no new Observations
+        the Pattern model isn't called), then its Curiosities are kept while
+        the Curiosities Feature works, then its Move Outcomes, and then the
+        User Portrait is rewritten; if any of them fails, the failure is
+        logged and not tried again, so nothing is ever added twice.
 
         Args:
             conversation: The ended Conversation.
@@ -751,6 +764,7 @@ class PostConversationProcessor:
             return
         self._day_memory_writer.write(snapshot, conversation, messages)
         self._keep_life_threads(snapshot, conversation.id, messages)
+        self._keep_patterns(snapshot, self._keep_observations(snapshot, messages))
         if snapshot.works(Feature.CURIOSITIES):
             self._keep_curiosities(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
@@ -779,6 +793,38 @@ class PostConversationProcessor:
         except Exception:
             logger.exception("Could not keep Life Threads")
             return []
+
+    def _keep_observations(
+        self, snapshot: UserSnapshot, messages: list[ConversationMessage]
+    ) -> list[Observation]:
+        """Write the User's Observations, logging a failure instead of raising.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            messages: Its messages, oldest first.
+
+        Returns:
+            The Observations the Conversation gave; none if writing failed.
+        """
+        try:
+            return self._observation_keeper.keep_from(snapshot, messages)
+        except Exception:
+            logger.exception("Could not write Observations")
+            return []
+
+    def _keep_patterns(
+        self, snapshot: UserSnapshot, new_observations: list[Observation]
+    ) -> None:
+        """Keep the User's Patterns, logging a failure instead of raising.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            new_observations: The Observations the Conversation gave.
+        """
+        try:
+            self._pattern_keeper.keep_from(snapshot, new_observations)
+        except Exception:
+            logger.exception("Could not keep Patterns")
 
     def _write_portrait(self, snapshot: UserSnapshot) -> None:
         """Rewrite the User's Portrait, logging a failure instead of raising.

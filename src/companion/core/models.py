@@ -1167,6 +1167,167 @@ class LifeThreadToSave:
     embedding: list[float] | None
 
 
+class ObservationType(StrEnum):
+    """What kind of thing an Observation notes about a User."""
+
+    EXPERIENCE = "experience"
+    BEHAVIOUR = "behaviour"
+    EMOTION = "emotion"
+    BELIEF = "belief"
+    VALUE = "value"
+    PREFERENCE = "preference"
+    INTENTION = "intention"
+
+
+@dataclass(frozen=True)
+class Observation:
+    """One meaningful thing a User said about themselves, in their exact words.
+
+    Attributes:
+        id: Our ID for the Observation.
+        user_id: The User it is about.
+        message_id: The message it came from; None once Message Retention
+            deleted that message.
+        type: What kind of thing it notes.
+        description: What it notes, in one plain sentence.
+        source_excerpt: The User's exact words it rests on, kept after the
+            message is gone.
+        occurred_at: When the User said it.
+        created_at: When the Observation was written.
+        situation: The situation they were in; None if they didn't say.
+        behaviour: What they did; None if they didn't say.
+        thought: What they thought; None if they didn't say.
+        emotion: What they felt; None if they didn't say.
+        outcome: What came of it; None if they didn't say.
+    """
+
+    id: UUID
+    user_id: UUID
+    message_id: UUID | None
+    type: ObservationType
+    description: str
+    source_excerpt: str
+    occurred_at: datetime
+    created_at: datetime
+    situation: str | None = None
+    behaviour: str | None = None
+    thought: str | None = None
+    emotion: str | None = None
+    outcome: str | None = None
+
+
+@dataclass(frozen=True)
+class ObservationToSave:
+    """A new Observation with its embedding, so it can be found by meaning.
+
+    Attributes:
+        observation: The Observation.
+        embedding: Its description and parts, embedded.
+    """
+
+    observation: Observation
+    embedding: list[float]
+
+
+class PatternStatus(StrEnum):
+    """How well supported a Pattern is; always set by code."""
+
+    EMERGING = "emerging"
+    ESTABLISHED = "established"
+    FADED = "faded"
+
+
+class EvidenceStance(StrEnum):
+    """What an Observation says about a Pattern."""
+
+    SUPPORTS = "supports"
+    CONTRADICTS = "contradicts"
+    UNCLEAR = "unclear"
+
+
+@dataclass(frozen=True)
+class Pattern:
+    """A User's own recurring situation and how they respond to it.
+
+    Attributes:
+        id: Our ID for the Pattern.
+        user_id: The User whose Pattern it is.
+        name: A short name for it.
+        description: What it is, in one or two plain sentences.
+        situation: The kind of situation it shows up in.
+        response: How the User responds in that situation.
+        status: How well supported it is.
+        first_observed_at: When its oldest supporting Observation was said.
+        last_observed_at: When its newest supporting Observation was said.
+        created_at: When the Pattern was first written.
+        updated_at: When it last changed.
+        reported_outcome: What the User says comes of it; None if not said.
+    """
+
+    id: UUID
+    user_id: UUID
+    name: str
+    description: str
+    situation: str
+    response: str
+    status: PatternStatus
+    first_observed_at: datetime
+    last_observed_at: datetime
+    created_at: datetime
+    updated_at: datetime
+    reported_outcome: str | None = None
+
+
+@dataclass(frozen=True)
+class PatternEvidence:
+    """A link from one Observation to one Pattern, with why.
+
+    Attributes:
+        id: Our ID for the link.
+        pattern_id: The Pattern.
+        observation_id: The Observation.
+        stance: Whether the Observation supports the Pattern, goes against
+            it, or is unclear.
+        reasoning: Why, in the model's words.
+        created_at: When the link was made.
+    """
+
+    id: UUID
+    pattern_id: UUID
+    observation_id: UUID
+    stance: EvidenceStance
+    reasoning: str
+    created_at: datetime
+
+
+@dataclass(frozen=True)
+class PatternToSave:
+    """A new Pattern with its embedding, so it can be found by meaning.
+
+    Attributes:
+        pattern: The Pattern.
+        embedding: Its situation and response, embedded.
+    """
+
+    pattern: Pattern
+    embedding: list[float]
+
+
+@dataclass(frozen=True)
+class SupportingObservation:
+    """What a Pattern's status needs to know about one supporting Observation.
+
+    Attributes:
+        pattern_id: The Pattern it supports.
+        situation: The situation the Observation was in; None if not said.
+        occurred_at: When the User said it.
+    """
+
+    pattern_id: UUID
+    situation: str | None
+    occurred_at: datetime
+
+
 class BringUpWay(StrEnum):
     """How the reply should bring up something from the past."""
 
@@ -2332,6 +2493,8 @@ class ModelStep(StrEnum):
     CHECK_IN = "check_in"
     CONVERSATION_END = "conversation_end"
     LIFE_THREADS = "life_threads"
+    OBSERVATIONS = "observations"
+    PATTERNS = "patterns"
     CURIOSITIES = "curiosities"
     MOVE_OUTCOMES = "move_outcomes"
     CURIOSITY_ASKED_CHECK = "curiosity_asked_check"

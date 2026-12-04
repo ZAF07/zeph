@@ -299,6 +299,8 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         portrait_prompt=seeded_settings["portrait_prompt"],
         curiosity_keeping_prompt=seeded_settings["curiosity_keeping_prompt"],
         move_outcome_keeping_prompt=seeded_settings["move_outcome_keeping_prompt"],
+        observation_prompt=seeded_settings["observation_prompt"],
+        pattern_prompt=seeded_settings["pattern_prompt"],
     )
 
 
