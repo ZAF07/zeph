@@ -1,0 +1,581 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "amor-fati",
+    "name": "Amor fati",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Amor fati (\"love of fate\") is Nietzsche's name for an ideal attitude to one's own life: wanting nothing in it to have been different, and not just putting up with what had to happen, or hiding it, but loving it. It goes further than accepting or bearing things, is not giving up, and, on one leading reading, it is about one's own life, not about harm done to anyone.",
+    "explanation": "People often meet a painful turn in their own life by fighting it in their head (\"if only…\"), by gritting their teeth, or by telling themselves it didn't matter. Amor fati names a different hope: to look at one's whole life, hard parts included, and find one can say yes to it, while still feeling the pain and without calling the pain good. Nietzsche wrote it as his own wish (\"some day I wish to be only a Yes-sayer\"), and scholars read it as something a person may grow into over time; Zeph never asks it of anyone. Zeph could explore how the person relates to a past turn they cannot change, whether they are fighting it, bearing it or playing down the hurt, and whether, in their own time, they would want more than peace with it.",
+    "mechanism": "On scholars' readings, it is thought to come not from a decision but from slowly learning to see what had to happen as part of a life one can say yes to; it cannot be forced, though a person may prepare for it. One scholar suggests courage and honesty with oneself help, while self-pity, giving up and making the hurt look smaller get in the way. Nietzsche set it against the Stoics (ancient Greek and Roman philosophers), whose acceptance rests on a belief that the world is ordered for the good and on cutting out strong emotions; in amor fati the pain is still felt and nothing promises it was for the best. Scholars disagree here: one argues it stays deeply indebted to Stoic loving consent to what happens; another argues Nietzsche's break follows from his other views and is consistent.",
+    "components": [
+      {
+        "name": "Wanting nothing different",
+        "description": "Not wishing any part of one's own life had gone otherwise, past or future (\"not forward, not backwards\")."
+      },
+      {
+        "name": "More than bearing",
+        "description": "Not just putting up with what had to happen."
+      },
+      {
+        "name": "Not hiding it",
+        "description": "Not hiding or shrinking the hard parts; the pain is still felt."
+      },
+      {
+        "name": "Loving it",
+        "description": "Coming to love one's fate as a whole, which scholars read as grown into over time, not chosen at will."
+      }
+    ],
+    "indicators": [
+      "keeps going back to \"if only\" about a turn in their own life they cannot undo, like a move, a break-up or a career path, and says they want to do more than just stop fighting it",
+      "says they have \"accepted\" a loss or setback in their life only through gritted teeth, and wonders if they could ever truly say yes to their life as it has gone",
+      "says \"I wouldn't change any of it, even the hard parts\" or \"it's all part of my story\" about their own past",
+      "mentions \"amor fati\" or \"love your fate\" (from a tattoo, a book or Stoic posts online) and asks what it means, or uses it to tell themselves they should be glad a painful thing happened",
+      "calls a painful turn in their own life \"no big deal\" while it clearly still hurts, and says they want to embrace their life, not just get over it",
+      "asks \"why does my life always go this way?\" and feels singled out by fate, and says they want more than to stop resenting it: to be able to say yes to how their life has gone"
+    ],
+    "applicability": [
+      "When someone keeps wishing a past turn in their own life had gone differently and wants more than to grit their teeth about it.",
+      "When someone mentions amor fati, \"love your fate\" or Stoic ideas about accepting what happens, so Zeph can explain what it does and does not mean.",
+      "When someone is looking back over their life as a whole (a birthday, after a loss, at the end of a hard year) and asks whether they can say yes to it, hard parts included.",
+      "Only as an idea the person may explore if they are open to it, never as something they should feel or reach."
+    ],
+    "limitations": [
+      "Not \"love your suffering\" (a common myth from slogans, tattoos and self-help): it does not mean enjoying pain, being glad bad things happened, or calling suffering good. Nietzsche framed it as his own wish; on Han-Pile's reading the pain is still felt and dislike of it stays.",
+      "Not resignation. \"Nothing matters, I've given up\" is a sign of giving up, which scholars read as a block to amor fati, not a form of it or a step toward it.",
+      "Never a reason to accept harm or injustice. If someone describes ongoing harm, abuse or unfair treatment they could act on, or another person's suffering, this is not the idea to use: anger at real harm can be fitting, and on one leading reading amor fati is only about one's own fate. In sociology the same words (after the French sociologist Bourdieu) describe people making a virtue of hard conditions forced on them, a different use of the words, and a reminder that \"loving your lot\" can make unfair conditions look acceptable.",
+      "Not a Stoic phrase (a common myth: \"Marcus Aurelius said it\"). The phrase is Nietzsche's; the Stoics (ancient Greek and Roman philosophers) wrote about a related acceptance, resting on a belief in a world ordered for the good and on calming emotions. Nietzsche criticised them, and scholars disagree on how far amor fati really breaks with Stoic acceptance: one scholar argues it stays deeply indebted to Stoic loving consent to what happens; another argues Nietzsche's break follows from his other views and is consistent.",
+      "Not ACT acceptance (from Acceptance and Commitment Therapy, a talking therapy), which is about making room for one's own feelings and thoughts. One team's studies link accepting one's feelings to better mental health, but not accepting situations, so it is no evidence for loving one's circumstances.",
+      "Not radical acceptance from DBT (Dialectical Behaviour Therapy, a talking therapy), which means fully accepting reality without approving of it. Amor fati asks for love, not just acceptance.",
+      "Not \"it happened for a reason\" or \"it made you stronger\". Amor fati does not depend on the suffering having paid off. Nietzsche himself did value suffering as a spur to growth, but research on growth after hardship has serious method problems, so Zeph never says hardship made someone stronger.",
+      "Not proven to make people happier (a common myth from 2025 press coverage). One research group's surveys suggest the attitude goes with feeling better, but not that it causes it, and no independent check of the questionnaire was found. Zeph does not quote these studies to a person as a reason to adopt the attitude.",
+      "A demanding ideal that few reach, and that Nietzsche, on one reading, doubted he could keep up; some ordeals may be beyond anyone's strength to love. Someone who cannot love their fate is not failing at anything.",
+      "What helps or blocks amor fati is one scholar's reading (Han-Pile): she names self-pity, giving up and playing down a hurt as getting in the way. Zeph never tells someone that their self-pity, or their playing down a hurt, is what stands in their way.",
+      "A match is a possibility to explore, never a fact about the person. Someone saying \"I wouldn't change anything\" may mean it, or may be covering a hurt they are not ready to look at."
+    ],
+    "aliases": [
+      "love of fate",
+      "love your fate",
+      "loving one's fate",
+      "saying yes to life"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "nietzsche-ecce-homo",
+      "title": "Why I Am So Clever",
+      "authors": [
+        "Friedrich Nietzsche"
+      ],
+      "publication_year": 2009,
+      "type": "book_chapter",
+      "doi": "10.1093/owc/9780199552566.003.0003",
+      "url": "https://doi.org/10.1093/owc/9780199552566.003.0003",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Ecce Homo (Oxford World's Classics)",
+        "translator": "Duncan Large",
+        "first_published": 1908,
+        "written": 1888
+      }
+    },
+    {
+      "key": "han-pile-2011",
+      "title": "Nietzsche and Amor Fati",
+      "authors": [
+        "Béatrice Han-Pile"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1111/j.1468-0378.2009.00380.x",
+      "url": "https://doi.org/10.1111/j.1468-0378.2009.00380.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Philosophy",
+        "volume": "19",
+        "issue": "2",
+        "pages": "224-261",
+        "read_at": "Author's proof on a University of Warwick course page"
+      }
+    },
+    {
+      "key": "gellens-2021",
+      "title": "How “Amor Fati” Became Nietzsche’s Formula for Learning to Love Necessity and Human Thriving",
+      "authors": [
+        "Sven Gellens"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.31577/filozofia.2021.76.6.6",
+      "url": "https://doi.org/10.31577/filozofia.2021.76.6.6",
+      "publisher": "Central Library of the Slovak Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Filozofia",
+        "volume": "76",
+        "issue": "6",
+        "pages": "465-479"
+      }
+    },
+    {
+      "key": "sep-nietzsche",
+      "title": "Friedrich Nietzsche",
+      "authors": [
+        "R. Lanier Anderson"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/nietzsche/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": 2017,
+        "entry_updated": "2026-06-25"
+      }
+    },
+    {
+      "key": "epictetus-long-1900",
+      "title": "The discourses of Epictetus with the Encheiridion and fragments",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": "10.1037/13291-000",
+      "url": "https://doi.org/10.1037/13291-000",
+      "publisher": "A. L. Burt",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "standard-ebooks-epictetus",
+      "title": "Short Works (Epictetus, translated by George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1877,
+      "type": "book",
+      "doi": null,
+      "url": "https://standardebooks.org/ebooks/epictetus/short-works/george-long/text/single-page",
+      "publisher": "Standard Ebooks",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long",
+        "website": "Standard Ebooks",
+        "entry_updated": "2026-11-30"
+      }
+    },
+    {
+      "key": "standard-ebooks-marcus",
+      "title": "Meditations (Marcus Aurelius, translated by George Long)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1862,
+      "type": "book",
+      "doi": null,
+      "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/single-page",
+      "publisher": "Standard Ebooks",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long",
+        "website": "Standard Ebooks",
+        "entry_updated": "2026-11-30"
+      }
+    },
+    {
+      "key": "ure-2009",
+      "title": "Nietzsche's Free Spirit Trilogy and Stoic Therapy",
+      "authors": [
+        "Michael Ure"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.2307/20717975",
+      "url": "https://doi.org/10.2307/20717975",
+      "publisher": "Penn State University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Nietzsche Studies",
+        "volume": "38",
+        "issue": "1",
+        "pages": "60-84"
+      }
+    },
+    {
+      "key": "mollison-2019",
+      "title": "Nietzsche contra stoicism: naturalism and value, suffering and amor fati",
+      "authors": [
+        "James A. Mollison"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1080/0020174x.2019.1527547",
+      "url": "https://doi.org/10.1080/0020174x.2019.1527547",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Inquiry",
+        "volume": "62",
+        "issue": "1",
+        "pages": "93-115"
+      }
+    },
+    {
+      "key": "chang-2025-mindful-coping",
+      "title": "Amor Fati, Mindful Coping, and Psychological Adjustment in Adults: A Test of a Mediation Model",
+      "authors": [
+        "Edward C. Chang"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/00221678251318769",
+      "url": "https://doi.org/10.1177/00221678251318769",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Humanistic Psychology"
+      }
+    },
+    {
+      "key": "chan-2025-hong-kong",
+      "title": "Examining hedonic and eudaimonic well-being in emerging adults from Hong Kong: Does amor fati account for well-being beyond the role of affectivity?",
+      "authors": [
+        "Stephen Cheong Yu Chan",
+        "Qi Lu Huang",
+        "Edward C. Chang"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.actpsy.2025.105242",
+      "url": "https://doi.org/10.1016/j.actpsy.2025.105242",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychologica",
+        "volume": "258"
+      }
+    },
+    {
+      "key": "huang-2026-midlife",
+      "title": "Acceptance Before Striving: Amor Fati as an Existential Resource for Midlife Well-Being in Hong Kong",
+      "authors": [
+        "Qi Lu Huang",
+        "Stephen Cheong Yu Chan",
+        "Edward C. Chang"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1177/00221678261459557",
+      "url": "https://doi.org/10.1177/00221678261459557",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Humanistic Psychology"
+      }
+    },
+    {
+      "key": "chang-2025-prospective",
+      "title": "Amor fati as a predictor of subsequent well-being and ill-being in adults: does belief in fate as a homeostatic process account for the prospective relationship?",
+      "authors": [
+        "Edward C. Chang"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2025.2461540",
+      "url": "https://doi.org/10.1080/17439760.2025.2461540",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "volume": "21",
+        "issue": "2",
+        "pages": "291-302"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Amor fati (Latin for \"love of fate\") is Nietzsche's phrase. In Ecce Homo (1888) he calls it his \"formula for greatness\": wanting nothing to be different, past or future, and not just bearing what has to happen, or hiding it, but loving it.",
+      "scope": "Nietzsche's own wording, quoted in one English translation (Kaufmann's, as quoted by Han-Pile). Other translations word it a little differently.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is Nietzsche's ideal for himself, put in his words, not a rule for anyone else."
+      ],
+      "evidence": [
+        {
+          "source": "nietzsche-ecce-homo",
+          "stance": "supports",
+          "source_locator": "\"Why I Am So Clever\", section 10",
+          "evidence_summary": "The passage where Nietzsche calls amor fati his formula for greatness in a human being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "Quotation of Ecce Homo, \"Why I Am So Clever\" 10 (Kaufmann translation)",
+          "evidence_summary": "Quotes the Ecce Homo passage in full: wanting nothing different, not merely bearing what is necessary, still less hiding it, but loving it.",
+          "source_excerpt": "My formula for greatness in a human being is amor fati. That one wants nothing to be different, not forward, not backwards, not in all eternity."
+        },
+        {
+          "source": "gellens-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names amor fati Nietzsche's formula for human greatness and a concept of his own.",
+          "source_excerpt": "Nietzsche's formula for human greatness"
+        },
+        {
+          "source": "sep-nietzsche",
+          "stance": "supports",
+          "source_locator": "Section 3.2.2, Affirmation",
+          "evidence_summary": "Places amor fati within Nietzsche's affirmation of life.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "definition",
+      "statement": "The attitude of willingly accepting what happens is older and Stoic (from ancient Greek and Roman philosophers), but the phrase is not. Epictetus: \"wish the things which happen to be as they are\". Marcus Aurelius: \"Love that only which happens to thee\". No Stoic wrote \"amor fati\".",
+      "scope": "Ancient Stoic texts in George Long's 19th-century English translation.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Marcus Aurelius' wording in translation is close to \"love of fate\", which is why popular writing calls amor fati Stoic. The attitude has Stoic roots; the phrase is Nietzsche's."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-long-1900",
+          "stance": "supports",
+          "source_locator": "Encheiridion 8",
+          "evidence_summary": "George Long's translation of Epictetus' Handbook, which holds the passage on wishing things to happen as they do.",
+          "source_excerpt": null
+        },
+        {
+          "source": "standard-ebooks-epictetus",
+          "stance": "supports",
+          "source_locator": "Encheiridion VIII",
+          "evidence_summary": "The passage read word for word in Long's translation.",
+          "source_excerpt": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are"
+        },
+        {
+          "source": "standard-ebooks-marcus",
+          "stance": "supports",
+          "source_locator": "Book VII (conventionally 7.57)",
+          "evidence_summary": "Marcus tells himself to love what happens to him; Book III and Book VI hold similar lines.",
+          "source_excerpt": "Love that only which happens to thee and is spun with the thread of thy destiny"
+        },
+        {
+          "source": "ure-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes one Stoic view of the ordered world as loving consent to the events that happen to us.",
+          "source_excerpt": "the loving consent to the events that happen to us"
+        },
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "On Stoic bearing of fate (citing Meditations VI, 39)",
+          "evidence_summary": "Treats bearing fate as the Stoic course and says Nietzsche first coined the expression amor fati.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Two scholars read amor fati as something grown into over time, not switched on by deciding to. Han-Pile: \"love cannot be willed into existence\", though one can prepare for it. Gellens: it is a learning process and a demanding ideal that only a few reach.",
+      "scope": "Two scholarly readings of Nietzsche's scattered texts (Han-Pile 2011; Gellens 2021).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The readings differ in detail: for Han-Pile the love comes to us; for Gellens it is a learned way of judging."
+      ],
+      "evidence": [
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "On the role of the will",
+          "evidence_summary": "Argues the change amor fati brings does not depend on our will; we may prepare for it but cannot make sure it comes.",
+          "source_excerpt": "love cannot be willed into existence"
+        },
+        {
+          "source": "gellens-2021",
+          "stance": "supports",
+          "source_locator": "Conclusion",
+          "evidence_summary": "Reads amor fati as a mindset that changes a person through learning, which only a few attain.",
+          "source_excerpt": "functions as a transformative mindset, denoting a learning process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "limitation",
+      "statement": "Amor fati is not resignation or fatalistic giving up. Han-Pile reads it as saving a person from bitterness and from resignation. Gellens quotes Nietzsche calling both fighting fate and resigning to it imaginary, since a person is \"a piece of fate\".",
+      "scope": "Two scholarly readings of Nietzsche.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Gellens' passage is from Nietzsche's writing of 1879-80, before he used the phrase amor fati.",
+        "Resignation is not a step toward amor fati."
+      ],
+      "evidence": [
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "On resignation and quietism",
+          "evidence_summary": "Says amor fati is not a passive attitude to suffering and saves us from bitterness and resignation.",
+          "source_excerpt": "Amor fati is not the outcome of a quietist attitude to suffering"
+        },
+        {
+          "source": "gellens-2021",
+          "stance": "supports",
+          "source_locator": "On fatalism (quoting The Wanderer and His Shadow 61)",
+          "evidence_summary": "Quotes Nietzsche calling both the struggle against fate and resignation to it imaginary.",
+          "source_excerpt": "the struggle is imaginary, but so is the proposed resignation to fate"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Scholars disagree on whether amor fati truly breaks with Stoic acceptance. Ure argues it stays \"deeply indebted\" to Stoic loving consent to events. Mollison argues Nietzsche's criticisms follow from his other views, so he is not being inconsistent.",
+      "scope": "Philosophy scholarship on Nietzsche and the Stoics.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Both papers were read at abstract level only.",
+        "Zeph presents both sides and settles neither."
+      ],
+      "evidence": [
+        {
+          "source": "ure-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues Nietzsche's therapy stays indebted to a Stoic view of the whole world as ordered, and gives no account of affirming fate without some Stoic indifference.",
+          "source_excerpt": "Nietzsche's therapy in GS is deeply indebted to a 'cosmic' model of Stoicism"
+        },
+        {
+          "source": "mollison-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues Nietzsche's criticisms follow from his denial that the world has a purpose and his view that overcoming gives pain value, which clears him of inconsistency.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Amor fati does not rest on believing everything happens for a reason. Right after introducing it, Nietzsche treats \"personal providence\" (the feeling that life is steering things for one's good) as our own skill at interpreting events. On Han-Pile's reading, the pain is still felt.",
+      "scope": "Readings of The Gay Science section 277 by the Stanford Encyclopedia and Han-Pile, which differ in tone.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One reading sees section 277 as a tempting way of seeing things; the other as a story Nietzsche criticises."
+      ],
+      "evidence": [
+        {
+          "source": "sep-nietzsche",
+          "stance": "supports",
+          "source_locator": "Section 3.2.2, Affirmation (on The Gay Science 277)",
+          "evidence_summary": "Presents personal providence as a tempting interpretation that comes from a talent for reading one's own life, not a providence Nietzsche accepts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "On The Gay Science 277",
+          "evidence_summary": "Says amor fati does not fold pain into a providential story; no justification is given and the pain is felt.",
+          "source_excerpt": "No justification or reasons are involved at all: we feel the pain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "On one leading reading (Han-Pile), Nietzsche meant amor fati in the first person, about what happens to oneself. Loving one's own fate does not mean loving others' suffering, and love for others can make us deplore what harms them.",
+      "scope": "One scholar's reading; no second reading could be checked.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "On the first-person scope of amor fati",
+          "evidence_summary": "Argues Nietzsche meant amor fati for what befalls us, not others, and that love for others makes us deplore what harms them.",
+          "source_excerpt": "He did not say that we could (or should) love the fate of others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The psychology of amor fati is new (2024 onwards) and every study found includes one researcher. People rate themselves, mostly in one-time surveys, so it shows links, not causes. No independent check was found that the questionnaire captures love of fate, bad parts included.",
+      "scope": "Psychology studies of amor fati found by the fact-check, 2024-2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No independent check found\" comes from a search, not a published finding."
+      ],
+      "evidence": [
+        {
+          "source": "chang-2025-mindful-coping",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A one-time survey whose authors call the findings preliminary.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chan-2025-hong-kong",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A one-time survey.",
+          "source_excerpt": null
+        },
+        {
+          "source": "huang-2026-midlife",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A one-time survey.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chang-2025-prospective",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The only study found that followed people over time (171 adults, 14 weeks), still people rating themselves and showing links only.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+  }
+}

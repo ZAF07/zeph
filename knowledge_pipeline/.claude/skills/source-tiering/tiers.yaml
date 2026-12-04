@@ -58,6 +58,7 @@ domains:
     - mitpress.mit.edu
     - routledge.com
     - apa.org
+    - bmcr.brynmawr.edu # Bryn Mawr Classical Review, scholarly review journal
   "3":
     - nhs.uk
     - nimh.nih.gov
@@ -79,6 +80,8 @@ domains:
     - simonandschuster.com
     - dailystoic.com
     - cognitivetherapynyc.com # Robert Leahy's own practice site
+    - donaldrobertson.name # Donald Robertson's own site (Stoicism/CBT author)
+    - lsa.umich.edu # University of Michigan press releases about its own researchers' studies
   "5":
     - wikipedia.org
     - britannica.com
@@ -92,6 +95,7 @@ domains:
     - youtube.com
     - reddit.com
     - quora.com
+    - psytests.org # unattributed online test aggregator
   CONTAINER:
     - doi.org
     - archive.org
@@ -110,6 +114,10 @@ domains:
     - experts.illinois.edu
     - experts.umn.edu
     - cris.huji.ac.il
+    - cmu.edu # university research pages (e.g. measure listings); tier the item they hold
+    - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
+    - wikisource.org # transcriptions of public-domain editions; tier the edition
+    - standardebooks.org # public-domain translations; tier the edition
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
