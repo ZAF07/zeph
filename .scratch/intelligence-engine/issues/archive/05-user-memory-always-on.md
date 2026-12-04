@@ -58,4 +58,4 @@ Decisions taken while building (the issue left them open):
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: <filled in after the merge>
+- Commit: fac3ee2b (merge "Merge branch 'intelligence-05-user-memory-always-on': User Memory is always on (intelligence-engine issue 05)"); work in 50635aff "Intelligence engine issue 05: User Memory is always on (the off setting, chat tool, Feature and switches are removed; Onboarding, the AI Notice and the public pages say Zeph remembers)", review fixes 9d600305 "Intelligence engine issue 05: review fixes (a Move that needed User Memory now needs nothing; stale wording)", close-out 3b27b169 "Intelligence engine issue 05: evidence, criteria ticked, issue archived"
