@@ -1,6 +1,6 @@
 # 11 — One-time backfill on deploy: Zeph learns from past Conversations and is ready to reach out
 
-Status: ready-for-agent
+Status: completed
 Track: A
 Blocked by: none
 
@@ -45,7 +45,7 @@ Prod has been live under 30 days, so every Conversation's messages are still the
 - [x] Verified in the running app on a copy of the main stack's database, Model Call Log showing the steps per Conversation
   - Evidence: above.
 - [x] Checks pass: `pytest`, `ruff`, `ruff format`, `mypy`
-  - Evidence: ruff, ruff format (496 files), mypy (296 files) clean; `pytest` 2462 passed.
+  - Evidence: after the review fixes: ruff, ruff format (496 files), mypy (296 files) clean; `pytest` 2463 passed.
 
 ## Decisions
 
@@ -65,4 +65,5 @@ Prod has been live under 30 days, so every Conversation's messages are still the
 - 4 Dec 2026 (implementation): migration 0136, `core/intelligence_backfill.py`, `PostConversationProcessor.learn_from` (shared by the normal flow and the backfill), `ScheduledWork.tick`, three Conversation repository methods, `docs/developer/how-work-runs.md`. Not committed.
 - **Prod, what to expect** (read-only select, 4 Dec 2026): 3 Users with 74, 35 and 16 Conversations (125), all messages kept (oldest 11 Nov). One Conversation per User per tick, so about 74 ticks: roughly 1.5 to 3 hours. Until a User's backfill is done, their new Conversation ends wait (no Day Summary or Memory Items for those yet); replies and Check-ins carry on. Cost: about 125 Observation calls, a Pattern call for each Conversation with Observations, up to 3 Formulation calls each.
 - Whether Zeph then reaches out by Check-in still depends on issue 08.
+- Code review (two reviewers). Fixed: a failure on a User's last marked Conversation (snapshot or message load) skipped their share step for good; now it is planned for every User whose last mark was cleared (test `test_a_share_is_planned_even_when_the_last_conversation_fails_to_backfill`, red before the fix). Also: `run_next` returns the Users still waiting (one query per tick), one `wait_before_asking_again` helper shared with the Curiosity step, `FormulationFollowUp` injected. Kept: the backfill's model calls use the `conversation_end` trace kind (a new kind would need Dashboard changes); the share step calls `FormulationFollowUp.follow_up` with no reactions, which also counts an ignored Formulation Check-in as a brush-off, as the normal flow does.
 - Commit: 65be134c (merge "Merge branch 'worktree-intelligence-11-backfill': one-time Intelligence backfill over past Conversations on deploy (intelligence-engine issue 11)"); work in 22d02521 "Intelligence engine issue 11: one-time backfill runs Observations, Patterns and Formulations over past Conversations, then plans the share", review fixes d3133455 "Intelligence engine issue 11: review fixes (share planned even when a User's last Conversation fails to backfill; run_next returns the Users still waiting; shared wait-again helper)", close-out 9c4f2fdb "Intelligence engine issue 11: evidence, criteria ticked, issue archived"
