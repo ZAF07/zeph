@@ -14,6 +14,7 @@ from companion.core.formulation_rules import (
     count_evidence,
     count_evidence_by_formulation,
     is_open,
+    limits_from,
     list_work,
     pick_work,
     plan_statuses,
@@ -38,7 +39,6 @@ from companion.core.models import (
     ModelStep,
     Pattern,
     PatternObservation,
-    PlatformSettings,
     UserSnapshot,
 )
 from companion.core.observations import describe_observation
@@ -49,11 +49,7 @@ from companion.core.platform_settings import (
     FORMULATION_KNOWLEDGE_ENTRIES,
     FORMULATION_MODEL,
     FORMULATION_PROMPT,
-    FORMULATION_SHARE_GAP,
     FORMULATION_THINKING,
-    FORMULATIONS_EXPLORING_AT_ONCE,
-    FORMULATIONS_OPEN_PER_PATTERN,
-    FORMULATIONS_OPEN_PER_USER,
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
@@ -168,23 +164,6 @@ class FormulationCall:
     formulations: Sequence[Formulation]
     counts_by_id: Mapping[UUID, EvidenceCounts]
     limits: FormulationLimits
-
-
-def limits_from(settings: PlatformSettings) -> FormulationLimits:
-    """Read the Formulation limits from the Platform Settings.
-
-    Args:
-        settings: The Platform Settings.
-
-    Returns:
-        The limits.
-    """
-    return FormulationLimits(
-        open_per_pattern=settings.get(FORMULATIONS_OPEN_PER_PATTERN),
-        open_per_user=settings.get(FORMULATIONS_OPEN_PER_USER),
-        exploring_at_once=settings.get(FORMULATIONS_EXPLORING_AT_ONCE),
-        share_gap=settings.get(FORMULATION_SHARE_GAP),
-    )
 
 
 def read_formulation_answer(answer: str) -> FormulationAnswer | None:

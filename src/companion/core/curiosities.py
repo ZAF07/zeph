@@ -12,6 +12,20 @@ from companion.core.curiosity_pace import (
     CuriosityPace,
     may_offer_curiosity,
 )
+from companion.core.formulation_curiosities import (
+    FORMULATION_AIMS,
+    FormulationCuriosityContext,
+    describe_formulations_brought_up,
+    formulations_brought_up,
+    plan_formulation_curiosities,
+    plan_reactions,
+    read_formulation_reactions,
+    record_formulations_shared,
+)
+from companion.core.formulation_rules import (
+    count_evidence_by_formulation,
+    limits_from,
+)
 from companion.core.held_learning_aims import (
     AimAsItLastStood,
     aims_held_in,
@@ -44,6 +58,7 @@ from companion.core.models import (
     CuriosityTreatment,
     Directness,
     Feature,
+    FormulationReaction,
     GuessKind,
     GuessResult,
     HowSure,
@@ -108,7 +123,12 @@ HOW_TO_RAISE_WORDS = {
     ),
 }
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
-    {CuriosityAim.LEARNING_AIM, CuriosityAim.FILL_A_GAP}
+    {
+        CuriosityAim.LEARNING_AIM,
+        CuriosityAim.FILL_A_GAP,
+        CuriosityAim.SHARE_FORMULATION,
+        CuriosityAim.EXPLORE_FORMULATION,
+    }
 )
 AIM_WORDS = {
     CuriosityAim.COMMITMENT: "how a commitment went",
@@ -122,6 +142,13 @@ AIM_WORDS = {
     CuriosityAim.LEARNING_AIM: (
         "what Zeph was trying to understand in an earlier Conversation and "
         "didn't finish"
+    ),
+    CuriosityAim.SHARE_FORMULATION: (
+        "share a possible reason for something they keep doing, as your view "
+        "and a question, never as a fact or a diagnosis"
+    ),
+    CuriosityAim.EXPLORE_FORMULATION: (
+        "explore a possible reason Zeph already shared with them"
     ),
 }
 TREATMENT_WORDS = {
@@ -328,11 +355,12 @@ def due_curiosity_sort_key(
         Its group, then whether it fills a gap (those go last in the group,
         since they wait for the User to open the topic), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
-        today, then tomorrow, then guesses, then the rest.
+        today, then tomorrow, then guesses and Curiosities that share or
+        explore a Formulation, then the rest.
     """
     if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
         group = (curiosity.not_after - today).days
-    elif curiosity.guess:
+    elif curiosity.guess or curiosity.aim in FORMULATION_AIMS:
         group = 2
     else:
         group = 3
@@ -912,7 +940,8 @@ class CuriosityRaiser:
         """Mark raised the picked Curiosities the reply just sent really asked.
 
         One the reply left out stays waiting, so it can be offered again
-        and is never read as brushed off.
+        and is never read as brushed off. A Formulation whose Share
+        Curiosity the reply asked is now shared.
 
         Args:
             snapshot: The User the reply went to.
@@ -928,8 +957,11 @@ class CuriosityRaiser:
             for item in picked
             if self._was_asked(snapshot, item.question, reply_parts, item.goal)
         ]
-        self._repositories.curiosities.mark_raised(
-            [item.curiosity_id for item in asked], conversation_id, self._clock.now()
+        now = self._clock.now()
+        asked_ids = [item.curiosity_id for item in asked]
+        self._repositories.curiosities.mark_raised(asked_ids, conversation_id, now)
+        record_formulations_shared(
+            self._repositories, snapshot.user.id, set(asked_ids), now
         )
         return asked
 
@@ -1349,9 +1381,10 @@ def plan_curiosity_changes(
     An entry without a number is a new Curiosity. One with the number of a
     waiting Curiosity changes or closes it, and one with the number of a
     Curiosity raised in this Conversation records how the User took it and
-    what came of asking it. An unknown number, or a number already used, is
-    skipped. One with a Learning Aim's number only words the Curiosity code
-    writes from that aim; then the aims are applied
+    what came of asking it. One about a Formulation is a reaction, read by
+    `read_formulation_reactions`, and skipped here. An unknown number, or a
+    number already used, is skipped. One with a Learning Aim's number only
+    words the Curiosity code writes from that aim; then the aims are applied
     (`plan_curiosities_from_aims`, `apply_learning_aims`).
 
     Args:
@@ -1369,6 +1402,8 @@ def plan_curiosity_changes(
     used_numbers: set[int] = set()
     for entry in entries:
         if not isinstance(entry, dict) or "learning_aim" in entry:
+            continue
+        if "formulation" in entry:
             continue
         if "curiosity" not in entry:
             new = plan_new_curiosity(entry, context)
@@ -1705,6 +1740,7 @@ def describe_curiosities_to_keep(
     messages: list[ConversationMessage],
     snapshot: UserSnapshot,
     asked_to_drop: Sequence[Curiosity] = (),
+    formulations_brought_up: str = "",
 ) -> str:
     """Write what the Curiosity keeping model is given.
 
@@ -1719,11 +1755,13 @@ def describe_curiosities_to_keep(
         snapshot: The User whose Conversation it was.
         asked_to_drop: Every Curiosity they asked Zeph to drop, however long
             ago.
+        formulations_brought_up: The Formulations Zeph brought up in the
+            Conversation, for their reactions to be judged; "" for none.
 
     Returns:
         Today's date, the Memory Items, Threads and Curiosities, those asked
         recently, those they asked to drop, the unmade next Move, the
-        Learning Aims, and the Conversation.
+        Learning Aims, the Formulations brought up, and the Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
@@ -1767,7 +1805,8 @@ def describe_curiosities_to_keep(
         f"bring it up:\n{dropped_lines or 'None.'}\n\n"
         f"A next Move Zeph had in mind but never made:\n{unmade_next_move}\n\n"
         f"The learning aims Zeph held in this Conversation, each as it last "
-        f"stood:\n{aim_lines or 'None.'}\n\n"
+        f"stood:\n{aim_lines or 'None.'}"
+        f"{formulations_brought_up}\n\n"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
 
@@ -1976,6 +2015,15 @@ class CuriosityKeeper:
         category_names = {category.id: category.name for category in categories}
         unmade_next_move = describe_unmade_next_move(reply_plans)
         asked_to_drop = store.list_asked_to_drop(user_id)
+        brought_up = formulations_brought_up(
+            self._repositories.formulations.list_for_user(user_id),
+            raised_here,
+            {
+                formulation_id
+                for reply_plan in reply_plans
+                for formulation_id in reply_plan.form.formulations_said
+            },
+        )
         entries = self._ask(
             snapshot,
             describe_curiosities_to_keep(
@@ -1986,6 +2034,7 @@ class CuriosityKeeper:
                 messages,
                 snapshot,
                 asked_to_drop,
+                describe_formulations_brought_up(brought_up),
             ),
         )
         if entries is None:
@@ -2003,6 +2052,10 @@ class CuriosityKeeper:
         self._model_call_log.record_curiosity_keeping_shape(
             snapshot, describe_curiosity_keeping_shape(changes, context)
         )
+        self._record_reactions(
+            snapshot, read_formulation_reactions(entries, brought_up)
+        )
+        self._share_and_explore(snapshot, context.wait_again)
         self._fill_a_gap(
             user_id,
             categories,
@@ -2010,6 +2063,69 @@ class CuriosityKeeper:
             asked_to_drop,
             context.now,
         )
+
+    def _record_reactions(
+        self,
+        snapshot: UserSnapshot,
+        reactions: Mapping[UUID, FormulationReaction],
+    ) -> None:
+        """Apply how the User took the Formulations brought up, then their statuses.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            reactions: How they took each one judged, by Formulation ID.
+        """
+        if not reactions:
+            return
+        formulations = self._repositories.formulations
+        user_id = snapshot.user.id
+        changed = plan_reactions(
+            formulations.list_for_user(user_id),
+            reactions,
+            count_evidence_by_formulation(formulations.list_assessed(user_id)),
+            limits_from(snapshot.settings),
+            self._clock.now(),
+        )
+        if changed:
+            formulations.update_statuses(changed)
+
+    def _share_and_explore(self, snapshot: UserSnapshot, wait_again: timedelta) -> None:
+        """Write the Curiosity that shares or explores a Formulation, when one is due.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            wait_again: How long before an Explore Curiosity is first due.
+        """
+        repositories = self._repositories
+        user_id = snapshot.user.id
+        formulations = repositories.formulations.list_for_user(user_id)
+        with_formulation = repositories.curiosities.list_with_formulation(user_id)
+        if not formulations and not with_formulation:
+            return
+        published = repositories.knowledge_base.published(
+            list({formulation.knowledge_version_id for formulation in formulations})
+        )
+        changes = plan_formulation_curiosities(
+            FormulationCuriosityContext(
+                user_id=user_id,
+                now=self._clock.now(),
+                today=snapshot.today,
+                wait_before_exploring=wait_again,
+                formulations=formulations,
+                counts_by_id=count_evidence_by_formulation(
+                    repositories.formulations.list_assessed(user_id)
+                ),
+                patterns_by_id={
+                    pattern.id: pattern
+                    for pattern in repositories.patterns.list_for_user(user_id)
+                },
+                published_version_ids={entry.version_id for entry in published},
+                limits=limits_from(snapshot.settings),
+                with_formulation=with_formulation,
+            )
+        )
+        if changes.added or changes.updated:
+            repositories.curiosities.save_changes(changes)
 
     def _fill_a_gap(
         self,

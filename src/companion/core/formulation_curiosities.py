@@ -1,0 +1,489 @@
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta
+from typing import Any
+from uuid import UUID, uuid4
+
+from companion.core.formulation_rules import (
+    NO_EVIDENCE,
+    EvidenceCounts,
+    FormulationLimits,
+    apply_reaction,
+    is_held_back,
+    is_open,
+    is_sayable,
+    pick_to_share,
+    plan_statuses,
+)
+from companion.core.models import (
+    Curiosity,
+    CuriosityAim,
+    CuriosityChanges,
+    CuriositySensitivity,
+    CuriosityState,
+    Formulation,
+    FormulationReaction,
+    FormulationStatus,
+    Pattern,
+)
+from companion.core.ports import Repositories
+
+FORMULATION_AIMS = frozenset(
+    {CuriosityAim.SHARE_FORMULATION, CuriosityAim.EXPLORE_FORMULATION}
+)
+SHARE_GOAL = "Whether this possible reason fits them, in their own view."
+FIND_OUT_PREFIX = "Find out, gently: "
+
+
+@dataclass(frozen=True)
+class FormulationCuriosityContext:
+    """What the Formulation Curiosities are planned from, at Conversation end.
+
+    Attributes:
+        user_id: The User they are for.
+        now: When they are written.
+        today: The day it is for the User, in their time zone.
+        wait_before_exploring: How long after today an Explore Curiosity is
+            first due: the User's "wait before asking again".
+        formulations: All of the User's Formulations, statuses and
+            reactions up to date.
+        counts_by_id: Their evidence, added up, by Formulation ID.
+        patterns_by_id: The User's Patterns, by ID.
+        published_version_ids: The knowledge versions published now.
+        limits: The Admin-set Formulation limits.
+        with_formulation: Every Curiosity of the User's that shares or
+            explores a Formulation, whatever its state.
+    """
+
+    user_id: UUID
+    now: datetime
+    today: date
+    wait_before_exploring: timedelta
+    formulations: Sequence[Formulation]
+    counts_by_id: Mapping[UUID, EvidenceCounts]
+    patterns_by_id: Mapping[UUID, Pattern]
+    published_version_ids: Collection[UUID]
+    limits: FormulationLimits
+    with_formulation: Sequence[Curiosity]
+
+
+def still_fits(
+    curiosity: Curiosity, formulation: Formulation | None, counts: EvidenceCounts
+) -> bool:
+    """Say whether a waiting Formulation Curiosity still has a reason to be asked.
+
+    Args:
+        curiosity: The waiting Curiosity.
+        formulation: The Formulation it shares or explores; None if it is
+            gone.
+        counts: The Formulation's evidence, added up.
+
+    Returns:
+        False when the Formulation is gone, Set aside or held back by
+        brush-offs, when a Share Curiosity's Formulation was already shared,
+        or when an Explore Curiosity's Formulation may not be said.
+    """
+    if formulation is None or not is_open(formulation):
+        return False
+    if is_held_back(formulation, counts):
+        return False
+    if curiosity.aim == CuriosityAim.SHARE_FORMULATION:
+        return formulation.status == FormulationStatus.HYPOTHESISED
+    return is_sayable(formulation, counts)
+
+
+def describe_pattern_for_why(pattern: Pattern | None) -> str:
+    """Write why Zeph wonders, for a Curiosity about a Formulation of a Pattern.
+
+    Args:
+        pattern: The Pattern the Formulation explains; None if it explains
+            one Observation.
+
+    Returns:
+        E.g. "It may explain something they keep doing: when someone asks
+        more of them, they go along with it and say nothing."
+    """
+    if pattern is None:
+        return "It may explain something they said."
+    return (
+        f"It may explain something they keep doing: when "
+        f"{pattern.situation[:1].lower()}{pattern.situation[1:]}, "
+        f"{pattern.response[:1].lower()}{pattern.response[1:]}."
+    )
+
+
+def share_curiosity(
+    formulation: Formulation, pattern: Pattern | None, user_id: UUID, now: datetime
+) -> Curiosity:
+    """Write the Curiosity that shares a Formulation with its User.
+
+    Args:
+        formulation: The Formulation, ready to share.
+        pattern: The Pattern it explains; None if it explains one
+            Observation.
+        user_id: The User.
+        now: When it is written.
+
+    Returns:
+        A waiting Curiosity, due at once with no last day, that offers the
+        hypothesis as a possibility with a question, linked to the
+        Formulation and its knowledge version.
+    """
+    return Curiosity(
+        id=uuid4(),
+        user_id=user_id,
+        question=(
+            "Share this possible reason with them, gently, as your view and a "
+            "question, never as a fact or a diagnosis, and ask whether it fits: "
+            f"{formulation.hypothesis}"
+        ),
+        why=describe_pattern_for_why(pattern),
+        not_before=None,
+        sensitivity=CuriositySensitivity.MEDIUM,
+        state=CuriosityState.WAITING,
+        created_at=now,
+        aim=CuriosityAim.SHARE_FORMULATION,
+        goal=SHARE_GOAL,
+        formulation_id=formulation.id,
+        knowledge_version_id=formulation.knowledge_version_id,
+    )
+
+
+def next_to_explore(
+    formulation: Formulation, with_formulation: Sequence[Curiosity]
+) -> str | None:
+    """Pick what to explore next about a Formulation.
+
+    Args:
+        formulation: The Formulation.
+        with_formulation: The User's Curiosities about Formulations.
+
+    Returns:
+        Its first exploration question not asked yet, else the first piece
+        of missing evidence not asked about yet (as "Find out, gently:
+        ..."); None when everything was asked.
+    """
+    asked = {
+        curiosity.question
+        for curiosity in with_formulation
+        if curiosity.formulation_id == formulation.id
+        and curiosity.aim == CuriosityAim.EXPLORE_FORMULATION
+    }
+    candidates = [
+        *formulation.exploration_questions,
+        *(f"{FIND_OUT_PREFIX}{missing}" for missing in formulation.missing_evidence),
+    ]
+    return next((question for question in candidates if question not in asked), None)
+
+
+def explore_curiosity(
+    formulation: Formulation,
+    question: str,
+    user_id: UUID,
+    now: datetime,
+    not_before: date,
+) -> Curiosity:
+    """Write a Curiosity that explores a Formulation the User was told about.
+
+    Args:
+        formulation: The Formulation, shared with them.
+        question: What to ask, from `next_to_explore`.
+        user_id: The User.
+        now: When it is written.
+        not_before: The first day it may be asked.
+
+    Returns:
+        A waiting Curiosity, with no last day, linked to the Formulation and
+        its knowledge version.
+    """
+    return Curiosity(
+        id=uuid4(),
+        user_id=user_id,
+        question=question,
+        why=f"Zeph is exploring a possible reason with them: {formulation.hypothesis}",
+        not_before=not_before,
+        sensitivity=CuriositySensitivity.MEDIUM,
+        state=CuriosityState.WAITING,
+        created_at=now,
+        aim=CuriosityAim.EXPLORE_FORMULATION,
+        goal=f"More on whether this possible reason fits: {formulation.hypothesis}",
+        formulation_id=formulation.id,
+        knowledge_version_id=formulation.knowledge_version_id,
+    )
+
+
+def plan_formulation_curiosities(
+    context: FormulationCuriosityContext,
+) -> CuriosityChanges:
+    """Plan the Curiosities that share and explore a User's Formulations.
+
+    First, a waiting Formulation Curiosity that no longer fits is closed.
+    Then, when none is left waiting, at most one is written: a Share
+    Curiosity for the Formulation `pick_to_share` picks, else an Explore
+    Curiosity for the Formulation shared most recently that may be said and
+    has something left to ask.
+
+    Args:
+        context: The User's Formulations, Curiosities and limits.
+
+    Returns:
+        The Curiosity to add, if any, and the waiting ones closed.
+    """
+    by_id = {formulation.id: formulation for formulation in context.formulations}
+    closed: list[Curiosity] = []
+    still_waiting: list[Curiosity] = []
+    for curiosity in context.with_formulation:
+        if curiosity.state != CuriosityState.WAITING:
+            continue
+        formulation = (
+            by_id.get(curiosity.formulation_id)
+            if curiosity.formulation_id is not None
+            else None
+        )
+        counts = (
+            context.counts_by_id.get(formulation.id, NO_EVIDENCE)
+            if formulation is not None
+            else NO_EVIDENCE
+        )
+        if still_fits(curiosity, formulation, counts):
+            still_waiting.append(curiosity)
+        else:
+            closed.append(replace(curiosity, state=CuriosityState.CLOSED))
+    if still_waiting:
+        return CuriosityChanges(added=[], updated=closed, reactions={})
+    to_share = pick_to_share(
+        context.formulations,
+        context.counts_by_id,
+        context.published_version_ids,
+        context.limits,
+        context.now,
+    )
+    if to_share is not None:
+        pattern = (
+            context.patterns_by_id.get(to_share.pattern_id)
+            if to_share.pattern_id is not None
+            else None
+        )
+        return CuriosityChanges(
+            added=[share_curiosity(to_share, pattern, context.user_id, context.now)],
+            updated=closed,
+            reactions={},
+        )
+    sayable_newest_shared_first = sorted(
+        (
+            formulation
+            for formulation in context.formulations
+            if is_sayable(
+                formulation, context.counts_by_id.get(formulation.id, NO_EVIDENCE)
+            )
+        ),
+        key=lambda formulation: formulation.shared_at or formulation.created_at,
+        reverse=True,
+    )
+    for formulation in sayable_newest_shared_first:
+        question = next_to_explore(formulation, context.with_formulation)
+        if question is not None:
+            return CuriosityChanges(
+                added=[
+                    explore_curiosity(
+                        formulation,
+                        question,
+                        context.user_id,
+                        context.now,
+                        context.today + context.wait_before_exploring,
+                    )
+                ],
+                updated=closed,
+                reactions={},
+            )
+    return CuriosityChanges(added=[], updated=closed, reactions={})
+
+
+def mark_shared(formulation: Formulation, now: datetime) -> Formulation | None:
+    """Mark a Formulation shared with its User, which makes it Exploring.
+
+    Args:
+        formulation: The Formulation a Share Curiosity just shared.
+        now: When it was sent.
+
+    Returns:
+        It shared and Exploring; None unless it was still Hypothesised.
+    """
+    if formulation.status != FormulationStatus.HYPOTHESISED:
+        return None
+    return replace(
+        formulation,
+        status=FormulationStatus.EXPLORING,
+        shared_at=now,
+        updated_at=now,
+    )
+
+
+def record_formulations_shared(
+    repositories: Repositories,
+    user_id: UUID,
+    raised_ids: Collection[UUID],
+    now: datetime,
+) -> None:
+    """Mark shared the Formulations whose Share Curiosity was just sent.
+
+    Args:
+        repositories: Where Curiosities and Formulations are stored.
+        user_id: The User they were sent to.
+        raised_ids: The Curiosities a reply or a Check-in just raised.
+        now: When they were sent.
+    """
+    if not raised_ids:
+        return
+    shared_ids = {
+        curiosity.formulation_id
+        for curiosity in repositories.curiosities.list_with_formulation(user_id)
+        if curiosity.id in raised_ids
+        and curiosity.aim == CuriosityAim.SHARE_FORMULATION
+    }
+    if not shared_ids:
+        return
+    changed = [
+        shared
+        for formulation in repositories.formulations.list_for_user(user_id)
+        if formulation.id in shared_ids
+        and (shared := mark_shared(formulation, now)) is not None
+    ]
+    if changed:
+        repositories.formulations.update_statuses(changed)
+
+
+REACTIONS_HEADER = (
+    "Possible reasons Zeph brought up in this Conversation (Formulations), "
+    "through a Curiosity, a Check-in or its Read. For each one they had a "
+    "chance to answer, judge how they took it and add an entry to "
+    '"curiosities": {"formulation": <its number>, "reaction": "recognised" | '
+    '"rejected" | "unsure" | "brushed_off"}. recognised: they said it fits '
+    "them; rejected: they said it isn't them; unsure: they weren't sure, or "
+    "want to think about it; brushed_off: they ignored it, changed the "
+    "subject or gave it a short non-answer:"
+)
+
+
+def formulations_brought_up(
+    formulations: Sequence[Formulation],
+    raised_here: Sequence[Curiosity],
+    said_in_reads: Collection[UUID],
+) -> dict[int, Formulation]:
+    """List the Formulations Zeph brought up in a Conversation, numbered.
+
+    Args:
+        formulations: All of the User's Formulations.
+        raised_here: The Curiosities raised in the Conversation, a
+            Check-in's included.
+        said_in_reads: The Formulations its said Reads drew on, by ID.
+
+    Returns:
+        Those a raised Curiosity shares or explores, or a said Read drew
+        on, by number from 1, the first written first; a rejected one is
+        left out, since its reaction can't change.
+    """
+    brought_up_ids = {
+        curiosity.formulation_id
+        for curiosity in raised_here
+        if curiosity.formulation_id is not None
+    } | set(said_in_reads)
+    brought_up = [
+        formulation
+        for formulation in formulations
+        if formulation.id in brought_up_ids and formulation.rejected_at is None
+    ]
+    return dict(enumerate(brought_up, start=1))
+
+
+def describe_formulations_brought_up(brought_up: Mapping[int, Formulation]) -> str:
+    """Write the Formulations brought up, for the Curiosity keeping model to judge.
+
+    Args:
+        brought_up: The Formulations, by number.
+
+    Returns:
+        The section with a blank line before it; "" when none was brought
+        up.
+    """
+    if not brought_up:
+        return ""
+    lines = "\n".join(
+        f"[{number}] {formulation.hypothesis}"
+        for number, formulation in brought_up.items()
+    )
+    return f"\n\n{REACTIONS_HEADER}\n{lines}"
+
+
+def read_formulation_reactions(
+    entries: Sequence[Any], brought_up: Mapping[int, Formulation]
+) -> dict[UUID, FormulationReaction]:
+    """Read the reactions the keeping model judged for the Formulations brought up.
+
+    Args:
+        entries: The keeping model's entries.
+        brought_up: The Formulations it was shown, by number.
+
+    Returns:
+        Each judged Formulation's reaction, by its ID; the first entry for
+        a Formulation counts, and an unknown number or reaction is skipped.
+    """
+    known_reactions = {reaction.value for reaction in FormulationReaction}
+    reactions: dict[UUID, FormulationReaction] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        number = entry.get("formulation")
+        reaction = entry.get("reaction")
+        if isinstance(number, bool) or not isinstance(number, int):
+            continue
+        formulation = brought_up.get(number)
+        if (
+            formulation is None
+            or reaction not in known_reactions
+            or formulation.id in reactions
+        ):
+            continue
+        reactions[formulation.id] = FormulationReaction(reaction)
+    return reactions
+
+
+def plan_reactions(
+    formulations: Sequence[Formulation],
+    reactions: Mapping[UUID, FormulationReaction],
+    counts_by_id: Mapping[UUID, EvidenceCounts],
+    limits: FormulationLimits,
+    now: datetime,
+) -> list[Formulation]:
+    """Apply the User's reactions, then work out every status again.
+
+    Args:
+        formulations: All of the User's Formulations, the first written
+            first.
+        reactions: How they took the ones brought up, by Formulation ID.
+        counts_by_id: Their evidence, added up, by Formulation ID.
+        limits: The Admin-set limits.
+        now: The current time.
+
+    Returns:
+        The Formulations that changed, as they should be stored.
+    """
+    reacted = [
+        apply_reaction(
+            formulation,
+            reactions[formulation.id],
+            counts_by_id.get(formulation.id, NO_EVIDENCE),
+            now,
+        )
+        if formulation.id in reactions
+        else formulation
+        for formulation in formulations
+    ]
+    changed = {
+        formulation.id: formulation
+        for formulation in reacted
+        if formulation.id in reactions
+    }
+    for formulation in plan_statuses(reacted, counts_by_id, limits, now):
+        changed[formulation.id] = formulation
+    return list(changed.values())

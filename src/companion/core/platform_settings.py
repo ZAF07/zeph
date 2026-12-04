@@ -308,6 +308,7 @@ FORMULATIONS_EXPLORING_AT_ONCE = Setting(
     "formulations_exploring_at_once", read_whole_number
 )
 FORMULATION_SHARE_GAP = Setting("formulation_share_gap_days", read_days)
+FORMULATION_NEXT_SHARE = Setting("formulation_next_share_days", read_days)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -1350,6 +1351,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "A Formulation is only ready to share when no other one was shared with "
             "the User in this many days."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_NEXT_SHARE.key,
+        "Days before sharing the next Formulation without a reaction",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "The next Formulation is shared only once the User reacted to the last "
+            "one shared, or after this many days."
         ),
     ),
     EditableSetting(

@@ -1382,6 +1382,12 @@ class Formulation:
         recognised_at: When the User said it fits; None if they haven't.
         rejected_at: When the User said it doesn't fit; None if they
             haven't. A rejected Formulation is never reopened.
+        reacted_at: When the User last reacted to it in any way; None if
+            they haven't since it was shared.
+        brush_offs: How many times in a row the User brushed it off since
+            the newest support it had then.
+        brushed_off_at: When the User last brushed it off; None if they
+            haven't.
     """
 
     id: UUID
@@ -1399,6 +1405,18 @@ class Formulation:
     shared_at: datetime | None = None
     recognised_at: datetime | None = None
     rejected_at: datetime | None = None
+    reacted_at: datetime | None = None
+    brush_offs: int = 0
+    brushed_off_at: datetime | None = None
+
+
+class FormulationReaction(StrEnum):
+    """How the User took a Formulation Zeph brought up, judged at Conversation end."""
+
+    RECOGNISED = "recognised"
+    REJECTED = "rejected"
+    UNSURE = "unsure"
+    BRUSHED_OFF = "brushed_off"
 
 
 @dataclass(frozen=True)
@@ -1528,7 +1546,10 @@ class CuriosityAim(StrEnum):
     message opens the topic, so it comes last and never in a Check-in.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
-    the ones the model writes.
+    the ones the model writes. Share a Formulation and Explore a
+    Formulation are written by code from the User's Formulations: sharing
+    one offers a possible reason as a question, exploring one asks one of
+    its exploration questions or what it is missing.
     """
 
     COMMITMENT = "commitment"
@@ -1537,6 +1558,8 @@ class CuriosityAim(StrEnum):
     NEXT_MOVE = "next_move"
     FILL_A_GAP = "fill_a_gap"
     LEARNING_AIM = "learning_aim"
+    SHARE_FORMULATION = "share_formulation"
+    EXPLORE_FORMULATION = "explore_formulation"
 
 
 class GuessKind(StrEnum):
@@ -1949,6 +1972,9 @@ class ReplyPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
+        formulations_said: The Formulations the said Read draws on, by ID;
+            only ones the User was told about, and only when the Read is
+            said.
     """
 
     need: str
@@ -1975,6 +2001,7 @@ class ReplyPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
+    formulations_said: tuple[UUID, ...] = ()
 
 
 @dataclass(frozen=True)

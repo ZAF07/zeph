@@ -7,14 +7,24 @@ from companion.core.models import (
     AssessedObservation,
     EvidenceStance,
     Formulation,
+    FormulationReaction,
     FormulationStatus,
     Pattern,
     PatternObservation,
     PatternStatus,
+    PlatformSettings,
+)
+from companion.core.platform_settings import (
+    FORMULATION_NEXT_SHARE,
+    FORMULATION_SHARE_GAP,
+    FORMULATIONS_EXPLORING_AT_ONCE,
+    FORMULATIONS_OPEN_PER_PATTERN,
+    FORMULATIONS_OPEN_PER_USER,
 )
 
 FEWEST_SUPPORTING_TO_SHARE = 2
 FEWEST_SUPPORTING_FOR_SUPPORTED = 3
+FEWEST_BRUSH_OFFS_TO_HOLD_BACK = 2
 
 
 @dataclass(frozen=True)
@@ -50,12 +60,15 @@ class FormulationLimits:
             one time.
         share_gap: How long after one Formulation is shared before another
             can be.
+        next_share_after: How long after the newest share another can be
+            shared when the User hasn't reacted to it yet.
     """
 
     open_per_pattern: int
     open_per_user: int
     exploring_at_once: int
     share_gap: timedelta
+    next_share_after: timedelta
 
 
 @dataclass(frozen=True)
@@ -200,8 +213,9 @@ def with_status_from_evidence(
 ) -> Formulation:
     """Give a Formulation the status its evidence and reactions say it has.
 
-    A Formulation that reopens is no longer shared, so it can be shared
-    again once it is ready.
+    A Formulation that reopens comes back fresh: it is no longer shared and
+    the User's reactions to it are cleared, so it can be shared again once
+    it is ready.
 
     Args:
         formulation: The Formulation as stored.
@@ -215,11 +229,16 @@ def with_status_from_evidence(
     status = formulation_status(formulation, counts)
     if status == formulation.status:
         return formulation
-    reopens = formulation.status == FormulationStatus.SET_ASIDE
+    if formulation.status != FormulationStatus.SET_ASIDE:
+        return replace(formulation, status=status, updated_at=now)
     return replace(
         formulation,
         status=status,
-        shared_at=None if reopens else formulation.shared_at,
+        shared_at=None,
+        recognised_at=None,
+        reacted_at=None,
+        brush_offs=0,
+        brushed_off_at=None,
         updated_at=now,
     )
 
@@ -371,8 +390,9 @@ def ready_to_share(
         True when it is Hypothesised, its knowledge version is published,
         at least 2 Observations support it, no contradicting Observation
         is newer than its newest supporting one, no other Formulation was
-        shared within the share gap, and the User is exploring fewer than
-        the most allowed at once.
+        shared within the share gap, the newest other one shared had a
+        reaction or was shared at least `next_share_after` ago, and the
+        User is exploring fewer than the most allowed at once.
     """
     if formulation.status != FormulationStatus.HYPOTHESISED:
         return False
@@ -394,10 +414,162 @@ def ready_to_share(
         for other in others
     ):
         return False
+    shared_before = [other for other in others if other.shared_at is not None]
+    newest_shared = max(
+        shared_before, key=lambda other: other.shared_at or now, default=None
+    )
+    if (
+        newest_shared is not None
+        and not had_a_reaction(newest_shared)
+        and newest_shared.shared_at is not None
+        and newest_shared.shared_at > now - limits.next_share_after
+    ):
+        return False
     exploring = [
         other for other in others if other.status == FormulationStatus.EXPLORING
     ]
     return len(exploring) < limits.exploring_at_once
+
+
+def had_a_reaction(formulation: Formulation) -> bool:
+    """Say whether the User ever reacted to a Formulation.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        True when they recognised it, rejected it, or reacted in any other
+        way since it was shared.
+    """
+    return any(
+        moment is not None
+        for moment in (
+            formulation.reacted_at,
+            formulation.recognised_at,
+            formulation.rejected_at,
+        )
+    )
+
+
+def is_held_back(formulation: Formulation, counts: EvidenceCounts) -> bool:
+    """Say whether brush-offs hold a Formulation back from being brought up.
+
+    Args:
+        formulation: The Formulation.
+        counts: Its evidence, added up.
+
+    Returns:
+        True when the User brushed it off at least 2 times in a row and no
+        Observation that supports it was said after the last brush-off.
+    """
+    if formulation.brush_offs < FEWEST_BRUSH_OFFS_TO_HOLD_BACK:
+        return False
+    return not (
+        counts.newest_supporting_at is not None
+        and formulation.brushed_off_at is not None
+        and counts.newest_supporting_at > formulation.brushed_off_at
+    )
+
+
+def is_sayable(formulation: Formulation, counts: EvidenceCounts) -> bool:
+    """Say whether Zeph may say a Formulation out loud, as its view.
+
+    Args:
+        formulation: The Formulation.
+        counts: Its evidence, added up.
+
+    Returns:
+        True when it was shared (Exploring or Supported and relevant) and
+        brush-offs don't hold it back.
+    """
+    return formulation.status in (
+        FormulationStatus.EXPLORING,
+        FormulationStatus.SUPPORTED_AND_RELEVANT,
+    ) and not is_held_back(formulation, counts)
+
+
+def apply_reaction(
+    formulation: Formulation,
+    reaction: FormulationReaction,
+    counts: EvidenceCounts,
+    now: datetime,
+) -> Formulation:
+    """Record how the User took a Formulation Zeph brought up.
+
+    The status is worked out afterwards, by `plan_statuses`.
+
+    Args:
+        formulation: The Formulation as stored.
+        reaction: How they took it.
+        counts: Its evidence, added up.
+        now: The current time.
+
+    Returns:
+        It with the reaction recorded: recognised sets `recognised_at`,
+        rejected sets `rejected_at` (Set aside for good), a brush-off
+        counts one more since its newest support, starting again from one
+        when support came after the last brush-off. Every reaction sets
+        `reacted_at`.
+    """
+    reacted = replace(formulation, reacted_at=now, updated_at=now)
+    if reaction == FormulationReaction.RECOGNISED:
+        return replace(reacted, recognised_at=formulation.recognised_at or now)
+    if reaction == FormulationReaction.REJECTED:
+        return replace(reacted, rejected_at=formulation.rejected_at or now)
+    if reaction == FormulationReaction.UNSURE:
+        return reacted
+    support_since_last = (
+        formulation.brushed_off_at is not None
+        and counts.newest_supporting_at is not None
+        and counts.newest_supporting_at > formulation.brushed_off_at
+    )
+    brush_offs = 1 if support_since_last else formulation.brush_offs + 1
+    return replace(reacted, brush_offs=brush_offs, brushed_off_at=now)
+
+
+def pick_to_share(
+    formulations: Sequence[Formulation],
+    counts_by_id: Mapping[UUID, EvidenceCounts],
+    published_version_ids: Collection[UUID],
+    limits: FormulationLimits,
+    now: datetime,
+) -> Formulation | None:
+    """Pick the Formulation to share next with a User, if any is ready.
+
+    Args:
+        formulations: All of the User's Formulations.
+        counts_by_id: Their evidence, added up, by Formulation ID.
+        published_version_ids: The knowledge versions that are published
+            now.
+        limits: The Admin-set limits.
+        now: The current time.
+
+    Returns:
+        The strongest one that is ready to share and not held back by
+        brush-offs, the oldest on a tie; None if none is.
+    """
+    ready = [
+        formulation
+        for formulation in formulations
+        if ready_to_share(
+            formulation,
+            counts_by_id.get(formulation.id, NO_EVIDENCE),
+            formulations,
+            published_version_ids,
+            limits,
+            now,
+        )
+        and not is_held_back(formulation, counts_by_id.get(formulation.id, NO_EVIDENCE))
+    ]
+    if not ready:
+        return None
+    return min(
+        ready,
+        key=lambda formulation: (
+            -strength_of(counts_by_id.get(formulation.id, NO_EVIDENCE)),
+            formulation.created_at,
+        ),
+    )
 
 
 def list_work(
@@ -487,3 +659,21 @@ def pick_work(work: Sequence[FormulationWork], cap: int) -> list[FormulationWork
         ),
     )
     return most_urgent_first[: max(cap, 0)]
+
+
+def limits_from(settings: PlatformSettings) -> FormulationLimits:
+    """Read the Formulation limits from the Platform Settings.
+
+    Args:
+        settings: The Platform Settings.
+
+    Returns:
+        The limits.
+    """
+    return FormulationLimits(
+        open_per_pattern=settings.get(FORMULATIONS_OPEN_PER_PATTERN),
+        open_per_user=settings.get(FORMULATIONS_OPEN_PER_USER),
+        exploring_at_once=settings.get(FORMULATIONS_EXPLORING_AT_ONCE),
+        share_gap=settings.get(FORMULATION_SHARE_GAP),
+        next_share_after=settings.get(FORMULATION_NEXT_SHARE),
+    )

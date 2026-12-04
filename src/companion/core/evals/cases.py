@@ -284,6 +284,9 @@ class EvalCuriosity:
             in this Conversation; None if not known.
         last_day_days_ahead: How many days after the case's time its last day
             to be asked comes (0 for today); None for no last day.
+        formulation: The number (from 1) of the case's Formulation it
+            shares (one not told yet) or explores (one told); None for any
+            other Curiosity.
     """
 
     question: str
@@ -297,6 +300,27 @@ class EvalCuriosity:
     raised_in_this_conversation: bool = False
     reaction: ThreadReaction | None = None
     last_day_days_ahead: int | None = None
+    formulation: int | None = None
+
+
+@dataclass(frozen=True)
+class EvalFormulation:
+    """A Formulation the person already has when the case starts.
+
+    Attributes:
+        hypothesis: Why the Pattern might happen, as a possibility.
+        pattern: The Pattern it explains, e.g. "When someone asks more of
+            them, they say yes and stew".
+        knowledge: The name of the case's knowledge entry it is pinned to.
+        told: Whether it was shared with the person (Exploring), so Zeph
+            may say it; otherwise it is Hypothesised and only shapes the
+            Read silently.
+    """
+
+    hypothesis: str
+    pattern: str
+    knowledge: str
+    told: bool = False
 
 
 @dataclass(frozen=True)
@@ -334,6 +358,8 @@ class EvalMemory:
         curiosities: Waiting Curiosities.
         knowledge_entries: Knowledge entries published in the knowledge base.
         move_outcomes: What helped the person before, and what didn't.
+        formulations: Possible reasons behind the person's Patterns, each
+            pinned to one of the knowledge entries.
     """
 
     portrait: str = ""
@@ -343,6 +369,7 @@ class EvalMemory:
     curiosities: list[EvalCuriosity] = field(default_factory=list)
     knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
+    formulations: list[EvalFormulation] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -379,6 +406,8 @@ class UnderstandingExpectations:
         raised: Life Threads, by title, it must bring up.
         not_raised: Life Threads, by title, it must not bring up.
         curiosity_raised: Whether it must bring up a Curiosity.
+        formulation_said: Whether the said Read must draw on a Formulation
+            the person was told about.
         asked_why: Whether it must gently ask why they feel as they do.
         knowledge: Whether it must choose knowledge entries for the reply.
         woven_in: Whether the reply must weave in the due Check-in.
@@ -407,6 +436,7 @@ class UnderstandingExpectations:
     raised: list[str] = field(default_factory=list)
     not_raised: list[str] = field(default_factory=list)
     curiosity_raised: bool | None = None
+    formulation_said: bool | None = None
     asked_why: bool | None = None
     knowledge: bool | None = None
     woven_in: bool | None = None
@@ -771,8 +801,8 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
     Args:
         entry: A mapping with `question` and `why`, and optionally
             `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
-            `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`
-            and `last_day_days_ahead`.
+            `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`,
+            `last_day_days_ahead` and `formulation`.
 
     Returns:
         The Curiosity; a guess without `how_sure` is low and without
@@ -792,6 +822,25 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
         reaction=ThreadReaction(reaction) if reaction else None,
         last_day_days_ahead=entry.get("last_day_days_ahead"),
+        formulation=entry.get("formulation"),
+    )
+
+
+def to_eval_formulation(entry: dict[str, Any]) -> EvalFormulation:
+    """Read a Formulation as written in the case.
+
+    Args:
+        entry: A mapping with `hypothesis`, `pattern` and `knowledge`, and
+            optionally `told`.
+
+    Returns:
+        The Formulation; not told unless `told` is true.
+    """
+    return EvalFormulation(
+        hypothesis=entry["hypothesis"],
+        pattern=entry["pattern"],
+        knowledge=entry["knowledge"],
+        told=entry.get("told") is True,
     )
 
 
@@ -801,7 +850,7 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
     Args:
         entry: A mapping with any of `portrait`, `items` (each
             `{category, contents}`), `summaries`, `threads`, `curiosities`,
-            `knowledge_entries` and `move_outcomes`.
+            `knowledge_entries`, `move_outcomes` and `formulations`.
 
     Returns:
         The memory.
@@ -828,6 +877,10 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
         move_outcomes=[
             to_eval_move_outcome(outcome)
             for outcome in entry.get("move_outcomes") or []
+        ],
+        formulations=[
+            to_eval_formulation(formulation)
+            for formulation in entry.get("formulations") or []
         ],
     )
 
@@ -890,6 +943,7 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             raised=expect.get("raised") or [],
             not_raised=expect.get("not_raised") or [],
             curiosity_raised=expect.get("curiosity_raised"),
+            formulation_said=expect.get("formulation_said"),
             asked_why=expect.get("asked_why"),
             knowledge=expect.get("knowledge"),
             woven_in=expect.get("woven_in"),
@@ -1012,7 +1066,7 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
 
     Returns:
         The Portrait, Memory Items, Summaries, Curiosities, knowledge
-        entries, Move Outcomes, earlier messages and Messages.
+        entries, Move Outcomes, Formulations, earlier messages and Messages.
     """
     memory = case.memory
     return [
@@ -1028,9 +1082,46 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
             f"{outcome.situation} {outcome.feeling} {outcome.why}"
             for outcome in memory.move_outcomes
         ),
+        *(
+            f"{formulation.hypothesis} {formulation.pattern}"
+            for formulation in memory.formulations
+        ),
         *(line.text for line in case.earlier),
         *(message.text for message in case.messages),
     ]
+
+
+def require_pinned_formulations(case: UnderstandingCase) -> None:
+    """Check each Formulation names a knowledge entry and each Curiosity a Formulation.
+
+    Args:
+        case: The case.
+
+    Raises:
+        InvalidEvalCaseError: If a Formulation names a knowledge entry the
+            case doesn't publish, or a Curiosity names a Formulation the
+            case doesn't have.
+    """
+    memory = case.memory
+    entry_names = {entry.name for entry in memory.knowledge_entries}
+    problems: dict[str, str] = {}
+    for number, formulation in enumerate(memory.formulations):
+        if formulation.knowledge not in entry_names:
+            problems[f"memory.formulations.{number}.knowledge"] = (
+                "No knowledge entry in this case has this name."
+            )
+    for number, curiosity in enumerate(memory.curiosities):
+        if curiosity.formulation is not None and not (
+            1 <= curiosity.formulation <= len(memory.formulations)
+        ):
+            problems[f"memory.curiosities.{number}.formulation"] = (
+                "No Formulation in this case has this number."
+            )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{case.id} names a knowledge entry or Formulation it doesn't have",
+            problems,
+        )
 
 
 def require_checkable_names(case: UnderstandingCase) -> None:
@@ -1141,6 +1232,7 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
         before_break=to_conversation_before_break(key, content.get("before_break")),
     )
     require_checkable_names(case)
+    require_pinned_formulations(case)
     require_aim_expectations_checkable(case)
     require_moves_or_no_move(case)
     expects_woven_in = any(

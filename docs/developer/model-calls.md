@@ -80,7 +80,7 @@ Each value of `ModelStep` (`src/companion/core/models.py`). Setting names are ke
 | `check_in` | Did the reply bring up its Woven-in Check-in? | fixed in code: `BROUGHT_UP_CHECK_PROMPT` | `check_in_model` | off |
 | `conversation_end` | Memory processing and the Day Summary | `memory_processing_prompt` | `memory_processing_model` | `memory_processing_thinking` |
 | `life_threads` | Keeps Life Threads | `life_thread_keeping_prompt` | `life_thread_keeping_model` | `life_thread_keeping_thinking` |
-| `curiosities` | Keeps Curiosities | `curiosity_keeping_prompt` | `curiosity_keeping_model` | `curiosity_keeping_thinking` |
+| `curiosities` | Keeps Curiosities, and judges how the User took each Formulation brought up | `curiosity_keeping_prompt` | `curiosity_keeping_model` | `curiosity_keeping_thinking` |
 | `move_outcomes` | Keeps Move Outcomes | `move_outcome_keeping_prompt` | `move_outcome_keeping_model` | `move_outcome_keeping_thinking` |
 | `observations` | Writes Observations from the User's messages | `observation_prompt` | `observation_model` | `observation_thinking` |
 | `patterns` | Links new Observations to Patterns; starts Patterns | `pattern_prompt` | `pattern_model` | `pattern_thinking` |

@@ -593,6 +593,7 @@ def reply_plan_answer(
     curiosity_taken: object = None,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
+    formulations_said: object = None,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -635,6 +636,9 @@ def reply_plan_answer(
             {"aim": "...", "from": "conversation", "status": "learning"},
             or anything else a model might write there; None leaves it out
             of the answer.
+        formulations_said: The numbers of the Formulations the said Read
+            draws on, or anything else a model might write there; None
+            leaves it out of the answer.
 
     Returns:
         The form as JSON.
@@ -666,6 +670,8 @@ def reply_plan_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
+    if formulations_said is not None:
+        answer["formulations_said"] = formulations_said
     return json.dumps(answer)
 
 

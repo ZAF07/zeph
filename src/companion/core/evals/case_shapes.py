@@ -1041,6 +1041,15 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     FieldKind.WHOLE_NUMBER,
                     minimum=0,
                 ),
+                ShapeField(
+                    "formulation",
+                    "Formulation",
+                    "The number of the Formulation below it shares (one not "
+                    "told yet) or explores (one told), 1 for the first. Leave "
+                    "empty for any other Curiosity.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
             ],
         ),
         group_list_field(
@@ -1054,6 +1063,40 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                 long_text_field("definition", "Definition", "What it is."),
                 long_text_field("explanation", "Explanation", "More about it."),
                 long_text_field("mechanism", "Mechanism", "How it works."),
+            ],
+        ),
+        group_list_field(
+            "formulations",
+            "Formulations",
+            "Possible reasons behind the User's Patterns, each pinned to one of "
+            "the knowledge entries above. Told ones may be said in Zeph's "
+            "Read; the rest only shape it silently.",
+            "Formulation",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Hypothesis",
+                    "Why the Pattern might happen, as a possibility, never a "
+                    "diagnosis.",
+                ),
+                long_text_field(
+                    "pattern",
+                    "Pattern",
+                    'What the User keeps doing, e.g. "When someone asks more of '
+                    'them, they say yes and stew".',
+                ),
+                text_field(
+                    "knowledge",
+                    "Knowledge entry",
+                    "The name of the knowledge entry above it is grounded in.",
+                ),
+                ShapeField(
+                    "told",
+                    "Told",
+                    "Whether it was shared with the User, so Zeph may say it.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
             ],
         ),
         group_list_field(
@@ -1194,6 +1237,12 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "curiosity_raised",
             "Brings up a Curiosity",
             "Reply Plan: whether it must bring up a waiting Curiosity.",
+        ),
+        yes_no_unchecked_field(
+            "formulation_said",
+            "Says a Formulation",
+            "Reply Plan: whether its said Read must draw on a Formulation the "
+            "User was told about. A Formulation not told yet can never be said.",
         ),
         yes_no_unchecked_field(
             "asked_why",

@@ -147,6 +147,7 @@ def describe_what_was_done(
         read_formed=read_formed,
         read_said=read_formed and form.say_read,
         learning_aim=form.learning_aim,
+        formulation_said=bool(form.formulations_said),
     )
 
 
@@ -419,8 +420,10 @@ def check_understanding_case(
     Raises:
         CaseStoppedError: If the run is to stop before the last Message.
     """
-    for knowledge in case.memory.knowledge_entries:
-        companion.publish_knowledge(knowledge)
+    knowledge_version_ids = {
+        knowledge.name: companion.publish_knowledge(knowledge)
+        for knowledge in case.memory.knowledge_entries
+    }
     companion.move_clock(case.now - companion.now())
     user_id = companion.connect_user()
     repositories = companion.repositories
@@ -443,6 +446,7 @@ def check_understanding_case(
         case.memory,
         companion.now(),
         open_conversation_id,
+        knowledge_version_ids,
     )
     seen_trace_ids: set[UUID] = set()
     calls_in_new_traces(repositories, user_id, seen_trace_ids)
