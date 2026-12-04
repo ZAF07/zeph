@@ -16,6 +16,7 @@ from tests.fakes import (
     FakeClock,
     FakeEmbedder,
     FakeScheduler,
+    FakeUserWorkQueue,
     ScriptedChatModel,
 )
 from tests.telegram_helpers import connect_telegram
@@ -40,12 +41,12 @@ from tests.test_observations_and_patterns import (
 INTELLIGENCE_STEPS = {"observations", "patterns", "formulations"}
 
 
-def downgrade_to_0135(database_url: str) -> None:
-    """Go back to just before the Intelligence backfill mark."""
+def downgrade_to(database_url: str, revision: str) -> None:
+    """Go back to a migration revision."""
     config = Config()
     config.set_main_option("script_location", str(MIGRATIONS_DIR))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0135")
+    command.downgrade(config, revision)
 
 
 def mark_every_processed_conversation(engine: Engine) -> None:
@@ -86,7 +87,7 @@ def have_two_past_conversations(
 def test_the_migration_marks_only_the_conversations_already_processed(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to_0135(database_url)
+    downgrade_to(database_url, "0135")
     user_id = str(uuid4())
     processed_id, open_id = str(uuid4()), str(uuid4())
     try:
@@ -119,7 +120,76 @@ def test_the_migration_marks_only_the_conversations_already_processed(
     assert marks == {processed_id: True, open_id: False}
 
 
-def test_past_conversations_are_learned_from_oldest_first_and_make_a_pattern(
+def unprocessed_conversations(engine: Engine) -> int:
+    """How many ended Conversations are still unprocessed."""
+    with engine.connect() as connection:
+        count: int = connection.execute(
+            text("SELECT count(*) FROM conversations WHERE processed_at IS NULL")
+        ).scalar_one()
+        return count
+
+
+def test_migration_0137_marks_again_only_processed_conversations_with_no_observation(
+    engine: Engine, database_url: str
+) -> None:
+    downgrade_to(database_url, "0136")
+    user_id, message_id = str(uuid4()), str(uuid4())
+    learned_id, cut_off_id, open_id = str(uuid4()), str(uuid4()), str(uuid4())
+    try:
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO users (id, auth_id, role, created_at) "
+                    "VALUES (:id, :auth_id, 'user', now())"
+                ),
+                {"id": user_id, "auth_id": f"auth_{user_id}"},
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO conversations (id, user_id, started_at, "
+                    "last_message_at, ended_at, processed_at) VALUES "
+                    "(:learned, :user_id, now(), now(), now(), now()), "
+                    "(:cut_off, :user_id, now(), now(), now(), now()), "
+                    "(:open, :user_id, now(), now(), NULL, NULL)"
+                ),
+                {
+                    "learned": learned_id,
+                    "cut_off": cut_off_id,
+                    "open": open_id,
+                    "user_id": user_id,
+                },
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO conversation_messages (id, conversation_id, "
+                    "direction, kind, content, sent_at) VALUES (:id, :conversation, "
+                    "'incoming', 'text', 'I said yes again', now())"
+                ),
+                {"id": message_id, "conversation": learned_id},
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO observations (id, user_id, message_id, type, "
+                    "description, source_excerpt, embedding, occurred_at, "
+                    "created_at) VALUES (:id, :user_id, :message_id, 'behaviour', "
+                    "'Said yes.', 'I said yes again', "
+                    "array_fill(0::real, ARRAY[384])::vector, now(), now())"
+                ),
+                {"id": str(uuid4()), "user_id": user_id, "message_id": message_id},
+            )
+    finally:
+        migrate(database_url)
+
+    with engine.connect() as connection:
+        marks = dict(
+            connection.execute(
+                text("SELECT id::text, awaits_intelligence_backfill FROM conversations")
+            ).all()
+        )
+    assert marks == {learned_id: False, cut_off_id: True, open_id: False}
+
+
+def test_past_conversations_get_observations_and_patterns_then_formulations_once(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -136,27 +206,31 @@ def test_past_conversations_are_learned_from_oldest_first_and_make_a_pattern(
     steps_before = len(chat_model.call_order)
 
     chat_model.script_observations(
-        observation_answer(observed("I stayed late and said nothing"))
+        observation_answer(observed("I stayed late and said nothing")),
+        observation_answer(observed("I said yes like always")),
+    )
+    chat_model.script_patterns(
+        pattern_answer(),
+        pattern_answer(new_patterns=[says_yes_pattern(1, 2)]),
     )
     scheduler.tick()
 
     assert [o["message_content"] for o in stored_observations(engine)] == [
-        DEADLINE_STORY
+        DEADLINE_STORY,
+        SISTER_STORY,
     ]
-    assert awaiting_backfill(engine) == 1
-
-    chat_model.script_observations(
-        observation_answer(observed("I said yes like always"))
-    )
-    chat_model.script_patterns(pattern_answer(new_patterns=[says_yes_pattern(1, 2)]))
-    scheduler.tick()
-
     assert stored_evidence(engine) == [
         ("Goes along, says nothing", "I stayed late and said nothing", "supports"),
         ("Goes along, says nothing", "I said yes like always", "supports"),
     ]
+    assert chat_model.call_order[steps_before:] == [
+        "observations",
+        "patterns",
+        "observations",
+        "patterns",
+        "formulations",
+    ]
     assert awaiting_backfill(engine) == 0
-    assert set(chat_model.call_order[steps_before:]) <= INTELLIGENCE_STEPS
 
     steps_after_backfill = len(chat_model.call_order)
     scheduler.tick()
@@ -164,7 +238,7 @@ def test_past_conversations_are_learned_from_oldest_first_and_make_a_pattern(
     assert chat_model.call_order[steps_after_backfill:] == []
 
 
-def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
+def test_a_conversation_with_saved_observations_is_not_sent_to_the_observation_step(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -175,11 +249,40 @@ def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        DEADLINE_STORY,
+        observation_answer(observed("I stayed late and said nothing")),
+    )
+    mark_every_processed_conversation(engine)
+    steps_before = len(chat_model.call_order)
+
+    scheduler.tick()
+
+    assert "observations" not in chat_model.call_order[steps_before:]
+    assert len(stored_observations(engine)) == 1
+    assert awaiting_backfill(engine) == 0
+
+
+def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    work_queue: FakeUserWorkQueue,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
     have_two_past_conversations(client, chat_model, clock, scheduler, seeded_settings)
     mark_every_processed_conversation(engine)
-    chat_model.script_observations(
-        observation_answer(observed("I stayed late and said nothing"))
-    )
+    work_queue.hold("backfill:")
 
     end_conversation(
         client,
@@ -190,16 +293,14 @@ def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
         "Work asked me to come in on Sunday and I just agreed",
     )
 
-    with engine.connect() as connection:
-        unprocessed = connection.execute(
-            text("SELECT count(*) FROM conversations WHERE processed_at IS NULL")
-        ).scalar_one()
-    assert unprocessed == 1
+    assert unprocessed_conversations(engine) == 1
 
     chat_model.script_observations(
+        observation_answer(observed("I stayed late and said nothing")),
         observation_answer(observed("I said yes like always")),
         observation_answer(observed("I just agreed")),
     )
+    work_queue.run_held()
     scheduler.tick()
 
     assert [o["source_excerpt"] for o in stored_observations(engine)] == [
@@ -207,11 +308,7 @@ def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
         "I said yes like always",
         "I just agreed",
     ]
-    with engine.connect() as connection:
-        unprocessed = connection.execute(
-            text("SELECT count(*) FROM conversations WHERE processed_at IS NULL")
-        ).scalar_one()
-    assert unprocessed == 0
+    assert unprocessed_conversations(engine) == 0
 
 
 def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
@@ -223,6 +320,7 @@ def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
     embedder: FakeEmbedder,
     clock: FakeClock,
     scheduler: FakeScheduler,
+    work_queue: FakeUserWorkQueue,
     seeded_settings: dict[str, Any],
 ) -> None:
     set_up_user_with_check_ins(client, auth_verifier, chat_channel)
@@ -230,12 +328,13 @@ def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
     version_id = publish_pleasing(engine, embedder)
     formulation_id = seed_formulation(engine, clock, version_id, supporting=3)
     mark_every_processed_conversation(engine)
+    work_queue.hold("backfill:")
 
     scheduler.tick()
 
     assert formulation_curiosities(engine) == []
 
-    scheduler.tick()
+    work_queue.run_held()
 
     [share] = formulation_curiosities(engine)
     assert share["aim"] == "share_formulation"

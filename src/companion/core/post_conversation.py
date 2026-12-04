@@ -770,30 +770,31 @@ class PostConversationProcessor:
             return
         self._day_memory_writer.write(snapshot, conversation, messages)
         self._keep_life_threads(snapshot, conversation.id, messages)
-        self.learn_from(snapshot, messages)
+        if self.learn_observations_and_patterns(snapshot, messages):
+            self._keep_formulations(snapshot)
         if snapshot.works(Feature.CURIOSITIES):
             self._keep_curiosities(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
         self._write_portrait(snapshot)
 
-    def learn_from(
+    def learn_observations_and_patterns(
         self, snapshot: UserSnapshot, messages: list[ConversationMessage]
-    ) -> None:
-        """Run the Intelligence Engine on one Conversation's messages.
+    ) -> list[Observation]:
+        """Write one Conversation's Observations and link them to Patterns.
 
-        Writes its Observations, links them to the User's Patterns, then
-        writes and updates their Formulations; with no new Observations
-        neither the Pattern model nor the Formulation model is called. A
-        failing step is logged, not raised.
+        With no new Observations the Pattern model isn't called. A failing
+        step is logged, not raised.
 
         Args:
             snapshot: The User whose Conversation it was.
             messages: Its messages, oldest first.
+
+        Returns:
+            The new Observations; none if writing them failed.
         """
         new_observations = self._keep_observations(snapshot, messages)
         self._keep_patterns(snapshot, new_observations)
-        if new_observations:
-            self._keep_formulations(snapshot)
+        return new_observations
 
     def _keep_life_threads(
         self,

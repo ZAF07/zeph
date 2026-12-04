@@ -356,6 +356,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         chat_model=chat_model,
         clock=dependencies.clock,
     )
+    formulation_keeper = FormulationKeeper(
+        repositories=dependencies.repositories,
+        chat_model=chat_model,
+        embedder=dependencies.embedder,
+        past_day_tool=PastDayTool(repositories=dependencies.repositories),
+        clock=dependencies.clock,
+    )
     post_conversation = PostConversationProcessor(
         repositories=dependencies.repositories,
         user_snapshots=user_snapshots,
@@ -383,13 +390,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
-        formulation_keeper=FormulationKeeper(
-            repositories=dependencies.repositories,
-            chat_model=chat_model,
-            embedder=dependencies.embedder,
-            past_day_tool=PastDayTool(repositories=dependencies.repositories),
-            clock=dependencies.clock,
-        ),
+        formulation_keeper=formulation_keeper,
         curiosity_keeper=CuriosityKeeper(
             repositories=dependencies.repositories,
             chat_model=chat_model,
@@ -414,9 +415,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             repositories=dependencies.repositories,
             user_snapshots=user_snapshots,
             post_conversation=post_conversation,
+            formulation_keeper=formulation_keeper,
             formulation_follow_up=FormulationFollowUp(
                 dependencies.repositories, dependencies.clock
             ),
+            work_queue=dependencies.work_queue,
         ),
         portrait_writer=portrait_writer,
         check_ins=check_in_service,
