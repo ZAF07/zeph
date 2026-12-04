@@ -1617,7 +1617,7 @@
         "key": "memories.hero.lead",
         "name": "Line under the heading",
         "max_length": 300,
-        "text": "What Zeph remembers, what it knows about you, what's going on in your life, what helps you, the patterns it has noticed, short summaries of past Conversations and the photos it kept. Delete anything you'd rather it forgot."
+        "text": "What Zeph remembers, what it knows about you, what's going on in your life, what helps you, the patterns it has noticed, a short account of each day you talked and the photos it kept. Delete anything you'd rather it forgot."
       },
       {
         "key": "memories.switch.on",
@@ -1691,6 +1691,12 @@
         "name": "Tabs: What's going on",
         "max_length": 30,
         "text": "What's going on"
+      },
+      {
+        "key": "memories.tabs.patterns",
+        "name": "Tabs: Patterns",
+        "max_length": 30,
+        "text": "Patterns"
       },
       {
         "key": "memories.tabs.helps",
@@ -1913,6 +1919,62 @@
         "name": "What's going on tab: nothing yet, message",
         "max_length": 200,
         "text": "When you tell Zeph about something ongoing, it appears here a little while after the Conversation ends."
+      },
+      {
+        "key": "memories.patterns.heading",
+        "name": "Patterns tab: heading",
+        "max_length": 60,
+        "text": "Patterns"
+      },
+      {
+        "key": "memories.patterns.lead",
+        "name": "Patterns tab: line under the heading",
+        "max_length": 300,
+        "text": "How Zeph has noticed you tend to respond in similar situations. Delete one and Zeph forgets it."
+      },
+      {
+        "key": "memories.patterns.delete",
+        "name": "Patterns tab: delete button, read out by screen readers",
+        "max_length": 80,
+        "placeholders": ["pattern"],
+        "text": "Delete pattern: {pattern}"
+      },
+      {
+        "key": "memories.patterns.situation_response",
+        "name": "Patterns tab: the situation and how you respond",
+        "max_length": 80,
+        "placeholders": ["situation", "response"],
+        "text": "{situation} → {response}"
+      },
+      {
+        "key": "memories.patterns.status.emerging",
+        "name": "Patterns tab: emerging label",
+        "max_length": 20,
+        "text": "Emerging"
+      },
+      {
+        "key": "memories.patterns.status.established",
+        "name": "Patterns tab: established label",
+        "max_length": 20,
+        "text": "Established"
+      },
+      {
+        "key": "memories.patterns.status.faded",
+        "name": "Patterns tab: faded label",
+        "max_length": 20,
+        "text": "Faded"
+      },
+      {
+        "key": "memories.patterns.empty_title",
+        "name": "Patterns tab: nothing yet, title",
+        "max_length": 80,
+        "text": "No patterns yet"
+      },
+      {
+        "key": "memories.patterns.empty_body",
+        "name": "Patterns tab: nothing yet, message",
+        "max_length": 200,
+        "text": "When Zeph notices you responding the same way in similar situations, it appears here a little while after the Conversation ends."
       },
       {
         "key": "memories.helps.heading",

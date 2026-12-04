@@ -42,7 +42,7 @@ Translate inline styles to Tailwind classes using the tokens, with arbitrary val
 | `Onboarding` | `/onboarding` | The file stacks all six steps, separated by dashed lines, so each is visible. The app shows one at a time, as now. `?design=all-steps` renders them stacked for the test. |
 | `ConnectTelegram` | `/connect-telegram` | Main card plus its other states. |
 | `Dashboard` | `/` signed in | Home. |
-| `Memories` + five `Memories--tab-*` | `/memories`, `?tab=` | Six tabs, one visible at a time: Memories, About you, What's going on, What helps you, Day Summaries, Photos. |
+| `Memories` + six `Memories--tab-*` | `/memories`, `?tab=` | Seven tabs, one visible at a time: Memories, About you, What's going on, Patterns, What helps you, Day Summaries, Photos. |
 | `CheckIns`, `Account` | `/check-ins`, `/account` | |
 | `Plan` | `/plan` | To build. UI only. |
 | `Admin` | `/admin` | To build. Overview, replaces the redirect to Users. |
@@ -256,6 +256,12 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 | Issue | What changed in the design | Reference files |
 |---|---|---|
 | 18 | (Removed with the old Pattern pipeline, intelligence-engine issue 01: the Patterns tab, the Things you said tab, the Pattern Catalog, Thought Experiments and Unmatched Patterns pages, the Pattern keeping service, the Users panel's Familiarity and Pattern rows, the trace's Pattern fact and the "Keep noticing after I disagree" switch are gone from every reference file. Issue 03 brings a new Patterns tab.) | none |
+
+## Intelligence-engine additions (4 Dec 2026)
+
+| Issue | What changed in the design | Reference files |
+|---|---|---|
+| 03 | The Patterns tab is back, after "What's going on", on every Memories tab row. Each Pattern is one card like a Life Thread's: name, status pill (Established is the cream pill; Emerging and Faded are outlined), description, then "situation → response". Delete only: no quotes, no sections, no switch. | every `Memories*` file, `Memories--tab-patterns`, `M-Memories--tab-patterns` |
 
 ## Build order (the redesign, finished)
 

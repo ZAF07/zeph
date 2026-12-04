@@ -284,6 +284,13 @@ LIFE_THREAD_BRUSHED_OFF_WAIT = Setting("life_thread_brushed_off_wait_days", read
 LIFE_THREAD_KEEPING_MODEL = Setting("life_thread_keeping_model", read_text)
 LIFE_THREAD_KEEPING_THINKING = Setting("life_thread_keeping_thinking", read_on_off)
 LIFE_THREAD_KEEPING_PROMPT = Setting("life_thread_keeping_prompt", read_text)
+OBSERVATION_MODEL = Setting("observation_model", read_text)
+OBSERVATION_THINKING = Setting("observation_thinking", read_on_off)
+OBSERVATION_PROMPT = Setting("observation_prompt", read_text)
+PATTERN_MODEL = Setting("pattern_model", read_text)
+PATTERN_THINKING = Setting("pattern_thinking", read_on_off)
+PATTERN_PROMPT = Setting("pattern_prompt", read_text)
+PATTERN_FADE = Setting("pattern_fade_days", read_days)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -933,6 +940,50 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        OBSERVATION_PROMPT.key,
+        "Observation prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Observation step how to pick the meaningful things the User "
+            "said about themselves, each with their exact words. Runs when a "
+            "Conversation ends, after Life Thread keeping."
+        ),
+    ),
+    EditableSetting(
+        OBSERVATION_MODEL.key,
+        "Observation model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        OBSERVATION_THINKING.key,
+        "Observation thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        PATTERN_PROMPT.key,
+        "Pattern prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Pattern step how to link new Observations to the User’s "
+            "Patterns, and when to start a Pattern. Runs when a Conversation ends, "
+            "after the Observation step, only when it wrote new Observations."
+        ),
+    ),
+    EditableSetting(
+        PATTERN_MODEL.key,
+        "Pattern model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        PATTERN_THINKING.key,
+        "Pattern thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         PORTRAIT_PROMPT.key,
         "User Portrait prompt",
         SettingKind.TEXT,
@@ -1185,6 +1236,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Days before the Reply Plan may bring up a Life Thread again after the "
             "User brushed it off. One they asked to drop is never brought up again."
+        ),
+    ),
+    EditableSetting(
+        PATTERN_FADE.key,
+        "Days before a Pattern fades",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=3650,
+        hint=(
+            "A Pattern with no new supporting Observation in this many days becomes "
+            "Faded. A new supporting Observation brings it back."
         ),
     ),
     EditableSetting(
@@ -1693,6 +1755,32 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=LIFE_THREAD_KEEPING_PROMPT.key,
         model_key=LIFE_THREAD_KEEPING_MODEL.key,
         thinking_key=LIFE_THREAD_KEEPING_THINKING.key,
+    ),
+    CoreService(
+        name="Observations",
+        runs_when="After quiet gap, while User Memory works",
+        description=(
+            "Picks the meaningful things the User said about themselves in the "
+            "Conversation, each from one message with their exact words. Small "
+            "talk gives none. Code drops any whose quote isn’t word for word in "
+            "its message."
+        ),
+        prompt_key=OBSERVATION_PROMPT.key,
+        model_key=OBSERVATION_MODEL.key,
+        thinking_key=OBSERVATION_THINKING.key,
+    ),
+    CoreService(
+        name="Patterns",
+        runs_when="After quiet gap, when the Conversation gave new Observations",
+        description=(
+            "Links each new Observation to the User’s Patterns (supports, "
+            "contradicts or unclear), and starts a Pattern when at least 2 "
+            "Observations share a similar situation and response. Code sets each "
+            "Pattern’s status: Emerging, Established or Faded."
+        ),
+        prompt_key=PATTERN_PROMPT.key,
+        model_key=PATTERN_MODEL.key,
+        thinking_key=PATTERN_THINKING.key,
     ),
     CoreService(
         name="Curiosity keeping",

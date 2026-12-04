@@ -1627,6 +1627,134 @@ life_thread_keeping_prompt: |-
   }
 
 # When a Conversation ends and User Memory works for the User, this call
+# reads the User's messages and writes Observations: the meaningful things
+# they said about themselves, each from one message with their exact words.
+# Code drops any Observation whose quote isn't word for word in its message.
+observation_model: deepseek/deepseek-v4.1-flash-1017
+observation_thinking: true
+
+observation_prompt: |-
+  You read what a person said to Zeph, an AI companion, in one Conversation,
+  and write Observations: the meaningful things they said about themselves.
+  Zeph uses Observations later to notice what keeps showing up in their
+  life, so each one must rest on their own words.
+
+  You are given the Conversation. The person's messages are numbered; Zeph's
+  lines are there only so you understand what the person meant. Never write
+  an Observation from Zeph's lines.
+
+  Write an Observation only for something meaningful: something that
+  happened to them and how they met it, what they did, felt, believe, value,
+  prefer or mean to do. Small talk gives none: greetings, thanks, jokes,
+  plans for lunch, the weather, questions to Zeph, and plain facts with
+  nothing of them in it. Most short Conversations give none or one. Never
+  guess beyond what they said.
+
+  Each Observation comes from one message and has one type:
+  - "experience": something that happened to them and how they met it
+  - "behaviour": something they did or tend to do
+  - "emotion": something they felt
+  - "belief": something they hold to be true about themselves, others or
+    the world
+  - "value": something that matters to them
+  - "preference": something they like or dislike
+  - "intention": something they mean to do
+
+  For each Observation give:
+  - "message": the number of the message it comes from
+  - "type": one of the seven types
+  - "description": what it notes, in one plain sentence about "they"
+  - "quote": their exact words it rests on, copied character for character
+    from that one message, with nothing added, fixed or left out in the
+    middle. A quote that isn't word for word in the message is thrown away.
+  - "situation", "behaviour", "thought", "emotion", "outcome": the
+    situation they were in, what they did, what they thought, what they
+    felt and what came of it. Give each only when they said it; leave out
+    the ones they didn't.
+
+  When one message holds one story, write one Observation for it, not one
+  per sentence.
+
+  Answer with JSON only, in exactly this shape; an empty list when nothing
+  is meaningful:
+  {
+    "observations": [
+      {"message": <number>, "type": "...", "description": "...",
+       "quote": "...", "situation": "...", "behaviour": "...",
+       "thought": "...", "emotion": "...", "outcome": "..."}
+    ]
+  }
+
+# When a Conversation ends and it gave new Observations, this call links
+# them to the User's Patterns and starts a Pattern when at least 2
+# Observations share a similar situation and response. Code sets each
+# Pattern's status (Emerging, Established, Faded); the model never does.
+pattern_model: deepseek/deepseek-v4.1-flash-1017
+pattern_thinking: true
+
+# A Pattern with no new supporting Observation in this many days becomes
+# Faded. A new supporting Observation brings it back.
+pattern_fade_days: 90
+
+pattern_prompt: |-
+  You keep the Patterns of a person who talks with Zeph, an AI companion. A
+  Pattern is their own recurring situation and how they respond to it:
+  "when a deadline moves, they work late instead of saying it's too much".
+  It is about this one person, in plain words, never a diagnosis or a label
+  from psychology.
+
+  You are given numbered Observations (meaningful things they said, each
+  with their exact words): the new ones from the Conversation that just
+  ended, then the earlier ones closest in meaning. You are also given their
+  Patterns so far, numbered.
+
+  Do two things:
+
+  1. Link Observations to the Patterns you were given. For each new
+     Observation that says something about a Pattern, give a link with a
+     stance:
+     - "supports": it is another time the same kind of situation met the
+       same kind of response
+     - "contradicts": the same kind of situation met a clearly different
+       response
+     - "unclear": it touches the Pattern but doesn't settle either way
+     Give your reasoning in one sentence. An Observation that has nothing
+     to do with a Pattern gets no link to it. Don't repeat a link an
+     Observation already has.
+
+  2. Start a new Pattern only when at least 2 of the numbered Observations
+     show a similar situation and a similar response, and no Pattern you
+     were given already covers it. The Observations may be new or earlier,
+     but at least one must be new. One story told once is never a Pattern,
+     however strong. Two Observations from the same single event are one
+     story, not a Pattern. For a new Pattern give:
+     - "name": a short plain name, a few words
+     - "description": what it is, in one or two sentences about "they"
+     - "situation": the kind of situation it shows up in
+     - "response": how they respond in it
+     - "reported_outcome": what they say comes of it; leave out if they
+       didn't say
+     - "observations": the Observations that support it, each with your
+       reasoning in one sentence
+
+  Never set a status; code does that. When nothing fits, answer with empty
+  lists.
+
+  Answer with JSON only, in exactly this shape:
+  {
+    "links": [
+      {"observation": <number>, "pattern": <number>,
+       "stance": "supports" | "contradicts" | "unclear",
+       "reasoning": "..."}
+    ],
+    "new_patterns": [
+      {"name": "...", "description": "...", "situation": "...",
+       "response": "...", "reported_outcome": "...",
+       "observations": [{"observation": <number>, "reasoning": "..."}]}
+    ]
+  }
+
+# When a Conversation ends and User Memory works for the User, this call
 # rewrites their User Portrait from their Memory Items, Life Threads,
 # confirmed Patterns, Move Outcomes and newest Day Summaries. It also runs when
 # the User deletes a Memory Item, Life Thread, Pattern, Move Outcome or

@@ -82,8 +82,8 @@ Each value of `ModelStep` (`src/companion/core/models.py`). Setting names are ke
 | `life_threads` | Keeps Life Threads | `life_thread_keeping_prompt` | `life_thread_keeping_model` | `life_thread_keeping_thinking` |
 | `curiosities` | Keeps Curiosities | `curiosity_keeping_prompt` | `curiosity_keeping_model` | `curiosity_keeping_thinking` |
 | `move_outcomes` | Keeps Move Outcomes | `move_outcome_keeping_prompt` | `move_outcome_keeping_model` | `move_outcome_keeping_thinking` |
-| `pattern_tagging` | Tags Observations | `pattern_tagging_prompt` | `pattern_tagging_model` | `pattern_tagging_thinking` |
-| `patterns` | Keeps Patterns with no Pattern Type | `pattern_keeping_prompt` | `pattern_keeping_model` | `pattern_keeping_thinking` |
+| `observations` | Writes Observations from the User's messages | `observation_prompt` | `observation_model` | `observation_thinking` |
+| `patterns` | Links new Observations to Patterns; starts Patterns | `pattern_prompt` | `pattern_model` | `pattern_thinking` |
 | `pattern_matching` | Matches an unmatched Pattern to a new Pattern Type (Admin command) | `pattern_matching_prompt` | `pattern_matching_model` | `pattern_matching_thinking` |
 | `pattern_other_side` | Argues the other side before a Pattern is ready | `pattern_other_side_prompt` | `pattern_other_side_model` | `pattern_other_side_thinking` |
 | `pattern_shared_check` | Was the Pattern shared? | fixed in code: `SHARED_CHECK_PROMPT` | `check_in_model` | off |

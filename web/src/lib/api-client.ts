@@ -449,6 +449,22 @@ export type LifeThread = {
   updated_at: string;
 };
 
+/** How settled a Pattern is: just noticed, well supported, or not seen lately. */
+export type PatternStatus = "emerging" | "established" | "faded";
+
+/**
+ * A Pattern Zeph has noticed: how the User tends to respond in a kind of
+ * situation, in plain words, and how settled it is.
+ */
+export type Pattern = {
+  id: string;
+  name: string;
+  description: string;
+  situation: string;
+  response: string;
+  status: PatternStatus;
+};
+
 /** What Zeph learned about how one Move went: the moment, how and why. */
 export type MoveOutcome = {
   id: string;
@@ -649,6 +665,8 @@ export type ModelStep =
   | "check_in"
   | "conversation_end"
   | "life_threads"
+  | "observations"
+  | "patterns"
   | "curiosities"
   | "move_outcomes"
   | "curiosity_asked_check"
@@ -1249,6 +1267,8 @@ export type ApiClient = {
   deleteDaySummary: (id: string) => Promise<void>;
   listLifeThreads: () => Promise<LifeThread[]>;
   deleteLifeThread: (id: string) => Promise<void>;
+  listPatterns: () => Promise<Pattern[]>;
+  deletePattern: (id: string) => Promise<void>;
   listMoveOutcomes: () => Promise<MoveOutcome[]>;
   deleteMoveOutcome: (id: string) => Promise<void>;
   getUserPortrait: () => Promise<UserPortrait | null>;
@@ -1524,6 +1544,9 @@ export function createApiClient(
       (await request<{ threads: LifeThread[] }>("/api/life-threads")).threads,
     deleteLifeThread: (id) =>
       request<void>(`/api/life-threads/${id}`, "DELETE"),
+    listPatterns: async () =>
+      (await request<{ patterns: Pattern[] }>("/api/patterns")).patterns,
+    deletePattern: (id) => request<void>(`/api/patterns/${id}`, "DELETE"),
     listMoveOutcomes: async () =>
       (await request<{ move_outcomes: MoveOutcome[] }>("/api/move-outcomes"))
         .move_outcomes,

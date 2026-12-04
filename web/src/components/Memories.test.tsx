@@ -9,6 +9,7 @@ import type {
   LifeThread,
   MemoryGroup,
   MoveOutcome,
+  Pattern,
   SharedPhoto,
   UserPortrait,
 } from "@/lib/api-client";
@@ -29,6 +30,8 @@ const apiClient = {
   deleteSharedPhoto: vi.fn<ApiClient["deleteSharedPhoto"]>(),
   listLifeThreads: vi.fn<ApiClient["listLifeThreads"]>(),
   deleteLifeThread: vi.fn<ApiClient["deleteLifeThread"]>(),
+  listPatterns: vi.fn<ApiClient["listPatterns"]>(),
+  deletePattern: vi.fn<ApiClient["deletePattern"]>(),
   listMoveOutcomes: vi.fn<ApiClient["listMoveOutcomes"]>(),
   deleteMoveOutcome: vi.fn<ApiClient["deleteMoveOutcome"]>(),
   getUserPortrait: vi.fn<ApiClient["getUserPortrait"]>(),
@@ -117,6 +120,33 @@ const lifeThreads: LifeThread[] = [
   },
 ];
 
+const patterns: Pattern[] = [
+  {
+    id: "pattern-1",
+    name: "Going quiet when criticised",
+    description: "Pulls back and stops replying when their work is criticised.",
+    situation: "Someone criticises their work",
+    response: "Goes quiet and withdraws",
+    status: "established",
+  },
+  {
+    id: "pattern-2",
+    name: "Saying yes too fast",
+    description: "Agrees to extra work before checking they have the time.",
+    situation: "Asked to take on more",
+    response: "Says yes straight away",
+    status: "emerging",
+  },
+  {
+    id: "pattern-3",
+    name: "Late-night planning",
+    description: "Plans the whole week late at night when worried.",
+    situation: "Worried on a Sunday night",
+    response: "Stays up planning",
+    status: "faded",
+  },
+];
+
 const moveOutcomes: MoveOutcome[] = [
   {
     id: "outcome-1",
@@ -180,6 +210,8 @@ describe("Memories", () => {
     apiClient.deleteSharedPhoto.mockResolvedValue(undefined);
     apiClient.listLifeThreads.mockResolvedValue(lifeThreads);
     apiClient.deleteLifeThread.mockResolvedValue(undefined);
+    apiClient.listPatterns.mockResolvedValue(patterns);
+    apiClient.deletePattern.mockResolvedValue(undefined);
     apiClient.listMoveOutcomes.mockResolvedValue(moveOutcomes);
     apiClient.deleteMoveOutcome.mockResolvedValue(undefined);
     apiClient.getUserPortrait.mockResolvedValue(portrait);
@@ -225,6 +257,7 @@ describe("Memories", () => {
   it.each([
     ["about", "About you", "What I know about you"],
     ["threads", "What's going on", "What's going on in your life"],
+    ["patterns", "Patterns", "Patterns"],
     ["helps", "What helps you", "What helps you"],
     ["summaries", "Conversation Summaries", "Conversation Summaries"],
     ["photos", "Photos", "Photos"],
@@ -568,6 +601,95 @@ describe("Memories", () => {
     expect(apiClient.deleteLifeThread).toHaveBeenCalledWith("thread-2");
   });
 
+  it("shows each Pattern's name, description, situation and response, and status", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
+
+    expect(screen.getByRole("heading", { name: "Patterns" })).toBeVisible();
+    const [established, emerging, faded] = screen.getAllByRole("listitem");
+    expect(
+      within(established).getByText("Going quiet when criticised"),
+    ).toBeVisible();
+    expect(
+      within(established).getByText(
+        "Pulls back and stops replying when their work is criticised.",
+      ),
+    ).toBeVisible();
+    expect(
+      within(established).getByText(
+        "Someone criticises their work → Goes quiet and withdraws",
+      ),
+    ).toBeVisible();
+    expect(within(established).getByText("Established")).toBeVisible();
+    expect(within(emerging).getByText("Saying yes too fast")).toBeVisible();
+    expect(within(emerging).getByText("Emerging")).toBeVisible();
+    expect(within(faded).getByText("Late-night planning")).toBeVisible();
+    expect(within(faded).getByText("Faded")).toBeVisible();
+  });
+
+  it("deletes a Pattern", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Delete pattern: Going quiet when criticised",
+      }),
+    );
+
+    expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-1");
+    expect(
+      screen.queryByText("Going quiet when criticised"),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Saying yes too fast")).toBeVisible();
+  });
+
+  it("keeps a Pattern and explains when deleting it fails", async () => {
+    apiClient.deletePattern.mockRejectedValue(new Error("down"));
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Delete pattern: Saying yes too fast",
+      }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We couldn’t delete that. Please try again.",
+    );
+    expect(screen.getByText("Saying yes too fast")).toBeVisible();
+  });
+
+  it("explains when there are no Patterns yet", async () => {
+    apiClient.listPatterns.mockResolvedValue([]);
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
+
+    expect(screen.getByText("No patterns yet")).toBeVisible();
+  });
+
+  it("still shows and deletes Patterns when User Memory is off", async () => {
+    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Delete pattern: Late-night planning",
+      }),
+    );
+
+    expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-3");
+  });
+
   it("shows what helps: each Move Outcome's situation, feeling, result, why and date", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -864,6 +986,7 @@ describe("Memories", () => {
       "memories",
       "about",
       "threads",
+      "patterns",
       "helps",
       "summaries",
       "photos",
@@ -902,6 +1025,15 @@ describe("Memories", () => {
           ...thread,
           title: "⟦data⟧",
           story: "⟦data⟧",
+        })),
+      );
+      apiClient.listPatterns.mockResolvedValue(
+        patterns.map((pattern) => ({
+          ...pattern,
+          name: "⟦data⟧",
+          description: "⟦data⟧",
+          situation: "⟦data⟧",
+          response: "⟦data⟧",
         })),
       );
       apiClient.listMoveOutcomes.mockResolvedValue(
@@ -973,6 +1105,7 @@ describe("Memories", () => {
       apiClient.listMemoryGroups.mockResolvedValue([]);
       apiClient.getUserPortrait.mockResolvedValue(null);
       apiClient.listLifeThreads.mockResolvedValue([]);
+      apiClient.listPatterns.mockResolvedValue([]);
       apiClient.listMoveOutcomes.mockResolvedValue([]);
       apiClient.listDaySummaries.mockResolvedValue([]);
       apiClient.listSharedPhotos.mockResolvedValue([]);

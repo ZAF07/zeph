@@ -704,6 +704,8 @@ class ScriptedChatModel:
         portrait_prompt: str = "",
         curiosity_keeping_prompt: str = "",
         move_outcome_keeping_prompt: str = "",
+        observation_prompt: str = "",
+        pattern_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -725,6 +727,9 @@ class ScriptedChatModel:
                 keeping call.
             move_outcome_keeping_prompt: The instructions that mark a Move
                 Outcome keeping call.
+            observation_prompt: The instructions that mark an Observation
+                call.
+            pattern_prompt: The instructions that mark a Pattern call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -737,6 +742,8 @@ class ScriptedChatModel:
         self._curiosity_keeping_answers: list[str | Exception] = []
         self._brought_up_check_answers: list[str | Exception] = []
         self._move_outcome_keeping_answers: list[str | Exception] = []
+        self._observation_answers: list[str | Exception] = []
+        self._pattern_answers: list[str | Exception] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
         self.safeguard_prompt = safeguard_prompt
@@ -748,6 +755,8 @@ class ScriptedChatModel:
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
         self.portrait_prompt = portrait_prompt
         self.move_outcome_keeping_prompt = move_outcome_keeping_prompt
+        self.observation_prompt = observation_prompt
+        self.pattern_prompt = pattern_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
@@ -759,6 +768,8 @@ class ScriptedChatModel:
         self.curiosity_keeping_calls: list[ChatModelCall] = []
         self.brought_up_check_calls: list[ChatModelCall] = []
         self.move_outcome_keeping_calls: list[ChatModelCall] = []
+        self.observation_calls: list[ChatModelCall] = []
+        self.pattern_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
         self.call_order: list[str] = []
@@ -843,6 +854,24 @@ class ScriptedChatModel:
                 returned, to act like a failing model.
         """
         self._curiosity_keeping_answers.extend(answers)
+
+    def script_observations(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Observation calls.
+
+        Args:
+            answers: The answers, or failures to raise, in the order the
+                Observation calls should get them.
+        """
+        self._observation_answers.extend(answers)
+
+    def script_patterns(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Pattern calls.
+
+        Args:
+            answers: The answers, or failures to raise, in the order the
+                Pattern calls should get them.
+        """
+        self._pattern_answers.extend(answers)
 
     def script_move_outcome_keeping(self, *answers: str | Exception) -> None:
         """Queue Move Outcome keeping answers, one per call.
@@ -960,6 +989,22 @@ class ScriptedChatModel:
                 self._move_outcome_keeping_answers.pop(0)
                 if self._move_outcome_keeping_answers
                 else json.dumps({"move_outcomes": []})
+            )
+        elif self.observation_prompt and instructions == self.observation_prompt:
+            self.observation_calls.append(call)
+            self.call_order.append("observations")
+            answer = (
+                self._observation_answers.pop(0)
+                if self._observation_answers
+                else json.dumps({"observations": []})
+            )
+        elif self.pattern_prompt and instructions == self.pattern_prompt:
+            self.pattern_calls.append(call)
+            self.call_order.append("patterns")
+            answer = (
+                self._pattern_answers.pop(0)
+                if self._pattern_answers
+                else json.dumps({"links": [], "new_patterns": []})
             )
         elif (
             self.memory_processing_prompt

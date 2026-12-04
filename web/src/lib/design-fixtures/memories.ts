@@ -2,6 +2,7 @@ import type {
   ApiClient,
   DaySummary,
   LifeThread,
+  Pattern,
   MemoryGroup,
   MoveOutcome,
   SharedPhoto,
@@ -87,6 +88,36 @@ const lifeThreads: LifeThread[] = [
   },
 ];
 
+/** Alex's Patterns, as drawn in `Memories--tab-patterns.html`. */
+const patterns: Pattern[] = [
+  {
+    id: "design-pattern-1",
+    name: "Rest has to be earned",
+    description:
+      "Treats rest as something to be earned, and feels he is falling behind whenever he stops.",
+    situation: "Taking time off or slowing down",
+    response: "Feels guilty and lists what he should be doing instead",
+    status: "established",
+  },
+  {
+    id: "design-pattern-2",
+    name: "Naming the worst first",
+    description: "Says what could go wrong with a plan before anyone else can.",
+    situation: "Sharing a plan with someone close",
+    response: "Starts with what could go wrong",
+    status: "emerging",
+  },
+  {
+    id: "design-pattern-3",
+    name: "Keeping disagreements small",
+    description:
+      "Goes along with things to keep the peace, even when they matter to him.",
+    situation: "Asked for something he would rather not do",
+    response: "Says yes before he has decided",
+    status: "faded",
+  },
+];
+
 /** Alex's Move Outcomes, as drawn in `Memories--tab-helps.html`. */
 const moveOutcomes: MoveOutcome[] = [
   {
@@ -135,6 +166,7 @@ export const memoriesFixtures: Partial<ApiClient> = {
   listMemoryGroups: async () => memoryGroups,
   getUserPortrait: async () => portrait,
   listLifeThreads: async () => lifeThreads,
+  listPatterns: async () => patterns,
   listMoveOutcomes: async () => moveOutcomes,
   listDaySummaries: async () => summaries,
   listSharedPhotos: async () => sharedPhotos,

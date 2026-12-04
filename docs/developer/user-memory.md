@@ -14,8 +14,8 @@ All of these are written when a Conversation ends (after the quiet gap, `convers
 | **Day Summary** | One per User per day: what was said, the mood arc, what Zeph offered and how it landed | Step a, rewritten from all of that day's messages | Newest 3 go into every reply; older ones found by meaning | `day_summaries` | `core/post_conversation.py`, `core/memory_retrieval.py` |
 | **Shared Photo** | A photo that matters, with a description and why it matters ("Miso is their cat") | Step a, only while Photo Viewing works | All of them go into the reply when the Reply Plan picks the "Shared Photos" group | `shared_photos` | `core/photos.py` |
 | **Life Thread** | An ongoing story ("job hunt", "falling-out with sister"), open or settled | Step b, one model call | Recall, before every reply (`ThreadReminder`) | `life_threads` | `core/life_threads.py` |
-| **Observation** | A quote kept as evidence for or against a Pattern | Step b2 (tagging) | Scoring and the ready gate | `observations` | `core/observations.py` |
-| **Pattern** | What keeps showing up across stories | Steps b3 to c | Recall and the Reply Plan | `patterns` | `core/patterns.py`, `core/pattern_scoring.py` |
+| **Observation** | Something meaningful the User said, with their exact words and one of 7 types | Step c, one model call; code checks each quote | The Pattern step | `observations` | `core/observations.py` |
+| **Pattern** | Their own situation → response, built from at least 2 Observations | Step c2, one model call (none without new Observations); code sets the status | The Memories page; Formulations (intelligence-engine issue 04) | `patterns`, `pattern_evidence` | `core/patterns.py` |
 | **Move Outcome** | How one Move went, in which situation and mood ("suggested a walk; it helped") | Step e, one model call | Before every reply, by meaning (`MoveOutcomeFinder`) | `move_outcomes` | `core/move_outcomes.py` |
 | **User Portrait** | A short picture of who they are, now | Step f, last, one model call | The Understanding and every reply ("Who they are") | `user_portraits` | `core/user_portrait.py` |
 
@@ -42,7 +42,9 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 | 0 | Personal Stickers (not User Memory) | Personal Stickers works, whatever User Memory says |
 | a | Day Summary, Memory Item changes, Shared Photos (one call) | User Memory works |
 | b | Life Threads | User Memory works |
-| b2 | Tag Observations | Also Pattern noticing works |
+| c | Observations (intelligence-engine issue 03) | User Memory works |
+| c2 | Patterns: link Observations, set statuses (intelligence-engine issue 03) | User Memory works; the model call only with new Observations |
+| b2 | Tag Observations (removed 4 Dec 2026) | Also Pattern noticing works |
 | b3, b4 | Settle reactions and Predictions, score Patterns, ready gate | Also Pattern noticing works |
 | c | Unmatched Patterns | User Memory works |
 | c2 | Familiarity | **Always** |

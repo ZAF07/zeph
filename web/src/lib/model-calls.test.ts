@@ -16,6 +16,8 @@ describe("model call labels", () => {
   it("names steps and trace kinds in plain words", () => {
     expect(modelStepLabel("understanding")).toBe("Understanding");
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
+    expect(modelStepLabel("observations")).toBe("Observations");
+    expect(modelStepLabel("patterns")).toBe("Patterns");
     expect(modelStepLabel("move_outcomes")).toBe("Move Outcomes");
     expect(modelStepLabel("curiosity_asked_check")).toBe(
       "Curiosity asked check",

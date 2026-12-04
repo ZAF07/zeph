@@ -12,6 +12,7 @@ from companion.core.models import (
     MemoryItem,
     MemorySource,
     MoveOutcome,
+    Pattern,
     User,
     UserPortrait,
 )
@@ -40,6 +41,12 @@ class LifeThreadNotFoundError(MemoryNotFoundError):
     """Raised when a User has no Life Thread with that ID."""
 
     shown_message = "Life Thread not found"
+
+
+class PatternNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Pattern with that ID."""
+
+    shown_message = "Pattern not found"
 
 
 class MoveOutcomeNotFoundError(MemoryNotFoundError):
@@ -179,6 +186,32 @@ class UserMemoryService:
         if not self._repositories.life_threads.delete(user_id, thread_id):
             raise LifeThreadNotFoundError
         self._rewrite_portrait(user_id)
+
+    def list_patterns(self, user_id: UUID) -> list[Pattern]:
+        """List a User's Patterns: Established, then Emerging, then Faded.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Patterns.
+        """
+        return self._repositories.patterns.list_for_user(user_id)
+
+    def delete_pattern(self, user_id: UUID, pattern_id: UUID) -> None:
+        """Delete one of a User's Patterns, with its evidence links.
+
+        The Observations it rested on are kept.
+
+        Args:
+            user_id: The User's ID.
+            pattern_id: The Pattern's ID.
+
+        Raises:
+            PatternNotFoundError: If the User has no such Pattern.
+        """
+        if not self._repositories.patterns.delete(user_id, pattern_id):
+            raise PatternNotFoundError
 
     def list_move_outcomes(self, user_id: UUID) -> list[MoveOutcome]:
         """List a User's Move Outcomes, newest made first.

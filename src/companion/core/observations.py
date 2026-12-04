@@ -1,0 +1,284 @@
+import json
+import logging
+from datetime import datetime
+from typing import Any
+from uuid import UUID, uuid4
+
+from companion.core.life_threads import incoming_messages, read_text
+from companion.core.models import (
+    ChatLine,
+    ChatRole,
+    ConversationMessage,
+    MessageDirection,
+    ModelStep,
+    Observation,
+    ObservationToSave,
+    ObservationType,
+    UserSnapshot,
+)
+from companion.core.platform_settings import (
+    OBSERVATION_MODEL,
+    OBSERVATION_PROMPT,
+    OBSERVATION_THINKING,
+    thinking_to_use,
+)
+from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.transcripts import readable_content
+from companion.core.usage import UsageRecordingChatModel
+
+logger = logging.getLogger(__name__)
+
+OBSERVATION_TYPES = {observation_type.value for observation_type in ObservationType}
+OPTIONAL_PARTS = ("situation", "behaviour", "thought", "emotion", "outcome")
+
+
+def read_observation_answer(answer: str) -> list[Any] | None:
+    """Read the Observations the model wrote from its JSON answer.
+
+    Text around the JSON object, such as a code fence, is ignored.
+
+    Args:
+        answer: The model's answer.
+
+    Returns:
+        The Observations, as the model wrote them; None if it can't be read.
+    """
+    start, end = answer.find("{"), answer.rfind("}")
+    if start == -1 or end < start:
+        return None
+    try:
+        parsed = json.loads(answer[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("observations"), list):
+        return None
+    entries: list[Any] = parsed["observations"]
+    return entries
+
+
+def quote_is_in_message(quote: str, message: ConversationMessage) -> bool:
+    """Say whether a quote appears word for word in a message.
+
+    Args:
+        quote: The quote the model gave.
+        message: The message it says the quote comes from.
+
+    Returns:
+        True if the message's text holds the quote exactly, character for
+        character; False if not, or if the quote is empty.
+    """
+    return bool(quote) and quote in message.content
+
+
+def plan_observations(
+    entries: list[Any],
+    messages_by_number: dict[int, ConversationMessage],
+    user_id: UUID,
+    now: datetime,
+) -> list[Observation]:
+    """Turn the Observations the model wrote into ones that are safe to save.
+
+    An entry is dropped when it names an unknown message, has an unknown
+    type, has no description, or its quote isn't word for word in its
+    message.
+
+    Args:
+        entries: The Observations, as the model wrote them.
+        messages_by_number: The User's messages the model was shown, by
+            number.
+        user_id: The User the Observations are about.
+        now: When they are written.
+
+    Returns:
+        The Observations to save, in the order written.
+    """
+    planned: list[Observation] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        number = entry.get("message")
+        if not isinstance(number, int) or isinstance(number, bool):
+            continue
+        message = messages_by_number.get(number)
+        observation_type = entry.get("type")
+        description = read_text(entry, "description")
+        quote = read_text(entry, "quote")
+        if (
+            message is None
+            or observation_type not in OBSERVATION_TYPES
+            or description is None
+            or quote is None
+        ):
+            continue
+        if not quote_is_in_message(quote, message):
+            logger.warning("Dropped an Observation whose quote isn't in its message")
+            continue
+        planned.append(
+            Observation(
+                id=uuid4(),
+                user_id=user_id,
+                message_id=message.id,
+                type=ObservationType(observation_type),
+                description=description,
+                source_excerpt=quote,
+                occurred_at=message.sent_at,
+                created_at=now,
+                **{part: read_text(entry, part) for part in OPTIONAL_PARTS},
+            )
+        )
+    return planned
+
+
+def describe_observation(observation: Observation) -> str:
+    """Write an Observation on one line, for a model and for its embedding.
+
+    Args:
+        observation: The Observation.
+
+    Returns:
+        Its type and description, then each part it has, e.g. "(behaviour)
+        They stayed late again. Situation: the deadline moved. Emotion:
+        resentful."
+    """
+    parts = [
+        f"{part.capitalize()}: {value}."
+        for part in OPTIONAL_PARTS
+        if (value := getattr(observation, part))
+    ]
+    return " ".join([f"({observation.type.value}) {observation.description}", *parts])
+
+
+def describe_conversation_to_observe(
+    messages: list[ConversationMessage],
+    messages_by_number: dict[int, ConversationMessage],
+    time_zone: str | None,
+) -> str:
+    """Write what the Observation model is given.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+        messages_by_number: The User's messages with text, by number.
+        time_zone: The User's IANA time zone, for when a Replied-to Text was
+            sent.
+
+    Returns:
+        The Conversation, the User's messages numbered with their exact text
+        and the Companion's lines without a number.
+    """
+    numbers_by_id = {
+        message.id: number for number, message in messages_by_number.items()
+    }
+    lines = []
+    for message in messages:
+        if message.direction == MessageDirection.OUTGOING:
+            lines.append(f"Zeph: {readable_content(message, time_zone)}")
+        elif message.id in numbers_by_id:
+            lines.append(f"[{numbers_by_id[message.id]}] Person: {message.content}")
+    return "The Conversation:\n" + "\n".join(lines)
+
+
+class ObservationKeeper:
+    """Writes a User's Observations when a Conversation ends.
+
+    One model call reads the User's messages and picks the meaningful
+    things they said about themselves. Code drops any Observation whose
+    quote isn't word for word in its message, and each kept one is embedded
+    so it can be found by meaning.
+    """
+
+    def __init__(
+        self,
+        repositories: Repositories,
+        chat_model: UsageRecordingChatModel,
+        embedder: Embedder,
+        clock: Clock,
+    ) -> None:
+        """Set up the keeper.
+
+        Args:
+            repositories: Where Observations are stored.
+            chat_model: Writes the Observations and records the tokens used.
+            embedder: Embeds each new Observation.
+            clock: Tells the current time.
+        """
+        self._repositories = repositories
+        self._chat_model = chat_model
+        self._embedder = embedder
+        self._clock = clock
+
+    def keep_from(
+        self, snapshot: UserSnapshot, messages: list[ConversationMessage]
+    ) -> list[Observation]:
+        """Write the Observations of an ended Conversation.
+
+        An unreadable answer is asked again once; if it is still unreadable
+        nothing is saved.
+
+        Args:
+            snapshot: The User whose Conversation it was; User Memory works
+                for them.
+            messages: Its messages, oldest first.
+
+        Returns:
+            The new Observations, as saved; none if the User sent no text or
+            nothing they said was meaningful.
+
+        Raises:
+            Exception: Whatever the chat model or the embedder raises;
+                nothing is saved then.
+        """
+        messages_by_number = dict(enumerate(incoming_messages(messages), start=1))
+        if not messages_by_number:
+            return []
+        entries = self._ask(
+            snapshot,
+            describe_conversation_to_observe(
+                messages, messages_by_number, snapshot.user.time_zone
+            ),
+        )
+        if entries is None:
+            logger.warning("The Observation step gave no readable answer")
+            return []
+        planned = plan_observations(
+            entries, messages_by_number, snapshot.user.id, self._clock.now()
+        )
+        if not planned:
+            return []
+        embeddings = self._embedder.embed_passages(
+            [describe_observation(observation) for observation in planned]
+        )
+        self._repositories.observations.add_many(
+            [
+                ObservationToSave(observation=observation, embedding=embedding)
+                for observation, embedding in zip(planned, embeddings, strict=True)
+            ]
+        )
+        return planned
+
+    def _ask(self, snapshot: UserSnapshot, description: str) -> list[Any] | None:
+        """Ask the model for the Observations, once more if it can't be read.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            description: The Conversation, as the model reads it.
+
+        Returns:
+            The Observations it wrote, or None if both answers were
+            unreadable.
+        """
+        settings = snapshot.settings
+        for _ in range(2):
+            answer = self._chat_model.generate(
+                snapshot=snapshot,
+                step=ModelStep.OBSERVATIONS,
+                model=settings.get(OBSERVATION_MODEL),
+                thinking=thinking_to_use(
+                    settings, OBSERVATION_MODEL, OBSERVATION_THINKING
+                ),
+                instructions=settings.get(OBSERVATION_PROMPT),
+                history=[ChatLine(role=ChatRole.USER, text=description)],
+            )
+            entries = read_observation_answer(answer)
+            if entries is not None:
+                return entries
+        return None
