@@ -287,6 +287,9 @@ def add_sources(
 def find_or_add_source(connection: Connection, source: dict[str, Any]) -> UUID:
     """Find a source by DOI, or by URL when it has none, or add it.
 
+    DOIs are matched ignoring case, so a source an older seed stored with
+    capitals is reused rather than added a second time.
+
     Args:
         connection: The open transaction.
         source: One entry of the JSON's `sources`.
@@ -295,7 +298,7 @@ def find_or_add_source(connection: Connection, source: dict[str, Any]) -> UUID:
         Its ID.
     """
     doi = (source.get("doi") or "").lower() or None
-    match = sources.c.doi == doi if doi else sources.c.url == source["url"]
+    match = func.lower(sources.c.doi) == doi if doi else sources.c.url == source["url"]
     found: UUID | None = connection.execute(
         select(sources.c.id).where(match)
     ).scalar_one_or_none()
