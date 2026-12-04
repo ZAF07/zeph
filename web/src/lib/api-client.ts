@@ -157,11 +157,11 @@ export type PlatformContent = {
   message_retention_days: number;
 };
 
-/** A User as Admins see them: activity counts, never message text. */
 /** Where a Formulation is; code sets it, never a model. */
 export type FormulationStatus =
   "hypothesised" | "exploring" | "supported_and_relevant" | "set_aside";
 
+/** A User as Admins see them: activity counts, never message text. */
 export type AdminUser = {
   id: string;
   name: string | null;

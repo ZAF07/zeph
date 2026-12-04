@@ -320,13 +320,15 @@ def admit(
         Hypothesised Formulation, which it then replaces. A User who is
         full, with room on the Pattern, gets no new one.
     """
+    if has_room(pattern_id, open_formulations, limits):
+        return Admission(admitted=True)
     of_pattern = [
         formulation
         for formulation in open_formulations
         if formulation.pattern_id == pattern_id
     ]
     if len(of_pattern) < limits.open_per_pattern:
-        return Admission(admitted=len(open_formulations) < limits.open_per_user)
+        return Admission(admitted=False)
     hypothesised = [
         formulation
         for formulation in of_pattern

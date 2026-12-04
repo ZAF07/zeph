@@ -9,6 +9,8 @@ from sqlalchemy import Engine, text
 from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.knowledge_base_seed import VersionStatus
+from companion.adapters.postgres.repositories import build_postgres_repositories
+from companion.core.models import FormulationChanges
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -1163,3 +1165,41 @@ def test_the_formulation_call_is_shown_each_framework_once_with_its_limitations(
     assert shown.count("never assume a childhood cause") == 1
     prompt = " ".join(seeded_settings["formulation_prompt"].split())
     assert "respect its limitations" in prompt
+
+
+def test_a_formulation_shared_meanwhile_is_not_removed_by_a_replacement(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+    have_two_conversations(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        formulation_answer(
+            proposed(knowledge=1),
+            proposed(knowledge=2, hypothesis=AVOIDANCE_HYPOTHESIS),
+        ),
+    )
+    hypothesised, shared = (item["id"] for item in stored_formulations(engine))
+    with engine.begin() as connection:
+        connection.execute(
+            text("UPDATE formulations SET status = 'exploring' WHERE id = :id"),
+            {"id": shared},
+        )
+
+    build_postgres_repositories(engine).formulations.save_changes(
+        FormulationChanges(removed_ids=(hypothesised, shared))
+    )
+
+    assert [item["id"] for item in stored_formulations(engine)] == [shared]

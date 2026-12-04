@@ -115,6 +115,19 @@ class Proposal:
 
 
 @dataclass(frozen=True)
+class RememberedFacts:
+    """A User's Memory Items, read once for all of a run's Formulation calls.
+
+    Attributes:
+        memory_items: Their Memory Items.
+        categories: Every Memory Category, to name each item's.
+    """
+
+    memory_items: Sequence[MemoryItem]
+    categories: Sequence[MemoryCategory]
+
+
+@dataclass(frozen=True)
 class PersonalEvidence:
     """What Zeph knows about a User beyond a Pattern's own Observations.
 
@@ -334,6 +347,29 @@ def to_evidence(
     ]
 
 
+def with_unassessed_as_unclear(
+    assessments: Mapping[UUID, tuple[EvidenceStance, str]],
+    observation_ids: Collection[UUID],
+) -> dict[UUID, tuple[EvidenceStance, str]]:
+    """Give every Observation a stance, so none is asked about again.
+
+    Args:
+        assessments: The model's stance and reasoning on the Observations
+            it assessed.
+        observation_ids: The Observations that need a stance.
+
+    Returns:
+        Each of those Observations with the model's assessment, or unclear
+        where it gave none.
+    """
+    return {
+        observation_id: assessments.get(
+            observation_id, (EvidenceStance.UNCLEAR, NOT_ASSESSED_REASONING)
+        )
+        for observation_id in observation_ids
+    }
+
+
 def plan_new_formulation(
     proposal: Proposal, pattern: Pattern, now: datetime
 ) -> Formulation | None:
@@ -378,7 +414,7 @@ def plan_new_formulation(
 
 def plan_update(
     formulation: Formulation,
-    proposal: Proposal,
+    proposal: Proposal | None,
     new_observation_ids: Collection[UUID],
     now: datetime,
 ) -> tuple[Formulation, list[FormulationEvidence]]:
@@ -387,18 +423,23 @@ def plan_update(
     The knowledge link, hypothesis and reasoning stay as they were where
     the model gave none. Only Observations not assessed before get an
     evidence link; one the model was shown and didn't assess is stored as
-    unclear, so it isn't asked about again.
+    unclear, so the same call isn't made again at every Conversation end.
 
     Args:
         formulation: The Formulation as stored.
-        proposal: Its update, as read from the model's answer; it names no
-            knowledge entry the model wasn't shown.
+        proposal: Its update, as read from the model's answer; None when
+            the update is refused or the model said no entry fits, so the
+            Formulation stays as it is.
         new_observation_ids: The shown Observations not assessed before.
         now: When the update is made.
 
     Returns:
         The Formulation as it should be stored, and its new evidence links.
     """
+    if proposal is None:
+        return formulation, to_evidence(
+            formulation.id, with_unassessed_as_unclear({}, new_observation_ids), now
+        )
     updated = replace(
         formulation,
         knowledge_version_id=(
@@ -412,13 +453,102 @@ def plan_update(
         exploration_questions=proposal.exploration_questions,
         updated_at=now,
     )
-    assessments = {
-        observation_id: proposal.assessments.get(
-            observation_id, (EvidenceStance.UNCLEAR, NOT_ASSESSED_REASONING)
-        )
-        for observation_id in new_observation_ids
-    }
+    assessments = with_unassessed_as_unclear(proposal.assessments, new_observation_ids)
     return updated, to_evidence(formulation.id, assessments, now)
+
+
+def read_accepted_proposal(
+    answer: FormulationAnswer, call: FormulationCall
+) -> Proposal | None:
+    """Read the Formulation the model wrote, unless code refuses it.
+
+    Args:
+        answer: What the model said.
+        call: What it was shown.
+
+    Returns:
+        The Formulation it wrote; None when it said no knowledge entry
+        fits, or named an entry it wasn't shown, which is refused.
+    """
+    if answer.formulation is None:
+        return None
+    proposal = read_proposal(
+        answer.formulation, call.knowledge_by_number, call.observations_by_number
+    )
+    if proposal.names_unshown_knowledge:
+        logger.warning("Refused a Formulation linking knowledge it wasn't shown")
+        return None
+    return proposal
+
+
+def plan_new_formulations(
+    proposals: Sequence[Proposal],
+    call: FormulationCall,
+    standing: Mapping[UUID, Formulation],
+    now: datetime,
+) -> FormulationChanges:
+    """Turn the new Formulations the model wrote into ones safe to start.
+
+    Each must link a shown entry no other Formulation of the Pattern
+    links, and is started only within the limits. A stronger one replaces
+    the Pattern's weakest Hypothesised one, also one started a moment
+    before in the same call. A shown Observation it didn't assess is
+    stored as unclear.
+
+    Args:
+        proposals: The Formulations, as read from the model's answer.
+        call: What the model was shown, and the User's limits.
+        standing: The User's Formulations as they stand after any update,
+            by ID.
+        now: When they are written.
+
+    Returns:
+        The Formulations to start with their evidence, and the stored ones
+        they replace.
+    """
+    pattern = call.work.pattern
+    shown_ids = [shown.observation.id for shown in call.observations_by_number.values()]
+    standing = dict(standing)
+    counts_by_id = dict(call.counts_by_id)
+    added: dict[UUID, Formulation] = {}
+    evidence: dict[UUID, list[FormulationEvidence]] = {}
+    removed_ids: list[UUID] = []
+    for proposal in proposals:
+        new = plan_new_formulation(proposal, pattern, now)
+        linked_versions = {
+            formulation.knowledge_version_id
+            for formulation in standing.values()
+            if formulation.pattern_id == pattern.id
+        }
+        if new is None or new.knowledge_version_id in linked_versions:
+            continue
+        counts = count_assessments(proposal.assessments, call.observations_by_number)
+        admission = admit(
+            pattern.id,
+            strength_of(counts),
+            [formulation for formulation in standing.values() if is_open(formulation)],
+            counts_by_id,
+            call.limits,
+        )
+        if not admission.admitted:
+            continue
+        if admission.replaced is not None:
+            del standing[admission.replaced.id]
+            if admission.replaced.id in added:
+                del added[admission.replaced.id]
+                del evidence[admission.replaced.id]
+            else:
+                removed_ids.append(admission.replaced.id)
+        added[new.id] = standing[new.id] = new
+        counts_by_id[new.id] = counts
+        evidence[new.id] = to_evidence(
+            new.id, with_unassessed_as_unclear(proposal.assessments, shown_ids), now
+        )
+    return FormulationChanges(
+        added=tuple(added.values()),
+        evidence=tuple(link for links in evidence.values() for link in links),
+        removed_ids=tuple(removed_ids),
+    )
 
 
 def plan_changes(
@@ -426,12 +556,12 @@ def plan_changes(
 ) -> FormulationChanges:
     """Turn one Formulation call's answer into changes that are safe to save.
 
-    Nothing changes when the model says no knowledge entry fits, or when
-    the Formulation it wrote names an entry it wasn't shown. Each new
-    Formulation, the first one or a competing explanation, must link a
-    shown entry no other Formulation of the Pattern links, and is started
-    only within the limits; a stronger one replaces the Pattern's weakest
-    Hypothesised one.
+    When the model says no knowledge entry fits, or the Formulation it
+    wrote names an entry it wasn't shown, no Formulation is started or
+    rewritten. In an update the new Observations are then stored as
+    unclear, so the same call isn't made again at every Conversation end.
+    Otherwise the Formulation is updated, or started with any strong
+    competing explanations, within the limits.
 
     Args:
         answer: What the model said.
@@ -442,67 +572,32 @@ def plan_changes(
         The Formulations to start, write again and remove, and the
         evidence links to add.
     """
-    if answer.formulation is None:
-        return FormulationChanges()
-    work = call.work
-    main = read_proposal(
-        answer.formulation, call.knowledge_by_number, call.observations_by_number
-    )
-    if main.names_unshown_knowledge:
-        logger.warning("Refused a Formulation linking knowledge it wasn't shown")
+    accepted = read_accepted_proposal(answer, call)
+    stored = call.work.formulation
+    if stored is None and accepted is None:
         return FormulationChanges()
     competing = [
         read_proposal(entry, call.knowledge_by_number, call.observations_by_number)
         for entry in answer.competing
-        if isinstance(entry, dict)
+        if isinstance(entry, dict) and accepted is not None
     ]
-    updated: list[Formulation] = []
-    evidence: list[FormulationEvidence] = []
-    counts_by_id = dict(call.counts_by_id)
     standing = {formulation.id: formulation for formulation in call.formulations}
-    if work.formulation is None:
-        to_start = [main, *competing]
-    else:
-        changed, new_links = plan_update(
-            work.formulation, main, call.new_observation_ids, now
+    if stored is None:
+        return plan_new_formulations(
+            [proposal for proposal in (accepted, *competing) if proposal is not None],
+            call,
+            standing,
+            now,
         )
-        updated.append(changed)
-        evidence.extend(new_links)
-        standing[changed.id] = changed
-        to_start = competing
-    added: list[Formulation] = []
-    removed_ids: list[UUID] = []
-    for proposal in to_start:
-        new = plan_new_formulation(proposal, work.pattern, now)
-        linked_versions = {
-            formulation.knowledge_version_id
-            for formulation in standing.values()
-            if formulation.pattern_id == work.pattern.id
-        }
-        if new is None or new.knowledge_version_id in linked_versions:
-            continue
-        counts = count_assessments(proposal.assessments, call.observations_by_number)
-        admission = admit(
-            work.pattern.id,
-            strength_of(counts),
-            [formulation for formulation in standing.values() if is_open(formulation)],
-            counts_by_id,
-            call.limits,
-        )
-        if not admission.admitted:
-            continue
-        if admission.replaced is not None:
-            removed_ids.append(admission.replaced.id)
-            del standing[admission.replaced.id]
-        added.append(new)
-        evidence.extend(to_evidence(new.id, proposal.assessments, now))
-        standing[new.id] = new
-        counts_by_id[new.id] = counts
+    updated, new_links = plan_update(stored, accepted, call.new_observation_ids, now)
+    started = plan_new_formulations(
+        competing, call, {**standing, stored.id: updated}, now
+    )
     return FormulationChanges(
-        added=tuple(added),
-        updated=tuple(updated),
-        evidence=tuple(evidence),
-        removed_ids=tuple(removed_ids),
+        added=started.added,
+        updated=(updated,) if updated != stored else (),
+        evidence=(*new_links, *started.evidence),
+        removed_ids=started.removed_ids,
     )
 
 
@@ -829,12 +924,17 @@ class FormulationKeeper:
             ),
             snapshot.settings.get(FORMULATION_CALLS_PER_CONVERSATION_END),
         )
+        remembered = RememberedFacts(
+            memory_items=self._repositories.user_memory.list_items(user_id),
+            categories=self._repositories.memory_categories.list_all(),
+        )
         for item in work:
             try:
                 self._work_on(
                     snapshot,
                     item,
                     [shown for shown in linked if shown.pattern_id == item.pattern.id],
+                    remembered,
                 )
             except Exception:
                 logger.exception("A Formulation call failed")
@@ -845,6 +945,7 @@ class FormulationKeeper:
         snapshot: UserSnapshot,
         work: FormulationWork,
         linked: Sequence[PatternObservation],
+        remembered: RememberedFacts,
     ) -> None:
         """Make one Formulation call and save what is safe.
 
@@ -856,6 +957,7 @@ class FormulationKeeper:
             snapshot: The User whose Conversation it was.
             work: The Formulation to update, or the Pattern to explain.
             linked: The Observations linked to the Pattern.
+            remembered: The User's Memory Items and their categories.
         """
         user_id = snapshot.user.id
         formulations = self._repositories.formulations.list_for_user(user_id)
@@ -896,7 +998,7 @@ class FormulationKeeper:
             describe_formulation_call(
                 call,
                 stances_by_observation,
-                self._gather_personal_evidence(user_id, embedding),
+                self._gather_personal_evidence(user_id, remembered, embedding),
                 snapshot.user.time_zone,
             ),
         )
@@ -961,12 +1063,13 @@ class FormulationKeeper:
         return [*own, *others[: max(limit, 0)]]
 
     def _gather_personal_evidence(
-        self, user_id: UUID, embedding: list[float]
+        self, user_id: UUID, remembered: RememberedFacts, embedding: list[float]
     ) -> PersonalEvidence:
         """Gather what else Zeph knows about the User, for one call.
 
         Args:
             user_id: The User's ID.
+            remembered: The User's Memory Items and their categories.
             embedding: The Pattern and its Observations, embedded.
 
         Returns:
@@ -975,8 +1078,8 @@ class FormulationKeeper:
         """
         user_memory = self._repositories.user_memory
         return PersonalEvidence(
-            memory_items=user_memory.list_items(user_id),
-            categories=self._repositories.memory_categories.list_all(),
+            memory_items=remembered.memory_items,
+            categories=remembered.categories,
             life_threads=self._repositories.life_threads.find_closest(
                 user_id, embedding, leave_out=[], limit=CLOSEST_LIFE_THREADS
             ),

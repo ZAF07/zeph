@@ -942,7 +942,7 @@ class PostgresUserRepository:
             observation_count.label("observation_count"),
             pattern_count.label("pattern_count"),
         ).order_by(users.c.created_at.desc())
-        formulation_counts: dict[UUID, dict[str, int]] = defaultdict(dict)
+        formulation_counts: dict[UUID, dict[FormulationStatus, int]] = defaultdict(dict)
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
             for counted in connection.execute(
@@ -952,7 +952,8 @@ class PostgresUserRepository:
                     func.count().label("how_many"),
                 ).group_by(formulations.c.user_id, formulations.c.status)
             ):
-                formulation_counts[counted.user_id][counted.status] = counted.how_many
+                status = FormulationStatus(counted.status)
+                formulation_counts[counted.user_id][status] = counted.how_many
         return [
             UserOverview(
                 user=_to_user(row),
@@ -6634,7 +6635,8 @@ class PostgresFormulationRepository:
         """Save what one Formulation call changed, all of it or none.
 
         A Formulation of a Pattern the User deleted meanwhile is left out,
-        with its evidence. A link a pair already has is kept as it was.
+        with its evidence. A link a pair already has is kept as it was. A
+        Formulation to remove is kept if it was shared meanwhile.
 
         Args:
             changes: The Formulations to start, write again and remove, and
@@ -6644,7 +6646,8 @@ class PostgresFormulationRepository:
             if changes.removed_ids:
                 connection.execute(
                     delete(formulations).where(
-                        formulations.c.id.in_(list(changes.removed_ids))
+                        formulations.c.id.in_(list(changes.removed_ids)),
+                        formulations.c.status == FormulationStatus.HYPOTHESISED.value,
                     )
                 )
             stored_pattern_ids = set(
@@ -6652,11 +6655,11 @@ class PostgresFormulationRepository:
                     select(patterns.c.id)
                     .where(
                         patterns.c.id.in_(
-                            {
+                            [
                                 formulation.pattern_id
                                 for formulation in changes.added
                                 if formulation.pattern_id is not None
-                            }
+                            ]
                         )
                     )
                     .with_for_update(key_share=True)
@@ -6688,7 +6691,7 @@ class PostgresFormulationRepository:
                     select(formulations.c.id)
                     .where(
                         formulations.c.id.in_(
-                            {link.formulation_id for link in changes.evidence}
+                            [link.formulation_id for link in changes.evidence]
                         )
                     )
                     .with_for_update(key_share=True)

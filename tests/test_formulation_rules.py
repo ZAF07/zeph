@@ -792,26 +792,92 @@ def test_an_update_naming_no_entry_keeps_the_pinned_knowledge_version() -> None:
     assert changes.updated[0].knowledge_version_id == stored.knowledge_version_id
 
 
-def test_an_update_linking_an_entry_that_was_not_shown_changes_nothing() -> None:
+@pytest.mark.parametrize(
+    "written", [proposal(knowledge=7, evidence={1: "supports"}), None]
+)
+def test_a_refused_or_none_fits_update_keeps_the_formulation_and_isnt_asked_again(
+    written: dict[str, Any] | None,
+) -> None:
     explained = pattern()
     new = linked(explained.id, 1)
     stored = formulation(explained.id)
     call = call_for(
         FormulationWork(explained, stored, 1),
         [new],
-        [knowledge_entry("Avoidance")],
+        [knowledge_entry("Avoidance"), knowledge_entry("Perfectionism")],
         formulations=[stored],
     )
 
     changes = plan_changes(
-        FormulationAnswer(proposal(knowledge=7, evidence={1: "supports"}), []),
+        FormulationAnswer(written, [proposal(knowledge=2)]), call, NOW
+    )
+
+    assert changes.updated == ()
+    assert changes.added == ()
+    assert [
+        (link.formulation_id, link.observation_id, link.stance, link.reasoning)
+        for link in changes.evidence
+    ] == [(stored.id, new.observation.id, UNCLEAR, NOT_ASSESSED_REASONING)]
+
+
+def test_a_new_formulation_stores_an_observation_it_did_not_assess_as_unclear() -> None:
+    unexplained = pattern()
+    shown = [linked(unexplained.id, days_ago) for days_ago in (5, 3, 1)]
+    call = call_for(
+        FormulationWork(unexplained, None, 3), shown, [knowledge_entry("Avoidance")]
+    )
+
+    changes = plan_changes(
+        FormulationAnswer(proposal(evidence={1: "supports", 2: "contradicts"}), []),
         call,
         NOW,
     )
 
-    assert changes == plan_changes(FormulationAnswer(None, []), call, NOW)
-    assert changes.updated == ()
-    assert changes.evidence == ()
+    assert {(link.observation_id, link.stance) for link in changes.evidence} == {
+        (shown[0].observation.id, SUPPORTS),
+        (shown[1].observation.id, CONTRADICTS),
+        (shown[2].observation.id, UNCLEAR),
+    }
+
+
+def test_a_pattern_never_ends_a_call_with_more_open_formulations_than_its_limit() -> (
+    None
+):
+    unexplained = pattern()
+    shown = [linked(unexplained.id, days_ago) for days_ago in (7, 5, 3, 1)]
+    entries = [knowledge_entry(name) for name in ("One", "Two", "Three", "Four")]
+    stored_elsewhere = formulation()
+    call = call_for(
+        FormulationWork(unexplained, None, 4),
+        shown,
+        entries,
+        formulations=[stored_elsewhere],
+    )
+    one_support = {1: "supports"}
+    two_supports = {1: "supports", 2: "supports"}
+    four_supports = {1: "supports", 2: "supports", 3: "supports", 4: "supports"}
+
+    changes = plan_changes(
+        FormulationAnswer(
+            proposal(knowledge=1, evidence=one_support),
+            [
+                proposal(knowledge=2, evidence=two_supports),
+                proposal(knowledge=3, evidence=four_supports),
+                proposal(knowledge=4, evidence=one_support),
+            ],
+        ),
+        call,
+        NOW,
+    )
+
+    assert [added.knowledge_version_id for added in changes.added] == [
+        entries[1].version_id,
+        entries[2].version_id,
+    ]
+    assert changes.removed_ids == ()
+    assert {link.formulation_id for link in changes.evidence} == {
+        added.id for added in changes.added
+    }
 
 
 def test_a_strong_competing_explanation_becomes_its_own_formulation() -> None:

@@ -352,8 +352,8 @@ class UserOverview:
         observation_count: How many Observations the Companion keeps for
             them.
         pattern_count: How many Patterns the Companion keeps for them.
-        formulation_counts: How many Formulations they have in each status,
-            by the status's value; a status with none is left out.
+        formulation_counts: How many Formulations they have in each status;
+            a status with none is left out.
     """
 
     user: User
@@ -365,7 +365,7 @@ class UserOverview:
     move_outcome_count: int
     observation_count: int = 0
     pattern_count: int = 0
-    formulation_counts: Mapping[str, int] = field(default_factory=dict)
+    formulation_counts: Mapping["FormulationStatus", int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

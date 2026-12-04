@@ -1269,7 +1269,7 @@ def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
         observation_count=overview.observation_count,
         pattern_count=overview.pattern_count,
         formulation_counts={
-            status: overview.formulation_counts.get(status.value, 0)
+            status: overview.formulation_counts.get(status, 0)
             for status in FormulationStatus
         },
     )
