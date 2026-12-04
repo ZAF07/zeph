@@ -52,3 +52,8 @@ About 3 starting cases each, including one where no knowledge fits.
   - Unit tests with a scripted model: 12 in `tests/test_eval_runner.py` (pass, fail on small talk / wrong type / made-up quote, unreadable answer; link and Judge rules, wrong link and broken rule, nothing fits passes unjudged, fails when one is written, fails on an unreadable or refused answer, a failed call is an Error), plus the Zeph-line and no-User-message rules in `tests/test_eval_cases.py`.
   - All checks: `ruff check`, `ruff format --check`, `mypy src` clean; `pytest` 2393 passed; web `pnpm lint`, `format:check`, `typecheck`, `test` (889 passed) clean; the Docker web build succeeds after the rebase onto main. Paid run 46810605 as above (owner agreed; 4 passed, 2 failed on model findings).
 
+
+## Completion
+
+- Completed: 2026-12-04
+- Commit: 1b427780 (merge "Merge branch 'intelligence-07-evals': Observation and Formulation Evals (intelligence-engine issue 07)"); work in 874862b2 "Intelligence engine issue 07: Observation and Formulation Evals", 77d184f2 "Intelligence engine issue 07: review fixes (a nothing-fits Formulation case passes only when the step said so; the deleted Where they run and How to run sections are back in evals/README.md; shared step-alone helpers and the Pattern embedding text)", 3336cc18 "Intelligence engine issue 07: Observation check names say \"an emotion\", not \"a emotion\"", close-out 1b19a9c4 "Intelligence engine issue 07: evidence, criteria ticked, issue archived"
