@@ -203,10 +203,6 @@ def test_the_users_check_ins_page_lists_the_kinds_that_may_be_sent_to_them(
     }
     assert len(kinds) == 6
 
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=maya)
-
-    assert client.get("/api/check-ins", headers=maya).json()["kinds"] == kinds
-
 
 def test_admin_can_set_the_ignore_threshold_and_would_you_like_fewer_message(
     client: TestClient,

@@ -14,7 +14,6 @@ Defined in `FEATURES` in `src/companion/core/features.py`. The keys are the `Fea
 | Stickers | yes | | |
 | Knowledge | yes | | |
 | Check-ins | yes | | yes (off until the User opts in) |
-| User Memory | yes | | yes (on) |
 | Settings in Chat | yes | | |
 | Photo Viewing | yes | | yes (on) |
 | Personal Stickers | no | Stickers | |
@@ -27,7 +26,7 @@ Safety and a User's rights and privacy are never Features (the Safeguard, Crisis
 
 **Needs.** A Feature with `needs` works only while the one it needs works. So the Pattern chain is noticing → exploring → sharing. `FEATURES` lists each Feature after the one it needs, so a chain holds.
 
-Curiosities and Pattern noticing also make nothing new while User Memory doesn't work. That is not a `needs`: the Conversation-end steps in `src/companion/core/post_conversation.py` stop early when User Memory doesn't work, so the Users panel doesn't show it as the reason.
+User Memory is not a Feature: it is always on and has no switch (ADR-0040).
 
 ### Does it work for this User?
 
@@ -41,7 +40,7 @@ A Feature works when all of these are true (`status_for` and `feature_statuses` 
 |---|---|---|
 | For everyone | `feature_switches` table; a Feature with no row uses `on_by_default` | Admin, on the Features page (`/admin/features`) |
 | For one User | `user_feature_switches` table: "default", "on" or "off" (`UserFeatureSwitch`) | Admin, in the Users panel. "Default" removes the row |
-| User's own | fields on `User`: `user_memory_enabled`, `check_ins.enabled`, `photo_viewing_enabled` | The User, on the Dashboard. User Memory and Photo Viewing can also be changed in chat; Check-ins can only be paused there |
+| User's own | fields on `User`: `check_ins.enabled`, `photo_viewing_enabled` | The User, on the Dashboard. Photo Viewing can also be changed in chat; Check-ins can only be paused there |
 
 A User can't change their own switch while the Admin side is off. The change raises `FeatureNotAvailableError`, shown as "Not available on your account". The Admin side never changes the User's own switch.
 
@@ -115,7 +114,7 @@ Prompts are text Platform Settings seeded from `platform_settings.yaml`. A new p
 
 ## Settings a User changes
 
-These are per User, stored on the `User`, not Platform Settings. The keys are `ChatSetting` in `models.py`: Check-in pause, frequency and quiet hours, User Memory, Photo Viewing, time zone, directness, and noting evidence on a Pattern they disagreed with (`contested_gathering`).
+These are per User, stored on the `User`, not Platform Settings. The keys are `ChatSetting` in `models.py`: Check-in pause, frequency and quiet hours, Photo Viewing, time zone, directness, and noting evidence on a Pattern they disagreed with (`contested_gathering`).
 
 A User changes them on the Dashboard or by asking Zeph in chat (ADR 0006). In chat, `SettingsTools` in `src/companion/core/chat_settings.py` offers LLM tools that call the same core services as the Dashboard. The contested-gathering tool is offered only while Pattern sharing works. With Settings in Chat off, only the tool to delete their data is offered. `record_where_changed` in `src/companion/core/settings_changes.py` stamps each change as made in chat or by an Admin, so the Dashboard can say so.
 

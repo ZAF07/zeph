@@ -1,7 +1,7 @@
 import { readCopy, type Copy } from "@/lib/copy";
 
 /**
- * The line on the Dashboard home saying User Memory is on.
+ * The line on the Dashboard home saying Zeph remembers what the User shares.
  *
  * @param props - `copy` is Home's Copy.
  * @returns The line.

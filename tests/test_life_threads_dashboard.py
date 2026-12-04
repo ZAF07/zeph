@@ -145,25 +145,6 @@ def test_a_user_cannot_see_or_delete_another_users_thread(
     assert life_threads(client, auth_headers(auth_verifier, OWNER_AUTH_ID)) != []
 
 
-def test_threads_are_shown_with_user_memory_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = maya_headers(auth_verifier)
-    start_mei_thread(client, chat_model, clock, scheduler, seeded_settings)
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    [thread] = life_threads(client, headers)
-
-    assert thread["title"] == "Falling-out with Mei"
-
-
 def test_a_thread_deleted_while_conversation_end_keeps_it_stays_deleted(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

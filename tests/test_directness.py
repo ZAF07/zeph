@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -26,6 +27,11 @@ from tests.test_photo_viewing import stored_setting
 from tests.test_settings_via_chat import me, reply_call
 from tests.test_understanding_migrations import downgrade_to
 
+SEED_INSTRUCTIONS_BEFORE_0133 = (
+    Path(__file__).parent
+    / "seed_prompts_before_0133"
+    / "reply_settings_instructions.txt"
+)
 DIRECTNESS_LINE = "How direct they want you to be with your Read: "
 HELP_SLOT = "account.directness.help"
 HELP_BEFORE_ASKING = (
@@ -287,9 +293,11 @@ def test_an_existing_install_gets_the_words_on_how_zeph_asks(
 ) -> None:
     new_help_text = help_text_of(client)
     new_instructions = seeded_settings["reply_settings_instructions"]
-    instructions_before = new_instructions.replace(
-        INSTRUCTIONS_WITH_ASKING, INSTRUCTIONS_BEFORE_ASKING
-    ).replace(EXAMPLES_WITH_ASKING, EXAMPLES_BEFORE_ASKING)
+    instructions_before = (
+        SEED_INSTRUCTIONS_BEFORE_0133.read_text()
+        .replace(INSTRUCTIONS_WITH_ASKING, INSTRUCTIONS_BEFORE_ASKING)
+        .replace(EXAMPLES_WITH_ASKING, EXAMPLES_BEFORE_ASKING)
+    )
     downgrade_to(database_url, "0111")
     try:
         set_before_asking(engine, HELP_BEFORE_ASKING, instructions_before)

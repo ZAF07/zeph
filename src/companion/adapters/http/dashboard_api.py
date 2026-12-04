@@ -57,8 +57,6 @@ class MeResponse(BaseModel):
     country: str | None
     time_zone: str | None
     ai_notice_acknowledged_at: datetime | None
-    user_memory_enabled: bool
-    user_memory_available: bool
     photo_viewing_enabled: bool
     photo_viewing_available: bool
     directness: Directness
@@ -80,7 +78,6 @@ class OnboardingRequest(BaseModel):
         default_factory=list, max_length=20
     )
     onboarding_note: str | None = Field(default=None, max_length=2000)
-    user_memory_enabled: bool
     country: str
     time_zone: str
     check_ins_enabled: bool = DEFAULT_CHECK_INS.enabled
@@ -93,7 +90,6 @@ class PreferencesRequest(BaseModel):
     """Preferences to change; a field left out stays as it is."""
 
     name: str | None = None
-    user_memory_enabled: bool | None = None
     photo_viewing_enabled: bool | None = None
     directness: Directness | None = None
     country: str | None = None
@@ -233,8 +229,6 @@ class HomeResponse(BaseModel):
     telegram_chat_url: str
     last_conversation_at: datetime | None
     check_ins: HomeCheckInsResponse
-    user_memory_enabled: bool
-    user_memory_available: bool
     goals: list[MemoryItemResponse]
     recently_remembered: list[RememberedItemResponse]
 
@@ -549,8 +543,6 @@ def to_me_response(me: Me) -> MeResponse:
         country=user.country,
         time_zone=user.time_zone,
         ai_notice_acknowledged_at=user.ai_notice_acknowledged_at,
-        user_memory_enabled=user.user_memory_enabled,
-        user_memory_available=me.user_memory_available,
         photo_viewing_enabled=user.photo_viewing_enabled,
         photo_viewing_available=me.photo_viewing_available,
         directness=user.directness,
@@ -713,8 +705,6 @@ def build_dashboard_api_router(
                     else None
                 ),
             ),
-            user_memory_enabled=user.user_memory_enabled,
-            user_memory_available=home.user_memory_available,
             goals=[to_memory_item_response(item) for item in home.goals],
             recently_remembered=[
                 RememberedItemResponse(
@@ -752,11 +742,10 @@ def build_dashboard_api_router(
 
         Raises:
             CoreError: 422 if a new value is not acceptable; 403 if it changes
-                User Memory or Photo Viewing while the Admin side has it off.
+                Photo Viewing while the Admin side has it off.
         """
         changes = PreferenceChanges(
             name=request.name,
-            user_memory_enabled=request.user_memory_enabled,
             photo_viewing_enabled=request.photo_viewing_enabled,
             directness=request.directness,
             country=request.country,
@@ -815,7 +804,6 @@ def build_dashboard_api_router(
             ai_notice_acknowledged=request.ai_notice_acknowledged,
             onboarding_reasons=tuple(request.onboarding_reasons),
             onboarding_note=request.onboarding_note,
-            user_memory_enabled=request.user_memory_enabled,
             country=request.country,
             time_zone=request.time_zone,
             check_ins=CheckInChanges(

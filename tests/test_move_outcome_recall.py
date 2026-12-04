@@ -21,7 +21,6 @@ from tests.telegram_helpers import (
 )
 from tests.test_move_outcomes import (
     end_the_conversation,
-    maya_headers,
     move_outcome,
     move_outcomes,
 )
@@ -190,36 +189,6 @@ def test_the_admin_sets_how_many_reach_it_and_how_close_they_must_be(
     assert GRIEF_SITUATION not in one_only
     assert EXHAUSTED_SITUATION not in none_wanted
     assert EXHAUSTED_SITUATION not in too_strict
-
-
-def test_outcomes_still_reach_the_reply_plan_with_user_memory_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    keep_outcomes(
-        client,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        [push_backfired_when_exhausted()],
-    )
-    client.patch(
-        "/api/me",
-        json={"user_memory_enabled": False},
-        headers=maya_headers(auth_verifier),
-    )
-    set_settings(client, auth_verifier, {"move_outcomes_closeness_percent": 30})
-
-    seen = reply_plan_sees(client, chat_model, "so exhausted, running on empty")
-
-    assert EXHAUSTED_SITUATION in seen
 
 
 def test_the_reply_still_goes_when_outcomes_cannot_be_searched(

@@ -354,12 +354,6 @@ ASK_MODEL = AskModel(
             id="Shared Photos with Photo Viewing off: no photo Kinds",
         ),
         pytest.param(
-            facts(has_shared_photos=True, user={"user_memory_enabled": False}),
-            NOW,
-            replace(ASK_MODEL, kinds=(HELLO, PHOTO_LOOK_BACK)),
-            id="User Memory off: every Kind still offered",
-        ),
-        pytest.param(
             facts(has_due_curiosity=True),
             NOW,
             replace(ASK_MODEL, kinds=(HELLO, WONDERING)),
@@ -376,12 +370,6 @@ ASK_MODEL = AskModel(
             NOW,
             ASK_MODEL,
             id="a due Curiosity over the weekly limit: no wondering Kind",
-        ),
-        pytest.param(
-            facts(has_due_curiosity=True, user={"user_memory_enabled": False}),
-            NOW,
-            replace(ASK_MODEL, kinds=(HELLO, WONDERING)),
-            id="User Memory off: a due Curiosity still offered",
         ),
         pytest.param(
             facts(check_ins={"frequency": CheckInFrequency.WEEKLY}),

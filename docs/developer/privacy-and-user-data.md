@@ -51,16 +51,9 @@ The test finds every table with a `user_id` column by itself (`tables_with_a_use
 
 The cascade on `users.id` alone is not enough: Delete My Data keeps the `users` row, so nothing cascades.
 
-## User Memory on or off
+## User Memory is always on
 
-User Memory works only when the User's own switch (`user_memory_enabled`) and the Admins' Feature switch are both on. Code asks `snapshot.works(Feature.USER_MEMORY)`.
-
-| When off | |
-|---|---|
-| Stops | Conversation-end learning in `PostConversationProcessor.process` (`src/companion/core/post_conversation.py`): Day Summaries, Life Threads, Observations, Patterns, Curiosities, Move Outcomes, the User Portrait. Personal Stickers (their own Feature) and Familiarity are still kept. Onboarding answers aren't saved as Memory Items (`remember_onboarding` in `src/companion/core/user_memory.py`). |
-| Goes on | Zeph still uses what it already has. Nothing is deleted. The User can still see and delete their memories. A deleted memory still rewrites the Portrait without it. |
-
-Observations also need Pattern noticing to work for the User (`may_keep_observations` in `src/companion/core/observations.py`). Users don't accept it first (ADR 0027).
+User Memory can't be turned off (ADR-0040). Users are told at Onboarding that Zeph remembers what they share, and they stay in control by deleting: a single memory, Delete My Data, or their account. Asked in chat to stop remembering, Zeph says it can't and says how to delete.
 
 ## Message Retention
 
@@ -108,7 +101,7 @@ Users are told what is kept, in Copy (`src/companion/seed/copy.yaml`):
 | `account.delete_data.retention_one` / `_many` | Messages are otherwise kept for {count} days. |
 | `account.delete_data.kept_quotes` | Quotes Zeph keeps as evidence stay until you delete them. |
 | `account.delete_data.description` | What Delete My Data removes, private notes too. |
-| `shared.memory_off.*` | With memory off nothing is deleted, Zeph won't learn anything new, and Delete My Data removes everything. |
+| `shared.memory_explanation`, `onboarding.hello.ai_notice` | Zeph remembers what you share, always; you can see and delete it. |
 
 If you change what is kept, change what Users are told.
 
@@ -127,7 +120,6 @@ The Safeguard (`src/companion/core/safeguard.py`) checks every message for crisi
 - [ ] Its `delete_for_user` is called from `delete_user_data` (or `_delete_user`).
 - [ ] `tests/test_data_deletion.py` has a row for it and passes.
 - [ ] You decided if Message Retention deletes it. Rule of thumb: if it keeps the User's words past retention, the User can see and delete it and is told.
-- [ ] If it is User Memory, it isn't learned while User Memory doesn't work for the User.
 - [ ] Admin views show counts or shapes, never words. No new Model Call Log field holds words.
 - [ ] Rule of thumb: errors and logs don't print a User's words.
 - [ ] User-facing Copy still says plainly what is kept.

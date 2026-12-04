@@ -353,10 +353,6 @@ const webSearchLimitField: NumberField = {
 /** The shared wording on this page. */
 const textFields: TextField[] = [
   {
-    key: "memory_off_chat_line",
-    label: "“Memory off” line in chat",
-  },
-  {
     key: "data_deleted_reply",
     label: "“Data deleted” reply",
   },

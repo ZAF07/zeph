@@ -212,8 +212,7 @@ class EvalCompanion(Protocol):
             conversation_id: The made-up User's finished Conversation.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
+            EvalSetupError: If no User is connected.
         """
         ...
 
@@ -245,8 +244,8 @@ class EvalCompanion(Protocol):
         database's Platform Settings. No other Conversation-end step runs.
 
         Raises:
-            EvalSetupError: If no User is connected, User Memory doesn't work
-                for them, or they have no Conversation.
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
         """
         ...
 

@@ -25,7 +25,6 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
-    auth_headers,
     owner_headers,
     send_to_webhook,
     telegram_text_update,
@@ -36,9 +35,7 @@ from tests.test_check_in_sending import (
     recent_check_ins,
     send_answer,
     set_up_user_with_check_ins,
-    turn_user_memory_off,
 )
-from tests.test_onboarding import onboarding_answers
 from tests.test_send_photo_back import add_shared_photo
 
 LOOK_BACK = "A look back at a photo"
@@ -178,32 +175,6 @@ def test_with_no_shared_photos_the_look_back_kind_is_never_offered(
     assert chat_channel.sent_photos == []
 
 
-@pytest.mark.parametrize("switch", ["user", "admin", "both"])
-def test_with_user_memory_off_the_look_back_kind_still_sends_a_shared_photo(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    switch: str,
-) -> None:
-    headers = set_up_user_with_shared_photos(client, auth_verifier, chat_channel)
-    turn_user_memory_off(client, auth_verifier, headers, switch)
-    chat_model.script(look_back_answer("how's the monstera?", 2))
-
-    clock.advance(ONE_DAY)
-    scheduler.tick()
-
-    [line] = chat_model.calls[-1].history
-    assert LOOK_BACK in line.text
-    assert MONSTERA in line.text
-    assert chat_channel.events == [
-        "text: how's the monstera?",
-        "photo: monstera-file-id",
-    ]
-
-
 @pytest.mark.parametrize("switch", ["user", "admin"])
 def test_with_photo_viewing_off_the_look_back_kind_and_photos_are_never_offered(
     client: TestClient,
@@ -323,24 +294,6 @@ def test_a_failed_photo_send_still_sends_the_message_and_logs_the_error(
     assert [without_times(line.text) for line in chat_model.calls[-1].history] == [
         "how's the monstera?",
         "it's huge now!",
-    ]
-
-
-def test_the_users_check_ins_page_lists_the_look_back_kind_with_user_memory_off(
-    client: TestClient, auth_verifier: FakeAuthVerifier
-) -> None:
-    maya = auth_headers(auth_verifier, "user_maya")
-    client.put("/api/onboarding", json=onboarding_answers(), headers=maya)
-    assert LOOK_BACK in [
-        kind["name"]
-        for kind in client.get("/api/check-ins", headers=maya).json()["kinds"]
-    ]
-
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=maya)
-
-    assert LOOK_BACK in [
-        kind["name"]
-        for kind in client.get("/api/check-ins", headers=maya).json()["kinds"]
     ]
 
 

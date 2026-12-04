@@ -15,7 +15,7 @@ def test_new_user_has_not_finished_onboarding(
 
     assert me["onboarding_completed_at"] is None
     assert me["ai_notice_acknowledged_at"] is None
-    assert me["user_memory_enabled"] is True
+    assert "user_memory_enabled" not in me
     assert me["name"] is None
 
 
@@ -45,7 +45,7 @@ def test_completing_onboarding_saves_every_answer(
 
     response = client.put(
         "/api/onboarding",
-        json=onboarding_answers(user_memory_enabled=False),
+        json=onboarding_answers(),
         headers=headers,
     )
 
@@ -54,7 +54,6 @@ def test_completing_onboarding_saves_every_answer(
     assert me["name"] == "Maya"
     assert me["onboarding_reasons"] == ["Being more present", "Relationships"]
     assert me["onboarding_note"] == "New job, running on autopilot."
-    assert me["user_memory_enabled"] is False
     assert me["country"] == "SG"
     assert me["time_zone"] == "Asia/Singapore"
     assert me["ai_notice_acknowledged_at"] == "2026-11-11T09:00:00Z"
@@ -153,7 +152,7 @@ def test_preferences_can_be_changed_after_onboarding(
             "name": "May",
             "country": "GB",
             "time_zone": "Europe/London",
-            "user_memory_enabled": False,
+            "photo_viewing_enabled": False,
         },
         headers=headers,
     )
@@ -163,7 +162,7 @@ def test_preferences_can_be_changed_after_onboarding(
     assert me["name"] == "May"
     assert me["country"] == "GB"
     assert me["time_zone"] == "Europe/London"
-    assert me["user_memory_enabled"] is False
+    assert me["photo_viewing_enabled"] is False
     assert me["onboarding_reasons"] == ["Being more present", "Relationships"]
 
 
@@ -173,10 +172,10 @@ def test_preferences_change_only_the_fields_sent(
     headers = auth_headers(auth_verifier, "user_maya")
     client.put("/api/onboarding", json=onboarding_answers(), headers=headers)
 
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
+    client.patch("/api/me", json={"photo_viewing_enabled": False}, headers=headers)
 
     me = client.get("/api/me", headers=headers).json()
-    assert me["user_memory_enabled"] is False
+    assert me["photo_viewing_enabled"] is False
     assert me["name"] == "Maya"
     assert me["time_zone"] == "Asia/Singapore"
 

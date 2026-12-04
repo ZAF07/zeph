@@ -175,7 +175,7 @@
     - key: landing.day.memory.title
       name: "A day with Zeph: fourth moment, title"
       max_length: 40
-      text: It remembers, with permission.
+      text: It remembers what you share.
     - key: landing.day.memory.text
       name: "A day with Zeph: fourth moment, text"
       max_length: 160
@@ -213,8 +213,8 @@
       name: "FAQ: second answer"
       max_length: 400
       text: >-
-        Zeph remembers what you have told it, with your permission, and it can
-        reach out first at times you choose. It is built to ask good
+        Zeph remembers what you have told it, and it can reach out first at
+        times you choose. It is built to ask good
         questions, and it will disagree with you when that is more useful than
         agreeing.
     - key: landing.faq.question_3
@@ -235,7 +235,7 @@
       name: "FAQ: fourth answer"
       max_length: 400
       text: >-
-        You decide what Zeph remembers, and you can read, remove or export it
+        Zeph remembers what you share, and you can read, remove or export it
         from your dashboard. [YOUR DATA HANDLING DETAILS]
     - key: landing.faq.question_5
       name: "FAQ: fifth question"
@@ -438,8 +438,7 @@
       max_length: 250
       text: >-
         Sign up on this site and answer a few short questions: what to call
-        you, what brings you here, and whether Zeph may remember things and
-        check in on you.
+        you, what brings you here, and whether Zeph may check in on you.
     - key: how_it_works.steps.step_2.title
       name: "Step 2: title"
       max_length: 40
@@ -473,18 +472,18 @@
     - key: how_it_works.steps.step_4.title
       name: "Step 4: title"
       max_length: 40
-      text: It remembers, with your permission
+      text: It remembers what you share
     - key: how_it_works.steps.step_4.tag
       name: "Step 4: tag"
       max_length: 24
-      text: Your choice
+      text: Always on
     - key: how_it_works.steps.step_4.text
       name: "Step 4: text"
       max_length: 250
       text: >-
-        If you allow it, Zeph keeps the details that matter, like your goals
-        and the people you mention, so you never start from zero. You can read
-        every memory and delete any of them.
+        Zeph keeps the details that matter, like your goals and the people you
+        mention, so you never start from zero. You can read every memory and
+        delete any of them.
     - key: how_it_works.steps.step_5.title
       name: "Step 5: title"
       max_length: 40
@@ -545,8 +544,7 @@
       name: "Your dashboard: third card, text"
       max_length: 120
       text: >-
-        Turn memory off, stop Zeph looking at photos, delete your data or your
-        account.
+        Stop Zeph looking at photos, delete your data or your account.
     - key: how_it_works.dashboard.not_title
       name: "What Zeph is not: title"
       max_length: 40
@@ -723,8 +721,9 @@
       name: "Hello: AI notice above the tick box"
       max_length: 600
       text: >-
-        I'm an AI, not a person. I can be good company for thinking, but I'm not
-        a therapist, doctor or crisis service. If you're ever in danger, please
+        I'm an AI, not a person. I remember what you share with me. I can be
+        good company for thinking, but I'm not a therapist, doctor or crisis
+        service. If you're ever in danger, please
         contact local emergency services or a Helpline.
     - key: onboarding.hello.ai_notice_checkbox
       name: "Hello: AI notice tick box"
@@ -845,11 +844,7 @@
     - key: onboarding.memory.heading
       name: "Memory: heading"
       max_length: 60
-      text: Can I remember things?
-    - key: onboarding.memory.switch_label
-      name: "Memory: switch label"
-      max_length: 60
-      text: Remember meaningful details
+      text: I remember what you share.
     - key: onboarding.memory.save_failed
       name: "Memory: note when the answers couldn’t be saved"
       max_length: 120
@@ -1093,11 +1088,11 @@
       max_length: 40
       text: Change check-in settings
     - key: home.memory.on_title
-      name: "Memory on: note title"
+      name: "Memory note: title"
       max_length: 40
-      text: Memory is on.
+      text: Zeph remembers what you share.
     - key: home.memory.on_body
-      name: "Memory on: note"
+      name: "Memory note: message"
       max_length: 200
       text: >-
         Zeph keeps meaningful details between conversations. You can review or
@@ -1201,35 +1196,6 @@
         life, what helps you, the patterns it has noticed, a short account of
         each day you talked and the photos it kept. Delete anything you'd
         rather it forgot.
-    - key: memories.switch.on
-      name: "Memory switch: words while on"
-      max_length: 30
-      text: Memory on
-    - key: memories.switch.paused
-      name: "Memory switch: words while paused"
-      max_length: 30
-      text: Memory paused
-    - key: memories.switch.not_available
-      name: "Memory switch: words when an Admin has Memory off"
-      max_length: 40
-      text: Not available on your account
-    - key: memories.switch.label
-      name: "Memory switch: name read out by screen readers"
-      max_length: 40
-      text: Memory
-    - key: memories.switch.changed_in_chat
-      name: "Memory switch: changed in chat line"
-      max_length: 40
-      placeholders: [day]
-      text: Changed in chat · {day}
-    - key: memories.switch.save_failed
-      name: "Memory switch: couldn't change it"
-      max_length: 100
-      text: We couldn’t change that. Please try again.
-    - key: memories.memory_off.turn_on
-      name: "Memory is off note: turn on button"
-      max_length: 30
-      text: Turn memory on
     - key: memories.forget_that
       name: Line above the tabs
       max_length: 100
@@ -1363,7 +1329,7 @@
       text: >-
         Zeph's short picture of you, written from your memories, so every
         reply comes from knowing you. Delete it and Zeph stops using it; it is
-        written again after a later Conversation, while Memory is on.
+        written again after a later Conversation.
     - key: memories.about.delete
       name: "About you tab: delete button, read out by screen readers"
       max_length: 60
@@ -1381,8 +1347,7 @@
       name: "About you tab: nothing yet, message"
       max_length: 200
       text: >-
-        Zeph writes this a little while after a Conversation ends, while
-        Memory is on.
+        Zeph writes this a little while after a Conversation ends.
     - key: memories.threads.heading
       name: "What's going on tab: heading"
       max_length: 60
@@ -2023,16 +1988,12 @@
       name: "Profile: couldn’t save"
       max_length: 100
       text: We couldn’t save that. Please try again.
-    - key: account.memory.title
-      name: "Memory switch: heading and name read out by screen readers"
-      max_length: 60
-      text: Remember meaningful details
     - key: account.not_available
       name: Line when an Admin has a feature off for the User
       max_length: 60
       text: Not available on your account
     - key: account.switch_save_failed
-      name: "Memory, photo and directness settings: couldn’t change it"
+      name: "Photo and directness settings: couldn’t change it"
       max_length: 100
       text: We couldn’t change that. Please try again.
     - key: account.photos.title
@@ -2134,9 +2095,9 @@
       name: "Delete my data: what it removes"
       max_length: 400
       text: >-
-        Removes your messages, memories, the private notes Zeph keeps to follow
-        up with you, Conversation Summaries, your stickers, Check-in history and
-        Telegram Connection. Your account stays, so you can start fresh.
+        Removes your messages, memories, patterns, the private notes Zeph keeps
+        to follow up with you, Day Summaries, your stickers, Check-in history
+        and Telegram Connection. Your account stays, so you can start fresh.
     - key: account.delete_data.retention_one
       name: "Delete my data: how long messages are kept, one day"
       max_length: 100
@@ -2384,35 +2345,11 @@
       max_length: 30
       text: Try again
     - key: shared.memory_explanation
-      name: >-
-        What User Memory is, in onboarding and on Account; a blank line starts a
-        new paragraph
+      name: "What User Memory is, in onboarding; a blank line starts a new paragraph"
       max_length: 1000
       text: |-
-        So you don't have to repeat yourself, I can keep meaningful details: your goals, what helps you, the people you mention.
+        So you don't have to repeat yourself, I keep meaningful details: your goals, what helps you, the people you mention. This is always on.
 
         You can see what I remember on your Dashboard and delete any of it, or tell me "forget that" in chat.
 
         I also keep a few private notes to follow up with you, like something to ask about later. You won't see these, and Delete My Data removes them along with everything else.
-    - key: shared.memory_off.paused_title
-      name: "Memory paused by the User: title, on Home, Memories and Account"
-      max_length: 60
-      text: Memory is paused.
-    - key: shared.memory_off.paused_body
-      name: "Memory paused by the User: message"
-      max_length: 400
-      text: >-
-        Nothing is deleted. Zeph won’t learn anything new, but still uses what it
-        already knows about you. Delete any memory you don’t want Zeph to use, or
-        use Delete My Data to remove everything.
-    - key: shared.memory_off.not_available_title
-      name: "Memory off by an Admin: title, on Home, Memories and Account"
-      max_length: 60
-      text: Memory isn’t available on your account.
-    - key: shared.memory_off.not_available_body
-      name: "Memory off by an Admin: message"
-      max_length: 400
-      text: >-
-        Nothing is deleted. Zeph won’t learn anything new, but still uses what it
-        already knows about you. Delete any memory you don’t want Zeph to use, or
-        use Delete My Data to remove everything.

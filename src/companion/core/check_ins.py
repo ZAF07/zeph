@@ -828,8 +828,6 @@ class CheckInService:
     def list_kinds(self) -> list[CheckInKind]:
         """List the Check-in Kinds, which may all be sent to any User.
 
-        User Memory being off only stops learning, so it limits no Kind.
-
         Returns:
             Every Check-in Kind in order.
         """
@@ -1332,8 +1330,7 @@ class CheckInService:
 
         Returns:
             Their User Portrait, Memory Items by active Memory Category and
-            newest Day Summaries, even while User Memory is off; ""
-            if nothing is remembered.
+            newest Day Summaries; "" if nothing is remembered.
         """
         user_memory = self._repositories.user_memory
         portrait = self._repositories.user_portraits.find(user.id)

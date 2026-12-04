@@ -130,7 +130,6 @@ const settings: AdminSettings = {
   photo_not_viewed_note: seeded("Say the photo didn't come through."),
   photo_viewing_off_note: seeded("Say you didn't look at the photo."),
   onboarding_unfinished_reply: seeded("Finish setting up: {dashboard_url}"),
-  memory_off_chat_line: seeded("Nothing is deleted."),
   data_deleted_reply: seeded("Done, all deleted."),
 };
 
@@ -159,8 +158,8 @@ describe("PlatformSettingsForm", () => {
     expect(await screen.findByLabelText("Conversation quiet gap")).toHaveValue(
       60,
     );
-    expect(screen.getByLabelText(/“Memory off” line in chat/)).toHaveValue(
-      "Nothing is deleted.",
+    expect(screen.getByLabelText(/“Data deleted” reply/)).toHaveValue(
+      "Done, all deleted.",
     );
     expect(screen.getAllByText("Using the starting values")[0]).toBeVisible();
   });
@@ -173,8 +172,6 @@ describe("PlatformSettingsForm", () => {
       /AI notice/,
       /Memory explanation/,
       /Photo Viewing explanation/,
-      /Memory is paused/,
-      /Memory isn’t available/,
       /“Delete my data” description/,
     ]) {
       expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
@@ -883,12 +880,12 @@ describe("PlatformSettingsForm", () => {
   it("discards unsaved changes", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const line = await screen.findByLabelText(/“Memory off” line in chat/);
+    const line = await screen.findByLabelText(/“Data deleted” reply/);
 
     await user.type(line, " Extra.");
     await user.click(screen.getByRole("button", { name: "Discard" }));
 
-    expect(line).toHaveValue("Nothing is deleted.");
+    expect(line).toHaveValue("Done, all deleted.");
   });
 
   it("says so when saving fails", async () => {
@@ -897,7 +894,7 @@ describe("PlatformSettingsForm", () => {
     renderWithQueries(<PlatformSettingsForm />);
 
     await user.type(
-      await screen.findByLabelText(/“Memory off” line in chat/),
+      await screen.findByLabelText(/“Data deleted” reply/),
       " Extra.",
     );
     await user.click(screen.getByRole("button", { name: "Save settings" }));
@@ -905,8 +902,8 @@ describe("PlatformSettingsForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Couldn’t save. The platform keeps running on the last saved values.",
     );
-    expect(screen.getByLabelText(/“Memory off” line in chat/)).toHaveValue(
-      "Nothing is deleted. Extra.",
+    expect(screen.getByLabelText(/“Data deleted” reply/)).toHaveValue(
+      "Done, all deleted. Extra.",
     );
   });
 
@@ -1019,22 +1016,20 @@ describe("PlatformSettingsForm", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows and saves the memory-off line and the data deleted reply", async () => {
+  it("shows and saves the data deleted reply", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const line = await screen.findByLabelText(/“Memory off” line in chat/);
-    const deleted = screen.getByLabelText(/“Data deleted” reply/);
-    expect(line).toHaveValue("Nothing is deleted.");
+    const deleted = await screen.findByLabelText(/“Data deleted” reply/);
+    expect(
+      screen.queryByLabelText(/“Memory off” line in chat/),
+    ).not.toBeInTheDocument();
     expect(deleted).toHaveValue("Done, all deleted.");
 
-    await user.clear(line);
-    await user.type(line, "Nothing was deleted.");
     await user.clear(deleted);
     await user.type(deleted, "All gone.");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      memory_off_chat_line: "Nothing was deleted.",
       data_deleted_reply: "All gone.",
     });
   });

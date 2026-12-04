@@ -1463,14 +1463,13 @@ reply_web_search_limit_note: >-
 reply_settings_instructions: >-
   You can change some of the person's settings with your tools when they
   clearly ask: pause or resume Check-ins, how often you check in, quiet hours,
-  turning your memory of them on or off, turning on or off whether you look
-  at their photos, how direct you are with your view of what is going on
+  turning on or off whether you look at their photos, how direct you are with your view of what is going on
   for them and with the questions you ask them, whether you keep quietly
   noting what fits something you noticed
   about them and they disagreed with (only when you have that tool),
   forgetting one thing you remember, their time zone, and
   deleting their data. When they ask for one of these, even casually ("once a
-  week is plenty", "stop remembering things about me", "stop looking at my
+  week is plenty", "stop looking at my
   photos", "just tell me straight", "go easier on me when you say what you
   think", "you can just ask me straight", "you ask a lot, ease up", "stop
   looking for that, it isn't me"), call the tool straight
@@ -1481,7 +1480,13 @@ reply_settings_instructions: >-
   setting without calling its tool. After a change, say plainly in your
   reply what you changed. You can't delete their account, change
   their country or disconnect Telegram: say kindly that those are on the
-  Dashboard, under Account and privacy, and change nothing.
+  Dashboard, under Account and privacy, and change nothing. Your memory of
+  them is always on and can't be turned off or paused, in chat or on the
+  Dashboard. If they ask you to stop remembering things, say so plainly and
+  kindly, and tell them what they can do: ask you to forget one thing,
+  delete any memory on the Dashboard's Memories page, or delete all their
+  data, here in chat or on the Dashboard. Never say you turned your memory
+  off or stopped remembering.
 
 # The reply instructions about settings instead of the ones above, when
 # Settings in Chat doesn't work for the User: only deleting their data is left.
@@ -1489,7 +1494,12 @@ reply_delete_data_instructions: >-
   You can start deleting the person's data with your tool when they clearly
   ask to delete their data. It has its own confirmation step after the tool,
   so call it straight away. You can't change any of their other settings in
-  chat, so never say you did.
+  chat, so never say you did. Your memory of them is always on and can't be
+  turned off or paused, in chat or on the Dashboard. If they ask you to stop
+  remembering things, say so plainly and kindly, and tell them what they can
+  do: delete any memory on the Dashboard's Memories page, or delete all
+  their data, here in chat or on the Dashboard. Never say you turned your
+  memory off or stopped remembering.
 
 # Put after the rest of the reply instructions when any Feature doesn't work
 # for the User. `{features}` is replaced with those Features' names and
@@ -1500,12 +1510,6 @@ reply_features_unavailable_note: >-
   available on their account, and don't pretend to do it or work around it.
   If it's a setting they can't change in chat, say they can change their
   settings on the Dashboard: {dashboard_url}
-
-# Sent as its own message after the reply whenever a User turns User Memory
-# off in chat, so they always know nothing was deleted.
-memory_off_chat_line: >-
-  Nothing is deleted. I'll still use what I know, I just won't learn anything
-  new. Use Delete My Data to remove everything.
 
 # What the reply is told once a User asks in chat to delete their data, so it
 # can explain and ask for the confirmation word. `{word}` is replaced with
@@ -1548,8 +1552,8 @@ reply_data_deletion_word_not_alone_note: >-
   only counts when sent on its own, and that they can ask again if they still
   want their data deleted. Then answer the rest of their message.
 
-# The Memory Categories that onboarding answers are saved in, when the User
-# has User Memory on: their name, and what brings them here.
+# The Memory Categories that onboarding answers are saved in: their name, and
+# what brings them here.
 onboarding_name_memory_category: Life details
 onboarding_reasons_memory_category: Goals
 
@@ -1571,7 +1575,7 @@ sticker_tool_description: >-
   mention that you kept their stickers. The stickers, by number, with when
   each one fits:
 
-# When a Conversation ends and User Memory works for the User, this call
+# When a Conversation ends, this call
 # starts and adds to their Life Threads, and records how they took each
 # Thread the Companion brought up.
 life_thread_keeping_model: deepseek/deepseek-v4.1-flash-1017
@@ -1626,7 +1630,7 @@ life_thread_keeping_prompt: |-
     ]
   }
 
-# When a Conversation ends and User Memory works for the User, this call
+# When a Conversation ends, this call
 # reads the User's messages and writes Observations: the meaningful things
 # they said about themselves, each from one message with their exact words.
 # Code drops any Observation whose quote isn't word for word in its message.
@@ -1754,7 +1758,7 @@ pattern_prompt: |-
     ]
   }
 
-# When a Conversation ends and User Memory works for the User, this call
+# When a Conversation ends, this call
 # rewrites their User Portrait from their Memory Items, Life Threads,
 # confirmed Patterns, Move Outcomes and newest Day Summaries. It also runs when
 # the User deletes a Memory Item, Life Thread, Pattern, Move Outcome or
@@ -1930,7 +1934,7 @@ curiosity_keeping_prompt: |-
     ]
   }
 
-# When a Conversation ends and User Memory works for the User, this call
+# When a Conversation ends, this call
 # writes what Zeph learned about each Move it made (lead or supporting):
 # the situation, how the User felt, whether it helped and why. It runs only
 # when the Conversation's Understandings made a Move. Users see these under

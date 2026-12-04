@@ -4,24 +4,21 @@ import { DeleteAccountSection } from "@/components/DeleteAccountSection";
 import { DirectnessSetting } from "@/components/DirectnessSetting";
 import { LoadFailed } from "@/components/LoadFailed";
 import { LoadingPanel } from "@/components/LoadingPanel";
-import { MemoryOffNotice } from "@/components/MemoryOffNotice";
 import { PersonalStickersSection } from "@/components/PersonalStickersSection";
 import { PreferenceSwitch } from "@/components/PreferenceSwitch";
 import { ProfileForm } from "@/components/ProfileForm";
 import { YourDataSection } from "@/components/YourDataSection";
 import { type Copy, readCopy } from "@/lib/copy";
-import { memoryOffNote } from "@/lib/memory-off-note";
 import { useMe, usePlatformContent } from "@/lib/queries";
 
 /**
- * The editable parts of the Account & privacy page: Profile, User Memory,
- * Photo Viewing, How direct Zeph is, Your stickers, Delete my data and
- * Delete account. Every word is the Account tab's Copy, with the location
- * labels from Onboarding's and the User Memory explanation and Memory-off
- * notes from Shared.
+ * The editable parts of the Account & privacy page: Profile, Photo Viewing,
+ * How direct Zeph is, Your stickers, Delete my data and Delete account.
+ * Every word is the Account tab's Copy, with the location labels from
+ * Onboarding's.
  *
- * @param props - `copy` holds the Account page's Copy slots, onboarding's
- *   location labels and the Shared Memory slots.
+ * @param props - `copy` holds the Account page's Copy slots and
+ *   onboarding's location labels.
  * @returns The sections, a loading panel, or an error with Try again.
  */
 export function AccountSettings({ copy }: { copy: Copy }) {
@@ -51,18 +48,6 @@ export function AccountSettings({ copy }: { copy: Copy }) {
   return (
     <>
       <ProfileForm me={me} copy={copy} />
-      <PreferenceSwitch
-        preference="user_memory_enabled"
-        title={accountCopy("memory.title")}
-        copy={copy}
-        enabled={me.user_memory_enabled}
-        available={me.user_memory_available}
-        explanation={readCopy(copy, "shared.memory_explanation")}
-        changedInChatAt={me.changed_in_chat.user_memory}
-        timeZone={me.time_zone ?? undefined}
-      >
-        <MemoryOffNotice note={memoryOffNote(copy, me)} canTurnOn={false} />
-      </PreferenceSwitch>
       <PreferenceSwitch
         preference="photo_viewing_enabled"
         title={accountCopy("photos.title")}

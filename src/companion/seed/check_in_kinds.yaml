@@ -1,8 +1,7 @@
 # Starting Check-in Kinds (ADR-0004). Loaded on first run only, when there are
 # no Check-in Kinds at all; after that Admins manage them.
 # The description tells the Check-in model what the Kind is, and Users see it
-# on their Check-ins page. Every Kind can be sent whether or not User Memory
-# is on. A Kind with `sends_shared_photo: true` sends one of the User's Shared
+# on their Check-ins page. A Kind with `sends_shared_photo: true` sends one of the User's Shared
 # Photos with its message; it is offered only to Users with Photo Viewing
 # working and at least one Shared Photo. A Kind with `raises_curiosity: true`
 # asks one of the User's Curiosities; it is offered only to Users with

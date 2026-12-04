@@ -3,10 +3,8 @@ from dataclasses import replace
 from uuid import UUID, uuid4
 
 from companion.core.errors import NotFoundError
-from companion.core.features import FeatureService
 from companion.core.models import (
     DaySummary,
-    Feature,
     LifeThread,
     MemoryCategory,
     MemoryGroup,
@@ -67,17 +65,13 @@ class UserPortraitNotFoundError(MemoryNotFoundError):
 class UserMemoryService:
     """Lets a User see and delete their User Memory, and seeds it at onboarding.
 
-    While User Memory is off the Companion stops learning but keeps using what
-    it has, so only saving is stopped here. Deleting a Memory Item, Life
-    Thread, Move Outcome or Day Summary asks for the User Portrait
-    to be written again without it, whatever User Memory says, since that
-    only forgets.
+    Deleting a Memory Item, Life Thread, Move Outcome or Day Summary asks
+    for the User Portrait to be written again without it.
     """
 
     def __init__(
         self,
         repositories: Repositories,
-        features: FeatureService,
         clock: Clock,
     ) -> None:
         """Set up the service.
@@ -85,11 +79,9 @@ class UserMemoryService:
         Args:
             repositories: Where User Memory, Memory Categories and settings
                 are stored.
-            features: Says whether User Memory works for the User.
             clock: Tells the current time.
         """
         self._repositories = repositories
-        self._features = features
         self._clock = clock
 
     def list_groups(self, user_id: UUID) -> list[MemoryGroup]:
@@ -261,8 +253,8 @@ class UserMemoryService:
     def delete_portrait(self, user_id: UUID) -> None:
         """Clear a User's User Portrait.
 
-        It is written again only at a later Conversation end while User
-        Memory works; a Portrait being written as it is cleared never lands.
+        It is written again only at a later Conversation end; a Portrait
+        being written as it is cleared never lands.
 
         Args:
             user_id: The User's ID.
@@ -288,14 +280,11 @@ class UserMemoryService:
 
         Their name and "What brings you here?" answers go into the Memory
         Categories named in platform settings, replacing any earlier
-        onboarding items so answering again never duplicates them. Nothing
-        changes when User Memory doesn't work for the User.
+        onboarding items so answering again never duplicates them.
 
         Args:
             user: The User who just finished onboarding.
         """
-        if not self._features.works_for(user.id, Feature.USER_MEMORY):
-            return
         settings = self._repositories.platform_settings.load()
         active_categories = {
             category.name: category

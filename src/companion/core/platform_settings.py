@@ -342,7 +342,6 @@ REPLY_FEATURES_UNAVAILABLE_NOTE = Setting("reply_features_unavailable_note", rea
 DATA_DELETION_CONFIRMATION_WORD = Setting("data_deletion_confirmation_word", read_text)
 DATA_DELETED_REPLY = Setting("data_deleted_reply", read_text)
 DATA_DELETION_STARTED_NOTE = Setting("data_deletion_started_note", read_text)
-MEMORY_OFF_CHAT_LINE = Setting("memory_off_chat_line", read_text)
 REPLY_DATA_DELETION_CANCELLED_NOTE = Setting(
     "reply_data_deletion_cancelled_note", read_text
 )
@@ -1618,16 +1617,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MEMORY_OFF_CHAT_LINE.key,
-        "“Memory off” line in chat",
-        SettingKind.TEXT,
-        max_length=1_000,
-        hint=(
-            "Sent by Settings in Chat as its own message after the reply, when a User "
-            "turns memory off in chat."
-        ),
-    ),
-    EditableSetting(
         DATA_DELETED_REPLY.key,
         "“Data deleted” reply",
         SettingKind.TEXT,
@@ -1744,7 +1733,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Life Thread keeping",
-        runs_when="After quiet gap, while User Memory works",
+        runs_when="After quiet gap",
         description=(
             "Starts and adds to the User’s Life Threads: the ongoing stories "
             "in their life, open or settled, with the people or things in "
@@ -1758,7 +1747,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Observations",
-        runs_when="After quiet gap, while User Memory works",
+        runs_when="After quiet gap",
         description=(
             "Picks the meaningful things the User said about themselves in the "
             "Conversation, each from one message with their exact words. Small "
@@ -1784,7 +1773,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Curiosity keeping",
-        runs_when="After quiet gap, while User Memory and Curiosities work",
+        runs_when="After quiet gap, while Curiosities work",
         description=(
             "Writes the things Zeph wants to ask the User later, each with why, "
             "a “not before” day and how sensitive it is. Records how the User "
@@ -1797,7 +1786,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Move Outcome keeping",
-        runs_when="After quiet gap, while User Memory works",
+        runs_when="After quiet gap",
         description=(
             "Writes what Zeph learned about each Move it made: the situation, "
             "how the User felt, whether it helped, didn’t or was mixed, and "
@@ -1810,7 +1799,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="User Portrait",
-        runs_when="After quiet gap while User Memory works, and after a deletion",
+        runs_when="After quiet gap, and after a deletion",
         description=(
             "Writes a short picture of the User from their Memory Items, Life "
             "Threads, Move Outcomes and newest Day Summaries: who "

@@ -31,8 +31,6 @@ function user(onboardingCompletedAt: string | null): Me {
     country: null,
     time_zone: null,
     ai_notice_acknowledged_at: null,
-    user_memory_enabled: true,
-    user_memory_available: true,
     photo_viewing_enabled: true,
     photo_viewing_available: true,
     directness: "balanced",

@@ -21,7 +21,6 @@ from tests.telegram_helpers import (
     send_to_webhook,
     telegram_text_update,
 )
-from tests.test_features import maya_id, switch_for_user
 from tests.test_post_conversation import processing_answer, quiet_gap
 
 STUCK = "the launch keeps slipping and I can't decide what 'done' means"
@@ -263,47 +262,6 @@ def test_a_conversation_with_no_moves_asks_nothing(
     send_with_moves(client, chat_model, "hey, how's it going")
 
     end_the_conversation(chat_model, clock, scheduler, seeded_settings, [])
-
-    assert chat_model.move_outcome_keeping_calls == []
-
-
-def test_with_user_memory_off_no_outcomes_are_kept(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = maya_headers(auth_verifier)
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    push_then_end(
-        client, chat_model, clock, scheduler, seeded_settings, [move_outcome(1)]
-    )
-
-    assert chat_model.move_outcome_keeping_calls == []
-    assert move_outcomes(client, headers) == []
-
-
-def test_with_user_memory_off_by_an_admin_no_outcomes_are_kept(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    admin = owner_headers(client, auth_verifier)
-    switch_for_user(client, admin, maya_id(client, auth_verifier), "user_memory", "off")
-
-    push_then_end(
-        client, chat_model, clock, scheduler, seeded_settings, [move_outcome(1)]
-    )
 
     assert chat_model.move_outcome_keeping_calls == []
 

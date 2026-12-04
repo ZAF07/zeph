@@ -38,7 +38,6 @@ const content: PlatformContent = {
 
 const editedCopy = {
   ...seedCopy(),
-  "shared.memory_explanation": "Edited memory explanation.",
   "account.photos.explanation":
     "When off, Zeph won’t look at or remember your photos. Every photo is still checked for safety.\n\nWhen on, Zeph looks at your photos.",
   "account.delete_data.description":
@@ -54,8 +53,6 @@ const onboardedUser: Me = {
   country: "SG",
   time_zone: "Asia/Singapore",
   ai_notice_acknowledged_at: "2026-11-11T09:00:00Z",
-  user_memory_enabled: true,
-  user_memory_available: true,
   photo_viewing_enabled: true,
   photo_viewing_available: true,
   directness: "balanced",
@@ -108,12 +105,12 @@ describe("AccountSettings", () => {
     ).toBeVisible();
   });
 
-  it("marks the time zone and User Memory as changed in chat", async () => {
+  it("marks the time zone and Photo Viewing as changed in chat", async () => {
     apiClient.getMe.mockResolvedValue({
       ...onboardedUser,
       changed_in_chat: {
         time_zone: "2026-11-03T09:00:00Z",
-        user_memory: "2026-11-05T09:00:00Z",
+        photo_viewing: "2026-11-05T09:00:00Z",
       },
     });
     renderWithQueries(<AccountSettings copy={editedCopy} />);
@@ -194,55 +191,14 @@ describe("AccountSettings", () => {
     ).toBeInTheDocument();
   });
 
-  it("turns User Memory off straight away, with the explanation from Copy", async () => {
-    apiClient.updatePreferences.mockResolvedValue({
-      ...onboardedUser,
-      user_memory_enabled: false,
-    });
-    const user = userEvent.setup();
+  it("has no User Memory switch", async () => {
     renderWithQueries(<AccountSettings copy={editedCopy} />);
-    const memorySwitch = await screen.findByRole("switch", {
-      name: "Remember meaningful details",
-    });
 
-    expect(screen.getByText("Edited memory explanation.")).toBeInTheDocument();
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-
-    await user.click(memorySwitch);
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      user_memory_enabled: false,
-    });
-    await vi.waitFor(() =>
-      expect(memorySwitch).toHaveAttribute("aria-checked", "false"),
-    );
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `Memory is paused.${seedCopy()["shared.memory_off.paused_body"]}`,
-    );
+    await screen.findByRole("switch", { name: "Look at my photos" });
+    expect(screen.getAllByRole("switch")).toHaveLength(1);
     expect(
-      within(screen.getByRole("status")).queryByRole("button"),
+      screen.queryByText("Remember meaningful details"),
     ).not.toBeInTheDocument();
-  });
-
-  it("shows Not available on your account with the User Memory switch disabled", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...onboardedUser,
-      user_memory_available: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<AccountSettings copy={editedCopy} />);
-    const memorySwitch = await screen.findByRole("switch", {
-      name: "Remember meaningful details",
-    });
-
-    expect(memorySwitch).toBeDisabled();
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("Not available on your account")).toBeVisible();
-    expect(
-      screen.getByText("Memory isn’t available on your account."),
-    ).toBeVisible();
-    await user.click(memorySwitch);
-    expect(apiClient.updatePreferences).not.toHaveBeenCalled();
   });
 
   it("offers Try again when the account cannot be loaded", async () => {
@@ -587,7 +543,6 @@ describe("AccountSettings", () => {
         email: "⟦data⟧",
         changed_in_chat: {
           time_zone: changedAt,
-          user_memory: changedAt,
           photo_viewing: changedAt,
           directness: changedAt,
         },
@@ -613,7 +568,7 @@ describe("AccountSettings", () => {
     it("with everything on, settings changed in chat and stickers kept", async () => {
       await renderMarked();
 
-      expect(screen.getAllByText("⟦account.changed_in_chat⟧")).toHaveLength(4);
+      expect(screen.getAllByText("⟦account.changed_in_chat⟧")).toHaveLength(3);
       expect(
         await screen.findByRole("button", {
           name: "⟦account.stickers.remove⟧",
@@ -632,14 +587,13 @@ describe("AccountSettings", () => {
         ...onboardedUser,
         name: "⟦data⟧",
         email: null,
-        user_memory_available: false,
         photo_viewing_available: false,
         personal_stickers_available: false,
       });
       apiClient.listPersonalStickers.mockResolvedValue([]);
       await renderMarked();
 
-      expect(screen.getAllByText("⟦account.not_available⟧")).toHaveLength(3);
+      expect(screen.getAllByText("⟦account.not_available⟧")).toHaveLength(2);
       expect(
         screen.getByText("⟦account.profile.no_email⟧"),
       ).toBeInTheDocument();
@@ -671,7 +625,7 @@ describe("AccountSettings", () => {
         screen.getByRole("button", { name: "⟦account.profile.save⟧" }),
       );
       await user.click(
-        screen.getByRole("switch", { name: "⟦account.memory.title⟧" }),
+        screen.getByRole("switch", { name: "⟦account.photos.title⟧" }),
       );
       expect(
         await screen.findByText("⟦account.profile.save_failed⟧"),

@@ -16,8 +16,6 @@ export function userWithRole(role: UserRole): Me {
     country: "SG",
     time_zone: "Asia/Singapore",
     ai_notice_acknowledged_at: "2026-11-11T09:00:00Z",
-    user_memory_enabled: true,
-    user_memory_available: true,
     photo_viewing_enabled: true,
     photo_viewing_available: true,
     directness: "balanced",

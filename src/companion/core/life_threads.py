@@ -722,8 +722,7 @@ class LifeThreadKeeper:
         Thread that can't be embedded is still saved.
 
         Args:
-            snapshot: The User whose Conversation it was; User Memory works
-                for them.
+            snapshot: The User whose Conversation it was.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
 

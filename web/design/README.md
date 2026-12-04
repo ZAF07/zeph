@@ -262,6 +262,7 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 | Issue | What changed in the design | Reference files |
 |---|---|---|
 | 03 | The Patterns tab is back, after "What's going on", on every Memories tab row. Each Pattern is one card like a Life Thread's: name, status pill (Established is the cream pill; Emerging and Faded are outlined), description, then "situation → response". Delete only: no quotes, no sections, no switch. | every `Memories*` file, `Memories--tab-patterns`, `M-Memories--tab-patterns` |
+| 05 | User Memory is always on, so every drawn switch for it is gone: the "Memory on" switch and "Changed in chat" line in the Memories banner, the "Remember meaningful details" card on Account, the switch row on Onboarding's Memory step (now a plain notice headed "I remember what you share.") and the "Memories, switched off" sample in States. Home's note reads "Zeph remembers what you share." Landing and How it works no longer say "with permission" or "Turn memory off". | every `Memories*` file, `Account`, `M-Account`, `Onboarding`, `M-Onboarding`, `Dashboard`, `Dashboard--menu-folded`, `M-Dashboard`, `M-Menu`, `Landing`, `M-Landing`, `M-Landing--nav-open`, `HowItWorks`, `M-HowItWorks`, `States` |
 
 ## Build order (the redesign, finished)
 

@@ -174,7 +174,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     )
     user_memory_service = UserMemoryService(
         dependencies.repositories,
-        feature_service,
         dependencies.clock,
     )
     usage_limiter = UsageLimiter(dependencies.repositories, dependencies.clock)

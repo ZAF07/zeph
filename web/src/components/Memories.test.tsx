@@ -277,6 +277,15 @@ describe("Memories", () => {
     },
   );
 
+  it("has no User Memory switch or Memory-off notice", async () => {
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    expect(await screen.findByText("Goes by Maya")).toBeVisible();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(apiClient.updatePreferences).not.toHaveBeenCalled();
+  });
+
   it("opens the Memories tab when ?tab= is unknown", async () => {
     navigation.search = "tab=nonsense";
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -286,18 +295,6 @@ describe("Memories", () => {
       "aria-selected",
       "true",
     );
-  });
-
-  it("marks User Memory as changed in chat with the day", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      changed_in_chat: { user_memory: "2026-11-03T09:00:00Z" },
-    });
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    expect(
-      await screen.findByText("Changed in chat · 3 Nov"),
-    ).toBeInTheDocument();
   });
 
   it("shows Memory Items grouped by Memory Category with where they came from", async () => {
@@ -500,8 +497,7 @@ describe("Memories", () => {
     expect(screen.getByText("Nothing here yet")).toBeVisible();
   });
 
-  it("still shows and deletes the Portrait when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes the Portrait", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(await screen.findByRole("tab", { name: "About you" }));
@@ -586,8 +582,7 @@ describe("Memories", () => {
     expect(screen.getByText("Nothing here yet")).toBeVisible();
   });
 
-  it("still shows and deletes Life Threads when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes Life Threads", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(
@@ -675,8 +670,7 @@ describe("Memories", () => {
     expect(screen.getByText("No patterns yet")).toBeVisible();
   });
 
-  it("still shows and deletes Patterns when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes Patterns", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(await screen.findByRole("tab", { name: "Patterns" }));
@@ -854,110 +848,6 @@ describe("Memories", () => {
     expect(screen.getByText("No photos kept yet")).toBeVisible();
   });
 
-  it("turns User Memory off and says what that means", async () => {
-    apiClient.updatePreferences.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    const memorySwitch = await screen.findByRole("switch", { name: "Memory" });
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("Memory on")).toBeVisible();
-    await user.click(memorySwitch);
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      user_memory_enabled: false,
-    });
-    expect(await screen.findByText("Memory paused")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `Memory is paused.${seedCopy()["shared.memory_off.paused_body"]}`,
-    );
-    expect(screen.getByText("Goes by Maya")).toBeVisible();
-  });
-
-  it("shows the notice straight away when User Memory is already off", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent("Memory is paused.");
-  });
-
-  it("draws the paused note's title and body from Copy as the notice's title and body", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    const copy = {
-      ...seedCopy(),
-      "shared.memory_off.paused_title": "Zeph is resting.",
-      "shared.memory_off.paused_body": "Nothing is deleted. Back soon.",
-    };
-    renderWithQueries(<Memories copy={copy} />);
-
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
-    const notice = screen.getByRole("status");
-    expect(within(notice).getByText("Zeph is resting.")).toHaveClass(
-      "text-[15px]",
-      "text-text",
-    );
-    expect(
-      within(notice).getByText("Nothing is deleted. Back soon."),
-    ).toHaveClass("text-[13px]", "text-soft");
-  });
-
-  it("turns User Memory back on from the notice", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    apiClient.updatePreferences.mockResolvedValue(maya);
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("button", { name: "Turn memory on" }),
-    );
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      user_memory_enabled: true,
-    });
-    expect(await screen.findByText("Memory on")).toBeVisible();
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-  });
-
-  it("shows Not available on your account with the switch disabled, and memories still deletable", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_available: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    const memorySwitch = await screen.findByRole("switch", { name: "Memory" });
-    expect(memorySwitch).toBeDisabled();
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("Not available on your account")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `Memory isn’t available on your account.${seedCopy()["shared.memory_off.not_available_body"]}`,
-    );
-    await user.click(memorySwitch);
-    expect(apiClient.updatePreferences).not.toHaveBeenCalled();
-    expect(
-      screen.queryByRole("button", { name: "Turn memory on" }),
-    ).not.toBeInTheDocument();
-
-    await user.click(
-      screen.getByRole("button", { name: "Delete memory: Goes by Maya" }),
-    );
-    expect(apiClient.deleteMemoryItem).toHaveBeenCalledWith("item-2");
-  });
-
   it("explains when nothing has been remembered yet", async () => {
     apiClient.listMemoryGroups.mockResolvedValue([]);
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -1075,10 +965,6 @@ describe("Memories", () => {
 
     it("shows only Copy text on every tab with things remembered", async () => {
       markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        changed_in_chat: { user_memory: "2026-11-03T09:00:00Z" },
-      });
 
       const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
 
@@ -1115,40 +1001,6 @@ describe("Memories", () => {
       await expectOnlyCopyOnEveryTab(container);
     });
 
-    it("shows only Copy text while Memory is paused, with its note and button", async () => {
-      markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        user_memory_enabled: false,
-      });
-
-      const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-
-      expect(
-        await screen.findByRole("button", {
-          name: "⟦memories.memory_off.turn_on⟧",
-        }),
-      ).toBeVisible();
-      expect(screen.getByText("⟦memories.switch.paused⟧")).toBeVisible();
-      expect(wordsNotFromCopy(container)).toEqual([]);
-    });
-
-    it("shows only Copy text when an Admin has Memory off", async () => {
-      markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        user_memory_enabled: false,
-        user_memory_available: false,
-      });
-
-      const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-
-      expect(
-        await screen.findByText("⟦memories.switch.not_available⟧"),
-      ).toBeVisible();
-      expect(wordsNotFromCopy(container)).toEqual([]);
-    });
-
     it("shows only Copy text while loading", () => {
       apiClient.listMemoryGroups.mockReturnValue(new Promise(() => {}));
 
@@ -1177,13 +1029,9 @@ describe("Memories", () => {
     it("shows only Copy text when a change or a delete fails, and in the delete all dialog", async () => {
       const user = userEvent.setup();
       markData();
-      apiClient.updatePreferences.mockRejectedValue(new Error("down"));
       apiClient.deleteMemoryItem.mockRejectedValue(new Error("down"));
 
       const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-      await user.click(
-        await screen.findByRole("switch", { name: "⟦memories.switch.label⟧" }),
-      );
       await user.click(
         (
           await screen.findAllByRole("button", {
@@ -1192,7 +1040,6 @@ describe("Memories", () => {
         )[0],
       );
       await screen.findByText("⟦memories.delete_failed⟧");
-      await screen.findByText("⟦memories.switch.save_failed⟧");
       await user.click(
         screen.getByRole("button", {
           name: "⟦memories.items.delete_all.button⟧",

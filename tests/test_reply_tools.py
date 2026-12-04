@@ -355,7 +355,7 @@ def build_settings_tools(repositories: Repositories) -> SettingsTools:
     clock = FakeClock(NOW)
     chat_channel = FakeChatChannel()
     features = FeatureService(repositories, clock, DASHBOARD_URL)
-    user_memory = UserMemoryService(repositories, features, clock)
+    user_memory = UserMemoryService(repositories, clock)
     usage_limiter = UsageLimiter(repositories, clock)
     chat_model = recording_chat_model(repositories, clock)
     check_ins = CheckInService(

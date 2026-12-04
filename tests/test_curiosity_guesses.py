@@ -218,7 +218,7 @@ def test_a_curiosity_check_in_asks_a_guess_as_a_gentle_check(
     assert row["state"] == "raised"
 
 
-def test_no_guesses_are_made_while_user_memory_or_curiosities_do_not_work(
+def test_no_guesses_are_made_while_curiosities_do_not_work(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -229,12 +229,8 @@ def test_no_guesses_are_made_while_user_memory_or_curiosities_do_not_work(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
     admin = owner_headers(client, auth_verifier)
 
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-    mum_guess_is_waiting(client, chat_model, clock, scheduler, seeded_settings)
-    client.patch("/api/me", json={"user_memory_enabled": True}, headers=headers)
     switch_for_user(client, admin, maya_id(client, auth_verifier), "curiosities", "off")
     mum_guess_is_waiting(client, chat_model, clock, scheduler, seeded_settings)
 

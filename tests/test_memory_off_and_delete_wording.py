@@ -12,7 +12,7 @@ from companion.adapters.postgres.database import (
 )
 from tests.conftest import SEED_FILE
 from tests.fakes import FakeAuthVerifier, FakeChatChannel, ScriptedChatModel, ToolCall
-from tests.telegram_helpers import TELEGRAM_CHAT_ID, owner_headers
+from tests.telegram_helpers import owner_headers
 from tests.test_admin_settings import MOVED_TO_COPY
 from tests.test_check_in_sending import set_up_user_with_check_ins
 from tests.test_photo_viewing import stored_setting
@@ -28,7 +28,7 @@ def test_the_delete_my_data_lines_in_chat_mention_private_notes(
     assert "private notes" in seeded_settings["data_deletion_started_note"]
 
 
-def test_admins_can_edit_the_memory_off_and_delete_my_data_lines(
+def test_admins_can_edit_the_delete_my_data_lines(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -40,7 +40,6 @@ def test_admins_can_edit_the_memory_off_and_delete_my_data_lines(
         "/api/admin/settings",
         json={
             "values": {
-                "memory_off_chat_line": "Edited memory-off line.",
                 "data_deletion_started_note": 'Edited. Ask for "{word}".',
                 "data_deleted_reply": "Edited deleted reply.",
             }
@@ -49,14 +48,6 @@ def test_admins_can_edit_the_memory_off_and_delete_my_data_lines(
     )
     assert saved.status_code == 200
 
-    chat_channel.sent.clear()
-    reply_call(
-        client,
-        chat_model,
-        "stop remembering things",
-        ToolCall("turn_user_memory_on_or_off", {"on": False}),
-        "Done.",
-    )
     started = reply_call(
         client,
         chat_model,
@@ -64,11 +55,20 @@ def test_admins_can_edit_the_memory_off_and_delete_my_data_lines(
         ToolCall("start_deleting_my_data", {}),
         "Sure.",
     )
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)[:2] == [
-        "Done.",
-        "Edited memory-off line.",
-    ]
     assert started.tool_results[0].startswith("Edited. Ask for ")
+
+
+def test_the_memory_off_line_is_no_longer_a_platform_setting(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    seeded_settings: dict[str, Any],
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+
+    settings = client.get("/api/admin/settings", headers=admin).json()["settings"]
+
+    assert "memory_off_chat_line" not in settings
+    assert "memory_off_chat_line" not in seeded_settings
 
 
 def test_the_delete_prompt_must_keep_the_confirmation_word_placeholder(
