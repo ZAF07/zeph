@@ -1,0 +1,555 @@
+{
+  "framework": {
+    "slug": "attachment-theory",
+    "name": "Attachment theory",
+    "domain": "psychology",
+    "description": "A theory that early experiences with caregivers shape internal expectations about whether others will be available and whether one is worth caring for, which carry into adult relationships as tendencies towards anxiety about closeness, avoidance of closeness, or security.",
+    "purpose": "Recognise recurring patterns in how a person seeks or pulls back from closeness, reacts to distance or conflict, and asks for reassurance, and explore what fears or expectations might sit behind them.",
+    "limitations": "Adult attachment is a set of tendencies on a spectrum, not fixed types, and it can change with new relationships. Early childhood is not destiny, and Zeph cannot know a person's childhood from their adult behaviour. Popular 'attachment styles' talk often oversimplifies the research. Zeph should not label a person or their partner."
+  },
+  "item": {
+    "slug": "anxious-attachment",
+    "name": "Anxious attachment",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Attachment anxiety is how much a person worries that the people they are close to, usually a partner, will not be there when needed, fears being hurt or left, and craves more closeness and acceptance. It is a sliding scale that everyone sits somewhere on, and it is separate from attachment avoidance, which is discomfort with closeness and keeping distance: someone higher in anxiety tends to push toward closeness, someone higher in avoidance tends to pull away.",
+    "explanation": "From the inside, it can feel like never quite being sure of a partner's love: a quiet evening, a slow reply or a change in tone can set off worry that something is wrong, and reassurance helps only for a while. The pull is toward more closeness, more contact and more signs of being wanted, and it can come with hurt or anger when those signs don't come. It makes sense as a way of trying to keep someone close when being left feels like a real threat. Zeph could explore what the person fears is happening, what they actually saw or heard, what else that sign could mean, what they usually do when the worry rises and how the other person tends to respond, and whether the worry is the same across partners and friends or tied to this one relationship.",
+    "mechanism": "Attachment theory describes people higher in anxiety as using \"hyperactivating\" strategies: working hard to get closeness, support and love, staying watchful for signs of a partner's love or distance, and feeling resentment and anger when support doesn't come. In the short term, a partner's clear reassurance and support can help them feel more accepted and more positive. Over time, researchers think the pattern can keep itself going: watchfulness can turn small signs of distance into felt threats, reassuring signals can be missed or played down, and ordinary ups and downs can feel like proof of the old fear, so the fear is confirmed rather than tested. This loop is mostly theory, not proven. Attachment anxiety is also linked to more conflict in relationships, though studies show a link, not that one causes the other.",
+    "components": [
+      {
+        "name": "Fear of being left or loved less",
+        "description": "Worry that the partner will not be there when needed, will stop loving them, or will leave."
+      },
+      {
+        "name": "Watchfulness for distance",
+        "description": "Paying close attention to signs of a partner's love or possible rejection, such as reply times, tone and mood."
+      },
+      {
+        "name": "Pushing for closeness and reassurance",
+        "description": "Strong efforts to get closeness, contact, support and signs of love."
+      },
+      {
+        "name": "Hurt and anger when support doesn't come",
+        "description": "Resentment or anger when the closeness or support they want is not given."
+      }
+    ],
+    "indicators": [
+      "says they're afraid their partner will stop loving them or leave, though nothing clear has changed",
+      "asks a partner again and again whether they still love them or are upset with them, and the calm from the answer soon fades",
+      "reads a slow reply, a short message or a change in tone as a sign the partner is pulling away, and wants to reach out more",
+      "worries, when a partner is out or away, that the partner might become interested in someone else",
+      "says they want to be closer than their partner does",
+      "gets angry or hurt that they're not getting the affection or support they need, then worries they've pushed the partner away"
+    ],
+    "applicability": [
+      "When someone describes worry that a partner (or a close friend or family member) will stop loving them, lose interest or leave, and the worry keeps coming back.",
+      "When they read small signs, like a late reply, a quiet mood or plans with other people, as proof the other person is pulling away.",
+      "When they keep asking for reassurance, feel better briefly, then need it again, or when the worry leads to arguments they later regret.",
+      "When they say they want more closeness than the other person seems to want."
+    ],
+    "limitations": [
+      "Not the same as avoidant attachment, its closest look-alike. Attachment anxiety is fear of being left and pushing for closeness; avoidance is discomfort with closeness and depending on others, and keeping distance. They are two separate scales, so someone can be high on both, high on one only, or low on both. Wanting more space after a fight points to avoidance; wanting more contact and reassurance points to anxiety.",
+      "Never call anyone \"an anxious type\" or sort them into an attachment style. Studies that test whether people fall into types find that people differ by degree, and the scale's author advises against sorting people into categories. Attachment can also differ by relationship: someone can feel anxious with a partner and secure with a friend.",
+      "It is not a disorder or a diagnosis, and it does not mean something is wrong with the person. Insecurity of this kind seems to add in a general way to many problems and is unlikely to cause a mental health condition on its own. Zeph should never name a condition to the person on the basis of this item.",
+      "Childhood is not destiny. Links between early care and adult attachment are weak and inconsistent, and how much carries forward from infancy is debated. Zeph should never say the person's parents or childhood made them this way, and cannot know their childhood from how they act now.",
+      "It is not fixed for life. On average it falls with age, it is lower while people are in a relationship, and it may decrease during therapy, though most therapy studies had no comparison group.",
+      "Worry about a partner who really is pulling away, being unkind or unfaithful is a reasonable response to a real situation, not a trait. A match is a possibility to explore, never a fact about the person or their partner.",
+      "Often confused with rejection sensitivity, a tendency to anxiously expect, readily see and overreact to rejection in any relationship; it is measured as expecting rejection, not as a pull toward closeness with the people someone depends on. It also overlaps with neuroticism (a general tendency to feel negative emotions like worry and sadness), but attachment anxiety is about close relationships.",
+      "More reassurance is not a cure. A partner's reassurance helps in the moment, but asking for it again and again is linked to low mood and somewhat to being rejected, and changing one's own expectations is a slower, separate process. Zeph should not promise that reassurance will make the worry go away.",
+      "There is little evidence for a doomed \"anxious-avoidant trap\". One 1994 study of dating couples, which sorted people into style groups, found partners were not paired at random, and that relationships of women in the anxious group and of men in the avoidant group were surprisingly stable over three years. That does not show a universal or doomed trap.",
+      "Most evidence is from questionnaires people fill in about themselves, mostly with students and couples in Western countries, and the model did not work the same way in every culture. Zeph should not draw conclusions about a person from their culture or gender."
+    ],
+    "aliases": [
+      "attachment anxiety",
+      "anxious attachment style",
+      "anxiously attached",
+      "preoccupied attachment",
+      "anxious-preoccupied attachment",
+      "fear of being abandoned in relationships"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "mikulincer-shaver-2012",
+      "title": "An attachment perspective on psychopathology",
+      "authors": [
+        "Mario Mikulincer",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1016/j.wpsyc.2012.01.003",
+      "url": "https://doi.org/10.1016/j.wpsyc.2012.01.003",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "World Psychiatry"
+      }
+    },
+    {
+      "key": "simpson-overall-2014",
+      "title": "Partner buffering of attachment insecurity",
+      "authors": [
+        "Jeffry A. Simpson",
+        "Nickola C. Overall"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1177/0963721413510933",
+      "url": "https://doi.org/10.1177/0963721413510933",
+      "publisher": "SAGE",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "kobak-bosmans-2019",
+      "title": "Attachment and psychopathology: A dynamic model of the insecure cycle",
+      "authors": [
+        "Roger Kobak",
+        "Guy Bosmans"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.copsyc.2018.02.018",
+      "url": "https://doi.org/10.1016/j.copsyc.2018.02.018",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Opinion in Psychology"
+      }
+    },
+    {
+      "key": "noftle-shaver-2006",
+      "title": "Attachment dimensions and the Big Five personality traits: Associations and comparative ability to predict relationship quality",
+      "authors": [
+        "Erik E. Noftle",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2004.11.003",
+      "url": "https://doi.org/10.1016/j.jrp.2004.11.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "li-chan-2012",
+      "title": "How anxious and avoidant attachment affect romantic relationship quality differently: A meta-analytic review",
+      "authors": [
+        "Tianyuan Li",
+        "Darius K.-S. Chan"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1002/ejsp.1842",
+      "url": "https://doi.org/10.1002/ejsp.1842",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology"
+      }
+    },
+    {
+      "key": "fraley-2015",
+      "title": "Are adult attachment styles categorical or dimensional? A taxometric analysis of general and relationship-specific attachment orientations",
+      "authors": [
+        "R. Chris Fraley",
+        "Nathan W. Hudson",
+        "Marie E. Heffernan",
+        "Noam Segal"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000027",
+      "url": "https://doi.org/10.1037/pspp0000027",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "chopik-2019",
+      "title": "Longitudinal changes in attachment orientation over a 59-year period",
+      "authors": [
+        "William J. Chopik",
+        "Robin S. Edelstein",
+        "Kevin J. Grimm"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000167",
+      "url": "https://doi.org/10.1037/pspp0000167",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "fraley-roisman-2019",
+      "title": "The development of adult attachment styles: Four lessons",
+      "authors": [
+        "R. Chris Fraley",
+        "Glenn I. Roisman"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.copsyc.2018.02.008",
+      "url": "https://doi.org/10.1016/j.copsyc.2018.02.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Opinion in Psychology"
+      }
+    },
+    {
+      "key": "pinquart-2013",
+      "title": "Meta-analytic evidence for stability in attachments from infancy to early adulthood",
+      "authors": [
+        "Martin Pinquart",
+        "Christina Feußner",
+        "Lieselotte Ahnert"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1080/14616734.2013.746257",
+      "url": "https://doi.org/10.1080/14616734.2013.746257",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Attachment & Human Development"
+      }
+    },
+    {
+      "key": "starr-davila-2008",
+      "title": "Excessive reassurance seeking, depression, and interpersonal rejection: A meta-analytic review",
+      "authors": [
+        "Lisa R. Starr",
+        "Joanne Davila"
+      ],
+      "publication_year": 2008,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0013866",
+      "url": "https://doi.org/10.1037/a0013866",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "arriaga-2018",
+      "title": "Revising working models across time: Relationship situations that enhance attachment security",
+      "authors": [
+        "Ximena B. Arriaga",
+        "Madoka Kumashiro",
+        "Jeffry A. Simpson",
+        "Nickola C. Overall"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1177/1088868317705257",
+      "url": "https://doi.org/10.1177/1088868317705257",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Attachment anxiety is how much a person worries that the people they are close to, usually a partner, will not be there when needed, fears being hurt or left, and craves more closeness and acceptance.",
+      "scope": "Adults, mainly in romantic relationships; the idea comes from questionnaire research on partners.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"How much\" means a score on a sliding scale, not a type of person."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-shaver-2012",
+          "stance": "supports",
+          "source_locator": "Section on individual differences in attachment",
+          "evidence_summary": "Defines attachment anxiety as the extent to which a person worries that a partner will not be available in times of need.",
+          "source_excerpt": null
+        },
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes people higher in attachment anxiety as craving acceptance and closeness while worrying their partners might hurt or leave them.",
+          "source_excerpt": "crave acceptance and closeness yet worry that their partners might hurt or leave them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Adult attachment is measured on two separate scales: anxiety (fear of rejection and being left) and avoidance (distrust of closeness, staying self-reliant and emotionally distant). People low on both are generally called secure; higher anxiety pushes toward closeness, higher avoidance pulls away.",
+      "scope": "Adults, as measured by self-report questionnaires such as the ECR and ECR-R (Experiences in Close Relationships).",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Other measures, such as interviews or a short four-category questionnaire, divide things up differently."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-shaver-2012",
+          "stance": "supports",
+          "source_locator": "Section on individual differences in attachment",
+          "evidence_summary": "Describes two independent dimensions, attachment-related anxiety and avoidance; people low on both are generally secure.",
+          "source_excerpt": "two independent dimensions, attachment-related anxiety and avoidance"
+        },
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Method, measures",
+          "evidence_summary": "Uses a two-dimensional measure of attachment style with anxiety and avoidance scales.",
+          "source_excerpt": null
+        },
+        {
+          "source": "li-chan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats anxiety and avoidance as two separate kinds of insecurity with different links to relationship quality.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "Taxometric studies (tests of whether people fall into types or vary by degree) found attachment differences are better described by degrees than by types, both in general and with specific people such as parents and peers.",
+      "scope": "Two samples in one paper from one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One paper; sample sizes not stated in the summary that was checked."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across two samples, differences fit a dimensional (degrees) model better than a categorical (types) model, in general and in specific relationships.",
+          "source_excerpt": "more consistent with a dimensional rather than a categorical model"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Attachment theory describes people higher in anxiety as using \"hyperactivating\" strategies: working hard to get closeness, support and love, watching closely for signs of a partner's love or distance, and feeling resentment and anger when support doesn't come.",
+      "scope": "A theory built mostly on self-report and lab studies with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph should say \"attachment theory describes…\", not \"you do this because…\"."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-shaver-2012",
+          "stance": "supports",
+          "source_locator": "Section on secondary attachment strategies",
+          "evidence_summary": "Describes hyperactivating strategies as energetic attempts to get closeness, support and love, with resentment and anger when these are not given.",
+          "source_excerpt": "energetic attempts to achieve proximity, support, and love"
+        },
+        {
+          "source": "kobak-bosmans-2019",
+          "stance": "supports",
+          "source_locator": "Section on attachment strategies",
+          "evidence_summary": "States that hyperactivating strategies increase watchfulness toward the people someone depends on.",
+          "source_excerpt": null
+        },
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes people higher in attachment anxiety as watchful for signs of both their partner's love and possible rejection.",
+          "source_excerpt": "vigilant to signs of both their partner's love and possible rejection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "One way researchers think the pattern keeps going: watchfulness can turn small signs of distance into felt threats, reassuring signals can be missed or played down, and ordinary ups and downs can feel like proof of the old fear. Warm, sensitive responses may break the cycle.",
+      "scope": "A theoretical model, not tested directly in people high in attachment anxiety.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The only experimental support comes from studies of rejection sensitivity, a related but different idea."
+      ],
+      "evidence": [
+        {
+          "source": "kobak-bosmans-2019",
+          "stance": "supports",
+          "source_locator": "Section on the insecure cycle",
+          "evidence_summary": "Describes biases that amplify subtle cues into threats to a partner's availability, while positive signals are ignored or played down; sensitive responses can disconfirm the negative expectation.",
+          "source_excerpt": "positive signals of a partner's availability are ignored or minimized"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Across studies, attachment anxiety is more tied to conflict, while avoidance is more tied to lower satisfaction, closeness and support.",
+      "scope": "Romantic relationships, from one meta-analysis (a study pooling many studies).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A tendency across studies, not a rule for any one couple.",
+        "Whether behaviour was self-reported or watched by researchers changed the results."
+      ],
+      "evidence": [
+        {
+          "source": "li-chan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance was more linked to lower satisfaction, connectedness and support; anxiety was more linked to conflict.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Attachment anxiety is not fixed: in a study following 628 people from age 13 to 72, it fell on average with age, especially in middle and older age, and being in a relationship went with lower anxiety.",
+      "scope": "Three long-running study groups, 628 people in total.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The relationship link is a correlation: it could run either way.",
+        "An average change, so it says nothing certain about one person."
+      ],
+      "evidence": [
+        {
+          "source": "chopik-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Attachment anxiety declined on average with age, particularly in middle and older age; being in a relationship went with lower anxiety.",
+          "source_excerpt": "attachment anxiety declined on average with age, particularly during middle age and older adulthood"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Childhood is not destiny: links between early care and adult attachment are weak and inconsistent, and early experiences do not determine adult outcomes.",
+      "scope": "Long-term studies, which are few and mostly from the US.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How much carries forward from infancy is still debated.",
+        "Zeph should never tell a person their parents or childhood made them this way."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-roisman-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links with early caregiving are weak and inconsistent; early experiences do not determine adult outcomes.",
+          "source_excerpt": "early experiences do not determine adult outcomes"
+        },
+        {
+          "source": "pinquart-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a meta-analysis (a study pooling many studies) of attachment to parents, no significant stability was found over gaps longer than 15 years.",
+          "source_excerpt": "no significant stability was found in intervals larger than 15 years"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Attachment anxiety overlaps with neuroticism (a general tendency to feel negative emotions like worry and sadness), but it was more closely linked to relationship quality than the Big Five (five broad personality traits) were.",
+      "scope": "Two samples of US students aged 17 to 24 (8,318 and 285 students), self-report only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The overlap was moderate (correlations of .42 and .52, where 0 is none and 1 is complete).",
+        "One paper; more women than men took part."
+      ],
+      "evidence": [
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2, results and discussion",
+          "evidence_summary": "Anxiety and neuroticism correlated .42 in Study 1 and .52 in Study 2; attachment dimensions were still more closely linked to relationship quality than Big Five measures were.",
+          "source_excerpt": "attachment-style dimensions still predict relationship quality better than measures of the Big Five"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Attachment anxiety is not a diagnosis. Insecurity seems to add in a general way to many kinds of problems and is unlikely to be enough on its own to cause a mental health condition.",
+      "scope": "A review by the theory's main authors.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review links anxious attachment with some personality conditions; that is background only, and Zeph should never name a condition to a person from this item."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-shaver-2012",
+          "stance": "supports",
+          "source_locator": "Section on attachment and psychopathology",
+          "evidence_summary": "Insecurities contribute non-specifically to many kinds of problems and are unlikely to be sufficient causes of mental disorders on their own.",
+          "source_excerpt": "attachment insecurities per se are unlikely to be sufficient causes of mental disorders"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "A partner's reassurance helps in the moment, but asking for it again and again does not make the worry go away for good: repeated reassurance seeking goes with low mood and somewhat with being rejected, and changing one's own expectations is a slower, separate process.",
+      "scope": "Pieced together from studies of couples and a meta-analysis (a study pooling many studies) of reassurance seeking.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"slower, separate process\" part is theory.",
+        "The reassurance-seeking links are mostly measured at one time point, so they are links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Section on partner buffering",
+          "evidence_summary": "Partner buffering helps people higher in attachment anxiety feel accepted in the moment but may not address underlying insecurities.",
+          "source_excerpt": "may not necessarily address underlying insecurities"
+        },
+        {
+          "source": "starr-davila-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Excessive reassurance seeking was linked to depression (a modest link, r = .32, where 0 is none and 1 is complete; 38 studies) and more weakly to rejection (r = .14; 16 studies).",
+          "source_excerpt": null
+        },
+        {
+          "source": "arriaga-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Partner responses that protect from immediate insecurity may not change the person's underlying expectations; change is a separate process.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+  }
+}

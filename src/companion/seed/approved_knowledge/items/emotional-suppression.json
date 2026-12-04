@@ -1,0 +1,739 @@
+{
+  "framework": {
+    "slug": "emotion-regulation-research",
+    "name": "Emotion regulation research",
+    "domain": "psychology",
+    "description": "Research on how people influence which emotions they have, when, how strongly, and how they show them, through strategies such as choosing situations, shifting attention, reinterpreting events or suppressing expression, each with different short- and long-term effects.",
+    "purpose": "Identify how a person tends to handle strong feelings, what each strategy gets them in the moment and what it costs over time, and explore whether a different strategy would fit the situation better.",
+    "limitations": "No strategy is good or bad in every situation; what helps depends on the context and the goal. Much evidence comes from lab tasks and questionnaires. Culture shapes which ways of handling feelings are expected. Zeph should not assume a person 'can't regulate' their emotions or that a strong feeling is a problem."
+  },
+  "item": {
+    "slug": "emotional-suppression",
+    "name": "Emotional suppression",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Consciously holding back the outward signs of a feeling (face, voice, gestures) while you are feeling it, so that someone watching could not tell: keeping a poker face. It acts after the feeling has already started, which sets it apart from reappraisal, where someone changes how they see the situation so the feeling itself changes.",
+    "explanation": "From the inside it can sound like \"I just push it down\" or \"I didn't let them see it\": the face stays still while the anger, hurt or even joy carries on underneath. People may do it to keep the peace, to look professional, to protect others, or because that is what their family or culture expects. In everyday talk \"pushing it down\" can also mean trying not to feel something or not to think about it, which researchers treat as different things. Zeph could explore what the person was feeling and who they were hiding it from, whether the feeling faded or stayed with them afterwards, whether holding it in left them feeling fake or far from people, and whether there is anyone they do show their feelings to.",
+    "mechanism": "Because suppression comes late, the feeling has already started and keeps going, so holding back its signs is thought to take ongoing effort. In the moment it does hide the feeling from others, but in lab studies the feeling inside did not drop, and keeping it hidden went with poorer memory for what was happening and some short-lived signs of body stress during the task. Over time, people who often hide their feelings tend to share less and feel less close to others; one explanation researchers found is that the gap between what they feel and what they show leaves them feeling inauthentic (not their real self), and that feeling seems to go with poorer relationships. These are links, not proven causes.",
+    "components": [],
+    "indicators": [
+      "says \"I just keep my feelings to myself\" or \"I made sure nobody could tell I was upset\"",
+      "kept a straight face through a row with a partner or boss, and says inside they were just as angry the whole time",
+      "hides good feelings too, like not letting anyone see how pleased they were about a promotion or a win",
+      "says they can barely remember a tense meeting or family dinner because they were busy \"holding it together\"",
+      "says they felt fake or \"not myself\" around people after hiding how they really felt",
+      "says friends or a partner call them hard to read or distant, and that there is no one they really open up to"
+    ],
+    "applicability": [
+      "When someone describes hiding a feeling that was still there: keeping a straight face, \"pushing it down\", not letting people see they were hurt, angry or excited.",
+      "When they say they stayed calm on the outside but were just as upset inside.",
+      "When they describe feeling fake, distant or alone with their feelings, or say no one really knows how they feel.",
+      "When holding things in seems to be their usual way, across work, family or relationships, rather than a one-off choice."
+    ],
+    "limitations": [
+      "A common belief is \"if I hide it, I'll stop feeling it\". In lab studies hiding the expression did not reduce the feeling, and in one study people who hid their feelings in an upsetting conversation felt worse. Zeph should not suggest that hiding a feeling makes it smaller.",
+      "A common belief is that venting (\"letting it all out\") gets anger out of your system, so the cure is to let rip. In one experiment, people who hit a punching bag while thinking about the person who angered them felt angrier and were more aggressive than people who did nothing. The alternative to hiding feelings is not exploding but other ways of handling them, such as sharing them or seeing the situation differently. Zeph should never present venting as the healthy fix.",
+      "A common belief is that holding back feelings is always unhealthy. The costs depend on culture and context: the evidence on culture is split, and one study found that being able both to hide and to show feelings when needed went with less distress later. Hiding a feeling in a job interview or at a funeral can be the right call. Zeph should not swing to saying it is fine either, and should never tell someone their culture makes it fine for them.",
+      "Often confused with cognitive reappraisal (changing how you see a situation so the feeling itself changes, a separate item), with thought suppression (trying not to think about something, where the thought tends to come back), with experiential avoidance (a wider habit of escaping unwanted feelings, thoughts, memories and body sensations), and with surface acting at work (putting on or hiding feelings to meet a job's rules, which also involves faking feelings). Someone who looks calm may simply not be upset, or may have reappraised; suppression means the feeling is there but hidden.",
+      "Never link hiding feelings to cancer, heart disease, early death or any illness, and never say bottled-up feelings build pressure and explode. Group averages (men report more suppression than women; people from some minority or East Asian backgrounds report more) must never be used to guess about one person. A match is a possibility to explore, not a fact about them."
+    ],
+    "aliases": [
+      "expressive suppression",
+      "suppressing emotions",
+      "bottling up feelings",
+      "pushing feelings down",
+      "keeping a poker face",
+      "holding it in"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "gross-levenson-1993",
+      "title": "Emotional suppression: Physiology, self-report, and expressive behavior",
+      "authors": [
+        "James J. Gross",
+        "Robert W. Levenson"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.64.6.970",
+      "url": "https://doi.org/10.1037/0022-3514.64.6.970",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gross-1998",
+      "title": "Antecedent- and response-focused emotion regulation: Divergent consequences for experience, expression, and physiology",
+      "authors": [
+        "James J. Gross"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.74.1.224",
+      "url": "https://doi.org/10.1037/0022-3514.74.1.224",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gross-john-2003",
+      "title": "Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being",
+      "authors": [
+        "James J. Gross",
+        "Oliver P. John"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.2.348",
+      "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "cutuli-2014",
+      "title": "Cognitive reappraisal and expressive suppression strategies role in the emotion regulation: An overview on their modulatory effects and neural correlates",
+      "authors": [
+        "Debora Cutuli"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.3389/fnsys.2014.00175",
+      "url": "https://doi.org/10.3389/fnsys.2014.00175",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Systems Neuroscience"
+      }
+    },
+    {
+      "key": "moore-2008",
+      "title": "Are expressive suppression and cognitive reappraisal associated with stress-related symptoms?",
+      "authors": [
+        "Sally A. Moore",
+        "Lori A. Zoellner",
+        "Niklas Mollenholt"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2008.05.001",
+      "url": "https://doi.org/10.1016/j.brat.2008.05.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "kalokerinos-2015",
+      "title": "Reappraisal but not suppression downregulates the experience of positive and negative emotion",
+      "authors": [
+        "Elise K. Kalokerinos",
+        "Katharine H. Greenaway",
+        "Thomas F. Denson"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/emo0000025",
+      "url": "https://doi.org/10.1037/emo0000025",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "richards-gross-2000",
+      "title": "Emotion regulation and memory: The cognitive costs of keeping one's cool",
+      "authors": [
+        "Jane M. Richards",
+        "James J. Gross"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.79.3.410",
+      "url": "https://doi.org/10.1037/0022-3514.79.3.410",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "bonanno-2004",
+      "title": "The importance of being flexible: The ability to both enhance and suppress emotional expression predicts long-term adjustment",
+      "authors": [
+        "George A. Bonanno",
+        "Anthony Papa",
+        "Kathleen Lalande",
+        "Maren Westphal",
+        "Karin Coifman"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.0956-7976.2004.00705.x",
+      "url": "https://doi.org/10.1111/j.0956-7976.2004.00705.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "srivastava-2009",
+      "title": "The social costs of emotional suppression: A prospective study of the transition to college",
+      "authors": [
+        "Sanjay Srivastava",
+        "Maya Tamir",
+        "Kelly M. McGonigal",
+        "Oliver P. John",
+        "James J. Gross"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0014755",
+      "url": "https://doi.org/10.1037/a0014755",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "chervonsky-hunt-2017",
+      "title": "Suppression and expression of emotion in social and interpersonal outcomes: A meta-analysis",
+      "authors": [
+        "Elizabeth Chervonsky",
+        "Caroline Hunt"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1037/emo0000270",
+      "url": "https://doi.org/10.1037/emo0000270",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "english-john-2013",
+      "title": "Understanding the social effects of emotion regulation: The mediating role of authenticity for individual differences in suppression",
+      "authors": [
+        "Tammy English",
+        "Oliver P. John"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0029847",
+      "url": "https://doi.org/10.1037/a0029847",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "hu-2014",
+      "title": "Relation between emotion regulation and mental health: A meta-analysis review",
+      "authors": [
+        "Tianqiang Hu",
+        "Dajun Zhang",
+        "Jinliang Wang",
+        "Ritesh Mistry",
+        "Guangming Ran",
+        "Xinqiang Wang"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.2466/03.20.PR0.114k22w4",
+      "url": "https://doi.org/10.2466/03.20.PR0.114k22w4",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Reports"
+      }
+    },
+    {
+      "key": "aldao-2010",
+      "title": "Emotion-regulation strategies across psychopathology: A meta-analytic review",
+      "authors": [
+        "Amelia Aldao",
+        "Susan Nolen-Hoeksema",
+        "Susanne Schweizer"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2009.11.004",
+      "url": "https://doi.org/10.1016/j.cpr.2009.11.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "soto-2011",
+      "title": "Is expressive suppression always associated with poorer psychological functioning? A cross-cultural comparison between European Americans and Hong Kong Chinese",
+      "authors": [
+        "José A. Soto",
+        "Christopher R. Perez",
+        "Young-Hoon Kim",
+        "Elizabeth A. Lee",
+        "Mark R. Minnick"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0023340",
+      "url": "https://doi.org/10.1037/a0023340",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "butler-2007",
+      "title": "Emotion regulation and culture: Are the social consequences of emotion suppression culture-specific?",
+      "authors": [
+        "Emily A. Butler",
+        "Tiane L. Lee",
+        "James J. Gross"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/1528-3542.7.1.30",
+      "url": "https://doi.org/10.1037/1528-3542.7.1.30",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "ford-mauss-2015",
+      "title": "Culture and emotion regulation",
+      "authors": [
+        "Brett Q. Ford",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1016/j.copsyc.2014.12.004",
+      "url": "https://doi.org/10.1016/j.copsyc.2014.12.004",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Opinion in Psychology"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In emotion research, suppression (also called expressive suppression) means consciously holding back the outward signs of a feeling, such as face, voice and gestures, while you are feeling it, like keeping a poker face.",
+      "scope": "How emotion researchers define the term; the field's standard definition.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Poker face\" is a plain-English gloss; the research wording is behaving so that a person watching would not know you were feeling anything."
+      ],
+      "evidence": [
+        {
+          "source": "gross-levenson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines suppression as consciously holding back emotional expression while feeling the emotion.",
+          "source_excerpt": "the conscious inhibition of emotional expressive behavior while emotionally aroused"
+        },
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Study 1, suppression scale items",
+          "evidence_summary": "Measures habitual suppression with items about keeping emotions to oneself.",
+          "source_excerpt": "I keep my emotions to myself"
+        },
+        {
+          "source": "cutuli-2014",
+          "stance": "supports",
+          "source_locator": "Expressive suppression section",
+          "evidence_summary": "An independent review gives the same definition.",
+          "source_excerpt": "defined as the attempt to hide, inhibit or reduce ongoing emotion-expressive behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Suppression is a \"response-focused\" strategy: it acts after the feeling has already started. Reappraisal acts earlier, by changing how you see the situation.",
+      "scope": "Gross's process model (a model of the stages an emotion goes through), a widely used framework in this research.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The early-versus-late split comes from a model of how emotions unfold, not from a direct measurement."
+      ],
+      "evidence": [
+        {
+          "source": "gross-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Classes reappraisal as antecedent-focused (early) and suppression as response-focused (late).",
+          "source_excerpt": "a form of response-focused emotion regulation"
+        },
+        {
+          "source": "cutuli-2014",
+          "stance": "supports",
+          "source_locator": "Expressive suppression section",
+          "evidence_summary": "Describes suppression as stepping in once the emotion is under way.",
+          "source_excerpt": "a response-focused strategy that intervenes once an emotion is already under way"
+        },
+        {
+          "source": "moore-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Contrasts response-focused suppression with antecedent-focused reappraisal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In lab studies, people told to hide their feelings while watching an upsetting or disgusting film showed less emotion on the outside, but did not feel less inside.",
+      "scope": "Lab studies with films and instructions to hide feelings, mostly with students; one independent team found the same for good and bad feelings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Short lab tasks where people were told to hide their feelings; everyday hiding may differ."
+      ],
+      "evidence": [
+        {
+          "source": "gross-levenson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression cut visible expression but not felt emotion during a disgust film.",
+          "source_excerpt": "Suppression had no impact on the subjective experience of emotion"
+        },
+        {
+          "source": "gross-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both reappraisal and suppression reduced visible expression; only reappraisal reduced felt disgust.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kalokerinos-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two experiments by an independent team found suppression did not reduce felt positive or negative emotion.",
+          "source_excerpt": "Suppression did not reduce the experience of either positive or negative emotion relative to the control condition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Because suppression comes late, the feeling has already started and keeps going, so holding back its signs is thought to take ongoing effort.",
+      "scope": "An inference from Gross's process model (a model of the stages an emotion goes through) and from lab studies of memory costs.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The effort is inferred from memory costs and the model, not measured directly."
+      ],
+      "evidence": [
+        {
+          "source": "cutuli-2014",
+          "stance": "supports",
+          "source_locator": "Expressive suppression section",
+          "evidence_summary": "Suppression steps in after the emotion and its responses are already under way.",
+          "source_excerpt": "intervenes once an emotion is already under way and after the behavioral responses have already been fully generated"
+        },
+        {
+          "source": "richards-gross-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Predicted from the process model that suppression, but not reappraisal, would cost memory.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bonanno-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Memory costs for both suppressing and enhancing expression suggest both use mental resources.",
+          "source_excerpt": "suggesting that both processes require cognitive resources"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Hiding your feelings while watching films or slides led to poorer memory for what was shown, and people who often hide their feelings also reported, and showed, poorer memory. Reappraisal did not have this cost.",
+      "scope": "Lab memory tasks, mostly with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Turning expression up also cost memory in one study, so the cost is not unique to hiding feelings.",
+        "Shows it can be harder to take in what is happening at the time, not lasting memory problems."
+      ],
+      "evidence": [
+        {
+          "source": "richards-gross-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across three studies, suppression led to poorer memory for film and slide details; habitual suppression went with poorer memory, and reappraisal did not.",
+          "source_excerpt": "Only suppression led to poorer slide memory"
+        },
+        {
+          "source": "bonanno-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent team found memory costs for suppressing and for enhancing expression.",
+          "source_excerpt": "Memory deficits were also observed for both the enhancement and the suppression tasks"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "mechanism",
+      "statement": "Feeling inauthentic (a gap between what you feel inside and what you show) seems to explain why people who often hide their feelings have poorer relationships and less support, more than simply showing less positive emotion does.",
+      "scope": "Questionnaire studies from one lab; English and John report it across three studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Based on a statistical test in correlational data, so it is one explanation researchers found, not a proven cause."
+      ],
+      "evidence": [
+        {
+          "source": "english-john-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across three studies, only inauthenticity explained the link between habitual suppression and poorer social functioning.",
+          "source_excerpt": "only inauthenticity mediated the link between habitual use of suppression and poor social functioning"
+        },
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Results, inauthenticity",
+          "evidence_summary": "People who often suppress report feeling inauthentic; their greater negative feelings fell away once this was accounted for.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "People who often hide their feelings (by questionnaire) share fewer of their good and bad feelings, feel less close to others, get less social support and are less satisfied with their social lives. A meta-analysis (a study pooling results from 43 papers) agrees.",
+      "scope": "Mostly questionnaire studies; one study followed students through the move to college using weekly, self and peer reports.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Shows a link, not that hiding feelings causes these outcomes. Even the study that measured suppression first was observational (it watched what happened without changing anything, so it cannot show cause)."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Abstract and Study 3",
+          "evidence_summary": "Habitual suppression goes with less sharing of emotions and worse social functioning.",
+          "source_excerpt": "using suppression is associated with worse interpersonal functioning"
+        },
+        {
+          "source": "srivastava-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression predicted lower social support, less closeness and lower social satisfaction across the transition to college.",
+          "source_excerpt": "predicted lower social support, less closeness to others, and lower social satisfaction"
+        },
+        {
+          "source": "chervonsky-hunt-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 43 papers links greater suppression with poorer social wellbeing, including lower support and poorer romantic relationships.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "People who often hide their feelings tend to score higher on questionnaires about low mood and anxiety, and report lower life satisfaction. Meta-analyses (studies pooling many studies) find these links, but they are small on average.",
+      "scope": "Questionnaire studies of people in treatment and people in the general population, including one community sample of women exposed to trauma.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Correlational: never say hiding feelings causes depression or anxiety.",
+        "Results differed between people in treatment and people in the general population."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Study 5",
+          "evidence_summary": "Habitual suppression went with lower well-being.",
+          "source_excerpt": "using suppression is related negatively"
+        },
+        {
+          "source": "hu-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 48 studies, suppression had small links with poorer mental health.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression was linked with mental-health problems across 114 studies; the kind of sample changed the strength of the links.",
+          "source_excerpt": null
+        },
+        {
+          "source": "moore-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression went with more signs of distress after trauma, anxiety and low mood in a trauma-exposed community sample of women.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Most of this evidence comes from lab instructions or questionnaires with US college students. Questionnaire studies show links, not causes, and results differ between people in treatment and people in the general population.",
+      "scope": "The suppression research as a whole.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Some studies did follow people over time, but they are still observational (they watched what happened without changing anything, so they cannot show cause)."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Study 1, Table 2; Discussion",
+          "evidence_summary": "Four college samples with mean ages of 18 to 20; the authors note how alike the samples were.",
+          "source_excerpt": "relatively homogeneous samples of college-aged research participants"
+        },
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether a sample came from people in treatment or the general population changed the results.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hu-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A correlational meta-analysis of questionnaire studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "The evidence on culture is split. Some studies found the link between hiding feelings and poorer well-being or social costs was weaker or absent among people with East Asian or more interdependent (group-centred) values; others found the costs held across cultures.",
+      "scope": "A few small cross-cultural studies; culture was measured in different ways (country, ethnicity or values).",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Never tell someone their culture makes hiding feelings fine for them."
+      ],
+      "evidence": [
+        {
+          "source": "soto-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression went with poorer psychological functioning for European American but not Hong Kong Chinese students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "butler-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The harmful social effects of suppression were reduced in people with more Asian values.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ford-mauss-2015",
+          "stance": "supports",
+          "source_locator": "Suppression section",
+          "evidence_summary": "Reviews evidence that costs are weaker in interdependent cultures, while noting some studies found equal harm.",
+          "source_excerpt": "some studies found that suppression is equally harmful for individuals from both interdependent and independent cultures"
+        },
+        {
+          "source": "english-john-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Supports the other side: the inauthenticity link held for people raised in both Western and East Asian cultures.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Hiding feelings is not always harmful. One study suggests that New York City college students who, after 9/11, were better able both to hide and to show emotion on request had less distress two years later. Fitting the strategy to the moment may be what helps.",
+      "scope": "One study that followed one group over time, using a lab task.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; the wider idea of flexibility goes beyond what this data shows."
+      ],
+      "evidence": [
+        {
+          "source": "bonanno-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Students better able to both enhance and suppress expression had less distress by the end of the second year.",
+          "source_excerpt": "subjects who were better able to enhance and suppress the expression of emotion evidenced less distress by the end of the second year"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "How well a strategy works depended on how often and for what purpose it was used.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+  }
+}

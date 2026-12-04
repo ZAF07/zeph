@@ -1,0 +1,380 @@
+# Fact-Check: Avoidant attachment
+
+## Verdict Summary
+
+- Solid: 0 Supported: 17 Contested: 1 Thin: 3 Myth: 5
+- Tier distribution: T1=43 T2=6 T3=1 T4=1 T5=0 T6=0 UNKNOWN=0 (7 source lines sit on UNKNOWN domains and are written at the tier of what they hold; see Notes)
+- Overall: Enough cleared material for an honest item, with hedges. What attachment avoidance is (discomfort with closeness and with depending on others, measured as a score), that it is separate from attachment anxiety, and that adult attachment is a matter of degree rather than a type are all supported by peer-reviewed sources, but the definition sources all come from one research network (Shaver and colleagues), so no claim is rated Solid. The couple and lab findings are single studies, mostly with student or dating-couple samples. Whether avoidant calm is real or hides distress is contested and must be shown as two sides. The strongest material for Zeph is the limitations: attachment is only moderately stable, differs across relationships, is a score not a type, self-report and interview measures barely agree, and the pop "avoidant type" talk goes past the research.
+
+## Claim Ledger
+
+### FC-001 — Attachment avoidance is discomfort with emotional closeness and with depending on others, and a preference for distance and self-reliance in close relationships; researchers measure it as a score that runs from low to high.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: every definition source comes from one research network (Shaver, Brennan, Fraley, Mikulincer); no independent definition source was opened
+- Sources:
+  - T2 | https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html | Brennan, Clark & Shaver (1998, Guilford chapter) abstract as reproduced on Fraley's lab page: 482 items on 60 constructs factor-analysed into "two essentially independent factors" named Avoidance and Anxiety; two brief scales built from them (18 items each)
+  - T1 | https://labs.psychology.illinois.edu/~rcfraley/measures/ecrritems.htm | ECR-R avoidance items 19–36 (from Fraley, Waller & Brennan 2000), e.g. "I prefer not to show a partner how I feel deep down", "I find it difficult to allow myself to depend on romantic partners", "I get uncomfortable when a romantic partner wants to be very close"
+  - T1 | https://doi.org/10.1016/s0065-2601(03)01002-5 | Mikulincer & Shaver 2003 (authors' final draft, pp. 36–37): avoidant people pursue "distance, control, and self-reliance" and avoid interactions demanding "intimacy, interdependence, and self-disclosure"
+- Corroboration: same-origin
+- Ruling: use
+- Notes: labs.psychology.illinois.edu is UNKNOWN in the map: a researcher's own lab site that here hosts published material, so each page is written at the tier of what it holds (the Guilford chapter abstract, T2; the item list of a JPSP measure, T1). The draft chapter was read on adultattachment.faculty.ucdavis.edu (UNKNOWN, a lab site hosting authors' copies); the cited version is the published 10.1016 chapter. Fraley et al. 2000 (https://doi.org/10.1037/0022-3514.78.2.350) is the published source of the ECR-R; only its metadata was readable.
+
+### FC-002 — Avoidance is a separate dimension from attachment anxiety (worry about rejection and abandonment). The two are only modestly related, so a person can be high on one, on both, or on neither.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: "essentially independent" in the original factor analysis, but a modest positive correlation in later data; both sources from the Shaver network
+- Sources:
+  - T2 | https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html | "two essentially independent factors"; clustering people on the two factors gave four groups matching Bartholomew's four types
+  - T1 | https://doi.org/10.1016/j.jrp.2004.11.003 | Noftle & Shaver 2006 (full text): Study 1, 8,318 students at a large West Coast (US) university, anxiety and avoidance scales "modestly correlated (r = .22)"
+- Corroboration: same-origin
+- Ruling: use
+- Notes: the research's "nearly independent" is replaced by "only modestly related". Full text of Noftle & Shaver read from the UC Davis lab copy.
+
+### FC-003 — Studies testing whether adult attachment comes in types or in degrees found it fits degrees better, both for attachment in general and within specific relationships such as with parents and friends.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one taxometric paper (two samples, sizes not given in the abstract); earlier taxometric work cited by the researcher was not opened
+- Sources:
+  - T1 | https://doi.org/10.1037/pspp0000027 | Fraley, Hudson, Heffernan & Segal 2015 abstract: across two samples, individual differences "appear more consistent with a dimensional rather than a categorical model", for general and relationship-specific attachment
+  - T2 | https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html | two continuous factors underlie the many self-report attachment scales
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: say "studies suggest attachment is a matter of degree", not "proven". Fraley (2019, Annual Review, https://doi.org/10.1146/annurev-psych-010418-102813) abstract does not address types vs dimensions, so it is not cited here.
+
+### FC-004 — The leading theory (Mikulincer and Shaver) says avoidance works through "deactivating" strategies: playing down the need for others, keeping emotional and physical distance, avoiding dependence and opening up, and pushing away thoughts of rejection or loss. The theory says these may form when turning to others for comfort repeatedly did not work.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a theory chapter by the model's authors; the "how it forms" part is theory, not directly tested here
+- Sources:
+  - T1 | https://doi.org/10.1016/s0065-2601(03)01002-5 | draft pp. 12–13: deactivation is a "flight" reaction to an unavailable attachment figure, Bowlby's "compulsive self-reliance"; pp. 36–37: "denial of attachment needs", "excessive self-reliance", maximising "cognitive, emotional, and physical distance", avoiding "intimacy, interdependence, and self-disclosure", suppressing thoughts of "rejection, separation, abandonment, and loss"; repeated unavailability "lead[s] to the consolidation of deactivating strategies"
+  - T1 | https://doi.org/10.1037/0022-3514.73.5.1080 | Fraley & Shaver 1997 abstract: dismissing-avoidant adults can actively suppress activation of their attachment system
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: always "the theory says…"; never "avoidant people had cold parents". Mikulincer, Shaver & Pereg 2003 (https://doi.org/10.1023/A:1024515519160) covers the same model but its abstract was not readable; same authors anyway.
+
+### FC-005 — In two experiments, more dismissing-avoidant adults who were asked to push away thoughts of a partner leaving found those thoughts came to mind less readily and showed lower physiological arousal; the authors read this as turning attachment distress down, not just hiding it.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: small lab experiments (sample sizes not given in the abstract) in one lab; the authors' reading is disputed (FC-007)
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.73.5.1080 | abstract (via the Illinois research portal record): Experiment 1, suppression "resulted in a decrease in the accessibility of abandonment-related thoughts"; Experiment 2, decreases in physiological arousal; not "simply concealing latent distress"
+  - T1 | https://doi.org/10.1037/0022-3514.87.6.940 | Mikulincer et al. 2004 describe the 1997 study: avoidance linked to a weaker rebound of breakup thoughts and lower skin conductance
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: abstract read on experts.illinois.edu (UNKNOWN, a university research portal: CONTAINER for the JPSP record). Pair with FC-006 and FC-007.
+
+### FC-006 — When more avoidant people tried to push away breakup thoughts while their minds were busy with a demanding task, the thoughts came back and negative views of themselves became more active; with an easy task they did not. This suggests the defence takes effort and can break down under load.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: two lab studies with Israeli undergraduates (120 and 200); lab "load" is a Stroop task, far from real life
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.87.6.940 | Mikulincer, Dolev & Shaver 2004: under low load avoidant people "did not show any rebound"; under high load they "failed to suppress thoughts of separation" and showed more negative self-representations; authors speak of "hidden vulnerabilities". Full text: Study 1, 120 Israeli undergraduates; Study 2, 200 Israeli undergraduates
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: say "under heavy strain the calm can slip", not "avoidant people secretly feel everything".
+
+### FC-007 — Whether an avoidant person's calm is real or covers hidden distress is still debated: some experiments suggest they can truly turn distress down, others that this takes effort and fails under strain.
+
+- Kind: limitation
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: both sides are small lab experiments from one research network
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.87.6.940 | calls the effectiveness of avoidant defences "one of the most controversial issues in the attachment literature"; finds it breaks down under load
+  - T1 | https://doi.org/10.1037/0022-3514.73.5.1080 | finds real down-regulation under normal conditions
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: the item must give both sides: "the calm may be real in easy moments but can take effort".
+
+### FC-008 — In two studies, people high in dismissing avoidance felt better (more positive mood and higher self-esteem) after learning that others accepted them or that they would do well socially, suggesting they still share the basic human need to belong.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: two studies from one lab; sample sizes and populations not given in the abstract; short-term mood after feedback
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167205285451 | Carvallo & Gabriel 2006 abstract: Study 1 acceptance feedback raised positive affect and state self-esteem in high-dismissive people; Study 2 same after learning of future interpersonal success; dismissive people are "not a counterexample" to a universal need to belong
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: do not state the country or sample size.
+
+### FC-009 — A meta-analysis (73 studies, 118 samples, 21,602 people) found both attachment avoidance and attachment anxiety linked to poorer romantic relationship quality.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: mostly correlational, mostly self-report; the abstract was seen only through search summaries
+- Sources:
+  - T1 | https://doi.org/10.1002/ejsp.1842 | Li & Chan 2012: 73 studies, 118 samples, 21,602 individuals; anxiety and avoidance both detrimental to cognitive, emotional and behavioural aspects of relationship quality; self-report vs observation measures moderated the behavioural links
+  - T1 | https://doi.org/10.1016/j.jrp.2004.11.003 | Noftle & Shaver 2006: attachment dimensions predicted relationship quality better than Big Five measures in two student samples
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: "linked to", never "causes". The research's split (avoidance more with lower satisfaction, connectedness and support; anxiety more with conflict) could not be checked and is FC-010.
+
+### FC-010 — Avoidance is more strongly linked than anxiety to lower satisfaction, connectedness and support, and anxiety more strongly to conflict.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: not verified; publisher page blocked and no readable abstract gave this split
+- Sources:
+  - T1 | https://doi.org/10.1002/ejsp.1842 | cited by the researcher for this split; I could not read the passage
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: a citing paper (seen in search only) says avoidance's negative effect was larger than anxiety's; unverified. Re-open if the full text becomes readable.
+
+### FC-011 — In a lab study of 83 dating couples, where the woman was waiting for something most people find stressful, partners with more avoidant styles behaved differently from more secure ones in physical contact, supportive comments, and seeking and giving support.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one study of 83 couples; observed 5-minute waiting room; results by sex not in the abstract
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.62.3.434 | Simpson, Rholes & Nelligan 1992 abstract (University of Minnesota research portal): 83 dating couples covertly videotaped 5 minutes; the woman awaited an anxiety-provoking activity; "persons with more secure attachment styles behaved differently than persons with more avoidant styles" in physical contact, supportive remarks and support seeking and giving
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: abstract read on experts.umn.edu (UNKNOWN, a university research portal: CONTAINER holding the JPSP record). Do not state which sex did what.
+
+### FC-012 — In 180 couples' discussions where one partner wanted the other to change, more avoidant people reacted with more anger and withdrawal; this eased when the partner softened the request by respecting their independence and showing they were valued.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one study of heterosexual couples (country not stated in the abstract); the review support is from the same lab
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031798 | Overall, Simpson & Struthers 2013 abstract: 180 heterosexual couples videotaped; avoidant targets showed more anger and withdrawal; when partners softened influence (sensitivity to autonomy, conveying the target was valued) anger and withdrawal decreased
+  - T1 | https://doi.org/10.1177/0963721413510933 | Simpson & Overall 2014 review: partners can "buffer" the insecure reactions of anxious and avoidant people
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: do not say "New Zealand". The 2014 review summarises this lab's studies, so it is same-origin.
+
+### FC-013 — Researchers propose that avoidance may lessen in relationships that give good experiences of depending on someone and build trust in others, but this is mainly a theory still being tested.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a theory-building model; no longitudinal evidence that avoidance falls was opened
+- Sources:
+  - T1 | https://doi.org/10.1177/1088868317705257 | Arriaga et al. 2018 (Attachment Security Enhancement Model) abstract: avoidance should decline most in situations involving "positive dependence" that foster more secure models of close others; attachment is "an emergent property of close relationships"
+  - T1 | https://doi.org/10.1177/0963721413510933 | partner buffering model
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: say "researchers think…", never "a good partner will fix avoidance". Simpson and Overall co-author both.
+
+### FC-014 — Attachment is only moderately stable over the years and is not fixed in early childhood: early care does have a lasting pull, but later relationships, such as close friendships, also shape adult attachment.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the stability data are mostly about security with parents from infancy, not adult romantic avoidance
+- Sources:
+  - T1 | https://doi.org/10.1080/14616734.2013.746257 | Pinquart, Feußner & Ahnert 2013: 127 papers, 21,072 attachments, intervals of half a month to 29 years; overall r = .39 (medium); no significant stability for intervals over 15 years; lower stability in at-risk samples
+  - T1 | https://doi.org/10.1207/S15327957PSPR0602_03 | Fraley 2002 (abstract via search): attachment security moderately stable across the first 19 years; best fit a "prototype" model, i.e. a lasting early influence
+  - T1 | https://doi.org/10.1037/a0031435 | Fraley et al. 2013, age-18 follow-up of the NICHD SECCYD cohort: adult attachment traced to caregiving environment and to the quality of best friendships; temperament and most genes essentially uncorrelated
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: 10.1207 (Lawrence Erlbaum, now SAGE) is CONTAINER in the map; the item is a peer-reviewed PSPR article, written T1. Never say "childhood doesn't matter": Fraley 2002 supports a lasting early influence.
+
+### FC-015 — People can be more avoidant in one relationship than another (for example with a partner versus a parent or friend), and relationship-specific scores predicted how that relationship goes better than general scores did.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one measurement paper; mostly online and student samples
+- Sources:
+  - T1 | https://doi.org/10.1037/a0022898 | Fraley et al. 2011 (ECR-RS): Study 1, over 21,000 people online; Study 2, N = 388: relationship-specific measures generally predicted outcomes better; broader measures predicted personality better
+  - T1 | https://doi.org/10.1037/pspp0000027 | taxometric work done for general and relationship-specific attachment (e.g. parents, peers)
+- Corroboration: same-origin
+- Ruling: use
+- Notes: Fraley's lab on both.
+
+### FC-016 — Different measures of adult attachment do not agree well: self-reported attachment style relates only trivially to security rated from the Adult Attachment Interview. And "avoidant attachment" in infants (a child who does not seek the parent after a separation) is measured differently from adult self-reported avoidance.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the meta-analysis pools only ten studies
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.92.4.678 | Roisman et al. 2007: meta-analysis, combined N = 961, mean r = .09, "trivial to small"; replicated in N = 160; in 50 engaged couples the two predicted somewhat distinct aspects of relationships
+  - T2 | https://dictionary.apa.org/avoidant-attachment | infant avoidant attachment in the Strange Situation: the infant "does not appear distressed by the separation and avoids the returning parent"
+- Corroboration: independent
+- Ruling: use
+- Notes: keep the infant and adult meanings apart in the item.
+
+### FC-017 — Avoidance overlaps only modestly with personality: in two US student samples it went with lower agreeableness and lower extraversion (including warmth and sociability), yet attachment scores predicted relationship quality better than Big Five traits did.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: two student samples from one US university
+- Sources:
+  - T1 | https://doi.org/10.1016/j.jrp.2004.11.003 | Noftle & Shaver 2006 (full text): Study 1, 8,318 students (BFI), avoidance most strongly correlated with agreeableness (r = −.22); Study 2, 285 students (NEO-PI-R), avoidance negatively correlated with warmth, gregariousness, assertiveness and positive-emotion facets; abstract: attachment dimensions "still predict relationship quality better" than the Big Five
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: supports the look-alike: being introverted is not the same as being avoidant.
+
+### FC-018 — Most of this evidence comes from questionnaires, from students and couples, mainly in Western countries, so it mostly shows links, not causes, and may not hold the same way everywhere. Across 62 cultural regions one attachment measure did not work the same way in all cultures, and sex differences in avoidance were small and varied by sample.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: "mainly Western" is my reading of the samples seen in this ledger, not a counted review
+- Sources:
+  - T1 | https://doi.org/10.1177/0022022104266105 | Schmitt et al. 2004 (abstract via search): 17,804 people in 62 regions, Relationship Questionnaire; its two dimensions did not underlie the four categories the same way across all cultures; secure normative in 79% of cultures
+  - T1 | https://doi.org/10.1177/0146167210392789 | Del Giudice 2011: 113 samples, N = 66,132; males higher in avoidance with "substantial between-study heterogeneity"; overall (anxiety and avoidance combined) sex difference D = .28 community, .12 college, .07 reversed in web samples; avoidance difference grows across the life course
+  - T1 | https://doi.org/10.1002/ejsp.1842 | self-report vs observation moderated links with behaviour
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: never generalise about men vs women or about a culture from these.
+
+### FC-019 — Avoidant attachment is not avoidant personality disorder. That is a clinical diagnosis marked by strong sensitivity to rejection and criticism, low self-esteem, and pulling away from people despite wanting closeness, causing real distress or impairment; attachment avoidance is an everyday score measured in ordinary people.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: no study comparing the two directly was found
+- Sources:
+  - T2 | https://dictionary.apa.org/avoidant-personality-disorder | "hypersensitivity to rejection and criticism", wish for uncritical acceptance, social withdrawal despite wanting affection, low self-esteem; significant distress or impairment
+  - T1 | https://doi.org/10.1016/j.jrp.2004.11.003 | avoidance measured across 8,318 ordinary students, as a continuous score
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the research's idea that AvPD maps onto "fearful" attachment is unsourced; see Do-Not-Assert.
+
+### FC-020 — An older four-group model splits people high in avoidance into "dismissing" (seeing themselves well, others poorly) and "fearful" (wanting closeness but fearing hurt); in the two-dimension view, fearful is high avoidance plus high anxiety.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the self/other definitions of each group come from the paper body, which was not opened; only the abstract was read
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.61.2.226 | Bartholomew & Horowitz 1991 abstract: four prototypic patterns defined by combinations of self-image and image of others; validated by self and friend reports
+  - T2 | https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html | four clusters on the avoidance and anxiety factors "corresponded conceptually to Bartholomew's four types"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: use only to explain words people meet ("dismissive", "fearful avoidant"), not as types people are.
+
+### FC-021 — Myth: "Avoidant people don't have feelings or don't need love." Correction: they still feel better when accepted, and suppressed distress can come back under strain.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: supported
+- Weakest link: the correction rests on small lab studies
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167205285451 | dismissive avoidant people respond to acceptance; need to belong holds
+  - T1 | https://doi.org/10.1037/0022-3514.87.6.940 | under high load suppressed breakup thoughts return
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: belief: from avoidant people's own reports of calm and from pop dating content. State only the correction, gently.
+
+### FC-022 — Myth: "You are (or your partner is) 'an avoidant'." Correction: adult attachment is a matter of degree and can differ between relationships; the three-type labels came from early research and from self-help books built on it.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: supported
+- Weakest link: origin of the popular labels is inferred from the books' framing; Attached was not read
+- Sources:
+  - T1 | https://doi.org/10.1037/pspp0000027 | dimensional, not categorical
+  - T1 | https://doi.org/10.1037/a0022898 | attachment differs across relationships
+  - T1 | https://doi.org/10.1037/0022-3514.52.3.511 | Hazan & Shaver 1987, origin of the three-category approach (metadata only; described in Noftle & Shaver 2006 as a "simple three-category self-report measure")
+  - T4 | https://www.penguinrandomhouse.com/books/303069/attached-by-amir-levine-md-and-rachel-sf-heller-ma/9781101475164 | Attached (2010), a trade book organised around styles; publisher page only
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: Attached is an interested party (trade book); do not attribute specific advice to it.
+
+### FC-023 — Myth: "Your attachment style is set in early childhood and can't change." Correction: it is only moderately stable over time, and later relationships matter, though early care does leave a lasting pull.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: supported
+- Weakest link: stability data mostly from parent attachment, not adult romantic avoidance
+- Sources:
+  - T1 | https://doi.org/10.1080/14616734.2013.746257 | r = .39; no significant stability over 15+ years
+  - T1 | https://doi.org/10.1037/a0031435 | best-friendship quality also predicts adult attachment
+  - T1 | https://doi.org/10.1207/S15327957PSPR0602_03 | moderate stability; prototype model
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: belief: popular readings of attachment theory. Do not swing to "childhood doesn't matter".
+
+### FC-024 — Myth: "Avoidant attachment is a bad or broken style." Correction: theory treats it as a way of coping that makes sense when comfort was not reliably there; it has costs in close relationships, but it is not a disorder or a verdict on a person.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: supported
+- Weakest link: the "not good or bad" framing is from a theory chapter and an academic's journalism, not a study
+- Sources:
+  - T1 | https://doi.org/10.1016/s0065-2601(03)01002-5 | deactivation as a "flight" reaction to unavailable attachment figures, a strategy with "psychological and interpersonal costs"
+  - T3 | https://theconversation.com/attachment-theory-what-people-get-wrong-about-pop-psychologys-latest-trend-for-explaining-relationships-195034 | Vrticka (University of Essex), The Conversation, 30 Nov 2022: "There aren't good and bad attachment types"; insecure strategies are adaptive responses to unavailable or inconsistent care
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: theconversation.com is UNKNOWN in the map; classified T3 (academics writing science journalism, edited). Belief: social media framing.
+
+### FC-025 — A specific gene (HTR2A) helps make people avoidant.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cohort, one gene-by-environment interaction
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031435 | HTR2A modestly predicted anxiety; an HTR2A-by-change-in-maternal-sensitivity interaction predicted avoidance; most genes "essentially uncorrelated"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: single unreplicated gene finding.
+
+### FC-026 — Avoidant attachment is just healthy independence or liking time alone.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: theoretical
+- Weakest link: no source compares the two; FC-001 only says what avoidance is
+- Sources:
+  - T1 | https://labs.psychology.illinois.edu/~rcfraley/measures/ecrritems.htm | avoidance items are about discomfort with closeness and depending on a partner, not about enjoying solitude
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: the researcher flagged the "healthy independence" look-alike as their own inference. The item may describe avoidance by FC-001 and contrast it with introversion (FC-017), but must not claim a researched difference from "healthy independence".
+
+## Do-Not-Assert List
+
+- FC-010: do not say avoidance is more linked to low satisfaction and support and anxiety more to conflict; unverified.
+- FC-025: never tie avoidance to a gene.
+- FC-026: do not present a researched line between avoidance and "healthy independence".
+- Never say avoidant people "secretly feel everything" or "feel nothing"; give both sides (FC-007).
+- Never call anyone "an avoidant" or "an avoidant type" (FC-022).
+- Never say attachment is fixed by childhood, nor that childhood doesn't matter (FC-014, FC-023).
+- Never say a partner's love or a good relationship will "fix" avoidance (FC-013 is theory).
+- Do not say avoidant personality disorder is the same as, or maps onto, fearful attachment; unsourced.
+- Do not say which sex sought or gave less support in Simpson et al. 1992; not in the abstract.
+- Do not attribute the "anxious–avoidant trap" or other specific advice to *Attached*; not read.
+- Do not say the Overall et al. 2013 couples were from New Zealand.
+- Do not state sample sizes for Fraley & Shaver 1997, Carvallo & Gabriel 2006 or Fraley et al. 2015; not in the abstracts read.
+
+## Corrections to the Research
+
+- R-02: "nearly independent" changed to "only modestly related" (r = .22 in Noftle & Shaver Study 1, 8,318 students).
+- R-08: the avoidance-vs-anxiety split could not be verified; split off as FC-010, DO NOT USE.
+- R-11 / flags: Fraley et al. 2013's HTR2A result predicted anxiety directly; for avoidance it was an interaction with changes in maternal sensitivity (FC-025).
+- R-16 / flags: Del Giudice's D values (.28 community, .12 college, web reversed) are the combined anxiety-and-avoidance sex difference, not avoidance alone; the web-sample value is D = .07 in the opposite direction.
+- R-16: Schmitt et al. 2004 had 17,804 participants; what failed to hold across cultures was how the RQ's two dimensions mapped onto its four categories.
+- R-06: samples are 120 and 200 Israeli undergraduates (from the full text).
+- R-15: Study 2 of Noftle & Shaver had 285 students; both samples from one West Coast US university.
+- S1 tier: the published chapter is 10.1016 (T1 in the map); the UC Davis draft is a container copy.
+- S2 / S4: labs.psychology.illinois.edu written at the tier of the work each page holds (T2 chapter abstract, T1 ECR-R items), not T4.
+- R-01 definition is single-network (Shaver and colleagues), so it is Supported, not Solid.
+
+## Green-Light
+
+- use: FC-001, FC-002, FC-015, FC-016
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-011, FC-012, FC-013, FC-014, FC-017, FC-018, FC-019, FC-020
+- limitation only: FC-021, FC-022, FC-023, FC-024
