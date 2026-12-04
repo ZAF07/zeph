@@ -1,17 +1,18 @@
 import logging
 from uuid import UUID
 
-from companion.core.curiosities import CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS
+from companion.core.curiosities import wait_before_asking_again
 from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.model_call_log import start_trace
 from companion.core.models import (
     Conversation,
     Feature,
+    FormulationReaction,
     PlatformSettings,
     TraceKind,
     UserSnapshot,
 )
-from companion.core.ports import Clock, Repositories
+from companion.core.ports import Repositories
 from companion.core.post_conversation import PostConversationProcessor
 from companion.core.user_snapshot import UserSnapshotLoader
 
@@ -37,91 +38,106 @@ class IntelligenceBackfill:
         repositories: Repositories,
         user_snapshots: UserSnapshotLoader,
         post_conversation: PostConversationProcessor,
-        clock: Clock,
+        formulation_follow_up: FormulationFollowUp,
     ) -> None:
         """Set up the backfill.
 
         Args:
-            repositories: Where Conversations, Formulations and Curiosities
-                are stored.
+            repositories: Where Conversations are stored.
             user_snapshots: Reads each User and their Features.
             post_conversation: Runs the Intelligence Engine on a
                 Conversation's messages.
-            clock: Tells the current time.
+            formulation_follow_up: Plans the Curiosities that share and
+                explore a User's Formulations.
         """
         self._repositories = repositories
         self._user_snapshots = user_snapshots
         self._post_conversation = post_conversation
-        self._formulation_follow_up = FormulationFollowUp(repositories, clock)
+        self._formulation_follow_up = formulation_follow_up
 
-    def run_next(self, settings: PlatformSettings) -> None:
+    def run_next(self, settings: PlatformSettings) -> set[UUID]:
         """Backfill each User's oldest marked Conversation, then share where done.
 
         A Conversation whose backfill fails is logged and not tried again,
-        so nothing is ever added twice; the other Users still go ahead.
+        so nothing is ever added twice; the other Users still go ahead. A
+        User whose last marked Conversation was taken this tick has their
+        Formulation Curiosities planned, even when its backfill failed.
 
         Args:
             settings: The platform settings, read once for the tick.
+
+        Returns:
+            The Users with a Conversation still awaiting the backfill, whose
+            ended Conversations must wait.
         """
         conversations = self._repositories.conversations
-        backfilled: dict[UUID, UserSnapshot] = {}
-        for conversation in conversations.list_next_to_backfill():
-            snapshot = self._backfill(conversation, settings)
-            if snapshot is not None:
-                backfilled[conversation.user_id] = snapshot
-        if not backfilled:
-            return
+        taken = conversations.list_next_to_backfill()
+        if not taken:
+            return set()
+        for conversation in taken:
+            self._backfill(conversation, settings)
         still_awaiting = conversations.users_awaiting_backfill()
-        for user_id, snapshot in backfilled.items():
-            if user_id not in still_awaiting:
-                self._plan_formulation_curiosities(snapshot)
+        for conversation in taken:
+            if conversation.user_id not in still_awaiting:
+                self._plan_formulation_curiosities(conversation.user_id, settings)
+        return still_awaiting
 
-    def _backfill(
-        self, conversation: Conversation, settings: PlatformSettings
+    def _find_user(
+        self, user_id: UUID, settings: PlatformSettings
     ) -> UserSnapshot | None:
+        """Read a User and their Features for the backfill.
+
+        Args:
+            user_id: The User's ID.
+            settings: The platform settings, read once for the tick.
+
+        Returns:
+            The User; None when they are gone.
+        """
+        return self._user_snapshots.find(
+            user_id, settings, start_trace(TraceKind.CONVERSATION_END)
+        )
+
+    def _backfill(self, conversation: Conversation, settings: PlatformSettings) -> None:
         """Clear one Conversation's mark, then learn from its messages.
+
+        A failure is logged, not raised.
 
         Args:
             conversation: The Conversation to learn from.
             settings: The platform settings, read once for the tick.
-
-        Returns:
-            Its User; None when the User is gone or the backfill failed.
         """
         self._repositories.conversations.mark_backfilled(conversation.id)
         try:
-            snapshot = self._user_snapshots.find(
-                conversation.user_id,
-                settings,
-                start_trace(TraceKind.CONVERSATION_END),
-            )
+            snapshot = self._find_user(conversation.user_id, settings)
             if snapshot is None:
-                return None
+                return
             messages = self._repositories.conversations.list_messages(conversation.id)
             if messages:
                 self._post_conversation.learn_from(snapshot, messages)
-            return snapshot
         except Exception:
             logger.exception("Could not backfill a Conversation")
-            return None
 
-    def _plan_formulation_curiosities(self, snapshot: UserSnapshot) -> None:
+    def _plan_formulation_curiosities(
+        self, user_id: UUID, settings: PlatformSettings
+    ) -> None:
         """Plan a User's Formulation Curiosities, logging a failure instead of raising.
 
         Args:
-            snapshot: The User whose backfill is done.
+            user_id: The User whose backfill is done.
+            settings: The platform settings, read once for the tick.
         """
-        if not snapshot.works(Feature.CURIOSITIES):
-            return
+        no_reactions: dict[UUID, FormulationReaction] = {}
         try:
+            snapshot = self._find_user(user_id, settings)
+            if snapshot is None or not snapshot.works(Feature.CURIOSITIES):
+                return
             follow_up = self._formulation_follow_up
             follow_up.follow_up(
                 snapshot,
-                follow_up.load(snapshot.user.id),
-                {},
-                snapshot.settings.get(
-                    CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS[snapshot.user.directness]
-                ),
+                follow_up.load(user_id),
+                no_reactions,
+                wait_before_asking_again(snapshot),
             )
         except Exception:
             logger.exception("Could not plan Formulation Curiosities after backfill")

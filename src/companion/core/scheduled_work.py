@@ -69,8 +69,7 @@ class ScheduledWork:
         conversations.end_quiet(
             quiet_since=now - settings.get(CONVERSATION_QUIET_GAP), ended_at=now
         )
-        self._intelligence_backfill.run_next(settings)
-        awaiting_backfill = conversations.users_awaiting_backfill()
+        awaiting_backfill = self._intelligence_backfill.run_next(settings)
         for conversation in conversations.list_ended_unprocessed():
             if conversation.user_id in awaiting_backfill:
                 continue

@@ -2,12 +2,14 @@ from datetime import timedelta
 from typing import Any
 from uuid import uuid4
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import MIGRATIONS_DIR, migrate
+from companion.adapters.postgres.repositories import PostgresConversationRepository
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -240,3 +242,40 @@ def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
     assert share["state"] == "waiting"
     assert share["formulation_id"] == formulation_id
     assert share["knowledge_version_id"] == version_id
+
+
+def test_a_share_is_planned_even_when_the_last_conversation_fails_to_backfill(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    set_up_user_with_check_ins(client, auth_verifier, chat_channel)
+    have_two_past_conversations(client, chat_model, clock, scheduler, seeded_settings)
+    version_id = publish_pleasing(engine, embedder)
+    formulation_id = seed_formulation(engine, clock, version_id, supporting=3)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE conversations SET awaits_intelligence_backfill = true "
+                "WHERE id = (SELECT id FROM conversations ORDER BY started_at DESC "
+                "LIMIT 1)"
+            )
+        )
+
+    def fail_to_load(*_: object) -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(PostgresConversationRepository, "list_messages", fail_to_load)
+    scheduler.tick()
+    monkeypatch.undo()
+
+    assert awaiting_backfill(engine) == 0
+    [share] = formulation_curiosities(engine)
+    assert share["formulation_id"] == formulation_id

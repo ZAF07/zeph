@@ -292,6 +292,20 @@ NO_DUE_CURIOSITIES = DueCuriosities(
 )
 
 
+def wait_before_asking_again(snapshot: UserSnapshot) -> timedelta:
+    """How long a User waits before a Curiosity is asked again, by their directness.
+
+    Args:
+        snapshot: The User and the platform settings.
+
+    Returns:
+        The wait.
+    """
+    return snapshot.settings.get(
+        CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS[snapshot.user.directness]
+    )
+
+
 def format_date(day: date) -> str:
     """Write a day like "13 Nov 2026".
 
@@ -1982,9 +1996,7 @@ class CuriosityKeeper:
             now=self._clock.now(),
             today=snapshot.today,
             ask_by_days=snapshot.settings.get(CURIOSITY_ASK_BY),
-            wait_again=snapshot.settings.get(
-                CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS[snapshot.user.directness]
-            ),
+            wait_again=wait_before_asking_again(snapshot),
             known=dict(
                 enumerate(
                     [

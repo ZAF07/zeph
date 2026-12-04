@@ -38,6 +38,7 @@ from companion.core.evals.ports import (
 from companion.core.evals.runs import EvalRunService
 from companion.core.evals.setting_overrides import SettingOverrideService
 from companion.core.features import FeatureService
+from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.formulations import FormulationKeeper
 from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
@@ -413,7 +414,9 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             repositories=dependencies.repositories,
             user_snapshots=user_snapshots,
             post_conversation=post_conversation,
-            clock=dependencies.clock,
+            formulation_follow_up=FormulationFollowUp(
+                dependencies.repositories, dependencies.clock
+            ),
         ),
         portrait_writer=portrait_writer,
         check_ins=check_in_service,

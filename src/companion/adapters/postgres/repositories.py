@@ -1585,7 +1585,7 @@ class PostgresConversationRepository:
             )
 
     def users_awaiting_backfill(self) -> set[UUID]:
-        """List the Users with a Conversation still awaiting the Intelligence backfill.
+        """Find the Users with a Conversation still awaiting the Intelligence backfill.
 
         Returns:
             Their IDs.
