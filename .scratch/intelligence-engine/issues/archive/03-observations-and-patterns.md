@@ -61,4 +61,4 @@ Each new prompt is a Platform Setting.
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: <filled in after the merge>
+- Commit: 0fe8fb1b (merge "Merge branch 'intelligence-03-observations-and-patterns': Observations and Patterns at Conversation end; Patterns tab back (intelligence-engine issue 03)"); work in 17bda417 "Intelligence engine issue 03: Observations and Patterns at Conversation end; Patterns tab back", review fixes and close-out 3a2fe132 "Intelligence engine issue 03: review fixes, evidence, criteria ticked, issue archived"
