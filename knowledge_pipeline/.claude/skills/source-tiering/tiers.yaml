@@ -67,6 +67,7 @@ domains:
     - theguardian.com
     - nytimes.com
     - health.harvard.edu
+    - theconversation.com
   "4":
     - self-compassion.org
     - contextualscience.org
@@ -101,6 +102,14 @@ domains:
     - academia.edu
     - europepmc.org
     - gutenberg.org
+    - ebi.ac.uk
+    - zenodo.org
+    - springermedizin.de
+    - labs.psychology.illinois.edu
+    - adultattachment.faculty.ucdavis.edu
+    - experts.illinois.edu
+    - experts.umn.edu
+    - cris.huji.ac.il
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
@@ -129,5 +138,12 @@ doi_prefixes:
     - "10.1353" # Project MUSE
     - "10.1515" # De Gruyter
     - "10.1192" # Royal College of Psychiatrists
+    - "10.1159" # Karger
+    - "10.5334" # Ubiquity Press
+    - "10.2224" # Social Behavior and Personality
+    - "10.1023" # Kluwer journals, now Springer
+    - "10.1207" # Lawrence Erlbaum journals, now SAGE and Taylor & Francis
+    - "10.2466" # Psychological Reports, now SAGE
+    - "10.47626" # Trends in Psychiatry and Psychotherapy
   "2":
     - "10.4324" # Routledge books
