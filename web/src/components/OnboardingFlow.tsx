@@ -97,7 +97,7 @@ function startingAnswers(me: Me, checkIns: CheckIns): Answers {
 /**
  * The onboarding steps a new User goes through before Connect Telegram:
  * name and AI notice, what brings them here, country and time zone,
- * Check-ins (off by default), User Memory consent, then Telegram. Answers
+ * Check-ins (off by default), the notice that Zeph remembers, then Telegram. Answers
  * are saved when they leave the Memory step. A User who already finished
  * onboarding goes to the Dashboard. Every word is Copy, apart from the
  * reason choices, which are a Platform Setting. The User Memory explanation

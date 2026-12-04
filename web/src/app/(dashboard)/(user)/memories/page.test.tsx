@@ -30,7 +30,7 @@ describe("the /memories page", () => {
     loadCopy.mockResolvedValue(seedCopy());
   });
 
-  it("gives the page only its own Copy slots and the Shared Memory-off notes", async () => {
+  it("gives the page only its own Copy slots", async () => {
     render(await MemoriesPage());
 
     expect(

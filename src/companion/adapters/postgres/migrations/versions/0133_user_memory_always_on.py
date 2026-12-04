@@ -5,7 +5,9 @@ Zeph can't work without User Memory, so it can no longer be turned off
 (`users.user_memory_enabled`), the User Memory Feature's switches for
 everyone and for single Users, the "changed in chat" and "changed by an
 Admin" marks for it, and the "Memory off" line sent in chat. A User who had
-User Memory off, or for whom an Admin had it off, is now treated as on.
+User Memory off, or for whom an Admin had it off, is now treated as on. A
+Move that needed User Memory now needs nothing, in `moves` and in the Moves
+kept with past Eval Runs.
 
 The settings instructions for replies reload only where no Admin edited
 them, so a reply says plainly that memory can't be turned off. The "Memory
@@ -136,6 +138,24 @@ def upgrade() -> None:
             sa.text(f"DELETE FROM {table} WHERE feature = :feature"),
             {"feature": REMOVED_FEATURE},
         )
+    connection.execute(
+        sa.text(
+            "UPDATE moves SET needed_feature = NULL WHERE needed_feature = :feature"
+        ),
+        {"feature": REMOVED_FEATURE},
+    )
+    connection.execute(
+        sa.text(
+            "UPDATE eval_runs SET moves_snapshot = (SELECT jsonb_agg(CASE WHEN "
+            "move->>'needed_feature' = :feature THEN jsonb_set(move, "
+            "'{needed_feature}', 'null') ELSE move END ORDER BY position) FROM "
+            "jsonb_array_elements(moves_snapshot) WITH ORDINALITY AS "
+            "moves(move, position)) WHERE moves_snapshot @> "
+            "jsonb_build_array(jsonb_build_object('needed_feature', "
+            "CAST(:feature AS text)))"
+        ),
+        {"feature": REMOVED_FEATURE},
+    )
     for key, previous_seed_hash in REMOVED_LINE_SEED_HASHES.items():
         remove_retired_prompt(connection, key, previous_seed_hash)
     for key, previous_seed_hash in CHANGED_PROMPT_SEED_HASHES.items():

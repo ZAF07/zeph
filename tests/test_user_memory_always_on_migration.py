@@ -26,15 +26,32 @@ ADMIN_DELETE_DATA_INSTRUCTIONS = "Our own delete-only instructions."
 ADMIN_MEMORY_OFF_LINE = "Our own memory-off line, worth keeping."
 OLD_ONBOARDING_HEADING = "Can I remember things?"
 ADMIN_HOME_TITLE = "Our own home title."
+OLD_MOVES_SNAPSHOT = (
+    '[{"name": "Look it up", "needed_feature": "web_search"}, '
+    '{"name": "Remind them", "needed_feature": "user_memory"}]'
+)
 
 
 def old_seed_prompt(key: str) -> str:
-    """Read a prompt as it was seeded before migration 0133."""
+    """Read a prompt as it was seeded before migration 0133.
+
+    Args:
+        key: The prompt's Platform Setting key.
+
+    Returns:
+        The earlier seed text.
+    """
     return (OLD_SEED_PROMPTS / f"{key}.txt").read_text()
 
 
 def set_copy_text(engine: Engine, key: str, new_text: str) -> None:
-    """Store a Copy slot's text, as an older seed or an Admin left it."""
+    """Store a Copy slot's text, as an older seed or an Admin left it.
+
+    Args:
+        engine: The test database.
+        key: The Copy slot's key.
+        new_text: The text to store.
+    """
     with engine.begin() as connection:
         connection.execute(
             text("UPDATE copy_slots SET text = :text WHERE key = :key"),
@@ -43,7 +60,15 @@ def set_copy_text(engine: Engine, key: str, new_text: str) -> None:
 
 
 def copy_text(engine: Engine, key: str) -> str:
-    """Read a stored Copy slot's text."""
+    """Read a stored Copy slot's text.
+
+    Args:
+        engine: The test database.
+        key: The Copy slot's key.
+
+    Returns:
+        The stored text.
+    """
     [row] = rows(engine, f"SELECT text FROM copy_slots WHERE key = '{key}'")
     stored: str = row.text
     return stored
@@ -51,6 +76,10 @@ def copy_text(engine: Engine, key: str) -> str:
 
 def set_up_at_0132(engine: Engine, database_url: str) -> UUID:
     """Move back to revision 0132, leave a User with User Memory off, then migrate.
+
+    Args:
+        engine: The test database.
+        database_url: The test database's address.
 
     Returns:
         The ID of the User who had User Memory off.
@@ -83,6 +112,22 @@ def set_up_at_0132(engine: Engine, database_url: str) -> UUID:
                     "(:id, 'stickers', false, now())"
                 ),
                 {"id": user_id},
+            )
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO moves (id, name, when_it_fits, how_to_do_it, "
+                    "sort_order, needed_feature) VALUES (gen_random_uuid(), "
+                    "'Remind them', 'x', 'y', 900, 'user_memory')"
+                )
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO eval_runs (id, started_from, state, evals, "
+                    "queued_at, moves_snapshot) VALUES (gen_random_uuid(), "
+                    "'dashboard', 'finished', '[]', now(), CAST(:moves AS jsonb))"
+                ),
+                {"moves": OLD_MOVES_SNAPSHOT},
             )
         store_settings(
             engine,
@@ -187,3 +232,21 @@ def test_the_memory_off_eval_case_reloads_and_an_edited_case_stays(
     ]
     assert "memory-off" not in keys
     assert "week-off" in keys
+
+
+def test_a_move_that_needed_user_memory_now_needs_nothing(
+    engine: Engine, database_url: str
+) -> None:
+    set_up_at_0132(engine, database_url)
+
+    [move] = rows(engine, "SELECT needed_feature FROM moves WHERE name = 'Remind them'")
+    [run] = rows(
+        engine,
+        "SELECT moves_snapshot FROM eval_runs WHERE moves_snapshot @> "
+        '\'[{"name": "Remind them"}]\'',
+    )
+    assert move.needed_feature is None
+    assert run.moves_snapshot == [
+        {"name": "Look it up", "needed_feature": "web_search"},
+        {"name": "Remind them", "needed_feature": None},
+    ]

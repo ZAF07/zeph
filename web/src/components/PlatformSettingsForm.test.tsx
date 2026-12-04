@@ -172,8 +172,6 @@ describe("PlatformSettingsForm", () => {
       /AI notice/,
       /Memory explanation/,
       /Photo Viewing explanation/,
-      /Memory is paused/,
-      /Memory isn’t available/,
       /“Delete my data” description/,
     ]) {
       expect(screen.queryByLabelText(label)).not.toBeInTheDocument();

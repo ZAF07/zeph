@@ -227,7 +227,7 @@ def numbered_sticker_text(sticker: ChannelSticker, numbers: dict[str, int]) -> s
 class PersonalStickerKeeper:
     """Keeps the stickers a User sent whose meaning was clear, when a Conversation ends.
 
-    Personal Stickers aren't User Memory, so User Memory doesn't affect this.
+    Personal Stickers aren't User Memory.
     """
 
     def __init__(
