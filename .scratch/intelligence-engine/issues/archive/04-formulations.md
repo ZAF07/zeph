@@ -71,5 +71,5 @@ This issue does **not** share anything with the User yet (issue 06 does).
 ## Completion
 
 - Completed: 2026-12-04
-- Commit: <filled in after the merge>
+- Commit: c32dd60a (merge "Merge branch 'intelligence-04-formulations': Formulations at Conversation end, the seven steps, statuses and limits (intelligence-engine issue 04)"); work in b780f225 "Intelligence engine issue 04: Formulations at Conversation end (tables, the seven steps, statuses, limits, Admin counts)", 42901bb3 "Intelligence engine issue 04: the Formulation call is shown each framework's description, purpose and limitations", 7f075faf "Intelligence engine issue 04: docs (Formulation in CONTEXT.md, step c3 in the message pipeline), shorter Admin panel label", b4669820 "Intelligence engine issue 04: review fixes (a Formulation replaced in the call that started it is not saved; a refused or none-fits update is not asked again; unassessed Observations stored as unclear; a shared Formulation is never removed)", 402cebd6 "Intelligence engine issue 04: migration renumbered to 0134 after the rebase onto main", close-out 09ee67c1 "Intelligence engine issue 04: evidence, criteria ticked, issue archived"
 
