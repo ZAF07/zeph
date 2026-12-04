@@ -1,0 +1,139 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "catastrophising-example",
+    "name": "Catastrophising",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Jumping to the worst possible outcome and treating it as likely, even when other outcomes are more likely.",
+    "explanation": "When something uncertain happens, the mind runs ahead to the worst case and stays there. The worst case feels so vivid that it starts to feel like a forecast rather than one possibility among many. Zeph could explore what outcome the person is bracing for, how likely it really is, and how they would cope if it did happen.",
+    "mechanism": "Fixing on the worst case raises worry and fear, and the fear in turn makes the worst case feel more real. People then act to prevent or avoid it, so they rarely see that it would not have happened, and the habit keeps itself going.",
+    "components": [
+      {
+        "name": "Magnifying",
+        "description": "Making the threat bigger than it is."
+      },
+      {
+        "name": "Rumination",
+        "description": "Not being able to stop thinking about it."
+      },
+      {
+        "name": "Helplessness",
+        "description": "Feeling there is nothing they could do if it happened."
+      }
+    ],
+    "indicators": [
+      "says \"what if\" and follows it straight to the worst ending",
+      "treats a small setback as the start of something much worse",
+      "can't stop thinking about a bad outcome that hasn't happened",
+      "expects the worst from a vague message or a delayed reply"
+    ],
+    "applicability": [
+      "When a person describes an uncertain situation (a health check, a work review, a late reply) and jumps to the worst ending.",
+      "When they say \"what if\" repeatedly, or can't stop thinking about a bad outcome that hasn't happened."
+    ],
+    "limitations": [
+      "Not the same as realistic worry about a real danger: some worst cases are likely and worth preparing for.",
+      "Often confused with pessimism, which is a general outlook rather than one leap to the worst case.",
+      "Zeph should not assume the person's fear is irrational or tell them it won't happen; a match is a possibility to explore, not a fact about them."
+    ],
+    "aliases": [
+      "catastrophizing",
+      "catastrophic thinking",
+      "worst-case thinking"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "gellatly-beck-2016",
+      "title": "Catastrophic thinking: A transdiagnostic process across psychiatric disorders",
+      "authors": [
+        "Resham Gellatly",
+        "Aaron T. Beck"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1007/s10608-016-9763-3",
+      "url": "https://doi.org/10.1007/s10608-016-9763-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "sullivan-1995",
+      "title": "The Pain Catastrophizing Scale: Development and validation",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Scott R. Bishop",
+        "Jayne Pivik"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/1040-3590.7.4.524",
+      "url": "https://doi.org/10.1037/1040-3590.7.4.524",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Catastrophising is expecting or fixing on the worst possible outcome of an uncertain situation.",
+      "scope": "Adults, across everyday and clinical settings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Measured mostly with questionnaires, so it reflects how people describe their thinking."
+      ],
+      "evidence": [
+        {
+          "source": "gellatly-beck-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines catastrophic thinking as predicting the worst outcome and treating it as likely.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Measures catastrophising as magnification, rumination and helplessness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "limitation",
+      "statement": "Most evidence is from questionnaires, so it shows links with distress more than it shows cause.",
+      "scope": "Most studies are of adults in pain or anxiety research.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "gellatly-beck-2016",
+          "stance": "supports",
+          "source_locator": "Future directions",
+          "evidence_summary": "Calls for experimental and longitudinal work beyond cross-sectional studies.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ]
+}
