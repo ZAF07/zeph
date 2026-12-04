@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Engine, func, select
+from sqlalchemy import Engine, func, insert, select
 
 from companion.adapters.postgres.approved_knowledge import (
     load_approved_item,
@@ -16,6 +16,7 @@ from companion.adapters.postgres.tables import (
     frameworks,
     knowledge_items,
     knowledge_versions,
+    sources,
 )
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from knowledge_pipeline.scripts.knowledge_writer import final_checks, load_item
@@ -140,6 +141,33 @@ def test_an_earlier_draft_of_other_content_is_replaced(
     load_approved_item(engine, approved(example_item()), embedder)
 
     assert versions_of(engine, "catastrophising-example") == [(1, "published", "owner")]
+
+
+def test_a_source_stored_with_a_capitalised_doi_is_reused(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    with engine.begin() as connection:
+        connection.execute(
+            insert(sources).values(
+                title="Stored by an older seed",
+                publication_year=2016,
+                type="journal_article",
+                doi="10.1007/S10608-016-9763-3",
+                url="https://doi.org/10.1007/S10608-016-9763-3",
+            )
+        )
+
+    load_approved_item(engine, approved(example_item()), embedder)
+
+    with engine.connect() as connection:
+        matching = connection.execute(
+            select(func.count())
+            .select_from(sources)
+            .where(func.lower(sources.c.doi) == "10.1007/s10608-016-9763-3")
+        ).scalar_one()
+    assert matching == 1
+    passed, report = final_checks(engine)
+    assert passed, report
 
 
 def test_two_loaders_at_once_add_it_once(
