@@ -1,0 +1,455 @@
+{
+  "framework": {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  "item": {
+    "slug": "golden-mean",
+    "name": "The golden mean",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Aristotle's idea that each good quality of character, like courage or generosity, is a settled habit of hitting the fitting response between two faults, one of too much and one of too little. The fitting point is set by sound judgement about the situation, not by taking the halfway point or a medium amount.",
+    "explanation": "Many hard moments feel like a choice between two bad options: be a pushover or be harsh, keep quiet or blow up, play it safe or take a reckless leap. Aristotle's picture suggests there is often a third option, the response that fits the situation, the people involved and the reason, and that it can be strong as well as mild. Someone may feel stuck because they only see the two extremes, or because they keep swinging from one to the other. Zeph could explore which way the person usually slips, what the fitting response would look like here, and whether the choice really has only two sides. Using the mean for everyday choices like \"nice vs pushover\" is a modern reframe, offered as a way of looking, not as tested advice.",
+    "mechanism": "Aristotle says the mean is hard to hit and can't be worked out by rule; it takes judgement of the particular case. His practical advice is to steer away from the worse extreme first, notice your own usual leaning (what feels pleasant or painful shows it) and lean the other way, like straightening bent wood, and to distrust what feels pleasant, because it skews judgement. This is a philosophical recommendation, not a tested method.",
+    "components": [
+      {
+        "name": "Two faults",
+        "description": "For each quality, a fault of too much (rashness, flattery, wastefulness) and a fault of too little (cowardice, surliness, stinginess)."
+      },
+      {
+        "name": "The fitting response",
+        "description": "Feeling and acting at the right time, about the right things, toward the right people, for the right reason and in the right way."
+      },
+      {
+        "name": "Not the same for everybody",
+        "description": "The right amount is not the halfway point; what is little for a champion wrestler is a lot for a beginner."
+      },
+      {
+        "name": "Practical wisdom",
+        "description": "The judgement that finds the fitting point in a particular situation, since no rule can do it."
+      },
+      {
+        "name": "Your own leaning",
+        "description": "Knowing which extreme you tend to slip toward, so you can pull yourself the other way."
+      }
+    ],
+    "indicators": [
+      "says \"either I let people walk all over me or I'm a jerk\", seeing only two options",
+      "says \"I'm too nice\" or \"I give too much\" about a quality they otherwise value",
+      "after being told they were too blunt at work, stops speaking up in meetings at all",
+      "asks \"am I overreacting?\" about how angry they got with a friend or partner",
+      "says they always slip the same way, like avoiding every conflict or overspending, and want to change it",
+      "plans a bold move like \"I'll just quit tomorrow and figure it out\" and calls it brave",
+      "copies a rule from someone else (\"my friend never gets angry, so I shouldn't\") though their situation differs"
+    ],
+    "applicability": [
+      "When a person frames a choice as only two extremes, such as being nice or being a pushover, being brave or being reckless, keeping quiet or exploding.",
+      "When they worry a quality they value (kindness, honesty, effort, caution) has gone too far, or that they have too little of it.",
+      "When they keep swinging from one extreme to the other after feedback, or ask how much anger, giving or effort is \"enough\".",
+      "When they want to reflect on the kind of person they want to be in a recurring situation, and which way they tend to slip."
+    ],
+    "limitations": [
+      "Not \"everything in moderation\" or \"always pick the middle\". The fitting response can be strong (sometimes great anger fits, though for Aristotle even fitting anger should not take over your reasoning), and Aristotle says some feelings and acts, like spite, envy, theft or murder, have no right amount at all.",
+      "Not being average or mediocre: Aristotle says a good quality is a mean in what it is, but an extreme in how good it is.",
+      "Not a formula you can calculate. Aristotle uses the 10-and-2 food example to show what the mean is not; finding it rests on judgement of the case.",
+      "\"Relative to us\" does not mean whatever feels right to me. Scholars read the phrase differently, but on every reading the mean is set by reason, and Aristotle warns that what feels pleasant skews our judgement.",
+      "The extremes are not always equally bad: Aristotle says cowardice is further from courage than rashness is, so the mean is not always the exact middle.",
+      "The idea is disputed: critics say it gives little help with many real choices, such as two clashing duties; defenders say it was never meant as a rule. Aristotle's list of qualities also comes from his own time and place.",
+      "Psychology has a related \"too much of a good thing\" idea: reviews argue many good traits help up to a point and then harm, assertiveness at either extreme has been linked to lower ratings as a leader, and caring for others while neglecting yourself has been linked to distress. These are parallels, mostly from studies that show links rather than causes, not tests of Aristotle, and many of the curves rest on a statistical test that can find a curve that is not there.",
+      "Not the same as people-pleasing (caring for others while neglecting yourself). In psychology that pattern sits on one side of kindness and has been linked to distress; the mean instead asks what response fits, which can be firmer or softer.",
+      "Not the same as compromise or splitting the difference between two people; the mean is about one person's own feelings and actions. Also not the Buddhist \"middle way\", which in the Buddha's first sermon is the path between sensual indulgence and self-punishment.",
+      "A match is a way of looking at a choice, never proof that balance will fix things. Zeph should not moralise or suggest the person lacks good character."
+    ],
+    "aliases": [
+      "doctrine of the mean",
+      "Aristotle's mean",
+      "the mean",
+      "golden middle",
+      "virtue as a mean"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "aristotle-ne-2-6-rackham",
+      "title": "Nicomachean Ethics, Book II, chapter 6 (tr. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:book=2:chapter=6",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham"
+      }
+    },
+    {
+      "key": "aristotle-ne-2-9-rackham",
+      "title": "Nicomachean Ethics, Book II, chapter 9 (tr. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:book=2:chapter=9",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham"
+      }
+    },
+    {
+      "key": "aristotle-ne-2-ross",
+      "title": "Nicomachean Ethics, Book II (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross"
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2001,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "revised": "2026-08-11"
+      }
+    },
+    {
+      "key": "gottlieb-2009",
+      "title": "Virtue in the mean",
+      "authors": [
+        "Paula Gottlieb"
+      ],
+      "publication_year": 2009,
+      "type": "book_chapter",
+      "doi": "10.1017/CBO9780511581526.003",
+      "url": "https://doi.org/10.1017/CBO9780511581526.003",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Virtue of Aristotle's Ethics"
+      }
+    },
+    {
+      "key": "grant-schwartz-2011",
+      "title": "Too much of a good thing: The challenge and opportunity of the inverted U",
+      "authors": [
+        "Adam M. Grant",
+        "Barry Schwartz"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1177/1745691610393523",
+      "url": "https://doi.org/10.1177/1745691610393523",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "ames-2008",
+      "title": "In search of the right touch: Interpersonal assertiveness in organizational life",
+      "authors": [
+        "Daniel Ames"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-8721.2008.00610.x",
+      "url": "https://doi.org/10.1111/j.1467-8721.2008.00610.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "For Aristotle, a good quality of character is a settled tendency to choose feelings and actions that hit \"the mean relative to us\": the right point, set by reason, the way a person with practical wisdom would set it.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Translations word it differently (\"settled disposition\", \"principle\", \"prudent man\"), but the idea is plain in the text."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.15",
+          "evidence_summary": "Defines virtue as a settled disposition to choose the mean relative to us, determined by principle as the prudent man would.",
+          "source_excerpt": "Virtue then is a settled disposition of the mind determining the choice of actions and emotions"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 5.1-5.2",
+          "evidence_summary": "Ethical virtue is a disposition, built by habit, to have fitting feelings; the middle point is set by reason as a person of practical reason would set it.",
+          "source_excerpt": "is determined by logos ('reason', 'account')"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Each good quality sits between two faults, one of too much and one of too little: courage between rashness and cowardice, generosity between wastefulness and stinginess, friendliness between flattery and surliness.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "The names of the faults differ by translation, and Aristotle says some of these states have no name in Greek.",
+        "His truthfulness here is honesty about your own merits (between boasting and false modesty), not honesty in general."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 7",
+          "evidence_summary": "Lists courage between rashness and cowardice, liberality between prodigality and meanness, and friendliness between the obsequious or flatterer and the quarrelsome and surly.",
+          "source_excerpt": "the man who exceeds in confidence is rash, and he who exceeds in fear and falls short in confidence is a coward"
+        },
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.16",
+          "evidence_summary": "Virtue is a mean state between two vices.",
+          "source_excerpt": "a mean state between two vices, one of excess and one of defect"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "Every ethical virtue is a condition between two other states, one of excess and one of deficiency.",
+          "source_excerpt": "a 'golden mean' as it is popularly known"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "The mean is feeling and acting at the right time, about the right things, toward the right people, for the right reason and in the right way. It is not a medium amount: sometimes a little anger fits, sometimes a lot.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "For Aristotle, even fitting strong anger should not take over a person's reasoning."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.11",
+          "evidence_summary": "Feeling things at the right time, occasion, toward the right people, for the right purpose and in the right manner is the mean amount.",
+          "source_excerpt": "to feel these feelings at the right time, on the right occasion, towards the right people"
+        },
+        {
+          "source": "aristotle-ne-2-9-rackham",
+          "stance": "supports",
+          "source_locator": "II.9.2",
+          "evidence_summary": "Being angry or giving money to the right person, amount, time, purpose and way is not easy and not in everyone's power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "The right amount of anger depends on how serious the situation is; sometimes great anger is called for.",
+          "source_excerpt": "at other times, circumstances call for great anger"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "The mean is not the halfway point. Aristotle's example: if 10 lb of food is a lot and 2 lb a little, a trainer won't just give 6 lb; that is \"a small ration for a Milo\" (a champion wrestler) but a large one for a beginner.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "The example shows only that the right amount \"is not one and the same for everybody\"; what \"relative to us\" means beyond that is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.5-8",
+          "evidence_summary": "Contrasts the arithmetic middle with the mean relative to us, using the trainer and Milo.",
+          "source_excerpt": "this is not one and the same for everybody"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "There is no universal rule for how much an athlete should eat; finding the mean needs detailed knowledge of the circumstances.",
+          "source_excerpt": "There is no universal rule, for example, about how much food an athlete should eat"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Aristotle's advice for getting near the mean: first avoid the worse extreme; notice which way you tend to slip (what you find pleasant or painful shows it) and pull the other way, like straightening bent wood; and distrust what is pleasant.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "This is Aristotle's advice, not a tested method; nobody has studied whether it works.",
+        "Aristotle himself calls it a second-best course, because hitting the mean exactly is hard."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-9-rackham",
+          "stance": "supports",
+          "source_locator": "II.9.3-6",
+          "evidence_summary": "Gives three rules: avoid the extreme more opposed to the mean, notice your own leaning and drag yourself the other way, and guard against pleasure.",
+          "source_excerpt": "This is the method adopted by carpenters to straighten warped timber"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The two extremes are not always equally far from the good quality. Aristotle says cowardice is more opposed to courage than rashness is, because rashness looks more like courage. So the mean is not always the exact middle.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 8",
+          "evidence_summary": "Says cowardice, the deficiency, is more opposed to courage than rashness, the excess.",
+          "source_excerpt": "it is not rashness, which is an excess, but cowardice, which is a deficiency, that is more opposed to courage"
+        },
+        {
+          "source": "aristotle-ne-2-9-rackham",
+          "stance": "supports",
+          "source_locator": "II.9.3",
+          "evidence_summary": "Of the two extremes, one is the more serious error.",
+          "source_excerpt": "of the two extremes one is a more serious error than the other"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "The idea is disputed. Critics say it gives little help with many real choices, such as a wedding versus another duty, which is not a search for a middle. Defenders say most criticism wrongly treats it as a step-by-step rule.",
+      "scope": "Debate among modern philosophers about Aristotle's doctrine.",
+      "limitations": [
+        "Present both sides; neither has won.",
+        "Bernard Williams's \"better forgotten\" is known here only as reported by Gottlieb."
+      ],
+      "evidence": [
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "Raises the objection that the doctrine is often inapplicable or unilluminating, using the wedding example, and says a defence needs a broad notion of aiming.",
+          "source_excerpt": "it would not be illuminating to describe this as a search for a mean"
+        },
+        {
+          "source": "gottlieb-2009",
+          "stance": "supports",
+          "source_locator": "Chapter 1 (publisher's summary)",
+          "evidence_summary": "Notes the doctrine's bad press, including Williams's 'better forgotten', and says most unkind comments treat it as a decision procedure.",
+          "source_excerpt": "construing the doctrine of the mean as a decision procedure, and a useless one at that"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Psychology findings on \"too much of a good thing\" are parallels, not tests of Aristotle. No study here tests \"aim for the middle\" as advice; using the mean for \"nice vs pushover\" choices is a modern reframe, not evidence.",
+      "scope": "The psychology sources checked for this item; not a systematic search.",
+      "limitations": [
+        "Zeph may offer the mean as a way of looking at a choice, never as proof that balance fixes things.",
+        "In work on assertiveness, effective managers fit their behaviour to the situation rather than always being moderate."
+      ],
+      "evidence": [
+        {
+          "source": "grant-schwartz-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that Aristotle's mean may serve as a useful guide: a proposal, not a test.",
+          "source_excerpt": "Aristotle's idea of the mean may serve as a useful guide"
+        },
+        {
+          "source": "ames-2008",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Finds effective managers fit their assertiveness to the situation rather than being moderately assertive all the time.",
+          "source_excerpt": "they tend to fit their behavior to the situation's demands"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "The doctrine offers no set of rules that solves practical problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Aristotle's list of good qualities comes from his own time and place and is not a full modern list. It includes \"magnificence\" (fitting spending on a grand scale), and he says some mean states have no name.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Keep this to \"his list comes from his time and place\"; it does not say more about his society's values."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 7",
+          "evidence_summary": "Magnificence deals with large sums and liberality with small ones; many of the states have no name.",
+          "source_excerpt": "many of the states have no name"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "Aristotle's method lets him recognise states that have no name.",
+          "source_excerpt": "his methodology allows him to recognize states for which no names exist"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

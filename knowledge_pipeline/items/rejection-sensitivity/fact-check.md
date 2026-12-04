@@ -1,0 +1,363 @@
+# Fact-Check: Rejection sensitivity
+
+## Verdict Summary
+
+- Solid: 2 Supported: 9 Contested: 0 Thin: 10 Myth: 3
+- Tier distribution: T1=51 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, with clear limits. The definition and the questionnaire are solid and used by independent teams. The links with low mood, anxiety and loneliness rest on a large independent meta-analysis (links, not causes). Most of the "how it works" and couple findings come from one lab (Downey and colleagues) with US students, are often found in one sex only, and have not been independently repeated: they go in only as hedged, "one lab found" claims. Nothing here tests a way to reduce rejection sensitivity. The DSM wording could not be checked on the official text and is dropped; the item must stay clear of any diagnosis, and the popular "RSD" label goes in only as a limitation.
+
+All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Berenson et al. 2009 (PMC2771869) and Innamorati et al. 2014 (PMC4109080). Not read in full: Downey & Feldman 1996, Downey et al. 1998, the startle study, Sato et al. 2014, Ayduk et al. 2001, Downey et al. 2000, London et al. 2007 (abstracts only).
+
+## Claim Ledger
+
+### FC-001 — Rejection sensitivity is a tendency to anxiously expect rejection, to readily see it in other people's behaviour, and to react strongly when it seems to happen, especially from people who matter to you.
+
+- Kind: definition
+- Verdict: Solid
+- Epistemic status: well_established
+- Weakest link: every team uses the definition Downey and Feldman wrote; agreement is about wording, not independent discovery
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.70.6.1327 | abstract: "People who are sensitive to social rejection tend to anxiously expect, readily perceive, and overreact to it"; calls it a "cognitive-affective processing disposition"
+  - T1 | https://doi.org/10.1111/j.1475-6811.2000.tb00003.x | "the disposition to anxiously expect, readily perceive, and intensely react to rejection by significant others"
+  - T1 | https://doi.org/10.1177/1524838019833005 | independent meta-analysis: "personality disposition characterized by oversensitivity to social rejection; individuals ... tend to anxiously or angrily expect, readily perceive, and overreact to it"
+  - T1 | https://doi.org/10.1002/jclp.70136 | independent meta-analysis (Temple University) treats RS as a distinct construct with "negative biases"
+- Corroboration: independent
+- Ruling: use
+- Notes: the Gao meta-analyses (Guangzhou/Shanghai/Amsterdam) and Stewart et al. (Temple) are separate teams from Downey's lab. "By people who matter to you" comes from the 2000 paper's "significant others"; the questionnaire also includes strangers (FC-002), so do not say it is only about close people.
+
+### FC-002 — It is usually measured with the Rejection Sensitivity Questionnaire: for everyday asks (e.g. asking a family member for a loan, going to talk to a close friend after upsetting them), people rate how anxious they would be about the answer and how likely they think acceptance is; a score is high when both the worry and the expectation of rejection are high.
+
+- Kind: definition
+- Verdict: Solid
+- Epistemic status: well_established
+- Weakest link: the original RSQ paper was not read in full; the scoring rule was read in Berenson et al. and confirmed in an independent paper
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.70.6.1327 | Study 1 "describes a measure that operationalizes the anxious-expectations component of rejection sensitivity"
+  - T1 | https://doi.org/10.1016/j.jrp.2009.07.007 | full text: A-RSQ scored "by multiplying the ratings of rejection concern/anxiety by ratings of rejection expectancy in each situation, and averaging"
+  - T1 | https://doi.org/10.1155/2014/972424 | full text (independent Italian team): "nine hypothetical situations involving interactions with partners, family, friends, and strangers"; quotes the loan item and the "approach a close friend ... after ... something that seriously upset him/her" item; the expectancy item is worded as expecting help ("I would expect that they would agree to help")
+- Corroboration: independent
+- Ruling: use
+- Notes: the expectancy question asks how likely acceptance is and is reverse-scored, so say "how likely they think it is that the other person will say yes", not "how likely rejection is". The Innamorati paper (Hindawi, Depression Research and Treatment) is a CONTAINER DOI; it is a peer-reviewed, PubMed-indexed article, so T1.
+
+### FC-003 — Researchers separate anxious from angry expectations of rejection; the angry kind is more tied to aggression, and in one study of young teenagers the anxious kind predicted later social anxiety and withdrawal.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the anxious-to-withdrawal link is one longitudinal study of 150 US middle-school students; the adult questionnaire (A-RSQ) measures only the anxious kind
+- Sources:
+  - T1 | https://doi.org/10.1177/1524838019833005 | meta-analysis: "The RS-aggression association was stronger for angry RS than for anxious RS"
+  - T1 | https://doi.org/10.1111/j.1532-7795.2007.00531.x | 150 middle-school students: "anxious expectations of rejection were uniquely predictive of increased social anxiety and withdrawal"; angry expectations "an established unique predictor of increased aggression", predicted decreased social anxiety
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: say "in young people" for the anxious-to-withdrawal part. The angry/anxious split is mostly measured in children and teenagers; do not imply adults are routinely scored this way.
+
+### FC-004 — The lab that developed the idea describes rejection sensitivity as a threat-detection ("defensive") system that cues of rejection switch on automatically; in one study, high-RS people had a stronger startle reflex while viewing paintings of rejection, with no calming effect from paintings of acceptance.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one startle study, sample size not seen, never independently repeated; the "defensive system" framing is the authors' own theory
+- Sources:
+  - T1 | https://doi.org/10.1111/j.0956-7976.2004.00738.x | startle "potentiated in people high in RS when they viewed rejection themes" (Hopper) vs negative abstract paintings (Rothko); "not attenuated during viewing of acceptance themes" (Renoir)
+  - T1 | https://doi.org/10.1111/j.1467-6494.2009.00611.x | same lab's review: "evidence that rejection sensitivity functions as a defensive motivational system"
+  - T1 | https://doi.org/10.1016/j.jrp.2009.07.007 | same lab: RS predicted disruption of attention by social threat words (Emotional Stroop) and avoidance of threatening faces
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: all three sources are Downey's lab. Phrase as "researchers describe it as…" and "one small lab study found…". Do not say "your brain is wired to…" or give it as settled biology.
+
+### FC-005 — In studies from the lab that developed the idea, people who anxiously expected rejection more readily read intentional rejection into others' unclear behaviour, including a new partner's thoughtless behaviour.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one lab; US students; full text not read, so sample sizes unseen
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.70.6.1327 | Study 2 "provides experimental evidence that people who anxiously expect rejection readily perceive intentional rejection in the ambiguous behavior of others"; Study 3: new partners' "insensitive behavior"
+  - T1 | https://doi.org/10.1016/j.jrp.2009.07.007 | same lab: RS linked to attention being pulled by social-threat cues
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: Study 2 is experimental, so a causal reading of "expecting leads to perceiving" is reasonable within that study; still name it as one lab's work.
+
+### FC-006 — In one lab's studies of US dating couples, high-RS people's relationships broke up more often; for women (not men), their more negative behaviour in conflicts helped explain their partners' more rejecting reactions afterwards.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab, two studies, US student couples; the conflict path was found for women only; sample sizes not read
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.75.2.545 | diary study: HRS people's "relationships were more likely to break up"; "Conflict processes ... were revealed for HRS women but not for HRS men"; lab study: HRS women's "negative behavior during conflictual discussions helped explain their partners' more rejecting postconflict responses"
+  - T1 | https://doi.org/10.1111/j.1467-6494.2009.00611.x | same lab's review: hostility "can perpetuate a vicious cycle by eliciting rejection"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: the paper calls it a "self-fulfilling prophecy". Zeph may say "one set of studies suggests expecting rejection can sometimes feed the very thing feared", but must give the women-only caveat and must never tell a woman (or anyone) that they are driving a partner away.
+
+### FC-007 — In one lab experiment (129 people), after a staged online rejection, high-RS people (not low-RS people) gave more hot sauce to the person who rejected them, a lab stand-in for aggression; this held after allowing for neuroticism.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one experiment, one lab network (Ayduk is a Downey collaborator), a lab proxy for aggression
+- Sources:
+  - T1 | https://doi.org/10.1016/j.jesp.2007.07.004 | N = 129; "rejection elicited aggression in high but not in low RS people. These results held after controlling for trait neuroticism"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: use with FC-008 so the size of the link is clear (small). Do not say high-RS people are aggressive.
+
+### FC-008 — Across 52 studies, rejection sensitivity had a small link with aggression (stronger for the angry kind and for reacting in the heat of the moment) and a somewhat larger link with being victimised; which comes first is not settled.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: read from the abstract; most included studies are self-report and many are with young people
+- Sources:
+  - T1 | https://doi.org/10.1177/1524838019833005 | 52 studies, 66,405 participants: RS–aggression pooled r = .183 ("small"), RS–victimization r = .298; "stronger for angry RS than for anxious RS and stronger for reactive aggression than for proactive aggression"; similar in longitudinal analyses
+  - T1 | https://doi.org/10.1016/j.jesp.2007.07.004 | an experimental example of the RS–aggression link (likely one of the pooled studies)
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: corroboration is same-origin because the experiment is probably inside the meta-analysis. Say "small link", "linked to". Do not use the victimisation figure to suggest a person invites mistreatment.
+
+### FC-009 — Reactions vary: besides hostility or jealousy, some high-RS people pull back from close relationships, and some try harder to please people who rejected them, depending on the person and situation.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab; the pulling-back evidence is cross-sectional (217 male students); the people-pleasing evidence depends on sex and situation
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1475-6811.2000.tb00003.x | 217 male college students, cross-sectional: among low-investment men, anxious expectations "predicted reduced involvement in discretionary close relationships" and "avoidance of social situations"; among high-investment men, predicted dating violence
+  - T1 | https://doi.org/10.1037/a0020013 | four studies: harsh rejection in a "self-defining" situation predicted ingratiation in high-RS men (three male-relevant studies) and high-RS women (one female-relevant study), not the other sex
+  - T1 | https://doi.org/10.1037/0022-3514.70.6.1327 | Study 4: "Rejection-sensitive men's jealousy and rejection-sensitive women's hostility and diminished supportiveness"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: state as "studies suggest reactions can take different forms"; do not tie any form to a sex in what Zeph says to a person. The dating-violence result is not for use in conversation (see Do-Not-Assert).
+
+### FC-010 — Across 75 studies, higher rejection sensitivity was moderately linked with low mood (r about .33), anxiety (about .41) and loneliness (about .39), in community samples as well as clinical ones; the links show association, not cause.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: correlations, mostly self-report; one meta-analysis carries the numbers
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2017.08.007 | 75 studies: pooled r = 0.332 depression, 0.407 anxiety, 0.386 loneliness; associations "similar for clinical and non-clinical (i.e., community) samples"; longitudinal associations "stable over time"
+  - T1 | https://doi.org/10.1155/2014/972424 | independent Italian community sample (774 adults): A-RSQ related to self-reported depression, anxiety and hopelessness
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: the meta-analysis also reports borderline personality disorder and body dysmorphic disorder: never mention these. Say "low mood", "anxiety", "loneliness"; avoid "depression" as a label for the person. The research said "similar for clinical and community"; the same abstract says some links "varied by type of sample", so don't overstate uniformity.
+
+### FC-011 — In one study of US college women followed for six months, high-RS women became more depressed after a break-up their partner started, but not after one they started themselves or after failing an academic goal.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, one lab, women students only; sample size not read
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167201277009 | 6-month longitudinal study of college women: more depressed after "a partner-initiated breakup but not when they experienced a self-initiated or mutually initiated breakup"; not after "failing to achieve an academic goal"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: useful for the idea that the hurt is specific to being rejected, not to setbacks in general. Say "one study of women found…"; use "low mood" rather than "depressed" for the person.
+
+### FC-012 — Rejection sensitivity is linked with earlier experiences of rejection: across 16 studies it had a small link with childhood maltreatment (stronger for emotional abuse), and in one study of young teenagers, being liked by peers predicted lower anxious expectations of rejection later.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: most maltreatment studies are likely retrospective self-report, so they show links, not causes; the peer study is one sample of 150 US middle-schoolers
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380231162979 | 16 studies, N = 5,335: mean r = 0.230 ("small"); emotional abuse r = 0.275 vs physical abuse r = 0.157; similar in community and clinical samples
+  - T1 | https://doi.org/10.1111/j.1532-7795.2007.00531.x | being liked by peers "predicted a reduction in anxious rejection expectations in both boys and girls"; peer rejection predicted increases "only for boys"
+  - T1 | https://doi.org/10.1017/s0954579400005976 | 212 undergraduates: RS proposed to mediate between childhood family violence and adult attachment behaviour (cross-sectional survey)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: the meta-analysis calls maltreatment a "risk factor"; the evidence is correlational, so the item says "linked to", not "caused by". A small link means most people high in RS were not maltreated: Zeph must never suggest a person was abused because they seem rejection-sensitive.
+
+### FC-013 — In one small study, rejection sensitivity predicted more rumination (going over things repeatedly) six months later, but rumination did not predict later rejection sensitivity.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one sample of 92, partly currently or previously depressed; self-report
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2011.06.004 | currently depressed (n = 22), previously depressed (n = 42), never depressed (n = 28); "Baseline rejection sensitivity prospectively predicted increased rumination six months later"; "Baseline rumination did not predict ... rejection sensitivity"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the authors call it "a first step" toward a causal link; do not say RS causes rumination. Partly clinical sample: say so if the figure is used.
+
+### FC-014 — Rejection sensitivity overlaps with rumination but is a distinct thing: across 21 studies the two correlated about .43.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one recent meta-analysis, read from the abstract
+- Sources:
+  - T1 | https://doi.org/10.1002/jclp.70136 | 21 studies, N = 6,868; r = 0.43; "overlap significantly, yet are distinguishable constructs"
+- Corroboration: none
+- Ruling: use
+- Notes: the authors note limited power for moderator tests.
+
+### FC-015 — Rejection sensitivity overlaps with, but is not the same as, attachment anxiety, low self-esteem, neuroticism and social avoidance: in an internet sample of adults the adult questionnaire correlated about .48 with attachment anxiety, -.46 with self-esteem, .32 with neuroticism and .34 with social avoidance and distress.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the correlations come from a subsample of 245 (of 685) internet respondents in one lab's paper; discriminant evidence is mostly from the same lab
+- Sources:
+  - T1 | https://doi.org/10.1016/j.jrp.2009.07.007 | full text: A-RSQ completed by 685 adults online; in a subsample (n = 245): neuroticism r = .32, social avoidance/distress r = .34, self-esteem r = −.46, attachment anxiety r = .48, attachment avoidance r = .33; RSQ "predict[s] outcomes of interest when these constructs are controlled statistically"
+  - T1 | https://doi.org/10.1155/2014/972424 | restates the same figures (same-origin for the numbers)
+  - T1 | https://doi.org/10.1016/j.jesp.2007.07.004 | the RS–aggression effect held after controlling for neuroticism
+  - T1 | https://doi.org/10.1017/s0954579400005976 | RS proposed to underlie both avoidant and anxious ("ambivalent") adult attachment
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: verified directly in Berenson et al., correcting the research (see Corrections). Plain wording: "it overlaps a fair bit with worrying about closeness and with low self-esteem, but researchers treat it as its own pattern". Attachment avoidance r = .33 also available.
+
+### FC-016 — How to measure it is debated: in 774 Italian adults the adult questionnaire was best described by a general factor plus separate "worry" and "expectation" parts, and total scores were not very reliable, so the authors called its construct validity "disputable".
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one team, one Italian-language community sample; not replicated in the sources checked
+- Sources:
+  - T1 | https://doi.org/10.1155/2014/972424 | 774 Italian adults aged 18–64; bifactor model; "only 44% of variance in observed total scores was due to the common factors"; "construct validity of the ARSQ is disputable"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: authors flag that the original English version or clinical samples may differ. Use as "at least one study questions…", not "the measure is invalid".
+
+### FC-017 — Much of the evidence comes from one research group with US student samples, and much of the rest is questionnaire-based, so it shows links more than causes; several key results were found in one sex only.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the "one group" point is from the author lists of the sources checked, not a published review saying so
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.75.2.545 | conflict path for "HRS women but not for HRS men"
+  - T1 | https://doi.org/10.1037/a0020013 | ingratiation found in one sex per situation
+  - T1 | https://doi.org/10.1002/jclp.70136 | "Further research is needed ... particularly over time and across development"
+  - T1 | https://doi.org/10.1016/j.cpr.2017.08.007 | the mental-health links are pooled correlations
+- Corroboration: independent
+- Ruling: use
+- Notes: 12 of the 21 research sources (the DSM aside) have Downey or close collaborators as authors.
+
+### FC-018 — Levels may differ between cultures: in two cross-national studies, East Asian participants reported more sensitivity to rejection than North American ones, partly explained by seeing fewer chances to form new relationships ("relational mobility").
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one paper; effect sizes and exact countries not seen (abstract only)
+- Sources:
+  - T1 | https://doi.org/10.1177/0022022114544320 | low relational mobility "such as East Asia" vs high "such as North America"; perceived relational mobility "partially mediated rejection sensitivity (Study 1)"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: do not say "Japan vs the US"; the abstract names only regions. Phrase as a context point, not a statement about any person's culture.
+
+### FC-019 — "Rejection sensitive dysphoria" (RSD), a popular term online, especially around ADHD, came from one psychiatrist's clinical experience rather than research; a 2026 critical reflection warns of limited evidence, a risk of stigma and of framing it as innate, and suggests using the research idea of rejection sensitivity instead.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one peer-reviewed opinion piece (Dutch, abstract only), not a systematic review
+- Sources:
+  - T1 | https://pubmed.ncbi.nlm.nih.gov/41944472/ | van Asselt (2026), Tijdschrift voor Psychiatrie: Dodson "introduced the concept based on clinical experience"; risks: "(self-)stigmatisation", "framing as innate", "terminological fragmentation", "limited empirical evidence"; "A better alternative is to use the established spectrum of rejection sensitivity"
+  - T1 | https://doi.org/10.1371/journal.pone.0314669 | 5-student qualitative study: rejection sensitivity is "relatively unexplored in ADHD" (context only; has a published erratum)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the research called S20 a "review"; it is a critical reflection. Never present RSD as a diagnosis or as part of ADHD; never suggest a person has ADHD. If a user uses the term, Zeph can acknowledge it as a popular label and talk about rejection sensitivity.
+
+### FC-020 — It is often said online that RSD affects nearly everyone with ADHD and is inborn; that claim does not come from research, and a critical review warns against framing it as innate.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: theoretical
+- Weakest link: the "99%" figure could not be traced to a primary source at all
+- Sources:
+  - T1 | https://pubmed.ncbi.nlm.nih.gov/41944472/ | RSD rests on "clinical experience"; lists "framing as innate" and "limited empirical evidence" as risks
+- Corroboration: none
+- Ruling: limitation only
+- Notes: belief: "RSD affects 99% of people with ADHD and is neurological". Origin: William Dodson's clinical writing, spread via social media and T5/T6 summaries. Correction: no research base; state no number at all.
+
+### FC-021 — A common idea is that expecting rejection protects you from being hurt; in one lab's couple studies, expecting rejection went with behaviour that drew more rejection and more break-ups, at least for women.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: emerging
+- Weakest link: the correction rests on one lab's studies (see FC-006)
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.75.2.545 | break-ups more likely for HRS people; conflict path for HRS women
+- Corroboration: none
+- Ruling: limitation only
+- Notes: belief: bracing for rejection is self-protective. Origin: common sense. Correction must carry FC-006's hedges ("one lab", "women in the conflict path").
+
+### FC-022 — A common idea is that people sensitive to rejection are just "clingy"; studies describe several different reactions, from hostility and jealousy to pulling away from closeness to trying harder to please.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: emerging
+- Weakest link: the evidence for the range of reactions is one lab's work (see FC-009)
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1475-6811.2000.tb00003.x | low-investment men withdraw from close relationships
+  - T1 | https://doi.org/10.1037/a0020013 | ingratiation after harsh, self-defining rejection
+  - T1 | https://doi.org/10.1111/j.1467-6494.2009.00611.x | hostility and reactive aggression after perceived rejection
+- Corroboration: same-origin
+- Ruling: limitation only
+- Notes: belief origin: everyday stereotype. Keep the correction general; do not attach a reaction type to a sex.
+
+### FC-023 — No trial has tested a way to lower rejection sensitivity itself; the "what helps" evidence is indirect: good self-control skills in childhood cushioned high-RS people from some bad outcomes, and supportive relationships are suggested to break the cycle.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the buffering study measured outcomes, not RS itself; the relationship point is a same-lab review; no trial found
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.79.5.776 | delay-of-gratification ability "buffered high-RS people from interpersonal difficulties (aggression, peer rejection) and diminished well-being"
+  - T1 | https://doi.org/10.1111/j.1467-6494.2009.00611.x | "this cycle can be interrupted with generalized self-regulatory skills and the experience of positive, supportive relationships"
+  - T1 | https://doi.org/10.1111/j.1532-7795.2007.00531.x | being liked by peers predicted lower anxious RS later (adolescents)
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: the research's myth "RS is fixed for life" is not ruled as a separate claim: the only evidence that RS changes is one adolescent study. Zeph may say "it isn't known to be fixed, and relationships seem to matter", not "you can train it away". Absence of trials is from the researcher's search plus mine; say "no trial that we know of".
+
+### FC-024 — The DSM-5 lists "interpersonal rejection sensitivity" as a feature of one form of depression.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the wording was only seen on an unofficial mirror; the official APA text was not checked
+- Sources:
+  - T1 | https://doi.org/10.1176/appi.books.9780890425596 | DSM-5 record (content not verified)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: dropped for two reasons: unverified wording, and it pulls the item into diagnostic territory. The item must not mention the DSM or any diagnosis.
+
+## Do-Not-Assert List
+
+- FC-024: never mention the DSM, "atypical depression" or any diagnosis in connection with rejection sensitivity.
+- Never call rejection sensitivity, or RSD, a diagnosis or a disorder; never suggest a person has ADHD, depression, borderline or any other condition.
+- Never state a percentage for RSD in ADHD (the "99%" figure), or that RSD is inborn or neurological (FC-020).
+- Never mention borderline personality disorder or body dysmorphic disorder results from Gao et al. 2017 or Berenson et al. 2009.
+- Never suggest someone was abused or maltreated because they seem rejection-sensitive (FC-012 is a small link).
+- Never tell a person they are driving their partner away or causing a break-up (FC-006 is one lab, women only).
+- Never raise the dating-violence result (Downey et al. 2000) in conversation, or imply high-RS people are violent or aggressive (FC-007, FC-008 are small links).
+- Never say "rejection sensitivity causes depression / rumination / loneliness": these are links.
+- Never present the couple, startle, hot-sauce or ingratiation findings as general rules: one lab, mostly US students, often one sex.
+- Never claim a proven way to reduce rejection sensitivity (FC-023).
+- Do not say "Japan vs the US" (FC-018); do not use the A-RSQ reliability figure from the unpublished 2006 Columbia report.
+
+## Corrections to the Research
+
+- R-13: the correlations (.48 attachment anxiety, .46 self-esteem, .32 neuroticism, .34 social avoidance) come from a subsample of 245, not from all 685 internet respondents (checked in Berenson et al. full text). The self-esteem correlation is negative (r = −.46 with self-esteem, i.e. linked with lower self-esteem). Attachment avoidance r = .33 was missing.
+- R-02: the RSQ's second question asks how likely acceptance is (reverse-scored), not how likely rejection is. Wording fixed in FC-002.
+- R-03: the anxious-to-withdrawal link is from one adolescent sample (150 middle-schoolers); the adult A-RSQ measures only the anxious kind.
+- R-06: rewritten from "expecting rejection can help bring it about" (general) to one lab, dating couples, conflict path in women only.
+- R-08: the people-pleasing finding was "harsh rejection in self-defining situations", sex-specific per situation; the withdrawal finding is cross-sectional in men only.
+- R-09: the abstract says some associations "varied by type of sample" as well as being similar in clinical and community samples; both kept. BPD/BDD results excluded.
+- R-11: "RS grows out of earlier rejection" softened to "is linked with"; the maltreatment meta-analysis is correlational despite its "risk factor" conclusion.
+- R-12: split into a thin prospective finding (FC-013) and a supported overlap limitation (FC-014).
+- R-15: "Japan vs the US" replaced with "East Asian vs North American participants"; countries not confirmed.
+- R-16: van Asselt (2026) is a "critical reflection", not a review. PLoS ONE study has a published erratum (2026); it is context only.
+- S22 (DSM-5): wording not verifiable on the official text; dropped (FC-024, DO NOT USE).
+- Startle study (R-04): sample size still unseen; ruled Thin.
+- Myth "RS is fixed for life": not ruled as a myth; the counter-evidence is one adolescent study. Folded into FC-023 as a hedge.
+- Look-alikes "mind-reading / personalisation" had no source beyond the construct definition: not ledgered, so not for the item.
+
+## Green-Light
+
+- use: FC-001, FC-002, FC-014, FC-017
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-023
+- limitation only: FC-020, FC-021, FC-022

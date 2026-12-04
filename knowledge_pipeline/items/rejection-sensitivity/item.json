@@ -1,0 +1,526 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "rejection-sensitivity",
+    "name": "Rejection sensitivity",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "A tendency to anxiously expect rejection, to be quick to see it in what other people do, and to react strongly when it seems to happen, especially from people who matter. It is a three-step pattern (expect, notice, react) across many relationships, not a general view of oneself or a worry only about one partner.",
+    "explanation": "From the inside, it can feel like being on alert: before asking for something, the person is already sure of a no, and afterwards a short reply or a cancelled plan reads as proof they are not wanted. The hurt or anger that follows can feel out of proportion, even to them. Bracing for rejection often feels like a way to protect themselves. Zeph could explore what the person expected before the moment, what exactly the other person did, what other readings of it fit, and how they reacted: did they pull away, snap, or try harder to please?",
+    "mechanism": "Researchers in the lab that developed the idea describe it as a threat alarm: expecting rejection makes people watchful, so they read rejection into unclear behaviour more readily, and signs of rejection set off a strong reaction. Being on guard can feel protective in the moment. Over time, one lab's studies of US dating couples suggest the reactions can sometimes draw the rejection that was feared (found for women, not men, in the conflict part). Separately, a review of 75 studies by an independent team found the pattern goes with more low mood, anxiety and loneliness, as links rather than proven causes.",
+    "components": [
+      {
+        "name": "Anxious expectation",
+        "description": "Worrying about the answer and expecting a no before asking a friend, partner, family member or stranger for something."
+      },
+      {
+        "name": "Quick to notice rejection",
+        "description": "Reading deliberate rejection into unclear behaviour, such as a late reply or a partner seeming distant."
+      },
+      {
+        "name": "Strong reaction",
+        "description": "Reacting intensely when rejection seems to happen: hurt, anger or jealousy, pulling away, or trying harder to please."
+      }
+    ],
+    "indicators": [
+      "worries for a long time before asking a friend or family member for a favour or a loan, sure they will say no",
+      "puts off talking to a friend after upsetting them, certain the friend won't want to know",
+      "says \"they don't want me anymore\" after a late or short reply, a cancelled plan or a partner seeming distant",
+      "snaps at or accuses a partner or friend who seems to be cooling off",
+      "bends over backwards to win back someone who was cold to them",
+      "holds back from getting close to friends or partners \"so it won't hurt when they leave\""
+    ],
+    "applicability": [
+      "When a person describes dreading a request or a conversation because they are sure the answer will be no.",
+      "When they read an unclear moment (a slow reply, a change of plan, a quiet partner) as clear proof of being rejected, and the hurt or anger is strong.",
+      "When the same expect-notice-react loop shows up across different relationships: partners, friends, family or work."
+    ],
+    "limitations": [
+      "Overlaps with, but is not the same as, anxious attachment (worry about a partner's closeness and availability) and low self-esteem; they correlate fairly strongly, yet researchers treat rejection sensitivity as its own pattern. It also overlaps with rumination, going over things again and again, without being the same.",
+      "Myth: people sensitive to rejection are just \"clingy\". Studies describe several reactions, from hostility and jealousy to pulling away from closeness to trying harder to please.",
+      "Myth: expecting rejection protects you from being hurt. In one lab's couple studies, expecting rejection went with behaviour that drew more rejection and more break-ups, at least for women. Zeph must never tell anyone they are driving a partner away.",
+      "\"Rejection sensitive dysphoria\" (RSD) is a popular online label, not a research finding or a diagnosis. The claim that it affects nearly everyone with ADHD and is inborn does not come from research. If a person uses the term, Zeph can talk about rejection sensitivity instead, and must not suggest the person has any condition.",
+      "Much of the evidence comes from one lab with US students, often found in one sex only, and levels may differ between cultures. A match is a possibility to explore, not a fact about the person; sometimes the other person really is pulling away.",
+      "No trial that we know of has tested a way to lower rejection sensitivity. It isn't known to be fixed, and supportive relationships seem to matter, but Zeph should not promise it can be trained away. It is only weakly linked to past mistreatment, so Zeph must never suggest someone was mistreated because they seem rejection-sensitive."
+    ],
+    "aliases": [
+      "sensitivity to rejection",
+      "fear of rejection",
+      "rejection anxiety",
+      "expecting rejection"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "downey-feldman-1996",
+      "title": "Implications of rejection sensitivity for intimate relationships",
+      "authors": [
+        "Geraldine Downey",
+        "Scott I. Feldman"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1327",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1327",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "downey-feldman-ayduk-2000",
+      "title": "Rejection sensitivity and male violence in romantic relationships",
+      "authors": [
+        "Geraldine Downey",
+        "Scott Feldman",
+        "Ozlem Ayduk"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1111/j.1475-6811.2000.tb00003.x",
+      "url": "https://doi.org/10.1111/j.1475-6811.2000.tb00003.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "gao-2021",
+      "title": "Associations between rejection sensitivity, aggression, and victimization: A meta-analytic review",
+      "authors": [
+        "Shuling Gao",
+        "Mark Assink",
+        "Tianyuan Liu",
+        "Ko Ling Chan",
+        "Patrick Ip"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1177/1524838019833005",
+      "url": "https://doi.org/10.1177/1524838019833005",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trauma, Violence, & Abuse"
+      }
+    },
+    {
+      "key": "stewart-2026",
+      "title": "Rumination and rejection sensitivity: A meta-analysis",
+      "authors": [
+        "L. C. Stewart",
+        "S. D. Sorid",
+        "T. M. Olino"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1002/jclp.70136",
+      "url": "https://doi.org/10.1002/jclp.70136",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "downey-2004",
+      "title": "Rejection sensitivity and the defensive motivational system: Insights from the startle response to rejection cues",
+      "authors": [
+        "Geraldine Downey",
+        "Vivian Mougios",
+        "Ozlem Ayduk",
+        "Bonita E. London",
+        "Yuichi Shoda"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.0956-7976.2004.00738.x",
+      "url": "https://doi.org/10.1111/j.0956-7976.2004.00738.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "romero-canyas-2010-hostility",
+      "title": "Rejection sensitivity and the rejection-hostility link in romantic relationships",
+      "authors": [
+        "Rainer Romero-Canyas",
+        "Geraldine Downey",
+        "Kathy Berenson",
+        "Ozlem Ayduk",
+        "N. Jan Kang"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2009.00611.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2009.00611.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "berenson-2009",
+      "title": "Rejection sensitivity and disruption of attention by social threat cues",
+      "authors": [
+        "Kathy R. Berenson",
+        "Anett Gyurak",
+        "Ozlem Ayduk",
+        "Geraldine Downey",
+        "Matthew J. Garner",
+        "Karin Mogg",
+        "Brendan P. Bradley",
+        "Daniel S. Pine"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2009.07.007",
+      "url": "https://doi.org/10.1016/j.jrp.2009.07.007",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality",
+        "pmc": "PMC2771869"
+      }
+    },
+    {
+      "key": "romero-canyas-2010-ingratiation",
+      "title": "Paying to belong: When does rejection trigger ingratiation?",
+      "authors": [
+        "Rainer Romero-Canyas",
+        "Geraldine Downey",
+        "Kavita S. Reddy",
+        "Sylvia Rodriguez",
+        "Timothy J. Cavanaugh",
+        "Rosemary Pelayo"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0020013",
+      "url": "https://doi.org/10.1037/a0020013",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gao-2017",
+      "title": "Associations between rejection sensitivity and mental health outcomes: A meta-analytic review",
+      "authors": [
+        "Shuling Gao",
+        "Mark Assink",
+        "Andrea Cipriani",
+        "Kangguang Lin"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2017.08.007",
+      "url": "https://doi.org/10.1016/j.cpr.2017.08.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "innamorati-2014",
+      "title": "Construct validity and reliability of the Adult Rejection Sensitivity Questionnaire: A comparison of three factor models",
+      "authors": [
+        "Marco Innamorati",
+        "Michela Balsamo",
+        "Beth Fairfield",
+        "Mariantonietta Fabbricatore",
+        "Antonio Tamburello",
+        "Aristide Saggino"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1155/2014/972424",
+      "url": "https://doi.org/10.1155/2014/972424",
+      "publisher": "Hindawi",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Depression Research and Treatment"
+      }
+    },
+    {
+      "key": "downey-1998",
+      "title": "The self-fulfilling prophecy in close relationships: Rejection sensitivity and rejection by romantic partners",
+      "authors": [
+        "Geraldine Downey",
+        "Antonio L. Freitas",
+        "Benjamin Michaelis",
+        "Hala Khouri"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.75.2.545",
+      "url": "https://doi.org/10.1037/0022-3514.75.2.545",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Rejection sensitivity is a tendency to anxiously expect rejection, to be quick to see it in what other people do, and to react strongly when it seems to happen, especially from people who matter to you.",
+      "scope": "Adults and young people; the definition is used by several independent research teams.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Every team uses the definition first written by Downey and Feldman, so agreement is about wording rather than separate discovery.",
+        "The questionnaire also covers family and strangers, so it is not only about partners or close friends."
+      ],
+      "evidence": [
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introduces rejection sensitivity as a processing disposition to anxiously expect, readily perceive and overreact to rejection.",
+          "source_excerpt": "People who are sensitive to social rejection tend to anxiously expect, readily perceive, and overreact to it"
+        },
+        {
+          "source": "downey-feldman-ayduk-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines it as a disposition focused on rejection by significant others.",
+          "source_excerpt": "the disposition to anxiously expect, readily perceive, and intensely react to rejection by significant others"
+        },
+        {
+          "source": "gao-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent meta-analysis uses the same definition, including angry as well as anxious expectations.",
+          "source_excerpt": "tend to anxiously or angrily expect, readily perceive, and overreact to it"
+        },
+        {
+          "source": "stewart-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent meta-analysis treats rejection sensitivity as a distinct construct marked by negative biases.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "The lab that developed the idea describes it as a threat alarm that signs of rejection switch on automatically. In one small study, people high in it startled more strongly while viewing paintings of rejection, and paintings of acceptance did not calm them.",
+      "scope": "One lab's studies, mostly with US students; the startle study has not been repeated by another team.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The \"threat alarm\" idea is the authors' own theory; Zeph should not present it as settled biology or say a person's brain is wired this way."
+      ],
+      "evidence": [
+        {
+          "source": "downey-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Startle was stronger in high-RS people viewing rejection-themed paintings, and was not reduced when viewing acceptance-themed paintings.",
+          "source_excerpt": "not attenuated during viewing of acceptance themes"
+        },
+        {
+          "source": "romero-canyas-2010-hostility",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Same lab's summary of evidence that rejection sensitivity works as a defensive system.",
+          "source_excerpt": "evidence that rejection sensitivity functions as a defensive motivational system"
+        },
+        {
+          "source": "berenson-2009",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Same lab: rejection sensitivity predicted attention being pulled by social-threat words and avoidance of threatening faces.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "In studies from the lab that developed the idea, people who anxiously expected rejection were quicker to read deliberate rejection into other people's unclear behaviour, including a new partner's thoughtless behaviour.",
+      "scope": "One lab's studies of US college students; one of them was an experiment.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not yet repeated by an independent team; sample sizes were not checked."
+      ],
+      "evidence": [
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 2 and 3",
+          "evidence_summary": "An experiment showed anxious expecters perceive intentional rejection in ambiguous behaviour; a further study looked at new partners' insensitive behaviour.",
+          "source_excerpt": "people who anxiously expect rejection readily perceive intentional rejection in the ambiguous behavior of others"
+        },
+        {
+          "source": "berenson-2009",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Same lab: rejection sensitivity linked to attention being pulled by social-threat cues.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Studies from one lab suggest reactions take different forms: some people high in rejection sensitivity turn hostile or jealous, some pull back from close relationships, and some try harder to please the person who rejected them, depending on the person and situation.",
+      "scope": "Small samples of US students from one lab; some results in men only, others in one sex per situation.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The pulling-back result comes from a one-time survey of male students, so it shows a link, not a cause.",
+        "Zeph should not tie any reaction to a person's sex."
+      ],
+      "evidence": [
+        {
+          "source": "downey-feldman-ayduk-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Among men less invested in relationships, anxious expectations predicted less involvement in close relationships and avoiding social situations.",
+          "source_excerpt": "predicted reduced involvement in discretionary close relationships"
+        },
+        {
+          "source": "romero-canyas-2010-ingratiation",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Harsh rejection in a situation central to who they are led high-RS people to try to win approval, in one sex per situation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 4",
+          "evidence_summary": "Reports jealousy, hostility and less supportiveness among rejection-sensitive partners.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Across 75 studies, higher rejection sensitivity went with more low mood, anxiety and loneliness (moderate links), in community samples as well as people in treatment. These are links, not proof that one causes the other.",
+      "scope": "Pooled studies of adults and young people, community and clinical; plus one Italian community sample of 774 adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Mostly self-report questionnaires; some links varied by type of sample.",
+        "Zeph should say \"low mood\", not label the person as depressed."
+      ],
+      "evidence": [
+        {
+          "source": "gao-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled correlations of 0.332 with depression, 0.407 with anxiety and 0.386 with loneliness, similar in clinical and community samples.",
+          "source_excerpt": "similar for clinical and non-clinical (i.e., community) samples"
+        },
+        {
+          "source": "innamorati-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In 774 Italian adults, the adult questionnaire was related to self-reported low mood, anxiety and hopelessness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "It overlaps a fair bit with, but is not the same as, worry about closeness (attachment anxiety), low self-esteem and social avoidance: in one online adult sample, it still predicted outcomes once these were taken into account.",
+      "scope": "A subsample of 245 adults from one lab's online sample.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It also overlaps somewhat with neuroticism (a general tendency to feel negative emotions).",
+        "The evidence that it is distinct comes mostly from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "berenson-2009",
+          "stance": "supports",
+          "source_locator": "Method, Study 1 (subsample n = 245)",
+          "evidence_summary": "Correlations: attachment anxiety .48, self-esteem -.46, social avoidance and distress .34, neuroticism .32, attachment avoidance .33; the questionnaire predicts outcomes with these controlled.",
+          "source_excerpt": null
+        },
+        {
+          "source": "innamorati-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Restates the same correlations from the original sample.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Much of the evidence comes from one research group working with US students, much of the rest is questionnaire-based and shows links more than causes, and several key results were found in only one sex.",
+      "scope": "The research base as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"one group\" point comes from the author lists of the sources checked, not from a published review."
+      ],
+      "evidence": [
+        {
+          "source": "downey-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The conflict path in couples was found for high-RS women but not high-RS men.",
+          "source_excerpt": "Conflict processes ... were revealed for HRS women but not for HRS men"
+        },
+        {
+          "source": "romero-canyas-2010-ingratiation",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trying to win approval after rejection was found in one sex per situation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stewart-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for more research, especially over time and across development.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gao-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The mental health links are pooled correlations.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

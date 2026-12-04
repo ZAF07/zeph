@@ -1,0 +1,431 @@
+{
+  "framework": {
+    "slug": "epicureanism",
+    "name": "Epicureanism",
+    "domain": "philosophy",
+    "description": "An ancient Greek philosophy holding that a good life is a calm and pleasant one, reached by understanding which desires are natural and easy to meet, enjoying simple pleasures and friendship, and letting go of needless fears.",
+    "purpose": "Help a person look at what they want and fear, and ask which wants actually add to a calm life and which keep them chasing.",
+    "limitations": "An ancient view of the good life, not a tested treatment. \"Pleasure\" here means calm and freedom from pain, not indulgence, and the advice to withdraw from public life does not suit everyone. Zeph should offer it as one way of seeing things."
+  },
+  "item": {
+    "slug": "kinds-of-desire",
+    "name": "Kinds of desire",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Epicurus's way of sorting wants into three kinds: natural and necessary (food, shelter, freedom from pain, what we need to live well), natural but not necessary (fancier versions of those, like expensive food), and empty (wants with no limit, such as for fame or ever more wealth, that come from a mistaken belief about what we need). Unlike a rule to want less, it is a question to ask of each want: does meeting it end a real pain, or does the wanting just move on?",
+    "explanation": "From the inside, an empty want can feel like a need: \"once I hit the next salary, the bigger flat, the promotion, I'll be fine\", and then the finish line moves. Epicurus thought the trouble lies in the belief behind the want, not in the body or in wanting as such. Wanting food, comfort or respect is not the problem in itself; the question is whether a want ever has a finish line. Zeph could explore what the person thinks getting the thing would give them, whether they already have the basics it is meant to protect, and what would happen if they got it, or didn't. The aim is to help someone see which wants add to a calm life and which keep them chasing, never to judge what they want.",
+    "mechanism": "In Epicurus's view, natural wants have a built-in limit: once thirst is quenched, it is quenched. Empty wants, he thought, rest on a belief (that more money, status or admiration will finally be enough or make you safe), and since the belief sets no limit, each gain is followed by a new target. He held that this keeps the mind unsettled. His remedy is to question the belief, not to fight the want.",
+    "components": [
+      {
+        "name": "Natural and necessary",
+        "description": "Wants that remove real pain or are needed for life and a good life, such as food when hungry, shelter, rest and, scholars usually add, friendship. They have a limit and are fairly easy to meet."
+      },
+      {
+        "name": "Natural but not necessary",
+        "description": "Wants that add variety to a pleasure but don't remove pain, such as expensive food. Fine to enjoy if they do no harm; the risk is coming to depend on them."
+      },
+      {
+        "name": "Empty",
+        "description": "Wants with no limit that come from a mistaken belief, such as for fame, honours or ever more wealth. An ancient note on the text gives crowns and statues in one's honour as the example."
+      },
+      {
+        "name": "The weighing question",
+        "description": "Asking of any want: what will happen if I get it, and what if I don't? If going without brings no real pain, it is not necessary."
+      }
+    ],
+    "indicators": [
+      "says they will be happy \"once I get the next raise, promotion or house\", and the target has moved each time they reached it",
+      "got the raise, car or bigger flat, says it felt good for a bit, then says \"it's still not enough\"",
+      "says that more money or status would finally make them feel safe, even though their basics are covered",
+      "each time they catch up with a friend's pay or home, picks a new person to match and says they're still behind",
+      "skips sleep, friends or health to chase more money or recognition, and can't say what amount would be enough",
+      "is weighing a big purchase or career move mostly for how it looks and asks \"is it worth it?\""
+    ],
+    "applicability": [
+      "When a person describes chasing a goal (pay, possessions, followers, status) where each success is followed by a new target.",
+      "When they ask whether something they want is worth it, or say they don't know why getting it didn't feel better.",
+      "When they feel guilty about any treat at all, as if all wanting were bad: the idea can show that Epicurus allowed harmless pleasures."
+    ],
+    "limitations": [
+      "Not for someone short of money for rent, food or bills. Those are natural and necessary wants, and in large US studies higher income goes with more everyday happiness for most people (a link, not proof of cause); telling them to want less would be unkind and wrong.",
+      "Never call a wish for fair pay, respect or recognition \"empty\". Wanting respect from others looks like a basic human motive, and even Epicurus allowed that seeking standing for safety was natural if it really brought safety. The point is aimed at limitless, belief-driven chasing.",
+      "The three kinds have fuzzy edges, so Zeph should not sort a person's wants for them. The sort is a question the person can ask themselves, and a match is a hypothesis, not a verdict on what they want.",
+      "Often mistaken for: \"Epicurean means living for food, wine and luxury.\" Epicurus said his pleasure was not \"the pleasures of the prodigal\" (people who waste money on excess) but freedom from bodily pain and mental trouble, and he was famously content with little.",
+      "Often mistaken for: \"Science shows money stops making you happier above $75,000.\" That plateau was overstated; later US work, including one of its own authors, found everyday happiness keeps rising with income for most people, flattening only among the least happy.",
+      "Often confused with Stoic advice, as Epictetus (one Stoic, writing centuries later) gives it. He treats wealth and reputation as neither good nor bad and tells beginners to hold back desire for now; Epicurus aims at pleasure as freedom from pain and worry and allows harmless natural pleasures. The two are not the same, and Epictetus rejected Epicureanism.",
+      "Overlaps with materialism and with goals about money, fame and image (what psychologists call extrinsic goals), but is not the same: research links putting wealth, fame and image above relationships and growth with lower well-being, while wanting those things on its own shows no clear link. None of this research tests Epicurus's sort, and it only shows that things go together, not that one causes the other. Comparing yourself with others seems to matter for how satisfied people feel, though whether income itself still matters is debated.",
+      "A philosophy idea, not tested advice. Offer it as one way of seeing things."
+    ],
+    "aliases": [
+      "natural and necessary desires",
+      "empty desires",
+      "vain desires",
+      "Epicurean classification of desires",
+      "natural vs empty desires"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "hicks-dl-10-epicurus",
+      "title": "Lives of Eminent Philosophers, Book X: Epicurus (tr. R. D. Hicks)",
+      "authors": [
+        "Diogenes Laertius"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=10:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. D. Hicks",
+        "note": "Loeb Classical Library. Holds the Letter to Menoeceus and the Principal Doctrines."
+      }
+    },
+    {
+      "key": "bailey-1926-extant-remains",
+      "title": "Epicurus: The Extant Remains",
+      "authors": [
+        "Cyril Bailey"
+      ],
+      "publication_year": 1926,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/EpicurusTheExtantRemainsBaileyOxford1926_201309",
+      "publisher": "Clarendon Press (Oxford), via Internet Archive",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Cyril Bailey",
+        "note": "Text, translation and commentary, including the Vatican Sayings."
+      }
+    },
+    {
+      "key": "konstan-sep-epicurus",
+      "title": "Epicurus",
+      "authors": [
+        "David Konstan"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epicurus/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2005; substantive revision 2022."
+      }
+    },
+    {
+      "key": "okeefe-iep-epicurus",
+      "title": "Epicurus (341-271 B.C.E.)",
+      "authors": [
+        "Tim O'Keefe"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/epicur/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year given is the year it was read."
+      }
+    },
+    {
+      "key": "robitzsch-2022",
+      "title": "A Functional Reading of the Epicurean Classification of Desires",
+      "authors": [
+        "Jan Maximilian Robitzsch"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1515/apeiron-2020-0048",
+      "url": "https://doi.org/10.1515/apeiron-2020-0048",
+      "publisher": "Walter de Gruyter",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Apeiron",
+        "volume": "55",
+        "pages": "193-217"
+      }
+    },
+    {
+      "key": "dittmar-2014",
+      "title": "The relationship between materialism and personal well-being: A meta-analysis",
+      "authors": [
+        "Helga Dittmar",
+        "Rod Bond",
+        "Megan Hurst",
+        "Tim Kasser"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0037409",
+      "url": "https://doi.org/10.1037/a0037409",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Epicurus sorts desires into three kinds: natural and necessary; natural but not necessary; and neither natural nor necessary. He says the third kind comes from \"empty\" or \"illusory\" opinion, a mistaken belief about what we need.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Empty\", \"vain\", \"groundless\" and \"illusory\" are different translations of the same Greek idea."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 29; Letter to Menoeceus 127",
+          "evidence_summary": "Gives the three-way sort of desires; the third kind is due to illusory opinion.",
+          "source_excerpt": "Of our desires some are natural and necessary; others are natural, but not necessary; others, again, are neither natural nor necessary, but are due to illusory opinion"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Commentary on PD 29, pp. 367-368",
+          "evidence_summary": "Reads PD 29 as a three-class division, backed by the Letter to Menoeceus 127 and Vatican Saying 20.",
+          "source_excerpt": "a more elaborate division into three classes"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Names natural and necessary, natural but unnecessary, and empty desires, the last coming from empty belief.",
+          "source_excerpt": "kenodoxia or empty belief"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "Describes natural and necessary, natural but non-necessary, and vain and empty desires such as for power, wealth and fame.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "definition",
+      "statement": "Epicurus's method is to weigh each desire by asking what will happen if you get it and what will happen if you don't. Not every pleasure is worth choosing, and some pains are worth bearing.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The question comes from the Vatican Sayings, some of which may be by Epicurus's followers; the Letter to Menoeceus makes the same point about weighing."
+      ],
+      "evidence": [
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 71",
+          "evidence_summary": "Every desire should be met with the question of what follows if it is, or is not, fulfilled.",
+          "source_excerpt": "what will happen to me, if the object of my desire is accomplished and what if it is not?"
+        },
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus 129",
+          "evidence_summary": "Not every pleasure is chosen, and not every pain is avoided.",
+          "source_excerpt": "not all pleasure is choiceworthy, just as all pain is an evil and yet not all pain is to be shunned"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Pleasures and pains are weighed; Epicurus urged limiting desires rather than increasing them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Natural desires have a built-in limit and are easy to meet. Empty desires have no limit, so getting more does not end the wanting: \"the wealth of vain fancies recedes to an infinite distance.\"",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A philosophical claim about how desire works, not a measured finding. It is not the same as the psychology of getting used to gains, which is partial and varies by person."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 15; Letter to Menoeceus 130",
+          "evidence_summary": "Nature's wealth is limited and easy to get; the wealth of vain fancies has no end.",
+          "source_excerpt": "Nature's wealth at once has its bounds and is easy to procure; but the wealth of vain fancies recedes to an infinite distance"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Sayings 25 and 68",
+          "evidence_summary": "Unlimited wealth is called great poverty; nothing is enough for someone to whom enough seems little.",
+          "source_excerpt": "Nothing is sufficient for him to whom what is sufficient seems little"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "Natural and necessary desires are easy to satisfy and limited; vain desires have no natural limit.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Empty desires come from false beliefs, not from the body. Epicurus says it is not the stomach that can never be filled, but \"the false opinion that the stomach needs an unlimited amount to fill it.\"",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The stomach saying is from the Vatican collection, where a few sayings are by Epicurus's followers. Some scholars add that society teaches many of these beliefs; that is their reading."
+      ],
+      "evidence": [
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 59",
+          "evidence_summary": "The endless wanting lies in a false belief, not in the stomach.",
+          "source_excerpt": "It is not the stomach that is insatiable, as is generally said, but the false opinion that the stomach needs an unlimited amount to fill it"
+        },
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 29-30",
+          "evidence_summary": "The third kind of desire is due to illusory opinion; when a desire won't go, the cause is the opinion, not the desire's nature.",
+          "source_excerpt": null
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Empty desires come from empty belief.",
+          "source_excerpt": "kenodoxia or empty belief"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "Vain desires are taught by society and by false beliefs about what we need.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "The sort is not a call to give up pleasure. Epicurus says to meet necessary desires, and natural ones too \"if they bring no harm\", and that people who need luxury least enjoy it most. Scholars add that he warns against coming to depend on luxuries.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Scholars differ on how freely Epicurus thought natural but unneeded desires should be met."
+      ],
+      "evidence": [
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 21",
+          "evidence_summary": "Meet the necessary desires and the physical ones if harmless; reject the harmful. Bailey's \"physical\" is the same idea others translate as \"natural\".",
+          "source_excerpt": "we shall obey her if we fulfil the necessary desires and also the physical, if they bring no harm to us"
+        },
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus 130",
+          "evidence_summary": "Those who need luxury least enjoy it most.",
+          "source_excerpt": "they have the sweetest enjoyment of luxury who stand least in need of it"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "Extravagant food need not be spurned when available, but depending on such goods leads to unhappiness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "The lines between the three kinds are not sharp. Epicurus says some strong natural desires are also driven by empty opinion, and a scholar finds that which desires fall into which kind is unclear.",
+      "scope": "Epicurus's texts and one peer-reviewed philosophy paper. A question of interpretation, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Bailey guesses PD 30 is about romantic love; that is his reading, not a fact."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 30",
+          "evidence_summary": "Some natural desires that bring no pain when unmet, though chased hard, are also due to illusory opinion.",
+          "source_excerpt": "though their objects are vehemently pursued, are also due to illusory opinion"
+        },
+        {
+          "source": "robitzsch-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The practical point of the classification is clear, but which desires belong in which class is not.",
+          "source_excerpt": "which desires fall into which class is not"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Commentary on PD 30, p. 368",
+          "evidence_summary": "PD 30 concerns physical but unneeded desires whose pull is violent and prolonged.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "No study tests Epicurus's three-way sort or shows that using it helps people. Related psychology on materialism is mostly correlational self-report, and its authors call for experimental and long-term work.",
+      "scope": "Searches of the philosophy and psychology literature up to 2026; a small study could exist.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A claim that something is missing, so it can be overturned by one good study."
+      ],
+      "evidence": [
+        {
+          "source": "dittmar-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says understanding the processes behind materialism needs more experimental, longitudinal and developmental research.",
+          "source_excerpt": "likely will require more experimental, longitudinal, and developmental research"
+        },
+        {
+          "source": "robitzsch-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A textual and philosophical study of the classification; no empirical test is cited.",
+          "source_excerpt": null
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Presents the scheme as ethical theory, with no empirical test.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "examining-impressions",
+    "name": "Examining impressions",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A Stoic practice from Epictetus: pausing to test a first impression (how something first appears to the mind) before agreeing that it is true, instead of accepting it unexamined. The main test is whether the impression concerns something up to you: your own judgements, wants and choices.",
+    "explanation": "From the inside, a first impression does not feel like an opinion. It feels like the plain truth: \"she ignored me\", \"this is a disaster\", \"he insulted me\". Epictetus suggested meeting it with a short pause, in Long's translation: \"Appearances, wait for me a little: let me see who you are, and what you are about\", and not letting it run on into vivid pictures of what will follow. This is a philosophy practice to offer, not a treatment shown to work. Zeph could explore what actually happened versus the verdict added to it, which part of the situation is up to the person, and what they would choose to do once the first rush has passed.",
+    "mechanism": "The Stoics held that people are disturbed not by things but by their judgements about them, and that the emotion proper follows once a judgement is agreed to. They saw first jolts (a startle, turning pale, a flash of hurt) as involuntary, so the practice works on the next step, agreeing, not on the jolt. Epictetus taught that each time you go along with an angry impression you feed the habit, and each time you resist it, it weakens, though habit alone is never enough. This fits a mainstream line of emotion research (appraisal theories) and lab studies where rethinking a situation eased emotion somewhat in short lab tasks, while pushing the feeling down did not, but none of this tests the Stoic practice itself.",
+    "components": [
+      {
+        "name": "Pause",
+        "description": "Not acting or agreeing at once; in Epictetus's words, asking the impression to \"wait for me a little\"."
+      },
+      {
+        "name": "Name it as an impression",
+        "description": "Telling a harsh impression that it is an appearance, not yet a fact about how things are."
+      },
+      {
+        "name": "Separate what happened from the verdict",
+        "description": "Keeping to what was seen or said (\"he spoke ill of me\") before the added judgement (\"I have been harmed\")."
+      },
+      {
+        "name": "Ask \"is this up to me?\"",
+        "description": "Checking whether the impression concerns the person's own judgements, wants and choices, or something outside them."
+      },
+      {
+        "name": "Agree or decline",
+        "description": "Deciding whether to go along with the impression, instead of letting it decide for you."
+      }
+    ],
+    "indicators": [
+      "says \"she ignored me, so she must hate me\" after one unanswered message, treating the first reading as fact",
+      "runs from a small setback straight into a vivid chain of what comes next (\"I'll lose my job, then the flat...\")",
+      "says \"he insulted me\" about a blunt comment, then stays angry about it all day",
+      "describes what someone did as a verdict (\"he's so lazy\", \"she did it badly\") rather than what they actually did",
+      "fires off an angry text or makes a snap decision in the moment, then regrets it later",
+      "stays stirred up for days about something outside their hands, like what a colleague privately thinks of them or a decision someone else has already made",
+      "says \"maybe I'm reading too much into this\" and asks for a way to check"
+    ],
+    "applicability": [
+      "When a person reports a strong first reaction to a message, comment or event and treats that reaction as plain fact.",
+      "When they are about to act on a hot first reaction (send the text, quit, confront someone) and say they want to be steadier.",
+      "When they show interest in Stoic ideas, or ask for a way to pause and check their own reading of a situation."
+    ],
+    "limitations": [
+      "This is a Stoic philosophy practice, not a proven therapy. No study has tested examining impressions on its own; the few studies of Stoic training are small and test whole packages. Zeph should offer it as an idea to try, never as a technique shown to work.",
+      "It is not suppressing feelings or aiming to feel nothing. The Stoics accepted first jolts as involuntary, valued some good feelings, and Epictetus did not want people \"like a statue\". Honestly, though, he said you may sympathise and even lament with a grieving friend, but not grieve inwardly, which some people will find cold.",
+      "Thinking the right way does not stop all upset. On the Stoic view the first jolt comes anyway; the practice is about what you agree to next.",
+      "It does not mean the problem is \"all in your head\". The practice keeps the facts (he did say that; the child is sick) and questions only the added verdict. Its full Stoic test also rests on a demanding, disputed claim that things outside your choices (health, money, reputation, how others treat you) are not truly good or bad; Zeph can offer the \"is this up to me?\" sort without insisting a loss does not matter.",
+      "\"Up to you\" means your own judgements, wants and choices, not outcomes in the world. Some evidence suggests rethinking a stressor may not help as much when the person could change the situation, but a later, larger study failed to replicate a related finding, so this caution is mixed and modern, not Stoic. Zeph must not use it to talk someone out of acting on a problem they can fix.",
+      "It overlaps with replacing a thought: Epictetus also advised meeting a base impression with \"some other beautiful and noble appearance\". So it is mostly about accuracy and what is up to you, but not wholly separate from positive thinking.",
+      "Often linked to cognitive behavioural therapy (CBT): founders of cognitive therapies named Epictetus as a forerunner, but CBT's evidence is not evidence for this Stoic practice. One way to see the difference, roughly: a CBT thought record mostly weighs evidence, while the Stoic test adds \"is this up to me, and is it really bad?\" Mindful decentering steps back from a thought without judging it; this practice steps back and then judges.",
+      "A match is a guess about the moment, not a fact about the person. Some first reactions are accurate, and some anger or grief is a fitting response to real harm."
+    ],
+    "aliases": [
+      "testing impressions",
+      "examining appearances",
+      "correct use of impressions",
+      "the Stoic pause",
+      "withholding assent"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "epictetus-discourses-3-12",
+      "title": "Discourses 3.12: About exercise (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=3:chapter=12",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-18",
+      "title": "Discourses 2.18: How we must struggle against appearances (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=18",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-encheiridion-1",
+      "title": "Encheiridion 1 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-encheiridion-5",
+      "title": "Encheiridion 5 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=5",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-encheiridion-20",
+      "title": "Encheiridion 20 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=20",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "seneca-de-ira-2",
+      "title": "On Anger (De Ira), Book II (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_II",
+      "publisher": "Wikisource",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2008, revised 2025."
+      }
+    },
+    {
+      "key": "sep-stoicism",
+      "title": "Stoicism",
+      "authors": [
+        "Dirk Baltzly"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "brown-2022",
+      "title": "Can stoic training develop medical student empathy and resilience? A mixed-methods study",
+      "authors": [
+        "Megan E. L. Brown",
+        "Alexander MacLellan",
+        "William Laughey",
+        "Usmaan Omer",
+        "Ghita Himmi",
+        "Tim LeBon",
+        "Gabrielle M. Finn"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1186/s12909-022-03391-x",
+      "url": "https://doi.org/10.1186/s12909-022-03391-x",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Medical Education"
+      }
+    },
+    {
+      "key": "boostani-2026-rct",
+      "title": "The Effectiveness of a Stoicism-Based Educational Package on Psychological Distress and Self-Efficacy in Patients Under Hemodialysis: A Randomized Controlled Trial",
+      "authors": [
+        "Amirhossein Boostani",
+        "Amirmohamad Momeni",
+        "Mohammad-Ali Cheraghi",
+        "Fatemeh Salmani",
+        "Mozhgan Moshtagh"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1002/hsr2.73336",
+      "url": "https://doi.org/10.1002/hsr2.73336",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health Science Reports"
+      }
+    },
+    {
+      "key": "boostani-2025-review",
+      "title": "Application of Stoic Philosophy Teachings in Nursing and Allied Health: A Scoping Review",
+      "authors": [
+        "Amirhossein Boostani",
+        "Seyed Amirhossein Vahhabzadeh Mousavi",
+        "Khalil Momeni",
+        "Morteza Arab-Zozani"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1177/23779608251408240",
+      "url": "https://doi.org/10.1177/23779608251408240",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "SAGE Open Nursing"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "For Epictetus, an impression is how something first appears to the mind, and assent is agreeing that it is true. Examining impressions means testing an impression before agreeing with it, instead of accepting it unexamined.",
+      "scope": "What Epictetus taught, as read in his text and by modern scholars.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Older translations say \"appearance\" where modern ones say \"impression\"; the idea is the same."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-12",
+          "stance": "supports",
+          "source_locator": "Discourses 3.12",
+          "evidence_summary": "Says an appearance should not be accepted without examination, and pictures the mind as a night watch asking each one for its pass.",
+          "source_excerpt": "we ought not to accept an appearance without examination"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the use of impressions and moral progress",
+          "evidence_summary": "Humans can examine impressions through the faculty of assent; progress begins by slowing down to reflect before assenting.",
+          "source_excerpt": "slowing down one's thought processes to allow for reflection prior to assent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Epictetus's first test for a harsh impression: tell it \"you are an appearance, and in no manner what you appear to be\", then ask if it relates to what is up to you (your judgements, wants and choices). If not, \"be ready to say, that it does not concern you\".",
+      "scope": "Epictetus's Encheiridion, a later digest of his teaching, in George Long's translation.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Up to you\" means opinion, impulse, desire and aversion, not outcomes in the world; it is not the same as \"what you can fix\".",
+        "The Encheiridion is a short digest and is thinner than the Discourses."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-encheiridion-1",
+          "stance": "supports",
+          "source_locator": "Encheiridion 1",
+          "evidence_summary": "Advises saying to every harsh appearance that it is only an appearance, then examining whether it relates to what is in our power.",
+          "source_excerpt": "be ready to say, that it does not concern you"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "The Stoics held that people are disturbed not by things but by their judgements about them; an insult hurts through the judgement that it is an insult. On their view the emotion proper follows once that judgement is agreed to.",
+      "scope": "What the Stoics taught; as a claim about modern psychology it is untested and partial.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Well established as Stoic teaching, not as psychology. Emotion research does not say judgement is the only cause of emotion."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-encheiridion-5",
+          "stance": "supports",
+          "source_locator": "Encheiridion 5",
+          "evidence_summary": "States that people are disturbed by their opinions about things, not by the things.",
+          "source_excerpt": "Men are disturbed not by the things which happen, but by the opinions about the things"
+        },
+        {
+          "source": "epictetus-encheiridion-20",
+          "stance": "supports",
+          "source_locator": "Encheiridion 20",
+          "evidence_summary": "What irritates is one's opinion that something is insulting; advises not being carried away by the appearance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section on the passions",
+          "evidence_summary": "In Stoic theory each passion follows on the person's act of assent.",
+          "source_excerpt": "each passion follows upon the agent's act of assent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "The Stoics held that first jolts (turning pale, a startle, a flash of hurt) are involuntary and are not yet the emotion. The practice works on the next step, agreeing with the impression, not on stopping the first jolt.",
+      "scope": "What Seneca and later Stoics taught about emotion.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-2",
+          "stance": "supports",
+          "source_locator": "Book II, 2.3-2.4",
+          "evidence_summary": "The first movement is involuntary and reason cannot escape it, as we cannot help blinking when fingers dart at our eyes.",
+          "source_excerpt": "the first emotion is involuntary, and is, as it were, a preparation for a passion"
+        },
+        {
+          "source": "sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section on the passions",
+          "evidence_summary": "Describes Stoic pre-emotions as emotional reactions that happen without assent.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Direct evidence on Stoic practice is thin: uncontrolled before-and-after studies and two small randomised trials of an 8-week, multi-part Stoic training for people on kidney dialysis (hemodialysis). No study has tested examining impressions on its own.",
+      "scope": "Published studies of Stoic training up to 2026; the trials are of one clinical group from one team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study tests it alone\" comes from a search and a scoping review, not a systematic review.",
+        "The trials test a whole Stoic package in people on kidney dialysis, so they say little about this one practice for an ordinary adult."
+      ],
+      "evidence": [
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Methods and Results",
+          "evidence_summary": "A 12-day online Stoic training for 24 medical students, measured before and after with no control group; the numbers were mixed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2026-rct",
+          "stance": "supports",
+          "source_locator": "Methods and Results",
+          "evidence_summary": "A randomised trial of 50 people on kidney dialysis found less distress after 8 weeks of a multi-part Stoic training than in a control group.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Of 28 Stoic studies in nursing and allied health, most were theoretical and few were interventional; calls for more trials.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "The test rests on a demanding Stoic value claim: that things outside your choices (health, money, reputation, how others treat you) are not truly good or bad. Many people, and many philosophers, do not accept this.",
+      "scope": "The Stoic theory of value, as Epictetus states it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph can offer the \"is this up to me?\" sort without insisting that a loss does not matter."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-encheiridion-1",
+          "stance": "supports",
+          "source_locator": "Encheiridion 1",
+          "evidence_summary": "What is not in our power is to be met with the thought that it does not concern you.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections on externals and on objections",
+          "evidence_summary": "Body, possessions, relationships and reputation are called indifferent; notes tensions in this view and Pascal's objection.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Epictetus also advises meeting a base impression with \"some other beautiful and noble appearance\", so the practice partly overlaps with replacing a thought, not only checking it.",
+      "scope": "One passage of Epictetus's Discourses.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How central this is to the practice is not argued by a scholarly source here."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Advises bringing in a better impression to oppose a base one.",
+          "source_excerpt": "bring in to oppose it some other beautiful and noble appearance"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on moral progress",
+          "evidence_summary": "Cites Discourses 2.18 on changing dispositions through practice in giving more fitting responses.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}
