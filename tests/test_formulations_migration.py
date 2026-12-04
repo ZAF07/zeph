@@ -11,12 +11,12 @@ from tests.knowledge_base_helpers import publish_breath_entry
 EMBEDDING = "[" + ",".join(["0.1"] * 384) + "]"
 
 
-def downgrade_to_0132(database_url: str) -> None:
+def downgrade_to_0133(database_url: str) -> None:
     """Go back to just before Formulations."""
     config = Config()
     config.set_main_option("script_location", str(MIGRATIONS_DIR))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0132")
+    command.downgrade(config, "0133")
 
 
 def add_user_with_a_pattern(engine: Engine) -> tuple[str, str]:
@@ -46,7 +46,7 @@ def add_user_with_a_pattern(engine: Engine) -> tuple[str, str]:
 def test_an_existing_install_gets_formulations_and_keeps_its_patterns(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to_0132(database_url)
+    downgrade_to_0133(database_url)
     try:
         assert "formulations" not in inspect(engine).get_table_names()
         _, pattern_id = add_user_with_a_pattern(engine)

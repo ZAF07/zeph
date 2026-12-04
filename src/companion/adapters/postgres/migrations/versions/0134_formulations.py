@@ -14,8 +14,8 @@ published.
 `curiosities.formulation_id` and `knowledge_version_id` get their foreign
 keys. A Curiosity goes with its Formulation.
 
-Revision ID: 0133
-Revises: 0132
+Revision ID: 0134
+Revises: 0133
 Create Date: 2026-12-04
 """
 
@@ -23,8 +23,8 @@ from collections.abc import Sequence
 
 from alembic import op
 
-revision: str = "0133"
-down_revision: str | None = "0132"
+revision: str = "0134"
+down_revision: str | None = "0133"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
