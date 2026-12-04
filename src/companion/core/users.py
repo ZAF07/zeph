@@ -163,9 +163,8 @@ class UserService:
         """Save a User's onboarding answers and mark onboarding done.
 
         Answering again updates the answers but keeps the first completion time.
-        The Check-in choices are saved with the rest. With User Memory on, the
-        name and "What brings you here?" answers are also saved as Memory
-        Items.
+        The Check-in choices are saved with the rest. The name and "What
+        brings you here?" answers are also saved as Memory Items.
 
         Args:
             user: The User onboarding.
@@ -187,7 +186,6 @@ class UserService:
             name=clean_name(answers.name),
             onboarding_reasons=answers.onboarding_reasons,
             onboarding_note=note,
-            user_memory_enabled=answers.user_memory_enabled,
             country=check_country(answers.country),
             time_zone=check_time_zone(answers.time_zone),
             ai_notice_acknowledged_at=user.ai_notice_acknowledged_at or now,
@@ -206,8 +204,7 @@ class UserService:
     ) -> User:
         """Change a User's name, own switches, directness, country or time zone.
 
-        Only the User Memory and Photo Viewing settings, directness, noting
-        evidence on a Pattern they disagreed with and time zone are marked
+        Only the Photo Viewing setting, directness and time zone are marked
         as changed in chat or on the Dashboard, and only when their value
         really changes.
 
@@ -222,23 +219,15 @@ class UserService:
 
         Raises:
             InvalidProfileError: If a new value is not acceptable.
-            FeatureNotAvailableError: If it turns User Memory or Photo Viewing
-                on or off while the Admin side has it off; nothing is changed.
+            FeatureNotAvailableError: If it turns Photo Viewing on or off
+                while the Admin side has it off; nothing is changed.
         """
         changed = []
-        if changes.user_memory_enabled not in (None, user.user_memory_enabled):
-            self._features.require_available(user.id, Feature.USER_MEMORY)
-            changed.append(ChatSetting.USER_MEMORY)
         if changes.photo_viewing_enabled not in (None, user.photo_viewing_enabled):
             self._features.require_available(user.id, Feature.PHOTO_VIEWING)
             changed.append(ChatSetting.PHOTO_VIEWING)
         if changes.directness not in (None, user.directness):
             changed.append(ChatSetting.DIRECTNESS)
-        if changes.contested_gathering_enabled not in (
-            None,
-            user.contested_gathering_enabled,
-        ):
-            changed.append(ChatSetting.CONTESTED_GATHERING)
         check_ins = user.check_ins
         if changes.time_zone not in (None, user.time_zone):
             changed.append(ChatSetting.TIME_ZONE)
@@ -246,11 +235,6 @@ class UserService:
         updated = replace(
             record_where_changed(user, changed, changed_by, self._clock.now()),
             name=clean_name(changes.name) if changes.name is not None else user.name,
-            user_memory_enabled=(
-                changes.user_memory_enabled
-                if changes.user_memory_enabled is not None
-                else user.user_memory_enabled
-            ),
             photo_viewing_enabled=(
                 changes.photo_viewing_enabled
                 if changes.photo_viewing_enabled is not None
@@ -260,11 +244,6 @@ class UserService:
                 changes.directness
                 if changes.directness is not None
                 else user.directness
-            ),
-            contested_gathering_enabled=(
-                changes.contested_gathering_enabled
-                if changes.contested_gathering_enabled is not None
-                else user.contested_gathering_enabled
             ),
             country=(
                 check_country(changes.country)

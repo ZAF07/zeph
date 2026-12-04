@@ -4,7 +4,7 @@ from enum import StrEnum
 from uuid import UUID
 
 from companion.core.admin_users import refuse_if_last_admin
-from companion.core.models import Familiarity, PlatformSettings, User, UserSnapshot
+from companion.core.models import PlatformSettings, User, UserSnapshot
 from companion.core.platform_settings import (
     DATA_DELETED_REPLY,
     DATA_DELETION_CONFIRMATION_WORD,
@@ -22,11 +22,12 @@ def delete_user_data(repositories: Repositories, user_id: UUID) -> None:
     """Delete a User's data in one transaction, keeping their account.
 
     Their Conversations and messages, Model Call Log entries, Memory Items,
-    Day Summaries, Shared Photos, Life Threads, Observations, Patterns
-    (hidden ones too), Move Outcomes, Curiosities, User Portrait, Personal Stickers,
-    Check-in history, connection tokens and Telegram Connection go. Their
-    profile, settings, Usage, Safeguard Events and Feature Switches stay.
-    The Companion is new to them again (their Familiarity).
+    Day Summaries, Shared Photos, Life Threads, Observations, Patterns and
+    Formulations with their evidence, Move Outcomes, Curiosities, User
+    Portrait, Personal Stickers, Check-in history, connection tokens and
+    Telegram Connection go.
+    Their profile, settings, Usage, Safeguard Events and Feature Switches
+    stay.
 
     Args:
         repositories: Where the User's data is stored.
@@ -37,8 +38,8 @@ def delete_user_data(repositories: Repositories, user_id: UUID) -> None:
         in_transaction.conversations.delete_for_user(user_id)
         in_transaction.model_calls.delete_for_user(user_id)
         in_transaction.user_memory.delete_for_user(user_id)
-        in_transaction.explorations.delete_for_user(user_id)
         in_transaction.curiosities.delete_for_user(user_id)
+        in_transaction.formulations.delete_for_user(user_id)
         in_transaction.observations.delete_for_user(user_id)
         in_transaction.patterns.delete_for_user(user_id)
         in_transaction.life_threads.delete_for_user(user_id)
@@ -48,7 +49,6 @@ def delete_user_data(repositories: Repositories, user_id: UUID) -> None:
         in_transaction.check_ins.delete_for_user(user_id)
         in_transaction.connection_tokens.delete_for_user(user_id)
         in_transaction.telegram_connections.delete_for_user(user_id)
-        in_transaction.users.save_familiarity(user_id, Familiarity.NEW)
 
 
 def _delete_user(repositories: Repositories, user_id: UUID) -> bool:

@@ -14,8 +14,9 @@ All of these are written when a Conversation ends (after the quiet gap, `convers
 | **Day Summary** | One per User per day: what was said, the mood arc, what Zeph offered and how it landed | Step a, rewritten from all of that day's messages | Newest 3 go into every reply; older ones found by meaning | `day_summaries` | `core/post_conversation.py`, `core/memory_retrieval.py` |
 | **Shared Photo** | A photo that matters, with a description and why it matters ("Miso is their cat") | Step a, only while Photo Viewing works | All of them go into the reply when the Reply Plan picks the "Shared Photos" group | `shared_photos` | `core/photos.py` |
 | **Life Thread** | An ongoing story ("job hunt", "falling-out with sister"), open or settled | Step b, one model call | Recall, before every reply (`ThreadReminder`) | `life_threads` | `core/life_threads.py` |
-| **Observation** | A quote kept as evidence for or against a Pattern | Step b2 (tagging) | Scoring and the ready gate | `observations` | `core/observations.py` |
-| **Pattern** | What keeps showing up across stories | Steps b3 to c | Recall and the Reply Plan | `patterns` | `core/patterns.py`, `core/pattern_scoring.py` |
+| **Observation** | Something meaningful the User said, with their exact words and one of 7 types | Step c, one model call; code checks each quote | The Pattern step | `observations` | `core/observations.py` |
+| **Pattern** | Their own situation → response, built from at least 2 Observations | Step c2, one model call (none without new Observations); code sets the status | The Memories page; the Formulation step | `patterns`, `pattern_evidence` | `core/patterns.py` |
+| **Formulation** | A hypothesis on why a Pattern happens, grounded in one published knowledge version | Step c3, one model call per Formulation (none without new Observations); code sets the status and limits | Nothing yet; Curiosities and the Read (intelligence-engine issue 06) | `formulations`, `formulation_evidence` | `core/formulations.py`, `core/formulation_rules.py` |
 | **Move Outcome** | How one Move went, in which situation and mood ("suggested a walk; it helped") | Step e, one model call | Before every reply, by meaning (`MoveOutcomeFinder`) | `move_outcomes` | `core/move_outcomes.py` |
 | **User Portrait** | A short picture of who they are, now | Step f, last, one model call | The Understanding and every reply ("Who they are") | `user_portraits` | `core/user_portrait.py` |
 
@@ -29,8 +30,8 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 
 ### Not User Memory either
 
-- **Knowledge** is a shared library, never about one User.
-- **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, whatever User Memory says, but are separate.
+- **Knowledge** is a shared knowledge base, never about one User.
+- **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, but are separate.
 - **Understandings** and **Reply Plans** are removed with the messages they were made for.
 
 ## Conversation-end order
@@ -39,16 +40,18 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 
 | # | Step | Runs when |
 |---|---|---|
-| 0 | Personal Stickers (not User Memory) | Personal Stickers works, whatever User Memory says |
-| a | Day Summary, Memory Item changes, Shared Photos (one call) | User Memory works |
-| b | Life Threads | User Memory works |
-| b2 | Tag Observations | Also Pattern noticing works |
+| 0 | Personal Stickers (not User Memory) | Personal Stickers works |
+| a | Day Summary, Memory Item changes, Shared Photos (one call) | Always |
+| b | Life Threads | Always |
+| c | Observations (intelligence-engine issue 03) | Always |
+| c2 | Patterns: link Observations, set statuses (intelligence-engine issue 03) | Always; the model call only with new Observations |
+| b2 | Tag Observations (removed 4 Dec 2026) | Also Pattern noticing works |
 | b3, b4 | Settle reactions and Predictions, score Patterns, ready gate | Also Pattern noticing works |
-| c | Unmatched Patterns | User Memory works |
+| c | Unmatched Patterns | Always |
 | c2 | Familiarity | **Always** |
 | d | Curiosities, then Agenda, starter Thought Experiments, Prediction follow-ups | Also Curiosities works (each has its own extra gates) |
-| e | Move Outcomes | User Memory works |
-| f | User Portrait | User Memory works |
+| e | Move Outcomes | Always |
+| f | User Portrait | Always |
 
 Why the order matters:
 
@@ -62,7 +65,7 @@ Failures: if step a's model call raises, the Conversation stays unprocessed and 
 
 Plain code, no model call. Runs in `ReplyService` (`core/reply_service.py`): saved memory is read before the Understanding; Threads, Patterns, Curiosities and Move Outcomes are found between the Understanding and the Reply Plan; the memory section, with older Day Summaries, is written after the Reply Plan.
 
-**Embeddings.** `FastEmbedEmbedder` (`adapters/fastembed/embedder.py`) runs `BAAI/bge-small-en-v1.5` locally, 384 numbers per text. Stored in pgvector columns in Postgres (`EMBEDDING_SIZE` in `adapters/postgres/tables.py`). Search is cosine closeness; a "percent" setting is the bar. Queries live in `adapters/postgres/repositories.py`. The `adapters/pgvector` folder holds only the Knowledge store.
+**Embeddings.** `FastEmbedEmbedder` (`adapters/fastembed/embedder.py`) runs `BAAI/bge-small-en-v1.5` locally, 384 numbers per text. Stored in pgvector columns in Postgres (`EMBEDDING_SIZE` in `adapters/postgres/tables.py`). Search is cosine closeness; a "percent" setting is the bar. Queries live in `adapters/postgres/repositories.py`. The knowledge base is read by `adapters/postgres/knowledge_base.py`.
 
 What has an embedding: Day Summaries, Life Threads, Move Outcomes, unmatched Patterns. Memory Items don't: they are picked by category. If embedding fails, the item is still saved, just not found by meaning.
 
@@ -82,25 +85,18 @@ Patterns of Pattern Types reach the Reply Plan through `PatternSharing` (one rea
 
 The Reply Plan picks what the reply uses. `MemoryRetrieval.recall` (`core/memory_retrieval.py`) then writes the memory section for the reply.
 
-**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches only the documents the Reply Plan chose, through `PgvectorKnowledgeVectorStore`: `knowledge_chunks_per_reply` (3), `knowledge_closeness_percent` (60).
+**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches published knowledge versions with Recall's texts, by meaning (`knowledge_closeness_percent`, 60) and by at least two shared words, merges the two lists and shows the Reply Plan the best `knowledge_entries_per_reply` (3); the entries it picks go to the reply in full (ADR-0039).
 
 **Past days word for word.** The Reply Plan can call the `past_day` tool (`core/past_day.py`) to read one day's raw messages. It finds none past `message_retention_days`, and then answers from the Day Summary.
 
-## When User Memory is off
+## User Memory is always on
 
-Off means **Zeph stops learning but keeps using what it has.** It is a Feature: the User's switch and the Admin's both count, and either one off has the same effect.
+User Memory can't be turned off, by a User or an Admin (ADR-0040, intelligence-engine issue 05). There is no switch, no chat tool and no Feature for it, and no step checks for it.
 
-Stops:
-
-- Every Conversation-end step except Personal Stickers and Familiarity. No new Memory Items, Day Summaries, Shared Photos, Threads, Observations, Patterns, Curiosities, Move Outcomes or Portrait.
-- Onboarding answers are not saved as Memory Items.
-
-Still runs:
-
-- Recall reads everything already saved (`MemoryRetrieval.read`, `ThreadReminder`, `MoveOutcomeFinder`). Waiting Curiosities are still offered.
-- Familiarity is still worked out at Conversation end.
-- The User can still see and delete everything on the Dashboard.
-- A Portrait rewrite after a deletion still runs, since it only forgets.
+- Every Conversation-end step above runs for every User. Onboarding answers are always saved as Memory Items (`remember_onboarding`).
+- Users are told at Onboarding (the AI Notice and the Memory step) that Zeph remembers what they share.
+- Asked in chat to stop remembering, Zeph says it can't and says how to delete: forget one thing in chat, delete any memory on the Memories page, or Delete My Data. The words come from `reply_settings_instructions` (and `reply_delete_data_instructions` when Settings in Chat is off).
+- Users stay in control by deleting: single memories, Delete My Data, Account Deletion.
 
 ## The Memories page
 

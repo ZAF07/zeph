@@ -51,8 +51,6 @@ function homeWith(overrides: Partial<Home> = {}): Home {
     telegram_chat_url: "https://t.me/zeph_bot",
     last_conversation_at: "2026-11-11T11:48:00Z",
     check_ins: checkInsWith(),
-    user_memory_enabled: true,
-    user_memory_available: true,
     goals: [
       {
         id: "g1",
@@ -305,70 +303,16 @@ describe("DashboardHome", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps showing Goals and Recently remembered with the note while memory is off", async () => {
-    apiClient.getHome.mockResolvedValue(
-      homeWith({ user_memory_enabled: false }),
-    );
-
-    renderWithQueries(<DashboardHome copy={seedCopy()} />);
-
-    await screen.findByRole("heading", { name: "Good evening, Maya." });
-    const note = screen.getByRole("status");
-    expect(note).toHaveTextContent(
-      `Memory is paused.${seedCopy()["shared.memory_off.paused_body"]}`,
-    );
-    expect(within(note).getByText("Memory is paused.")).toHaveClass(
-      "text-[15px]",
-      "text-text",
-    );
-    expect(
-      within(note).getByText(seedCopy()["shared.memory_off.paused_body"]),
-    ).toHaveClass("text-[13px]", "text-soft");
-    expect(within(note).queryByRole("button")).toBeNull();
-    expect(screen.queryByText("Memory is on.")).toBeNull();
-    expect(
-      within(section("What you're working toward")).getByText(
-        "Be present at dinner",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      within(section("Recently remembered")).getByText(
-        "Sister Jo is moving abroad",
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it("says Memory is on while it is", async () => {
+  it("always says Zeph remembers, with no Memory-off notice", async () => {
     apiClient.getHome.mockResolvedValue(homeWith());
 
     renderWithQueries(<DashboardHome copy={seedCopy()} />);
 
     await screen.findByRole("heading", { name: "Good evening, Maya." });
-    expect(screen.getByText("Memory is on.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Zeph remembers what you share."),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("status")).toBeNull();
-  });
-
-  it("says Memory isn't available while an Admin has it off, even with the User's switch on", async () => {
-    apiClient.getHome.mockResolvedValue(
-      homeWith({ user_memory_available: false }),
-    );
-    const copy = {
-      ...seedCopy(),
-      "shared.memory_off.not_available_title": "Edited: not on your plan.",
-      "shared.memory_off.not_available_body": "Edited: nothing is deleted.",
-    };
-
-    renderWithQueries(<DashboardHome copy={copy} />);
-
-    await screen.findByRole("heading", { name: "Good evening, Maya." });
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Edited: not on your plan.Edited: nothing is deleted.",
-    );
-    expect(screen.getByText("Edited: not on your plan.")).toHaveClass(
-      "text-[15px]",
-      "text-text",
-    );
-    expect(screen.queryByText("Memory is paused.")).toBeNull();
   });
 
   it("shows the AI notice and that Zeph doesn't count streaks", async () => {
@@ -440,8 +384,6 @@ describe("DashboardHome", () => {
       "Check-ins off",
       homeWith({ check_ins: checkInsWith({ enabled: false }) }),
     ],
-    ["Memory paused", homeWith({ user_memory_enabled: false })],
-    ["Memory not available", homeWith({ user_memory_available: false })],
     [
       "Check-ins not available",
       homeWith({

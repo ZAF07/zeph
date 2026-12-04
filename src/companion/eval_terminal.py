@@ -140,9 +140,8 @@ def build_eval_run_service(engine: Engine, clock: Clock) -> EvalRunService:
 def main() -> None:
     """Run `make eval`: queue a terminal run on this stack and watch it.
 
-    Runs every Eval unless `--evals` or `--cases` picks some. The
-    Whole-pipeline Eval costs far more than the others, so it runs only when
-    named.
+    Runs every Eval unless `--evals` or `--cases` picks some; an Eval that
+    costs far more than the others runs only when named.
 
     Exits 0 when every case passed, 1 on any Fail or Error or when the run
     didn't finish, and 2 when the run can't be started.

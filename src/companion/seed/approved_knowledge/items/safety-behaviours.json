@@ -1,0 +1,679 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "safety-behaviours",
+    "name": "Safety behaviours",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Small things people do, out loud or in their head, during or around a situation they fear, to stop a feared outcome or to feel less afraid, often while still staying in the situation (like rehearsing lines or avoiding eye contact). It is the purpose that makes it one: the same act can be ordinary coping, and fully staying away from the situation is usually called avoidance instead.",
+    "explanation": "From the inside, these habits feel like sensible ways to get through: prepare every word, keep quiet, sit by the door, check once more. People usually see them as helpful and use them to try to feel less afraid. Zeph could explore what the person is afraid would happen without the habit, whether they believe the habit is what kept it from happening, and whether a situation they have faced many times still feels just as scary. The aim is to understand the habit with them, not to tell them to drop it.",
+    "mechanism": "In the short term the habit feels helpful and seems to prevent the feared outcome. Researchers think it keeps fear going in two ways: when nothing bad happens, the person credits the habit (\"I only got through because I rehearsed\") rather than learning the situation was safer than feared; and doing the habit may itself signal that the situation is dangerous. In social situations, the quieter holding-back kinds can also make someone seem more distant, at least in short lab conversations. The crediting step has been tested directly only rarely.",
+    "components": [],
+    "indicators": [
+      "rehearses exactly what to say before a call, meeting or party, then says it only went fine \"because I prepared\"",
+      "stays quiet or keeps answers short in a group so they don't draw attention to themselves",
+      "avoids eye contact or keeps looking at their phone at a party so they don't draw attention to themselves",
+      "keeps a jacket on or picks clothes to hide sweating or blushing",
+      "will only go to the shop, gym or a crowded place if they can sit near the exit or bring a \"safe\" person",
+      "keeps doing extra checking or cleaning \"just in case\", and says it is the reason nothing bad has happened",
+      "keeps asking a partner or friend \"are you sure it's OK?\" before they can settle",
+      "says they still dread something they have done many times (\"I've given loads of talks, it never gets easier\")"
+    ],
+    "applicability": [
+      "When a person describes getting through a feared situation (a talk, a party, a crowded place, a health worry) with a habit they feel they can't do without.",
+      "When they credit a habit for why nothing went wrong (\"it was fine because I prepared every word\").",
+      "When a fear stays the same even though they face the situation again and again."
+    ],
+    "limitations": [
+      "Not every precaution or comfort habit is a safety behaviour. Preparing for a real, likely problem, or calming yourself so you can stay engaged, is ordinary coping. Only the person's purpose tells them apart, so Zeph should ask, not assume.",
+      "Correction to a common belief: it is not established that every safety behaviour must be stopped, or stopped at once, for fear to fade. A study pooling the results of 20 studies (a meta-analysis) found no clear effect of dropping them, and some researchers think careful use can help people start facing a fear. Zeph should never tell someone to stop all their safety behaviours.",
+      "The one study in ordinary students that tried to cut safety behaviours found no benefit, and hinted some felt more anxious. Zeph should not promise that dropping a habit will lower anxiety.",
+      "Often confused with avoidance (not going at all, or leaving). The two overlap; safety behaviours are usually the subtler acts done while staying.",
+      "The finding that it can make someone seem less likeable applies only to holding-back kinds (talking less, keeping still) in short lab chats. Zeph should never say a person's habits make others dislike them.",
+      "Most evidence comes from small studies of people with strong social fears, panic, contamination fears or phobias. Using these habits is not a sign of an anxiety problem, and a match is a possibility to explore, not a fact about the person."
+    ],
+    "aliases": [
+      "safety behaviors",
+      "safety-seeking behaviours",
+      "safety-seeking behaviors",
+      "subtle avoidance",
+      "just-in-case habits"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "blakey-abramowitz-2016",
+      "title": "The effects of safety behaviors during exposure therapy for anxiety: Critical analysis from an inhibitory learning perspective",
+      "authors": [
+        "Shannon M. Blakey",
+        "Jonathan S. Abramowitz"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2016.07.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.07.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "taylor-alden-2010",
+      "title": "Safety behaviors and judgmental biases in social anxiety disorder",
+      "authors": [
+        "Charles T. Taylor",
+        "Lynn E. Alden"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2009.11.005",
+      "url": "https://doi.org/10.1016/j.brat.2009.11.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "goetz-2016",
+      "title": "The functional value of preventive and restorative safety behaviors: A systematic review of the literature",
+      "authors": [
+        "Amy R. Goetz",
+        "Taylor P. Davine",
+        "Stephan G. Siwiec",
+        "Han-Joo Lee"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2015.12.005",
+      "url": "https://doi.org/10.1016/j.cpr.2015.12.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "wells-1995",
+      "title": "Social phobia: The role of in-situation safety behaviors in maintaining anxiety and negative beliefs",
+      "authors": [
+        "Adrian Wells",
+        "David M. Clark",
+        "Paul Salkovskis",
+        "John Ludgate",
+        "Ann Hackmann",
+        "Michael Gelder"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7894(05)80088-7",
+      "url": "https://doi.org/10.1016/s0005-7894(05)80088-7",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "thwaites-freeston-2005",
+      "title": "Safety-seeking behaviours: Fact or function? How can we clinically differentiate between safety behaviours and adaptive coping strategies across anxiety disorders?",
+      "authors": [
+        "Richard Thwaites",
+        "Mark H. Freeston"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1017/s1352465804001985",
+      "url": "https://doi.org/10.1017/s1352465804001985",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "gray-2019",
+      "title": "Sub-types of safety behaviours and their effects on social anxiety disorder",
+      "authors": [
+        "Emily Gray",
+        "Esther T. Beierl",
+        "David M. Clark"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0223165",
+      "url": "https://doi.org/10.1371/journal.pone.0223165",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "dabas-2023",
+      "title": "The impact of particular safety behaviours on perceived likeability and authenticity during interpersonal interactions in social anxiety disorder",
+      "authors": [
+        "Grishma Dabas",
+        "Karen Rowa",
+        "Irena Milosevic",
+        "David A. Moscovitch",
+        "Randi E. McCabe"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1017/s1352465822000492",
+      "url": "https://doi.org/10.1017/s1352465822000492",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "salkovskis-1999",
+      "title": "An experimental investigation of the role of safety-seeking behaviours in the maintenance of panic disorder with agoraphobia",
+      "authors": [
+        "Paul M. Salkovskis",
+        "David M. Clark",
+        "Ann Hackmann",
+        "Adrian Wells",
+        "Michael G. Gelder"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(98)00153-3",
+      "url": "https://doi.org/10.1016/s0005-7967(98)00153-3",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "deacon-maack-2008",
+      "title": "The effects of safety behaviors on the fear of contamination: An experimental investigation",
+      "authors": [
+        "Brett Deacon",
+        "Danielle J. Maack"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2008.01.010",
+      "url": "https://doi.org/10.1016/j.brat.2008.01.010",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "meulders-2016",
+      "title": "The use of safety-seeking behavior in exposure-based treatments for fear and anxiety: Benefit or burden? A meta-analytic review",
+      "authors": [
+        "Ann Meulders",
+        "Tom Van Daele",
+        "Stephanie Volders",
+        "Johan W. S. Vlaeyen"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2016.02.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.02.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "rachman-2008",
+      "title": "Safety behaviour: A reconsideration",
+      "authors": [
+        "S. Rachman",
+        "Adam S. Radomsky",
+        "Roz Shafran"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2007.11.008",
+      "url": "https://doi.org/10.1016/j.brat.2007.11.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "milosevic-radomsky-2008",
+      "title": "Safety behaviour does not necessarily interfere with exposure therapy",
+      "authors": [
+        "Irena Milosevic",
+        "Adam S. Radomsky"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2008.05.011",
+      "url": "https://doi.org/10.1016/j.brat.2008.05.011",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "gorman-2023",
+      "title": "Reducing safety behaviors to prevent anxious symptoms: A pre-registered prevention intervention study",
+      "authors": [
+        "Ellen L. Gorman",
+        "Jason T. Goodson",
+        "Gerald J. Haeffel"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2023.2237671",
+      "url": "https://doi.org/10.1080/16506073.2023.2237671",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Safety behaviours are things people do, openly or in their head, in or around a feared situation to stop a feared outcome or to lower their fear, often while still staying in the situation.",
+      "scope": "Defined in anxiety research with clinical and high-anxiety groups; using it for everyday nerves is an extension.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Research definitions come from clinical anxiety work, so the fit to ordinary nerves is looser."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Introduction (definition)",
+          "evidence_summary": "Defines safety behaviours as open or hidden acts aimed at preventing, escaping or lessening a feared disaster or the distress tied to it.",
+          "source_excerpt": "overt or covert actions performed to prevent, escape, or minimize a feared catastrophe and/or associated distress"
+        },
+        {
+          "source": "taylor-alden-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes safety behaviours as hidden and open acts used to prevent feared outcomes and keep a sense of safety.",
+          "source_excerpt": "covert and overt actions adopted by the individual to prevent feared outcomes and maintain a sense of safety"
+        },
+        {
+          "source": "goetz-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines safety behaviours as unnecessary acts used to prevent, escape or reduce a perceived threat.",
+          "source_excerpt": "unnecessary actions used to prevent, escape from, or reduce the severity of a perceived threat"
+        },
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes in-situation safety behaviours that people use to avert feared catastrophes in social situations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Common social safety behaviours include rehearsing what to say, keeping quiet or keeping sentences short, talking less about yourself, avoiding eye contact, staying on the edge of groups, using your phone, checking how you come across, and wearing clothes to hide sweating or blushing.",
+      "scope": "Examples from social anxiety research and clinical tables, not surveys of ordinary adults.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Doing any of these does not mean someone is anxious; they are ordinary habits that only count as safety behaviours when used to stop a feared outcome."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Table 1 (social anxiety)",
+          "evidence_summary": "Lists mental rehearsal before speaking, short sentences, clothes that hide sweat marks and using phones in public.",
+          "source_excerpt": "Mentally rehearse before speaking; keep sentences short"
+        },
+        {
+          "source": "gray-2019",
+          "stance": "supports",
+          "source_locator": "Study 2 method; Introduction",
+          "evidence_summary": "Manipulated talking less, avoiding talking about yourself, keeping still, staying on the edge of groups and checking how you come across; gives avoiding eye contact and rehearsing as examples.",
+          "source_excerpt": "avoiding eye contact or rehearsing sentences before saying them"
+        },
+        {
+          "source": "dabas-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Gives rehearsing what to say, staying quiet to avoid attention and clothes to hide signs of anxiety as examples.",
+          "source_excerpt": "staying quiet to avoid attracting attention"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "Outside social situations, examples include sitting near exits or bringing a \"safe person\", carrying anti-anxiety medication \"just in case\", extra checking or cleaning, and asking others for reassurance.",
+      "scope": "One review's example table, drawn from clinical work on panic, fear of open or crowded places, obsessive worries and health worries.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Each of these can also be a sensible choice; the purpose behind it decides whether it is a safety behaviour."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Lists standing or sitting near exits, relying on a safe person, keeping anti-anxiety medication on hand, checking rituals and reassurance-seeking.",
+          "source_excerpt": "Stand or sit near exits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "Avoidance (not going, or leaving) and safety behaviours overlap. The original accounts count avoiding and escaping as kinds of safety-seeking, while \"safety behaviours\" usually means the subtler acts done while staying in the situation.",
+      "scope": "Clinical anxiety research; authors draw the line in different places.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The boundary is soft: often, not always."
+      ],
+      "evidence": [
+        {
+          "source": "thwaites-freeston-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discusses telling direct avoidance, escape and subtle avoidance, all forms of safety-seeking, apart from adaptive coping.",
+          "source_excerpt": null
+        },
+        {
+          "source": "taylor-alden-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Calls them safety, or subtle avoidance, behaviours.",
+          "source_excerpt": "safety (subtle avoidance) behaviors"
+        },
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Introduction (definition)",
+          "evidence_summary": "The definition includes acts that prevent, escape or lessen a feared outcome.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Researchers think one main way safety behaviours keep fear going is that, when the feared thing doesn't happen, people credit the behaviour (\"I only got through because I rehearsed\") instead of learning the situation was safer than they feared.",
+      "scope": "Theory from panic and social anxiety research; the crediting step itself has been tested directly only rarely.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only about two studies measured the crediting step directly, and one study of fear of enclosed spaces in non-clinical people found it unrelated to outcomes."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Section on misattribution of safety",
+          "evidence_summary": "Describes the misattribution-of-safety idea, notes only two studies tested it directly, both supporting, and that not all research agrees.",
+          "source_excerpt": "Only two studies have directly assessed outcome attributions"
+        },
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues safety-seeking behaviours stop people benefiting from experiences that would disprove their fears.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues safety behaviours avert feared catastrophes but stop people finding out the catastrophes would not happen.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Safety behaviours may also act as a signal that a situation is dangerous: in experiments, doing them for a while raised people's sense of threat even when nothing bad happened.",
+      "scope": "Mostly student, non-clinical samples, with self-report measures.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Reviewers note the experiments could not fully control what people actually did."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "Reviews experiments where safety behaviours seemed to communicate threat and raised how threatening things looked, in contamination, health and checking studies.",
+          "source_excerpt": "communicate threat"
+        },
+        {
+          "source": "deacon-maack-2008",
+          "stance": "supports",
+          "source_locator": "Whole study (as described in Blakey & Abramowitz)",
+          "evidence_summary": "Students who did extra contamination-related safety behaviours for a week showed small-to-medium rises in contamination fear, threat estimates and avoidance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In several small experiments with socially anxious people and people with panic and fear of crowded places, facing the feared situation while dropping safety behaviours lowered anxiety and belief in the feared outcome more than facing it while keeping them.",
+      "scope": "Small samples (8 to 80 people), short lab sessions, clinical or high-anxiety participants.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These were guided lab sessions with people seeking help, not ordinary adults trying it alone."
+      ],
+      "evidence": [
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 8 people with social fears, exposure with fewer safety behaviours cut anxiety and belief in the feared catastrophe more than exposure alone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In panic with agoraphobia, dropping safety behaviours during a 15-minute exposure gave bigger falls in catastrophic beliefs and anxiety at a repeat test within two days.",
+          "source_excerpt": null
+        },
+        {
+          "source": "taylor-alden-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two randomised experiments (50 and 80 people), cutting safety behaviours during exposure led to less negative, more accurate self-judgements than exposure alone.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In a student conversation study, holding-back safety behaviours (talking less, keeping still, not talking about yourself) made people seem more anxious and less likeable. Managing how you come across raised the person's own anxiety but did not change liking.",
+      "scope": "One experiment with 96 university students in pairs, plus a small correlational study of people in treatment for social anxiety.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Applies only to the quieter, holding-back kind, in short lab conversations. It does not mean safety behaviours make people dislike you in general."
+      ],
+      "evidence": [
+        {
+          "source": "gray-2019",
+          "stance": "supports",
+          "source_locator": "Study 2, Results and Discussion",
+          "evidence_summary": "Partners liked people less when they used avoidance safety behaviours; impression management did not lower liking; both types raised the user's own anxiety.",
+          "source_excerpt": "Experimental participants were liked less by their partners when they engaged in avoidance safety behaviours"
+        },
+        {
+          "source": "dabas-2023",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Lower partner-rated likeability was linked to inhibiting or restricting safety behaviours, not active ones; authors suggest these can make people seem aloof.",
+          "source_excerpt": "come across as aloof and disinterested"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Whether safety behaviours should always be dropped is contested. Pooling 20 studies (a meta-analysis) found no clear effect of removing or adding them while facing the feared situation (exposure). Some argue careful early use helps people start; others advise fading them.",
+      "scope": "Few, small and varied treatment studies; support for careful use comes mostly from specific phobias.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The pooled review of 20 studies (the meta-analysis) itself calls for larger, more careful repeat studies."
+      ],
+      "evidence": [
+        {
+          "source": "meulders-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 20 studies, removing safety-seeking behaviour (SMD = 0.31, 95% CI -0.04 to 0.66) and adding it showed no significant effect.",
+          "source_excerpt": "could not provide compelling evidence supporting either the removal or addition"
+        },
+        {
+          "source": "rachman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues that careful use of safety behaviour, especially early in treatment, can help, and does not always block learning.",
+          "source_excerpt": "judicious use of safety behaviour, especially in the early stages of treatment, can be facilitative"
+        },
+        {
+          "source": "milosevic-radomsky-2008",
+          "stance": "supports",
+          "source_locator": "Whole study (as described in Blakey & Abramowitz)",
+          "evidence_summary": "Snake-fearful students allowed safety gear approached closer early in exposure; both groups ended up equal.",
+          "source_excerpt": null
+        },
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "qualifies",
+          "source_locator": "Conclusion",
+          "evidence_summary": "Says safety behaviours are not always harmful but tend to interfere, and advises fading them as quickly as people are willing.",
+          "source_excerpt": "not unconditionally deleterious"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "In one study of 130 ordinary college students, a 4-week workbook to cut safety behaviours did not lower safety behaviours or anxiety compared with a control workbook. Extra analyses hinted that students who did cut them felt more anxious.",
+      "scope": "One pre-registered study of US college students, not selected for anxiety.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Single study; the \"more anxious\" result came from exploratory analyses and is not settled."
+      ],
+      "evidence": [
+        {
+          "source": "gorman-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No difference from the control workbook after the intervention; students who reduced safety behaviours reported more anxiety; authors warn cutting them in non-clinical groups may keep anxiety going.",
+          "source_excerpt": "may have the unintended consequence of maintaining anxiety"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Most of this evidence comes from small lab studies of people with social anxiety, panic, contamination fear or specific phobias, many of them patients or highly anxious. Applying it to everyday nerves in ordinary adults is an extrapolation.",
+      "scope": "The research base as a whole, mostly from the UK, US and Canada.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A judgement across the research, not one measured result."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Table 2; Discussion",
+          "evidence_summary": "Lists studies of 8 to 93 people grouped by clinical problem and notes non-clinical samples and self-report limit how far results generalise.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meulders-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for more systematic, better-powered replications in clinical and non-clinical settings.",
+          "source_excerpt": "more systematic and statistically empowered replications"
+        },
+        {
+          "source": "gorman-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The one prevention test in non-clinical students found no benefit.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Not every precaution or comfort habit is a safety behaviour. Acting sensibly against a real, likely threat (like washing hands after handling raw meat) or calming yourself so you can stay engaged is ordinary coping. The term is about unnecessary acts aimed at a feared disaster.",
+      "scope": "Clinical anxiety research; telling a real threat from a feared one is a judgement call.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only the person's own purpose for the act can tell the two apart."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Contrasts safety behaviours with adaptive coping and ordinary precautions like washing hands after handling raw meat.",
+          "source_excerpt": "washing hands after handling raw meat"
+        },
+        {
+          "source": "thwaites-freeston-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says outward form is only a guide; the person's intention and the act's perceived function decide whether it is a safety behaviour or coping.",
+          "source_excerpt": "topology can only be a guide"
+        },
+        {
+          "source": "goetz-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines safety behaviours as unnecessary actions against a perceived threat.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+  }
+}

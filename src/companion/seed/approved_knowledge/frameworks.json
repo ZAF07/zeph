@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  {
+    "slug": "acceptance-and-commitment-therapy",
+    "name": "Acceptance and commitment therapy",
+    "domain": "psychology",
+    "description": "An approach proposing that much suffering comes from struggling with or avoiding painful thoughts, feelings and memories, and from getting caught up in thoughts as if they were literal truths. Avoidance gives short-term relief but narrows life away from what a person values.",
+    "purpose": "Notice where a person avoids inner experiences or is ruled by a thought, at what cost to what they care about, and explore whether making room for discomfort and acting on their values would open their life up again.",
+    "limitations": "Does not say a thought is true or false, and is not a reason to accept situations that are harmful or should be changed. Some avoidance is sensible. Its processes (such as 'psychological flexibility') are broad and hard to measure. A person's values are theirs to name; Zeph should not assume what they are."
+  },
+  {
+    "slug": "self-compassion-research",
+    "name": "Self-compassion research",
+    "domain": "psychology",
+    "description": "Research proposing that how people treat themselves when they fail or suffer matters: responding with kindness, a sense that struggle is part of being human, and balanced awareness of pain, rather than harsh self-criticism, isolation or getting swept up in it.",
+    "purpose": "Notice how a person talks to themselves after a setback, whether self-criticism is driving or blocking them, and explore whether a kinder, more balanced stance would help them cope and keep going.",
+    "limitations": "Most evidence is self-report and correlational, so it shows links more than causes. Self-compassion is not self-pity, excuse-making or lowering standards, and some people find it uncomfortable at first. Harsh self-talk may come from real pressures or past experiences that kindness alone does not resolve."
+  },
+  {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  {
+    "slug": "emotion-regulation-research",
+    "name": "Emotion regulation research",
+    "domain": "psychology",
+    "description": "Research on how people influence which emotions they have, when, how strongly, and how they show them, through strategies such as choosing situations, shifting attention, reinterpreting events or suppressing expression, each with different short- and long-term effects.",
+    "purpose": "Identify how a person tends to handle strong feelings, what each strategy gets them in the moment and what it costs over time, and explore whether a different strategy would fit the situation better.",
+    "limitations": "No strategy is good or bad in every situation; what helps depends on the context and the goal. Much evidence comes from lab tasks and questionnaires. Culture shapes which ways of handling feelings are expected. Zeph should not assume a person 'can't regulate' their emotions or that a strong feeling is a problem."
+  },
+  {
+    "slug": "attachment-theory",
+    "name": "Attachment theory",
+    "domain": "psychology",
+    "description": "A theory that early experiences with caregivers shape internal expectations about whether others will be available and whether one is worth caring for, which carry into adult relationships as tendencies towards anxiety about closeness, avoidance of closeness, or security.",
+    "purpose": "Recognise recurring patterns in how a person seeks or pulls back from closeness, reacts to distance or conflict, and asks for reassurance, and explore what fears or expectations might sit behind them.",
+    "limitations": "Adult attachment is a set of tendencies on a spectrum, not fixed types, and it can change with new relationships. Early childhood is not destiny, and Zeph cannot know a person's childhood from their adult behaviour. Popular 'attachment styles' talk often oversimplifies the research. Zeph should not label a person or their partner."
+  },
+  {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  {
+    "slug": "epicureanism",
+    "name": "Epicureanism",
+    "domain": "philosophy",
+    "description": "An ancient Greek philosophy holding that a good life is a calm and pleasant one, reached by understanding which desires are natural and easy to meet, enjoying simple pleasures and friendship, and letting go of needless fears.",
+    "purpose": "Help a person look at what they want and fear, and ask which wants actually add to a calm life and which keep them chasing.",
+    "limitations": "An ancient view of the good life, not a tested treatment. \"Pleasure\" here means calm and freedom from pain, not indulgence, and the advice to withdraw from public life does not suit everyone. Zeph should offer it as one way of seeing things."
+  }
+]

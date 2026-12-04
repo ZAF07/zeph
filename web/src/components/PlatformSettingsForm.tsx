@@ -65,14 +65,8 @@ const trailingWordsField: TextField = {
   label: "Trailing words",
 };
 
-/** The ruled-out topics, edited as one comma-separated text. */
-const ruledOutTopicsField: TextField = {
-  key: "pattern_ruled_out_topics",
-  label: "Ruled-out topics",
-};
-
 /** The settings kept as a list of words and edited as comma-separated text. */
-const wordListKeys = [trailingWordsField.key, ruledOutTopicsField.key];
+const wordListKeys = [trailingWordsField.key];
 
 /** The texts sent when a reply can't be written, edited one per line. */
 const replyFailedMessagesField: TextField = {
@@ -184,9 +178,44 @@ const fieldSections: {
         unit: "days",
       },
       {
-        key: "pattern_closeness_percent",
-        label: "Pattern closeness bar",
-        unit: "%",
+        key: "pattern_fade_days",
+        label: "Days before a Pattern fades",
+        unit: "days",
+      },
+      {
+        key: "formulation_calls_per_conversation_end",
+        label: "Most Formulation calls per Conversation end",
+        unit: "calls",
+      },
+      {
+        key: "formulation_knowledge_entries",
+        label: "Knowledge entries shown per Formulation",
+        unit: "entries",
+      },
+      {
+        key: "formulations_open_per_pattern",
+        label: "Most open Formulations per Pattern",
+        unit: "Formulations",
+      },
+      {
+        key: "formulations_open_per_user",
+        label: "Most open Formulations per User",
+        unit: "Formulations",
+      },
+      {
+        key: "formulations_exploring_at_once",
+        label: "Most Formulations being explored at once",
+        unit: "Formulations",
+      },
+      {
+        key: "formulation_share_gap_days",
+        label: "Days between shared Formulations",
+        unit: "days",
+      },
+      {
+        key: "formulation_next_share_days",
+        label: "Days before sharing the next Formulation without a reaction",
+        unit: "days",
       },
       {
         key: "move_outcomes_per_understanding",
@@ -196,237 +225,6 @@ const fieldSections: {
       {
         key: "move_outcomes_closeness_percent",
         label: "Move Outcome closeness bar",
-        unit: "%",
-      },
-    ],
-  },
-  {
-    heading: "Patterns",
-    editors: [ruledOutTopicsField],
-    fields: [
-      {
-        key: "pattern_weak_sign_points",
-        label: "Points for a weak sign",
-        unit: "points",
-      },
-      {
-        key: "pattern_moderate_sign_points",
-        label: "Points for a moderate sign",
-        unit: "points",
-      },
-      {
-        key: "pattern_strong_sign_points",
-        label: "Points for a strong sign",
-        unit: "points",
-      },
-      {
-        key: "pattern_real_story_percent",
-        label: "Real story counts",
-        unit: "%",
-      },
-      {
-        key: "pattern_reported_habit_percent",
-        label: "Reported habit counts",
-        unit: "%",
-      },
-      {
-        key: "pattern_what_if_percent",
-        label: "“What if” answer counts",
-        unit: "%",
-      },
-      {
-        key: "pattern_own_opinion_percent",
-        label: "Own opinion counts",
-        unit: "%",
-      },
-      {
-        key: "pattern_unclear_percent",
-        label: "Unclear counts",
-        unit: "%",
-      },
-      {
-        key: "pattern_half_life_days",
-        label: "Pattern evidence half-life",
-        unit: "days",
-      },
-      {
-        key: "pattern_people_per_situation",
-        label: "Most people per situation",
-        unit: "people",
-      },
-      {
-        key: "narrowing_stories_needed",
-        label: "Stories before a Condition narrows a Pattern",
-        unit: "stories",
-      },
-      {
-        key: "narrowings_per_pattern",
-        label: "Most narrowings per Pattern",
-        unit: "Conditions",
-      },
-      {
-        key: "pattern_suspected_situations",
-        label: "Situations to be suspected",
-        unit: "situations",
-      },
-      {
-        key: "pattern_suspected_points",
-        label: "Score to be suspected",
-        unit: "points",
-      },
-      {
-        key: "pattern_closed_under_points",
-        label: "Score that closes a Pattern",
-        unit: "points",
-      },
-      {
-        key: "pattern_ready_situations",
-        label: "Situations to be ready",
-        unit: "situations",
-      },
-      {
-        key: "pattern_ready_conversations",
-        label: "Conversations to be ready",
-        unit: "chats",
-      },
-      {
-        key: "pattern_ready_points",
-        label: "Score to be ready",
-        unit: "points",
-      },
-      {
-        key: "pattern_ready_against_under_points",
-        label: "Evidence against must stay under",
-        unit: "points",
-      },
-      {
-        key: "pattern_safeguard_quiet_days",
-        label: "Days no Pattern is ready after a Safeguard Event",
-        unit: "days",
-      },
-      {
-        key: "pattern_exclusion_summary_days",
-        label: "Day Summaries read for exclusions",
-        unit: "days",
-      },
-      {
-        key: "patterns_shared_per_week",
-        label: "New Patterns shared a week",
-        unit: "per week",
-      },
-      {
-        key: "pattern_share_wait_days",
-        label: "Days a ready Pattern waits for a moment in chat",
-        unit: "days",
-      },
-      {
-        key: "prediction_follow_up_wait_days",
-        label: "Days before Zeph asks how a Prediction went",
-        unit: "days",
-      },
-      {
-        key: "prediction_follow_up_drop_days",
-        label: "Days after which an unasked Prediction is dropped",
-        unit: "days",
-      },
-      {
-        key: "predictions_to_confirm",
-        label: "Predictions that came true to confirm a Pattern",
-        unit: "came true",
-      },
-      {
-        key: "predictions_to_close",
-        label: "Predictions that didn’t come true to close a Pattern",
-        unit: "didn’t",
-      },
-      {
-        key: "predictions_unanswered_to_stop",
-        label: "Unanswered Predictions in a row before Zeph stops offering",
-        unit: "in a row",
-      },
-      {
-        key: "pattern_confirm_points_after_sharing",
-        label: "Score from new evidence that confirms a shared Pattern",
-        unit: "points",
-      },
-      {
-        key: "agenda_size",
-        label: "Explorations on the Agenda",
-        unit: "at once",
-      },
-      {
-        key: "exploration_wait_days_gentle",
-        label: "Wait after a try with nothing: gentle",
-        unit: "days",
-      },
-      {
-        key: "exploration_wait_days",
-        label: "Wait after a try with nothing: balanced",
-        unit: "days",
-      },
-      {
-        key: "exploration_wait_days_direct",
-        label: "Wait after a try with nothing: direct",
-        unit: "days",
-      },
-      {
-        key: "exploration_rest_after_tries_gentle",
-        label: "Tries with nothing before resting: gentle",
-        unit: "tries",
-      },
-      {
-        key: "exploration_rest_after_tries",
-        label: "Tries with nothing before resting: balanced",
-        unit: "tries",
-      },
-      {
-        key: "exploration_rest_after_tries_direct",
-        label: "Tries with nothing before resting: direct",
-        unit: "tries",
-      },
-      {
-        key: "condition_one_sided_stories",
-        label: "Stories that make a Condition one-sided",
-        unit: "stories",
-      },
-      {
-        key: "thought_experiments_per_pattern_per_week",
-        label: "Thought Experiments per Pattern a week",
-        unit: "a week",
-      },
-      {
-        key: "familiarity_conversations",
-        label: "Conversations to be getting to know",
-        unit: "chats",
-      },
-      {
-        key: "familiarity_life_threads",
-        label: "Life Threads to be getting to know",
-        unit: "threads",
-      },
-      {
-        key: "familiarity_real_stories",
-        label: "Real stories to be getting to know",
-        unit: "stories",
-      },
-      {
-        key: "starter_thought_experiments",
-        label: "Starter Thought Experiments for a new User",
-        unit: "in all",
-      },
-      {
-        key: "starter_thought_experiment_days",
-        label: "Days starter Thought Experiments are offered",
-        unit: "days",
-      },
-      {
-        key: "starter_thought_experiments_per_conversation",
-        label: "Starter Thought Experiments per Conversation",
-        unit: "per chat",
-      },
-      {
-        key: "unmatched_grouping_closeness_percent",
-        label: "Unmatched grouping bar",
         unit: "%",
       },
     ],
@@ -494,11 +292,31 @@ const fieldSections: {
         label: "Most Curiosity Check-ins per week",
         unit: "per week",
       },
+      {
+        key: "curiosity_wait_again_days_gentle",
+        label: "Wait before asking again: gentle",
+        unit: "days",
+      },
+      {
+        key: "curiosity_wait_again_days",
+        label: "Wait before asking again: balanced",
+        unit: "days",
+      },
+      {
+        key: "curiosity_wait_again_days_direct",
+        label: "Wait before asking again: direct",
+        unit: "days",
+      },
     ],
   },
   {
     heading: "Knowledge",
     fields: [
+      {
+        key: "knowledge_entries_per_reply",
+        label: "Knowledge entries per reply",
+        unit: "entries",
+      },
       {
         key: "knowledge_closeness_percent",
         label: "Knowledge closeness bar",
@@ -569,10 +387,6 @@ const webSearchLimitField: NumberField = {
 
 /** The shared wording on this page. */
 const textFields: TextField[] = [
-  {
-    key: "memory_off_chat_line",
-    label: "“Memory off” line in chat",
-  },
   {
     key: "data_deleted_reply",
     label: "“Data deleted” reply",

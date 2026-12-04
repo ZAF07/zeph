@@ -7,8 +7,7 @@ from uuid import UUID
 
 from companion.core.models import (
     AccountIdentity,
-    AgendaChanges,
-    CatalogPattern,
+    AssessedObservation,
     ChannelSticker,
     ChatLine,
     CheckIn,
@@ -23,30 +22,18 @@ from companion.core.models import (
     ConversationMessage,
     CopySeedSlot,
     CopySlot,
-    CountedUnmatchedEntry,
     Curiosity,
     CuriosityChanges,
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
-    DeletedQuote,
-    EmbeddedChunk,
-    ExclusionFlag,
-    Exploration,
-    ExplorationTry,
-    Familiarity,
-    FamiliarityCounts,
     Feature,
     FeatureSwitch,
+    Formulation,
+    FormulationChanges,
     Helpline,
     HelplineDetails,
-    KnowledgeChunkMatch,
-    KnowledgeDetailsChange,
-    KnowledgeDocument,
-    KnowledgeFile,
-    KnowledgeFileType,
-    KnowledgeStatus,
-    KnowledgeUpload,
+    KnowledgeEntry,
     LibrarySticker,
     LifeThread,
     LifeThreadToSave,
@@ -68,15 +55,14 @@ from companion.core.models import (
     NeedDetails,
     NextDueTimeChange,
     Observation,
+    ObservationToSave,
     Pattern,
-    PatternMove,
+    PatternEvidence,
+    PatternObservation,
     PatternToSave,
-    PatternTypeVersion,
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
-    Prediction,
-    ReactionToPattern,
     ReplyPlan,
     ReplyPlanShape,
     RiskType,
@@ -85,13 +71,10 @@ from companion.core.models import (
     SharedPhoto,
     StickerImage,
     StoredSetting,
-    TaggingShape,
+    SupportingObservation,
     TelegramConnection,
-    ThoughtExperiment,
-    ThoughtExperimentDetails,
     Understanding,
     UnderstandingShape,
-    UnmatchedEntry,
     User,
     UserOverview,
     UserPage,
@@ -397,37 +380,11 @@ class WebSearch(Protocol):
         ...
 
 
-class TextExtractionError(Exception):
-    """Raised when no text can be read from a Knowledge document's file.
-
-    The message says why, in words fit to show Admins.
-    """
-
-
-class DocumentTextExtractor(Protocol):
-    """Reads the text out of an uploaded Knowledge document's file."""
-
-    def extract(self, file_type: KnowledgeFileType, content: bytes) -> str:
-        """Read a file's text.
-
-        Args:
-            file_type: What kind of file it is.
-            content: The file's bytes.
-
-        Returns:
-            The text, which may be blank if the file has none.
-
-        Raises:
-            TextExtractionError: If the file can't be read.
-        """
-        ...
-
-
 class Embedder(Protocol):
     """Turns text into embeddings, so similar texts can be found."""
 
     def embed_passages(self, texts: list[str]) -> list[list[float]]:
-        """Embed pieces of Knowledge to be searched later.
+        """Embed pieces of knowledge to be searched later.
 
         Args:
             texts: The pieces' texts.
@@ -438,56 +395,13 @@ class Embedder(Protocol):
         ...
 
     def embed_query(self, text: str) -> list[float]:
-        """Embed a message to search Knowledge with.
+        """Embed a message to search knowledge with.
 
         Args:
             text: The message.
 
         Returns:
             Its embedding.
-        """
-        ...
-
-
-class KnowledgeVectorStore(Protocol):
-    """Stores Knowledge chunk embeddings and finds the closest ones."""
-
-    def replace_chunks(self, document_id: UUID, chunks: list[EmbeddedChunk]) -> None:
-        """Save a document's chunks in place of any it had, in one step.
-
-        Args:
-            document_id: The document the chunks are from.
-            chunks: The chunks, in reading order.
-        """
-        ...
-
-    def delete_chunks(self, document_id: UUID) -> None:
-        """Remove every chunk of a document.
-
-        Args:
-            document_id: The document.
-        """
-        ...
-
-    def search(
-        self,
-        embedding: list[float],
-        document_ids: Sequence[UUID],
-        min_closeness: float,
-        limit: int,
-    ) -> list[KnowledgeChunkMatch]:
-        """Find the chunks of some documents closest to an embedding.
-
-        Closeness is cosine similarity.
-
-        Args:
-            embedding: What to search with.
-            document_ids: The documents to search; only their chunks count.
-            min_closeness: How close a chunk must be, from 0 to 1.
-            limit: The most chunks to return.
-
-        Returns:
-            The closest chunks, best match first.
         """
         ...
 
@@ -623,27 +537,6 @@ class UserRepository(Protocol):
 
         Returns:
             True if they were deleted; False if there was no such User.
-        """
-        ...
-
-    def familiarity_counts(self, user_id: UUID) -> FamiliarityCounts:
-        """Count what the Companion has of a User, for their Familiarity.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            Their Conversations, Life Threads, Observations from real
-            stories and Patterns in each state.
-        """
-        ...
-
-    def save_familiarity(self, user_id: UUID, familiarity: Familiarity) -> None:
-        """Save how well the Companion knows a User.
-
-        Args:
-            user_id: The User's ID.
-            familiarity: Their Familiarity now.
         """
         ...
 
@@ -916,6 +809,30 @@ class ConversationRepository(Protocol):
 
         Returns:
             The Conversations.
+        """
+        ...
+
+    def list_next_to_backfill(self) -> list[Conversation]:
+        """List each User's oldest Conversation awaiting the Intelligence backfill.
+
+        Returns:
+            At most one Conversation per User: their oldest one still marked.
+        """
+        ...
+
+    def mark_backfilled(self, conversation_id: UUID) -> None:
+        """Clear a Conversation's Intelligence backfill mark.
+
+        Args:
+            conversation_id: The Conversation the backfill has taken.
+        """
+        ...
+
+    def users_awaiting_backfill(self) -> set[UUID]:
+        """Find the Users with a Conversation still awaiting the Intelligence backfill.
+
+        Returns:
+            Their IDs.
         """
         ...
 
@@ -1288,8 +1205,7 @@ class LifeThreadRepository(Protocol):
         """Note that Threads were just brought up in a Conversation.
 
         The last reaction stays until the Conversation's end records a new
-        one, so a brushed-off Thread raised while User Memory is off still
-        waits.
+        one.
 
         Args:
             thread_ids: The Threads' IDs.
@@ -1353,370 +1269,199 @@ class LifeThreadRepository(Protocol):
 
 
 class ObservationRepository(Protocol):
-    """Stores each User's Observations, which outlive Message Retention (ADR-0027)."""
+    """Stores the Observations drawn from what each User said."""
 
-    def add_many(self, observations: Sequence[Observation]) -> None:
-        """Save new Observations, all together.
+    def add_many(self, observations_to_save: Sequence[ObservationToSave]) -> None:
+        """Save new Observations, each with its embedding.
 
         Args:
-            observations: The Observations; none saves nothing.
+            observations_to_save: The Observations to save.
         """
         ...
 
-    def settle(self, settled: Sequence[Observation]) -> None:
-        """Save unclear Observations made clear, with the Pattern Type now named.
+    def list_closest_earlier(
+        self,
+        user_id: UUID,
+        observation_ids: Sequence[UUID],
+        limit_each: int,
+        limit: int,
+    ) -> list[Observation]:
+        """Find a User's other Observations closest in meaning to some of theirs.
 
         Args:
-            settled: The Observations, each with one Pattern Type and its
-                sign; none saves nothing.
-        """
-        ...
-
-    def list_for_user(self, user_id: UUID) -> list[Observation]:
-        """List a User's Observations, oldest tagged first.
-
-        Args:
-            user_id: The User's ID.
+            user_id: The User's ID; only their Observations are searched.
+            observation_ids: The Observations to search with; they are
+                never returned themselves.
+            limit_each: The most to find for each one searched with.
+            limit: The most to return in all.
 
         Returns:
-            The Observations.
-        """
-        ...
-
-    def delete(self, user_id: UUID, observation_id: UUID) -> bool:
-        """Delete one of a User's Observations.
-
-        Args:
-            user_id: The User's ID.
-            observation_id: The Observation's ID.
-
-        Returns:
-            True if it was deleted; False if the User has no such Observation.
-        """
-        ...
-
-    def delete_of_pattern_type(self, user_id: UUID, pattern_type_id: str) -> None:
-        """Delete a User's Observations whose first Pattern Type is the one given.
-
-        An unclear Observation that names it second is kept: it belongs
-        first to another Pattern.
-
-        Args:
-            user_id: The User's ID.
-            pattern_type_id: The Pattern Type's ID.
+            The Observations found, each once, the closest to the first one
+            searched with first.
         """
         ...
 
     def delete_for_user(self, user_id: UUID) -> None:
-        """Delete a User's Observations, exclusion flags and deleted-quote records.
+        """Delete every one of a User's Observations, with their Pattern evidence.
 
         Args:
             user_id: The User's ID.
-        """
-        ...
-
-    def note_deleted_quotes(self, deleted: Sequence[DeletedQuote]) -> None:
-        """Keep a record of quotes a User deleted, so none is kept again.
-
-        Args:
-            deleted: The records; one already kept is left as it is.
-        """
-        ...
-
-    def list_deleted_quotes(
-        self, user_id: UUID, conversation_id: UUID
-    ) -> list[DeletedQuote]:
-        """List the records of quotes a User deleted from one Conversation.
-
-        Args:
-            user_id: The User's ID.
-            conversation_id: The Conversation the quotes were said in.
-
-        Returns:
-            The records; none when they deleted no quote from it.
-        """
-        ...
-
-    def replace_exclusion_flags(
-        self, user_id: UUID, flags: Sequence[ExclusionFlag]
-    ) -> None:
-        """Save the exclusions that apply to a User now, in place of the old ones.
-
-        Args:
-            user_id: The User's ID.
-            flags: The exclusions that apply now; none clears them.
-        """
-        ...
-
-    def list_exclusion_flags(self, user_id: UUID) -> list[ExclusionFlag]:
-        """List the exclusions that apply to a User now.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The flags from the last time their Observations were tagged.
         """
         ...
 
 
 class PatternRepository(Protocol):
-    """Stores each User's Patterns, and the log of their moves.
-
-    A Pattern with no Pattern Type (an unmatched one) has its own words and
-    evidence and is found by meaning; only those are read by the methods
-    that return a `Pattern`. A Pattern of
-    a Pattern Type is fed by Observations and moved by code.
-    """
+    """Stores each User's Patterns: their own situation and response."""
 
     def list_for_user(self, user_id: UUID) -> list[Pattern]:
-        """List a User's Patterns with no Pattern Type, oldest started first.
+        """List a User's Patterns.
 
         Args:
             user_id: The User's ID.
 
         Returns:
-            The Patterns, each with its evidence oldest first.
+            Their Patterns: Established first, then Emerging, then Faded,
+            the latest observed first in each.
         """
         ...
 
-    def find_close_ids(
-        self, user_id: UUID, embedding: list[float], min_closeness: float
-    ) -> list[UUID]:
-        """Find the User's Patterns at least as close in meaning as asked.
-
-        Patterns with no embedding are never found.
+    def list_evidence_for(
+        self, observation_ids: Sequence[UUID]
+    ) -> list[PatternEvidence]:
+        """List the Pattern evidence some Observations already have.
 
         Args:
-            user_id: The User's ID; only their Patterns are searched.
-            embedding: What the Patterns are compared with.
-            min_closeness: How close in meaning a Pattern must be, from 0 to 1.
+            observation_ids: The Observations' IDs.
 
         Returns:
-            The Patterns' IDs, closest first.
+            Their links to Patterns.
         """
         ...
 
-    def keep_in_mind(
-        self, conversation_id: UUID, pattern_ids: Sequence[UUID], at: datetime
-    ) -> None:
-        """Note that Patterns came to mind in a Conversation, so they stay in mind.
-
-        A Pattern already in mind keeps when it first came to mind.
-
-        Args:
-            conversation_id: The Conversation's ID.
-            pattern_ids: The Patterns' IDs.
-            at: When they came to mind.
-        """
-        ...
-
-    def list_in_mind_ids(self, conversation_id: UUID) -> list[UUID]:
-        """List the Patterns that came to mind in a Conversation.
-
-        Args:
-            conversation_id: The Conversation's ID.
-
-        Returns:
-            The Patterns' IDs, the first to come to mind first.
-        """
-        ...
-
-    def save_many(
-        self, added: Sequence[PatternToSave], changed: Sequence[PatternToSave]
-    ) -> None:
-        """Add new Patterns and save changed ones, in one step.
-
-        Evidence not kept yet is added, unless its Life Thread or Pattern was
-        deleted meanwhile; evidence already kept is left as it is. A Pattern left
-        with no evidence is deleted. A changed Pattern saved with no
-        embedding keeps the one it had.
-
-        Args:
-            added: The new Patterns.
-            changed: The changed Patterns.
-        """
-        ...
-
-    def delete_without_evidence(self, user_id: UUID) -> None:
-        """Delete a User's Patterns that have no evidence left.
+    def list_supporting(self, user_id: UUID) -> list[SupportingObservation]:
+        """List what supports each of a User's Patterns.
 
         Args:
             user_id: The User's ID.
-        """
-        ...
-
-    def list_not_matched(self) -> list[Pattern]:
-        """List every User's Patterns with no Pattern Type and none matched.
 
         Returns:
-            The Patterns, each User's together, oldest started first, each
-            with its evidence oldest first.
+            One entry per supporting Observation of each of their Patterns.
         """
         ...
 
-    def save_match(self, pattern_id: UUID, pattern_type_id: str) -> None:
-        """Save the Pattern Type a Pattern with none of its own was found to fit.
-
-        The Pattern keeps its words, state and evidence.
+    def save_changes(
+        self, added: Sequence[PatternToSave], evidence: Sequence[PatternEvidence]
+    ) -> None:
+        """Save new Patterns and new evidence links together, or neither.
 
         Args:
+            added: The Patterns to start, each with its embedding.
+            evidence: The links to add, to new or stored Patterns.
+        """
+        ...
+
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
+        """Store some Patterns' status and first and last observed times.
+
+        Args:
+            changed: The Patterns, with their new status and times.
+        """
+        ...
+
+    def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
+        """Delete one of a User's Patterns, with its evidence.
+
+        The Observations linked to it and to no other Pattern are deleted
+        too.
+
+        Args:
+            user_id: The User's ID.
             pattern_id: The Pattern's ID.
-            pattern_type_id: The Pattern Type's ID.
-        """
-        ...
-
-    def list_of_pattern_types(self, user_id: UUID) -> list[CatalogPattern]:
-        """List a User's Patterns of Pattern Types, oldest started first.
-
-        Args:
-            user_id: The User's ID.
 
         Returns:
-            The Patterns.
-        """
-        ...
-
-    def save_moves(
-        self,
-        added: Sequence[CatalogPattern],
-        changed: Sequence[CatalogPattern],
-        deleted_ids: Sequence[UUID],
-        moves: Sequence[PatternMove],
-    ) -> None:
-        """Save what scoring or the ready gate changed in a User's Patterns, at once.
-
-        Args:
-            added: Patterns noticed for the first time.
-            changed: Patterns that moved or that the ready gate judged, with
-                their state, blocking check, narrowings, when the other
-                side was last argued and when they were shared.
-            deleted_ids: Patterns with no Observations left; their moves stay.
-            moves: The moves, added to the log in order.
-        """
-        ...
-
-    def list_moves(self, user_id: UUID) -> list[PatternMove]:
-        """List every move of a User's Patterns, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The moves, including those of Patterns since deleted.
-        """
-        ...
-
-    def count_shared_since(
-        self, user_ids: Sequence[UUID], since: datetime
-    ) -> dict[UUID, int]:
-        """Count the Patterns shared with many Users since a time, in one query.
-
-        It counts the logged moves to shared, so a Pattern deleted since
-        still counts.
-
-        Args:
-            user_ids: The Users' IDs.
-            since: Only Patterns shared after this are counted.
-
-        Returns:
-            Each User's count; a User with none is left out.
-        """
-        ...
-
-    def list_users_with_pattern_ready_by(
-        self, user_ids: Sequence[UUID], ready_by: datetime
-    ) -> set[UUID]:
-        """Find which of many Users have a Pattern ready since a time, in one query.
-
-        Args:
-            user_ids: The Users' IDs.
-            ready_by: Only a Pattern that became ready at or before this
-                counts.
-
-        Returns:
-            The IDs of the Users with such a Pattern.
-        """
-        ...
-
-    def add_prediction(self, prediction: Prediction) -> None:
-        """Save a Prediction given for a shared Pattern.
-
-        Args:
-            prediction: The Prediction.
-        """
-        ...
-
-    def save_prediction_outcomes(self, settled: Sequence[Prediction]) -> None:
-        """Save how some Predictions went.
-
-        Args:
-            settled: The Predictions, each with its outcome and when it
-                was read or set.
-        """
-        ...
-
-    def list_predictions(self, user_id: UUID) -> list[Prediction]:
-        """List the Predictions given to a User, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Predictions.
-        """
-        ...
-
-    def add_reactions(self, reactions: Sequence[ReactionToPattern]) -> None:
-        """Save how a User took Patterns in one Conversation.
-
-        A Pattern keeps one reaction per Conversation: a second one read
-        from the same Conversation is left out.
-
-        Args:
-            reactions: The reactions.
-        """
-        ...
-
-    def list_reactions(self, user_id: UUID) -> list[ReactionToPattern]:
-        """List how a User took the Patterns they were told, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The reactions.
+            True if it was deleted; False if the User has no such Pattern.
         """
         ...
 
     def delete_for_user(self, user_id: UUID) -> None:
-        """Delete a User's Patterns, the log of their moves and "never again" marks.
+        """Delete every one of a User's Patterns, with their evidence.
 
         Args:
             user_id: The User's ID.
         """
         ...
 
-    def mark_never_again(
-        self, user_id: UUID, pattern_type_id: str, marked_at: datetime
-    ) -> None:
-        """Mark a Pattern Type as never to be noted or shared for a User again.
-
-        Args:
-            user_id: The User's ID.
-            pattern_type_id: The Pattern Type's ID.
-            marked_at: When it was marked; one already marked stays as it is.
-        """
-        ...
-
-    def list_never_again(self, user_id: UUID) -> frozenset[str]:
-        """List the Pattern Types never to be noted or shared for a User again.
+    def list_observations(self, user_id: UUID) -> list[PatternObservation]:
+        """List the Observations linked to each of a User's Patterns.
 
         Args:
             user_id: The User's ID.
 
         Returns:
-            Their IDs; none when the User marked none.
+            One entry per link, whatever its stance, the Observation said
+            first first.
+        """
+        ...
+
+    def mark_formulation_checked(
+        self, pattern_ids: Sequence[UUID], checked_at: datetime
+    ) -> None:
+        """Note that the Formulation step looked for knowledge that fits some Patterns.
+
+        Args:
+            pattern_ids: The Patterns' IDs.
+            checked_at: When it looked.
+        """
+        ...
+
+
+class FormulationRepository(Protocol):
+    """Stores each User's Formulations and the evidence for and against them."""
+
+    def list_for_user(self, user_id: UUID) -> list[Formulation]:
+        """List a User's Formulations, whatever their status.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Formulations, the first written first.
+        """
+        ...
+
+    def list_assessed(self, user_id: UUID) -> list[AssessedObservation]:
+        """List the Observations assessed for each of a User's Formulations.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per evidence link of each of their Formulations.
+        """
+        ...
+
+    def save_changes(self, changes: FormulationChanges) -> None:
+        """Save what one Formulation call changed, all of it or none.
+
+        Args:
+            changes: The Formulations to start, write again and remove, and
+                the evidence links to add.
+        """
+        ...
+
+    def update_statuses(self, changed: Sequence[Formulation]) -> None:
+        """Store some Formulations' status, sharing and the User's reactions.
+
+        Args:
+            changed: The Formulations, with their new status and reactions.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Formulations, with their evidence.
+
+        Args:
+            user_id: The User's ID.
         """
         ...
 
@@ -1853,203 +1598,6 @@ class UserPortraitRepository(Protocol):
         ...
 
 
-class ExplorationRepository(Protocol):
-    """Stores each User's Explorations and their tries, which are never shown.
-
-    An Exploration goes with its Pattern, and a try with its aimed Curiosity.
-    Saving the Agenda also adds and closes aimed Curiosities, so an
-    Exploration's changes, tries and Curiosities are saved in one step.
-    """
-
-    def list_for_user(self, user_id: UUID) -> list[Exploration]:
-        """List a User's Explorations, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Explorations.
-        """
-        ...
-
-    def list_tries(self, user_id: UUID) -> list[ExplorationTry]:
-        """List every try of a User's, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The tries.
-        """
-        ...
-
-    def save_agenda(self, changes: AgendaChanges) -> None:
-        """Save what keeping a User's Agenda changed, in one step.
-
-        A new aimed Curiosity whose Observation was deleted meanwhile is not
-        added, nor is its try.
-
-        Args:
-            changes: The changes.
-        """
-        ...
-
-    def delete_for_user(self, user_id: UUID) -> None:
-        """Delete every one of a User's Explorations and their tries.
-
-        Args:
-            user_id: The User's ID.
-        """
-        ...
-
-
-class UnmatchedEntryRepository(Protocol):
-    """Stores what keeps turning up that fits no Pattern Type, for Admins.
-
-    An entry holds a general description and an Admin's mark, and no User.
-    Unmatched Patterns are grouped under it by `patterns.unmatched_entry_id`.
-    """
-
-    def join_or_add(
-        self,
-        new_entry: UnmatchedEntry,
-        embedding: list[float],
-        min_closeness: float,
-        created_at: datetime,
-    ) -> UUID:
-        """Find the entry a general description belongs under, or add one.
-
-        Done one at a time across the whole platform, so two Conversations
-        ending at the same moment never add two entries for the same thing.
-
-        Args:
-            new_entry: The entry to add when none is close enough, holding
-                the general description.
-            embedding: The general description embedded.
-            min_closeness: How close in meaning an entry must be to be
-                joined, from 0 to 1.
-            created_at: When the new entry is added.
-
-        Returns:
-            The ID of the closest entry at least that close, the oldest
-            first when two are as close; the new entry's ID if it was added.
-        """
-        ...
-
-    def list_counted(self) -> list[CountedUnmatchedEntry]:
-        """List the entries that appear for at least one User.
-
-        A User counts once for an entry, however many of their unmatched
-        Patterns are grouped under it; a Pattern the matching command
-        linked to a Pattern Type doesn't count.
-
-        Returns:
-            The entries, most Users first, then oldest first.
-        """
-        ...
-
-    def get_counted(self, entry_id: UUID) -> CountedUnmatchedEntry | None:
-        """Get one entry with how many Users it appears for now.
-
-        Args:
-            entry_id: The entry's ID.
-
-        Returns:
-            The entry, also when it appears for no User; None if there is
-            no such entry.
-        """
-        ...
-
-    def save_mark(self, entry: UnmatchedEntry) -> None:
-        """Save an entry's mark.
-
-        Args:
-            entry: The entry with its new mark, the Pattern Type it is
-                folded into, the Users it appeared for and when.
-        """
-        ...
-
-
-class ThoughtExperimentRepository(Protocol):
-    """Stores the Thought Experiments Admins manage. None is ever deleted."""
-
-    def list_all(self) -> list[ThoughtExperiment]:
-        """List every Thought Experiment, archived ones too, oldest first.
-
-        Returns:
-            The Thought Experiments.
-        """
-        ...
-
-    def get(self, thought_experiment_id: UUID) -> ThoughtExperiment | None:
-        """Find one Thought Experiment.
-
-        Args:
-            thought_experiment_id: Its ID.
-
-        Returns:
-            It, or None if there is no such one.
-        """
-        ...
-
-    def add(self, thought_experiment: ThoughtExperiment) -> None:
-        """Store a new Thought Experiment.
-
-        Args:
-            thought_experiment: It, with its ID.
-        """
-        ...
-
-    def update(
-        self,
-        thought_experiment_id: UUID,
-        details: ThoughtExperimentDetails,
-        now: datetime,
-    ) -> ThoughtExperiment:
-        """Change what an Admin set on a Thought Experiment.
-
-        Args:
-            thought_experiment_id: Its ID; it exists.
-            details: Its new values.
-            now: When it changed.
-
-        Returns:
-            It, saved.
-        """
-        ...
-
-    def archive(self, thought_experiment_id: UUID, now: datetime) -> ThoughtExperiment:
-        """Archive a Thought Experiment, so it is never asked again.
-
-        Args:
-            thought_experiment_id: Its ID; it exists.
-            now: When it was archived.
-
-        Returns:
-            It, saved.
-        """
-        ...
-
-    def close_waiting(self, thought_experiment_id: UUID) -> None:
-        """Close every waiting Curiosity that would put it to a User.
-
-        Both an Exploration's try and a starter for a new User.
-
-        Args:
-            thought_experiment_id: Its ID.
-        """
-        ...
-
-    def asked_counts(self) -> dict[UUID, int]:
-        """Count how many times each Thought Experiment was put to a User.
-
-        Returns:
-            How many of its Curiosities were asked, by its ID, whether for an
-            Exploration or as a starter; one never asked is left out.
-        """
-        ...
-
-
 class CuriosityRepository(Protocol):
     """Stores each User's Curiosities, which are internal and never shown.
 
@@ -2079,39 +1627,6 @@ class CuriosityRepository(Protocol):
         """
         ...
 
-    def list_aimed(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's aimed Curiosities, in any state, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities with the aim of an Exploration's need.
-        """
-        ...
-
-    def list_starters(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's starter Thought Experiment Curiosities, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities with the starter aim, in any state.
-        """
-        ...
-
-    def list_about_predictions(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's Curiosities about Predictions, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities with the Prediction aim, in any state.
-        """
-        ...
-
     def list_recently_raised(self, user_id: UUID, limit: int) -> list[Curiosity]:
         """List the Curiosities most recently raised with a User, newest first.
 
@@ -2121,6 +1636,17 @@ class CuriosityRepository(Protocol):
 
         Returns:
             The Curiosities.
+        """
+        ...
+
+    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Curiosities that shares or explores a Formulation.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
         """
         ...
 
@@ -2467,29 +1993,6 @@ class CopyRepository(Protocol):
         ...
 
 
-class PatternCatalogRepository(Protocol):
-    """Stores every loaded version of each Pattern Type (ADR-0025)."""
-
-    def list_versions(self) -> list[PatternTypeVersion]:
-        """List every stored version of every Pattern Type.
-
-        Returns:
-            The versions, by Pattern Type ID and then newest loaded first.
-        """
-        ...
-
-    def save_loaded(self, versions: Sequence[PatternTypeVersion]) -> None:
-        """Keep the versions just loaded as the catalog, in one step.
-
-        A version not stored yet is added. Versions stored earlier stay as
-        they were. Exactly the given versions are then the current ones.
-
-        Args:
-            versions: The version of each Pattern Type its file now holds.
-        """
-        ...
-
-
 class HelplineRepository(Protocol):
     """Stores Helplines per country and the one international fallback."""
 
@@ -2673,15 +2176,6 @@ class ModelCallRepository(Protocol):
         """
         ...
 
-    def set_tagging_shape(self, trace_id: UUID, shape: TaggingShape) -> None:
-        """Save a Pattern tagging call's shape on a trace's newest tagging call.
-
-        Args:
-            trace_id: The trace's ID.
-            shape: How many Observations were tagged and dropped.
-        """
-        ...
-
     def set_curiosity_keeping_shape(
         self, trace_id: UUID, shape: CuriosityKeepingShape
     ) -> None:
@@ -2744,140 +2238,59 @@ class ModelCallRepository(Protocol):
         ...
 
 
-class KnowledgeDocumentRepository(Protocol):
-    """Stores Knowledge documents and their uploaded files."""
+class KnowledgeBaseRepository(Protocol):
+    """Reads the published knowledge base: knowledge versions and their claims.
 
-    def list_all(self) -> list[KnowledgeDocument]:
-        """List every Knowledge document, newest upload first.
+    Only published versions are ever returned; drafts and retired versions
+    never reach Users.
+    """
+
+    def closest_in_meaning(
+        self, embedding: list[float], min_closeness: float, limit: int
+    ) -> list[KnowledgeEntry]:
+        """Find the published versions closest in meaning to an embedding.
+
+        Closeness is cosine similarity with each version's embedding.
+
+        Args:
+            embedding: What to search with.
+            min_closeness: How close a version must be, from 0 to 1.
+            limit: The most versions to return.
 
         Returns:
-            The documents.
+            The closest versions, best match first.
         """
         ...
 
-    def get(self, document_id: UUID) -> KnowledgeDocument | None:
-        """Find a Knowledge document.
+    def matching_words(self, text: str, limit: int) -> list[KnowledgeEntry]:
+        """Find the published versions whose search text shares words with a text.
 
         Args:
-            document_id: The document's ID.
+            text: What to search with; any of its words may match.
+            limit: The most versions to return.
 
         Returns:
-            The document, or None if there is none.
+            The matching versions, best match first.
         """
         ...
 
-    def get_content(self, document_id: UUID) -> bytes:
-        """Read a Knowledge document's uploaded file.
+    def published(self, version_ids: Sequence[UUID]) -> list[KnowledgeEntry]:
+        """Read the given versions that are still published, with their claims.
 
         Args:
-            document_id: The document's ID.
+            version_ids: The knowledge versions' IDs.
 
         Returns:
-            The file's bytes.
+            Those still published, in the order asked for.
         """
         ...
 
-    def get_text(self, document_id: UUID) -> str | None:
-        """Read the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
+    def last_published_at(self) -> datetime | None:
+        """Tell when a knowledge version was last published.
 
         Returns:
-            The saved text, or None if none has been saved.
-        """
-        ...
-
-    def save_text(
-        self, document_id: UUID, text: str, edited: bool
-    ) -> KnowledgeDocument | None:
-        """Save the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-            text: The text.
-            edited: Whether an Admin wrote it, rather than it being read from
-                the file.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        ...
-
-    def update_details(
-        self, document_id: UUID, change: KnowledgeDetailsChange
-    ) -> KnowledgeDocument | None:
-        """Save new details on a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-            change: The details to change; a None field is kept.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        ...
-
-    def fill_blank_when_it_helps(self, document_id: UUID, when_it_helps: str) -> None:
-        """Save a Knowledge document's "when it helps" only if it is still blank.
-
-        Checked in the same step as the save, so a description an Admin
-        saved meanwhile is never overwritten.
-
-        Args:
-            document_id: The document's ID.
-            when_it_helps: The description.
-        """
-        ...
-
-    def replace_file(
-        self, document_id: UUID, file: KnowledgeFile
-    ) -> KnowledgeDocument | None:
-        """Give a Knowledge document a new file and make it pending.
-
-        Its saved text and edited flag are cleared, so the new file is read.
-
-        Args:
-            document_id: The document's ID.
-            file: The new file.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        ...
-
-    def add(self, upload: KnowledgeUpload, created_at: datetime) -> KnowledgeDocument:
-        """Save a new, pending Knowledge document with its file.
-
-        Args:
-            upload: The document and its file.
-            created_at: When it was uploaded.
-
-        Returns:
-            The saved document.
-        """
-        ...
-
-    def set_status(
-        self, document_id: UUID, status: KnowledgeStatus, failure_reason: str | None
-    ) -> KnowledgeDocument | None:
-        """Save where a Knowledge document is in being made ready.
-
-        Args:
-            document_id: The document's ID.
-            status: Its new status.
-            failure_reason: Why it failed; None unless it failed.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        ...
-
-    def delete(self, document_id: UUID) -> None:
-        """Remove a Knowledge document and its file.
-
-        Args:
-            document_id: The document's ID.
+            When the newest published version was reviewed, or written if
+            it has no review time; None if nothing is published.
         """
         ...
 
@@ -3560,7 +2973,6 @@ class Repositories:
     conversations: ConversationRepository
     platform_settings: PlatformSettingsRepository
     copy: CopyRepository
-    pattern_catalog: PatternCatalogRepository
     helplines: HelplineRepository
     safeguard_events: SafeguardEventRepository
     memory_categories: MemoryCategoryRepository
@@ -3570,15 +2982,13 @@ class Repositories:
     reply_plans: ReplyPlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
-    patterns: PatternRepository
     observations: ObservationRepository
+    patterns: PatternRepository
+    formulations: FormulationRepository
     curiosities: CuriosityRepository
-    explorations: ExplorationRepository
-    thought_experiments: ThoughtExperimentRepository
-    unmatched_entries: UnmatchedEntryRepository
     move_outcomes: MoveOutcomeRepository
     user_portraits: UserPortraitRepository
-    knowledge_documents: KnowledgeDocumentRepository
+    knowledge_base: KnowledgeBaseRepository
     usage: UsageRepository
     stickers: StickerRepository
     personal_stickers: PersonalStickerRepository
@@ -3612,8 +3022,7 @@ class Transaction(Protocol):
         """Lock one User until the transaction ends.
 
         Another transaction locking them waits for this one, then sees its
-        changes. Scoring their Patterns and deleting their Observations take
-        it, so neither works from what the other is changing.
+        changes.
 
         Args:
             user_id: The User's ID.

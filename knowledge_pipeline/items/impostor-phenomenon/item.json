@@ -1,0 +1,618 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "impostor-phenomenon",
+    "name": "Impostor phenomenon",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "The impostor phenomenon is a lasting feeling of being an intellectual fake despite clear success: people put their success down to luck, a mistake, charm, other people misjudging them or sheer hard work rather than their own ability, and fear being found out. It is not a diagnosis, and research measures it as something people have more or less of; unlike general low self-worth, it is centred on ability and achievement and the fear of being exposed.",
+    "explanation": "From the inside, it can feel like every success is borrowed: the job offer, the good grade or the praise came from luck or from fooling people, and sooner or later someone will notice. Clinicians describe success bringing relief rather than confidence, because the success does not seem to count as proof of ability. Clinicians who described it saw it in people with a real track record, and studies find it in students and working adults. Zeph could explore what the person thinks their success is really down to, what they fear would happen if they were \"found out\", what evidence they would accept that they earned it, and how much the place they are in (a team, a field, being one of few people like them) adds to the feeling.",
+    "mechanism": "Clinicians describe an \"impostor cycle\", which is clinical theory and has not been tested as a whole: a new task brings anxiety; the person either over-prepares or puts it off and then rushes; success brings brief relief, but it is put down to the extra effort or to luck, and praise is waved away, so the doubt comes back with the next task. Some parts have study support: in a study using made-up stories, students with high scores tended to credit success to outside causes and to take one failure as a verdict on their whole self. In this account, the short-term gain is relief; the cost is that success is not counted as evidence of ability, so the doubt comes back with the next task.",
+    "components": [
+      {
+        "name": "Feeling like a fake",
+        "description": "Believing they are not as capable as others think and fearing they will be found out."
+      },
+      {
+        "name": "Discounting success and praise",
+        "description": "Waving away compliments and good results, and playing down what they achieved."
+      },
+      {
+        "name": "Putting success down to luck",
+        "description": "Explaining good results by luck, timing, a mistake or other people's misjudgement rather than ability."
+      }
+    ],
+    "indicators": [
+      "says they only got the job, place or grade through luck, good timing or someone's mistake, even though they have a track record of doing well",
+      "says \"sooner or later they'll realise I'm not as good as they think\" after praise, a promotion or a good review",
+      "waves away praise for a clear win, like a top mark or a promotion, saying they just fooled people",
+      "says they were sure an exam or presentation would go badly, then calls it a fluke when it goes well instead of proof they can do it",
+      "works far beyond what a task needs, or puts it off and then rushes, and then credits the good result to the overwork or luck rather than to their ability",
+      "treats one setback at work or study as proof they were never good enough and are about to be exposed, despite many past wins"
+    ],
+    "applicability": [
+      "When someone who has done well (a new job, a promotion, an award, a place on a competitive course, good results) says they don't deserve it or that people will soon realise they're a fraud.",
+      "When success brings relief instead of confidence, and they explain it by luck, effort, timing or other people's kindness rather than their ability.",
+      "When they dread being assessed, over-prepare or put work off, and the worry comes back with each new task despite past wins.",
+      "When someone who has done well in a team or field says they don't belong there, especially where few people are like them; some researchers think the setting can be part of the story."
+    ],
+    "limitations": [
+      "It is not a disorder or a diagnosis, and \"impostor syndrome\" is only the popular name; it is not in the main psychiatric manuals. Zeph should never tell someone they \"have impostor syndrome\" as if it were a condition, and never call them \"an impostor\"; research treats it as something people feel more or less of.",
+      "It overlaps a lot with low self-esteem (a general low sense of one's worth), neuroticism (a general tendency to feel worry, sadness and other negative emotions) and low mood. The main questionnaire can be told apart from these, but in one exam study general self-esteem explained many of the differences. What points to this item rather than low self-esteem is that the doubt is about ability and earned success, with a fear of being exposed.",
+      "Often confused with perfectionism (very high standards and worry about mistakes). Perfectionism is about the standards someone sets; this item is about believing past success was not earned and fearing being found out. Someone can be a perfectionist without feeling like a fake.",
+      "Comparing oneself with others is not the same thing; comparing alone does not mean someone feels like a fraud.",
+      "Feeling unsure in a new role, or about a skill someone really lacks, is not the same thing: impostor feelings are defined as doubt despite clear success, and no study tells the two apart in one person. Zeph must not tell someone their doubt is \"just impostor syndrome\" when it may be an accurate read of a real gap or of being new.",
+      "Myth: feeling like a fraud proves you are actually good. In one exam study high scorers did no worse, but no study shows the feeling is a sign of skill; it can sit alongside real gaps. Zeph should not use it as reassurance.",
+      "How much it comes from the person versus the setting is debated. Some researchers see it partly as a response to stereotypes, being one of few, or unequal treatment; trait studies tie it closely to personality and self-esteem. Zeph should not say it is \"all in your head\" and the fix is just confidence, nor that it is all the setting's fault.",
+      "Myth: \"70% of people feel like an impostor at some point.\" No study was found behind that figure. Zeph should never give a figure for how common it is or say \"most people\".",
+      "Myth: only women feel it. Men feel it too; Zeph should not draw conclusions from someone's gender.",
+      "Most evidence comes from one-off surveys of students and easy-to-reach groups. A match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "impostor syndrome",
+      "imposter syndrome",
+      "imposter phenomenon",
+      "impostorism",
+      "impostor feelings",
+      "impostor fears",
+      "feeling like a fraud"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "clance-imes-1978",
+      "title": "The imposter phenomenon in high achieving women: Dynamics and therapeutic intervention",
+      "authors": [
+        "P. R. Clance",
+        "S. A. Imes"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/h0086006",
+      "url": "https://doi.org/10.1037/h0086006",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy: Theory, Research & Practice"
+      }
+    },
+    {
+      "key": "sakulku-alexander-2011",
+      "title": "The impostor phenomenon",
+      "authors": [
+        "J. Sakulku",
+        "J. Alexander"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://so06.tci-thaijo.org/index.php/IJBS/article/view/521",
+      "publisher": "Behavioral Science Research Institute, Srinakharinwirot University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Behavioral Science"
+      }
+    },
+    {
+      "key": "awinashe-2023",
+      "title": "Self-doubt masked in success: Identifying the prevalence of impostor phenomenon among undergraduate dental students at Qassim University",
+      "authors": [
+        "M. V. Awinashe",
+        "S. Nawabi",
+        "A. M. Khan",
+        "S. H. Kolarkodi",
+        "S. Srivastava",
+        "M. Q. Javed"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1016/j.jtumed.2023.01.012",
+      "url": "https://doi.org/10.1016/j.jtumed.2023.01.012",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Taibah University Medical Sciences"
+      }
+    },
+    {
+      "key": "feenstra-2020",
+      "title": "Contextualizing the impostor \"syndrome\"",
+      "authors": [
+        "S. Feenstra",
+        "C. T. Begeny",
+        "M. K. Ryan",
+        "F. A. Rink",
+        "J. I. Stoker",
+        "J. Jordan"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2020.575024",
+      "url": "https://doi.org/10.3389/fpsyg.2020.575024",
+      "publisher": "Frontiers",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "bravata-2020",
+      "title": "Prevalence, predictors, and treatment of impostor syndrome: A systematic review",
+      "authors": [
+        "D. M. Bravata",
+        "S. A. Watts",
+        "A. L. Keefer",
+        "D. K. Madhusudhan",
+        "K. T. Taylor",
+        "D. M. Clark",
+        "R. S. Nelson",
+        "K. O. Cokley",
+        "H. K. Hagg"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1007/s11606-019-05364-1",
+      "url": "https://doi.org/10.1007/s11606-019-05364-1",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of General Internal Medicine"
+      }
+    },
+    {
+      "key": "mak-2019",
+      "title": "Impostor phenomenon measurement scales: A systematic review",
+      "authors": [
+        "K. K. L. Mak",
+        "S. Kleitman",
+        "M. J. Abbott"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2019.00671",
+      "url": "https://doi.org/10.3389/fpsyg.2019.00671",
+      "publisher": "Frontiers",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "chrisman-1995",
+      "title": "Validation of the Clance Imposter Phenomenon Scale",
+      "authors": [
+        "S. M. Chrisman",
+        "W. A. Pieper",
+        "P. R. Clance",
+        "C. L. Holland",
+        "C. Glickauf-Hughes"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1207/s15327752jpa6503_6",
+      "url": "https://doi.org/10.1207/s15327752jpa6503_6",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment"
+      }
+    },
+    {
+      "key": "thompson-foreman-martin-2000",
+      "title": "Impostor fears and perfectionistic concern over mistakes",
+      "authors": [
+        "T. Thompson",
+        "P. Foreman",
+        "F. Martin"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1016/s0191-8869(99)00218-4",
+      "url": "https://doi.org/10.1016/s0191-8869(99)00218-4",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "thompson-davis-davidson-1998",
+      "title": "Attributional and affective responses of impostors to academic success and failure outcomes",
+      "authors": [
+        "T. Thompson",
+        "H. Davis",
+        "J. Davidson"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1016/s0191-8869(98)00065-8",
+      "url": "https://doi.org/10.1016/s0191-8869(98)00065-8",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "cozzarelli-major-1990",
+      "title": "Exploring the validity of the impostor phenomenon",
+      "authors": [
+        "C. Cozzarelli",
+        "B. Major"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.1990.9.4.401",
+      "url": "https://doi.org/10.1521/jscp.1990.9.4.401",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "vergauwe-2015",
+      "title": "Fear of being exposed: The trait-relatedness of the impostor phenomenon and its relevance in the work context",
+      "authors": [
+        "J. Vergauwe",
+        "B. Wille",
+        "M. Feys",
+        "F. De Fruyt",
+        "F. Anseel"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s10869-014-9382-5",
+      "url": "https://doi.org/10.1007/s10869-014-9382-5",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Business and Psychology"
+      }
+    },
+    {
+      "key": "muradoglu-2022",
+      "title": "Women—particularly underrepresented minority women—and early-career academics feel like impostors in fields that value brilliance",
+      "authors": [
+        "M. Muradoglu",
+        "Z. Horne",
+        "M. D. Hammond",
+        "S.-J. Leslie",
+        "A. Cimpian"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1037/edu0000669",
+      "url": "https://doi.org/10.1037/edu0000669",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Educational Psychology"
+      }
+    },
+    {
+      "key": "cokley-2013",
+      "title": "An examination of the impact of minority status stress and impostor feelings on the mental health of diverse ethnic minority college students",
+      "authors": [
+        "K. Cokley",
+        "S. McClain",
+        "A. Enciso",
+        "M. Martinez"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1002/j.2161-1912.2013.00029.x",
+      "url": "https://doi.org/10.1002/j.2161-1912.2013.00029.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Multicultural Counseling and Development"
+      }
+    },
+    {
+      "key": "bernard-2002",
+      "title": "Applying the Big Five personality factors to the impostor phenomenon",
+      "authors": [
+        "N. S. Bernard",
+        "S. J. Dollinger",
+        "N. V. Ramaniah"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1207/s15327752jpa7802_07",
+      "url": "https://doi.org/10.1207/s15327752jpa7802_07",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "The impostor phenomenon is a lasting feeling of being an intellectual fake despite clear success: people put their success down to luck, a mistake, charm, others misjudging them or sheer hard work rather than ability, and fear being found out.",
+      "scope": "Described first in high-achieving women in therapy, and since in students and working adults.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The definition comes from clinical observation and questionnaire items, not from a test that tells the feeling apart from accurate self-doubt."
+      ],
+      "evidence": [
+        {
+          "source": "clance-imes-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes an inner experience of being an intellectual fake that persists despite outstanding academic and professional achievements.",
+          "source_excerpt": "persist in believing that they are really not bright and have fooled anyone who thinks otherwise"
+        },
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "Full text, description of the impostor phenomenon",
+          "evidence_summary": "Describes feelings that achievements are undeserved, worry about being exposed, and crediting success to hard work or to luck.",
+          "source_excerpt": "experience intense feelings that their achievements are undeserved and worry that they are likely to be exposed as a fraud"
+        },
+        {
+          "source": "awinashe-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Says people with impostor feelings credit success to fortune, charisma or favouritism; scale items describe success as an error or luck.",
+          "source_excerpt": "fortune, charisma, or favoritism"
+        },
+        {
+          "source": "feenstra-2020",
+          "stance": "supports",
+          "source_locator": "Full text, introduction",
+          "evidence_summary": "Describes people feeling they ended up in esteemed roles through an oversight or a stroke of luck.",
+          "source_excerpt": "some oversight or stroke of luck"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "It is not a psychiatric diagnosis and is not in the main psychiatric manuals. Clance and Imes named it the impostor \"phenomenon\" from therapy work with high-achieving women; \"impostor syndrome\" is the popular name. Most research measures it as something people have more or less of.",
+      "scope": "Research on ordinary people outside clinics, mostly students and working adults.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Some authors suggest keeping the term for a small group with severe feelings, so \"more or less of\" is how research measures it, not a settled fact."
+      ],
+      "evidence": [
+        {
+          "source": "bravata-2020",
+          "stance": "supports",
+          "source_locator": "Full text, introduction",
+          "evidence_summary": "States it is not a recognised psychiatric disorder and is not listed in the DSM or ICD-10.",
+          "source_excerpt": "Impostor syndrome is not a recognized psychiatric disorder"
+        },
+        {
+          "source": "mak-2019",
+          "stance": "supports",
+          "source_locator": "Full text, introduction",
+          "evidence_summary": "States it is not a diagnosable condition and reviews measures that score it by degree.",
+          "source_excerpt": "It is not a diagnosable condition"
+        },
+        {
+          "source": "clance-imes-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Based on work with over 150 highly successful women in therapy, groups and classes.",
+          "source_excerpt": "over 150 highly successful women"
+        },
+        {
+          "source": "feenstra-2020",
+          "stance": "supports",
+          "source_locator": "Full text, introduction",
+          "evidence_summary": "Notes Clance coined \"impostor phenomenon\" and that \"syndrome\" is the public term, which suggests a medical model.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Clinicians describe an \"impostor cycle\": a new task brings anxiety; the person over-prepares or puts it off then rushes; success brings brief relief but is put down to effort or luck, praise is waved away, and the doubt returns with the next task.",
+      "scope": "A clinical description; only parts of it have been studied, mostly with students.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The cycle as a whole has not been tested. Zeph should say clinicians describe it, never that this is what happens to the person."
+      ],
+      "evidence": [
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "Figure 1 (based on Clance, 1985)",
+          "evidence_summary": "Sets out the cycle: anxiety, over-preparation or putting off then rushing, brief relief, success credited to effort or luck, feedback rejected, cycle repeats.",
+          "source_excerpt": "extreme over-preparation, or initial procrastination followed by frenzied preparation"
+        },
+        {
+          "source": "thompson-foreman-martin-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers reported more anxiety and concern over mistakes on a lab task; the authors discuss how impostor fears are kept going.",
+          "source_excerpt": "the maintenance of impostor fears"
+        },
+        {
+          "source": "thompson-davis-davidson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers tended to credit success to outside causes.",
+          "source_excerpt": "to externalise success"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In a study where 164 undergraduates read made-up stories of success and failure, those with high impostor scores tended to credit success to outside causes, blame themselves for failure, treat one failure as a verdict on their whole self, and report more negative feelings.",
+      "scope": "164 undergraduates reading made-up stories (vignettes), not real outcomes; one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Reactions to imagined events may differ from reactions to real ones."
+      ],
+      "evidence": [
+        {
+          "source": "thompson-davis-davidson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers credited success to outside causes, blamed themselves for failure, generalised one failure to their whole self-view and reported more negative emotions.",
+          "source_excerpt": "attribute failure internally and overgeneralise a single failure to their overall self-concepts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "How much impostor feelings come from the person versus the setting is debated. Some researchers see them partly as a response to stereotypes, under-representation or unequal treatment; trait studies tie them closely to personality and self-esteem.",
+      "scope": "One perspective piece and surveys of students, academics and employees.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Zeph should not say it is all in the person's head, nor that it is all the setting's fault."
+      ],
+      "evidence": [
+        {
+          "source": "feenstra-2020",
+          "stance": "supports",
+          "source_locator": "Full text (perspective, no new data)",
+          "evidence_summary": "Argues impostor feelings are not only about personality but can be a response to an unfair or dysfunctional setting.",
+          "source_excerpt": "a psychological response to a dysfunctional context"
+        },
+        {
+          "source": "muradoglu-2022",
+          "stance": "supports",
+          "source_locator": "Abstract (accepted manuscript)",
+          "evidence_summary": "Gender and career-stage gaps were larger in fields that prize brilliance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vergauwe-2015",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Traits, self-views and unhelpful perfectionism together explained a large share of impostor scores.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cokley-2013",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 240 ethnic minority college students, impostor feelings were more closely linked to mental health than minority status stress was.",
+          "source_excerpt": "Impostor feelings were stronger predictors of mental health than minority status stress"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "It overlaps a lot with low self-esteem, neuroticism (a general tendency to feel worry, sadness and other negative emotions) and low mood (depression). The main scale relates to these but can be told apart from them; in one exam study, general self-esteem explained many differences.",
+      "scope": "One scale validation study and one exam study, plus a student personality survey.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "What is distinctive is that the doubt is about ability and success, with a fear of being exposed; it is not fully separate from low self-esteem.",
+        "In that exam study, self-esteem did not explain high scorers' bigger drop after a felt failure."
+      ],
+      "evidence": [
+        {
+          "source": "chrisman-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale related to depression, self-esteem, social anxiety and self-monitoring but could be told apart from them.",
+          "source_excerpt": "related to, but substantially discriminable from, these constructs"
+        },
+        {
+          "source": "cozzarelli-major-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Initial self-esteem accounted for many differences between high and low scorers, but not the differences after a felt failure.",
+          "source_excerpt": "initial self-esteem could account for many of the differences between impostors and nonimpostors"
+        },
+        {
+          "source": "bernard-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Impostor scores related to high neuroticism (a general tendency to feel worry, sadness and other negative emotions), with depression and anxiety prominent.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Feeling like an impostor is not proof that someone is actually competent. In one exam study high scorers did no worse, but no study shows the feeling signals skill; it can sit alongside real gaps.",
+      "scope": "The popular belief, checked against the research.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The popular belief was traced only to blogs, which were not opened."
+      ],
+      "evidence": [
+        {
+          "source": "cozzarelli-major-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers did not differ in exam performance, neither worse nor better.",
+          "source_excerpt": "did not differ in exam performance"
+        },
+        {
+          "source": "clance-imes-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The term was defined for people with objective success; the definition assumes success, it does not show it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Feeling unsure in a new role, or about a skill someone really lacks, is not the same as impostor feelings, which are defined as doubt despite clear success. No study found tells the two apart within one person.",
+      "scope": "Rests on the definition and on one survey of academics.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Impostor feelings are higher early in careers, where real inexperience and impostor feelings can go together."
+      ],
+      "evidence": [
+        {
+          "source": "clance-imes-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines the phenomenon by outstanding achievements that do not shift the belief of being a fake.",
+          "source_excerpt": "outstanding academic and professional accomplishments"
+        },
+        {
+          "source": "muradoglu-2022",
+          "stance": "supports",
+          "source_locator": "Abstract (accepted manuscript)",
+          "evidence_summary": "Impostor feelings were higher among early-career academics.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+  }
+}

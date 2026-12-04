@@ -10,7 +10,6 @@ import type {
   UserFeatureStatus,
 } from "@/lib/api-client";
 import { renderWithQueries } from "@/test/render-with-queries";
-import { noPatterns } from "@/lib/users";
 
 const apiClient = {
   listUserFeatures: vi.fn<ApiClient["listUserFeatures"]>(),
@@ -33,10 +32,15 @@ const ren: AdminUser = {
   messages_sent: 20,
   life_thread_count: 0,
   move_outcome_count: 0,
+  observation_count: 0,
+  pattern_count: 0,
+  formulation_counts: {
+    hypothesised: 0,
+    exploring: 0,
+    supported_and_relevant: 0,
+    set_aside: 0,
+  },
   has_portrait: false,
-  pattern_counts: noPatterns,
-  kept_quote_count: 0,
-  familiarity: "new",
 };
 
 const webSearch: UserFeatureStatus = {

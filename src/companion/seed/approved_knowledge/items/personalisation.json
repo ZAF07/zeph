@@ -1,0 +1,676 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "personalisation",
+    "name": "Personalisation",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Assuming you caused, or are to blame for, something bad when you are not, or not mainly (\"My friend has been in a bad mood all week, I must have done something\"). It is taking blame the facts don't support, not owning a real share of what went wrong, and not being self-centred.",
+    "explanation": "From the inside it doesn't feel like a guess. A friend goes quiet, a project falls through, a partner is short with them, and the mind lands straight on \"it's me\". The person may feel guilty or low before they have checked anything. Zeph could explore what makes them sure it was about them, what else might have been going on for the other person or the group, what share of it they really had, and whether they are blaming something they did or who they are.",
+    "mechanism": "Little research looks at personalisation on its own, so what keeps it going is mostly drawn from wider research on self-blame. Studies of how people explain bad events find that putting them down to yourself, especially to something lasting and wide (\"it's me, I ruin everything\"), is linked with low mood. Most people lean the other way, taking more credit for good outcomes than blame for bad ones, and that lean is much weaker in people with depression. One small older study found that blaming who you are went with low mood more than blaming what you did. These are links, not proof that personalisation causes low mood.",
+    "components": [
+      {
+        "name": "Blaming what you did",
+        "description": "Putting a bad event down to your own actions (\"I should have called her back\"). Something that could, in principle, be changed."
+      },
+      {
+        "name": "Blaming who you are",
+        "description": "Putting a bad event down to your character (\"I'm the kind of person who ruins things\"). Feels lasting and is tied to feeling you deserve it."
+      }
+    ],
+    "indicators": [
+      "says \"it's my fault they're upset\" when a friend or partner is in a bad mood, with nothing pointing to them as the cause",
+      "decides they must have done something wrong when a friend goes quiet or is hard to reach",
+      "says a team project failed because of them, even though many people worked on it",
+      "after a friend cancels plans, says \"it's me, I always ruin things\" instead of wondering what came up for them",
+      "takes the blame when things go wrong but puts good results down to luck or other people",
+      "says a break-up or family falling-out was all their fault, leaving out anyone else's part"
+    ],
+    "applicability": [
+      "When a person links someone else's mood, silence or short reply to something they must have done, with little to show it was about them.",
+      "When a shared outcome (a team project, a relationship, a family situation) is described as all their fault.",
+      "When they explain a bad event with \"it's me\" in a way that sounds lasting and wide, rather than about one thing they did."
+    ],
+    "limitations": [
+      "Taking blame is only personalisation when it doesn't fit the facts. Sometimes the person did play a real part. Zeph should not tell them \"it's not your fault\"; it can explore what share of the blame fits what actually happened.",
+      "Myth: personalisation means being vain or self-centred (\"everything is about me\"). In CBT it mostly shows as taking the blame for bad events, and it goes with low mood, where people usually flatter themselves less, not more.",
+      "Myth: people who blame themselves are just seeing the truth others won't. A review of 75 studies found the \"depressed people see more clearly\" effect is very small and depends on how studies were run. That also doesn't mean every self-blaming thought is wrong.",
+      "It is contested whether blaming what you did is a \"healthier\" kind of self-blame than blaming who you are. Zeph should not steer someone towards blaming their actions as the safe option; feeling able to act now seems more useful.",
+      "Evidence on personalisation itself is thin: it is measured as one questionnaire item, and its link with low mood is weak and unstable. The stronger findings about self-blame and how people explain events are about wider ideas. Zeph should not say personalisation causes low mood.",
+      "Norms about taking blame differ by culture. In some cultures modesty and taking more of the blame are expected, so this is not a thinking error by itself.",
+      "Often confused with mind-reading (\"they think I'm useless\"), which is about what others think of you; personalisation is about what caused something (\"their mood is because of me\"). The two often come together. It is also the reverse of blaming others, and different from feeling responsible for preventing future harm, an idea studied in OCD research.",
+      "A match is a possibility to explore, never a fact about the person. Zeph should not read anything clinical into ordinary self-blame."
+    ],
+    "aliases": [
+      "personalization",
+      "personalising",
+      "personalizing",
+      "blaming yourself for things outside your control",
+      "\"it's all my fault\" thinking"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy",
+        "accepted_manuscript": "https://zenodo.org/records/8034515"
+      }
+    },
+    {
+      "key": "rnic-2016",
+      "title": "Cognitive distortions, humor styles, and depression",
+      "authors": [
+        "Katerina Rnic",
+        "David J. A. Dozois",
+        "Rod A. Martin"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.5964/ejop.v12i3.1118",
+      "url": "https://doi.org/10.5964/ejop.v12i3.1118",
+      "publisher": "PsychOpen",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Europe's Journal of Psychology"
+      }
+    },
+    {
+      "key": "tilghman-osborne-2012",
+      "title": "Inappropriate and excessive guilt: Instrument validation and developmental differences in relation to depression",
+      "authors": [
+        "Carlos Tilghman-Osborne",
+        "David A. Cole",
+        "Julia W. Felton"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s10802-011-9591-6",
+      "url": "https://doi.org/10.1007/s10802-011-9591-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Child Psychology"
+      }
+    },
+    {
+      "key": "derubeis-beck-1988",
+      "title": "Cognitive therapy",
+      "authors": [
+        "Robert J. DeRubeis",
+        "Aaron T. Beck"
+      ],
+      "publication_year": 1988,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://archive.org/details/handbookofcognit0000unse_r8f1",
+      "publisher": "Guilford Press",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Cognitive-Behavioral Therapies",
+        "editor": "Keith S. Dobson",
+        "chapter": "7"
+      }
+    },
+    {
+      "key": "beck-1970",
+      "title": "The core problem in depression: The cognitive triad",
+      "authors": [
+        "Aaron T. Beck"
+      ],
+      "publication_year": 1970,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://archive.org/details/depressionstheor0000vari",
+      "publisher": "Grune & Stratton",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Depressions: Theories and Therapies (Science and Psychoanalysis, vol. 17)",
+        "editor": "Jules H. Masserman"
+      }
+    },
+    {
+      "key": "blackburn-davidson-1995",
+      "title": "Cognitive Therapy for Depression and Anxiety: A Practitioner's Guide",
+      "authors": [
+        "Ivy-Marie Blackburn",
+        "Kate M. Davidson"
+      ],
+      "publication_year": 1995,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/cognitivetherapy0000blac_d2d3",
+      "publisher": "Blackwell Science",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "ozdel-2014",
+      "title": "Measuring cognitive errors using the Cognitive Distortions Scale (CDS): Psychometric properties in clinical and non-clinical samples",
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Rıza Gökçer Tulacı",
+        "Erkan Kuru",
+        "Mehmet Hakan Türkçapar"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0105956",
+      "url": "https://doi.org/10.1371/journal.pone.0105956",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "de-oliveira-2015",
+      "title": "Evaluation of the psychometric properties of the Cognitive Distortions Questionnaire (CD-Quest) in a sample of undergraduate students",
+      "authors": [
+        "Irismar Reis de Oliveira",
+        "Curt Seixas",
+        "Flávia L. Osório",
+        "José Alexandre S. Crippa",
+        "Jorge N. de Abreu",
+        "Igor G. Menezes",
+        "Aileen Pidgeon",
+        "Donna Sudak",
+        "Amy Wenzel"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26351620/",
+      "publisher": "Matrix Medical Communications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Innovations in Clinical Neuroscience"
+      }
+    },
+    {
+      "key": "sweeney-1986",
+      "title": "Attributional style in depression: A meta-analytic review",
+      "authors": [
+        "Paul D. Sweeney",
+        "Karen Anderson",
+        "Scott Bailey"
+      ],
+      "publication_year": 1986,
+      "type": "meta_analysis",
+      "doi": "10.1037/0022-3514.50.5.974",
+      "url": "https://doi.org/10.1037/0022-3514.50.5.974",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kinderman-bentall-1997",
+      "title": "Causal attributions in paranoia and depression: Internal, personal, and situational attributions for negative events",
+      "authors": [
+        "Peter Kinderman",
+        "Richard P. Bentall"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843X.106.2.341",
+      "url": "https://doi.org/10.1037/0021-843X.106.2.341",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "mezulis-2004",
+      "title": "Is there a universal positivity bias in attributions? A meta-analytic review of individual, developmental, and cultural differences in the self-serving attributional bias",
+      "authors": [
+        "Amy H. Mezulis",
+        "Lyn Y. Abramson",
+        "Janet S. Hyde",
+        "Benjamin L. Hankin"
+      ],
+      "publication_year": 2004,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.130.5.711",
+      "url": "https://doi.org/10.1037/0033-2909.130.5.711",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "janoff-bulman-1979",
+      "title": "Characterological versus behavioral self-blame: Inquiries into depression and rape",
+      "authors": [
+        "Ronnie Janoff-Bulman"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.37.10.1798",
+      "url": "https://doi.org/10.1037/0022-3514.37.10.1798",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "frazier-2003",
+      "title": "Perceived control and distress following sexual assault: A longitudinal test of a new model",
+      "authors": [
+        "Patricia A. Frazier"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.6.1257",
+      "url": "https://doi.org/10.1037/0022-3514.84.6.1257",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "moore-fresco-2012",
+      "title": "Depressive realism: A meta-analytic review",
+      "authors": [
+        "Michael Thomas Moore",
+        "David M. Fresco"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2012.05.004",
+      "url": "https://doi.org/10.1016/j.cpr.2012.05.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "salkovskis-2000",
+      "title": "Responsibility attitudes and interpretations are characteristic of obsessive compulsive disorder",
+      "authors": [
+        "Paul M. Salkovskis",
+        "Abigail L. Wroe",
+        "Alison Gledhill",
+        "Nicola Morrison",
+        "Elizabeth Forrester",
+        "Clare Richards",
+        "Michael Reynolds",
+        "Sarah Thorpe"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(99)00071-6",
+      "url": "https://doi.org/10.1016/S0005-7967(99)00071-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Personalisation means assuming you caused, or are to blame for, a bad event when you are not, or not mainly. For example, a friend has been in a bad mood lately and you assume you must have done something wrong.",
+      "scope": "Adults and children; the wording comes from CBT thinking-error questionnaires used with students and patients.",
+      "limitations": [
+        "Research definitions are short questionnaire wordings, not a full theory."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "CDS item 8, Personalization (read in the accepted manuscript)",
+          "evidence_summary": "Defines personalisation as believing you are responsible for bad events when you are not, with examples of a lost group contract and a friend's bad mood.",
+          "source_excerpt": "they take a negative event, and assume they are the cause of it"
+        },
+        {
+          "source": "rnic-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes personalisation as assuming you are the cause of a negative event.",
+          "source_excerpt": "assuming that one is the cause of a negative event"
+        },
+        {
+          "source": "tilghman-osborne-2012",
+          "stance": "supports",
+          "source_locator": "Introduction and Method (CNCEQ personalising subscale)",
+          "evidence_summary": "Describes the children's personalising subscale as wrongly taking personal responsibility for bad events.",
+          "source_excerpt": "incorrectly taking personal responsibility"
+        },
+        {
+          "source": "derubeis-beck-1988",
+          "stance": "supports",
+          "source_locator": "Chapter 7, Table 7.1",
+          "evidence_summary": "Lists personalisation as relating outside events to yourself with no basis for the link.",
+          "source_excerpt": "when there is no basis for making such a connection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Beck described personalisation more widely than self-blame: a tendency to relate outside events to yourself when there is no basis for the link. The main questionnaires measure the narrower form: taking the blame for a bad event.",
+      "scope": "Beck's writing from around 1970 on and later CBT textbooks; the questionnaires are used with students and patients.",
+      "limitations": [
+        "Beck's wording was checked in his 1970 chapter and a 1988 chapter he co-wrote, not in his 1979 book.",
+        "The wide sense overlaps with feeling that others' actions are about you; this item keeps to the blame form."
+      ],
+      "evidence": [
+        {
+          "source": "beck-1970",
+          "stance": "supports",
+          "source_locator": "Chapter \"The core problem in depression: The cognitive triad\"",
+          "evidence_summary": "Beck defines personalisation as relating outside events to yourself when there is no basis for the link.",
+          "source_excerpt": "relate external events to himself when there is no basis for making such a connection"
+        },
+        {
+          "source": "derubeis-beck-1988",
+          "stance": "supports",
+          "source_locator": "Chapter 7, Table 7.1",
+          "evidence_summary": "Repeats the same wide wording.",
+          "source_excerpt": null
+        },
+        {
+          "source": "blackburn-davidson-1995",
+          "stance": "supports",
+          "source_locator": "Section on cognitive distortions",
+          "evidence_summary": "An independent textbook gives the same definition; its worked example is about blame.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "CDS item 8, Personalization",
+          "evidence_summary": "The questionnaire item measures only the blame form.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Personalisation is hard to study on its own. Thinking-error questionnaires behave like one general \"negative thinking\" score, and personalisation's own link with low mood is weak and changes from one sample to the next.",
+      "scope": "Students, patients and non-patients in Canada, Turkey and Brazil; questionnaires filled in once.",
+      "limitations": [
+        "All one-time self-report questionnaires, with a single item per thinking error, so they show links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Results and Discussion, Studies 1 and 2",
+          "evidence_summary": "The scale fitted one factor; personalisation was a fairly poor predictor of low mood and anxiety in Study 1, a result that did not fully hold in Study 2.",
+          "source_excerpt": "supported the use of a one factor solution"
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Personalisation was weakly linked with depression scores in non-patients and not clearly linked in depressed outpatients, though still linked with anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-oliveira-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In students the questionnaire behaved as one factor; nearly half scored zero on the personalising item.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "A wider idea, not personalisation itself: research on how people explain events finds that putting bad events down to yourself, especially to causes that feel lasting and wide (\"it's me, I ruin everything\"), is linked with depression, in students and patients alike.",
+      "scope": "Attribution research (how people explain the causes of events) with students and patients; not studies of personalisation as CBT measures it.",
+      "limitations": [
+        "Mostly one-time studies: a link, not proof that self-blame causes low mood.",
+        "Do not borrow this finding's strength for personalisation itself."
+      ],
+      "evidence": [
+        {
+          "source": "sweeney-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 104 studies (about 15,000 people): internal, stable and global explanations for bad events were reliably linked with depression, in both patient and student samples.",
+          "source_excerpt": "had a reliable and significant association with depression"
+        },
+        {
+          "source": "kinderman-bentall-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depressed patients tended to put bad social events down to themselves, while non-patients avoided self-blame.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A wider idea, not about personalisation itself: most people take more credit for good outcomes than blame for bad ones. A review of 266 studies found this tilt is large overall (d = 0.96) but much smaller in samples with depression (d = 0.21).",
+      "scope": "Many kinds of samples across 266 studies; d is a measure of size where about 0.8 counts as large and about 0.2 as small.",
+      "limitations": [
+        "One meta-analysis with mixed methods across studies; it shows links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "266 studies, 503 effect sizes: an average self-serving bias of d = 0.96, present in nearly all samples and smallest in samples with depression (d = 0.21).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Taking more of the blame than others do is not by itself a thinking error. The usual self-favouring tilt is much smaller in Asian samples (d = 0.30) than in US samples (d = 1.05), which may reflect different norms about modesty and blame.",
+      "scope": "Samples from many countries in one meta-analysis.",
+      "limitations": [
+        "The numbers come from one meta-analysis; the reason for the difference (modesty norms) is an interpretation, not something it measured."
+      ],
+      "evidence": [
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Results, cultural differences",
+          "evidence_summary": "Asian samples showed a much smaller self-serving bias than US or other Western samples.",
+          "source_excerpt": "Asian samples displayed significantly smaller biases (d = 0.30) than U.S. (d = 1.05) or Western (d = 0.70) samples"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "Blaming what you did (\"I should have…\") is different from blaming who you are (\"I'm the kind of person who…\"). In one small, older study, female students with depression blamed their character more than other students did, but not their actions.",
+      "scope": "One 1979 study of female college students in the US.",
+      "limitations": [
+        "The distinction is a useful lens; the link with low mood rests on one small study."
+      ],
+      "evidence": [
+        {
+          "source": "janoff-bulman-1979",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Separates blaming one's behaviour (changeable, about control) from blaming one's character (about deserving it); students with depression showed more character blame, not more behaviour blame.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is contested whether blaming what you did is the \"healthy\" kind of self-blame. One researcher proposed it gives a sense of control; a later study that followed people over time found blaming their own past actions went with more distress, while feeling in control of recovery now went with less.",
+      "scope": "Research with people recovering from a serious trauma; how far it carries over to everyday self-blame is uncertain.",
+      "limitations": [
+        "Both sides come from trauma research, so treat this as a caution, not a rule for everyday self-blame."
+      ],
+      "evidence": [
+        {
+          "source": "janoff-bulman-1979",
+          "stance": "qualifies",
+          "source_locator": "Introduction and General Discussion",
+          "evidence_summary": "Proposes that blaming one's behaviour is tied to control and a belief that the event can be avoided in future.",
+          "source_excerpt": null
+        },
+        {
+          "source": "frazier-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Following 171 people over four time points, blaming one's own past behaviour went with more distress; feeling in control of the recovery process went with less.",
+          "source_excerpt": "Present control (i.e., control over the recovery process) was most adaptive"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Taking blame is only personalisation when it does not fit the facts: the definitions build in \"even though they're not\" and \"no basis\". Owning a real share of a bad outcome is not a thinking error.",
+      "scope": "Follows from the CBT definitions; applies to anyone.",
+      "limitations": [
+        "No study has measured how often personalising thoughts turn out to be accurate."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "CDS item 8, Personalization",
+          "evidence_summary": "The definition requires that the person is not in fact responsible.",
+          "source_excerpt": "responsible for negative things, even though they're not"
+        },
+        {
+          "source": "derubeis-beck-1988",
+          "stance": "supports",
+          "source_locator": "Chapter 7, Table 7.1",
+          "evidence_summary": "The definition requires that there is no basis for the link.",
+          "source_excerpt": "when there is no basis for making such a connection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "It is a myth that people with low mood just see the truth others won't. A review of 75 studies found only a very small \"depressive realism\" effect (d = -0.07), and whether it showed up depended on how studies were run.",
+      "scope": "75 studies, 7,305 people, mostly lab tasks about judging control, not judging blame.",
+      "limitations": [
+        "This does not show that self-blame is always wrong; some blame fits the facts."
+      ],
+      "evidence": [
+        {
+          "source": "moore-fresco-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis: a very small overall effect, more likely in studies without an objective standard and using self-report symptom measures.",
+          "source_excerpt": "a small overall depressive realism effect (Cohen's d=-.07)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Personalisation is not vanity or self-centredness (\"everything is about me\"). In CBT it mostly shows as taking the blame for bad events, and it goes with low mood, where the usual self-flattering tilt is weaker, not stronger.",
+      "scope": "Joins the CBT definition with attribution research; no study tested the \"vanity\" belief directly.",
+      "limitations": [
+        "Ordinary self-focus does exist; it is just not what CBT means by personalisation."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "CDS item 8, Personalization",
+          "evidence_summary": "Defines personalisation as assuming you are the cause of bad events.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Results, individual differences",
+          "evidence_summary": "The self-serving bias was smallest in samples with depression (d = 0.21).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Personalisation differs from \"inflated responsibility\", a different idea studied in OCD research: beliefs that you must prevent future harm. Those beliefs are linked specifically with obsessional worries, not with anxiety or low mood in general.",
+      "scope": "One study with clinical samples.",
+      "limitations": [
+        "The contrast between blame for the past and preventing harm in the future is a reading of the two ideas, not a tested comparison. A look-alike only; never a label for the person."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Responsibility beliefs were specific to obsessional problems, and that link was not explained by anxiety or low mood.",
+          "source_excerpt": "considerable specificity"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

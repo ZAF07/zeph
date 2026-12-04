@@ -1,7 +1,7 @@
 import json
 import logging
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 import httpx
 import pytest
@@ -10,18 +10,18 @@ from sqlalchemy import Engine, text
 
 from companion.adapters.clerk.accounts import ClerkAccounts
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.core.models import PatternReaction, Prediction, ReactionToPattern
-from companion.core.observations import deleted_quotes_of, users_own_texts
 from companion.core.user_data import UserDataService
 from tests.conftest import DASHBOARD_URL
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
     FakeClock,
+    FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
     reply_plan_answer,
 )
+from tests.knowledge_base_helpers import publish_breath_entry
 from tests.telegram_helpers import (
     OWNER_AUTH_ID,
     TELEGRAM_USER_ID,
@@ -62,55 +62,18 @@ def set_up_user_with_every_kind_of_data(
     """Give a User messages, User Memory, a Check-in and a Telegram Connection.
 
     Their User Memory holds a Memory Item, a Day Summary, a Shared
-    Photo, two Life Threads, an Observation, a record of a deleted quote,
-    a "never again" mark, an exclusion flag, a Pattern
-    with a Prediction and a reaction to it, a Move Outcome and a User
-    Portrait, and they have a Personal Sticker, a Curiosity and an
-    Exploration with its aimed Curiosity.
+    Photo, two Life Threads, an Observation, a Pattern with that
+    Observation as evidence, a Move Outcome and a User Portrait, and they
+    have a Personal Sticker and a Curiosity.
 
     Returns:
         Their Dashboard API headers and their User ID.
     """
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
-    for feature in ("personal_stickers", "pattern_noticing", "pattern_exploring"):
-        client.put(
-            f"/api/admin/features/{feature}",
-            json={"on": True},
-            headers=owner_headers(client, auth_verifier),
-        )
-    chat_model.script_pattern_tagging(
-        json.dumps(
-            {
-                "observations": [
-                    {
-                        "pattern_types": ["ACH.WORTH.PERF"],
-                        "sign": "I1",
-                        "direction": "for",
-                        "quote": "I started a new job",
-                        "context": "Started a new job in design.",
-                        "about": "themselves",
-                        "thread": 1,
-                        "evidence": "real_story",
-                    },
-                    {
-                        "pattern_types": ["ACH.WORTH.PERF"],
-                        "sign": "I1",
-                        "direction": "for",
-                        "quote": "a new job",
-                        "context": "Set up for the new job the same day.",
-                        "about": "themselves",
-                        "thread": 2,
-                        "evidence": "real_story",
-                    },
-                ],
-                "exclusions": [
-                    {
-                        "pattern_type": "ACH.WORTH.PERF",
-                        "exclusion": "Active burnout or job loss in the last month",
-                    }
-                ],
-            }
-        )
+    client.put(
+        "/api/admin/features/personal_stickers",
+        json={"on": True},
+        headers=owner_headers(client, auth_verifier),
     )
     chat_model.script_reply_plan(
         reply_plan_answer(need="Accountability", lead_move="Push")
@@ -127,21 +90,6 @@ def set_up_user_with_every_kind_of_data(
                 "threads": [
                     {"title": "New job", "story": "Started.", "people": ["design"]},
                     {"title": "New desk", "story": "Bought.", "people": ["desk"]},
-                ]
-            }
-        )
-    )
-    chat_model.script_pattern_keeping(
-        json.dumps(
-            {
-                "patterns": [
-                    {
-                        "pattern": "Throws themselves into a fresh start.",
-                        "evidence": [
-                            {"thread": 1, "line": "Started a new job at once."},
-                            {"thread": 2, "line": "Set up a new desk the same day."},
-                        ],
-                    }
                 ]
             }
         )
@@ -195,58 +143,124 @@ def set_up_user_with_every_kind_of_data(
     chat_model.script("thanks for checking in")
     send_to_webhook(client, telegram_text_update("doing well, thanks"))
     user_id: str = client.get("/api/me", headers=headers).json()["id"]
-    add_prediction_and_reaction(client.engine, user_id, clock)
-    note_a_deleted_quote(client.engine, user_id, clock)
-    mark_a_pattern_type_never_again(client.engine, user_id, clock)
+    add_observation_with_its_pattern(client.engine, user_id, clock)
     return headers, user_id
 
 
-def note_a_deleted_quote(engine: Engine, user_id: str, clock: FakeClock) -> None:
-    """Keep a record that a User deleted one of their kept quotes."""
-    repositories = build_postgres_repositories(engine)
-    [kept, *_] = repositories.observations.list_for_user(UUID(user_id))
-    texts = users_own_texts(
-        repositories.conversations.list_messages(kept.conversation_id)
-    )
-    repositories.observations.note_deleted_quotes(
-        deleted_quotes_of([kept], {kept.conversation_id: texts}, clock.now())
-    )
-
-
-def mark_a_pattern_type_never_again(
+def add_observation_with_its_pattern(
     engine: Engine, user_id: str, clock: FakeClock
 ) -> None:
-    """Mark a Pattern Type as never to be noted for a User again."""
-    build_postgres_repositories(engine).patterns.mark_never_again(
-        UUID(user_id), "CONF.AVOID.BELONG", clock.now()
-    )
+    """Give a User an Observation, a Pattern it supports and a Formulation of it.
 
-
-def add_prediction_and_reaction(engine: Engine, user_id: str, clock: FakeClock) -> None:
-    """Give a User's Pattern of a Pattern Type a Prediction and a reaction."""
-    patterns = build_postgres_repositories(engine).patterns
-    pattern = patterns.list_of_pattern_types(UUID(user_id))[0]
-    patterns.add_prediction(
-        Prediction(
-            id=uuid4(),
-            user_id=pattern.user_id,
-            pattern_id=pattern.id,
-            wording="Next time you fall short, notice what you say to yourself.",
-            made_at=clock.now(),
+    The rows are written straight into the tables, so the test doesn't
+    depend on the steps that write them.
+    """
+    observation_id, pattern_id, formulation_id = uuid4(), uuid4(), uuid4()
+    knowledge_version_id = publish_breath_entry(engine, FakeEmbedder())
+    embedding = "[" + ",".join(["0.1"] * 384) + "]"
+    with engine.begin() as connection:
+        message_id = connection.execute(
+            text(
+                "SELECT conversation_messages.id FROM conversation_messages "
+                "JOIN conversations ON conversations.id = "
+                "conversation_messages.conversation_id "
+                "WHERE conversations.user_id = :user_id "
+                "AND conversation_messages.direction = 'incoming' "
+                "ORDER BY conversation_messages.position DESC LIMIT 1"
+            ),
+            {"user_id": user_id},
+        ).scalar_one()
+        connection.execute(
+            text(
+                "INSERT INTO observations (id, user_id, message_id, type, "
+                "description, source_excerpt, embedding, created_at) VALUES "
+                "(:id, :user_id, :message_id, 'experience', 'Started a new job.', "
+                "'doing well', CAST(:embedding AS vector), :now)"
+            ),
+            {
+                "id": observation_id,
+                "user_id": user_id,
+                "message_id": message_id,
+                "embedding": embedding,
+                "now": clock.now(),
+            },
         )
-    )
-    patterns.add_reactions(
-        [
-            ReactionToPattern(
-                id=uuid4(),
-                user_id=pattern.user_id,
-                pattern_id=pattern.id,
-                reaction=PatternReaction.AGREED,
-                conversation_id=None,
-                reacted_at=clock.now(),
-            )
-        ]
-    )
+        connection.execute(
+            text(
+                "INSERT INTO patterns (id, user_id, name, description, situation, "
+                "response, status, embedding, first_observed_at, last_observed_at, "
+                "created_at, updated_at) VALUES (:id, :user_id, 'Fresh starts', "
+                "'Throws themselves into a fresh start.', 'A new beginning', "
+                "'Goes all in at once', 'emerging', CAST(:embedding AS vector), "
+                ":now, :now, :now, :now)"
+            ),
+            {
+                "id": pattern_id,
+                "user_id": user_id,
+                "embedding": embedding,
+                "now": clock.now(),
+            },
+        )
+        connection.execute(
+            text(
+                "INSERT INTO pattern_evidence (id, pattern_id, observation_id, "
+                "stance, reasoning, created_at) VALUES (:id, :pattern_id, "
+                ":observation_id, 'supports', 'Same fresh start.', :now)"
+            ),
+            {
+                "id": uuid4(),
+                "pattern_id": pattern_id,
+                "observation_id": observation_id,
+                "now": clock.now(),
+            },
+        )
+        connection.execute(
+            text(
+                "INSERT INTO formulations (id, user_id, pattern_id, "
+                "knowledge_version_id, hypothesis, reasoning, status, created_at, "
+                "updated_at) VALUES (:id, :user_id, :pattern_id, "
+                ":knowledge_version_id, 'A fresh start may feel like a clean "
+                "slate.', 'They said so.', 'hypothesised', :now, :now)"
+            ),
+            {
+                "id": formulation_id,
+                "user_id": user_id,
+                "pattern_id": pattern_id,
+                "knowledge_version_id": knowledge_version_id,
+                "now": clock.now(),
+            },
+        )
+        connection.execute(
+            text(
+                "INSERT INTO formulation_evidence (id, formulation_id, "
+                "observation_id, stance, reasoning, created_at) VALUES (:id, "
+                ":formulation_id, :observation_id, 'supports', 'Fits.', :now)"
+            ),
+            {
+                "id": uuid4(),
+                "formulation_id": formulation_id,
+                "observation_id": observation_id,
+                "now": clock.now(),
+            },
+        )
+
+
+def pattern_evidence_count(engine: Engine) -> int:
+    """Count every Pattern's evidence rows, which hold no User ID of their own."""
+    with engine.connect() as connection:
+        count: int = connection.execute(
+            text("SELECT count(*) FROM pattern_evidence")
+        ).scalar_one()
+    return count
+
+
+def formulation_evidence_count(engine: Engine) -> int:
+    """Count every Formulation's evidence rows, which hold no User ID of their own."""
+    with engine.connect() as connection:
+        count: int = connection.execute(
+            text("SELECT count(*) FROM formulation_evidence")
+        ).scalar_one()
+    return count
 
 
 def tables_with_a_user_id_column(engine: Engine) -> list[str]:
@@ -335,6 +349,8 @@ def test_delete_my_data_removes_every_kind_of_data_but_keeps_the_account(
     before = rows_per_table(engine, user_id, data_tables)
     tables_without_test_data = [table for table, count in before.items() if count == 0]
     assert tables_without_test_data == []
+    assert pattern_evidence_count(engine) == 1
+    assert formulation_evidence_count(engine) == 1
     kept_before = rows_per_table(engine, user_id, list(TABLES_KEPT_BY_DELETE_MY_DATA))
 
     response = client.delete("/api/me/data", headers=headers)
@@ -346,6 +362,8 @@ def test_delete_my_data_removes_every_kind_of_data_but_keeps_the_account(
         == kept_before
     )
     assert message_count(engine) == 0
+    assert pattern_evidence_count(engine) == 0
+    assert formulation_evidence_count(engine) == 0
     assert memory_contents(client, headers) == {}
     summaries = client.get("/api/day-summaries", headers=headers).json()
     assert summaries == {"summaries": []}
@@ -430,6 +448,8 @@ def test_delete_account_removes_the_user_and_their_auth_account(
     every_table = tables_with_a_user_id_column(engine)
     assert rows_per_table(engine, user_id, every_table) == dict.fromkeys(every_table, 0)
     assert message_count(engine) == 0
+    assert pattern_evidence_count(engine) == 0
+    assert formulation_evidence_count(engine) == 0
     assert client.get("/api/me", headers=headers).status_code == 401
     assert_treated_as_unknown_telegram_user(
         client, chat_channel, chat_model, seeded_settings

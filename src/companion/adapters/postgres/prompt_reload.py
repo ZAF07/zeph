@@ -72,3 +72,44 @@ def reload_prompt_unless_edited(
             "new seed text into it by hand on the Dashboard.",
             key,
         )
+
+
+def remove_retired_prompt(
+    connection: sa.Connection, key: str, previous_seed_hash: str
+) -> None:
+    """Remove the stored prompt of a step that is gone, never losing an edit silently.
+
+    The prompt is always removed, since nothing reads it any more. When it
+    differs from its last seed, as after an Admin's edit, its whole text goes
+    to the backend log in a warning first, so the owner can keep the edit
+    (ADR-0029). A prompt that isn't stored is left alone.
+
+    Args:
+        connection: The migration's database connection (`op.get_bind()`).
+        key: The Platform Setting key of the prompt.
+        previous_seed_hash: `prompt_hash` of its last seed text, written out
+            in the migration.
+
+    Raises:
+        ValueError: If `previous_seed_hash` isn't a `prompt_hash`, so a
+            mistyped hash can't hide an Admin's edit.
+    """
+    if not PROMPT_HASH_SHAPE.fullmatch(previous_seed_hash):
+        raise ValueError(
+            f"The previous seed hash for {key} is not a prompt_hash: "
+            f"{previous_seed_hash!r}"
+        )
+    removed = connection.execute(
+        sa.text(
+            "DELETE FROM platform_settings WHERE key = :key "
+            "RETURNING value #>> '{}' AS text"
+        ),
+        {"key": key},
+    ).first()
+    if removed is not None and prompt_hash(removed.text) != previous_seed_hash:
+        logger.warning(
+            "Removed the stored %s, whose step is gone. It differed from the "
+            "last seed, as after an Admin's edit; its text was:\n%s",
+            key,
+            removed.text,
+        )

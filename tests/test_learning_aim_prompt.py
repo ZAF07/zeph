@@ -54,7 +54,7 @@ def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
     [
         "Underneath every conversation, Zeph holds a learning aim",
         "It needn't show in every reply.",
-        "### 9. Hold a learning aim lightly",
+        "### 8. Hold a learning aim lightly",
         "Practical questions about what they're doing",
         "Ask toward the aim only at an opening",
         "Ask in Zeph's own words, building on what they just said.",
@@ -83,7 +83,7 @@ def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
         "the topic itself is painful for them, not a tired evening",
         "they said they're going",
         "A topic winding down is a good moment to ask",
-        "11. Did I keep my learning aim in mind and take an opening if there was one?",
+        "10. Did I keep my learning aim in mind and take an opening if there was one?",
         '"learning_aim": {',
         '"changed_because": null',
         "`learning_aim` is an object",

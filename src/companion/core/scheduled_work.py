@@ -1,6 +1,7 @@
 import logging
 
 from companion.core.check_ins import CheckInService
+from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.message_retention import MessageRetention
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import Clock, Repositories
@@ -18,6 +19,7 @@ class ScheduledWork:
         self,
         repositories: Repositories,
         post_conversation: PostConversationProcessor,
+        intelligence_backfill: IntelligenceBackfill,
         portrait_writer: PortraitWriter,
         check_ins: CheckInService,
         message_retention: MessageRetention,
@@ -29,6 +31,8 @@ class ScheduledWork:
         Args:
             repositories: Where Conversations and settings are stored.
             post_conversation: Processes each ended Conversation.
+            intelligence_backfill: Runs the Intelligence Engine once on the
+                Conversations ended before it existed.
             portrait_writer: Rewrites the User Portraits a deletion asked
                 for.
             check_ins: Sends the Check-ins that are due.
@@ -39,6 +43,7 @@ class ScheduledWork:
         """
         self._repositories = repositories
         self._post_conversation = post_conversation
+        self._intelligence_backfill = intelligence_backfill
         self._portrait_writer = portrait_writer
         self._check_ins = check_ins
         self._message_retention = message_retention
@@ -48,10 +53,14 @@ class ScheduledWork:
     def tick(self) -> None:
         """Process quiet Conversations, rewrite Portraits, send Check-ins, tidy up.
 
-        Old data is messages past the retention period and auth accounts still
-        to delete. A Conversation whose processing fails, or an auth account
-        whose deletion fails, is tried again on the next tick; the others still
-        go ahead. The platform settings are read once, at the start, for the
+        Before the ended Conversations are processed, each User's next
+        Conversation awaiting the one-time Intelligence backfill is backfilled.
+        A User's ended Conversations wait until their backfill is done, so
+        their Observations are always written oldest first. Old data is
+        messages past the retention period and auth accounts still to delete.
+        A Conversation whose processing fails, or an auth account whose
+        deletion fails, is tried again on the next tick; the others still go
+        ahead. The platform settings are read once, at the start, for the
         whole tick.
         """
         settings = self._repositories.platform_settings.load()
@@ -60,7 +69,10 @@ class ScheduledWork:
         conversations.end_quiet(
             quiet_since=now - settings.get(CONVERSATION_QUIET_GAP), ended_at=now
         )
+        awaiting_backfill = self._intelligence_backfill.run_next(settings)
         for conversation in conversations.list_ended_unprocessed():
+            if conversation.user_id in awaiting_backfill:
+                continue
             try:
                 self._post_conversation.process(conversation, settings)
             except Exception:

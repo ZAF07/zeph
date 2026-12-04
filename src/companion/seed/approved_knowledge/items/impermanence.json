@@ -1,0 +1,544 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "impermanence",
+    "name": "Impermanence",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Impermanence (Pali anicca, \"inconstant\") is the early Buddhist teaching that everything that arises from causes changes and ends: bodies, situations, relationships, and inner life such as pleasant and painful feelings. It is one of the three marks of existence, with unsatisfactoriness (dukkha) and not-self (nothing in us is a fixed, lasting self), and seeing it clearly is meant to loosen clinging, not to console.",
+    "explanation": "From the inside, people often feel the opposite: that a bad mood or a hard stretch is how things will always be, or that a good phase, a role or a relationship has to be kept exactly as it is. The teaching invites noticing that the painful and the pleasant are both already changing, and that trying to hold them still, or treating them as \"me\", is part of what hurts. Zeph could gently explore what feels permanent to the person right now, what has already shifted, and what they are trying to keep from changing. It is a lens for ordinary times and ordinary changes, offered as a question, never as a fix. It is not for a fresh loss: grief is not something this idea should hurry.",
+    "mechanism": "In the early texts the reasoning runs like this: what changes cannot be held onto for good, so clinging to it is unsatisfying, and it is not fit to be seen as \"mine\" or \"my self\"; seeing this lets the grip loosen. One discourse (AN 5.57) suggests reflecting often on ageing, illness, death and separation from what is dear, saying this weakens the pride and grasping behind harmful action. This is the tradition's account of how insight works, not a tested effect.",
+    "components": [
+      {
+        "name": "Arising and ending",
+        "description": "Everything that arises from causes also ends: bodies, situations, relationships, plans."
+      },
+      {
+        "name": "Feelings change too",
+        "description": "The pleasant, painful or neutral tone of experience comes and goes; while one is felt, the others are not."
+      },
+      {
+        "name": "Not mine to keep",
+        "description": "What changes is unsatisfying to cling to and is not fit to be called \"mine\" or \"my self\"; seeing this loosens the grip."
+      },
+      {
+        "name": "Reflecting on change",
+        "description": "One discourse suggests reflecting often, in ordinary times, on ageing, illness, death and separation from what is dear."
+      }
+    ],
+    "indicators": [
+      "says \"I'm always going to feel like this\" about a bad mood or a hard week (not a fresh loss)",
+      "can't enjoy a good stretch for fear it will end: \"things are going too well, something will go wrong\"",
+      "struggles to accept an ordinary life change: a child leaving home, a body getting older, a friendship drifting, a job role ending",
+      "treats a passing role as their whole self: \"if I'm not the top performer, I'm nothing\"",
+      "keeps saying \"I just want things to go back to how they were\" after an ordinary change like a team reshuffle or a move (not after a death, breakup or other recent loss)"
+    ],
+    "applicability": [
+      "When someone says a hard mood or a bad week will last forever, and it is not about a recent loss.",
+      "When someone clings to a good phase, a role or a way things were, and the effort to keep it fixed is what is hurting.",
+      "When someone is struggling with an ordinary change (ageing, a child moving out, a friendship drifting, a job role ending) and is resisting the change itself.",
+      "Only after the person's feelings have been heard, and offered as something to wonder about together, not as a way to make the feeling go away.",
+      "Not when someone talks about a recent death, breakup or diagnosis with raw pain, or says others keep telling them to move on or that they should be over it by now."
+    ],
+    "limitations": [
+      "Not for fresh grief. Don't use yet when someone talks about a recent death, breakup, diagnosis or loss with raw pain, or says others keep telling them to \"move on\" or that they should be over it by now. Grief has no set timetable, and expecting people to recover on schedule can lead others to respond in ways the grieving person finds unhelpful. Let them set the pace.",
+      "Myth: accepting impermanence means you shouldn't grieve, or should be over it soon. Correction: grief paths vary widely, and the early texts show close disciples weeping and feeling \"drugged\" with grief. Never say \"Buddhism says grieving is fine\" or \"Buddhism says don't grieve\"; freedom from grief is shown as the fruit of long practice, not something a grieving person is told to do. Never quote \"Do not grieve, do not lament\" or the Udana 8.8 line \"those who have no dear ones have no sufferings\" to a grieving person.",
+      "Myth: \"this too shall pass\" is Buddhist wisdom. Correction: it comes from a folk tale of a king asking his wise men for a sentence true at all times, which Lincoln retold in 1859, adding \"And yet, let us hope, it is not quite true.\" Impermanence covers good and bad alike and aims at letting go; used as comfort, especially in grief, it can feel dismissive.",
+      "The story of Kisa Gotami and the mustard seed comes from a later commentary, not the canonical verses. Do not cite it as the Buddha's words or tell it to a grieving person.",
+      "Myth: Buddhism teaches that everything lasts only an instant. Correction: that \"momentariness\" idea is later Abhidharma (scholastic commentary) doctrine; in the early texts impermanent means things don't last: they arise, change and end.",
+      "Seeing impermanence is not always calming. Intensive meditation on arising and passing can bring fear for some people, and an early text describes gods terrified to learn they were impermanent. Zeph is not a meditation teacher and should never suggest intensive practice of this kind.",
+      "Not nihilism or fatalism (\"nothing lasts, so why try\"). The early texts pair seeing impermanence with joy and with effort (the Buddha's last words: \"Strive with earnestness!\").",
+      "Psychology only offers parallels, not tests. One new questionnaire links noticing and being open to change with well-being in online US samples, a link and not a cause. Feelings fade at very different speeds, so never promise how long one will last. People may overestimate how long bad feelings after a setback will last, though some researchers argue that some of these forecasting errors come from how the questions are asked; never use this for a bereavement.",
+      "Whether knowing something will end makes it sweeter is contested: one small study says yes, while a scholar's reading of the Buddhist view argues that realising everything is impermanent can undercut enjoyment. Don't promise either.",
+      "Often confused with: the second arrow (the extra layer of pain added by how someone reacts to a hurt; impermanence is about the hurt itself changing), non-attachment (a way of holding wants and outcomes loosely; impermanence is the fact about change it rests on), \"time heals\", and death acceptance. How natural the idea of change feels may differ by culture, but never assume anything from a person's background."
+    ],
+    "aliases": [
+      "anicca",
+      "anitya",
+      "transience",
+      "impermanent",
+      "everything changes",
+      "nothing lasts forever"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "ati-sn-56-11",
+      "title": "Dhammacakkappavattana Sutta: Setting the Wheel of Dhamma in Motion (SN 56.11), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn56/sn56.011.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-dhp-20",
+      "title": "Dhammapada, chapter 20: Maggavagga, The Path (Dhp 273-289), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/kn/dhp/dhp.20.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-sn-22-59",
+      "title": "Anattalakkhana Sutta: The Discourse on the Not-self Characteristic (SN 22.59), tr. Nanamoli Thera",
+      "authors": [
+        "Nanamoli Thera"
+      ],
+      "publication_year": 2010,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.nymo.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Nanamoli Thera",
+        "edition": "Access to Insight (BCBS Edition), 13 June 2010"
+      }
+    },
+    {
+      "key": "ati-mn-74",
+      "title": "Dighanakha Sutta: To Long-nails (MN 74), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/mn/mn.074.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-an-5-57",
+      "title": "Upajjhatthana Sutta: Subjects for Contemplation (AN 5.57), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/an/an05/an05.057.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "siderits-sep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Mark Siderits"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2011; substantive revision 2023."
+      }
+    },
+    {
+      "key": "velez-iep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Abraham Velez de Cea"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/buddha/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year is the year it was read."
+      }
+    },
+    {
+      "key": "verduyn-lavrijsen-2015",
+      "title": "Which emotions last longest and why: The role of event importance and rumination",
+      "authors": [
+        "Philippe Verduyn",
+        "Saskia Lavrijsen"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s11031-014-9445-y",
+      "url": "https://doi.org/10.1007/s11031-014-9445-y",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion"
+      }
+    },
+    {
+      "key": "bonanno-2002",
+      "title": "Resilience to loss and chronic grief: A prospective study from preloss to 18-months postloss",
+      "authors": [
+        "George A. Bonanno",
+        "Camille B. Wortman",
+        "Darrin R. Lehman",
+        "Roger G. Tweed",
+        "Michelle Haring",
+        "John Sonnega",
+        "Deborah Carr",
+        "Randolph M. Nesse"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.83.5.1150",
+      "url": "https://doi.org/10.1037/0022-3514.83.5.1150",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "wortman-silver-1989",
+      "title": "The myths of coping with loss",
+      "authors": [
+        "Camille B. Wortman",
+        "Roxane C. Silver"
+      ],
+      "publication_year": 1989,
+      "type": "review",
+      "doi": "10.1037/0022-006x.57.3.349",
+      "url": "https://doi.org/10.1037/0022-006x.57.3.349",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "kurtz-2008",
+      "title": "Looking to the future to appreciate the present: The benefits of perceived temporal scarcity",
+      "authors": [
+        "Jaime L. Kurtz"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2008.02231.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2008.02231.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "fernandez-campos-2021",
+      "title": "The Impermanence Awareness and Acceptance Scale",
+      "authors": [
+        "Silvia Fernandez-Campos",
+        "Pablo Roca",
+        "Mary Bit Yaden"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-021-01623-7",
+      "url": "https://doi.org/10.1007/s12671-021-01623-7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In early Buddhist texts, impermanence (anicca, \"inconstant\") is one of the three marks of everything that arises from causes, alongside unsatisfactoriness (dukkha) and not-self (nothing in us is a fixed, lasting self): whatever arises also ends.",
+      "scope": "What the early Pali texts teach, in two translators' versions, with one scholarly reading that agrees.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The order of the three marks differs between sources, so do not call impermanence \"the first mark\".",
+        "This is a teaching about the nature of things, not a tested psychological finding."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-56-11",
+          "stance": "supports",
+          "source_locator": "SN 56.11, Kondanna's insight",
+          "evidence_summary": "The first disciple's insight is that whatever arises is bound to end.",
+          "source_excerpt": "Whatever is subject to origination is all subject to cessation."
+        },
+        {
+          "source": "ati-dhp-20",
+          "stance": "supports",
+          "source_locator": "Dhp 277-279",
+          "evidence_summary": "Lists the three marks: all fabrications are inconstant and stressful, all phenomena not-self.",
+          "source_excerpt": "All fabrications are inconstant"
+        },
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59",
+          "evidence_summary": "Each of the five parts of a person (form, feeling and the rest) is called impermanent.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 2",
+          "evidence_summary": "Names suffering, impermanence and non-self as the three characteristics of sentient existence.",
+          "source_excerpt": "the three characteristics of sentient existence—suffering, impermanence and non-self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The teaching covers inner life, not just objects: pleasant, painful and neutral feelings each change and end, and while one of them is felt, the others are not.",
+      "scope": "What the early Pali texts teach about feeling (vedana), the pleasant, painful or neutral tone of an experience.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Feeling\" in the texts means the pleasant, painful or neutral tone of an experience, not a full emotion in the modern sense. \"Moods and feelings change\" is a gentle gloss, not a quote."
+      ],
+      "evidence": [
+        {
+          "source": "ati-mn-74",
+          "stance": "supports",
+          "source_locator": "MN 74",
+          "evidence_summary": "Each kind of feeling is inconstant and subject to ending; only one is felt at a time.",
+          "source_excerpt": "A pleasant feeling is inconstant, fabricated, dependently co-arisen, subject to ending"
+        },
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59",
+          "evidence_summary": "Feeling is examined in the same pattern as form and found impermanent.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "None of the five kinds of psychophysical element, of which feeling is one, is permanent.",
+          "source_excerpt": "None of the five kinds of psychophysical element is permanent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "The classic reasoning: what changes is unsatisfying to hold on to, and is not fit to be seen as \"this is mine, this I am, this is my self\". Seeing this is meant to let the grip loosen.",
+      "scope": "The early Buddhist account of how insight works, as taught in the Pali texts.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A teaching about how insight works, not a measured effect.",
+        "It is about clinging to what changes, not a claim that nothing matters."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59, question-and-answer section",
+          "evidence_summary": "What is impermanent is painful and not fit to be regarded as mine, I or my self; seeing this, passion fades and he is freed.",
+          "source_excerpt": "When he finds estrangement, passion fades out."
+        },
+        {
+          "source": "ati-dhp-20",
+          "stance": "supports",
+          "source_locator": "Dhp 277",
+          "evidence_summary": "Seeing that all fabrications are inconstant, one grows disenchanted with stress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3, argument from impermanence",
+          "evidence_summary": "A self would be permanent; no part of a person is permanent; so there is no self.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "One early discourse (AN 5.57) suggests that everyone reflect often that they will age, fall ill, die and be separated from all that is dear. The text says this weakens the pride and the grasping that drive harmful action.",
+      "scope": "One discourse addressed to lay people and monastics alike, in ordinary times.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The effect is the text's own claim, not a tested one, and no scholarly reading of this discourse was found.",
+        "A reflection for ordinary times. Never put it to someone who has just lost someone, been diagnosed or been left.",
+        "The fifth reflection (\"I am the owner of my actions\") is about action, not impermanence."
+      ],
+      "evidence": [
+        {
+          "source": "ati-an-5-57",
+          "stance": "supports",
+          "source_locator": "AN 5.57",
+          "evidence_summary": "Five facts to reflect on often; reflecting on separation from the dear weakens the desire and passion that lead to harmful action.",
+          "source_excerpt": "I will grow different, separate from all that is dear and appealing to me."
+        },
+        {
+          "source": "ati-sn-56-11",
+          "stance": "supports",
+          "source_locator": "SN 56.11, first noble truth",
+          "evidence_summary": "Separation from the loved is listed as stressful, alongside aging, illness and death.",
+          "source_excerpt": "separation from the loved is stressful"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3.c",
+          "evidence_summary": "The first noble truth lists separation from what is pleasing with aging, illness and death.",
+          "source_excerpt": "separation from what is pleasing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Feelings do end, but at very different speeds. In one study of 233 high-school students recalling 27 emotions, sadness lasted longest; how important the event was and how much people dwelt on it explained almost half the difference.",
+      "scope": "One study of high-school students (mean age about 17) recalling recent emotions.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A nearby psychology finding, not a test of the Buddhist teaching.",
+        "Based on memory of past feelings. Never give hour figures or promise that sadness will pass quickly."
+      ],
+      "evidence": [
+        {
+          "source": "verduyn-lavrijsen-2015",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "233 students; sadness lasted longest, shame, surprise, fear and disgust among the shortest; event importance and rumination explained almost half the variability.",
+          "source_excerpt": "Participants were 233 high school students"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Grief has no set timetable. In 205 older adults followed from before to 18 months after a spouse died, resilience was the most common path but some had grief that stayed high; a review found the common expectation that people will work through and resolve a loss on a set course is not supported.",
+      "scope": "US older adults who lost a spouse, plus an older review of coping with loss; the safe general point is that there is no set timetable.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Do not turn the widowhood figures into a rule for every loss.",
+        "Never name any grief diagnosis to a person.",
+        "Wortman is an author on both sources."
+      ],
+      "evidence": [
+        {
+          "source": "bonanno-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "205 people assessed before and 6 and 18 months after a spouse's death; five patterns, resilience the most frequent, some with grief that stayed high.",
+          "source_excerpt": "the resilient pattern most frequent"
+        },
+        {
+          "source": "wortman-silver-1989",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The expectation that recovery and resolution follow loss is not supported by the evidence and ignores how much responses vary.",
+          "source_excerpt": "available empirical work fails to support and in some cases contradicts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Whether endings make life sweeter is contested. One small study found that thinking of an ending as close helped students enjoy the present, but a scholar's reading of the Buddhist view argues that fully realising everything, oneself included, is impermanent can undercut real enjoyment.",
+      "scope": "One scholar's reading of the Buddhist view against one small experiment with US college students; neither is decisive.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Present both sides. Do not tell someone that knowing it will end will make them enjoy it more."
+      ],
+      "evidence": [
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 2 (Core Teachings)",
+          "evidence_summary": "Explaining the Buddhist view, argues that realising all, oneself included, is impermanent can undermine a precondition for enjoying events that get meaning from an open-ended life story.",
+          "source_excerpt": "can undermine a precondition for real enjoyment"
+        },
+        {
+          "source": "kurtz-2008",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "The other side: students who saw graduation as close did more college activities and reported more well-being.",
+          "source_excerpt": "thinking about an experience's ending can enhance one's present enjoyment of it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Psychology has no direct test of the Buddhist teaching. The studies are nearby parallels: a new self-report scale, one experiment on thinking about endings, and work on how long feelings last and how goals shift when time feels short.",
+      "scope": "Judged from the research found for this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never say \"science proves impermanence\" or that accepting change causes well-being."
+      ],
+      "evidence": [
+        {
+          "source": "fernandez-campos-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The first validated scale of impermanence awareness and acceptance appeared only in 2021; the authors call for further validation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Secs. 2-3",
+          "evidence_summary": "Treats impermanence as a philosophical claim about all conditioned things, part of a path, not an empirical hypothesis.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

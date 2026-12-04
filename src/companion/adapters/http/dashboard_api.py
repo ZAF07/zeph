@@ -16,7 +16,6 @@ from companion.core.models import (
     CheckInOutcome,
     CheckInSettings,
     CheckInStatus,
-    Condition,
     ConnectionToken,
     ConnectionTokenStatus,
     DaySummary,
@@ -28,12 +27,11 @@ from companion.core.models import (
     MoveOutcome,
     MoveResult,
     MoveRole,
-    Observation,
     OnboardingAnswers,
-    PatternState,
+    Pattern,
+    PatternStatus,
     PauseLength,
     PersonalSticker,
-    PredictionOutcome,
     PreferenceChanges,
     SharedPhoto,
     User,
@@ -43,7 +41,6 @@ from companion.core.personal_stickers import PersonalStickerService
 from companion.core.photos import PhotoService
 from companion.core.platform_settings import PlatformSettingsService
 from companion.core.telegram_connection import TelegramConnectionService
-from companion.core.told_patterns import ToldPattern
 from companion.core.user_data import UserDataService
 from companion.core.user_memory import UserMemoryService
 from companion.core.users import UserService
@@ -60,13 +57,9 @@ class MeResponse(BaseModel):
     country: str | None
     time_zone: str | None
     ai_notice_acknowledged_at: datetime | None
-    user_memory_enabled: bool
-    user_memory_available: bool
     photo_viewing_enabled: bool
     photo_viewing_available: bool
     directness: Directness
-    contested_gathering_enabled: bool
-    pattern_sharing_works: bool
     personal_stickers_available: bool
     onboarding_completed_at: datetime | None
     role: UserRole
@@ -85,7 +78,6 @@ class OnboardingRequest(BaseModel):
         default_factory=list, max_length=20
     )
     onboarding_note: str | None = Field(default=None, max_length=2000)
-    user_memory_enabled: bool
     country: str
     time_zone: str
     check_ins_enabled: bool = DEFAULT_CHECK_INS.enabled
@@ -98,10 +90,8 @@ class PreferencesRequest(BaseModel):
     """Preferences to change; a field left out stays as it is."""
 
     name: str | None = None
-    user_memory_enabled: bool | None = None
     photo_viewing_enabled: bool | None = None
     directness: Directness | None = None
-    contested_gathering_enabled: bool | None = None
     country: str | None = None
     time_zone: str | None = None
 
@@ -239,8 +229,6 @@ class HomeResponse(BaseModel):
     telegram_chat_url: str
     last_conversation_at: datetime | None
     check_ins: HomeCheckInsResponse
-    user_memory_enabled: bool
-    user_memory_available: bool
     goals: list[MemoryItemResponse]
     recently_remembered: list[RememberedItemResponse]
 
@@ -284,6 +272,23 @@ class LifeThreadsResponse(BaseModel):
     threads: list[LifeThreadResponse]
 
 
+class PatternResponse(BaseModel):
+    """A Pattern: the User's own situation and response, and how well supported."""
+
+    id: str
+    name: str
+    description: str
+    situation: str
+    response: str
+    status: PatternStatus
+
+
+class PatternsResponse(BaseModel):
+    """A User's Patterns: Established first, then Emerging, then Faded."""
+
+    patterns: list[PatternResponse]
+
+
 class MoveOutcomeResponse(BaseModel):
     """What was learned about one Move: the moment, how it went and why."""
 
@@ -301,79 +306,6 @@ class MoveOutcomesResponse(BaseModel):
     """A User's Move Outcomes, newest made first."""
 
     move_outcomes: list[MoveOutcomeResponse]
-
-
-class WhereItShowsResponse(BaseModel):
-    """Where a Pattern shows and where it was shown not to happen.
-
-    `condition` names the Condition; the two lists hold its values as stored.
-    """
-
-    condition: Condition
-    shows_with: list[str]
-    not_with: list[str]
-
-
-class PatternQuoteResponse(BaseModel):
-    """One of the User's quotes behind a Pattern, and the day they said it."""
-
-    quote: str
-    day: date
-
-
-class PatternQuoteGroupResponse(BaseModel):
-    """A Pattern's quotes from one Life Thread; `life_thread` is None for no Thread."""
-
-    life_thread: str | None
-    quotes: list[PatternQuoteResponse]
-
-
-class PredictionResponse(BaseModel):
-    """A Prediction given for a Pattern; `outcome` is None until it is known."""
-
-    wording: str
-    made_at: datetime
-    outcome: PredictionOutcome | None
-
-
-class PatternResponse(BaseModel):
-    """A Pattern Zeph told the User about, in words and evidence, with no score.
-
-    `state` is shared (being tested), confirmed, contested (they disagreed)
-    or closed (it didn't hold up).
-    """
-
-    id: str
-    state: PatternState
-    pattern: str
-    where_it_shows: list[WhereItShowsResponse]
-    told_at: datetime
-    quote_groups: list[PatternQuoteGroupResponse]
-    predictions: list[PredictionResponse]
-
-
-class PatternsResponse(BaseModel):
-    """The Patterns Zeph told a User about: tested, confirmed, contested, closed."""
-
-    patterns: list[PatternResponse]
-
-
-class KeptQuoteResponse(BaseModel):
-    """A quote Zeph keeps as evidence: the User's words, Zeph's note and the day.
-
-    No Pattern Type or Pattern is named.
-    """
-
-    id: str
-    quote: str
-    context: str
-    day: date
-
-
-class KeptQuotesResponse(BaseModel):
-    """The quotes Zeph keeps as evidence for a User, newest day first."""
-
-    quotes: list[KeptQuoteResponse]
 
 
 class UserPortraitResponse(BaseModel):
@@ -457,65 +389,22 @@ def to_life_thread_response(thread: LifeThread) -> LifeThreadResponse:
     )
 
 
-def to_kept_quote_response(observation: Observation) -> KeptQuoteResponse:
-    """Describe a kept quote for the Dashboard, naming no Pattern.
+def to_pattern_response(pattern: Pattern) -> PatternResponse:
+    """Describe a Pattern for the Dashboard.
 
     Args:
-        observation: The Observation whose quote Zeph keeps.
+        pattern: The Pattern.
 
     Returns:
-        Its quote, context line and day.
+        Its name, description, situation, response and status.
     """
-    return KeptQuoteResponse(
-        id=str(observation.id),
-        quote=observation.quote,
-        context=observation.context,
-        day=observation.day,
-    )
-
-
-def to_pattern_response(told: ToldPattern) -> PatternResponse:
-    """Describe a Pattern Zeph told the User about for the Dashboard.
-
-    Args:
-        told: The Pattern as the User sees it.
-
-    Returns:
-        Its state, wording, where it shows, when it was told, its quotes
-        by Life Thread and its Predictions; never a score.
-    """
-    pattern = told.pattern
     return PatternResponse(
         id=str(pattern.id),
-        state=pattern.state,
-        pattern=told.wording,
-        where_it_shows=[
-            WhereItShowsResponse(
-                condition=where.condition,
-                shows_with=list(where.shows_with),
-                not_with=list(where.not_with),
-            )
-            for where in told.where_it_shows
-        ],
-        told_at=told.told_at,
-        quote_groups=[
-            PatternQuoteGroupResponse(
-                life_thread=group.life_thread,
-                quotes=[
-                    PatternQuoteResponse(quote=quote.quote, day=quote.day)
-                    for quote in group.quotes
-                ],
-            )
-            for group in told.quote_groups
-        ],
-        predictions=[
-            PredictionResponse(
-                wording=prediction.wording,
-                made_at=prediction.made_at,
-                outcome=prediction.outcome,
-            )
-            for prediction in told.predictions
-        ],
+        name=pattern.name,
+        description=pattern.description,
+        situation=pattern.situation,
+        response=pattern.response,
+        status=pattern.status,
     )
 
 
@@ -654,13 +543,9 @@ def to_me_response(me: Me) -> MeResponse:
         country=user.country,
         time_zone=user.time_zone,
         ai_notice_acknowledged_at=user.ai_notice_acknowledged_at,
-        user_memory_enabled=user.user_memory_enabled,
-        user_memory_available=me.user_memory_available,
         photo_viewing_enabled=user.photo_viewing_enabled,
         photo_viewing_available=me.photo_viewing_available,
         directness=user.directness,
-        contested_gathering_enabled=user.contested_gathering_enabled,
-        pattern_sharing_works=me.pattern_sharing_works,
         personal_stickers_available=me.personal_stickers_available,
         onboarding_completed_at=user.onboarding_completed_at,
         role=user.role,
@@ -820,8 +705,6 @@ def build_dashboard_api_router(
                     else None
                 ),
             ),
-            user_memory_enabled=user.user_memory_enabled,
-            user_memory_available=home.user_memory_available,
             goals=[to_memory_item_response(item) for item in home.goals],
             recently_remembered=[
                 RememberedItemResponse(
@@ -859,14 +742,12 @@ def build_dashboard_api_router(
 
         Raises:
             CoreError: 422 if a new value is not acceptable; 403 if it changes
-                User Memory or Photo Viewing while the Admin side has it off.
+                Photo Viewing while the Admin side has it off.
         """
         changes = PreferenceChanges(
             name=request.name,
-            user_memory_enabled=request.user_memory_enabled,
             photo_viewing_enabled=request.photo_viewing_enabled,
             directness=request.directness,
-            contested_gathering_enabled=request.contested_gathering_enabled,
             country=request.country,
             time_zone=request.time_zone,
         )
@@ -923,7 +804,6 @@ def build_dashboard_api_router(
             ai_notice_acknowledged=request.ai_notice_acknowledged,
             onboarding_reasons=tuple(request.onboarding_reasons),
             onboarding_note=request.onboarding_note,
-            user_memory_enabled=request.user_memory_enabled,
             country=request.country,
             time_zone=request.time_zone,
             check_ins=CheckInChanges(
@@ -1213,19 +1093,18 @@ def build_dashboard_api_router(
     def list_patterns(
         user: Annotated[User, Depends(current_user)],
     ) -> PatternsResponse:
-        """Return the Patterns Zeph has told the User about.
+        """Return the User's Patterns: Established, then Emerging, then Faded.
 
         Args:
             user: The signed-in User.
 
         Returns:
-            The Patterns being tested, confirmed, contested and closed after
-            being told, each with its quotes and Predictions.
+            The Patterns.
         """
         return PatternsResponse(
             patterns=[
-                to_pattern_response(told)
-                for told in user_memory_service.list_told_patterns(user.id)
+                to_pattern_response(pattern)
+                for pattern in user_memory_service.list_patterns(user.id)
             ]
         )
 
@@ -1233,7 +1112,7 @@ def build_dashboard_api_router(
     def delete_pattern(
         user: Annotated[User, Depends(current_user)], pattern_id: UUID
     ) -> Response:
-        """Delete one of the Patterns Zeph told the User about, with its quotes.
+        """Delete one of the User's Patterns.
 
         Args:
             user: The signed-in User.
@@ -1243,49 +1122,9 @@ def build_dashboard_api_router(
             An empty response.
 
         Raises:
-            CoreError: 404 if the User has no such Pattern they were told.
+            CoreError: 404 if the User has no such Pattern.
         """
         user_memory_service.delete_pattern(user.id, pattern_id)
-        return Response(status_code=status.HTTP_204_NO_CONTENT)
-
-    @router.get("/kept-quotes")
-    def list_kept_quotes(
-        user: Annotated[User, Depends(current_user)],
-    ) -> KeptQuotesResponse:
-        """Return the quotes Zeph keeps as evidence for the User, newest day first.
-
-        Args:
-            user: The signed-in User.
-
-        Returns:
-            Each quote with its context line and day, and no Pattern named.
-        """
-        return KeptQuotesResponse(
-            quotes=[
-                to_kept_quote_response(observation)
-                for observation in user_memory_service.list_kept_quotes(user.id)
-            ]
-        )
-
-    @router.delete(
-        "/kept-quotes/{observation_id}", status_code=status.HTTP_204_NO_CONTENT
-    )
-    def delete_kept_quote(
-        user: Annotated[User, Depends(current_user)], observation_id: UUID
-    ) -> Response:
-        """Delete one of the User's kept quotes, so it is never used again.
-
-        Args:
-            user: The signed-in User.
-            observation_id: The kept quote's ID.
-
-        Returns:
-            An empty response.
-
-        Raises:
-            CoreError: 404 if the User has no such kept quote.
-        """
-        user_memory_service.delete_kept_quote(user.id, observation_id)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     @router.get("/move-outcomes")

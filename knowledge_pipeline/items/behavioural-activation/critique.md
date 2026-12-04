@@ -1,0 +1,19 @@
+# Critique: behavioural-activation — round 2
+Verdict: PASS
+Lint: PASS
+
+Both round 1 failures are fixed. Limitation 4 now reads "CBT (cognitive behavioural therapy, a common talking therapy)" and "full cognitive therapy (a therapy that works directly on changing thoughts)". Limitation 2 now reads "acceptance and commitment therapy (another talking therapy that centres on acting on what matters to you)", and it still says it is disputed whether values work adds to the benefit (FC-022). I re-audited every field and found no new failures. Apart from these two glosses, nothing changed since round 1.
+
+## Checklist
+1. No overclaiming: PASS — `definition` follows FC-001. It says the practice "began as a talking therapy for depression" and is not just keeping busy (FC-025). `mechanism` opens with "The idea behind…" (the FC-006 hedge) and frames avoidance as BA's model (FC-007). It says motivation and mood "tend to follow" (FC-009) and ends with FC-018 (research has not shown why it helps). There is no "causes" and no effect size. The one Contested point (FC-022) is written as "disputed" in `components` and `limitations`. The Do-Not-Assert list is respected: no contrast with exposure therapy, nothing on medication, anxiety or children, no 2-year follow-up and no TRAP/TRAC. The new glosses describe the therapies. They do not claim anything about them.
+2. Claims match the ledger: PASS — there are 9 claims (FC-001, 002, 007, 009, 010, 018, 019, 020, 023), all green-lit. Each says no more than the ledger. `type` and `epistemic_status` are copied correctly, and each claim cites only sources the ledger lists for it, each with `supports`. The hedged claims carry their hedges, and each scope stays inside the ledger's samples. FC-010 is paired with FC-019 and FC-020.
+3. Indicators: PASS — there are 6, all things a person says or does, in everyday words. Each is grounded: 1 in FC-009/FC-024; 2 in FC-007 and the FC-005 BADS wording; 3 in FC-001/FC-006; 4 and 5 in FC-007 (not answering the phone; Martell's bills example of relief followed by guilt); 6 in FC-008. None names the item or uses jargon. Together (waiting to feel like it, relief then feeling worse, a shrinking life) they set this apart from learned-helplessness, which is about "nothing I do makes a difference".
+4. No diagnosis: PASS — no labels on the person and no "symptoms". "Depression" appears only to say where the evidence comes from. Limitation 5 says Zeph "should not assume the person is depressed" and lists other reasons someone may pull back.
+5. Plain English: PASS — none of the banned words. "Patients" and "clients" appear only inside source quotes and a source title. CBT, cognitive therapy, acceptance and commitment therapy, self-guided, publication bias, subthreshold and inpatients are each explained or put plainly where they appear.
+6. Limitations: PASS — there are 6. The look-alikes are named: keeping busy, the older pleasant-activities approach, and acceptance and commitment therapy. The myths FC-024, FC-025 and FC-026 are corrected, and FC-027 is corrected with the hedge "one trial cannot settle that". The scope limit (FC-020) and crisis limit (FC-023) are there. Exposure is rightly left out (FC-028).
+7. Kindness: PASS — low mood is described from the inside with no blame. Pleasant activities are "still fine as rewards", and real limits on time and money are named.
+8. Operational: PASS — `applicability` gives four triggers and frames the practice "as a small step, not as therapy". `explanation` lists what to explore with the person. `limitations` says what not to assume. The item is a specific practice, not a repeat of the CBT framework.
+9. Fit for Zeph: PASS — Zeph could offer one gentle "maybe waiting to feel up to it is part of what's keeping things stuck; would one small planned step be worth a try?". It also knows to hand off to the safety path if risk comes up.
+
+## Failures to fix
+None.

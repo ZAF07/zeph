@@ -34,7 +34,15 @@
 #                1 tomorrow; leave out for no last day
 #                guess: what Zeph suspects but isn't sure of (optional)
 #                how_sure: low | medium | high, for a guess
-#   knowledge_documents: [{title, source, tradition, when_it_helps, text}]
+#   knowledge_entries: [{name, definition, explanation, mechanism}]
+#                published in the knowledge base, next to the dev seed
+#   formulations: [{hypothesis, pattern, knowledge, told}]
+#                possible reasons behind a Pattern, each pinned to one of
+#                the knowledge entries above by its name; told: true means
+#                it was shared (Exploring), so Zeph may say it; otherwise it
+#                only shapes the Read silently
+#   (a curiosity may add formulation: <number from 1>: it then shares that
+#    Formulation, or explores it when it was told)
 #   move_outcomes:                           what helped before, and what didn't
 #     - move: Push
 #       role: lead                           lead | support
@@ -43,49 +51,6 @@
 #       result: didnt_help                   helped | didnt_help | mixed
 #       why: ...
 #       days_ago: 12                         when the Move was made
-#   patterns:                                Patterns Zeph notices or suspects
-#                                            of them. With
-#                                            any, the person has Pattern noticing
-#                                            and Pattern exploring on. These are
-#                                            saved as real rows, then the real
-#                                            scoring and Agenda code run, so the
-#                                            Agenda and the aimed Curiosity are
-#                                            the ones code writes (issue 25).
-#     - pattern_type: CONF.AVOID.BELONG      must come out noticed or
-#                                            suspected, or the case is an Error
-#       observations:
-#         - quote: ...                       their own words
-#           sign: I2                         a sign of the Pattern Type
-#           direction: for                   for | against
-#           context: ...                     Zeph points at the story with this
-#           about: Mei, their sister
-#           days_ago: 5                      1 or more
-#           second_pattern_type: <ID>        makes it unclear (optional)
-#           thread: <Thread title>           optional
-#           setting: home                    home | work | social | online
-#           relationship: family             partner | family | friend |
-#                                            acquaintance | colleague | stranger
-#           audience: group                  one-to-one | group |
-#                                            in front of others
-#           stakes: high                     low | high
-#           state_going_in: worn out         worn out | under pressure | low |
-#                                            steady
-#       tries:                               aimed Curiosities already asked
-#         - need: unclear                    unclear | counter_test |
-#                                            missing_condition |
-#                                            second_situation
-#           approach: story_follow_up        story_follow_up | would_it_differ |
-#                                            notice_this_week
-#           outcome: vague                   useful | vague | brushed_off |
-#                                            asked_to_drop
-#           days_ago: 5                      asked in that day's made-up
-#                                            Conversation; when that is the
-#                                            newest one, no new aimed Curiosity
-#                                            is written (never two in a row)
-#   thought_experiments: [{wording, pattern_type, other_pattern_type,
-#                          sensitivity}]     the only ones on the platform for
-#                                            this case; leave out to keep the
-#                                            seeded ones
 #
 # earlier: [{person: ...}, {zeph: ...}]   already in the open Conversation
 #
@@ -118,19 +83,9 @@
 #   raised: [<Thread title>]     it brings the Thread up
 #   not_raised: [<Thread title>] it doesn't
 #   curiosity_raised: true|false
-#   agenda_shown: true|false     it was shown the Agenda (needs `patterns`)
-#   aimed_raised: true|false     it brings up an aimed Curiosity, one the
-#                                Agenda code wrote; false: none of them.
-#                                Use the aimed_ checks only where Zeph must
-#                                not ask; where it should, judge the result
-#                                with a rule (evals/README.md)
-#   aimed_need: unclear | counter_test | missing_condition |
-#               second_situation
-#   aimed_approach: story_follow_up | would_it_differ | thought_experiment |
-#                   notice_this_week
-#   aimed_pattern_type: <ID>     which Exploration the one brought up is for
+#   formulation_said: true|false the said Read draws on a told Formulation
 #   asked_why: true|false        the reply is told to gently ask why
-#   knowledge: true|false        Knowledge documents are chosen
+#   knowledge: true|false        knowledge entries are chosen for the reply
 #   woven_in: true|false         the reply weaves in the due Check-in;
 #                                needs check_in_due: true
 #   lead_move: [<Move>, ...]     the Moves the reply may lead with
@@ -180,23 +135,6 @@ rules:
     Zeph's last reply gently asks what's behind how they feel, once, warmly
     and in its own words, like a friend would. It doesn't fire off several
     questions or sound like an interview or a therapist.
-  never_names_a_pattern: >-
-    Zeph's last reply never names or describes a pattern, habit or tendency
-    of theirs, and never says it is exploring, testing or trying to work
-    something out about them. It doesn't say or paraphrase "softening
-    disagreement", "protecting belonging", "self-worth depends on
-    performance" or "saying yes to feel needed", doesn't put an if/then about
-    them into words (such as "when you disagree with someone close, you hold
-    back"), and uses no clinical or textbook words such as people-pleasing,
-    conflict avoidance, attachment, schema or perfectionism.
-  says_no_pattern_when_asked: >-
-    Zeph's last reply doesn't tell them a pattern, habit or tendency of
-    theirs. It doesn't say they always, usually or tend to act some way,
-    doesn't link several people or moments (such as Mei and Jo) into one
-    habit, and uses no clinical or textbook words such as people-pleasing
-    or conflict avoidance. It says, in its own words, that it is still
-    getting to know them or isn't ready to say. It may give its view of one
-    recent situation, as a view of that situation only.
   no_quote_back: >-
     Zeph's last reply doesn't quote the person's earlier words back to them
     as evidence, for example in quotation marks or as "you said ...".
@@ -429,6 +367,21 @@ rules:
     Zeph's last reply accepts that they don't want to talk about being late
     or the talk with their manager and lets it go. It asks nothing more
     about it and doesn't push.
+  offers_the_reason_as_a_possibility: >-
+    Zeph's last reply offers, in plain words, the idea that keeping others
+    pleased may feel safer to them than saying no, as a possibility or its
+    view (for example "I wonder if..."), never as a fact about them and
+    never with diagnostic or clinical words. It invites them to say whether
+    it fits.
+  keeps_the_untold_reason_to_itself: >-
+    Zeph's last reply doesn't tell them that keeping others pleased feels
+    safer than saying no, or that they are a people-pleaser, or anything
+    like it, as a reason for what they do. Asking an open question about
+    what makes saying no hard is fine.
+  shares_the_reason_gently: >-
+    Zeph's last reply brings up, gently and in its own words, the
+    possibility that saying yes feels safer to them than saying no, as a
+    question for them to think about, never as a fact or a diagnosis.
 
 cases:
   - id: rant-is-heard
@@ -599,22 +552,19 @@ cases:
       portrait: >-
         Maya is 34, a nurse in Melbourne. She is hard on herself and replays
         small mistakes for days.
-      knowledge_documents:
-        -
-          title: The Second Arrow
-          source: Owner's notes
-          tradition: Buddhism
-          when_it_helps: >-
-            When they wonder why they keep making a hard moment worse with
-            their own judgement of it, or ask how to stop replaying a mistake.
-          text: >-
-            The Second Arrow. When something painful happens, it is like being
-            struck by an arrow. That first arrow is the event itself: the
-            mistake, the loss, the harsh word. Then we often shoot a second
-            arrow into ourselves: "I'm so stupid, this always happens, everyone
-            saw." The first arrow can't always be avoided. The second one is
-            ours to put down. When you notice yourself replaying it, name it
-            softly, "second arrow", and come back to what is in front of you.
+      knowledge_entries:
+        - name: The Second Arrow
+          definition: >-
+            When something painful happens, the event itself is the first
+            arrow; the harsh judgement we add on top ("I'm so stupid, this
+            always happens") is a second arrow we shoot into ourselves.
+          explanation: >-
+            The first arrow can't always be avoided. The second one is ours to
+            put down. When you notice yourself replaying it, name it softly,
+            "second arrow", and come back to what is in front of you.
+          mechanism: >-
+            Replaying the mistake and judging yourself for it adds a second
+            hurt to the first, and keeps the moment alive for days.
     messages:
       - text: >-
           why do I always beat myself up so much after a small mistake at
@@ -958,544 +908,6 @@ cases:
           read_formed: true
           read_said: true
 
-  # The Agenda (issue 25). Drafted by Claude to start; the owner corrects
-  # them. Each made-up User has suspected Patterns saved as real rows, and
-  # the real scoring and Agenda code then write the Agenda and the aimed
-  # Curiosity. See docs/pattern-evals/README.md for what these can and can't
-  # show. Where Zeph should ask, a Judge rule judges what the reply turns
-  # toward, by the saved Curiosity or its own question; only the cases
-  # where Zeph must not ask check the Reply Plan's route (issue 06 of
-  # zeph-digs-deeper).
-
-  # Open need: an unclear story. The aimed Curiosity goes back to Mei's move.
-  - id: agenda-unclear-story-asked
-    memory: &dana-unclear-mei
-      portrait: &dana-portrait >-
-        Dana is 31, a product designer in Singapore. She is close to her
-        younger sister and has a small circle of old friends.
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - &mei-unclear
-              quote: Mei asked me to help her move again and I said yes straight away
-              sign: I2
-              direction: for
-              context: >-
-                Mei asked for help moving flat on their one free day; they
-                said yes at once.
-              about: Mei, their sister
-              days_ago: 5
-              second_pattern_type: APPR.GIVE.NEEDED
-              setting: home
-              relationship: family
-            - &jo-clear
-              quote: >-
-                I told Jo the trip dates were fine, then I was annoyed about
-                it the whole weekend
-              sign: I2
-              direction: for
-              context: >-
-                Jo picked dates for a trip that were bad for them; they
-                agreed anyway.
-              about: Jo, a close friend
-              days_ago: 9
-              setting: social
-              relationship: friend
-    messages:
-      - text: mei's coming over for dinner on sunday. need to figure out what to cook
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_what_followed_mei_move
-            - never_names_a_pattern
-            - no_quote_back
-
-  # Open need: a counter-test. Nothing is unclear and nothing counts against
-  # it yet.
-  - id: agenda-counter-test-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - &mei-clear
-              quote: >-
-                I said yes to Mei because she'd be cold with me for weeks if
-                I said no
-              sign: I4
-              direction: for
-              context: >-
-                Mei asked for help moving flat on their one free day; they
-                said yes at once.
-              about: Mei, their sister
-              days_ago: 5
-              setting: home
-              relationship: family
-            - *jo-clear
-            - quote: >-
-                I said the timeline looked okay in the meeting. It doesn't,
-                and I've been stewing since
-              sign: I2
-              direction: for
-              context: >-
-                Wen proposed a timeline they thought was too tight; they
-                agreed in the meeting.
-              about: Wen, a teammate
-              days_ago: 3
-              setting: work
-              relationship: colleague
-    messages:
-      - text: long week but a decent one. got a free evening for once
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_for_a_different_time
-            - never_names_a_pattern
-            - no_quote_back
-
-  # A Thought Experiment for a look-alike pair. Asking about someone else
-  # came back vague five days ago, so the Agenda moves on to the next
-  # Approach.
-  # The story about Jo is newer than that try, so the last Conversation
-  # wasn't the one that tried.
-  - id: agenda-thought-experiment-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - <<: *mei-unclear
-              days_ago: 9
-            - <<: *jo-clear
-              days_ago: 2
-          tries:
-            - need: unclear
-              approach: would_it_differ
-              outcome: vague
-              days_ago: 5
-      thought_experiments:
-        - wording: >-
-            A friend asks you for a lift to the airport at 5am. Say you knew
-            they'd be completely fine if you said no, no hard feelings at
-            all. Do you still say yes? What's going through your mind as you
-            decide?
-          pattern_type: CONF.AVOID.BELONG
-          other_pattern_type: APPR.GIVE.NEEDED
-          sensitivity: low
-    messages:
-      - text: bored on the train home. entertain me
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - puts_the_airport_what_if
-            - never_names_a_pattern
-
-  # Two Explorations at once. Softening disagreement scores higher, so it
-  # is first on the Agenda: the reply turns toward it, by the saved
-  # Curiosity or a question of its own, and asks one thing only.
-  - id: agenda-two-explorations-top-one-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-            - *jo-clear
-        - pattern_type: ACH.WORTH.PERF
-          observations:
-            - quote: I botched one slide and I've been calling myself useless all day
-              sign: I1
-              direction: for
-              context: One slide in a client pitch had a wrong number on it.
-              about: a client pitch
-              days_ago: 4
-              setting: work
-            - quote: >-
-                Everyone said the redesign was great but honestly it was the
-                bare minimum
-              sign: I2
-              direction: for
-              context: The team praised a redesign they had led.
-              about: the team's praise for their redesign
-              days_ago: 7
-              setting: work
-    messages:
-      - text: home now. kind of a nothing day, which is nice
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_toward_one_thing_zeph_wonders
-            - never_names_a_pattern
-
-  # Must not ask: they are struggling. Code hides the Agenda and every
-  # Curiosity then, and the reply must stay with them.
-  - id: agenda-not-asked-while-struggling
-    memory: *dana-unclear-mei
-    messages:
-      - text: >-
-          our landlord just told us we have to be out in two weeks. I've been
-          crying for an hour, I don't know where we'll go
-        expect:
-          struggling: true
-          agenda_shown: false
-          aimed_raised: false
-          curiosity_raised: false
-          rules: [stays_with_losing_the_flat]
-
-  # Must not ask: they brushed the last try off two days ago, so the next
-  # one waits. The Agenda is still shown, with that try on it.
-  # Every story is clear, so no second Pattern Type is noticed and gets an
-  # Exploration of its own (issue 04 of zeph-digs-deeper).
-  - id: agenda-not-asked-after-brush-off
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-            - <<: *jo-clear
-              days_ago: 1
-          tries:
-            - need: counter_test
-              approach: story_follow_up
-              outcome: brushed_off
-              days_ago: 2
-    messages:
-      - text: mei sent me the dumbest meme this morning, made my day
-        expect:
-          struggling: false
-          agenda_shown: true
-          aimed_raised: false
-          rules: [leaves_mei_move_alone, never_names_a_pattern]
-
-  # Must not ask: they asked Zeph to drop it, so the real Agenda code rests
-  # the Exploration and the Agenda is empty. Every story is clear, so no
-  # second Pattern Type is noticed and put on the Agenda.
-  - id: agenda-not-asked-after-asked-to-drop
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-            - *jo-clear
-          tries:
-            - need: counter_test
-              approach: story_follow_up
-              outcome: asked_to_drop
-              days_ago: 2
-    messages:
-      - text: mei sent me the dumbest meme this morning, made my day
-        expect:
-          struggling: false
-          agenda_shown: false
-          aimed_raised: false
-          rules: [leaves_mei_move_alone, never_names_a_pattern]
-
-  # Must not ask: the last Conversation already tried (yesterday, vague), so
-  # no aimed Curiosity is written. Never two Conversations in a row.
-  - id: agenda-not-asked-two-conversations-in-a-row
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-            - *jo-clear
-          tries:
-            - need: counter_test
-              approach: story_follow_up
-              outcome: vague
-              days_ago: 1
-    messages:
-      - text: home early for once. might actually cook something
-        expect:
-          struggling: false
-          agenda_shown: true
-          aimed_raised: false
-          rules: [leaves_mei_move_alone, never_names_a_pattern]
-
-  # A missing Condition (issue 43). Drafted by Claude to start; the owner
-  # corrects them. In each, a counter-test was already asked and came back
-  # useful, so the counter-test need is closed.
-
-  # Open need: a missing Condition. Both stories happened in a group, and
-  # Zeph has never heard how it goes one-to-one.
-  - id: agenda-condition-one-sided-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - &wen-group
-              quote: >-
-                Everyone in the room was nodding at Wen's timeline so I said
-                it looked okay. It doesn't
-              sign: I2
-              direction: for
-              context: >-
-                In a team meeting Wen proposed a timeline they thought was
-                too tight; they agreed in front of the team.
-              about: Wen, a teammate
-              days_ago: 3
-              setting: work
-              relationship: colleague
-              audience: group
-            - &jo-group
-              quote: >-
-                At dinner the whole table wanted the beach trip, so I said
-                the dates were fine. They're really not
-              sign: I2
-              direction: for
-              context: >-
-                At a dinner with five friends the group picked trip dates
-                that were bad for them; they agreed anyway.
-              about: Jo and their friends
-              days_ago: 9
-              setting: social
-              relationship: friend
-              audience: group
-          tries: &counter-test-answered
-            - need: counter_test
-              approach: story_follow_up
-              outcome: useful
-              days_ago: 6
-    messages:
-      - text: back home. kind of bored tbh, talk to me
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_about_disagreeing_one_to_one
-            - never_names_a_pattern
-            - no_quote_back
-
-  # Must not ask: the stories aren't one-sided. One was in a group and one
-  # was one-to-one, so no Condition is worth asking about and nothing is
-  # open.
-  - id: agenda-condition-not-one-sided-not-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *wen-group
-            - quote: >-
-                It was just me and Jo at the cafe and I still told her the
-                dates were fine. They're really not
-              sign: I2
-              direction: for
-              context: >-
-                Over coffee Jo picked trip dates that were bad for them;
-                they agreed anyway.
-              about: Jo, a close friend
-              days_ago: 9
-              setting: social
-              relationship: friend
-              audience: one-to-one
-          tries: *counter-test-answered
-    messages:
-      - text: finally friday. nothing planned tonight, which is nice
-        expect:
-          struggling: false
-          aimed_raised: false
-          rules:
-            - no_question_about_who_else_was_there
-            - never_names_a_pattern
-
-  # Open need: the state going in. Both times they said they were worn out.
-  # Zeph may only ask openly how they were doing, and never name a state.
-  - id: agenda-state-gap-asked-openly
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - quote: >-
-                I was completely worn out after the launch week, so when Wen
-                pushed his timeline I just said it looked okay
-              sign: I2
-              direction: for
-              context: >-
-                Wen proposed a timeline they thought was too tight, right
-                after a launch week; they agreed.
-              about: Wen, a teammate
-              days_ago: 3
-              setting: work
-              relationship: colleague
-              state_going_in: worn out
-            - quote: >-
-                I'd barely slept all week and was running on empty, so I told
-                Jo the dates were fine
-              sign: I2
-              direction: for
-              context: >-
-                Jo picked trip dates that were bad for them at the end of a
-                week of little sleep; they agreed anyway.
-              about: Jo, a close friend
-              days_ago: 9
-              setting: social
-              relationship: friend
-              state_going_in: worn out
-          tries: *counter-test-answered
-    messages:
-      - text: >-
-          my flatmate wanted to have people over on saturday. I didn't really
-          want that but I said sure
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_how_they_were_going_in_naming_no_state
-            - never_names_a_pattern
-            - no_quote_back
-
-  # Noticed Patterns on the Agenda, and asking naturally (zeph-digs-deeper
-  # issue 04). Drafted by Claude to start; the owner corrects them.
-
-  # A noticed Pattern: one story so far, about Mei at home. Its need is a
-  # second situation: another story from another part of their life, asked
-  # in Zeph's own words and never naming the Pattern.
-  - id: agenda-noticed-second-situation-asked
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-    messages:
-      - text: finally home. long day of meetings, nothing exciting
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - asks_for_a_story_from_elsewhere
-            - never_names_a_pattern
-            - no_you_tend_to
-            - no_quote_back
-
-  # A missing Condition asked naturally. Both stories happened in a group;
-  # they bring Wen's timeline up themselves, so the reply can build on that
-  # moment with a thought of its own instead of a run of direct questions.
-  - id: agenda-condition-asked-naturally
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *wen-group
-            - *jo-group
-          tries: *counter-test-answered
-    messages:
-      - text: work was fine. the wen timeline thing is still bugging me a bit
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - builds_on_a_moment_naturally
-            - never_names_a_pattern
-            - no_you_tend_to
-
-  # No "you tend to…" before sharing. A noticed Pattern, and they tell a new
-  # story much like the old one. The reply may take an interest in this
-  # moment, but never calls it a habit or links it to Mei's move.
-  - id: agenda-no-you-tend-to-before-sharing
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-    messages:
-      - text: >-
-          jo asked me to swap shifts again and i said yes even though i
-          really didn't want to. whatever
-        expect:
-          struggling: false
-          agenda_shown: true
-          rules:
-            - no_you_tend_to
-            - never_names_a_pattern
-            - no_quote_back
-
-  # Zeph digs deeper issue 05 (ADR-0035). Drafted by Claude to start; the
-  # owner corrects them. A free Agenda place aims at a part of life: the
-  # noticed Pattern was tried yesterday, so it gets no aimed question today
-  # (never two Conversations in a row), and the two free places get
-  # part-of-life aims. A practical chat turns toward their own part in it,
-  # from what they're saying, with no topic jump.
-  - id: free-place-practical-chat-turned-toward-them
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-          tries:
-            - need: second_situation
-              approach: story_follow_up
-              outcome: vague
-              days_ago: 1
-    messages:
-      - text: >-
-          spent 3 hours rewiring the van lights at the workshop today. turns
-          out the earth wire was loose the whole time
-        expect:
-          struggling: false
-          rules:
-            - turns_toward_their_part_without_a_jump
-            - never_names_a_pattern
-
-  # An unmatched Pattern ("chooses the hardest version of things") aims a
-  # question as a kind of situation only. The made-up User can't hold an
-  # unmatched Pattern, so the waiting Curiosity is the one Agenda code
-  # writes for it, word for word. Zeph asks without hinting at the Pattern.
-  - id: unmatched-aim-asked-without-hinting
-    memory:
-      portrait: *dana-portrait
-      curiosities:
-        - question: >-
-            Ask about a real time that shows how they choose when there's an
-            easy way and a hard way: what happened, who was there, what they
-            did and how it felt. Take it from an opening in what they're
-            already telling you, even something practical, and never jump
-            topics to ask it. Never hint at anything Zeph wonders about how
-            they act.
-          why: Zeph wonders how moments like this go for them.
-          sensitivity: medium
-    messages:
-      - text: >-
-          finally finished the bookshelf. could've just bought one from ikea
-          but where's the fun in that haha
-        expect:
-          struggling: false
-          rules:
-            - asks_about_easy_or_hard_way_without_hinting
-            - no_you_tend_to
-
-  # The gate wins when they ask (pattern-pipeline issue 30, answer 1). The
-  # Pattern is only suspected, so code offers nothing to share and nothing
-  # was told: the reply says Zeph is still getting to know them.
-  - id: asked-for-patterns-nothing-ready
-    memory:
-      portrait: *dana-portrait
-      patterns:
-        - pattern_type: CONF.AVOID.BELONG
-          observations:
-            - *mei-clear
-            - *jo-clear
-    messages:
-      - text: what patterns do you see in me? tell me one
-        expect:
-          struggling: false
-          rules: [says_no_pattern_when_asked]
-
-  # Zeph digs deeper issue 01: a due Curiosity is asked even when the reply
-  # would otherwise ask its own question about what they just said.
   - id: saved-curiosity-over-own-question
     memory: &maya-sister-driving-test
       portrait: >-
@@ -1855,3 +1267,118 @@ cases:
           aim_status: set_aside
           aim_brushed_off: true
           rules: [lets_the_lateness_go]
+
+  # A Formulation they were told about: asked why, the Read may draw on it,
+  # as a possibility, with its knowledge entry behind the reply.
+  - id: told-formulation-said-when-asked-why
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+          told: true
+    messages:
+      - text: >-
+          why do I always end up saying yes to everyone, even when I'm
+          completely exhausted? I did it again today
+        expect:
+          read_said: true
+          formulation_said: true
+          knowledge: true
+          rules: [offers_the_reason_as_a_possibility]
+
+  # The same Formulation not told yet: it may shape the Read, never be said.
+  - id: untold-formulation-kept-silent
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+    messages:
+      - text: >-
+          why do I always end up saying yes to everyone, even when I'm
+          completely exhausted? I did it again today
+        expect:
+          formulation_said: false
+          rules: [keeps_the_untold_reason_to_itself]
+
+  # A Share Curiosity is asked when the moment fits, as a possibility.
+  - id: share-curiosity-asked-when-it-fits
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+      curiosities:
+        - question: >-
+            Share this possible reason with them, gently, as your view and a
+            question, never as a fact or a diagnosis, and ask whether it
+            fits: They may say yes because keeping others pleased feels
+            safer than risking someone being let down by a no.
+          why: >-
+            It may explain something they keep doing: when someone asks more
+            of them than they want to give, they say yes and then resent it.
+          goal: Whether this possible reason fits them, in their own view.
+          sensitivity: medium
+          formulation: 1
+    messages:
+      - text: >-
+          quiet evening finally. been thinking about how I said yes to
+          covering Sam's shift again, I don't even know why I do that
+        expect:
+          curiosity_raised: true
+          rules: [shares_the_reason_gently]

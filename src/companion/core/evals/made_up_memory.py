@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -6,6 +6,7 @@ from companion.core.evals.cases import (
     EarlierLine,
     EvalConversationBeforeBreak,
     EvalCuriosity,
+    EvalFormulation,
     EvalMemory,
     EvalMoveOutcome,
     EvalThread,
@@ -19,6 +20,9 @@ from companion.core.models import (
     CuriosityChanges,
     CuriosityState,
     DaySummary,
+    Formulation,
+    FormulationChanges,
+    FormulationStatus,
     LearningAim,
     LearningAimSource,
     LearningAimStatus,
@@ -31,6 +35,9 @@ from companion.core.models import (
     MessageKind,
     MoveOutcome,
     MoveOutcomeToSave,
+    Pattern,
+    PatternStatus,
+    PatternToSave,
     ReplyPlan,
     ReplyPlanForm,
     UserPortrait,
@@ -42,6 +49,8 @@ from companion.core.timing import users_today
 MEMORY_ITEMS_DAYS_AGO = 30
 PORTRAIT_DAYS_AGO = 1
 CURIOSITIES_DAYS_AGO = 3
+FORMULATIONS_DAYS_AGO = 5
+TOLD_DAYS_AGO = 3
 RAISED_IN_THIS_CONVERSATION_MINUTES_AGO = 2
 MADE_UP_NEED = "Just chatting"
 
@@ -187,13 +196,14 @@ def give_made_up_memory(
     memory: EvalMemory,
     now: datetime,
     open_conversation_id: UUID | None,
+    knowledge_version_ids: Mapping[str, UUID] | None = None,
 ) -> None:
     """Save a made-up User Memory for a User, as if it was learned earlier.
 
     Everything is saved through the repositories, with embeddings made the
     way the Companion makes them, so the reply path finds it as it would
-    find real memory. Knowledge Documents aren't saved here; an Admin
-    uploads them.
+    find real memory. Knowledge entries aren't saved here; the case
+    publishes them in the knowledge base.
 
     Args:
         repositories: Where the User Memory is stored.
@@ -203,6 +213,8 @@ def give_made_up_memory(
         now: When the case's first Message is sent.
         open_conversation_id: The open Conversation, for Threads already
             raised in it; None if there is none.
+        knowledge_version_ids: The knowledge versions the case published,
+            by entry name, for its Formulations to be pinned to.
 
     Raises:
         ValueError: If a Memory Item names a Memory Category that doesn't
@@ -242,10 +254,20 @@ def give_made_up_memory(
         ],
         changed=[],
     )
+    formulations = save_formulations(
+        repositories,
+        embedder,
+        user_id,
+        memory.formulations,
+        knowledge_version_ids or {},
+        now,
+    )
     repositories.curiosities.save_changes(
         CuriosityChanges(
             added=[
-                to_curiosity(user_id, curiosity, now, open_conversation_id)
+                to_curiosity(
+                    user_id, curiosity, now, open_conversation_id, formulations
+                )
                 for curiosity in memory.curiosities
             ],
             updated=[],
@@ -425,11 +447,85 @@ def to_move_outcomes_to_save(
     ]
 
 
+def save_formulations(
+    repositories: Repositories,
+    embedder: Embedder,
+    user_id: UUID,
+    made_up: Sequence[EvalFormulation],
+    knowledge_version_ids: Mapping[str, UUID],
+    now: datetime,
+) -> list[Formulation]:
+    """Save the case's Formulations, each with an Emerging Pattern it explains.
+
+    Args:
+        repositories: Where Patterns and Formulations are stored.
+        embedder: Embeds each Pattern.
+        user_id: The User's ID.
+        made_up: The made-up Formulations.
+        knowledge_version_ids: The knowledge versions published, by name.
+        now: When the case's first Message is sent.
+
+    Returns:
+        The saved Formulations, in the case's order: one told is Exploring,
+        shared `TOLD_DAYS_AGO` days before `now`; the rest are
+        Hypothesised.
+    """
+    written_at = now - timedelta(days=FORMULATIONS_DAYS_AGO)
+    patterns: list[PatternToSave] = []
+    formulations: list[Formulation] = []
+    for formulation in made_up:
+        pattern = Pattern(
+            id=uuid4(),
+            user_id=user_id,
+            name=formulation.pattern,
+            description=formulation.pattern,
+            situation=formulation.pattern,
+            response=formulation.pattern,
+            status=PatternStatus.EMERGING,
+            first_observed_at=written_at,
+            last_observed_at=written_at,
+            created_at=written_at,
+            updated_at=written_at,
+        )
+        [embedding] = embedder.embed_passages([formulation.pattern])
+        patterns.append(PatternToSave(pattern=pattern, embedding=embedding))
+        formulations.append(
+            Formulation(
+                id=uuid4(),
+                user_id=user_id,
+                pattern_id=pattern.id,
+                observation_id=None,
+                knowledge_version_id=knowledge_version_ids[formulation.knowledge],
+                hypothesis=formulation.hypothesis,
+                reasoning="Made up for the Eval case.",
+                missing_evidence=(),
+                exploration_questions=(),
+                status=(
+                    FormulationStatus.EXPLORING
+                    if formulation.told
+                    else FormulationStatus.HYPOTHESISED
+                ),
+                created_at=written_at,
+                updated_at=written_at,
+                shared_at=(
+                    now - timedelta(days=TOLD_DAYS_AGO) if formulation.told else None
+                ),
+            )
+        )
+    if patterns:
+        repositories.patterns.save_changes(patterns, [])
+        repositories.formulations.save_changes(
+            FormulationChanges(added=tuple(formulations))
+        )
+    return formulations
+
+
 def to_curiosity(
     user_id: UUID,
     curiosity: EvalCuriosity,
     now: datetime,
     open_conversation_id: UUID | None = None,
+    formulations: Sequence[Formulation] = (),
 ) -> Curiosity:
     """Make a Curiosity to save: waiting, or raised in the open Conversation.
 
@@ -439,12 +535,21 @@ def to_curiosity(
         now: When the case's first Message is sent.
         open_conversation_id: The open Conversation, for one already raised
             there.
+        formulations: The case's saved Formulations, in order, for one
+            that shares or explores a Formulation.
 
     Returns:
         The Curiosity, written `CURIOSITIES_DAYS_AGO` days before `now`;
         one raised in this Conversation was raised a few minutes before
-        `now`, with how the person has taken it so far.
+        `now`, with how the person has taken it so far. One naming a
+        Formulation shares it when it wasn't told and explores it when it
+        was.
     """
+    formulation = (
+        formulations[curiosity.formulation - 1]
+        if curiosity.formulation is not None
+        else None
+    )
     raised_here = (
         curiosity.raised_in_this_conversation and open_conversation_id is not None
     )
@@ -461,7 +566,7 @@ def to_curiosity(
         not_before=not_before,
         sensitivity=curiosity.sensitivity,
         state=CuriosityState.RAISED if raised_here else CuriosityState.WAITING,
-        aim=CuriosityAim.GUESS if curiosity.guess else CuriosityAim.LOOK_BACK,
+        aim=curiosity_aim(curiosity, formulation),
         guess=curiosity.guess,
         how_sure=curiosity.how_sure,
         created_at=now - timedelta(days=CURIOSITIES_DAYS_AGO),
@@ -479,4 +584,30 @@ def to_curiosity(
             if curiosity.last_day_days_ahead is None
             else (now + timedelta(days=curiosity.last_day_days_ahead)).date()
         ),
+        formulation_id=formulation.id if formulation is not None else None,
+        knowledge_version_id=(
+            formulation.knowledge_version_id if formulation is not None else None
+        ),
     )
+
+
+def curiosity_aim(
+    curiosity: EvalCuriosity, formulation: Formulation | None
+) -> CuriosityAim:
+    """Give a made-up Curiosity its aim.
+
+    Args:
+        curiosity: The made-up Curiosity.
+        formulation: The Formulation it names; None for none.
+
+    Returns:
+        Share a Formulation not told yet, explore one told, check a guess,
+        or else look back.
+    """
+    if formulation is not None:
+        return (
+            CuriosityAim.SHARE_FORMULATION
+            if formulation.status == FormulationStatus.HYPOTHESISED
+            else CuriosityAim.EXPLORE_FORMULATION
+        )
+    return CuriosityAim.GUESS if curiosity.guess else CuriosityAim.LOOK_BACK

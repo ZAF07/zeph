@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./kp tier:*)",
+      "Bash(./kp lint:*)",
+      "Bash(./kp load:*)",
+      "Bash(./kp approve:*)",
+      "Bash(./kp frameworks:*)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}

@@ -37,6 +37,7 @@ The Dashboard UI design lives in `web/design/`. Its `README.md` is the build con
   sensible default, state it, and proceed.
 - **Always be concise and clear in your responses**. Speak in plain simple english with no jargon or fancy words. No need say many words when few can do trick.
 - **Don't stage, commit or push** unless I ask.
+- **Read a background task's output by its exact file name.** Never use a wildcard (`*`) on the tasks folder: it matches the command's own output file, and `cat` then reads its own output forever and fills the disk.
 
 ---
 

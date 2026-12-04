@@ -6,7 +6,6 @@ import { Memories } from "@/components/Memories";
 import type {
   ApiClient,
   DaySummary,
-  KeptQuote,
   LifeThread,
   MemoryGroup,
   MoveOutcome,
@@ -33,8 +32,6 @@ const apiClient = {
   deleteLifeThread: vi.fn<ApiClient["deleteLifeThread"]>(),
   listPatterns: vi.fn<ApiClient["listPatterns"]>(),
   deletePattern: vi.fn<ApiClient["deletePattern"]>(),
-  listKeptQuotes: vi.fn<ApiClient["listKeptQuotes"]>(),
-  deleteKeptQuote: vi.fn<ApiClient["deleteKeptQuote"]>(),
   listMoveOutcomes: vi.fn<ApiClient["listMoveOutcomes"]>(),
   deleteMoveOutcome: vi.fn<ApiClient["deleteMoveOutcome"]>(),
   getUserPortrait: vi.fn<ApiClient["getUserPortrait"]>(),
@@ -123,6 +120,33 @@ const lifeThreads: LifeThread[] = [
   },
 ];
 
+const patterns: Pattern[] = [
+  {
+    id: "pattern-1",
+    name: "Going quiet when criticised",
+    description: "Pulls back and stops replying when their work is criticised.",
+    situation: "Someone criticises their work",
+    response: "Goes quiet and withdraws",
+    status: "established",
+  },
+  {
+    id: "pattern-2",
+    name: "Saying yes too fast",
+    description: "Agrees to extra work before checking they have the time.",
+    situation: "Asked to take on more",
+    response: "Says yes straight away",
+    status: "emerging",
+  },
+  {
+    id: "pattern-3",
+    name: "Late-night planning",
+    description: "Plans the whole week late at night when worried.",
+    situation: "Worried on a Sunday night",
+    response: "Stays up planning",
+    status: "faded",
+  },
+];
+
 const moveOutcomes: MoveOutcome[] = [
   {
     id: "outcome-1",
@@ -143,111 +167,6 @@ const moveOutcomes: MoveOutcome[] = [
     result: "didnt_help",
     why: "Too much to take in while they were worn out.",
     made_at: "2026-11-08T09:00:00Z",
-  },
-];
-
-const patterns: Pattern[] = [
-  {
-    id: "pattern-1",
-    state: "shared",
-    pattern: "You seem to treat rest as something to be earned.",
-    where_it_shows: [],
-    told_at: "2026-11-12T09:00:00Z",
-    quote_groups: [
-      {
-        life_thread: "Pushing hard at work",
-        quotes: [
-          { quote: "If I stop now, I fall behind.", day: "2026-11-12" },
-          { quote: "I worked the whole weekend.", day: "2026-11-08" },
-        ],
-      },
-      {
-        life_thread: null,
-        quotes: [{ quote: "I felt guilty all afternoon.", day: "2026-11-02" }],
-      },
-    ],
-    predictions: [
-      {
-        wording: "Next time you take an evening off, notice what you do.",
-        made_at: "2026-11-12T09:00:00Z",
-        outcome: null,
-      },
-    ],
-  },
-  {
-    id: "pattern-2",
-    state: "confirmed",
-    pattern: "You seem to name the worst version of a plan first.",
-    where_it_shows: [
-      {
-        condition: "relationship",
-        shows_with: ["family", "friend"],
-        not_with: ["colleague"],
-      },
-      {
-        condition: "audience",
-        shows_with: ["group"],
-        not_with: ["one-to-one"],
-      },
-      {
-        condition: "state_going_in",
-        shows_with: ["worn out"],
-        not_with: ["steady"],
-      },
-    ],
-    told_at: "2026-11-01T09:00:00Z",
-    quote_groups: [
-      {
-        life_thread: "The new job",
-        quotes: [{ quote: "I'll mess up the first week.", day: "2026-10-28" }],
-      },
-    ],
-    predictions: [
-      {
-        wording: "Next time you share a plan, notice how you start.",
-        made_at: "2026-11-01T09:00:00Z",
-        outcome: "came_true",
-      },
-    ],
-  },
-  {
-    id: "pattern-3",
-    state: "contested",
-    pattern: "You seem to keep disagreements small.",
-    where_it_shows: [],
-    told_at: "2026-11-05T09:00:00Z",
-    quote_groups: [],
-    predictions: [],
-  },
-  {
-    id: "pattern-4",
-    state: "closed",
-    pattern: "You seem to check things are alright after a disagreement.",
-    where_it_shows: [],
-    told_at: "2026-10-20T09:00:00Z",
-    quote_groups: [],
-    predictions: [
-      {
-        wording: "Next time you disagree at work, notice what you do after.",
-        made_at: "2026-10-20T09:00:00Z",
-        outcome: "did_not",
-      },
-    ],
-  },
-];
-
-const keptQuotes: KeptQuote[] = [
-  {
-    id: "quote-1",
-    quote: "If I stop now, everyone will see I can't keep up.",
-    context: "Talking about working through the weekend.",
-    day: "2026-11-12",
-  },
-  {
-    id: "quote-2",
-    quote: "It's probably just me running away again.",
-    context: "Talking about the van trip.",
-    day: "2026-11-09",
   },
 ];
 
@@ -293,8 +212,6 @@ describe("Memories", () => {
     apiClient.deleteLifeThread.mockResolvedValue(undefined);
     apiClient.listPatterns.mockResolvedValue(patterns);
     apiClient.deletePattern.mockResolvedValue(undefined);
-    apiClient.listKeptQuotes.mockResolvedValue(keptQuotes);
-    apiClient.deleteKeptQuote.mockResolvedValue(undefined);
     apiClient.listMoveOutcomes.mockResolvedValue(moveOutcomes);
     apiClient.deleteMoveOutcome.mockResolvedValue(undefined);
     apiClient.getUserPortrait.mockResolvedValue(portrait);
@@ -360,6 +277,15 @@ describe("Memories", () => {
     },
   );
 
+  it("has no User Memory switch or Memory-off notice", async () => {
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    expect(await screen.findByText("Goes by Maya")).toBeVisible();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(apiClient.updatePreferences).not.toHaveBeenCalled();
+  });
+
   it("opens the Memories tab when ?tab= is unknown", async () => {
     navigation.search = "tab=nonsense";
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -369,18 +295,6 @@ describe("Memories", () => {
       "aria-selected",
       "true",
     );
-  });
-
-  it("marks User Memory as changed in chat with the day", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      changed_in_chat: { user_memory: "2026-11-03T09:00:00Z" },
-    });
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    expect(
-      await screen.findByText("Changed in chat · 3 Nov"),
-    ).toBeInTheDocument();
   });
 
   it("shows Memory Items grouped by Memory Category with where they came from", async () => {
@@ -583,8 +497,7 @@ describe("Memories", () => {
     expect(screen.getByText("Nothing here yet")).toBeVisible();
   });
 
-  it("still shows and deletes the Portrait when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes the Portrait", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(await screen.findByRole("tab", { name: "About you" }));
@@ -669,8 +582,7 @@ describe("Memories", () => {
     expect(screen.getByText("Nothing here yet")).toBeVisible();
   });
 
-  it("still shows and deletes Life Threads when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes Life Threads", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(
@@ -684,109 +596,32 @@ describe("Memories", () => {
     expect(apiClient.deleteLifeThread).toHaveBeenCalledWith("thread-2");
   });
 
-  it("shows the Patterns Zeph told the User under four headings, with quotes by part of life and what to notice", async () => {
+  it("shows each Pattern's name, description, situation and response, and status", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
     await user.click(await screen.findByRole("tab", { name: "Patterns" }));
 
     expect(screen.getByRole("heading", { name: "Patterns" })).toBeVisible();
-    const tested = within(screen.getByRole("region", { name: "Being tested" }));
+    const [established, emerging, faded] = screen.getAllByRole("listitem");
     expect(
-      tested.getByText("You seem to treat rest as something to be earned."),
+      within(established).getByText("Going quiet when criticised"),
     ).toBeVisible();
-    expect(tested.getByText("Zeph told you this on 12 Nov")).toBeVisible();
-    expect(tested.getByText("In your own words")).toBeVisible();
-    const work = tested.getByText("Pushing hard at work").parentElement!;
-    expect(work).toHaveTextContent(
-      "“If I stop now, I fall behind.”12 Nov“I worked the whole weekend.”8 Nov",
-    );
-    const noThread = tested.getByText("Other moments").parentElement!;
-    expect(noThread).toHaveTextContent("“I felt guilty all afternoon.”2 Nov");
-    expect(tested.getByText("What Zeph asked you to notice")).toBeVisible();
-    const asked = tested.getByText("Asked on 12 Nov").parentElement!;
-    expect(asked).toHaveTextContent(
-      "Next time you take an evening off, notice what you do.Zeph hasn't asked how it went yet.",
-    );
-
-    const confirmed = within(screen.getByRole("region", { name: "Confirmed" }));
     expect(
-      confirmed.getByText(
-        "You seem to name the worst version of a plan first.",
+      within(established).getByText(
+        "Pulls back and stops replying when their work is criticised.",
       ),
     ).toBeVisible();
     expect(
-      confirmed.getByText("It shows with family, friend; not with colleague."),
-    ).toBeVisible();
-    expect(
-      confirmed.getByText("It shows in a group; not one-to-one."),
-    ).toBeVisible();
-    expect(
-      confirmed.getByText(
-        "It shows on days you were worn out; not on days you felt steady.",
+      within(established).getByText(
+        "Someone criticises their work → Goes quiet and withdraws",
       ),
     ).toBeVisible();
-    expect(
-      confirmed.getByText("How it went: it happened as Zeph thought."),
-    ).toBeVisible();
-
-    const disagreed = within(
-      screen.getByRole("region", { name: "You disagreed" }),
-    );
-    expect(
-      disagreed.getByText("You seem to keep disagreements small."),
-    ).toBeVisible();
-    expect(disagreed.queryByText("In your own words")).not.toBeInTheDocument();
-
-    const closed = within(
-      screen.getByRole("region", { name: "Didn't hold up" }),
-    );
-    expect(
-      closed.getByText("How it went: it didn't happen as Zeph thought."),
-    ).toBeVisible();
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
-    ).toEqual(["Being tested", "Confirmed", "You disagreed", "Didn't hold up"]);
-  });
-
-  it("shows no heading for a kind of Pattern the User has none of", async () => {
-    apiClient.listPatterns.mockResolvedValue([patterns[1]]);
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
-
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
-    ).toEqual(["Confirmed"]);
-    expect(
-      screen.queryByRole("switch", { name: "Keep noticing after I disagree" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("lets the User stop Zeph noting evidence for Patterns they disagreed with", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      contested_gathering_enabled: true,
-    });
-    apiClient.updatePreferences.mockResolvedValue({
-      ...maya,
-      contested_gathering_enabled: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(await screen.findByRole("tab", { name: "Patterns" }));
-    const disagreed = within(
-      screen.getByRole("region", { name: "You disagreed" }),
-    );
-
-    await user.click(
-      disagreed.getByRole("switch", { name: "Keep noticing after I disagree" }),
-    );
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      contested_gathering_enabled: false,
-    });
+    expect(within(established).getByText("Established")).toBeVisible();
+    expect(within(emerging).getByText("Saying yes too fast")).toBeVisible();
+    expect(within(emerging).getByText("Emerging")).toBeVisible();
+    expect(within(faded).getByText("Late-night planning")).toBeVisible();
+    expect(within(faded).getByText("Faded")).toBeVisible();
   });
 
   it("deletes a Pattern", async () => {
@@ -796,18 +631,15 @@ describe("Memories", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Delete pattern: You seem to treat rest as something to be earned.",
+        name: "Delete pattern: Going quiet when criticised",
       }),
     );
 
     expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-1");
     expect(
-      screen.queryByText("You seem to treat rest as something to be earned."),
+      screen.queryByText("Going quiet when criticised"),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("Being tested")).not.toBeInTheDocument();
-    expect(
-      screen.getByText("You seem to name the worst version of a plan first."),
-    ).toBeVisible();
+    expect(screen.getByText("Saying yes too fast")).toBeVisible();
   });
 
   it("keeps a Pattern and explains when deleting it fails", async () => {
@@ -818,19 +650,17 @@ describe("Memories", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Delete pattern: You seem to treat rest as something to be earned.",
+        name: "Delete pattern: Saying yes too fast",
       }),
     );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "We couldn’t delete that. Please try again.",
     );
-    expect(
-      screen.getByText("You seem to treat rest as something to be earned."),
-    ).toBeVisible();
+    expect(screen.getByText("Saying yes too fast")).toBeVisible();
   });
 
-  it("explains when Zeph has told the User no Pattern yet", async () => {
+  it("explains when there are no Patterns yet", async () => {
     apiClient.listPatterns.mockResolvedValue([]);
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -838,137 +668,20 @@ describe("Memories", () => {
     await user.click(await screen.findByRole("tab", { name: "Patterns" }));
 
     expect(screen.getByText("No patterns yet")).toBeVisible();
-    expect(
-      screen.getByText(
-        "When Zeph tells you about something it has noticed across different parts of your life, it appears here with your own words behind it.",
-      ),
-    ).toBeVisible();
   });
 
-  it("still shows and deletes Patterns when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
+  it("shows and deletes Patterns", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
     await user.click(await screen.findByRole("tab", { name: "Patterns" }));
 
     await user.click(
       screen.getByRole("button", {
-        name: "Delete pattern: You seem to name the worst version of a plan first.",
+        name: "Delete pattern: Late-night planning",
       }),
     );
 
-    expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-2");
-  });
-
-  it("lists each kept quote apart from Zeph's note, with its day, newest first", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("tab", { name: "Things you said" }),
-    );
-
-    expect(
-      screen.getByRole("heading", { name: "Things you said that Zeph kept" }),
-    ).toBeVisible();
-    expect(
-      screen.getByText(
-        "Your exact words that Zeph keeps to notice what you do again and again. They stay after your messages are deleted, until you delete them. Delete one and Zeph stops using it.",
-      ),
-    ).toBeVisible();
-    const [newest, older] = screen.getAllByRole("listitem");
-    const quote = within(newest).getByText(
-      "“If I stop now, everyone will see I can't keep up.”",
-    );
-    const note = within(newest).getByText(
-      "Talking about working through the weekend.",
-    );
-    expect(quote).not.toBe(note);
-    expect(quote).not.toContainElement(note);
-    expect(within(newest).getByText("Zeph's note")).toBeVisible();
-    expect(within(newest).getByText("You said this on 12 Nov")).toBeVisible();
-    expect(within(older).getByText("You said this on 9 Nov")).toBeVisible();
-    expect(
-      within(screen.getByRole("tabpanel")).queryByText(/pattern/i),
-    ).toBeNull();
-  });
-
-  it("deletes a kept quote at once", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(
-      await screen.findByRole("tab", { name: "Things you said" }),
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Delete quote: If I stop now, everyone will see I can't keep up.",
-      }),
-    );
-
-    expect(apiClient.deleteKeptQuote).toHaveBeenCalledWith("quote-1");
-    expect(
-      screen.queryByText("“If I stop now, everyone will see I can't keep up.”"),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByText("“It's probably just me running away again.”"),
-    ).toBeVisible();
-  });
-
-  it("keeps a kept quote and explains when deleting it fails", async () => {
-    apiClient.deleteKeptQuote.mockRejectedValue(new Error("down"));
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(
-      await screen.findByRole("tab", { name: "Things you said" }),
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Delete quote: It's probably just me running away again.",
-      }),
-    );
-
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn’t delete that. Please try again.",
-    );
-    expect(
-      screen.getByText("“It's probably just me running away again.”"),
-    ).toBeVisible();
-  });
-
-  it("explains when no quote is kept yet", async () => {
-    apiClient.listKeptQuotes.mockResolvedValue([]);
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("tab", { name: "Things you said" }),
-    );
-
-    expect(screen.getByText("Nothing kept yet")).toBeVisible();
-    expect(
-      screen.getByText(
-        "When something you say helps Zeph notice what you do again and again, it may keep your exact words here after the Conversation ends.",
-      ),
-    ).toBeVisible();
-  });
-
-  it("still shows and deletes kept quotes when User Memory is off", async () => {
-    apiClient.getMe.mockResolvedValue({ ...maya, user_memory_enabled: false });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(
-      await screen.findByRole("tab", { name: "Things you said" }),
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Delete quote: It's probably just me running away again.",
-      }),
-    );
-
-    expect(apiClient.deleteKeptQuote).toHaveBeenCalledWith("quote-2");
+    expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-3");
   });
 
   it("shows what helps: each Move Outcome's situation, feeling, result, why and date", async () => {
@@ -1135,110 +848,6 @@ describe("Memories", () => {
     expect(screen.getByText("No photos kept yet")).toBeVisible();
   });
 
-  it("turns User Memory off and says what that means", async () => {
-    apiClient.updatePreferences.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    const memorySwitch = await screen.findByRole("switch", { name: "Memory" });
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("Memory on")).toBeVisible();
-    await user.click(memorySwitch);
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      user_memory_enabled: false,
-    });
-    expect(await screen.findByText("Memory paused")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `Memory is paused.${seedCopy()["shared.memory_off.paused_body"]}`,
-    );
-    expect(screen.getByText("Goes by Maya")).toBeVisible();
-  });
-
-  it("shows the notice straight away when User Memory is already off", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent("Memory is paused.");
-  });
-
-  it("draws the paused note's title and body from Copy as the notice's title and body", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    const copy = {
-      ...seedCopy(),
-      "shared.memory_off.paused_title": "Zeph is resting.",
-      "shared.memory_off.paused_body": "Nothing is deleted. Back soon.",
-    };
-    renderWithQueries(<Memories copy={copy} />);
-
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
-    const notice = screen.getByRole("status");
-    expect(within(notice).getByText("Zeph is resting.")).toHaveClass(
-      "text-[15px]",
-      "text-text",
-    );
-    expect(
-      within(notice).getByText("Nothing is deleted. Back soon."),
-    ).toHaveClass("text-[13px]", "text-soft");
-  });
-
-  it("turns User Memory back on from the notice", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_enabled: false,
-    });
-    apiClient.updatePreferences.mockResolvedValue(maya);
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("button", { name: "Turn memory on" }),
-    );
-
-    expect(apiClient.updatePreferences).toHaveBeenCalledWith({
-      user_memory_enabled: true,
-    });
-    expect(await screen.findByText("Memory on")).toBeVisible();
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-  });
-
-  it("shows Not available on your account with the switch disabled, and memories still deletable", async () => {
-    apiClient.getMe.mockResolvedValue({
-      ...maya,
-      user_memory_available: false,
-    });
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    const memorySwitch = await screen.findByRole("switch", { name: "Memory" });
-    expect(memorySwitch).toBeDisabled();
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("Not available on your account")).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `Memory isn’t available on your account.${seedCopy()["shared.memory_off.not_available_body"]}`,
-    );
-    await user.click(memorySwitch);
-    expect(apiClient.updatePreferences).not.toHaveBeenCalled();
-    expect(
-      screen.queryByRole("button", { name: "Turn memory on" }),
-    ).not.toBeInTheDocument();
-
-    await user.click(
-      screen.getByRole("button", { name: "Delete memory: Goes by Maya" }),
-    );
-    expect(apiClient.deleteMemoryItem).toHaveBeenCalledWith("item-2");
-  });
-
   it("explains when nothing has been remembered yet", async () => {
     apiClient.listMemoryGroups.mockResolvedValue([]);
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -1271,7 +880,6 @@ describe("Memories", () => {
       "helps",
       "summaries",
       "photos",
-      "quotes",
     ];
 
     /**
@@ -1312,45 +920,10 @@ describe("Memories", () => {
       apiClient.listPatterns.mockResolvedValue(
         patterns.map((pattern) => ({
           ...pattern,
-          pattern: "⟦data⟧",
-          where_it_shows: [
-            {
-              condition: "relationship",
-              shows_with: ["family"],
-              not_with: ["partner"],
-            },
-            { condition: "stakes", shows_with: ["high"], not_with: ["low"] },
-          ],
-          quote_groups: [
-            {
-              life_thread: "⟦data⟧",
-              quotes: [{ quote: "⟦data⟧", day: "2026-11-12" }],
-            },
-            {
-              life_thread: null,
-              quotes: [{ quote: "⟦data⟧", day: "2026-11-02" }],
-            },
-          ],
-          predictions: (
-            [
-              "came_true",
-              "did_not",
-              "not_come_up",
-              "not_followed_up",
-              null,
-            ] as const
-          ).map((outcome) => ({
-            wording: "⟦data⟧",
-            made_at: "2026-11-12T09:00:00Z",
-            outcome,
-          })),
-        })),
-      );
-      apiClient.listKeptQuotes.mockResolvedValue(
-        keptQuotes.map((quote) => ({
-          ...quote,
-          quote: "⟦data⟧",
-          context: "⟦data⟧",
+          name: "⟦data⟧",
+          description: "⟦data⟧",
+          situation: "⟦data⟧",
+          response: "⟦data⟧",
         })),
       );
       apiClient.listMoveOutcomes.mockResolvedValue(
@@ -1392,10 +965,6 @@ describe("Memories", () => {
 
     it("shows only Copy text on every tab with things remembered", async () => {
       markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        changed_in_chat: { user_memory: "2026-11-03T09:00:00Z" },
-      });
 
       const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
 
@@ -1426,45 +995,10 @@ describe("Memories", () => {
       apiClient.listMoveOutcomes.mockResolvedValue([]);
       apiClient.listDaySummaries.mockResolvedValue([]);
       apiClient.listSharedPhotos.mockResolvedValue([]);
-      apiClient.listKeptQuotes.mockResolvedValue([]);
 
       const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
 
       await expectOnlyCopyOnEveryTab(container);
-    });
-
-    it("shows only Copy text while Memory is paused, with its note and button", async () => {
-      markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        user_memory_enabled: false,
-      });
-
-      const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-
-      expect(
-        await screen.findByRole("button", {
-          name: "⟦memories.memory_off.turn_on⟧",
-        }),
-      ).toBeVisible();
-      expect(screen.getByText("⟦memories.switch.paused⟧")).toBeVisible();
-      expect(wordsNotFromCopy(container)).toEqual([]);
-    });
-
-    it("shows only Copy text when an Admin has Memory off", async () => {
-      markData();
-      apiClient.getMe.mockResolvedValue({
-        ...maya,
-        user_memory_enabled: false,
-        user_memory_available: false,
-      });
-
-      const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-
-      expect(
-        await screen.findByText("⟦memories.switch.not_available⟧"),
-      ).toBeVisible();
-      expect(wordsNotFromCopy(container)).toEqual([]);
     });
 
     it("shows only Copy text while loading", () => {
@@ -1495,13 +1029,9 @@ describe("Memories", () => {
     it("shows only Copy text when a change or a delete fails, and in the delete all dialog", async () => {
       const user = userEvent.setup();
       markData();
-      apiClient.updatePreferences.mockRejectedValue(new Error("down"));
       apiClient.deleteMemoryItem.mockRejectedValue(new Error("down"));
 
       const { container } = renderWithQueries(<Memories copy={markedCopy()} />);
-      await user.click(
-        await screen.findByRole("switch", { name: "⟦memories.switch.label⟧" }),
-      );
       await user.click(
         (
           await screen.findAllByRole("button", {
@@ -1510,7 +1040,6 @@ describe("Memories", () => {
         )[0],
       );
       await screen.findByText("⟦memories.delete_failed⟧");
-      await screen.findByText("⟦memories.switch.save_failed⟧");
       await user.click(
         screen.getByRole("button", {
           name: "⟦memories.items.delete_all.button⟧",

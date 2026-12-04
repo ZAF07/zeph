@@ -1,8 +1,8 @@
+from collections import defaultdict
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import asdict
 from datetime import date, datetime
-from enum import StrEnum
 from functools import partial
 from typing import Any, Protocol
 from uuid import UUID, uuid4
@@ -21,17 +21,18 @@ from sqlalchemy import (
     func,
     or_,
     select,
+    true,
     tuple_,
     update,
 )
 from sqlalchemy.dialects.postgresql import (
-    JSONB,
     aggregate_order_by,
     distinct_on,
     insert,
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
     check_in_kinds,
     check_ins,
@@ -42,12 +43,10 @@ from companion.adapters.postgres.tables import (
     curiosities,
     daily_usage,
     day_summaries,
-    deleted_quotes,
-    exploration_tries,
-    explorations,
     feature_switches,
+    formulation_evidence,
+    formulations,
     helplines,
-    knowledge_documents,
     life_threads,
     life_threads_in_mind,
     memory_categories,
@@ -59,37 +58,24 @@ from companion.adapters.postgres.tables import (
     needs,
     observations,
     pattern_evidence,
-    pattern_exclusion_flags,
-    pattern_moves,
-    pattern_reactions,
-    pattern_types,
     patterns,
-    patterns_in_mind,
-    patterns_never_again,
     pending_auth_account_deletions,
     personal_stickers,
     platform_settings,
-    predictions,
     reply_plans,
     safeguard_events,
     shared_photos,
     stickers,
     telegram_connections,
-    thought_experiments,
     understandings,
-    unmatched_entries,
     user_feature_switches,
     user_portraits,
     users,
 )
 from companion.core.features import feature_details
 from companion.core.models import (
-    AGENDA_AIMS,
-    AgendaChanges,
-    AimKind,
-    Audience,
+    AssessedObservation,
     BringUpWay,
-    CatalogPattern,
     ChannelPhoto,
     ChannelSticker,
     ChatLine,
@@ -106,14 +92,12 @@ from companion.core.models import (
     CheckInSettings,
     CheckInShape,
     ChosenCheckIn,
-    ChosenKnowledgeDocument,
-    Condition,
+    ChosenKnowledge,
     ConnectionToken,
     Conversation,
     ConversationMessage,
     CopySeedSlot,
     CopySlot,
-    CountedUnmatchedEntry,
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
@@ -125,21 +109,13 @@ from companion.core.models import (
     CuriosityTreatment,
     DailyUsage,
     DaySummary,
-    DeletedQuote,
     Directness,
-    EvidenceKind,
-    ExcludedEvidence,
-    ExclusionFlag,
-    Exploration,
-    ExplorationApproach,
-    ExplorationKind,
-    ExplorationNeed,
-    ExplorationState,
-    ExplorationTry,
-    Familiarity,
-    FamiliarityCounts,
+    EvidenceStance,
     Feature,
     FeatureSwitch,
+    Formulation,
+    FormulationChanges,
+    FormulationStatus,
     GuessKind,
     GuessResult,
     HeldBack,
@@ -147,13 +123,7 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
-    KnowledgeDetailsChange,
-    KnowledgeDocument,
-    KnowledgeFile,
-    KnowledgeFileType,
     KnowledgeLookup,
-    KnowledgeStatus,
-    KnowledgeUpload,
     LearningAim,
     LearningAimShape,
     LearningAimSource,
@@ -186,28 +156,16 @@ from companion.core.models import (
     NeedDetails,
     NextDueTimeChange,
     Observation,
-    ObservationDirection,
+    ObservationToSave,
+    ObservationType,
     OfferedTool,
     Pattern,
-    PatternArea,
     PatternEvidence,
-    PatternMove,
-    PatternMoveCause,
-    PatternMoveReason,
-    PatternNarrowing,
-    PatternPicked,
-    PatternReaction,
-    PatternState,
+    PatternObservation,
+    PatternStatus,
     PatternToSave,
-    PatternTypeVersion,
     PersonalSticker,
     PlatformSettings,
-    Power,
-    Prediction,
-    PredictionOutcome,
-    ReactionToPattern,
-    ReadyCheck,
-    Relationship,
     RepliedToSender,
     RepliedToText,
     ReplyPlan,
@@ -218,27 +176,17 @@ from companion.core.models import (
     SafeguardEventOverview,
     SaidReadUnclear,
     SharedPhoto,
-    SituationSetting,
-    SituationTags,
-    Stakes,
-    Stance,
-    StateGoingIn,
     StoredSetting,
-    TaggingShape,
+    SupportingObservation,
     TelegramConnection,
-    ThoughtExperiment,
-    ThoughtExperimentDetails,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
     ToolCallRecord,
     TraceKind,
-    TryOutcome,
     Understanding,
     UnderstandingForm,
     UnderstandingShape,
-    UnmatchedEntry,
-    UnmatchedMark,
     User,
     UserOverview,
     UserPage,
@@ -311,7 +259,6 @@ def _to_user(row: Row[Any]) -> User:
         country=row.country,
         time_zone=row.time_zone,
         ai_notice_acknowledged_at=row.ai_notice_acknowledged_at,
-        user_memory_enabled=row.user_memory_enabled,
         photo_viewing_enabled=row.photo_viewing_enabled,
         directness=Directness(row.directness),
         onboarding_completed_at=row.onboarding_completed_at,
@@ -345,8 +292,6 @@ def _to_user(row: Row[Any]) -> User:
         settings_changed_in_chat=_to_setting_stamps(row.settings_changed_in_chat),
         settings_changed_by_admin=_to_setting_stamps(row.settings_changed_by_admin),
         data_deletion_requested_at=row.data_deletion_requested_at,
-        familiarity=Familiarity(row.familiarity),
-        contested_gathering_enabled=row.contested_gathering_enabled,
     )
 
 
@@ -501,7 +446,6 @@ def _to_check_in_kind(row: Row[Any]) -> CheckInKind:
         sort_order=row.sort_order,
         sends_shared_photo=row.sends_shared_photo,
         raises_curiosity=row.raises_curiosity,
-        shares_pattern=row.shares_pattern,
     )
 
 
@@ -772,30 +716,6 @@ def _to_shared_photo(row: Row[Any]) -> SharedPhoto:
     )
 
 
-def _to_knowledge_document(row: Row[Any]) -> KnowledgeDocument:
-    """Turn a `knowledge_documents` row into a Knowledge document.
-
-    Args:
-        row: The database row.
-
-    Returns:
-        The document, without its file.
-    """
-    return KnowledgeDocument(
-        id=row.id,
-        title=row.title,
-        source=row.source,
-        tradition=row.tradition,
-        file_name=row.file_name,
-        file_type=KnowledgeFileType(row.file_type),
-        status=KnowledgeStatus(row.status),
-        failure_reason=row.failure_reason,
-        text_edited=row.text_edited,
-        created_at=row.created_at,
-        when_it_helps=row.when_it_helps,
-    )
-
-
 def _to_helpline(row: Row[Any]) -> Helpline:
     """Turn a `helplines` row into a Helpline.
 
@@ -916,10 +836,8 @@ class PostgresUserRepository:
                 country=user.country,
                 time_zone=user.time_zone,
                 ai_notice_acknowledged_at=user.ai_notice_acknowledged_at,
-                user_memory_enabled=user.user_memory_enabled,
                 photo_viewing_enabled=user.photo_viewing_enabled,
                 directness=user.directness.value,
-                contested_gathering_enabled=user.contested_gathering_enabled,
                 onboarding_completed_at=user.onboarding_completed_at,
                 check_ins_enabled=user.check_ins.enabled,
                 check_in_frequency=user.check_ins.frequency.value,
@@ -988,10 +906,16 @@ class PostgresUserRepository:
             .where(move_outcomes.c.user_id == users.c.id)
             .scalar_subquery()
         )
-        kept_quote_count = (
+        observation_count = (
             select(func.count())
             .select_from(observations)
             .where(observations.c.user_id == users.c.id)
+            .scalar_subquery()
+        )
+        pattern_count = (
+            select(func.count())
+            .select_from(patterns)
+            .where(patterns.c.user_id == users.c.id)
             .scalar_subquery()
         )
         has_portrait = (
@@ -1015,17 +939,21 @@ class PostgresUserRepository:
             life_thread_count.label("life_thread_count"),
             has_portrait.label("has_portrait"),
             move_outcome_count.label("move_outcome_count"),
-            kept_quote_count.label("kept_quote_count"),
+            observation_count.label("observation_count"),
+            pattern_count.label("pattern_count"),
         ).order_by(users.c.created_at.desc())
-        pattern_count_statement = select(
-            patterns.c.user_id, patterns.c.state, func.count()
-        ).group_by(patterns.c.user_id, patterns.c.state)
+        formulation_counts: dict[UUID, dict[FormulationStatus, int]] = defaultdict(dict)
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
-            pattern_count_rows = connection.execute(pattern_count_statement).all()
-        pattern_counts: dict[UUID, dict[PatternState, int]] = {}
-        for user_id, state, count in pattern_count_rows:
-            pattern_counts.setdefault(user_id, {})[PatternState(state)] = count
+            for counted in connection.execute(
+                select(
+                    formulations.c.user_id,
+                    formulations.c.status,
+                    func.count().label("how_many"),
+                ).group_by(formulations.c.user_id, formulations.c.status)
+            ):
+                status = FormulationStatus(counted.status)
+                formulation_counts[counted.user_id][status] = counted.how_many
         return [
             UserOverview(
                 user=_to_user(row),
@@ -1035,11 +963,9 @@ class PostgresUserRepository:
                 life_thread_count=row.life_thread_count,
                 has_portrait=row.has_portrait,
                 move_outcome_count=row.move_outcome_count,
-                kept_quote_count=row.kept_quote_count,
-                pattern_counts={
-                    state: pattern_counts.get(row.id, {}).get(state, 0)
-                    for state in PatternState
-                },
+                observation_count=row.observation_count,
+                pattern_count=row.pattern_count,
+                formulation_counts=formulation_counts.get(row.id, {}),
             )
             for row in rows
         ]
@@ -1111,73 +1037,6 @@ class PostgresUserRepository:
                 delete(users).where(users.c.id == user_id).returning(users.c.id)
             ).scalar_one_or_none()
         return deleted_id is not None
-
-    def familiarity_counts(self, user_id: UUID) -> FamiliarityCounts:
-        """Count what the Companion has of a User, for their Familiarity.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            Their Conversations, Life Threads, Observations from real
-            stories and Patterns in each state.
-        """
-        conversation_count = (
-            select(func.count())
-            .select_from(conversations)
-            .where(conversations.c.user_id == user_id)
-            .scalar_subquery()
-        )
-        life_thread_count = (
-            select(func.count())
-            .select_from(life_threads)
-            .where(life_threads.c.user_id == user_id)
-            .scalar_subquery()
-        )
-        real_story_count = (
-            select(func.count())
-            .select_from(observations)
-            .where(
-                observations.c.user_id == user_id,
-                observations.c.evidence_kind == EvidenceKind.REAL_STORY,
-            )
-            .scalar_subquery()
-        )
-        with self._database.connect() as connection:
-            counts = connection.execute(
-                select(
-                    conversation_count.label("conversations"),
-                    life_thread_count.label("life_threads"),
-                    real_story_count.label("real_stories"),
-                )
-            ).one()
-            pattern_rows = connection.execute(
-                select(patterns.c.state, func.count())
-                .where(patterns.c.user_id == user_id)
-                .group_by(patterns.c.state)
-            ).all()
-        return FamiliarityCounts(
-            conversations=counts.conversations,
-            life_threads=counts.life_threads,
-            real_story_observations=counts.real_stories,
-            pattern_states={
-                PatternState(state): count for state, count in pattern_rows
-            },
-        )
-
-    def save_familiarity(self, user_id: UUID, familiarity: Familiarity) -> None:
-        """Save how well the Companion knows a User.
-
-        Args:
-            user_id: The User's ID.
-            familiarity: Their Familiarity now.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(users)
-                .where(users.c.id == user_id)
-                .values(familiarity=familiarity.value)
-            )
 
 
 class PostgresPendingAuthAccountDeletionRepository:
@@ -1697,6 +1556,48 @@ class PostgresConversationRepository:
             ).all()
         return [_to_conversation(row) for row in rows]
 
+    def list_next_to_backfill(self) -> list[Conversation]:
+        """List each User's oldest Conversation awaiting the Intelligence backfill.
+
+        Returns:
+            At most one Conversation per User: their oldest one still marked.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(conversations)
+                .where(conversations.c.awaits_intelligence_backfill)
+                .order_by(conversations.c.user_id, conversations.c.started_at)
+                .ext(distinct_on(conversations.c.user_id))
+            ).all()
+        return [_to_conversation(row) for row in rows]
+
+    def mark_backfilled(self, conversation_id: UUID) -> None:
+        """Clear a Conversation's Intelligence backfill mark.
+
+        Args:
+            conversation_id: The Conversation the backfill has taken.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                update(conversations)
+                .where(conversations.c.id == conversation_id)
+                .values(awaits_intelligence_backfill=False)
+            )
+
+    def users_awaiting_backfill(self) -> set[UUID]:
+        """Find the Users with a Conversation still awaiting the Intelligence backfill.
+
+        Returns:
+            Their IDs.
+        """
+        with self._database.connect() as connection:
+            user_ids = connection.execute(
+                select(conversations.c.user_id)
+                .where(conversations.c.awaits_intelligence_backfill)
+                .distinct()
+            ).scalars()
+            return set(user_ids)
+
     def delete_messages_sent_before(self, cutoff: datetime) -> None:
         """Delete every message sent before a time; Conversations stay.
 
@@ -1796,78 +1697,6 @@ class PostgresPlatformSettingsRepository:
                     .where(platform_settings.c.key == key)
                     .values(value=value, updated_at=updated_at, updated_by=updated_by)
                 )
-
-
-class PostgresPatternCatalogRepository:
-    """Stores Pattern Type versions in Postgres, one row per version."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_versions(self) -> list[PatternTypeVersion]:
-        """List every stored version of every Pattern Type.
-
-        Returns:
-            The versions, by Pattern Type ID and then newest loaded first.
-        """
-        statement = select(pattern_types).order_by(
-            pattern_types.c.pattern_type_id, pattern_types.c.loaded_at.desc()
-        )
-        with self._database.connect() as connection:
-            rows = connection.execute(statement).all()
-        return [
-            PatternTypeVersion(
-                pattern_type_id=row.pattern_type_id,
-                version=row.version,
-                content=row.content,
-                is_current=row.is_current,
-                loaded_at=row.loaded_at,
-            )
-            for row in rows
-        ]
-
-    def save_loaded(self, versions: Sequence[PatternTypeVersion]) -> None:
-        """Keep the versions just loaded as the catalog, in one step.
-
-        A version not stored yet is added. Versions stored earlier stay as
-        they were. Exactly the given versions are then the current ones.
-
-        Args:
-            versions: The version of each Pattern Type its file now holds.
-        """
-        loaded_keys = [
-            (version.pattern_type_id, version.version) for version in versions
-        ]
-        with self._database.begin() as connection:
-            if versions:
-                connection.execute(
-                    insert(pattern_types)
-                    .values(
-                        [
-                            {
-                                "pattern_type_id": version.pattern_type_id,
-                                "version": version.version,
-                                "content": version.content,
-                                "is_current": True,
-                                "loaded_at": version.loaded_at,
-                            }
-                            for version in versions
-                        ]
-                    )
-                    .on_conflict_do_nothing()
-                )
-            connection.execute(
-                update(pattern_types).values(
-                    is_current=tuple_(
-                        pattern_types.c.pattern_type_id, pattern_types.c.version
-                    ).in_(loaded_keys)
-                )
-            )
 
 
 class PostgresCopyRepository:
@@ -2743,10 +2572,13 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         form: The form.
 
     Returns:
-        The form, with each Thread's, Curiosity's, Knowledge document's and
-        Pattern's ID as text, the Learning Aim's too.
+        The form, with each Thread's, Curiosity's, knowledge version's and
+        Formulation's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
+    values["formulations_said"] = [
+        str(formulation_id) for formulation_id in form.formulations_said
+    ]
     for field_name in ("bring_up", "left_alone"):
         values[field_name] = [
             {**item, "thread_id": str(item["thread_id"])} for item in values[field_name]
@@ -2756,25 +2588,10 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         for item in values["curiosities"]
     ]
     if values["knowledge"] is not None:
-        values["knowledge"]["documents"] = [
-            {**item, "document_id": str(item["document_id"])}
-            for item in values["knowledge"]["documents"]
+        values["knowledge"]["entries"] = [
+            {**item, "version_id": str(item["version_id"])}
+            for item in values["knowledge"]["entries"]
         ]
-    values["patterns_used"] = [
-        {**item, "pattern_id": str(item["pattern_id"])}
-        for item in values["patterns_used"]
-    ]
-    for field_name in (
-        "pattern_offered",
-        "pattern_to_share",
-        "pattern_raised",
-        "pattern_named",
-    ):
-        if values[field_name] is not None:
-            values[field_name] = {
-                **values[field_name],
-                "pattern_id": str(values[field_name]["pattern_id"]),
-            }
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
         for id_name in ("curiosity_id", "thread_id"):
@@ -2783,34 +2600,35 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
 
 
 def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | None:
-    """Turn a saved Knowledge lookup back into one.
+    """Turn a saved knowledge lookup back into one.
+
+    A lookup saved before the knowledge base, which named Knowledge
+    Documents, reads as none.
 
     Args:
-        stored: The lookup as saved; None if no Knowledge was chosen.
+        stored: The lookup as saved; None if no knowledge was chosen.
 
     Returns:
-        The lookup; None if none was saved or it has no document left.
+        The lookup; None if none was saved or it names no knowledge entry.
     """
     if stored is None:
         return None
-    documents = tuple(
-        ChosenKnowledgeDocument(
-            document_id=UUID(item["document_id"]), title=item["title"]
-        )
-        for item in stored["documents"]
+    entries = tuple(
+        ChosenKnowledge(version_id=UUID(item["version_id"]), name=item["name"])
+        for item in stored.get("entries") or []
         if isinstance(item, dict)
     )
-    if not documents:
+    if not entries:
         return None
-    return KnowledgeLookup(documents=documents, search=stored["search"])
+    return KnowledgeLookup(entries=entries)
 
 
 def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    used or shared Patterns, said why no Curiosity was asked or held a
-    Learning Aim, reads as having none.
+    said why no Curiosity was asked, held a Learning Aim or named the
+    Formulations its Read drew on, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2871,30 +2689,6 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
         read=stored.get("read", ""),
         say_read=stored.get("say_read", False),
         check_in=_to_chosen_check_in(stored.get("check_in")),
-        patterns_used=tuple(
-            _to_pattern_picked(item) for item in stored.get("patterns_used", [])
-        ),
-        pattern_offered=(
-            _to_pattern_picked(stored["pattern_offered"])
-            if stored.get("pattern_offered")
-            else None
-        ),
-        pattern_to_share=(
-            _to_pattern_picked(stored["pattern_to_share"])
-            if stored.get("pattern_to_share")
-            else None
-        ),
-        pattern_raised=(
-            _to_pattern_picked(stored["pattern_raised"])
-            if stored.get("pattern_raised")
-            else None
-        ),
-        pattern_named=(
-            _to_pattern_picked(stored["pattern_named"])
-            if stored.get("pattern_named")
-            else None
-        ),
-        asked_for_patterns=stored.get("asked_for_patterns", False),
         curiosity_not_asked_why=stored.get("curiosity_not_asked_why", ""),
         curiosity_taken=(
             ThreadReaction(stored["curiosity_taken"])
@@ -2903,6 +2697,10 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
+        formulations_said=tuple(
+            UUID(formulation_id)
+            for formulation_id in stored.get("formulations_said") or []
+        ),
     )
 
 
@@ -2928,20 +2726,6 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         learned_so_far=tuple(stored["learned_so_far"]),
         still_missing=tuple(stored["still_missing"]),
         changed_because=stored["changed_because"],
-    )
-
-
-def _to_pattern_picked(stored: dict[str, Any]) -> PatternPicked:
-    """Turn a saved Pattern the Reply Plan picked back into one.
-
-    Args:
-        stored: The Pattern as saved.
-
-    Returns:
-        The Pattern picked.
-    """
-    return PatternPicked(
-        pattern_id=UUID(stored["pattern_id"]), pattern=stored["pattern"]
     )
 
 
@@ -3305,8 +3089,7 @@ class PostgresLifeThreadRepository:
         """Note that Threads were just brought up in a Conversation.
 
         The last reaction stays until the Conversation's end records a new
-        one, so a brushed-off Thread raised while User Memory is off still
-        waits.
+        one.
 
         Args:
             thread_ids: The Threads' IDs.
@@ -3411,1124 +3194,6 @@ class PostgresLifeThreadRepository:
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
         return [_to_life_thread(row) for row in rows]
-
-
-PATTERN_COLUMNS = [column for column in patterns.c if column.name != "embedding"]
-HAS_NO_PATTERN_TYPE = patterns.c.pattern_type_id.is_(None)
-HAS_PATTERN_TYPE = patterns.c.pattern_type_id.is_not(None)
-
-
-def _to_pattern(row: Row[Any], evidence: Sequence[PatternEvidence]) -> Pattern:
-    """Turn a `patterns` row and its evidence into a Pattern.
-
-    Args:
-        row: The row.
-        evidence: Its evidence, oldest first.
-
-    Returns:
-        The Pattern.
-    """
-    return Pattern(
-        id=row.id,
-        user_id=row.user_id,
-        pattern=row.pattern,
-        state=PatternState(row.state),
-        evidence=tuple(evidence),
-        started_at=row.started_at,
-        updated_at=row.updated_at,
-        confirmed_at=row.confirmed_at,
-        matched_pattern_type_id=row.matched_pattern_type_id,
-        general_description=row.general_description,
-        unmatched_entry_id=row.unmatched_entry_id,
-        situation=row.situation,
-    )
-
-
-def to_observation(row: Row[Any]) -> Observation:
-    """Turn an `observations` row into an Observation.
-
-    Args:
-        row: The row.
-
-    Returns:
-        The Observation.
-    """
-    return Observation(
-        id=row.id,
-        user_id=row.user_id,
-        conversation_id=row.conversation_id,
-        pattern_type_id=row.pattern_type_id,
-        pattern_type_version=row.pattern_type_version,
-        sign_id=row.sign_id,
-        direction=ObservationDirection(row.direction),
-        quote=row.quote,
-        context=row.context,
-        day=row.day,
-        thread_id=row.life_thread_id,
-        about=row.about,
-        tags=SituationTags(
-            relationship=Relationship(row.relationship) if row.relationship else None,
-            power=Power(row.power) if row.power else None,
-            setting=SituationSetting(row.setting) if row.setting else None,
-            stance=Stance(row.stance) if row.stance else None,
-            audience=Audience(row.audience) if row.audience else None,
-            stakes=Stakes(row.stakes) if row.stakes else None,
-            state_going_in=(
-                StateGoingIn(row.state_going_in) if row.state_going_in else None
-            ),
-        ),
-        evidence_kind=EvidenceKind(row.evidence_kind),
-        second_pattern_type_id=row.second_pattern_type_id,
-        second_pattern_type_version=row.second_pattern_type_version,
-        situational=row.situational,
-        tagged_at=row.tagged_at,
-        excluded=row.excluded,
-        ruled_out_topic=row.ruled_out_topic,
-        raised_by_user=row.raised_by_user,
-    )
-
-
-class PostgresObservationRepository:
-    """Stores Observations in Postgres, apart from the messages they quote."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def add_many(self, new_observations: Sequence[Observation]) -> None:
-        """Save new Observations, all together.
-
-        Args:
-            new_observations: The Observations; none saves nothing.
-        """
-        if not new_observations:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(observations),
-                [
-                    {
-                        "id": observation.id,
-                        "user_id": observation.user_id,
-                        "conversation_id": observation.conversation_id,
-                        "pattern_type_id": observation.pattern_type_id,
-                        "pattern_type_version": observation.pattern_type_version,
-                        "sign_id": observation.sign_id,
-                        "direction": observation.direction.value,
-                        "quote": observation.quote,
-                        "context": observation.context,
-                        "day": observation.day,
-                        "life_thread_id": observation.thread_id,
-                        "about": observation.about,
-                        "relationship": _value_or_none(observation.tags.relationship),
-                        "power": _value_or_none(observation.tags.power),
-                        "setting": _value_or_none(observation.tags.setting),
-                        "stance": _value_or_none(observation.tags.stance),
-                        "audience": _value_or_none(observation.tags.audience),
-                        "stakes": _value_or_none(observation.tags.stakes),
-                        "state_going_in": _value_or_none(
-                            observation.tags.state_going_in
-                        ),
-                        "evidence_kind": observation.evidence_kind.value,
-                        "second_pattern_type_id": observation.second_pattern_type_id,
-                        "second_pattern_type_version": (
-                            observation.second_pattern_type_version
-                        ),
-                        "situational": observation.situational,
-                        "tagged_at": observation.tagged_at,
-                        "excluded": observation.excluded,
-                        "ruled_out_topic": observation.ruled_out_topic,
-                        "raised_by_user": observation.raised_by_user,
-                    }
-                    for observation in new_observations
-                ],
-            )
-
-    def settle(self, settled: Sequence[Observation]) -> None:
-        """Save unclear Observations made clear, with the Pattern Type now named.
-
-        Args:
-            settled: The Observations, each with one Pattern Type and its
-                sign; none saves nothing.
-        """
-        if not settled:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                update(observations)
-                .where(observations.c.id == bindparam("observation_id"))
-                .values(
-                    pattern_type_id=bindparam("new_pattern_type_id"),
-                    pattern_type_version=bindparam("new_pattern_type_version"),
-                    sign_id=bindparam("new_sign_id"),
-                    second_pattern_type_id=None,
-                    second_pattern_type_version=None,
-                    situational=bindparam("new_situational"),
-                ),
-                [
-                    {
-                        "observation_id": observation.id,
-                        "new_pattern_type_id": observation.pattern_type_id,
-                        "new_pattern_type_version": observation.pattern_type_version,
-                        "new_sign_id": observation.sign_id,
-                        "new_situational": observation.situational,
-                    }
-                    for observation in settled
-                ],
-            )
-
-    def list_for_user(self, user_id: UUID) -> list[Observation]:
-        """List a User's Observations, oldest tagged first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Observations.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(observations)
-                .where(observations.c.user_id == user_id)
-                .order_by(observations.c.position)
-            ).all()
-        return [to_observation(row) for row in rows]
-
-    def delete(self, user_id: UUID, observation_id: UUID) -> bool:
-        """Delete one of a User's Observations.
-
-        Args:
-            user_id: The User's ID.
-            observation_id: The Observation's ID.
-
-        Returns:
-            True if it was deleted; False if the User has no such Observation.
-        """
-        with self._database.begin() as connection:
-            deleted_id = connection.execute(
-                delete(observations)
-                .where(
-                    observations.c.id == observation_id,
-                    observations.c.user_id == user_id,
-                )
-                .returning(observations.c.id)
-            ).scalar_one_or_none()
-        return deleted_id is not None
-
-    def delete_of_pattern_type(self, user_id: UUID, pattern_type_id: str) -> None:
-        """Delete a User's Observations whose first Pattern Type is the one given.
-
-        An unclear Observation that names it second is kept: it belongs
-        first to another Pattern.
-
-        Args:
-            user_id: The User's ID.
-            pattern_type_id: The Pattern Type's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(observations).where(
-                    observations.c.user_id == user_id,
-                    observations.c.pattern_type_id == pattern_type_id,
-                )
-            )
-
-    def delete_for_user(self, user_id: UUID) -> None:
-        """Delete a User's Observations, exclusion flags and deleted-quote records.
-
-        Args:
-            user_id: The User's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(observations).where(observations.c.user_id == user_id)
-            )
-            connection.execute(
-                delete(pattern_exclusion_flags).where(
-                    pattern_exclusion_flags.c.user_id == user_id
-                )
-            )
-            connection.execute(
-                delete(deleted_quotes).where(deleted_quotes.c.user_id == user_id)
-            )
-
-    def note_deleted_quotes(self, deleted: Sequence[DeletedQuote]) -> None:
-        """Keep a record of quotes a User deleted, so none is kept again.
-
-        Args:
-            deleted: The records; one already kept is left as it is.
-        """
-        if not deleted:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(deleted_quotes).on_conflict_do_nothing(),
-                [
-                    {
-                        "user_id": record.user_id,
-                        "conversation_id": record.conversation_id,
-                        "text_hash": record.text_hash,
-                        "span_start": record.span_start,
-                        "span_end": record.span_end,
-                        "deleted_at": record.deleted_at,
-                    }
-                    for record in deleted
-                ],
-            )
-
-    def list_deleted_quotes(
-        self, user_id: UUID, conversation_id: UUID
-    ) -> list[DeletedQuote]:
-        """List the records of quotes a User deleted from one Conversation.
-
-        Args:
-            user_id: The User's ID.
-            conversation_id: The Conversation the quotes were said in.
-
-        Returns:
-            The records; none when they deleted no quote from it.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(deleted_quotes).where(
-                    deleted_quotes.c.user_id == user_id,
-                    deleted_quotes.c.conversation_id == conversation_id,
-                )
-            ).all()
-        return [
-            DeletedQuote(
-                user_id=row.user_id,
-                conversation_id=row.conversation_id,
-                text_hash=row.text_hash,
-                span_start=row.span_start,
-                span_end=row.span_end,
-                deleted_at=row.deleted_at,
-            )
-            for row in rows
-        ]
-
-    def replace_exclusion_flags(
-        self, user_id: UUID, flags: Sequence[ExclusionFlag]
-    ) -> None:
-        """Save the exclusions that apply to a User now, in place of the old ones.
-
-        Args:
-            user_id: The User's ID.
-            flags: The exclusions that apply now; none clears them.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(pattern_exclusion_flags).where(
-                    pattern_exclusion_flags.c.user_id == user_id
-                )
-            )
-            if flags:
-                connection.execute(
-                    insert(pattern_exclusion_flags),
-                    [
-                        {
-                            "user_id": user_id,
-                            "pattern_type_id": flag.pattern_type_id,
-                            "exclusion": flag.exclusion,
-                            "evidence": flag.evidence.value,
-                            "flagged_at": flag.flagged_at,
-                        }
-                        for flag in flags
-                    ],
-                )
-
-    def list_exclusion_flags(self, user_id: UUID) -> list[ExclusionFlag]:
-        """List the exclusions that apply to a User now.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The flags from the last time their Observations were tagged.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(pattern_exclusion_flags)
-                .where(pattern_exclusion_flags.c.user_id == user_id)
-                .order_by(
-                    pattern_exclusion_flags.c.pattern_type_id,
-                    pattern_exclusion_flags.c.exclusion,
-                )
-            ).all()
-        return [
-            ExclusionFlag(
-                user_id=row.user_id,
-                pattern_type_id=row.pattern_type_id,
-                exclusion=row.exclusion,
-                evidence=ExcludedEvidence(row.evidence),
-                flagged_at=row.flagged_at,
-            )
-            for row in rows
-        ]
-
-
-def _value_or_none(tag: StrEnum | None) -> str | None:
-    """Store a tag that may be empty.
-
-    Args:
-        tag: The tag.
-
-    Returns:
-        Its value; None when empty.
-    """
-    return tag.value if tag else None
-
-
-class PostgresPatternRepository:
-    """Stores Patterns in Postgres, each with its evidence and embedding."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_for_user(self, user_id: UUID) -> list[Pattern]:
-        """List a User's Patterns, oldest started first, with their evidence.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Patterns, each with its evidence oldest first.
-        """
-        return self._list(
-            and_(patterns.c.user_id == user_id, HAS_NO_PATTERN_TYPE),
-            [patterns.c.started_at, patterns.c.id],
-        )
-
-    def list_not_matched(self) -> list[Pattern]:
-        """List every User's Patterns with no Pattern Type and none matched.
-
-        Returns:
-            The Patterns, each User's together, oldest started first, each
-            with its evidence oldest first.
-        """
-        return self._list(
-            and_(HAS_NO_PATTERN_TYPE, patterns.c.matched_pattern_type_id.is_(None)),
-            [patterns.c.user_id, patterns.c.started_at, patterns.c.id],
-        )
-
-    def save_match(self, pattern_id: UUID, pattern_type_id: str) -> None:
-        """Save the Pattern Type a Pattern with none of its own was found to fit.
-
-        Args:
-            pattern_id: The Pattern's ID.
-            pattern_type_id: The Pattern Type's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(patterns)
-                .where(patterns.c.id == pattern_id, HAS_NO_PATTERN_TYPE)
-                .values(matched_pattern_type_id=pattern_type_id)
-            )
-
-    def find_close_ids(
-        self, user_id: UUID, embedding: list[float], min_closeness: float
-    ) -> list[UUID]:
-        """Find the User's Patterns at least as close in meaning as asked.
-
-        Patterns with no embedding are never found.
-
-        Args:
-            user_id: The User's ID; only their Patterns are searched.
-            embedding: What the Patterns are compared with.
-            min_closeness: How close in meaning a Pattern must be, from 0 to 1.
-
-        Returns:
-            The Patterns' IDs, closest first.
-        """
-        distance = patterns.c.embedding.cosine_distance(embedding)
-        with self._database.connect() as connection:
-            return list(
-                connection.execute(
-                    select(patterns.c.id)
-                    .where(
-                        patterns.c.user_id == user_id,
-                        HAS_NO_PATTERN_TYPE,
-                        patterns.c.embedding.is_not(None),
-                        distance <= 1 - min_closeness,
-                    )
-                    .order_by(distance, patterns.c.started_at)
-                ).scalars()
-            )
-
-    def keep_in_mind(
-        self, conversation_id: UUID, pattern_ids: Sequence[UUID], at: datetime
-    ) -> None:
-        """Note that Patterns came to mind in a Conversation, so they stay in mind.
-
-        A Pattern already in mind keeps when it first came to mind.
-
-        Args:
-            conversation_id: The Conversation's ID.
-            pattern_ids: The Patterns' IDs.
-            at: When they came to mind.
-        """
-        if not pattern_ids:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(patterns_in_mind)
-                .values(
-                    [
-                        {
-                            "conversation_id": conversation_id,
-                            "pattern_id": pattern_id,
-                            "came_to_mind_at": at,
-                        }
-                        for pattern_id in pattern_ids
-                    ]
-                )
-                .on_conflict_do_nothing()
-            )
-
-    def list_in_mind_ids(self, conversation_id: UUID) -> list[UUID]:
-        """List the Patterns that came to mind in a Conversation.
-
-        Args:
-            conversation_id: The Conversation's ID.
-
-        Returns:
-            The Patterns' IDs, the first to come to mind first.
-        """
-        with self._database.connect() as connection:
-            return list(
-                connection.execute(
-                    select(patterns_in_mind.c.pattern_id)
-                    .join(patterns)
-                    .where(patterns_in_mind.c.conversation_id == conversation_id)
-                    .order_by(patterns_in_mind.c.came_to_mind_at, patterns.c.started_at)
-                ).scalars()
-            )
-
-    def _list(
-        self,
-        which: ColumnElement[bool],
-        order: Sequence[ColumnElement[Any]],
-    ) -> list[Pattern]:
-        """List the Patterns that match, in the given order, with evidence.
-
-        Args:
-            which: Which Patterns to list.
-            order: The order to list them in.
-
-        Returns:
-            The Patterns, each with its evidence oldest first.
-        """
-        with self._database.connect() as connection:
-            pattern_rows = connection.execute(
-                select(*PATTERN_COLUMNS).where(which).order_by(*order)
-            ).all()
-            evidence_rows = connection.execute(
-                select(
-                    pattern_evidence.c.id,
-                    pattern_evidence.c.pattern_id,
-                    pattern_evidence.c.day,
-                    pattern_evidence.c.life_thread_id,
-                    pattern_evidence.c.line,
-                    life_threads.c.title,
-                )
-                .join(patterns)
-                .join(life_threads)
-                .where(which)
-                .order_by(pattern_evidence.c.day, pattern_evidence.c.position)
-            ).all()
-        evidence_by_pattern: dict[UUID, list[PatternEvidence]] = {}
-        for row in evidence_rows:
-            evidence_by_pattern.setdefault(row.pattern_id, []).append(
-                PatternEvidence(
-                    id=row.id,
-                    day=row.day,
-                    thread_id=row.life_thread_id,
-                    thread_title=row.title,
-                    line=row.line,
-                )
-            )
-        return [
-            _to_pattern(row, evidence_by_pattern.get(row.id, []))
-            for row in pattern_rows
-        ]
-
-    def save_many(
-        self, added: Sequence[PatternToSave], changed: Sequence[PatternToSave]
-    ) -> None:
-        """Add new Patterns and save changed ones, in one step.
-
-        Evidence not kept yet is added, unless its Life Thread or Pattern was
-        deleted meanwhile; evidence already kept is left as it is. A Pattern left
-        with no evidence is deleted. A changed Pattern saved with no
-        embedding keeps the one it had.
-
-        Args:
-            added: The new Patterns.
-            changed: The changed Patterns.
-        """
-        if not added and not changed:
-            return
-        with self._database.begin() as connection:
-            if added:
-                connection.execute(
-                    insert(patterns).values(
-                        [
-                            {
-                                "id": to_save.pattern.id,
-                                "user_id": to_save.pattern.user_id,
-                                "pattern": to_save.pattern.pattern,
-                                "state": to_save.pattern.state.value,
-                                "started_at": to_save.pattern.started_at,
-                                "updated_at": to_save.pattern.updated_at,
-                                "confirmed_at": to_save.pattern.confirmed_at,
-                                "general_description": (
-                                    to_save.pattern.general_description
-                                ),
-                                "unmatched_entry_id": (
-                                    to_save.pattern.unmatched_entry_id
-                                ),
-                                "situation": to_save.pattern.situation,
-                                "embedding": to_save.embedding,
-                            }
-                            for to_save in added
-                        ]
-                    )
-                )
-            if changed:
-                connection.execute(
-                    update(patterns)
-                    .where(patterns.c.id == bindparam("pattern_id"))
-                    .values(
-                        pattern=bindparam("new_pattern"),
-                        state=bindparam("new_state"),
-                        updated_at=bindparam("new_updated_at"),
-                        confirmed_at=bindparam("new_confirmed_at"),
-                        general_description=bindparam("new_general_description"),
-                        unmatched_entry_id=bindparam("new_unmatched_entry_id"),
-                        situation=bindparam("new_situation"),
-                        embedding=func.coalesce(
-                            bindparam("new_embedding", type_=patterns.c.embedding.type),
-                            patterns.c.embedding,
-                        ),
-                    ),
-                    [
-                        {
-                            "pattern_id": to_save.pattern.id,
-                            "new_pattern": to_save.pattern.pattern,
-                            "new_state": to_save.pattern.state.value,
-                            "new_updated_at": to_save.pattern.updated_at,
-                            "new_confirmed_at": to_save.pattern.confirmed_at,
-                            "new_general_description": (
-                                to_save.pattern.general_description
-                            ),
-                            "new_unmatched_entry_id": (
-                                to_save.pattern.unmatched_entry_id
-                            ),
-                            "new_situation": to_save.pattern.situation,
-                            "new_embedding": to_save.embedding,
-                        }
-                        for to_save in changed
-                    ],
-                )
-            saved = [*added, *changed]
-            evidence = [
-                (to_save.pattern.id, item)
-                for to_save in saved
-                for item in to_save.pattern.evidence
-            ]
-            existing_thread_ids = set(
-                connection.execute(
-                    select(life_threads.c.id).where(
-                        life_threads.c.id.in_({item.thread_id for _, item in evidence})
-                    )
-                ).scalars()
-            )
-            existing_pattern_ids = set(
-                connection.execute(
-                    select(patterns.c.id).where(
-                        patterns.c.id.in_({pattern_id for pattern_id, _ in evidence})
-                    )
-                ).scalars()
-            )
-            evidence_to_add = [
-                {
-                    "id": item.id,
-                    "pattern_id": pattern_id,
-                    "life_thread_id": item.thread_id,
-                    "day": item.day,
-                    "line": item.line,
-                }
-                for pattern_id, item in evidence
-                if item.thread_id in existing_thread_ids
-                and pattern_id in existing_pattern_ids
-            ]
-            if evidence_to_add:
-                connection.execute(
-                    insert(pattern_evidence)
-                    .values(evidence_to_add)
-                    .on_conflict_do_nothing()
-                )
-            for user_id in {to_save.pattern.user_id for to_save in saved}:
-                _delete_patterns_without_evidence(connection, user_id)
-
-    def delete_without_evidence(self, user_id: UUID) -> None:
-        """Delete a User's Patterns that have no evidence left.
-
-        Args:
-            user_id: The User's ID.
-        """
-        with self._database.begin() as connection:
-            _delete_patterns_without_evidence(connection, user_id)
-
-    def list_of_pattern_types(self, user_id: UUID) -> list[CatalogPattern]:
-        """List a User's Patterns of Pattern Types, oldest started first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Patterns.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(*PATTERN_COLUMNS)
-                .where(patterns.c.user_id == user_id, HAS_PATTERN_TYPE)
-                .order_by(patterns.c.started_at, patterns.c.id)
-            ).all()
-        return [
-            CatalogPattern(
-                id=row.id,
-                user_id=row.user_id,
-                pattern_type_id=row.pattern_type_id,
-                state=PatternState(row.state),
-                started_at=row.started_at,
-                updated_at=row.updated_at,
-                blocked_by=ReadyCheck(row.blocked_by) if row.blocked_by else None,
-                narrowings=tuple(
-                    PatternNarrowing(
-                        tag=Condition(narrowing["tag"]),
-                        holds_with=tuple(narrowing["holds_with"]),
-                        not_with=tuple(narrowing["not_with"]),
-                    )
-                    for narrowing in row.narrowings
-                ),
-                other_side_asked_at=row.other_side_asked_at,
-                other_side_found_better=row.other_side_found_better,
-                shared_at=row.shared_at,
-                shared_wording=row.shared_wording,
-            )
-            for row in rows
-        ]
-
-    def save_moves(
-        self,
-        added: Sequence[CatalogPattern],
-        changed: Sequence[CatalogPattern],
-        deleted_ids: Sequence[UUID],
-        moves: Sequence[PatternMove],
-    ) -> None:
-        """Save what scoring or the ready gate changed in a User's Patterns, at once.
-
-        Args:
-            added: Patterns noticed for the first time.
-            changed: Patterns that moved or that the ready gate judged, with
-                their state, blocking check, narrowings, when the other
-                side was last argued, when they were shared and the
-                wording they were told in.
-            deleted_ids: Patterns with no Observations left; their moves stay.
-            moves: The moves, added to the log in order.
-        """
-        if not added and not changed and not deleted_ids and not moves:
-            return
-        with self._database.begin() as connection:
-            if deleted_ids:
-                connection.execute(
-                    delete(patterns).where(
-                        patterns.c.id.in_(deleted_ids), HAS_PATTERN_TYPE
-                    )
-                )
-            if added:
-                connection.execute(
-                    insert(patterns),
-                    [
-                        {
-                            "id": pattern.id,
-                            "user_id": pattern.user_id,
-                            "pattern_type_id": pattern.pattern_type_id,
-                            "state": pattern.state.value,
-                            "started_at": pattern.started_at,
-                            "updated_at": pattern.updated_at,
-                        }
-                        for pattern in added
-                    ],
-                )
-            if changed:
-                connection.execute(
-                    update(patterns)
-                    .where(patterns.c.id == bindparam("pattern_id"))
-                    .values(
-                        state=bindparam("new_state"),
-                        updated_at=bindparam("new_updated_at"),
-                        blocked_by=bindparam("new_blocked_by"),
-                        narrowings=bindparam("new_narrowings", type_=JSONB),
-                        other_side_asked_at=bindparam("new_other_side_asked_at"),
-                        other_side_found_better=bindparam(
-                            "new_other_side_found_better"
-                        ),
-                        shared_at=bindparam("new_shared_at"),
-                        shared_wording=bindparam("new_shared_wording"),
-                    ),
-                    [
-                        {
-                            "pattern_id": pattern.id,
-                            "new_state": pattern.state.value,
-                            "new_updated_at": pattern.updated_at,
-                            "new_blocked_by": _value_or_none(pattern.blocked_by),
-                            "new_narrowings": [
-                                {
-                                    "tag": narrowing.tag.value,
-                                    "holds_with": list(narrowing.holds_with),
-                                    "not_with": list(narrowing.not_with),
-                                }
-                                for narrowing in pattern.narrowings
-                            ],
-                            "new_other_side_asked_at": pattern.other_side_asked_at,
-                            "new_other_side_found_better": (
-                                pattern.other_side_found_better
-                            ),
-                            "new_shared_at": pattern.shared_at,
-                            "new_shared_wording": pattern.shared_wording,
-                        }
-                        for pattern in changed
-                    ],
-                )
-            if moves:
-                connection.execute(
-                    insert(pattern_moves),
-                    [
-                        {
-                            "id": move.id,
-                            "user_id": move.user_id,
-                            "pattern_id": move.pattern_id,
-                            "pattern_type_id": move.pattern_type_id,
-                            "from_state": _value_or_none(move.from_state),
-                            "to_state": move.to_state.value,
-                            "cause": move.cause.value,
-                            "conversation_id": move.conversation_id,
-                            "points": move.points,
-                            "situations": move.situations,
-                            "moved_at": move.moved_at,
-                            "blocked_by": _value_or_none(move.blocked_by),
-                            "reason": _value_or_none(move.reason),
-                        }
-                        for move in moves
-                    ],
-                )
-
-    def list_moves(self, user_id: UUID) -> list[PatternMove]:
-        """List every move of a User's Patterns, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The moves, including those of Patterns since deleted.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(pattern_moves)
-                .where(pattern_moves.c.user_id == user_id)
-                .order_by(pattern_moves.c.position)
-            ).all()
-        return [
-            PatternMove(
-                id=row.id,
-                user_id=row.user_id,
-                pattern_id=row.pattern_id,
-                pattern_type_id=row.pattern_type_id,
-                from_state=PatternState(row.from_state) if row.from_state else None,
-                to_state=PatternState(row.to_state),
-                cause=PatternMoveCause(row.cause),
-                conversation_id=row.conversation_id,
-                points=row.points,
-                situations=row.situations,
-                moved_at=row.moved_at,
-                blocked_by=ReadyCheck(row.blocked_by) if row.blocked_by else None,
-                reason=PatternMoveReason(row.reason) if row.reason else None,
-            )
-            for row in rows
-        ]
-
-    def count_shared_since(
-        self, user_ids: Sequence[UUID], since: datetime
-    ) -> dict[UUID, int]:
-        """Count the Patterns shared with many Users since a time, in one query.
-
-        It counts the logged moves to shared, so a Pattern deleted since
-        still counts.
-
-        Args:
-            user_ids: The Users' IDs.
-            since: Only Patterns shared after this are counted.
-
-        Returns:
-            Each User's count; a User with none is left out.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(pattern_moves.c.user_id, func.count().label("shared_count"))
-                .where(
-                    pattern_moves.c.user_id.in_(user_ids),
-                    pattern_moves.c.to_state == PatternState.SHARED.value,
-                    pattern_moves.c.moved_at > since,
-                )
-                .group_by(pattern_moves.c.user_id)
-            ).all()
-        return {row.user_id: row.shared_count for row in rows}
-
-    def list_users_with_pattern_ready_by(
-        self, user_ids: Sequence[UUID], ready_by: datetime
-    ) -> set[UUID]:
-        """Find which of many Users have a Pattern ready since a time, in one query.
-
-        Args:
-            user_ids: The Users' IDs.
-            ready_by: Only a Pattern that became ready at or before this
-                counts.
-
-        Returns:
-            The IDs of the Users with such a Pattern.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(patterns.c.user_id)
-                .where(
-                    patterns.c.user_id.in_(user_ids),
-                    patterns.c.state == PatternState.READY.value,
-                    patterns.c.updated_at <= ready_by,
-                )
-                .distinct()
-            ).all()
-        return {row.user_id for row in rows}
-
-    def add_prediction(self, prediction: Prediction) -> None:
-        """Save a Prediction given for a shared Pattern.
-
-        Args:
-            prediction: The Prediction.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(predictions).values(
-                    id=prediction.id,
-                    user_id=prediction.user_id,
-                    pattern_id=prediction.pattern_id,
-                    wording=prediction.wording,
-                    made_at=prediction.made_at,
-                    outcome=_value_or_none(prediction.outcome),
-                    outcome_at=prediction.outcome_at,
-                    outcome_conversation_id=prediction.outcome_conversation_id,
-                    wording_number=prediction.wording_number,
-                )
-            )
-
-    def save_prediction_outcomes(self, settled: Sequence[Prediction]) -> None:
-        """Save how some Predictions went.
-
-        Args:
-            settled: The Predictions, each with its outcome and when it
-                was read or set.
-        """
-        if not settled:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                update(predictions)
-                .where(predictions.c.id == bindparam("prediction_id"))
-                .values(
-                    outcome=bindparam("new_outcome"),
-                    outcome_at=bindparam("new_outcome_at"),
-                    outcome_conversation_id=bindparam("new_conversation_id"),
-                ),
-                [
-                    {
-                        "prediction_id": prediction.id,
-                        "new_outcome": _value_or_none(prediction.outcome),
-                        "new_outcome_at": prediction.outcome_at,
-                        "new_conversation_id": prediction.outcome_conversation_id,
-                    }
-                    for prediction in settled
-                ],
-            )
-
-    def list_predictions(self, user_id: UUID) -> list[Prediction]:
-        """List the Predictions given to a User, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Predictions.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(predictions)
-                .where(predictions.c.user_id == user_id)
-                .order_by(predictions.c.made_at, predictions.c.id)
-            ).all()
-        return [
-            Prediction(
-                id=row.id,
-                user_id=row.user_id,
-                pattern_id=row.pattern_id,
-                wording=row.wording,
-                made_at=row.made_at,
-                outcome=PredictionOutcome(row.outcome) if row.outcome else None,
-                outcome_at=row.outcome_at,
-                outcome_conversation_id=row.outcome_conversation_id,
-                wording_number=row.wording_number,
-            )
-            for row in rows
-        ]
-
-    def add_reactions(self, reactions: Sequence[ReactionToPattern]) -> None:
-        """Save how a User took Patterns in one Conversation.
-
-        A Pattern keeps one reaction per Conversation: a second one read
-        from the same Conversation is left out.
-
-        Args:
-            reactions: The reactions.
-        """
-        if not reactions:
-            return
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(pattern_reactions).on_conflict_do_nothing(
-                    constraint="uq_pattern_reactions_pattern_id_conversation_id"
-                ),
-                [
-                    {
-                        "id": reaction.id,
-                        "user_id": reaction.user_id,
-                        "pattern_id": reaction.pattern_id,
-                        "reaction": reaction.reaction.value,
-                        "conversation_id": reaction.conversation_id,
-                        "reacted_at": reaction.reacted_at,
-                    }
-                    for reaction in reactions
-                ],
-            )
-
-    def list_reactions(self, user_id: UUID) -> list[ReactionToPattern]:
-        """List how a User took the Patterns they were told, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The reactions.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(pattern_reactions)
-                .where(pattern_reactions.c.user_id == user_id)
-                .order_by(pattern_reactions.c.reacted_at, pattern_reactions.c.id)
-            ).all()
-        return [
-            ReactionToPattern(
-                id=row.id,
-                user_id=row.user_id,
-                pattern_id=row.pattern_id,
-                reaction=PatternReaction(row.reaction),
-                conversation_id=row.conversation_id,
-                reacted_at=row.reacted_at,
-            )
-            for row in rows
-        ]
-
-    def delete_for_user(self, user_id: UUID) -> None:
-        """Delete a User's Patterns, the log of their moves and "never again" marks.
-
-        Args:
-            user_id: The User's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(delete(patterns).where(patterns.c.user_id == user_id))
-            connection.execute(
-                delete(pattern_moves).where(pattern_moves.c.user_id == user_id)
-            )
-            connection.execute(
-                delete(patterns_never_again).where(
-                    patterns_never_again.c.user_id == user_id
-                )
-            )
-
-    def mark_never_again(
-        self, user_id: UUID, pattern_type_id: str, marked_at: datetime
-    ) -> None:
-        """Mark a Pattern Type as never to be noted or shared for a User again.
-
-        Args:
-            user_id: The User's ID.
-            pattern_type_id: The Pattern Type's ID.
-            marked_at: When it was marked; one already marked stays as it is.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(patterns_never_again)
-                .values(
-                    user_id=user_id,
-                    pattern_type_id=pattern_type_id,
-                    marked_at=marked_at,
-                )
-                .on_conflict_do_nothing()
-            )
-
-    def list_never_again(self, user_id: UUID) -> frozenset[str]:
-        """List the Pattern Types never to be noted or shared for a User again.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            Their IDs; none when the User marked none.
-        """
-        with self._database.connect() as connection:
-            marked = connection.execute(
-                select(patterns_never_again.c.pattern_type_id).where(
-                    patterns_never_again.c.user_id == user_id
-                )
-            ).scalars()
-            return frozenset(marked)
-
-
-def _delete_patterns_without_evidence(connection: Connection, user_id: UUID) -> None:
-    """Delete a User's Patterns that have no evidence left.
-
-    Args:
-        connection: The connection, inside a transaction.
-        user_id: The User's ID.
-    """
-    has_evidence = (
-        select(pattern_evidence.c.id)
-        .where(pattern_evidence.c.pattern_id == patterns.c.id)
-        .exists()
-    )
-    connection.execute(
-        delete(patterns).where(
-            patterns.c.user_id == user_id, HAS_NO_PATTERN_TYPE, ~has_evidence
-        )
-    )
 
 
 class PostgresUserPortraitRepository:
@@ -4674,591 +3339,6 @@ class PostgresUserPortraitRepository:
             )
 
 
-def _to_exploration(row: Row[Any]) -> Exploration:
-    """Turn an `explorations` row into an Exploration.
-
-    Args:
-        row: The row.
-
-    Returns:
-        The Exploration.
-    """
-    return Exploration(
-        id=row.id,
-        user_id=row.user_id,
-        pattern_id=row.pattern_id,
-        pattern_type_id=row.pattern_type_id,
-        state=ExplorationState(row.state),
-        created_at=row.created_at,
-        updated_at=row.updated_at,
-        rested_at=row.rested_at,
-        woke_at=row.woke_at,
-        kind=ExplorationKind(row.kind),
-        pattern_area=PatternArea(row.pattern_area) if row.pattern_area else None,
-    )
-
-
-def _to_exploration_try(row: Row[Any]) -> ExplorationTry:
-    """Turn an `exploration_tries` row into a try.
-
-    Args:
-        row: The row.
-
-    Returns:
-        The try.
-    """
-    return ExplorationTry(
-        curiosity_id=row.curiosity_id,
-        exploration_id=row.exploration_id,
-        user_id=row.user_id,
-        need=ExplorationNeed(row.need),
-        approach=ExplorationApproach(row.approach),
-        created_at=row.created_at,
-        observation_id=row.observation_id,
-        condition=Condition(row.condition) if row.condition else None,
-        condition_value=row.condition_value,
-        outcome=TryOutcome(row.outcome) if row.outcome else None,
-        thought_experiment_id=row.thought_experiment_id,
-    )
-
-
-class PostgresExplorationRepository:
-    """Stores Explorations and their tries in Postgres.
-
-    An Exploration goes with its Pattern, and a try with its aimed Curiosity.
-    """
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_for_user(self, user_id: UUID) -> list[Exploration]:
-        """List a User's Explorations, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Explorations.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(explorations)
-                .where(explorations.c.user_id == user_id)
-                .order_by(explorations.c.created_at, explorations.c.id)
-            ).all()
-        return [_to_exploration(row) for row in rows]
-
-    def list_tries(self, user_id: UUID) -> list[ExplorationTry]:
-        """List every try of a User's, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The tries.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(exploration_tries)
-                .where(exploration_tries.c.user_id == user_id)
-                .order_by(exploration_tries.c.created_at)
-            ).all()
-        return [_to_exploration_try(row) for row in rows]
-
-    def save_agenda(self, changes: AgendaChanges) -> None:
-        """Save what keeping a User's Agenda changed, in one step.
-
-        A new aimed Curiosity whose Observation was deleted meanwhile is not
-        added, nor is its try: the Observations still there are locked until
-        the step ends.
-
-        Args:
-            changes: The changes.
-        """
-        with self._database.begin() as connection:
-            if changes.added:
-                connection.execute(
-                    insert(explorations).values(
-                        [asdict(exploration) for exploration in changes.added]
-                    )
-                )
-            if changes.changed:
-                connection.execute(
-                    update(explorations)
-                    .where(explorations.c.id == bindparam("exploration_id"))
-                    .values(
-                        state=bindparam("new_state"),
-                        updated_at=bindparam("new_updated_at"),
-                        rested_at=bindparam("new_rested_at"),
-                        woke_at=bindparam("new_woke_at"),
-                    ),
-                    [
-                        {
-                            "exploration_id": exploration.id,
-                            "new_state": exploration.state,
-                            "new_updated_at": exploration.updated_at,
-                            "new_rested_at": exploration.rested_at,
-                            "new_woke_at": exploration.woke_at,
-                        }
-                        for exploration in changes.changed
-                    ],
-                )
-            if changes.judged:
-                connection.execute(
-                    update(exploration_tries)
-                    .where(exploration_tries.c.curiosity_id == bindparam("try_id"))
-                    .values(outcome=bindparam("new_outcome")),
-                    [
-                        {"try_id": attempt.curiosity_id, "new_outcome": attempt.outcome}
-                        for attempt in changes.judged
-                    ],
-                )
-            if changes.closed_curiosity_ids:
-                connection.execute(
-                    update(curiosities)
-                    .where(
-                        curiosities.c.id.in_(changes.closed_curiosity_ids),
-                        curiosities.c.state == CuriosityState.WAITING,
-                    )
-                    .values(state=CuriosityState.CLOSED)
-                )
-            self._add_aimed(connection, changes)
-
-    def _add_aimed(self, connection: Connection, changes: AgendaChanges) -> None:
-        """Add the new aimed Curiosities and their tries, if their aim is still there.
-
-        Args:
-            connection: The connection the step runs on.
-            changes: The changes.
-        """
-        observation_ids = {
-            curiosity.source_observation_id for curiosity in changes.new_curiosities
-        } - {None}
-        found = set(
-            connection.execute(
-                select(observations.c.id)
-                .where(observations.c.id.in_(observation_ids))
-                .with_for_update(read=True)
-            ).scalars()
-        )
-        added = [
-            curiosity
-            for curiosity in changes.new_curiosities
-            if curiosity.source_observation_id in found | {None}
-        ]
-        if not added:
-            return
-        added_ids = {curiosity.id for curiosity in added}
-        connection.execute(
-            insert(curiosities).values(
-                [
-                    {**asdict(curiosity), "reaction": curiosity.reaction}
-                    for curiosity in added
-                ]
-            )
-        )
-        connection.execute(
-            insert(exploration_tries).values(
-                [
-                    asdict(attempt)
-                    for attempt in changes.new_tries
-                    if attempt.curiosity_id in added_ids
-                ]
-            )
-        )
-
-    def delete_for_user(self, user_id: UUID) -> None:
-        """Delete every one of a User's Explorations and their tries.
-
-        Args:
-            user_id: The User's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(exploration_tries).where(exploration_tries.c.user_id == user_id)
-            )
-            connection.execute(
-                delete(explorations).where(explorations.c.user_id == user_id)
-            )
-
-
-UNMATCHED_ENTRY_COLUMNS = [
-    column for column in unmatched_entries.c if column.name != "embedding"
-]
-UNMATCHED_ENTRIES_LOCK_KEY = 1717
-USERS_OF_UNMATCHED_ENTRY = func.count(patterns.c.user_id.distinct())
-
-
-def _to_counted_unmatched_entry(row: Row[Any]) -> CountedUnmatchedEntry:
-    """Turn an `unmatched_entries` row with its User count into an entry.
-
-    Args:
-        row: The row, with `user_count`.
-
-    Returns:
-        The entry and how many Users it appears for.
-    """
-    return CountedUnmatchedEntry(
-        entry=UnmatchedEntry(
-            id=row.id,
-            description=row.description,
-            mark=UnmatchedMark(row.mark),
-            folded_into_pattern_type_id=row.folded_into_pattern_type_id,
-            users_when_marked=row.users_when_marked,
-            marked_at=row.marked_at,
-        ),
-        user_count=row.user_count,
-    )
-
-
-def _select_counted_unmatched_entries() -> Select[Any]:
-    """Build the query for every entry with how many Users it appears for.
-
-    A User counts once per entry, through their unmatched Patterns the
-    matching command linked to no Pattern Type.
-
-    Returns:
-        The query, one row per entry, with `user_count`.
-    """
-    return (
-        select(*UNMATCHED_ENTRY_COLUMNS, USERS_OF_UNMATCHED_ENTRY.label("user_count"))
-        .outerjoin(
-            patterns,
-            and_(
-                patterns.c.unmatched_entry_id == unmatched_entries.c.id,
-                patterns.c.state == PatternState.UNMATCHED.value,
-                patterns.c.matched_pattern_type_id.is_(None),
-            ),
-        )
-        .group_by(unmatched_entries.c.id)
-    )
-
-
-class PostgresUnmatchedEntryRepository:
-    """Stores unmatched entries in Postgres, each with its embedding."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def join_or_add(
-        self,
-        new_entry: UnmatchedEntry,
-        embedding: list[float],
-        min_closeness: float,
-        created_at: datetime,
-    ) -> UUID:
-        """Find the entry a general description belongs under, or add one.
-
-        A transaction-wide advisory lock makes this one at a time across
-        every backend, so two Conversations ending at the same moment never
-        add two entries for the same thing.
-
-        Args:
-            new_entry: The entry to add when none is close enough, holding
-                the general description.
-            embedding: The general description embedded.
-            min_closeness: How close in meaning an entry must be to be
-                joined, from 0 to 1.
-            created_at: When the new entry is added.
-
-        Returns:
-            The ID of the closest entry at least that close, the oldest
-            first when two are as close; the new entry's ID if it was added.
-        """
-        distance = unmatched_entries.c.embedding.cosine_distance(embedding)
-        with self._database.begin() as connection:
-            connection.execute(
-                select(func.pg_advisory_xact_lock(UNMATCHED_ENTRIES_LOCK_KEY))
-            )
-            closest_id: UUID | None = connection.execute(
-                select(unmatched_entries.c.id)
-                .where(distance <= 1 - min_closeness)
-                .order_by(distance, unmatched_entries.c.created_at)
-                .limit(1)
-            ).scalar_one_or_none()
-            if closest_id is not None:
-                return closest_id
-            connection.execute(
-                insert(unmatched_entries).values(
-                    id=new_entry.id,
-                    description=new_entry.description,
-                    embedding=embedding,
-                    mark=new_entry.mark.value,
-                    folded_into_pattern_type_id=(new_entry.folded_into_pattern_type_id),
-                    users_when_marked=new_entry.users_when_marked,
-                    marked_at=new_entry.marked_at,
-                    created_at=created_at,
-                )
-            )
-        return new_entry.id
-
-    def list_counted(self) -> list[CountedUnmatchedEntry]:
-        """List the entries that appear for at least one User.
-
-        Returns:
-            The entries, most Users first, then oldest first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                _select_counted_unmatched_entries()
-                .having(USERS_OF_UNMATCHED_ENTRY > 0)
-                .order_by(
-                    USERS_OF_UNMATCHED_ENTRY.desc(),
-                    unmatched_entries.c.created_at,
-                    unmatched_entries.c.id,
-                )
-            ).all()
-        return [_to_counted_unmatched_entry(row) for row in rows]
-
-    def get_counted(self, entry_id: UUID) -> CountedUnmatchedEntry | None:
-        """Get one entry with how many Users it appears for now.
-
-        Args:
-            entry_id: The entry's ID.
-
-        Returns:
-            The entry, also when it appears for no User; None if there is
-            no such entry.
-        """
-        with self._database.connect() as connection:
-            row = connection.execute(
-                _select_counted_unmatched_entries().where(
-                    unmatched_entries.c.id == entry_id
-                )
-            ).first()
-        return _to_counted_unmatched_entry(row) if row else None
-
-    def save_mark(self, entry: UnmatchedEntry) -> None:
-        """Save an entry's mark.
-
-        Args:
-            entry: The entry with its new mark, the Pattern Type it is
-                folded into, the Users it appeared for and when.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(unmatched_entries)
-                .where(unmatched_entries.c.id == entry.id)
-                .values(
-                    mark=entry.mark.value,
-                    folded_into_pattern_type_id=entry.folded_into_pattern_type_id,
-                    users_when_marked=entry.users_when_marked,
-                    marked_at=entry.marked_at,
-                )
-            )
-
-
-def _to_thought_experiment(row: Row[Any]) -> ThoughtExperiment:
-    """Turn a `thought_experiments` row into a Thought Experiment.
-
-    Args:
-        row: The row.
-
-    Returns:
-        The Thought Experiment.
-    """
-    return ThoughtExperiment(
-        id=row.id,
-        details=ThoughtExperimentDetails(
-            wording=row.wording,
-            pattern_type_id=row.pattern_type_id,
-            other_pattern_type_id=row.other_pattern_type_id,
-            sensitivity=CuriositySensitivity(row.sensitivity),
-            starter=row.starter,
-            on=row.is_on,
-        ),
-        created_at=row.created_at,
-        updated_at=row.updated_at,
-        archived_at=row.archived_at,
-        seed_key=row.seed_key,
-    )
-
-
-def _thought_experiment_values(details: ThoughtExperimentDetails) -> dict[str, Any]:
-    """Turn what an Admin set on a Thought Experiment into column values.
-
-    Args:
-        details: What an Admin set.
-
-    Returns:
-        The values for its columns.
-    """
-    return {
-        "wording": details.wording,
-        "pattern_type_id": details.pattern_type_id,
-        "other_pattern_type_id": details.other_pattern_type_id,
-        "sensitivity": details.sensitivity,
-        "starter": details.starter,
-        "is_on": details.on,
-    }
-
-
-class PostgresThoughtExperimentRepository:
-    """Stores Thought Experiments in Postgres. None is ever deleted."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_all(self) -> list[ThoughtExperiment]:
-        """List every Thought Experiment, archived ones too, oldest first.
-
-        Returns:
-            The Thought Experiments.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(thought_experiments).order_by(
-                    thought_experiments.c.created_at, thought_experiments.c.id
-                )
-            ).all()
-        return [_to_thought_experiment(row) for row in rows]
-
-    def get(self, thought_experiment_id: UUID) -> ThoughtExperiment | None:
-        """Find one Thought Experiment.
-
-        Args:
-            thought_experiment_id: Its ID.
-
-        Returns:
-            It, or None if there is no such one.
-        """
-        with self._database.connect() as connection:
-            row = connection.execute(
-                select(thought_experiments).where(
-                    thought_experiments.c.id == thought_experiment_id
-                )
-            ).one_or_none()
-        return _to_thought_experiment(row) if row else None
-
-    def add(self, thought_experiment: ThoughtExperiment) -> None:
-        """Store a new Thought Experiment.
-
-        Args:
-            thought_experiment: It, with its ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(thought_experiments).values(
-                    id=thought_experiment.id,
-                    created_at=thought_experiment.created_at,
-                    updated_at=thought_experiment.updated_at,
-                    archived_at=thought_experiment.archived_at,
-                    seed_key=thought_experiment.seed_key,
-                    **_thought_experiment_values(thought_experiment.details),
-                )
-            )
-
-    def update(
-        self,
-        thought_experiment_id: UUID,
-        details: ThoughtExperimentDetails,
-        now: datetime,
-    ) -> ThoughtExperiment:
-        """Change what an Admin set on a Thought Experiment.
-
-        Args:
-            thought_experiment_id: Its ID; it exists.
-            details: Its new values.
-            now: When it changed.
-
-        Returns:
-            It, saved.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(thought_experiments)
-                .where(thought_experiments.c.id == thought_experiment_id)
-                .values(updated_at=now, **_thought_experiment_values(details))
-                .returning(thought_experiments)
-            ).one()
-        return _to_thought_experiment(row)
-
-    def archive(self, thought_experiment_id: UUID, now: datetime) -> ThoughtExperiment:
-        """Archive a Thought Experiment, so it is never asked again.
-
-        Args:
-            thought_experiment_id: Its ID; it exists.
-            now: When it was archived.
-
-        Returns:
-            It, saved.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(thought_experiments)
-                .where(thought_experiments.c.id == thought_experiment_id)
-                .values(archived_at=now, updated_at=now)
-                .returning(thought_experiments)
-            ).one()
-        return _to_thought_experiment(row)
-
-    def close_waiting(self, thought_experiment_id: UUID) -> None:
-        """Close every waiting Curiosity that would put it to a User.
-
-        Both an Exploration's try and a starter for a new User.
-
-        Args:
-            thought_experiment_id: Its ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(curiosities)
-                .where(
-                    curiosities.c.state == CuriosityState.WAITING,
-                    or_(
-                        curiosities.c.thought_experiment_id == thought_experiment_id,
-                        curiosities.c.id.in_(
-                            select(exploration_tries.c.curiosity_id).where(
-                                exploration_tries.c.thought_experiment_id
-                                == thought_experiment_id
-                            )
-                        ),
-                    ),
-                )
-                .values(state=CuriosityState.CLOSED)
-            )
-
-    def asked_counts(self) -> dict[UUID, int]:
-        """Count how many times each Thought Experiment was put to a User.
-
-        Returns:
-            How many of its Curiosities were asked, by its ID, whether for an
-            Exploration or as a starter; one never asked is left out.
-        """
-        put = func.coalesce(
-            curiosities.c.thought_experiment_id,
-            exploration_tries.c.thought_experiment_id,
-        )
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(put, func.count())
-                .select_from(
-                    curiosities.outerjoin(
-                        exploration_tries,
-                        exploration_tries.c.curiosity_id == curiosities.c.id,
-                    )
-                )
-                .where(put.is_not(None), curiosities.c.raised_at.is_not(None))
-                .group_by(put)
-            ).all()
-        return {row[0]: row[1] for row in rows}
-
-
 def _to_curiosity(row: Row[Any]) -> Curiosity:
     """Turn a `curiosities` row into a Curiosity.
 
@@ -5285,19 +3365,14 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         reaction=ThreadReaction(row.reaction) if row.reaction else None,
         guess=row.guess,
         how_sure=HowSure(row.how_sure) if row.how_sure else None,
-        exploration_id=row.exploration_id,
-        source_observation_id=row.source_observation_id,
-        thought_experiment_id=row.thought_experiment_id,
         not_after=row.not_after,
-        pattern_id=row.pattern_id,
-        prediction_id=row.prediction_id,
         goal=row.goal,
         guess_kind=GuessKind(row.guess_kind) if row.guess_kind else None,
         outcome=CuriosityOutcome(row.outcome) if row.outcome else None,
         guess_result=GuessResult(row.guess_result) if row.guess_result else None,
-        pattern_type_id=row.pattern_type_id,
-        sign_id=row.sign_id,
         times_raised=row.times_raised,
+        formulation_id=row.formulation_id,
+        knowledge_version_id=row.knowledge_version_id,
     )
 
 
@@ -5353,64 +3428,23 @@ class PostgresCuriosityRepository:
             ).all()
         return [_to_curiosity(row) for row in rows]
 
-    def list_aimed(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's aimed Curiosities, in any state, oldest first.
+    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Curiosities that shares or explores a Formulation.
 
         Args:
             user_id: The User's ID.
 
         Returns:
-            The Curiosities with the aim of an Exploration's need, of any
-            kind of aim.
+            The Curiosities, whatever their state, the first made first.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.aim.in_(AGENDA_AIMS),
+                    curiosities.c.formulation_id.is_not(None),
                 )
-                .order_by(curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_starters(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's starter Thought Experiment Curiosities, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities with the starter aim, in any state.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.STARTER,
-                )
-                .order_by(curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_about_predictions(self, user_id: UUID) -> list[Curiosity]:
-        """List a User's Curiosities about Predictions, oldest first.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities with the Prediction aim, in any state.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.PREDICTION,
-                )
-                .order_by(curiosities.c.position)
+                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 
@@ -6045,252 +4079,6 @@ class PostgresUserMemoryRepository:
             )
             connection.execute(
                 delete(shared_photos).where(shared_photos.c.user_id == user_id)
-            )
-
-
-KNOWLEDGE_DOCUMENT_COLUMNS = [
-    column for column in knowledge_documents.c if column.name not in {"content", "text"}
-]
-
-
-class PostgresKnowledgeDocumentRepository:
-    """Stores Knowledge documents and their uploaded files in Postgres."""
-
-    def __init__(self, database: Database) -> None:
-        """Set up the repository.
-
-        Args:
-            database: Where to run queries: the engine, or one transaction.
-        """
-        self._database = database
-
-    def list_all(self) -> list[KnowledgeDocument]:
-        """List every Knowledge document, newest upload first.
-
-        Returns:
-            The documents.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(*KNOWLEDGE_DOCUMENT_COLUMNS).order_by(
-                    knowledge_documents.c.created_at.desc(),
-                    knowledge_documents.c.title,
-                )
-            ).all()
-        return [_to_knowledge_document(row) for row in rows]
-
-    def get(self, document_id: UUID) -> KnowledgeDocument | None:
-        """Find a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The document, or None if there is none.
-        """
-        with self._database.connect() as connection:
-            row = connection.execute(
-                select(*KNOWLEDGE_DOCUMENT_COLUMNS).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def get_content(self, document_id: UUID) -> bytes:
-        """Read a Knowledge document's uploaded file.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The file's bytes.
-        """
-        with self._database.connect() as connection:
-            content: bytes = connection.execute(
-                select(knowledge_documents.c.content).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).scalar_one()
-        return content
-
-    def get_text(self, document_id: UUID) -> str | None:
-        """Read the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-
-        Returns:
-            The saved text, or None if none has been saved.
-        """
-        with self._database.connect() as connection:
-            text: str | None = connection.execute(
-                select(knowledge_documents.c.text).where(
-                    knowledge_documents.c.id == document_id
-                )
-            ).scalar()
-        return text
-
-    def save_text(
-        self, document_id: UUID, text: str, edited: bool
-    ) -> KnowledgeDocument | None:
-        """Save the text a Knowledge document's replies draw on.
-
-        Args:
-            document_id: The document's ID.
-            text: The text.
-            edited: Whether an Admin wrote it, rather than it being read from
-                the file.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(text=text, text_edited=edited)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def update_details(
-        self, document_id: UUID, change: KnowledgeDetailsChange
-    ) -> KnowledgeDocument | None:
-        """Save new details on a Knowledge document.
-
-        Args:
-            document_id: The document's ID.
-            change: The details to change; a None field is kept.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        values = {
-            name: value for name, value in asdict(change).items() if value is not None
-        }
-        if not values:
-            return self.get(document_id)
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(**values)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def fill_blank_when_it_helps(self, document_id: UUID, when_it_helps: str) -> None:
-        """Save a Knowledge document's "when it helps" only if it is still blank.
-
-        Checked in the same step as the save, so a description an Admin
-        saved meanwhile is never overwritten.
-
-        Args:
-            document_id: The document's ID.
-            when_it_helps: The description.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                update(knowledge_documents)
-                .where(
-                    knowledge_documents.c.id == document_id,
-                    knowledge_documents.c.when_it_helps == "",
-                )
-                .values(when_it_helps=when_it_helps)
-            )
-
-    def replace_file(
-        self, document_id: UUID, file: KnowledgeFile
-    ) -> KnowledgeDocument | None:
-        """Give a Knowledge document a new file and make it pending.
-
-        Its saved text and edited flag are cleared, so the new file is read.
-
-        Args:
-            document_id: The document's ID.
-            file: The new file.
-
-        Returns:
-            The saved document, or None if there is none.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(
-                    file_name=file.file_name,
-                    file_type=file.file_type.value,
-                    content=file.content,
-                    text=None,
-                    text_edited=False,
-                    status=KnowledgeStatus.PENDING.value,
-                    failure_reason=None,
-                )
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def add(self, upload: KnowledgeUpload, created_at: datetime) -> KnowledgeDocument:
-        """Save a new, pending Knowledge document with its file.
-
-        Args:
-            upload: The document and its file.
-            created_at: When it was uploaded.
-
-        Returns:
-            The saved document.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                insert(knowledge_documents)
-                .values(
-                    id=uuid4(),
-                    title=upload.title,
-                    source=upload.source,
-                    tradition=upload.tradition,
-                    file_name=upload.file_name,
-                    file_type=upload.file_type.value,
-                    content=upload.content,
-                    status=KnowledgeStatus.PENDING.value,
-                    created_at=created_at,
-                )
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).one()
-        return _to_knowledge_document(row)
-
-    def set_status(
-        self, document_id: UUID, status: KnowledgeStatus, failure_reason: str | None
-    ) -> KnowledgeDocument | None:
-        """Save where a Knowledge document is in being made ready.
-
-        Args:
-            document_id: The document's ID.
-            status: Its new status.
-            failure_reason: Why it failed; None unless it failed.
-
-        Returns:
-            The saved document, or None if it has been deleted.
-        """
-        with self._database.begin() as connection:
-            row = connection.execute(
-                update(knowledge_documents)
-                .where(knowledge_documents.c.id == document_id)
-                .values(status=status.value, failure_reason=failure_reason)
-                .returning(*KNOWLEDGE_DOCUMENT_COLUMNS)
-            ).first()
-        return _to_knowledge_document(row) if row else None
-
-    def delete(self, document_id: UUID) -> None:
-        """Remove a Knowledge document and its file.
-
-        Args:
-            document_id: The document's ID.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                delete(knowledge_documents).where(
-                    knowledge_documents.c.id == document_id
-                )
             )
 
 
@@ -6931,7 +4719,6 @@ class PostgresCheckInRepository:
                     sort_order=0 if highest is None else int(highest) + 1,
                     sends_shared_photo=False,
                     raises_curiosity=False,
-                    shares_pattern=False,
                 )
                 .returning(check_in_kinds)
             ).one()
@@ -7920,7 +5707,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
     A shape saved before Reply Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities, Agenda aims or Learning Aims were recorded has none
+    Curiosities or Learning Aims were recorded has none
     recorded.
 
     Args:
@@ -7942,19 +5729,9 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
         read_formed=values.get("read_formed", False),
         read_said=values.get("read_said", False),
         check_in_kinds_offered=values.get("check_in_kinds_offered", 0),
-        pattern_used=values.get("pattern_used", False),
-        pattern_offered=values.get("pattern_offered", False),
         check_in_kind=values.get("check_in_kind"),
         curiosities_offered=values.get("curiosities_offered"),
         curiosity_asked=values.get("curiosity_asked"),
-        pattern_to_share_offered=values.get("pattern_to_share_offered"),
-        pattern_share_planned=values.get("pattern_share_planned"),
-        pattern_shared=values.get("pattern_shared"),
-        agenda_aims=(
-            tuple(AimKind(aim) for aim in values["agenda_aims"])
-            if values.get("agenda_aims") is not None
-            else None
-        ),
         learning_aim=(
             _to_learning_aim_shape(values["learning_aim"])
             if values.get("learning_aim")
@@ -8031,7 +5808,6 @@ def to_model_call(row: Row[Any]) -> ModelCall:
         reply_plan_shape=(
             _to_reply_plan_shape(row.reply_plan_shape) if row.reply_plan_shape else None
         ),
-        tagging_shape=TaggingShape(**row.tagging_shape) if row.tagging_shape else None,
         curiosity_keeping_shape=(
             CuriosityKeepingShape(**row.curiosity_keeping_shape)
             if row.curiosity_keeping_shape
@@ -8084,9 +5860,6 @@ class PostgresModelCallRepository:
                     ),
                     reply_plan_shape=(
                         asdict(call.reply_plan_shape) if call.reply_plan_shape else None
-                    ),
-                    tagging_shape=(
-                        asdict(call.tagging_shape) if call.tagging_shape else None
                     ),
                     curiosity_keeping_shape=(
                         asdict(call.curiosity_keeping_shape)
@@ -8168,30 +5941,6 @@ class PostgresModelCallRepository:
                 update(model_calls)
                 .where(model_calls.c.id == newest_check_in_call)
                 .values(check_in_shape=asdict(shape))
-            )
-
-    def set_tagging_shape(self, trace_id: UUID, shape: TaggingShape) -> None:
-        """Save a Pattern tagging call's shape on a trace's newest tagging call.
-
-        Args:
-            trace_id: The trace's ID.
-            shape: How many Observations were tagged and dropped.
-        """
-        newest_tagging_call = (
-            select(model_calls.c.id)
-            .where(
-                model_calls.c.trace_id == trace_id,
-                model_calls.c.step == ModelStep.PATTERN_TAGGING.value,
-            )
-            .order_by(model_calls.c.position.desc())
-            .limit(1)
-            .scalar_subquery()
-        )
-        with self._database.begin() as connection:
-            connection.execute(
-                update(model_calls)
-                .where(model_calls.c.id == newest_tagging_call)
-                .values(tagging_shape=asdict(shape))
             )
 
     def set_curiosity_keeping_shape(
@@ -8391,6 +6140,684 @@ def _to_move_outcome(row: Row[Any]) -> MoveOutcome:
     )
 
 
+OBSERVATION_COLUMNS = [
+    column for column in observations.c if column.name != "embedding"
+]
+PATTERN_COLUMNS = [column for column in patterns.c if column.name != "embedding"]
+PATTERN_STATUS_ORDER = case(
+    {
+        PatternStatus.ESTABLISHED.value: 0,
+        PatternStatus.EMERGING.value: 1,
+        PatternStatus.FADED.value: 2,
+    },
+    value=patterns.c.status,
+)
+
+
+def _to_observation(row: Row[Any]) -> Observation:
+    """Turn an `observations` row into an Observation.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Observation.
+    """
+    return Observation(
+        id=row.id,
+        user_id=row.user_id,
+        message_id=row.message_id,
+        type=ObservationType(row.type),
+        description=row.description,
+        source_excerpt=row.source_excerpt,
+        occurred_at=row.occurred_at,
+        created_at=row.created_at,
+        situation=row.situation,
+        behaviour=row.behaviour,
+        thought=row.thought,
+        emotion=row.emotion,
+        outcome=row.outcome,
+    )
+
+
+def _to_pattern(row: Row[Any]) -> Pattern:
+    """Turn a `patterns` row into a Pattern.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Pattern.
+    """
+    return Pattern(
+        id=row.id,
+        user_id=row.user_id,
+        name=row.name,
+        description=row.description,
+        situation=row.situation,
+        response=row.response,
+        status=PatternStatus(row.status),
+        first_observed_at=row.first_observed_at,
+        last_observed_at=row.last_observed_at,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        reported_outcome=row.reported_outcome,
+        formulation_checked_at=row.formulation_checked_at,
+    )
+
+
+def _to_formulation(row: Row[Any]) -> Formulation:
+    """Turn a `formulations` row into a Formulation.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Formulation.
+    """
+    return Formulation(
+        id=row.id,
+        user_id=row.user_id,
+        pattern_id=row.pattern_id,
+        observation_id=row.observation_id,
+        knowledge_version_id=row.knowledge_version_id,
+        hypothesis=row.hypothesis,
+        reasoning=row.reasoning,
+        missing_evidence=tuple(row.missing_evidence),
+        exploration_questions=tuple(row.exploration_questions),
+        status=FormulationStatus(row.status),
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        shared_at=row.shared_at,
+        recognised_at=row.recognised_at,
+        rejected_at=row.rejected_at,
+        reacted_at=row.reacted_at,
+        brush_offs=row.brush_offs,
+        brushed_off_at=row.brushed_off_at,
+    )
+
+
+def _formulation_values(formulation: Formulation) -> dict[str, Any]:
+    """Write a Formulation as its `formulations` columns.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        The column values.
+    """
+    return {
+        **asdict(formulation),
+        "status": formulation.status.value,
+        "missing_evidence": list(formulation.missing_evidence),
+        "exploration_questions": list(formulation.exploration_questions),
+    }
+
+
+class PostgresObservationRepository:
+    """Stores Observations in Postgres, each with its embedding."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add_many(self, observations_to_save: Sequence[ObservationToSave]) -> None:
+        """Save new Observations, each with its embedding.
+
+        Args:
+            observations_to_save: The Observations to save.
+        """
+        if not observations_to_save:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(observations).values(
+                    [
+                        {
+                            "id": to_save.observation.id,
+                            "user_id": to_save.observation.user_id,
+                            "message_id": to_save.observation.message_id,
+                            "type": to_save.observation.type.value,
+                            "description": to_save.observation.description,
+                            "situation": to_save.observation.situation,
+                            "behaviour": to_save.observation.behaviour,
+                            "thought": to_save.observation.thought,
+                            "emotion": to_save.observation.emotion,
+                            "outcome": to_save.observation.outcome,
+                            "source_excerpt": to_save.observation.source_excerpt,
+                            "embedding": to_save.embedding,
+                            "occurred_at": to_save.observation.occurred_at,
+                            "created_at": to_save.observation.created_at,
+                        }
+                        for to_save in observations_to_save
+                    ]
+                )
+            )
+
+    def list_closest_earlier(
+        self,
+        user_id: UUID,
+        observation_ids: Sequence[UUID],
+        limit_each: int,
+        limit: int,
+    ) -> list[Observation]:
+        """Find a User's other Observations closest in meaning to some of theirs.
+
+        Args:
+            user_id: The User's ID; only their Observations are searched.
+            observation_ids: The Observations to search with; they are
+                never returned themselves.
+            limit_each: The most to find for each one searched with.
+            limit: The most to return in all.
+
+        Returns:
+            The Observations found, each once, the closest to the first one
+            searched with first.
+        """
+        if not observation_ids or limit_each < 1 or limit < 1:
+            return []
+        searched_with = observations.alias("searched_with")
+        closest = (
+            select(*OBSERVATION_COLUMNS)
+            .where(
+                observations.c.user_id == user_id,
+                observations.c.id.not_in(list(observation_ids)),
+            )
+            .order_by(
+                observations.c.embedding.cosine_distance(searched_with.c.embedding),
+                observations.c.created_at,
+            )
+            .limit(limit_each)
+            .lateral("closest")
+        )
+        statement = (
+            select(closest)
+            .select_from(searched_with.join(closest, true()))
+            .where(
+                searched_with.c.user_id == user_id,
+                searched_with.c.id.in_(list(observation_ids)),
+            )
+            .order_by(searched_with.c.created_at, searched_with.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        found = {row.id: _to_observation(row) for row in rows}
+        return list(found.values())[:limit]
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Observations, with their Pattern evidence.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(observations).where(observations.c.user_id == user_id)
+            )
+
+
+class PostgresPatternRepository:
+    """Stores Patterns and their evidence in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def list_for_user(self, user_id: UUID) -> list[Pattern]:
+        """List a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Patterns: Established first, then Emerging, then Faded,
+            the latest observed first in each.
+        """
+        statement = (
+            select(*PATTERN_COLUMNS)
+            .where(patterns.c.user_id == user_id)
+            .order_by(
+                PATTERN_STATUS_ORDER,
+                patterns.c.last_observed_at.desc(),
+                patterns.c.id,
+            )
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [_to_pattern(row) for row in rows]
+
+    def list_evidence_for(
+        self, observation_ids: Sequence[UUID]
+    ) -> list[PatternEvidence]:
+        """List the Pattern evidence some Observations already have.
+
+        Args:
+            observation_ids: The Observations' IDs.
+
+        Returns:
+            Their links to Patterns.
+        """
+        if not observation_ids:
+            return []
+        statement = (
+            select(pattern_evidence)
+            .where(pattern_evidence.c.observation_id.in_(list(observation_ids)))
+            .order_by(pattern_evidence.c.created_at, pattern_evidence.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            PatternEvidence(
+                id=row.id,
+                pattern_id=row.pattern_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                reasoning=row.reasoning,
+                created_at=row.created_at,
+            )
+            for row in rows
+        ]
+
+    def list_supporting(self, user_id: UUID) -> list[SupportingObservation]:
+        """List what supports each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per supporting Observation of each of their Patterns.
+        """
+        statement = (
+            select(
+                pattern_evidence.c.pattern_id,
+                observations.c.situation,
+                observations.c.occurred_at,
+            )
+            .select_from(
+                pattern_evidence.join(patterns).join(
+                    observations,
+                    observations.c.id == pattern_evidence.c.observation_id,
+                )
+            )
+            .where(
+                patterns.c.user_id == user_id,
+                pattern_evidence.c.stance == EvidenceStance.SUPPORTS.value,
+            )
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            SupportingObservation(
+                pattern_id=row.pattern_id,
+                situation=row.situation,
+                occurred_at=row.occurred_at,
+            )
+            for row in rows
+        ]
+
+    def save_changes(
+        self, added: Sequence[PatternToSave], evidence: Sequence[PatternEvidence]
+    ) -> None:
+        """Save new Patterns and new evidence links together, or neither.
+
+        A link to a Pattern the User deleted meanwhile is left out, and a
+        link a pair already has is kept as it was.
+
+        Args:
+            added: The Patterns to start, each with its embedding.
+            evidence: The links to add, to new or stored Patterns.
+        """
+        with self._database.begin() as connection:
+            if added:
+                connection.execute(
+                    insert(patterns).values(
+                        [
+                            {
+                                **asdict(to_save.pattern),
+                                "status": to_save.pattern.status.value,
+                                "embedding": to_save.embedding,
+                            }
+                            for to_save in added
+                        ]
+                    )
+                )
+            stored_pattern_ids = set(
+                connection.execute(
+                    select(patterns.c.id)
+                    .where(patterns.c.id.in_({link.pattern_id for link in evidence}))
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            links = [
+                {**asdict(link), "stance": link.stance.value}
+                for link in evidence
+                if link.pattern_id in stored_pattern_ids
+            ]
+            if links:
+                connection.execute(
+                    insert(pattern_evidence)
+                    .values(links)
+                    .on_conflict_do_nothing(
+                        constraint="uq_pattern_evidence_pattern_observation"
+                    )
+                )
+
+    def update_statuses(self, changed: Sequence[Pattern]) -> None:
+        """Store some Patterns' status and first and last observed times.
+
+        Args:
+            changed: The Patterns, with their new status and times.
+        """
+        with self._database.begin() as connection:
+            for pattern in changed:
+                connection.execute(
+                    update(patterns)
+                    .where(patterns.c.id == pattern.id)
+                    .values(
+                        status=pattern.status.value,
+                        first_observed_at=pattern.first_observed_at,
+                        last_observed_at=pattern.last_observed_at,
+                        updated_at=pattern.updated_at,
+                    )
+                )
+
+    def delete(self, user_id: UUID, pattern_id: UUID) -> bool:
+        """Delete one of a User's Patterns, with its evidence.
+
+        The Observations linked to it and to no other Pattern are deleted
+        too.
+
+        Args:
+            user_id: The User's ID.
+            pattern_id: The Pattern's ID.
+
+        Returns:
+            True if it was deleted; False if the User has no such Pattern.
+        """
+        other_links = pattern_evidence.alias("other_links")
+        only_this_patterns_observations = (
+            select(pattern_evidence.c.observation_id)
+            .where(pattern_evidence.c.pattern_id == pattern_id)
+            .where(
+                ~select(other_links.c.id)
+                .where(
+                    other_links.c.observation_id == pattern_evidence.c.observation_id,
+                    other_links.c.pattern_id != pattern_id,
+                )
+                .exists()
+            )
+        )
+        with self._database.begin() as connection:
+            owned = connection.execute(
+                select(patterns.c.id)
+                .where(patterns.c.user_id == user_id, patterns.c.id == pattern_id)
+                .with_for_update()
+            ).first()
+            if owned is None:
+                return False
+            connection.execute(
+                delete(observations).where(
+                    observations.c.user_id == user_id,
+                    observations.c.id.in_(only_this_patterns_observations),
+                )
+            )
+            connection.execute(delete(patterns).where(patterns.c.id == pattern_id))
+        return True
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Patterns, with their evidence.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(delete(patterns).where(patterns.c.user_id == user_id))
+
+    def list_observations(self, user_id: UUID) -> list[PatternObservation]:
+        """List the Observations linked to each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per link, whatever its stance, the Observation said
+            first first.
+        """
+        statement = (
+            select(
+                pattern_evidence.c.pattern_id,
+                pattern_evidence.c.stance,
+                pattern_evidence.c.created_at.label("linked_at"),
+                *OBSERVATION_COLUMNS,
+            )
+            .select_from(
+                pattern_evidence.join(patterns).join(
+                    observations,
+                    observations.c.id == pattern_evidence.c.observation_id,
+                )
+            )
+            .where(patterns.c.user_id == user_id)
+            .order_by(observations.c.occurred_at, observations.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            PatternObservation(
+                pattern_id=row.pattern_id,
+                stance=EvidenceStance(row.stance),
+                linked_at=row.linked_at,
+                observation=_to_observation(row),
+            )
+            for row in rows
+        ]
+
+    def mark_formulation_checked(
+        self, pattern_ids: Sequence[UUID], checked_at: datetime
+    ) -> None:
+        """Note that the Formulation step looked for knowledge that fits some Patterns.
+
+        Args:
+            pattern_ids: The Patterns' IDs.
+            checked_at: When it looked.
+        """
+        if not pattern_ids:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(patterns)
+                .where(patterns.c.id.in_(list(pattern_ids)))
+                .values(formulation_checked_at=checked_at)
+            )
+
+
+class PostgresFormulationRepository:
+    """Stores Formulations and their evidence in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def list_for_user(self, user_id: UUID) -> list[Formulation]:
+        """List a User's Formulations, whatever their status.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Formulations, the first written first.
+        """
+        statement = (
+            select(formulations)
+            .where(formulations.c.user_id == user_id)
+            .order_by(formulations.c.created_at, formulations.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [_to_formulation(row) for row in rows]
+
+    def list_assessed(self, user_id: UUID) -> list[AssessedObservation]:
+        """List the Observations assessed for each of a User's Formulations.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per evidence link of each of their Formulations.
+        """
+        statement = (
+            select(
+                formulation_evidence.c.formulation_id,
+                formulation_evidence.c.observation_id,
+                formulation_evidence.c.stance,
+                observations.c.occurred_at,
+            )
+            .select_from(
+                formulation_evidence.join(formulations).join(
+                    observations,
+                    observations.c.id == formulation_evidence.c.observation_id,
+                )
+            )
+            .where(formulations.c.user_id == user_id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            AssessedObservation(
+                formulation_id=row.formulation_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                occurred_at=row.occurred_at,
+            )
+            for row in rows
+        ]
+
+    def save_changes(self, changes: FormulationChanges) -> None:
+        """Save what one Formulation call changed, all of it or none.
+
+        A Formulation of a Pattern the User deleted meanwhile is left out,
+        with its evidence. A link a pair already has is kept as it was. A
+        Formulation to remove is kept if it was shared meanwhile.
+
+        Args:
+            changes: The Formulations to start, write again and remove, and
+                the evidence links to add.
+        """
+        with self._database.begin() as connection:
+            if changes.removed_ids:
+                connection.execute(
+                    delete(formulations).where(
+                        formulations.c.id.in_(list(changes.removed_ids)),
+                        formulations.c.status == FormulationStatus.HYPOTHESISED.value,
+                    )
+                )
+            stored_pattern_ids = set(
+                connection.execute(
+                    select(patterns.c.id)
+                    .where(
+                        patterns.c.id.in_(
+                            [
+                                formulation.pattern_id
+                                for formulation in changes.added
+                                if formulation.pattern_id is not None
+                            ]
+                        )
+                    )
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            added = [
+                _formulation_values(formulation)
+                for formulation in changes.added
+                if formulation.pattern_id is None
+                or formulation.pattern_id in stored_pattern_ids
+            ]
+            if added:
+                connection.execute(insert(formulations).values(added))
+            for formulation in changes.updated:
+                connection.execute(
+                    update(formulations)
+                    .where(formulations.c.id == formulation.id)
+                    .values(
+                        knowledge_version_id=formulation.knowledge_version_id,
+                        hypothesis=formulation.hypothesis,
+                        reasoning=formulation.reasoning,
+                        missing_evidence=list(formulation.missing_evidence),
+                        exploration_questions=list(formulation.exploration_questions),
+                        updated_at=formulation.updated_at,
+                    )
+                )
+            stored_formulation_ids = set(
+                connection.execute(
+                    select(formulations.c.id)
+                    .where(
+                        formulations.c.id.in_(
+                            [link.formulation_id for link in changes.evidence]
+                        )
+                    )
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            links = [
+                {**asdict(link), "stance": link.stance.value}
+                for link in changes.evidence
+                if link.formulation_id in stored_formulation_ids
+            ]
+            if links:
+                connection.execute(
+                    insert(formulation_evidence)
+                    .values(links)
+                    .on_conflict_do_nothing(
+                        constraint="uq_formulation_evidence_formulation_observation"
+                    )
+                )
+
+    def update_statuses(self, changed: Sequence[Formulation]) -> None:
+        """Store some Formulations' status, sharing and the User's reactions.
+
+        Args:
+            changed: The Formulations, with their new status and reactions.
+        """
+        with self._database.begin() as connection:
+            for formulation in changed:
+                connection.execute(
+                    update(formulations)
+                    .where(formulations.c.id == formulation.id)
+                    .values(
+                        status=formulation.status.value,
+                        shared_at=formulation.shared_at,
+                        recognised_at=formulation.recognised_at,
+                        rejected_at=formulation.rejected_at,
+                        reacted_at=formulation.reacted_at,
+                        brush_offs=formulation.brush_offs,
+                        brushed_off_at=formulation.brushed_off_at,
+                        updated_at=formulation.updated_at,
+                    )
+                )
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Formulations, with their evidence.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulations).where(formulations.c.user_id == user_id)
+            )
+
+
 class PostgresMoveOutcomeRepository:
     """Stores Move Outcomes in Postgres, each with its embedding."""
 
@@ -8529,7 +6956,6 @@ def _build_repositories(
         conversations=PostgresConversationRepository(database),
         platform_settings=PostgresPlatformSettingsRepository(database),
         copy=PostgresCopyRepository(database),
-        pattern_catalog=PostgresPatternCatalogRepository(database),
         helplines=PostgresHelplineRepository(database),
         safeguard_events=PostgresSafeguardEventRepository(database),
         memory_categories=PostgresMemoryCategoryRepository(database),
@@ -8539,15 +6965,13 @@ def _build_repositories(
         reply_plans=PostgresReplyPlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
-        patterns=PostgresPatternRepository(database),
         observations=PostgresObservationRepository(database),
+        patterns=PostgresPatternRepository(database),
+        formulations=PostgresFormulationRepository(database),
         curiosities=PostgresCuriosityRepository(database),
-        explorations=PostgresExplorationRepository(database),
-        thought_experiments=PostgresThoughtExperimentRepository(database),
-        unmatched_entries=PostgresUnmatchedEntryRepository(database),
         move_outcomes=PostgresMoveOutcomeRepository(database),
         user_portraits=PostgresUserPortraitRepository(database),
-        knowledge_documents=PostgresKnowledgeDocumentRepository(database),
+        knowledge_base=PostgresKnowledgeBaseRepository(database),
         usage=PostgresUsageRepository(database),
         stickers=PostgresStickerRepository(database),
         personal_stickers=PostgresPersonalStickerRepository(database),

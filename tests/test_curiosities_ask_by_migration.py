@@ -112,9 +112,6 @@ def test_waiting_curiosities_get_an_ask_by_day_by_the_rule_and_none_is_deleted(
             not_after=today - timedelta(days=1),
         )
         add_curiosity(
-            engine, user_id, "Agenda's?", now - timedelta(days=30), aim="exploration"
-        )
-        add_curiosity(
             engine, user_id, "Closed?", now - timedelta(days=30), state="closed"
         )
     finally:
@@ -126,6 +123,5 @@ def test_waiting_curiosities_get_an_ask_by_day_by_the_rule_and_none_is_deleted(
         "Last day today?": today,
         "Long past?": today + timedelta(days=7),
         "Already has a day?": today - timedelta(days=1),
-        "Agenda's?": None,
         "Closed?": None,
     }

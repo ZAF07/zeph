@@ -31,16 +31,5 @@ export default async function MemoriesPage() {
   if (!copy) {
     return <CopyLoadFailed />;
   }
-  return (
-    <Memories
-      copy={pickCopy(copy, [
-        "memories.",
-        "shared.memory_off.",
-        "account.contested_gathering.",
-        "account.not_available",
-        "account.changed_in_chat",
-        "account.switch_save_failed",
-      ])}
-    />
-  );
+  return <Memories copy={pickCopy(copy, ["memories."])} />;
 }

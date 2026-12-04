@@ -3,8 +3,7 @@ from datetime import datetime, timedelta
 from typing import Any, Protocol
 from uuid import UUID
 
-from companion.core.agenda import AgendaEntry
-from companion.core.evals.cases import EvalWebResult
+from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import (
     CaseHistoryRow,
     CaseResult,
@@ -21,8 +20,7 @@ from companion.core.evals.models import (
     StoredEvalCase,
     Variant,
 )
-from companion.core.models import LifeThread, ModelCall, Move, Need
-from companion.core.observations import PlannedObservations
+from companion.core.models import ModelCall, Move, Need, Observation
 from companion.core.ports import ChatModel, Embedder, Repositories
 
 
@@ -185,65 +183,25 @@ class EvalCompanion(Protocol):
         """
         ...
 
-    def upload_starter_library(self) -> None:
-        """Upload the starter Knowledge library as an Admin."""
-        ...
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> UUID:
+        """Publish a knowledge entry as the next version of its item.
 
-    def upload_knowledge(
-        self, file_name: str, content: bytes, title: str, source: str, tradition: str
-    ) -> str:
-        """Upload a Knowledge Document as an Admin.
+        The item is made from the entry's name if it isn't there yet; its
+        published version, if any, is retired.
 
         Args:
-            file_name: The file's name.
-            content: The file.
-            title: Its title.
-            source: Where it comes from.
-            tradition: Its tradition.
+            entry: The knowledge entry.
 
         Returns:
-            The document's ID.
+            The published knowledge version's ID.
         """
         ...
 
-    def wait_until_knowledge_ready(self, document_id: str) -> None:
-        """Wait until a Knowledge Document is Ready.
+    def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Add a knowledge entry as the next version of its item, as a draft.
 
         Args:
-            document_id: The document.
-
-        Raises:
-            EvalSetupError: If it failed or wasn't Ready in time.
-        """
-        ...
-
-    def edit_knowledge_text(self, document_id: str, text: str) -> None:
-        """Edit a Knowledge Document's text as an Admin.
-
-        Args:
-            document_id: The document.
-            text: The new text.
-        """
-        ...
-
-    def edit_knowledge_details(self, document_id: str, details: dict[str, str]) -> None:
-        """Edit a Knowledge Document's details as an Admin.
-
-        Args:
-            document_id: The document.
-            details: The details to change, e.g. `title` or `when_it_helps`.
-        """
-        ...
-
-    def replace_knowledge_file(
-        self, document_id: str, file_name: str, content: bytes
-    ) -> None:
-        """Replace a Knowledge Document's file as an Admin.
-
-        Args:
-            document_id: The document.
-            file_name: The new file's name.
-            content: The new file.
+            entry: The knowledge entry.
         """
         ...
 
@@ -257,80 +215,7 @@ class EvalCompanion(Protocol):
             conversation_id: The made-up User's finished Conversation.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        ...
-
-    def turn_pattern_noticing_on(self) -> None:
-        """Turn Pattern noticing on for the made-up User.
-
-        An Admin switches it on for them, so the tagging step runs for them.
-
-        Raises:
             EvalSetupError: If no User is connected.
-        """
-        ...
-
-    def turn_pattern_sharing_on(self) -> None:
-        """Turn Pattern noticing, exploring and sharing on for the made-up User.
-
-        An Admin switches each on for them, so the whole Pattern pipeline
-        runs for them.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        ...
-
-    def turn_pattern_exploring_on(self) -> None:
-        """Turn Pattern noticing and exploring on for the made-up User.
-
-        An Admin switches each on for them. Pattern sharing stays off.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        ...
-
-    def score_patterns(self) -> None:
-        """Score the made-up User's Patterns from their Observations.
-
-        The real scoring step runs alone, as it does after tagging, with the
-        Eval database's Platform Settings.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        ...
-
-    def keep_agenda(self, conversation_id: UUID) -> None:
-        """Keep the made-up User's Agenda as if a Conversation just ended.
-
-        The real Agenda step runs alone, as it does after scoring: it gives
-        each suspected Pattern an Exploration and writes the aimed
-        Curiosities.
-
-        Args:
-            conversation_id: The Conversation that just ended.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        ...
-
-    def read_agenda(self) -> list[AgendaEntry]:
-        """Read the made-up User's Agenda as the Reply Plan is given it.
-
-        Returns:
-            Their active Explorations with what each still needs to learn,
-            as for a User who isn't struggling.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
         """
         ...
 
@@ -344,35 +229,12 @@ class EvalCompanion(Protocol):
 
         Returns:
             What failed and was skipped during that work, one line each,
-            such as a Conversation-end step: "Could not score Patterns:
+            such as a Conversation-end step: "Could not keep Curiosities:
             ValueError('no settings')".
 
         Raises:
             EvalSetupError: If no User is connected, they have no
                 Conversation, or it wasn't ended and processed.
-        """
-        ...
-
-    def tag_observations(
-        self, conversation_id: UUID, touched: Sequence[LifeThread]
-    ) -> PlannedObservations | None:
-        """Run the Conversation-end tagging step alone on a Conversation.
-
-        It runs as it does after Life Threads, in its own Conversation-end
-        trace, with the Eval database's Platform Settings and the Pattern
-        Catalog loaded from its files. No other Conversation-end step runs.
-
-        Args:
-            conversation_id: The made-up User's ended Conversation.
-            touched: The Life Threads it touched, in the order shown.
-
-        Returns:
-            The Observations kept and those dropped; None when the step
-            didn't run or its answer couldn't be read.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
         """
         ...
 
@@ -385,8 +247,37 @@ class EvalCompanion(Protocol):
         database's Platform Settings. No other Conversation-end step runs.
 
         Raises:
-            EvalSetupError: If no User is connected, User Memory doesn't work
-                for them, or they have no Conversation.
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
+    def keep_observations(self) -> list[Observation]:
+        """Run the Conversation-end Observation step alone, on the latest Conversation.
+
+        It runs as it does after the quiet gap, in its own Conversation-end
+        trace, with the Eval database's Platform Settings. No other
+        Conversation-end step runs.
+
+        Returns:
+            The Observations it kept.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
+    def keep_formulations(self) -> None:
+        """Run the Conversation-end Formulation step alone, for the made-up User.
+
+        It runs as it does after the quiet gap, in its own Conversation-end
+        trace, with the Eval database's Platform Settings and knowledge. No
+        other Conversation-end step runs.
+
+        Raises:
+            EvalSetupError: If no User is connected, or a Formulation call
+                failed.
         """
         ...
 

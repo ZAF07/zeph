@@ -1,6 +1,6 @@
 # Noticed Patterns get Explorations, and missing Conditions are asked naturally
 
-Status: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 04. Partly replaces ADR-0031; builds on ADR-0024 and ADR-0033.
+Status: superseded by ADR-0038 (4 Dec 2026): the Intelligence Engine replaces the Pattern pipeline, and this was removed in intelligence-engine issue 01. Was: accepted (the owner, 1 Dec 2026, zeph-digs-deeper PRD). Built: zeph-digs-deeper issue 04. Partly replaces ADR-0031; builds on ADR-0024 and ADR-0033.
 
 In production the Agenda never started. An Exploration began only when a Pattern was suspected (seen in two situations), and nothing dug for that second situation, so nothing reached suspected: the owner's three Patterns of a Pattern Type each sat noticed with one Observation. ADR-0031 also said Zeph never asks about a Condition just because it is empty, except for a suspected Pattern with one-sided stories. With no suspected Patterns, Conditions were filled only when a User happened to mention them.
 

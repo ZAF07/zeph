@@ -6,22 +6,17 @@ import { cardLink } from "@/components/card-styles";
 import { DaySummaryResultPanel } from "@/components/DaySummaryResultPanel";
 import { DesignNote } from "@/components/DesignNote";
 import { EvalCaseEditor } from "@/components/EvalCaseEditor";
-import { TaggingResultPanel } from "@/components/TaggingResultPanel";
 import { env } from "@/env";
 import {
   dayCaseDraft,
   dayCaseSampleResult,
 } from "@/lib/design-fixtures/eval-day-summary";
-import {
-  taggingCaseDraft,
-  taggingCaseSampleResult,
-} from "@/lib/design-fixtures/eval-tagging";
 import { evalDetails, toEvalName } from "@/lib/evals";
 
 /**
  * The admin page for adding a case to an Eval. In design-fixture mode the
- * Day Summary and Tagging case forms open filled in, with the drawn sample
- * result and notes under them.
+ * Day Summary case form opens filled in, with the drawn sample result and
+ * notes under it.
  *
  * @param props - `params` holds the Eval's name from the address.
  * @returns The page.
@@ -36,8 +31,6 @@ export default async function AdminNewEvalCasePage({
     notFound();
   }
   const isDaySample = env.designFixtures && evalName === "day_summary";
-  const isTaggingSample = env.designFixtures && evalName === "tagging";
-  const isDesignSample = isDaySample || isTaggingSample;
   return (
     <>
       <Link
@@ -50,7 +43,7 @@ export default async function AdminNewEvalCasePage({
         title={`New ${evalDetails[evalName].label} case`}
         lead={evalDetails[evalName].checks}
         aside={
-          isDesignSample ? (
+          isDaySample ? (
             <span className="rounded-pill border border-line-strong px-3 py-1 text-[12px] text-soft">
               Sample data
             </span>
@@ -59,27 +52,15 @@ export default async function AdminNewEvalCasePage({
       />
       <EvalCaseEditor
         evalName={evalName}
-        draft={
-          isDaySample
-            ? dayCaseDraft
-            : isTaggingSample
-              ? taggingCaseDraft
-              : undefined
-        }
+        draft={isDaySample ? dayCaseDraft : undefined}
       />
-      {isDesignSample ? (
+      {isDaySample ? (
         <>
           <DesignNote title="How a result reads, on a run" />
-          {isDaySample && dayCaseSampleResult.day_summary ? (
+          {dayCaseSampleResult.day_summary ? (
             <DaySummaryResultPanel
               caseKey={dayCaseSampleResult.case_key}
               result={dayCaseSampleResult.day_summary}
-            />
-          ) : null}
-          {isTaggingSample && taggingCaseSampleResult.tagging ? (
-            <TaggingResultPanel
-              caseKey={taggingCaseSampleResult.case_key}
-              result={taggingCaseSampleResult.tagging}
             />
           ) : null}
           <DesignNote title="About this page" />

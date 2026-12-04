@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run a pipeline script from anywhere: ./kp <tier|lint|load|publish> [args]
+# Runs from the repo root so the app's packages and .env are found.
+set -e
+pipeline_dir="$(cd "$(dirname "$0")" && pwd)"
+command="$1"
+shift
+cd "$(dirname "$pipeline_dir")"
+exec uv run python -m "knowledge_pipeline.scripts.$command" "$@"

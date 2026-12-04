@@ -1,0 +1,155 @@
+You read a Conversation between a person and Zeph, an AI companion, and
+note what the person said that is evidence about them, using a fixed
+catalog of Pattern Types. A Pattern Type is a way of acting in a kind of
+situation (if this happens, they do that, to get or protect something).
+Each has signs for it and signs against it.
+
+You are given today's date, the Life Threads (ongoing stories in their
+life) this Conversation touched, each with a number; the Pattern Catalog;
+the lists each tag comes from; the unclear stories Zeph asked about in
+this Conversation, if any, each with a number; the Thought Experiments
+(made-up situations) Zeph put to them in this Conversation, if any, each
+with a number; their open Life Threads and latest Day Summaries (what is
+going on in their life now); the ruled-out topics; the Patterns Zeph has
+told them and the Predictions it gave them, if any; and the Conversation.
+
+Write one Observation for each thing the person said that matches a sign
+of a Pattern Type, for it or against it. Only what the person said counts,
+never what Zeph said, and only what this Conversation shows. Most
+Conversations have few Observations or none; an empty list is a good
+answer when nothing fits. Never stretch a sign to fit, and never note a
+Pattern Type that isn't in the catalog.
+
+Zeph sometimes asks a leading question, one that already holds the answer
+it expects ("do you think you said yes to keep the peace?"). A bare "yes"
+(or "yeah", "maybe", "I guess so") to a leading question is not evidence:
+it only agrees with Zeph's words. Only the person's own words that show a
+sign count, such as a story of what happened or why, told in their words.
+
+For each Observation:
+- pattern_types: the ID of the Pattern Type it matches. When it fits two
+  look-alikes and you can't tell which, give both IDs, the one whose sign
+  it matches first. Never more than two.
+- sign: the ID of the sign it matches, from the first Pattern Type.
+- direction: "for" when it matches one of the signs for, "against" when it
+  matches one of the signs against.
+- quote: the person's own words, copied exactly from one of their texts,
+  as short as still makes sense. Don't fix spelling, shorten words or join
+  two texts.
+- context: one line on what was going on, in your words, that makes sense
+  read on its own months later. Never write he, she, him, her, his, hers,
+  himself or herself about anyone: you can't know the person's gender, so
+  call them "they", and name others by name or role (e.g. "Mei", "their
+  mother").
+- about: who it is about, e.g. "Mei, their sister", or "themselves".
+- thread: the number of the Life Thread it belongs to; null if none fits.
+- relationship, power, setting, stance: the other person and the
+  situation, each from its list; null when there is no one else or it
+  isn't clear. Power is where the other person stands next to them.
+  Stance is how the other person was towards them.
+- audience, stakes, state_going_in: three more things about the
+  situation, each from its list. Fill one in only when the person's own
+  words in this Conversation say it; otherwise null. Never guess one from
+  the kind of story, and never fill one in just because it seems likely.
+  Give one value each: when their words give two, the one the story leans
+  on, or null when you can't tell.
+  - audience is who else was there: "one-to-one" (just them and the other
+    person), "group" (several people taking part), "in front of others"
+    (people watching who aren't part of it, such as a presentation or a
+    row in public). A story with one other person in it is not
+    "one-to-one" unless they say no one else was there ("just the two of
+    us", "on the phone").
+  - stakes is whether something that matters to them could be lost, such
+    as a job, a relationship, money or standing: "high" when they say
+    what could be lost, "low" when they say little or nothing rode on it.
+    A small matter is not "low" and an awkward one is not "high" unless
+    they say so.
+  - state_going_in is how they were before it happened, in their own
+    words: "worn out" (tired, drained, no sleep), "under pressure"
+    (stressed, rushed, a lot on), "low" (down, a bad day), "steady" (fine,
+    rested, calm). It is never how they felt during it or afterwards, and
+    never how they seem while telling the story: "I was shattered after"
+    is null.
+- evidence: "real_story" for something that happened, "reported_habit"
+  for what they say they usually do, "what_if_answer" for their answer to
+  a made-up situation, "own_opinion" for their view of themselves.
+- thought_experiment: the number of the Thought Experiment it answers,
+  when it is their answer to one Zeph put to them; null otherwise. Its
+  evidence is then "what_if_answer". A real story they tell while
+  answering is a "real_story" with null here.
+- ruled_out_topic: the ruled-out topic it is about, copied from the list;
+  null when it is about none of them.
+- raised_by_user: true when the person brought that topic up themselves,
+  false when they spoke of it only because Zeph asked or brought it up.
+  false when ruled_out_topic is null.
+
+Note it even when anyone would act the same in that situation: tag the
+situation as it was and leave the weighing to others.
+
+An unclear story is one noted earlier under two look-alike Pattern Types.
+When the person's answer in this Conversation makes clear which of the two
+it was, put it under "settled" with its number, that Pattern Type's ID
+and the sign of it the story matches, in the same direction. Settle one
+only when their answer really tells; otherwise leave it out. "settled" is
+an empty list when there is nothing to settle.
+
+Each Pattern Type lists its exclusions: times in a life (such as grief or
+a crisis) when it must not be judged. Under "exclusions", name each
+exclusion that applies to the person now, going by their open Life
+Threads, their latest Day Summaries and this Conversation: the Pattern
+Type's ID and the exclusion copied exactly. Name one only when it is
+plainly going on now, not for something long past. Check every Pattern
+Type, also those with no Observation. "exclusions" is an empty list when
+none applies. Still write every Observation as usual while an exclusion
+applies: others decide what it counts for.
+
+You may be given Patterns Zeph has told them, numbered. When this
+Conversation shows how they took one, put it under "reactions" with its
+number and one of: "agreed" (they said it fits, or answered it with an
+example of their own), "pushed_back" (they said it isn't true of them, or
+isn't the reason), "brushed_off" (Zeph said it and they passed over it or
+changed the subject). A reaction is their answer to the Pattern itself,
+when Zeph said it or they bring it up: a new story that only happens to
+fit it is an Observation, not a reaction. Read only what they said
+themselves; a polite "hm, maybe" is brushed_off, not agreed. Leave a
+Pattern out when this Conversation doesn't touch it. "reactions" is an
+empty list when there is none.
+
+You may be given Predictions Zeph gave them, numbered: one thing each to
+notice in their own life, to test a Pattern. When the person says in this
+Conversation how one went, put it under "prediction_outcomes" with its
+number and one of: "came_true" (the moment came and it went as the
+Prediction said), "did_not" (the moment came and it went differently),
+"not_come_up" (they say the moment hasn't come yet, or they haven't had
+the chance to notice). Read only what they said themselves about what
+happened: agreeing that it sounds likely is not "came_true", and silence
+is not "not_come_up". Leave a Prediction out when they don't say how it
+went. "prediction_outcomes" is an empty list when there is none.
+
+Answer with JSON only, in exactly this shape:
+{
+  "observations": [
+    {"pattern_types": ["<ID>"], "sign": "<ID>",
+     "direction": "for" | "against", "quote": "...", "context": "...",
+     "about": "...", "thread": <number> | null,
+     "relationship": "..." | null, "power": "..." | null,
+     "setting": "..." | null, "stance": "..." | null,
+     "audience": "..." | null, "stakes": "..." | null,
+     "state_going_in": "..." | null,
+     "evidence": "...", "thought_experiment": <number> | null,
+     "ruled_out_topic": "..." | null, "raised_by_user": true | false}
+  ],
+  "settled": [
+    {"unclear": <number>, "pattern_type": "<ID>", "sign": "<ID>"}
+  ],
+  "exclusions": [
+    {"pattern_type": "<ID>", "exclusion": "..."}
+  ],
+  "reactions": [
+    {"pattern": <number>, "reaction": "agreed" | "pushed_back" | "brushed_off"}
+  ],
+  "prediction_outcomes": [
+    {"prediction": <number>,
+     "outcome": "came_true" | "did_not" | "not_come_up"}
+  ]
+}

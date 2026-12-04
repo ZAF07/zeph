@@ -1,0 +1,203 @@
+# The source tier map. It is the authority: agents look tiers up here, they
+# never judge them. See SKILL.md for what each tier can carry.
+#
+# 1 Primary and systematic: peer-reviewed journals, meta-analyses, Cochrane,
+#   scholarly editions and translations of primary philosophical and
+#   contemplative texts.
+# 2 Authoritative secondary: university presses, academic handbooks,
+#   peer-reviewed encyclopedias of philosophy, clinical guidelines.
+# 3 Quality science writing and public health: NHS, APA's public pages,
+#   Greater Good, Scientific American.
+# 4 Specialist or interested party: therapy training bodies, a researcher's
+#   own site, trade books by the researcher.
+# 5 General reference: Wikipedia, Britannica, Simply Psychology. Finding
+#   sources only.
+# 6 Leads only: blogs, Psychology Today blogs, Medium, YouTube, Reddit.
+#
+# An UNKNOWN source must be classified in writing in the ledger's Notes, and
+# added here.
+
+domains:
+  "1":
+    - pubmed.ncbi.nlm.nih.gov
+    - pmc.ncbi.nlm.nih.gov
+    - ncbi.nlm.nih.gov
+    - psycnet.apa.org
+    - cochranelibrary.com
+    - sciencedirect.com
+    - link.springer.com
+    - onlinelibrary.wiley.com
+    - tandfonline.com
+    - journals.sagepub.com
+    - academic.oup.com
+    - cambridge.org
+    - nature.com
+    - frontiersin.org
+    - journals.plos.org
+    - bmj.com
+    - thelancet.com
+    - jamanetwork.com
+    - annualreviews.org
+    - mdpi.com
+    - jstor.org
+    - perseus.tufts.edu
+    - loebclassics.com
+    - suttacentral.net
+    - accesstoinsight.org
+  "2":
+    - plato.stanford.edu
+    - iep.utm.edu
+    - nice.org.uk
+    - who.int
+    - guilford.com
+    - press.princeton.edu
+    - press.uchicago.edu
+    - hup.harvard.edu
+    - global.oup.com
+    - yalebooks.yale.edu
+    - mitpress.mit.edu
+    - routledge.com
+    - apa.org
+    - bmcr.brynmawr.edu # Bryn Mawr Classical Review, scholarly review journal
+  "3":
+    - nhs.uk
+    - nimh.nih.gov
+    - greatergood.berkeley.edu
+    - ggia.berkeley.edu # Greater Good in Action, the same centre's practice site
+    - scientificamerican.com
+    - bbc.co.uk
+    - theguardian.com
+    - nytimes.com
+    - health.harvard.edu
+    - theconversation.com
+    - nps.gov # US National Park Service history pages (e.g. a Lincoln speech excerpt); context only
+    - sciencedaily.com # reposts university press releases; context only
+    - news.ku.edu # University of Kansas news office press releases; context only
+    - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
+  "4":
+    - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
+    - selfdeterminationtheory.org # Center for Self-Determination Theory: the theory's founders' own site (scales, author copies); tier a hosted journal paper by its journal
+    - self-compassion.org
+    - contextualscience.org
+    - beckinstitute.org
+    - mindful.org
+    - umassmed.edu
+    - penguinrandomhouse.com
+    - harpercollins.com
+    - simonandschuster.com
+    - dailystoic.com
+    - cognitivetherapynyc.com # Robert Leahy's own practice site
+    - donaldrobertson.name # Donald Robertson's own site (Stoicism/CBT author)
+    - lsa.umich.edu # University of Michigan press releases about its own researchers' studies
+    - psychologytools.com # commercial CBT worksheet and therapist-resource vendor
+    - drdansiegel.com # Dan Siegel's own site (trade books, coined "name it to tame it")
+    - mq.edu.au # Macquarie Centre for Emotional Health: questionnaire forms hosted by the measure's own developers
+    - viacharacter.org # VIA Institute on Character: sells the VIA strengths survey; hosts its staff's papers
+    - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
+    - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
+    - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
+    - minerva.mic.ul.ie # Minerva: An Internet Journal of Philosophy (ISSN 1393-614X); closed open-access journal, review policy not stated on its site
+  "5":
+    - wikipedia.org
+    - britannica.com
+    - simplypsychology.org
+    - verywellmind.com
+    - healthline.com
+    - webmd.com # consumer health reference; finding sources only
+  "6":
+    - psychologytoday.com
+    - medium.com
+    - substack.com
+    - youtube.com
+    - reddit.com
+    - quora.com
+    - psytests.org # unattributed online test aggregator
+    - handinhandparenting.org # parenting-coaching organisation blog
+    - ted.com # popular talks, not peer-reviewed
+    - positivepsychology.com # commercial blog selling therapist courses and worksheets; leads and myths only
+    - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
+  CONTAINER:
+    - doi.org
+    - archive.org
+    - researchgate.net
+    - semanticscholar.org
+    - scholar.google.com
+    - books.google.com
+    - academia.edu
+    - europepmc.org
+    - openlibrary.org # library catalogue records; tier the book they list
+    - gutenberg.org
+    - ebi.ac.uk
+    - zenodo.org
+    - springermedizin.de
+    - labs.psychology.illinois.edu
+    - adultattachment.faculty.ucdavis.edu
+    - experts.illinois.edu
+    - experts.umn.edu
+    - cris.huji.ac.il
+    - cmu.edu # university research pages (e.g. measure listings); tier the item they hold
+    - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
+    - wikisource.org # transcriptions of public-domain editions; tier the edition
+    - standardebooks.org # public-domain translations; tier the edition
+    - research-portal.uu.nl # Utrecht University repository: tier the deposited item
+    - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
+    - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
+    - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
+    - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
+    - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
+    - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
+    - pure.johnshopkins.edu # Johns Hopkins research portal: tier the item it lists (a journal article = its journal's tier)
+    - ppw.kuleuven.be # KU Leuven psychology faculty: hosts author PDFs of published papers; tier the item
+    - marxists.org # Marxists Internet Archive: hosts transcriptions of published translations (e.g. Beauvoir tr. Frechtman, Sartre tr. Mairet); tier the edition
+    - cuke.com # Suzuki Roshi archive run by his biographer: hosts Zen Mind, Beginner's Mind text and talk transcripts; tier the item (the trade book = T4)
+    - otani.repo.nii.ac.jp # Otani University repository: hosts The Eastern Buddhist journal PDFs; tier the item (a journal translation = T1)
+    - warwick.ac.uk # University of Warwick pages: tier the item (e.g. a teaching compilation of quotations = tier of the quoted work)
+    - opus.lib.uts.edu.au # University of Technology Sydney repository: hosts author copies; tier the deposited item (a journal article = its journal's tier)
+
+# Publisher DOI prefixes. A doi.org link is tiered by these.
+doi_prefixes:
+  "1":
+    - "10.1037" # American Psychological Association
+    - "10.1016" # Elsevier
+    - "10.1007" # Springer
+    - "10.1111" # Wiley
+    - "10.1002" # Wiley (includes Cochrane reviews)
+    - "10.1080" # Taylor & Francis
+    - "10.1177" # SAGE
+    - "10.1093" # Oxford University Press journals
+    - "10.1017" # Cambridge University Press journals
+    - "10.1038" # Nature
+    - "10.3389" # Frontiers
+    - "10.1371" # PLOS
+    - "10.1146" # Annual Reviews
+    - "10.1136" # BMJ
+    - "10.1001" # JAMA
+    - "10.3390" # MDPI
+    - "10.1521" # Guilford journals
+    - "10.1891" # Springer Publishing
+    - "10.1176" # American Psychiatric Association journals
+    - "10.2307" # JSTOR
+    - "10.1086" # University of Chicago Press journals
+    - "10.1353" # Project MUSE
+    - "10.1515" # De Gruyter
+    - "10.1192" # Royal College of Psychiatrists
+    - "10.1159" # Karger
+    - "10.5334" # Ubiquity Press
+    - "10.2224" # Social Behavior and Personality
+    - "10.1023" # Kluwer journals, now Springer
+    - "10.1207" # Lawrence Erlbaum journals, now SAGE and Taylor & Francis
+    - "10.2466" # Psychological Reports, now SAGE
+    - "10.47626" # Trends in Psychiatry and Psychotherapy
+    - "10.1097" # Wolters Kluwer / Lippincott journals (e.g. Psychosomatic Medicine)
+    - "10.1073" # PNAS (Proceedings of the National Academy of Sciences)
+    - "10.1186" # BioMed Central (BMC journals)
+    - "10.1523" # Society for Neuroscience (Journal of Neuroscience)
+    - "10.1126" # AAAS (Science)
+    - "10.1586" # Expert Reviews journals (Taylor & Francis)
+    - "10.4259" # Journal of Indian and Buddhist Studies (Japanese Association of Indian and Buddhist Studies, J-STAGE)
+    - "10.5465" # Academy of Management journals (e.g. Academy of Management Review)
+    - "10.7717" # PeerJ (peer-reviewed open-access journal)
+  "2":
+    - "10.4324" # Routledge books
+    # 10.1525 (University of California Press) is deliberately NOT listed: it covers UC Press books (T2)
+    # and the journal Collabra (T1). Its doi.org links resolve as CONTAINER; write the item's own tier.

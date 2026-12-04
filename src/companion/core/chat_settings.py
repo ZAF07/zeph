@@ -29,7 +29,6 @@ from companion.core.platform_settings import (
     CHECK_IN_MODEL,
     CONFIRMATION_WORD_PLACEHOLDER,
     DATA_DELETION_STARTED_NOTE,
-    MEMORY_OFF_CHAT_LINE,
     REPLY_DELETE_DATA_INSTRUCTIONS,
     REPLY_SETTINGS_INSTRUCTIONS,
     thinking_for_model,
@@ -45,7 +44,6 @@ logger = logging.getLogger(__name__)
 
 LIST_MEMORIES_TOOL = "list_memories"
 DELETE_DATA_TOOL = "start_deleting_my_data"
-CONTESTED_GATHERING_TOOL = "turn_noting_on_disagreed_patterns_on_or_off"
 CLAIM_CHECK_PROMPT = (
     "You check whether a reply tells someone that one of their settings was "
     "changed. You are given the settings the reply's tools can change and the "
@@ -264,25 +262,20 @@ class ReplySettingsTools:
         user_memory: UserMemoryService,
         data_deletion: ChatDataDeletion,
         settings: PlatformSettings,
-        offer: ReplyOffer,
     ) -> None:
         """Set up the tools for one reply.
 
         Args:
             user_id: The User being replied to.
             repositories: Where Users are stored.
-            users: Changes User Memory, Photo Viewing, directness and the
-                time zone.
+            users: Changes Photo Viewing, directness and the time zone.
             check_ins: Changes Check-in settings.
             user_memory: Lists and forgets Memory Items and Life Threads.
             data_deletion: Asks to delete the User's data.
             settings: The platform settings, read once for the reply.
-            offer: The reply's offer, given the fixed line that closes the
-                reply once User Memory is turned off.
         """
         self._user_id = user_id
         self._settings = settings
-        self._offer = offer
         self._repositories = repositories
         self._users = users
         self._check_ins = check_ins
@@ -325,16 +318,6 @@ class ReplySettingsTools:
                 run=self._change_quiet_hours,
             ),
             ChatTool(
-                name="turn_user_memory_on_or_off",
-                description=(
-                    "Turn your memory of the person on or off. Off deletes "
-                    "nothing: you still use what you remember but stop "
-                    "learning anything new."
-                ),
-                parameters=ON_OR_OFF_PARAMETERS,
-                run=self._turn_user_memory_on_or_off,
-            ),
-            ChatTool(
                 name="turn_photo_viewing_on_or_off",
                 description=(
                     "Turn on or off whether you look at the person's photos. "
@@ -357,19 +340,6 @@ class ReplySettingsTools:
                 ),
                 parameters=DIRECTNESS_PARAMETERS,
                 run=self._change_directness,
-            ),
-            ChatTool(
-                name=CONTESTED_GATHERING_TOOL,
-                description=(
-                    "Turn on or off whether you keep quietly noting what the "
-                    "person says that fits something you noticed about them "
-                    "and they disagreed with. Off when they ask you to stop "
-                    "looking for it or to let it go for good; on when they "
-                    "say you may keep an eye out. Either way you never bring "
-                    "it up again unless they do."
-                ),
-                parameters=ON_OR_OFF_PARAMETERS,
-                run=self._turn_contested_gathering_on_or_off,
             ),
             ChatTool(
                 name=LIST_MEMORIES_TOOL,
@@ -515,44 +485,6 @@ class ReplySettingsTools:
             f"{settings.quiet_hours_end:%H:%M}, their time. {TELL_THEM}"
         )
 
-    def _turn_user_memory_on_or_off(self, arguments: dict[str, Any]) -> str:
-        """Turn User Memory on or off.
-
-        Turning it off closes the reply with the Admin-set line saying
-        nothing is deleted, so the User is always told; turning it back on
-        in the same reply drops that line.
-
-        Args:
-            arguments: The model's arguments, with "on".
-
-        Returns:
-            What the model is told back.
-        """
-        turn_on = arguments.get("on")
-        if not isinstance(turn_on, bool):
-            return f"Say true for on or false for off. {NOTHING_CHANGED}"
-        try:
-            self._users.update_preferences(
-                self._user(),
-                PreferenceChanges(user_memory_enabled=turn_on),
-                changed_by=ChangedBy.CHAT,
-            )
-        except FeatureNotAvailableError:
-            return (
-                "User Memory isn't available on their account, so it can't be "
-                f"turned on or off. {NOTHING_CHANGED} Tell them so plainly."
-            )
-        if turn_on:
-            self._offer.closing_text = ""
-            return f"Your memory of them is on. {TELL_THEM}"
-        self._offer.closing_text = self._settings.get(MEMORY_OFF_CHAT_LINE)
-        return (
-            "Your memory of them is off: you won't learn anything new, but you "
-            "still use what you already know. Nothing was deleted. A fixed line "
-            "saying so is sent after your reply, so don't repeat it. "
-            f"{TELL_THEM}"
-        )
-
     def _turn_photo_viewing_on_or_off(self, arguments: dict[str, Any]) -> str:
         """Turn Photo Viewing on or off.
 
@@ -607,35 +539,6 @@ class ReplySettingsTools:
             f"You are now {DIRECTNESS_WORDS[directness]}. Whatever the setting, "
             f"you give your view when they ask, and take care when they are "
             f"struggling. {TELL_THEM}"
-        )
-
-    def _turn_contested_gathering_on_or_off(self, arguments: dict[str, Any]) -> str:
-        """Turn on or off noting evidence for a Pattern the User disagreed with.
-
-        Args:
-            arguments: The model's arguments, with "on".
-
-        Returns:
-            What the model is told back.
-        """
-        turn_on = arguments.get("on")
-        if not isinstance(turn_on, bool):
-            return f"Say true for on or false for off. {NOTHING_CHANGED}"
-        self._users.update_preferences(
-            self._user(),
-            PreferenceChanges(contested_gathering_enabled=turn_on),
-            changed_by=ChangedBy.CHAT,
-        )
-        if turn_on:
-            return (
-                "You may keep quietly noting what fits something they "
-                "disagreed with. You still never bring it up unless they do. "
-                f"{TELL_THEM}"
-            )
-        return (
-            "You no longer note anything new for something they disagreed "
-            "with, and you never bring it up unless they do. What you noted "
-            f"before is kept; they can delete it on the Dashboard. {TELL_THEM}"
         )
 
     def _list_memories(self, arguments: dict[str, Any]) -> str:
@@ -767,9 +670,7 @@ class SettingsTools:
         """Pick the settings tools for a reply to a User.
 
         Deleting the account, changing country and disconnecting Telegram
-        have no tool: they are only on the Dashboard. The tool for noting
-        evidence on a Pattern they disagreed with is offered only while
-        Pattern sharing works for them.
+        have no tool: they are only on the Dashboard.
 
         Args:
             snapshot: The User being replied to.
@@ -790,15 +691,9 @@ class SettingsTools:
             self._user_memory,
             self._data_deletion,
             snapshot.settings,
-            offer,
         )
         if snapshot.works(Feature.SETTINGS_IN_CHAT):
-            tools = [
-                tool
-                for tool in reply_tools.tools
-                if tool.name != CONTESTED_GATHERING_TOOL
-                or snapshot.works(Feature.PATTERN_SHARING)
-            ]
+            tools = list(reply_tools.tools)
             instructions = REPLY_SETTINGS_INSTRUCTIONS
         else:
             tools = [

@@ -13,7 +13,6 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
-    auth_headers,
     connect_telegram,
     send_to_webhook,
     telegram_text_update,
@@ -116,31 +115,6 @@ def test_only_the_newest_conversation_summaries_reach_the_reply(
     assert "Summary number 1." not in reply_call.instructions
     for number in (2, 3, 4):
         assert f"Summary number {number}." in reply_call.instructions
-
-
-def test_with_user_memory_off_replies_still_use_existing_memory(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    remember_some_things(client, chat_model, clock, scheduler, seeded_settings)
-    headers = auth_headers(auth_verifier, "user_maya")
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-    chat_model.script_reply_plan(reply_plan_answer(memory_categories=["Relationships"]))
-    chat_model.script("aw, Jo")
-
-    send_to_webhook(client, telegram_text_update("my sister called"))
-
-    assert len(chat_model.reply_plan_calls) == 1
-    [reply_call] = chat_model.calls
-    assert "Sister Jo" in reply_call.instructions
-    assert "Likes Stoicism" in reply_call.instructions
-    assert "Talked about work and family." in reply_call.instructions
 
 
 def test_reply_still_gets_always_include_memories_when_the_reply_plan_fails(

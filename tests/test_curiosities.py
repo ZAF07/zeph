@@ -129,12 +129,19 @@ def bring_up_curiosity(chat_model: ScriptedChatModel, *numbers: int) -> None:
 
 
 def stored_curiosities(engine: Engine) -> list[dict[str, Any]]:
-    """Read every saved Curiosity, oldest first."""
+    """Read every saved Curiosity but the Fill a gap ones code writes, oldest first.
+
+    Code writes a Fill a gap Curiosity at most Conversation ends, so tests
+    about other Curiosities leave it out; `test_fill_a_gap.py` reads it.
+    """
     with engine.connect() as connection:
         return [
             dict(row)
             for row in connection.execute(
-                text("SELECT * FROM curiosities ORDER BY position")
+                text(
+                    "SELECT * FROM curiosities WHERE aim <> 'fill_a_gap' "
+                    "ORDER BY position"
+                )
             ).mappings()
         ]
 
@@ -557,35 +564,6 @@ def test_with_curiosities_off_for_one_user_none_are_offered_to_them(
     assert PRESENTATION not in off
     assert len(chat_model.curiosity_keeping_calls) == 1
     assert PRESENTATION in back_on
-
-
-def test_with_user_memory_off_none_are_made_but_waiting_ones_are_still_raised(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-    engine: Engine,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
-    presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    bring_up_curiosity(chat_model, 1)
-    instructions = reply_instructions(client, chat_model, "hey you")
-    end_current_conversation(
-        chat_model, clock, scheduler, seeded_settings, [new_curiosity(ask="New?")]
-    )
-    rows = stored_curiosities(engine)
-
-    assert PRESENTATION in instructions
-    assert len(chat_model.curiosity_keeping_calls) == 1
-    assert [(row["question"], row["state"]) for row in rows] == [
-        (PRESENTATION, "raised")
-    ]
 
 
 def test_a_failing_curiosity_keeper_still_saves_the_summary_and_is_not_retried(

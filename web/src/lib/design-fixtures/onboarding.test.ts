@@ -21,7 +21,6 @@ describe("onboardingFixtures", () => {
       ],
       country: "SG",
       time_zone: "Asia/Singapore",
-      user_memory_enabled: true,
     });
     expect(await fixtures.getCheckIns?.()).toMatchObject({
       enabled: true,

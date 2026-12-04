@@ -30,12 +30,7 @@ from tests.test_understanding_migrations import downgrade_to
 
 USER = User(id=uuid4(), auth_id="user_weighed", email=None, created_at=NOW)
 TODAY = NOW.date()
-EVERY_PATTERN_FEATURE = (
-    Feature.CURIOSITIES,
-    Feature.PATTERN_NOTICING,
-    Feature.PATTERN_EXPLORING,
-    Feature.PATTERN_SHARING,
-)
+CURIOSITIES_ON = (Feature.CURIOSITIES,)
 
 
 def waiting(
@@ -94,87 +89,83 @@ def offered(*curiosities: Curiosity, per_reply: int = 1) -> DueCuriosities:
     )
 
 
-def test_due_curiosities_go_last_day_today_tomorrow_then_agenda_guesses_the_rest() -> (
-    None
-):
+def test_due_curiosities_go_last_day_today_tomorrow_guesses_then_the_rest() -> None:
     plain_old = waiting("Plain, old?", 9)
     plain_new = waiting("Plain, new?", 1)
     last_day_in_a_week = waiting("Last day in a week?", 8, last_day_in=7)
     guess = waiting("A guess?", 2, CuriosityAim.GUESS, guess="they like it")
-    agenda_new = waiting("Agenda, new?", 1, CuriosityAim.EXPLORATION)
-    agenda_old = waiting("Agenda, old?", 5, CuriosityAim.OPENING)
+    gap_new = waiting("Gap, new?", 1, CuriosityAim.FILL_A_GAP)
+    gap_old = waiting("Gap, old?", 5, CuriosityAim.FILL_A_GAP)
     last_day_tomorrow = waiting("Last day tomorrow?", 3, last_day_in=1)
     last_day_today = waiting("Last day today?", 1, last_day_in=0)
 
     due = due_curiosities(
         [
             plain_new,
-            agenda_new,
+            gap_new,
             last_day_today,
             guess,
             plain_old,
             last_day_in_a_week,
-            agenda_old,
+            gap_old,
             last_day_tomorrow,
         ],
-        snapshot_for(USER, *EVERY_PATTERN_FEATURE),
+        snapshot_for(USER, *CURIOSITIES_ON),
     )
 
     assert [curiosity.question for curiosity in due] == [
         "Last day today?",
         "Last day tomorrow?",
-        "Agenda, new?",
-        "Agenda, old?",
         "A guess?",
         "Plain, old?",
         "Last day in a week?",
         "Plain, new?",
+        "Gap, old?",
+        "Gap, new?",
     ]
 
 
-def test_predictions_and_starters_go_with_agenda_aims_until_their_last_day() -> None:
-    prediction_later = waiting("Prediction?", 1, CuriosityAim.PREDICTION, 5)
-    prediction_soon = waiting("Prediction, last day?", 1, CuriosityAim.PREDICTION, 0)
-    starter = waiting("Starter?", 2, CuriosityAim.STARTER)
-    agenda = waiting("Agenda?", 3, CuriosityAim.EXPLORATION)
-    guess = waiting("A guess?", 9, CuriosityAim.GUESS, guess="they like it")
-    snapshot = replace(
-        snapshot_for(USER, *EVERY_PATTERN_FEATURE),
-        user=replace(USER, created_at=NOW),
-    )
+def test_a_fill_a_gap_curiosity_is_never_due_for_a_check_in() -> None:
+    plain = waiting("Plain?", 2)
+    gap = waiting("Gap?", 3, CuriosityAim.FILL_A_GAP)
+    snapshot = snapshot_for(USER, *CURIOSITIES_ON)
 
-    due = due_curiosities(
-        [guess, prediction_later, starter, agenda, prediction_soon], snapshot
-    )
+    for_a_reply = due_curiosities([plain, gap], snapshot)
+    for_a_check_in = due_curiosities([plain, gap], snapshot, for_check_in=True)
 
-    assert [curiosity.question for curiosity in due] == [
-        "Prediction, last day?",
-        "Agenda?",
-        "Starter?",
-        "Prediction?",
-        "A guess?",
-    ]
+    assert [curiosity.question for curiosity in for_a_reply] == ["Plain?", "Gap?"]
+    assert [curiosity.question for curiosity in for_a_check_in] == ["Plain?"]
 
 
-def test_each_due_curiosity_line_says_its_last_day_tries_and_whether_agenda() -> None:
+def test_each_due_curiosity_line_says_its_last_day_and_tries() -> None:
     lines = describe_due_curiosities(
         offered(
             waiting("Today?", 1, last_day_in=0),
             waiting("Tomorrow?", 1, last_day_in=1),
-            replace(
-                waiting("In 4 days?", 1, CuriosityAim.EXPLORATION, 4), times_raised=2
-            ),
+            replace(waiting("In 4 days?", 1, last_day_in=4), times_raised=2),
             replace(waiting("No last day?", 1), times_raised=1),
         ),
         "UTC",
         TODAY,
     ).split("\n")
 
-    assert "Last day to ask: today. Tried 0 times. Agenda aim: no." in lines[0]
+    assert "Last day to ask: today. Tried 0 times." in lines[0]
     assert "Last day to ask: tomorrow. Tried 0 times." in lines[1]
-    assert "Last day to ask: in 4 days. Tried 2 times. Agenda aim: yes." in lines[2]
+    assert "Last day to ask: in 4 days. Tried 2 times." in lines[2]
     assert "Last day to ask" not in lines[3]
-    assert "Tried 1 time. Agenda aim: no." in lines[3]
+    assert "Tried 1 time." in lines[3]
+    assert "Agenda" not in "\n".join(lines)
+
+
+def test_a_fill_a_gap_line_tells_the_reply_plan_to_wait_for_their_opening() -> None:
+    [line] = describe_due_curiosities(
+        offered(waiting("Gap?", 1, CuriosityAim.FILL_A_GAP)), "UTC", TODAY
+    ).split("\n")
+
+    assert (
+        "Aim: a part of their life Zeph knows little about. Ask it only when "
+        "their own latest message opens this topic; never jump to it." in line
+    )
 
 
 def test_the_per_reply_limit_keeps_the_pick_earliest_in_the_list() -> None:

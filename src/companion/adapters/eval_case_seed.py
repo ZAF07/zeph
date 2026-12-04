@@ -2,8 +2,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-import yaml
-
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.case_shapes import CASE_SHAPES, image_names
 from companion.core.evals.cases import InvalidEvalCaseError, require_unique_keys
 from companion.core.evals.models import EvalCase, EvalImage, EvalName
@@ -17,8 +16,8 @@ CASE_FILES = {
     EvalName.UNDERSTANDING: "understanding.yaml",
     EvalName.MOVE_OUTCOME: "move_outcome.yaml",
     EvalName.DAY_SUMMARY: "day_summary.yaml",
-    EvalName.TAGGING: "tagging.yaml",
-    EvalName.WHOLE_PIPELINE: "whole_pipeline.yaml",
+    EvalName.OBSERVATION: "observation.yaml",
+    EvalName.FORMULATION: "formulation.yaml",
 }
 
 
@@ -225,33 +224,6 @@ def move_outcome_cases(content: dict[str, Any]) -> list[EvalCase]:
     return cases
 
 
-def timed_cases(name: EvalName, content: dict[str, Any]) -> list[EvalCase]:
-    """Read a Tagging or Whole-pipeline file into cases, each with its time.
-
-    Args:
-        name: The Eval.
-        content: `now` and `cases`.
-
-    Returns:
-        One case per entry, its `now` (its own, or the file's) written as
-        ISO text.
-    """
-    cases = []
-    for entry in content["cases"]:
-        now = entry.get("now", content["now"])
-        cases.append(
-            EvalCase(
-                key=entry["id"],
-                eval=name,
-                content={
-                    **without_id(entry),
-                    "now": now.isoformat() if isinstance(now, datetime) else now,
-                },
-            )
-        )
-    return cases
-
-
 def read_eval_case_file(
     name: EvalName, cases_file: Path, images_dir: Path
 ) -> list[EvalCase]:
@@ -269,15 +241,13 @@ def read_eval_case_file(
         InvalidEvalCaseError: If two cases share a key, or a case names a
             rule its file doesn't define or an image that isn't there.
     """
-    content = yaml.safe_load(cases_file.read_text())
+    content = read_seed_yaml(cases_file)
     if name == EvalName.PERSONA:
         cases = persona_cases(content)
     elif name == EvalName.UNDERSTANDING:
         cases = understanding_cases(content)
     elif name == EvalName.MOVE_OUTCOME:
         cases = move_outcome_cases(content)
-    elif name in (EvalName.TAGGING, EvalName.WHOLE_PIPELINE):
-        cases = timed_cases(name, content)
     elif name == EvalName.SETTINGS:
         cases = [
             EvalCase(

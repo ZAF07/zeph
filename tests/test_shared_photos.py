@@ -173,33 +173,6 @@ def test_photos_the_model_names_wrongly_are_skipped(
     assert [photo["note"] for photo in shared_photos(client, headers)] == [CAT_NOTE]
 
 
-def test_with_user_memory_off_no_photos_are_kept(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    photo_viewer: FakePhotoViewer,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    share_photos_and_end_conversation(
-        client,
-        chat_model,
-        photo_viewer,
-        clock,
-        scheduler,
-        seeded_settings,
-        keep_the_cat(),
-    )
-
-    assert shared_photos(client, headers) == []
-
-
 def test_shared_photos_stay_after_message_retention_deletes_their_messages(
     client: TestClient,
     engine: Engine,

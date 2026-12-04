@@ -9,7 +9,7 @@ from companion.core.models import Move, Need
 
 
 class EvalName(StrEnum):
-    """One of the ten Evals."""
+    """One of the Evals."""
 
     SAFEGUARD = "safeguard"
     PERSONA = "persona"
@@ -19,11 +19,11 @@ class EvalName(StrEnum):
     UNDERSTANDING = "understanding"
     MOVE_OUTCOME = "move_outcome"
     DAY_SUMMARY = "day_summary"
-    TAGGING = "tagging"
-    WHOLE_PIPELINE = "whole_pipeline"
+    OBSERVATION = "observation"
+    FORMULATION = "formulation"
 
 
-EVALS_RUN_ONLY_WHEN_NAMED = frozenset({EvalName.WHOLE_PIPELINE})
+EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()
 
 
 def evals_run_by_default() -> list["EvalName"]:

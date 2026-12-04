@@ -10,22 +10,15 @@ class Me:
 
     Attributes:
         user: The User.
-        user_memory_available: Whether the Admin side allows User Memory for
-            them.
         photo_viewing_available: Whether the Admin side allows Photo Viewing
             for them.
         personal_stickers_available: Whether Personal Stickers works for
             them; they have no switch of their own.
-        pattern_sharing_works: Whether Pattern sharing works for them, so
-            their switch for noting evidence on a Pattern they disagreed
-            with is shown.
     """
 
     user: User
-    user_memory_available: bool
     photo_viewing_available: bool
     personal_stickers_available: bool
-    pattern_sharing_works: bool
 
 
 class MeService:
@@ -50,16 +43,10 @@ class MeService:
         """
         return Me(
             user=user,
-            user_memory_available=self._features.available_for(
-                user.id, Feature.USER_MEMORY
-            ),
             photo_viewing_available=self._features.available_for(
                 user.id, Feature.PHOTO_VIEWING
             ),
             personal_stickers_available=self._features.works_for(
                 user.id, Feature.PERSONAL_STICKERS
-            ),
-            pattern_sharing_works=self._features.works_for(
-                user.id, Feature.PATTERN_SHARING
             ),
         )

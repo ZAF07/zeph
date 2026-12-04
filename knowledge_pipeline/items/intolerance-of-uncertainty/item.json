@@ -1,0 +1,680 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "intolerance-of-uncertainty",
+    "name": "Intolerance of uncertainty",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "A lasting tendency (a trait, not a passing mood) to find uncertainty hard to bear: not knowing what will happen feels upsetting in itself. It is about the not-knowing, which sets it apart from worry (the chain of \"what if\" thoughts) and from expecting the worst, though researchers still disagree on how much fear of a bad outcome is part of it.",
+    "explanation": "From the inside it can feel like \"I just need to know\": waiting for a test result, a reply or a decision is almost worse than bad news, and small surprises or last-minute changes feel like they spoil everything. Some people respond by trying to pin everything down (planning, researching, asking again); others freeze, put things off or avoid finding out. It makes sense as an attempt to feel safe and in control, and the relief of an answer is real. Zeph could explore which part of a situation is still unknown, what the person does to get rid of that feeling, how long the relief lasts, and what it would be like to leave a question open for a while.",
+    "mechanism": "In one leading CBT (cognitive behavioural therapy, a common talking therapy) model of constant worry, finding uncertainty hard to bear is the key driver of worry, alongside believing worry is useful, a negative stance towards problems and pushing away upsetting thoughts. Researchers have also suggested, at an early stage, that people use behaviours to shrink the uncertainty or the discomfort: over-preparing, asking again, searching online and checking, or the opposite, putting things off and avoiding information, or making a rash choice just to end the not-knowing. These can bring short relief, but researchers suggest they may keep or even strengthen the intolerance over time. Whether the intolerance actually causes worry and anxiety, rather than just going with them, is less clear.",
+    "components": [
+      {
+        "name": "Wanting to know (prospective)",
+        "description": "Wanting to know what is coming, needing to plan ahead and hating surprises, e.g. \"I can't stand being taken by surprise\"."
+      },
+      {
+        "name": "Stopped by doubt (inhibitory)",
+        "description": "Being frozen or held back from acting when unsure, e.g. \"When it is time to act, uncertainty paralyzes me\". On questionnaires both parts mostly reflect one general tendency, so they are not two types of person."
+      }
+    ],
+    "indicators": [
+      "says \"I just need to know\" and keeps chasing an answer that isn't available yet, such as a test result, a reply or a decision",
+      "gets very thrown by a small last-minute change of plan and says the whole day is spoiled",
+      "tries to organise everything in advance and says they can't stand being caught off guard",
+      "keeps putting off a decision (a job, a move, a relationship) because they can't be sure it is the right one, and says the doubt stops them acting",
+      "spends hours searching online, over-preparing, re-checking or asking the same question again just to feel sure",
+      "avoids finding out, such as leaving a letter or a test result unopened, or makes a rushed choice just to end the waiting"
+    ],
+    "applicability": [
+      "When a person is distressed mainly by not knowing (waiting for news, an unclear plan, a decision with no sure answer) rather than by a known bad outcome.",
+      "When they describe a habit of planning, checking, researching or asking for reassurance to feel sure, or of freezing, putting off or avoiding finding out.",
+      "When the same struggle with not knowing shows up across different parts of life (work, health, money, relationships), not just in one hard situation."
+    ],
+    "limitations": [
+      "Being upset in a truly uncertain situation (a health scare, a job at risk, a pandemic) is a normal and understandable reaction, not a sign of this trait. Zeph should look for a pattern across many situations, not one stressful one.",
+      "Disliking uncertainty does not mean something is wrong with the person: it is a sliding scale everyone sits somewhere on, not a type of person or a diagnosis.",
+      "Not the same as worry or expecting the worst. Researchers suggest the threat itself and the uncertainty about it are separate parts of anxiety, but definitions disagree: older ones say it is about possible bad events, newer ones say the not-knowing is upsetting whether the outcome is bad or not. Zeph should not claim it has nothing to do with fearing bad outcomes.",
+      "Close to, but proposed to differ from, intolerance of ambiguity (roughly, discomfort with unclear information now), need for closure (roughly, wanting any firm answer) and simple indecisiveness; these differences are mostly argued, not yet tested.",
+      "A common belief is \"if I just get enough information or reassurance, the anxiety will go away\". Researchers suggest checking and reassurance bring short relief but may keep the intolerance going, and therapy works by building tolerance of not knowing. This is a theory, so Zeph should not tell someone reassurance makes things worse.",
+      "It was first studied in people who worry a lot, but it is linked to many kinds of struggle (social anxiety, panic, OCD (obsessive-compulsive disorder: unwanted repeating thoughts and urges to check or repeat things), low mood, eating problems). The link with low mood is debated, and most evidence is one-off questionnaires, so Zeph should say it may contribute to worry or anxiety, never that it causes them.",
+      "What people say on questionnaires and how they act under uncertainty may not match, so Zeph should not read the trait off one sign. A match is a possibility to explore, not a fact about the person."
+    ],
+    "aliases": [
+      "IU",
+      "uncertainty intolerance",
+      "can't stand not knowing",
+      "need for certainty",
+      "hating uncertainty"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "freeston-2020",
+      "title": "Towards a model of uncertainty distress in the context of Coronavirus (COVID-19)",
+      "authors": [
+        "M. Freeston",
+        "A. Tiplady",
+        "L. Mawn",
+        "G. Bottesi",
+        "S. Thwaites"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1017/S1754470X2000029X",
+      "url": "https://doi.org/10.1017/S1754470X2000029X",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Cognitive Behaviour Therapist"
+      }
+    },
+    {
+      "key": "morriss-2025",
+      "title": "Psychological mechanisms underpinning change in intolerance of uncertainty across anxiety-related disorders: New insights for translational research",
+      "authors": [
+        "J. Morriss"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1016/j.neubiorev.2025.106138",
+      "url": "https://doi.org/10.1016/j.neubiorev.2025.106138",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews"
+      }
+    },
+    {
+      "key": "rosen-2014",
+      "title": "Differentiating intolerance of uncertainty from three related but distinct constructs",
+      "authors": [
+        "N. O. Rosen",
+        "E. Ivanova",
+        "B. Knäuper"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1080/10615806.2013.815743",
+      "url": "https://doi.org/10.1080/10615806.2013.815743",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Anxiety, Stress & Coping"
+      }
+    },
+    {
+      "key": "carleton-2007",
+      "title": "Fearing the unknown: A short version of the Intolerance of Uncertainty Scale",
+      "authors": [
+        "R. N. Carleton",
+        "M. A. Norton",
+        "G. J. Asmundson"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2006.03.014",
+      "url": "https://doi.org/10.1016/j.janxdis.2006.03.014",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "carleton-2012",
+      "title": "Assessing the latent structure of the intolerance of uncertainty construct: An initial taxometric analysis",
+      "authors": [
+        "R. N. Carleton",
+        "J. W. Weeks",
+        "A. N. Howell",
+        "G. J. Asmundson",
+        "M. M. Antony",
+        "R. E. McCabe"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2011.10.006",
+      "url": "https://doi.org/10.1016/j.janxdis.2011.10.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "birrell-2011",
+      "title": "Toward a definition of intolerance of uncertainty: A review of factor analytical studies of the Intolerance of Uncertainty Scale",
+      "authors": [
+        "J. Birrell",
+        "K. Meares",
+        "A. Wilkinson",
+        "M. Freeston"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2011.07.009",
+      "url": "https://doi.org/10.1016/j.cpr.2011.07.009",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "hale-2016",
+      "title": "Resolving uncertainty about the Intolerance of Uncertainty Scale–12: Application of modern psychometric strategies",
+      "authors": [
+        "W. Hale",
+        "M. Richmond",
+        "J. Bennett",
+        "T. Berzins",
+        "A. Fields",
+        "D. Weber",
+        "M. Beck",
+        "A. Osman"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4809643",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment",
+        "doi": "10.1080/00223891.2015.1070355"
+      }
+    },
+    {
+      "key": "shihata-2018",
+      "title": "A bifactor model of intolerance of uncertainty in undergraduate and clinical samples: Do we need to reconsider the two-factor model?",
+      "authors": [
+        "S. Shihata",
+        "P. M. McEvoy",
+        "B. A. Mullan"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1037/pas0000540",
+      "url": "https://doi.org/10.1037/pas0000540",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "dugas-1998",
+      "title": "Generalized anxiety disorder: A preliminary test of a conceptual model",
+      "authors": [
+        "M. J. Dugas",
+        "F. Gagnon",
+        "R. Ladouceur",
+        "M. H. Freeston"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(97)00070-3",
+      "url": "https://doi.org/10.1016/s0005-7967(97)00070-3",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "gentes-ruscio-2011",
+      "title": "A meta-analysis of the relation of intolerance of uncertainty to symptoms of generalized anxiety disorder, major depressive disorder, and obsessive-compulsive disorder",
+      "authors": [
+        "E. L. Gentes",
+        "A. M. Ruscio"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2011.05.001",
+      "url": "https://doi.org/10.1016/j.cpr.2011.05.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "rosser-2019",
+      "title": "Intolerance of uncertainty as a transdiagnostic mechanism of psychological difficulties: A systematic review of evidence pertaining to causality and temporal precedence",
+      "authors": [
+        "B. A. Rosser"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1007/s10608-018-9964-z",
+      "url": "https://doi.org/10.1007/s10608-018-9964-z",
+      "publisher": "Springer",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "appel-2026-checking",
+      "title": "Does it feel certain enough? Intolerance of uncertainty predicts checking behavior through 'not just right' experiences",
+      "authors": [
+        "H. Appel",
+        "A. Mattes",
+        "A. L. Gerlach"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2026.2618137",
+      "url": "https://doi.org/10.1080/16506073.2026.2618137",
+      "publisher": "Taylor & Francis",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "mcevoy-2019",
+      "title": "The impact of methodological and measurement factors on transdiagnostic associations with intolerance of uncertainty: A meta-analysis",
+      "authors": [
+        "P. M. McEvoy",
+        "M. P. Hyett",
+        "S. Shihata",
+        "J. E. Price",
+        "L. Strachan"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2019.101778",
+      "url": "https://doi.org/10.1016/j.cpr.2019.101778",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "miller-mcguire-2023",
+      "title": "Targeting intolerance of uncertainty in treatment: A meta-analysis of therapeutic effects, treatment moderators, and underlying mechanisms",
+      "authors": [
+        "M. L. Miller",
+        "J. F. McGuire"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jad.2023.08.132",
+      "url": "https://doi.org/10.1016/j.jad.2023.08.132",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "wilson-2023",
+      "title": "The impact of psychological treatment on intolerance of uncertainty in generalized anxiety disorder: A systematic review and meta-analysis",
+      "authors": [
+        "E. J. Wilson",
+        "M. J. Abbott",
+        "A. R. Norton"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.janxdis.2023.102729",
+      "url": "https://doi.org/10.1016/j.janxdis.2023.102729",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "adamis-2024",
+      "title": "Intolerance of uncertainty and worry prospectively predict COVID-19 anxiety and distress: A 4-year longitudinal study",
+      "authors": [
+        "A. M. Adamis",
+        "D. A. Cole",
+        "B. O. Olatunji"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2023.07.009",
+      "url": "https://doi.org/10.1016/j.beth.2023.07.009",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Intolerance of uncertainty is a lasting tendency (a trait, not a passing mood) to find uncertainty hard to bear: not knowing what will happen feels unpleasant and upsetting.",
+      "scope": "The shared core of definitions used by several independent research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Researchers word the definition differently; this is only the core they share."
+      ],
+      "evidence": [
+        {
+          "source": "freeston-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines it as a tendency, treated as a disposition, to be bothered or upset by the still-unknown parts of a situation.",
+          "source_excerpt": "intolerance of uncertainty is a tendency to be bothered or upset by the (as yet) unknown elements of a situation"
+        },
+        {
+          "source": "morriss-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes it as the tendency to find uncertainty negative, and a basic dimension across anxiety-related problems.",
+          "source_excerpt": "Intolerance of uncertainty (IU), the tendency to find uncertainty negative, is a fundamental transdiagnostic dimension"
+        },
+        {
+          "source": "rosen-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls it a trait arising from negative beliefs about uncertainty and its consequences.",
+          "source_excerpt": "IU is a trait characteristic that arises from negative beliefs about uncertainty and its consequences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Definitions are contested. Older work said it means finding a possible bad event unacceptable however unlikely; newer work says the not-knowing itself is upsetting, whether the outcome might be bad or not. A review found the definitions lacked precision.",
+      "scope": "A disagreement between research definitions, not a tested result.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Neither definition has been tested against the other, so Zeph should not say the trait has nothing to do with fearing bad outcomes."
+      ],
+      "evidence": [
+        {
+          "source": "carleton-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gives the older definition: finding the possibility of a negative event unacceptable, whatever its probability.",
+          "source_excerpt": "the tendency of an individual to consider the possibility of a negative event occurring unacceptable, irrespective of the probability of occurrence"
+        },
+        {
+          "source": "carleton-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repeats the older definition centred on possible negative events.",
+          "source_excerpt": null
+        },
+        {
+          "source": "freeston-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Gives the newer definition (upset by the unknown whether or not the outcome is negative) and notes the definitions have varied over time.",
+          "source_excerpt": "The definitions of IU ... have varied over time"
+        },
+        {
+          "source": "birrell-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Traces how the definition changed and finds current definitions lack specificity.",
+          "source_excerpt": "the current definitions are categorical and lack specificity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "The short 12-item questionnaire has two parts: \"prospective\" (wanting to know what is coming, hating surprises, e.g. \"I can't stand being taken by surprise\") and \"inhibitory\" (being stopped from acting, e.g. \"When it is time to act, uncertainty paralyzes me\").",
+      "scope": "Developed and tested mostly with university students.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Questionnaire items are for self-rating, not a checklist; one item that fits does not mean someone has a lot of the trait."
+      ],
+      "evidence": [
+        {
+          "source": "carleton-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introduces a 12-item, two-factor short version of the scale.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hale-2016",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Names the two factors and lists the item wordings under each.",
+          "source_excerpt": "two factors: prospective anxiety (7 items; e.g., 'I can't stand being taken by surprise') and inhibitory anxiety (5 items"
+        },
+        {
+          "source": "birrell-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 9 factor studies, finds a wish for predictability and a freezing of thought and action under uncertainty.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "limitation",
+      "statement": "Both parts of the short questionnaire mostly reflect one shared, general tendency, so the total score usually means more than either part, and the two parts are hard to tell apart.",
+      "scope": "Questionnaire studies of university students and a clinical sample.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Says nothing about everyday behaviour, only how the questionnaire hangs together."
+      ],
+      "evidence": [
+        {
+          "source": "hale-2016",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "A model with one general factor plus two smaller ones fit best; the general factor was more reliable than either part (663 students).",
+          "source_excerpt": null
+        },
+        {
+          "source": "shihata-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In student and clinical samples, a strong general factor dominated and a total score was generally appropriate.",
+          "source_excerpt": "a total score is generally appropriate"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "In one leading model of constant, hard-to-control worry, intolerance of uncertainty is the key driver, along with believing worry helps, a negative stance towards problems and pushing away upsetting thoughts. In its first test it best separated people with this worry from people without.",
+      "scope": "A model built for generalised anxiety (constant worry about many things); first tested with 24 people with generalised anxiety and 20 people without.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A theory backed by links, not proven causes; the first test was small and at one point in time."
+      ],
+      "evidence": [
+        {
+          "source": "dugas-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lays out the four parts of the model and finds intolerance of uncertainty was pivotal in telling people with generalised anxiety from people without.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gentes-ruscio-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent group notes it has been suggested as a specific risk factor for generalised anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rosser-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review notes it is proposed as a causal mechanism across many difficulties.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Researchers have suggested people high in this trait try to cut uncertainty or its discomfort by over-engaging (over-preparing, asking again, long online searches), under-engaging (putting off, distraction, avoiding information) or acting rashly to end the not-knowing.",
+      "scope": "An early-stage idea from one research group; one lab study of 69 students, plus one study of checking in 164 people with OCD (obsessive-compulsive disorder: unwanted repeating thoughts and urges to check or repeat things) or anxiety problems.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Its authors call it a very early stage; treat it as an idea, not a finding.",
+        "The checking study found only an indirect link, through a feeling that things are \"not just right\"."
+      ],
+      "evidence": [
+        {
+          "source": "freeston-2020",
+          "stance": "supports",
+          "source_locator": "Section on uncertainty-related behaviours",
+          "evidence_summary": "Describes over-engagement, under-engagement and rash behaviours, and a student study linking the \"stuck\" side to avoiding and the \"want to know\" side to over-preparing.",
+          "source_excerpt": "These developments, albeit in a very early stage, represent a first attempt to develop an empirical base"
+        },
+        {
+          "source": "appel-2026-checking",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In people with OCD or anxiety, the trait was linked to longer checking, indirectly through \"not just right\" feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "A meta-analysis (a study pooling many studies) of 181 studies and 52,402 people found a moderate link (r = 0.51) between this trait and many kinds of struggle: constant worry, social anxiety, panic, OCD (unwanted repeated thoughts and urges), low mood and eating problems.",
+      "scope": "Pooled questionnaire studies; an earlier, independent meta-analysis found similar links with constant worry, low mood and OCD.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "All correlations, mostly from one-off questionnaires, so it shows a link, not a cause.",
+        "Results varied a lot between studies."
+      ],
+      "evidence": [
+        {
+          "source": "mcevoy-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "181 studies, 52,402 people, r = 0.51, with robust moderate links across many kinds of symptoms and high variation between studies.",
+          "source_excerpt": "robust, moderate associations with a range of disorder symptoms"
+        },
+        {
+          "source": "gentes-ruscio-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found links of r = .57 with generalised anxiety, .53 with depression and .50 with OCD.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Across 28 randomised trials (studies that put people into therapy or a comparison group by chance), the trait dropped a lot more than in comparison groups (a large effect, g = 0.89), and bigger drops went with bigger improvements in how people felt. So it can change; it is not fixed.",
+      "scope": "People in treatment for anxiety-related problems, not the general population.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Therapy aimed directly at this trait lowered it more than general CBT (cognitive behavioural therapy, a common talking therapy) by the end of treatment, but that edge was not seen at follow-up, so it should not be called better in the long run.",
+        "Changing together does not show which change drives the other."
+      ],
+      "evidence": [
+        {
+          "source": "miller-mcguire-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "28 randomised trials: large effect on the trait versus control (g = 0.89); its change explained 36% of the variation in symptom change.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "26 studies of 1,199 adults with generalised anxiety: the trait dropped with treatment; therapy targeting it did better at the end of treatment but not at follow-up.",
+          "source_excerpt": "this result was not maintained at follow-up"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Whether the trait causes problems is less clear than that it goes with them. A review of 15 experiments and over-time studies found most support for a causal role in anxiety, less for negative mood, little for OCD (unwanted repeated thoughts and urges), and notable inconsistency.",
+      "scope": "15 mostly small studies (10 experiments, 5 following people over time), plus one 4-year study of 310 people.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Zeph should say the trait may contribute to worry or anxiety, never that it causes them.",
+        "The 4-year study shows it predicted later anxiety, which fits a cause but does not prove one."
+      ],
+      "evidence": [
+        {
+          "source": "rosser-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Most support for a causal role in anxiety-related difficulties, less for negative mood, limited for OCD, with notable inconsistency across studies.",
+          "source_excerpt": "notable inconsistency across study findings"
+        },
+        {
+          "source": "adamis-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The trait measured in 2016 predicted coronavirus anxiety and stress in 2020 (310 people).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Feeling distressed in a truly uncertain situation, such as a health scare or a pandemic, is a normal and understandable reaction. Researchers separate this passing \"uncertainty distress\" from intolerance of uncertainty as a lasting trait.",
+      "scope": "Applies to anyone; the distinction is a conceptual one drawn by researchers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Worry during a genuinely uncertain time is not on its own a sign of the trait."
+      ],
+      "evidence": [
+        {
+          "source": "freeston-2020",
+          "stance": "supports",
+          "source_locator": "Key practice points",
+          "evidence_summary": "Defines uncertainty distress as negative feelings in response to the unknown parts of a situation and stresses it is not a new disorder.",
+          "source_excerpt": "Uncertainty distress is real and understandable"
+        },
+        {
+          "source": "morriss-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Distinguishes the lasting trait from situational uncertainty-related distress.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+  }
+}

@@ -44,6 +44,28 @@ A stored prompt that already differs from the previous seed for any reason (an A
 
 Migrations 0073, 0078, 0080, 0081, 0086, 0100 and 0101 removed prompts without this check. They have already run on production and stay as they are.
 
+## Removing a prompt whose step is gone
+
+When a step is removed, its prompt has nothing left to read it. Use the helper `remove_retired_prompt`, not a plain delete:
+
+```python
+from alembic import op
+
+from companion.adapters.postgres.prompt_reload import remove_retired_prompt
+
+REMOVED_PROMPT_SEED_HASHES = {
+    "pattern_tagging_prompt": "eea075a1…",
+}
+
+
+def upgrade() -> None:
+    """Remove the prompts of steps that are gone."""
+    for key, previous_seed_hash in REMOVED_PROMPT_SEED_HASHES.items():
+        remove_retired_prompt(op.get_bind(), key, previous_seed_hash)
+```
+
+Get the hash of its last seed text the same way as above, and write it out in full. The helper always removes the prompt. If the stored text differs from that seed (an Admin edited it), it first logs the whole text as a warning, so the edit isn't lost silently (ADR-0029): `docker compose logs backend | grep "whose step is gone"`. Copy the text from there if the owner wants to keep it. First used in migration 0131.
+
 ## Changing a seed Eval Case
 
 A case in `src/companion/seed/evals/cases/` loads only where its key isn't stored yet. So when you change a seed case, a migration has to remove the stored one for the new case to load.

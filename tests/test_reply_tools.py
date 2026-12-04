@@ -36,9 +36,6 @@ from companion.core.models import (
     UserRole,
     UserSnapshot,
 )
-from companion.core.pattern_catalog import PatternCatalogService
-from companion.core.pattern_scoring import PatternScorer
-from companion.core.pattern_sharing import PatternSharing
 from companion.core.photos import PhotoService, PhotoTools, SendPhotoTools
 from companion.core.platform_settings import (
     REPLY_DELETE_DATA_INSTRUCTIONS,
@@ -48,8 +45,6 @@ from companion.core.platform_settings import (
     WEB_SEARCH_DAILY_LIMIT,
 )
 from companion.core.ports import ChatTool, Repositories
-from companion.core.predictions import PredictionKeeper
-from companion.core.ready_gate import ReadyKeeper
 from companion.core.recent_messages import RecentMessages
 from companion.core.reply_tools import Attachment, ReplyContext, ReplyOffer
 from companion.core.response_composition import EmptyReplyError, ResponseComposer
@@ -360,16 +355,7 @@ def build_settings_tools(repositories: Repositories) -> SettingsTools:
     clock = FakeClock(NOW)
     chat_channel = FakeChatChannel()
     features = FeatureService(repositories, clock, DASHBOARD_URL)
-    pattern_catalog = PatternCatalogService(repositories.pattern_catalog)
-    ready_keeper = ReadyKeeper(repositories, pattern_catalog, clock)
-    user_memory = UserMemoryService(
-        repositories,
-        features,
-        pattern_catalog,
-        PatternScorer(repositories, pattern_catalog, clock),
-        ready_keeper,
-        clock,
-    )
+    user_memory = UserMemoryService(repositories, clock)
     usage_limiter = UsageLimiter(repositories, clock)
     chat_model = recording_chat_model(repositories, clock)
     check_ins = CheckInService(
@@ -380,12 +366,6 @@ def build_settings_tools(repositories: Repositories) -> SettingsTools:
         usage_limiter=usage_limiter,
         chat_channel=chat_channel,
         clock=clock,
-        pattern_sharing=PatternSharing(
-            repositories, ready_keeper, pattern_catalog, chat_model, clock
-        ),
-        prediction_keeper=PredictionKeeper(
-            repositories, pattern_catalog, chat_model, clock
-        ),
     )
     users = UserService(
         repositories.users, features, user_memory, check_ins, clock, frozenset()

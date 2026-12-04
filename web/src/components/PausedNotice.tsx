@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /**
- * The row shown when a feature is switched off or paused, such as "Memory is
- * off" or "Check-ins are paused until 25 Nov", with the way to turn it back on.
+ * The row shown when a feature is switched off or paused, such as "Check-ins
+ * are paused until 25 Nov", with the way to turn it back on.
  *
  * @param props - `title` says what is off, `body` what that means, and
  *   `action` is the optional way to turn it back on (usually a secondary

@@ -2,10 +2,11 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    CheckConstraint,
     Column,
+    Computed,
     Date,
     DateTime,
-    Float,
     ForeignKey,
     Identity,
     Index,
@@ -18,7 +19,7 @@ from sqlalchemy import (
     UniqueConstraint,
     Uuid,
 )
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, ENUM, JSONB, TSVECTOR
 from sqlalchemy.sql import text
 
 EMBEDDING_SIZE = 384
@@ -38,7 +39,6 @@ users = Table(
     Column("country", Text),
     Column("time_zone", Text),
     Column("ai_notice_acknowledged_at", DateTime(timezone=True)),
-    Column("user_memory_enabled", Boolean, nullable=False, server_default="true"),
     Column("photo_viewing_enabled", Boolean, nullable=False, server_default="true"),
     Column("directness", Text, nullable=False, server_default="balanced"),
     Column("onboarding_completed_at", DateTime(timezone=True)),
@@ -65,10 +65,6 @@ users = Table(
     Column("settings_changed_in_chat", JSONB, nullable=False, server_default="{}"),
     Column("settings_changed_by_admin", JSONB, nullable=False, server_default="{}"),
     Column("data_deletion_requested_at", DateTime(timezone=True)),
-    Column("familiarity", Text, nullable=False, server_default="new"),
-    Column(
-        "contested_gathering_enabled", Boolean, nullable=False, server_default="true"
-    ),
 )
 
 telegram_connections = Table(
@@ -118,6 +114,18 @@ conversations = Table(
     Column("last_message_at", DateTime(timezone=True), nullable=False),
     Column("ended_at", DateTime(timezone=True)),
     Column("processed_at", DateTime(timezone=True)),
+    Column(
+        "awaits_intelligence_backfill",
+        Boolean,
+        nullable=False,
+        server_default="false",
+    ),
+    Index(
+        "ix_conversations_awaits_intelligence_backfill",
+        "user_id",
+        "started_at",
+        postgresql_where=text("awaits_intelligence_backfill"),
+    ),
 )
 
 conversation_messages = Table(
@@ -165,16 +173,6 @@ copy_slots = Table(
     Column("placeholders", ARRAY(Text), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("updated_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
-)
-
-pattern_types = Table(
-    "pattern_types",
-    metadata,
-    Column("pattern_type_id", Text, primary_key=True),
-    Column("version", Text, primary_key=True),
-    Column("content", JSONB, nullable=False),
-    Column("is_current", Boolean, nullable=False),
-    Column("loaded_at", DateTime(timezone=True), nullable=False),
 )
 
 helplines = Table(
@@ -495,25 +493,131 @@ curiosities = Table(
     Column("guess", Text),
     Column("how_sure", Text),
     Column("aim", Text, nullable=False),
+    Column("not_after", Date),
+    Column("goal", Text),
+    Column("guess_kind", Text),
+    Column("outcome", Text),
+    Column("guess_result", Text),
+    Column("times_raised", Integer, nullable=False, server_default="0"),
     Column(
-        "exploration_id",
+        "formulation_id",
         Uuid,
-        ForeignKey("explorations.id", ondelete="CASCADE"),
+        ForeignKey("formulations.id", ondelete="CASCADE"),
         index=True,
     ),
     Column(
-        "source_observation_id",
+        "knowledge_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Index("ix_curiosities_user_id_state", "user_id", "state"),
+)
+
+observations = Table(
+    "observations",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("type", Text, nullable=False),
+    Column("description", Text, nullable=False),
+    Column("situation", Text),
+    Column("behaviour", Text),
+    Column("thought", Text),
+    Column("emotion", Text),
+    Column("outcome", Text),
+    Column("source_excerpt", Text, nullable=False),
+    Column("embedding", Vector(EMBEDDING_SIZE), nullable=False),
+    Column("occurred_at", DateTime(timezone=True)),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "type IN ('experience', 'behaviour', 'emotion', 'belief', 'value', "
+        "'preference', 'intention')",
+        name="ck_observations_type",
+    ),
+)
+
+patterns = Table(
+    "patterns",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("name", Text, nullable=False),
+    Column("description", Text, nullable=False),
+    Column("situation", Text, nullable=False),
+    Column("response", Text, nullable=False),
+    Column("reported_outcome", Text),
+    Column("status", Text, nullable=False),
+    Column("embedding", Vector(EMBEDDING_SIZE), nullable=False),
+    Column("first_observed_at", DateTime(timezone=True), nullable=False),
+    Column("last_observed_at", DateTime(timezone=True), nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("formulation_checked_at", DateTime(timezone=True)),
+    CheckConstraint(
+        "status IN ('emerging', 'established', 'faded')",
+        name="ck_patterns_status",
+    ),
+)
+
+pattern_evidence = Table(
+    "pattern_evidence",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "pattern_id",
+        Uuid,
+        ForeignKey("patterns.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "observation_id",
         Uuid,
         ForeignKey("observations.id", ondelete="CASCADE"),
+        nullable=False,
         index=True,
     ),
+    Column("stance", Text, nullable=False),
+    Column("reasoning", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint(
+        "pattern_id", "observation_id", name="uq_pattern_evidence_pattern_observation"
+    ),
+    CheckConstraint(
+        "stance IN ('supports', 'contradicts', 'unclear')",
+        name="ck_pattern_evidence_stance",
+    ),
+)
+
+formulations = Table(
+    "formulations",
+    metadata,
+    Column("id", Uuid, primary_key=True),
     Column(
-        "thought_experiment_id",
+        "user_id",
         Uuid,
-        ForeignKey("thought_experiments.id"),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
         index=True,
     ),
-    Column("not_after", Date),
     Column(
         "pattern_id",
         Uuid,
@@ -521,19 +625,71 @@ curiosities = Table(
         index=True,
     ),
     Column(
-        "prediction_id",
+        "observation_id",
         Uuid,
-        ForeignKey("predictions.id", ondelete="CASCADE"),
+        ForeignKey("observations.id", ondelete="CASCADE"),
         index=True,
     ),
-    Column("goal", Text),
-    Column("guess_kind", Text),
-    Column("outcome", Text),
-    Column("guess_result", Text),
-    Column("pattern_type_id", Text),
-    Column("sign_id", Text),
-    Column("times_raised", Integer, nullable=False, server_default="0"),
-    Index("ix_curiosities_user_id_state", "user_id", "state"),
+    Column(
+        "knowledge_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    ),
+    Column("hypothesis", Text, nullable=False),
+    Column("reasoning", Text, nullable=False),
+    Column("missing_evidence", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("exploration_questions", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("status", Text, nullable=False),
+    Column("shared_at", DateTime(timezone=True)),
+    Column("recognised_at", DateTime(timezone=True)),
+    Column("rejected_at", DateTime(timezone=True)),
+    Column("reacted_at", DateTime(timezone=True)),
+    Column("brush_offs", Integer, nullable=False, server_default="0"),
+    Column("brushed_off_at", DateTime(timezone=True)),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "status IN ('hypothesised', 'exploring', 'supported_and_relevant', "
+        "'set_aside')",
+        name="ck_formulations_status",
+    ),
+    CheckConstraint(
+        "pattern_id IS NOT NULL OR observation_id IS NOT NULL",
+        name="ck_formulations_pattern_or_observation",
+    ),
+)
+
+formulation_evidence = Table(
+    "formulation_evidence",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "observation_id",
+        Uuid,
+        ForeignKey("observations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("stance", Text, nullable=False),
+    Column("reasoning", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint(
+        "formulation_id",
+        "observation_id",
+        name="uq_formulation_evidence_formulation_observation",
+    ),
+    CheckConstraint(
+        "stance IN ('supports', 'contradicts', 'unclear')",
+        name="ck_formulation_evidence_stance",
+    ),
 )
 
 move_outcomes = Table(
@@ -556,371 +712,6 @@ move_outcomes = Table(
     Column("why", Text, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
     Column("embedding", Vector(EMBEDDING_SIZE)),
-)
-
-patterns = Table(
-    "patterns",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("pattern", Text),
-    Column("pattern_type_id", Text),
-    Column("state", Text, nullable=False),
-    Column("started_at", DateTime(timezone=True), nullable=False),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
-    Column("confirmed_at", DateTime(timezone=True)),
-    Column("matched_pattern_type_id", Text),
-    Column("general_description", Text),
-    Column(
-        "unmatched_entry_id",
-        Uuid,
-        ForeignKey("unmatched_entries.id", ondelete="SET NULL"),
-        index=True,
-    ),
-    Column("embedding", Vector(EMBEDDING_SIZE)),
-    Column("blocked_by", Text),
-    Column("narrowings", JSONB, nullable=False, server_default="[]"),
-    Column("other_side_asked_at", DateTime(timezone=True)),
-    Column("other_side_found_better", Boolean),
-    Column("shared_at", DateTime(timezone=True)),
-    Column("shared_wording", Text),
-    Column("situation", Text),
-    UniqueConstraint(
-        "user_id", "pattern_type_id", name="uq_patterns_user_id_pattern_type_id"
-    ),
-)
-
-patterns_never_again = Table(
-    "patterns_never_again",
-    metadata,
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column("pattern_type_id", Text, primary_key=True),
-    Column("marked_at", DateTime(timezone=True), nullable=False),
-)
-
-predictions = Table(
-    "predictions",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "pattern_id",
-        Uuid,
-        ForeignKey("patterns.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("wording", Text, nullable=False),
-    Column("made_at", DateTime(timezone=True), nullable=False),
-    Column("outcome", Text),
-    Column("outcome_at", DateTime(timezone=True)),
-    Column(
-        "outcome_conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="SET NULL"),
-    ),
-    Column("wording_number", Integer),
-)
-
-pattern_reactions = Table(
-    "pattern_reactions",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "pattern_id",
-        Uuid,
-        ForeignKey("patterns.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("reaction", Text, nullable=False),
-    Column(
-        "conversation_id", Uuid, ForeignKey("conversations.id", ondelete="SET NULL")
-    ),
-    Column("reacted_at", DateTime(timezone=True), nullable=False),
-    UniqueConstraint(
-        "pattern_id",
-        "conversation_id",
-        name="uq_pattern_reactions_pattern_id_conversation_id",
-    ),
-)
-
-unmatched_entries = Table(
-    "unmatched_entries",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("description", Text, nullable=False),
-    Column("embedding", Vector(EMBEDDING_SIZE), nullable=False),
-    Column("mark", Text, nullable=False),
-    Column("folded_into_pattern_type_id", Text),
-    Column("users_when_marked", Integer),
-    Column("marked_at", DateTime(timezone=True)),
-    Column("created_at", DateTime(timezone=True), nullable=False),
-)
-
-pattern_moves = Table(
-    "pattern_moves",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("position", BigInteger, Identity(), nullable=False, unique=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("pattern_id", Uuid, nullable=False),
-    Column("pattern_type_id", Text, nullable=False),
-    Column("from_state", Text),
-    Column("to_state", Text, nullable=False),
-    Column("cause", Text, nullable=False),
-    Column("conversation_id", Uuid),
-    Column("points", Float, nullable=False),
-    Column("situations", Integer, nullable=False),
-    Column("moved_at", DateTime(timezone=True), nullable=False),
-    Column("blocked_by", Text),
-    Column("reason", Text),
-)
-
-pattern_evidence = Table(
-    "pattern_evidence",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("position", BigInteger, Identity(), nullable=False, unique=True),
-    Column(
-        "pattern_id",
-        Uuid,
-        ForeignKey("patterns.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "life_thread_id",
-        Uuid,
-        ForeignKey("life_threads.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("day", Date, nullable=False),
-    Column("line", Text, nullable=False),
-)
-
-observations = Table(
-    "observations",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("position", BigInteger, Identity(), nullable=False, unique=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("pattern_type_id", Text, nullable=False),
-    Column("pattern_type_version", Text, nullable=False),
-    Column("sign_id", Text, nullable=False),
-    Column("direction", Text, nullable=False),
-    Column("quote", Text, nullable=False),
-    Column("context", Text, nullable=False),
-    Column("day", Date, nullable=False),
-    Column(
-        "life_thread_id",
-        Uuid,
-        ForeignKey("life_threads.id", ondelete="CASCADE"),
-        index=True,
-    ),
-    Column("about", Text, nullable=False),
-    Column("relationship", Text),
-    Column("power", Text),
-    Column("setting", Text),
-    Column("stance", Text),
-    Column("audience", Text),
-    Column("stakes", Text),
-    Column("state_going_in", Text),
-    Column("evidence_kind", Text, nullable=False),
-    Column("second_pattern_type_id", Text),
-    Column("second_pattern_type_version", Text),
-    Column("situational", Boolean, nullable=False),
-    Column("tagged_at", DateTime(timezone=True), nullable=False),
-    Column("excluded", Boolean, nullable=False, server_default="false"),
-    Column("ruled_out_topic", Text),
-    Column("raised_by_user", Boolean, nullable=False, server_default="false"),
-)
-
-deleted_quotes = Table(
-    "deleted_quotes",
-    metadata,
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column(
-        "conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column("text_hash", Text, primary_key=True),
-    Column("span_start", Integer, primary_key=True),
-    Column("span_end", Integer, primary_key=True),
-    Column("deleted_at", DateTime(timezone=True), nullable=False),
-)
-
-pattern_exclusion_flags = Table(
-    "pattern_exclusion_flags",
-    metadata,
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column("pattern_type_id", Text, primary_key=True),
-    Column("exclusion", Text, primary_key=True),
-    Column("evidence", Text, nullable=False),
-    Column("flagged_at", DateTime(timezone=True), nullable=False),
-)
-
-explorations = Table(
-    "explorations",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "pattern_id",
-        Uuid,
-        ForeignKey("patterns.id", ondelete="CASCADE"),
-        unique=True,
-    ),
-    Column("pattern_type_id", Text),
-    Column("state", Text, nullable=False),
-    Column("created_at", DateTime(timezone=True), nullable=False),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
-    Column("rested_at", DateTime(timezone=True)),
-    Column("woke_at", DateTime(timezone=True)),
-    Column("kind", Text, nullable=False, server_default="pattern"),
-    Column("pattern_area", Text),
-    UniqueConstraint(
-        "user_id", "pattern_area", name="uq_explorations_user_id_pattern_area"
-    ),
-)
-
-exploration_tries = Table(
-    "exploration_tries",
-    metadata,
-    Column(
-        "curiosity_id",
-        Uuid,
-        ForeignKey("curiosities.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column(
-        "exploration_id",
-        Uuid,
-        ForeignKey("explorations.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column("need", Text, nullable=False),
-    Column("approach", Text, nullable=False),
-    Column("created_at", DateTime(timezone=True), nullable=False),
-    Column(
-        "observation_id",
-        Uuid,
-        ForeignKey("observations.id", ondelete="SET NULL"),
-    ),
-    Column("condition", Text),
-    Column("condition_value", Text),
-    Column("outcome", Text),
-    Column(
-        "thought_experiment_id",
-        Uuid,
-        ForeignKey("thought_experiments.id"),
-        index=True,
-    ),
-)
-
-thought_experiments = Table(
-    "thought_experiments",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("wording", Text, nullable=False),
-    Column("pattern_type_id", Text, nullable=False),
-    Column("other_pattern_type_id", Text, nullable=False),
-    Column("sensitivity", Text, nullable=False),
-    Column("starter", Boolean, nullable=False),
-    Column("is_on", Boolean, nullable=False),
-    Column("created_at", DateTime(timezone=True), nullable=False),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
-    Column("archived_at", DateTime(timezone=True)),
-    Column("seed_key", Text, unique=True),
-)
-
-patterns_in_mind = Table(
-    "patterns_in_mind",
-    metadata,
-    Column(
-        "conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column(
-        "pattern_id",
-        Uuid,
-        ForeignKey("patterns.id", ondelete="CASCADE"),
-        primary_key=True,
-        index=True,
-    ),
-    Column("came_to_mind_at", DateTime(timezone=True), nullable=False),
 )
 
 shared_photos = Table(
@@ -947,38 +738,246 @@ shared_photos = Table(
     ),
 )
 
-knowledge_documents = Table(
-    "knowledge_documents",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column("title", Text, nullable=False),
-    Column("source", Text, nullable=False),
-    Column("tradition", Text, nullable=False),
-    Column("file_name", Text, nullable=False),
-    Column("file_type", Text, nullable=False),
-    Column("content", LargeBinary, nullable=False),
-    Column("text", Text),
-    Column("text_edited", Boolean, nullable=False, server_default="false"),
-    Column("status", Text, nullable=False),
-    Column("failure_reason", Text),
-    Column("created_at", DateTime(timezone=True), nullable=False),
-    Column("when_it_helps", Text, nullable=False, server_default=""),
+framework_domain = ENUM(
+    "psychology",
+    "philosophy",
+    "mindfulness",
+    name="framework_domain",
+    create_type=False,
+)
+knowledge_item_type = ENUM(
+    "construct",
+    "mechanism",
+    "practice",
+    "concept",
+    name="knowledge_item_type",
+    create_type=False,
+)
+knowledge_version_status = ENUM(
+    "draft", "published", "retired", name="knowledge_version_status", create_type=False
+)
+knowledge_claim_type = ENUM(
+    "definition",
+    "mechanism",
+    "finding",
+    "limitation",
+    name="knowledge_claim_type",
+    create_type=False,
+)
+epistemic_status = ENUM(
+    "well_established",
+    "supported",
+    "emerging",
+    "contested",
+    "theoretical",
+    name="epistemic_status",
+    create_type=False,
+)
+claim_evidence_stance = ENUM(
+    "supports",
+    "contradicts",
+    "qualifies",
+    name="claim_evidence_stance",
+    create_type=False,
+)
+evidence_review_status = ENUM(
+    "unreviewed",
+    "reviewed",
+    "rejected",
+    name="evidence_review_status",
+    create_type=False,
+)
+source_type = ENUM(
+    "journal_article",
+    "review",
+    "meta_analysis",
+    "book",
+    "book_chapter",
+    "guideline",
+    "website",
+    name="source_type",
+    create_type=False,
+)
+source_access_level = ENUM(
+    "open", "paywalled", "unknown", name="source_access_level", create_type=False
+)
+source_publication_status = ENUM(
+    "published",
+    "preprint",
+    "retracted",
+    name="source_publication_status",
+    create_type=False,
 )
 
-knowledge_chunks = Table(
-    "knowledge_chunks",
+frameworks = Table(
+    "frameworks",
     metadata,
-    Column("id", Uuid, primary_key=True),
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column("slug", Text, nullable=False, unique=True),
+    Column("name", Text, nullable=False),
+    Column("domain", framework_domain, nullable=False),
+    Column("description", Text, nullable=False, server_default=""),
+    Column("purpose", Text, nullable=False, server_default=""),
+    Column("limitations", Text, nullable=False, server_default=""),
     Column(
-        "document_id",
-        Uuid,
-        ForeignKey("knowledge_documents.id", ondelete="CASCADE"),
+        "created_at",
+        DateTime(timezone=True),
         nullable=False,
-        index=True,
+        server_default=text("now()"),
     ),
-    Column("position", Integer, nullable=False),
-    Column("text", Text, nullable=False),
+    Column(
+        "updated_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+)
+
+knowledge_items = Table(
+    "knowledge_items",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column("framework_id", Uuid, ForeignKey("frameworks.id", ondelete="SET NULL")),
+    Column("slug", Text, nullable=False, unique=True),
+    Column("name", Text, nullable=False),
+    Column("type", knowledge_item_type, nullable=False),
+    Column("is_active", Boolean, nullable=False, server_default="true"),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+)
+
+knowledge_versions = Table(
+    "knowledge_versions",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column(
+        "knowledge_item_id",
+        Uuid,
+        ForeignKey("knowledge_items.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("version", Integer, nullable=False),
+    Column("definition", Text, nullable=False),
+    Column("explanation", Text, nullable=False),
+    Column("mechanism", Text),
+    Column("components", JSONB, nullable=False, server_default="[]"),
+    Column("indicators", JSONB, nullable=False, server_default="[]"),
+    Column("applicability", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("limitations", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("aliases", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("content", JSONB, nullable=False, server_default="{}"),
+    Column("search_text", Text, nullable=False),
+    Column(
+        "search_vector",
+        TSVECTOR,
+        Computed("to_tsvector('english', search_text)", persisted=True),
+        nullable=False,
+    ),
     Column("embedding", Vector(EMBEDDING_SIZE), nullable=False),
+    Column("embedding_model", Text, nullable=False),
+    Column("status", knowledge_version_status, nullable=False, server_default="draft"),
+    Column("reviewed_by", Text),
+    Column("reviewed_at", DateTime(timezone=True)),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+    UniqueConstraint("knowledge_item_id", "version"),
+)
+
+knowledge_claims = Table(
+    "knowledge_claims",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column(
+        "knowledge_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("type", knowledge_claim_type, nullable=False),
+    Column("statement", Text, nullable=False),
+    Column("scope", Text, nullable=False, server_default=""),
+    Column("epistemic_status", epistemic_status, nullable=False),
+    Column("limitations", ARRAY(Text), nullable=False, server_default="{}"),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+)
+
+sources = Table(
+    "sources",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column("title", Text, nullable=False),
+    Column("authors", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("publication_year", Integer, nullable=False),
+    Column("type", source_type, nullable=False),
+    Column("doi", Text, unique=True),
+    Column("url", Text, nullable=False),
+    Column("publisher", Text, nullable=False, server_default=""),
+    Column(
+        "access_level", source_access_level, nullable=False, server_default="unknown"
+    ),
+    Column(
+        "publication_status",
+        source_publication_status,
+        nullable=False,
+        server_default="published",
+    ),
+    Column("metadata", JSONB, nullable=False, server_default="{}"),
+    Column(
+        "retrieved_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+)
+
+claim_evidence = Table(
+    "claim_evidence",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column(
+        "claim_id",
+        Uuid,
+        ForeignKey("knowledge_claims.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "source_id", Uuid, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False
+    ),
+    Column("stance", claim_evidence_stance, nullable=False),
+    Column("source_locator", Text, nullable=False, server_default=""),
+    Column("evidence_summary", Text, nullable=False, server_default=""),
+    Column("source_excerpt", Text),
+    Column(
+        "review_status",
+        evidence_review_status,
+        nullable=False,
+        server_default="unreviewed",
+    ),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
 )
 
 daily_usage = Table(
@@ -1051,7 +1050,6 @@ check_in_kinds = Table(
     Column("sort_order", Integer, nullable=False),
     Column("sends_shared_photo", Boolean, nullable=False),
     Column("raises_curiosity", Boolean, nullable=False),
-    Column("shares_pattern", Boolean, nullable=False),
 )
 
 check_ins = Table(
@@ -1148,7 +1146,6 @@ model_calls = Table(
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
-    Column("tagging_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
 
@@ -1283,6 +1280,5 @@ eval_model_calls = Table(
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
     Column("reply_plan_shape", JSONB(none_as_null=True)),
-    Column("tagging_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )

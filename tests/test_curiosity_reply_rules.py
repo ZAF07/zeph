@@ -139,7 +139,10 @@ def test_at_two_per_reply_a_reply_asks_two_curiosities(
     assert DESK in instructions
     assert MORE_THAN_ONE_QUESTION_NOTE in instructions
     assert [row["state"] for row in stored_curiosities(engine)] == ["raised"] * 2
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (2, True)
+    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (
+        3,
+        True,
+    )
 
 
 def test_the_per_conversation_limit_still_caps_the_per_reply_number(
@@ -229,7 +232,10 @@ def test_with_holding_off_a_reply_that_asks_why_also_asks_the_curiosity(
     assert MORE_THAN_ONE_QUESTION_NOTE in instructions
     assert form["curiosity_not_asked_why"] == ""
     assert stored_curiosities(engine)[0]["state"] == "raised"
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (1, True)
+    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (
+        2,
+        True,
+    )
 
 
 def test_with_holding_on_the_curiosity_is_dropped_and_stays_due(
@@ -263,7 +269,10 @@ def test_with_holding_on_the_curiosity_is_dropped_and_stays_due(
 
     assert state_after_asking_why == "waiting"
     assert PRESENTATION in next_instructions
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (1, False)
+    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (
+        2,
+        False,
+    )
 
 
 def test_no_curiosity_is_offered_while_struggling_whatever_the_rules_say(

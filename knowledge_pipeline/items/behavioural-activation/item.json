@@ -1,0 +1,585 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "behavioural-activation",
+    "name": "Behavioural activation",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A short, structured way of getting back into life when mood is low, by planning and doing activities: approaching the things someone has been avoiding and moving toward what matters to them. It began as a talking therapy for depression; it is not the same as simply keeping busy or doing nice things.",
+    "explanation": "From the inside, low mood often says \"wait until you feel up to it\", and the waiting can stretch on while life gets smaller: fewer plans, more time in bed, a growing pile of things put off. Behavioural activation turns this around by acting on a small plan rather than on the mood of the moment. Zeph could explore what the person has stopped doing since feeling low, what they keep putting off and how putting it off feels in the moment and later, what used to matter to them, and what one small, concrete step they might try this week.",
+    "mechanism": "The idea behind behavioural activation is that losing rewarding experiences, or having few of them for a long time, leads people to pull back, and pulling back lowers mood further. Avoiding (staying in bed, not answering messages, brooding) gives quick relief from painful thoughts, feelings or situations, but over time it narrows life and cuts people off from what could lift their mood. Planned activity is meant to break that loop, with action coming first and motivation and mood tending to follow. Research has not yet shown that more activity or reward is the reason it helps.",
+    "components": [
+      {
+        "name": "Activity monitoring",
+        "description": "Writing down what you do through the day and how you feel, to see which activities lift or lower mood. Found in every version."
+      },
+      {
+        "name": "Activity scheduling",
+        "description": "Planning specific activities ahead of time and doing them by the plan, not by mood. Found in every version."
+      },
+      {
+        "name": "Work on avoidance and brooding",
+        "description": "Noticing when staying in bed, withdrawing or going over things in your head is a way of avoiding something, and trying a different response."
+      },
+      {
+        "name": "Values and goals",
+        "description": "In some versions, choosing activities by what matters to the person. Whether this part adds to the benefit is disputed."
+      }
+    ],
+    "indicators": [
+      "says they will get back to things \"when I feel like it\" or \"once I'm motivated\", and that moment keeps not coming",
+      "stays in bed or on the sofa long after they meant to get up, even with things to do",
+      "has dropped things they used to do since feeling low, like a sport, a hobby or seeing friends, and says life feels smaller",
+      "leaves calls and messages unanswered or cancels plans, feels relief, then feels lonelier",
+      "keeps putting off one dreaded task, like bills, a job search or an email, and feels worse each day it waits",
+      "spends hours going over \"why am I like this?\" or \"if only…\" instead of doing anything"
+    ],
+    "applicability": [
+      "When someone with low mood describes pulling back from life: staying in, cancelling plans, dropping hobbies, letting tasks pile up.",
+      "When they say they are waiting to feel motivated or \"up to it\" before doing things, and the waiting is going on and on.",
+      "When avoiding something (a task, a person, a situation) brings short relief but leaves them feeling worse or more stuck afterwards.",
+      "When they want something practical to try, as a small step, not as therapy."
+    ],
+    "limitations": [
+      "Not just keeping busy or doing fun things: filling the day with activity for its own sake, or trying to fix everything at once, are named mistakes. Distraction (TV, games, even lots of exercise) can itself be a way of avoiding. Activities are picked for what is being avoided and what matters, in small steps. Pleasant activities are still fine as rewards.",
+      "Often confused with the older idea of just scheduling pleasant activities. Modern behavioural activation also asks what each habit does for the person, especially whether it is a way of avoiding. It overlaps with acceptance and commitment therapy (another talking therapy that centres on acting on what matters to you) in working with values, but whether values work adds to the benefit is disputed.",
+      "A common belief is \"wait until you feel motivated, then act\". Behavioural activation suggests acting on the plan even without motivation, since waiting tends to lower motivation further. Zeph should say this \"tends to\" help, never that action will make someone feel better.",
+      "It is sometimes seen as too simple, only for mild low mood. Its ideas are simple but hard to carry out, and it matched CBT (cognitive behavioural therapy, a common talking therapy) in large trials. One trial found the activity part changed negative thinking as much as full cognitive therapy (a therapy that works directly on changing thoughts), so people may not need to fix their thinking first, though one trial cannot settle that.",
+      "Almost all the evidence is from adults with depression, mostly helped by a trained worker. Self-guided versions help less, results vary a lot, and nothing has tested it through an AI companion. Zeph offers it as something to try, not as therapy, and should not assume the person is depressed. Pulling back can also come from illness, grief, exhaustion or real limits on time and money.",
+      "Not a response to crisis: trials left out people who were suicidal. If someone talks about wanting to die or harming themselves, this is not the tool; that belongs to the safety path."
+    ],
+    "aliases": [
+      "behavioral activation",
+      "BA",
+      "behavioural activation therapy",
+      "activity scheduling for low mood"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "veale-2008",
+      "title": "Behavioural activation for depression",
+      "authors": [
+        "David Veale"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1192/apt.bp.107.004051",
+      "url": "https://doi.org/10.1192/apt.bp.107.004051",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Advances in Psychiatric Treatment"
+      }
+    },
+    {
+      "key": "uphoff-2020",
+      "title": "Behavioural activation therapy for depression in adults",
+      "authors": [
+        "E. Uphoff",
+        "D. Ekers",
+        "L. Robertson",
+        "S. Dawson",
+        "E. Sanger",
+        "E. South",
+        "Z. Samaan",
+        "D. Richards",
+        "N. Meader",
+        "R. Churchill"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1002/14651858.CD013305.pub2",
+      "url": "https://doi.org/10.1002/14651858.CD013305.pub2",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cochrane Database of Systematic Reviews"
+      }
+    },
+    {
+      "key": "santos-2017",
+      "title": "A client-level session-by-session evaluation of behavioral activation's mechanism of action",
+      "authors": [
+        "M. M. Santos",
+        "J. R. Rae",
+        "G. A. Nagy",
+        "K. E. Manbeck",
+        "G. D. Hurtado",
+        "P. West",
+        "A. Santiago-Rivera",
+        "J. W. Kanter"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2016.07.003",
+      "url": "https://doi.org/10.1016/j.jbtep.2016.07.003",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "kanter-2010",
+      "title": "What is behavioral activation? A review of the empirical literature",
+      "authors": [
+        "J. W. Kanter",
+        "R. C. Manos",
+        "W. M. Bowe",
+        "D. E. Baruch",
+        "A. M. Busch",
+        "L. C. Rusch"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2010.04.001",
+      "url": "https://doi.org/10.1016/j.cpr.2010.04.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "ekers-2014",
+      "title": "Behavioural activation for depression; an update of meta-analysis of effectiveness and sub group analysis",
+      "authors": [
+        "D. Ekers",
+        "L. Webster",
+        "A. Van Straten",
+        "P. Cuijpers",
+        "D. Richards",
+        "S. Gilbody"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pone.0100100",
+      "url": "https://doi.org/10.1371/journal.pone.0100100",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "mazzucchelli-2010",
+      "title": "Behavioral activation interventions for well-being: A meta-analysis",
+      "authors": [
+        "T. G. Mazzucchelli",
+        "R. T. Kane",
+        "C. S. Rees"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1080/17439760903569154",
+      "url": "https://doi.org/10.1080/17439760903569154",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "cuijpers-2026",
+      "title": "Behavioral activation for depression: A comprehensive systematic review and meta-analysis",
+      "authors": [
+        "P. Cuijpers",
+        "M. Ciharova",
+        "L. Tong",
+        "Y. Liu",
+        "A. A. Sprenger",
+        "C. Miguel",
+        "E. Karyotaki",
+        "M. Harrer"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2026.102783",
+      "url": "https://doi.org/10.1016/j.cpr.2026.102783",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "ekers-2008",
+      "title": "A meta-analysis of randomized trials of behavioural treatment of depression",
+      "authors": [
+        "D. Ekers",
+        "D. Richards",
+        "S. Gilbody"
+      ],
+      "publication_year": 2008,
+      "type": "meta_analysis",
+      "doi": "10.1017/S0033291707001614",
+      "url": "https://doi.org/10.1017/S0033291707001614",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine"
+      }
+    },
+    {
+      "key": "richards-2016",
+      "title": "Cost and Outcome of Behavioural Activation versus Cognitive Behavioural Therapy for Depression (COBRA): a randomised, controlled, non-inferiority trial",
+      "authors": [
+        "D. A. Richards",
+        "D. Ekers",
+        "D. McMillan",
+        "R. S. Taylor",
+        "S. Byford",
+        "F. C. Warren"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/S0140-6736(16)31140-0",
+      "url": "https://doi.org/10.1016/S0140-6736(16)31140-0",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Lancet"
+      }
+    },
+    {
+      "key": "janssen-2021",
+      "title": "How does behavioural activation work? A systematic review of the evidence on potential mediators",
+      "authors": [
+        "N. P. Janssen",
+        "G. J. Hendriks",
+        "C. T. Baranelli",
+        "P. Lucassen",
+        "R. Oude Voshaar",
+        "J. Spijker",
+        "M. J. H. Huibers"
+      ],
+      "publication_year": 2021,
+      "type": "review",
+      "doi": "10.1159/000509820",
+      "url": "https://doi.org/10.1159/000509820",
+      "publisher": "Karger",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32898847/"
+      }
+    },
+    {
+      "key": "stein-2021",
+      "title": "Looking beyond depression: a meta-analysis of the effect of behavioral activation on depression, anxiety, and activation",
+      "authors": [
+        "A. T. Stein",
+        "E. Carl",
+        "P. Cuijpers",
+        "E. Karyotaki",
+        "J. A. J. Smits"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1017/S0033291720000239",
+      "url": "https://doi.org/10.1017/S0033291720000239",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Behavioural activation (BA) is a short, structured talking therapy for depression. It helps people get back into their lives through planned activity: approaching what they have been avoiding and moving toward what matters to them.",
+      "scope": "The standard meaning across UK and US clinical reviews and trials of adults with depression.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Versions differ a little: some stress avoidance, some stress bringing back rewarding experiences."
+      ],
+      "evidence": [
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "BA uses activity scheduling to help people approach what they avoid and refocus on their goals and valued directions.",
+          "source_excerpt": "focuses on activity scheduling to encourage patients to approach activities that they are avoiding"
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Background",
+          "evidence_summary": "Describes BA as a brief therapy that changes how a person interacts with their surroundings.",
+          "source_excerpt": "a brief psychotherapeutic approach that seeks to change the way a person interacts with their environment"
+        },
+        {
+          "source": "santos-2017",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "BA techniques aim to reduce avoidance and help people re-engage in life in line with their values and goals.",
+          "source_excerpt": "focus on activating clients to decrease avoidance and re-engage in life, in ways that are specific to the client's values and goals"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Every version of BA includes logging what you do and how you feel, and planning activities ahead. Some versions add work on values and goals, skills training, relaxation, rewards for progress, and work on avoidance and brooding.",
+      "scope": "Versions of BA described in published trials, mostly with adults with depression.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The list was built from how trials described their treatments, not from one agreed manual."
+      ],
+      "evidence": [
+        {
+          "source": "kanter-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists BA components across versions and finds monitoring and scheduling in all of them.",
+          "source_excerpt": "activity monitoring and scheduling were shown to be constant components across interventions"
+        },
+        {
+          "source": "ekers-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Names self-monitoring, activity scheduling, functional analysis and values assessment as core elements, and contrasts simple with complex BA.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "BA sees avoidance as what keeps low mood going: staying in bed, withdrawing or brooding gives quick relief from painful thoughts, feelings or situations, but it narrows life, cuts people off from what could lift their mood, and can create new problems.",
+      "scope": "A clinical model from BA reviews about adults with low mood or depression.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is a model described in reviews, not a chain of causes that has been tested directly."
+      ],
+      "evidence": [
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Ferster's model; Boxes 2 and 3",
+          "evidence_summary": "Activities can work as escape from painful thoughts, feelings or situations; examples include not answering the phone, too much time in bed and ruminating.",
+          "source_excerpt": "activities function as avoidance and escape from aversive thoughts, feelings or external situations"
+        },
+        {
+          "source": "mazzucchelli-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Avoidance eases short-term distress at the cost of fewer chances for rewarding experiences and more life problems.",
+          "source_excerpt": "at the longer-term cost of reducing opportunities to contact these very reinforcers and by creating or exacerbating life problems"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "BA's approach is to act on a plan, not on mood, instead of waiting to \"feel like it\". The idea is that action tends to come first, and motivation and mood tend to follow.",
+      "scope": "A clinical principle of BA for adults with low mood or depression.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Motivation follows action\" has not been tested directly; it is how BA clinicians describe the approach."
+      ],
+      "evidence": [
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Obstacles section",
+          "evidence_summary": "Waiting to feel motivated is the most common obstacle; people should act by the plan, and doing so changes how they think and feel and raises motivation.",
+          "source_excerpt": "they should always act according to the plan ... not according to how they feel"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "For adults with depression, BA works better than control groups and about as well as other talking therapies, including CBT (cognitive behavioural therapy).",
+      "scope": "Adults with depression in randomised trials, mostly outpatients supported by a trained worker.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Certainty of the evidence was rated low to moderate, and the same trials appear in several reviews.",
+        "This is an average across trials, not a promise for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 105 trials, BA beat control groups for adult outpatients and showed no significant difference from other therapies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Main results",
+          "evidence_summary": "No difference found between BA and CBT across 5 trials, at moderate certainty.",
+          "source_excerpt": "may be no less effective than CBT"
+        },
+        {
+          "source": "ekers-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 17 trials, behavioural treatment beat controls and was equal to CBT.",
+          "source_excerpt": "equal to cognitive behavioural therapy"
+        },
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Findings",
+          "evidence_summary": "In 440 UK adults, BA from junior mental health workers did no worse than CBT from therapists at 12 months.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "How BA works is not settled. A review of 14 studies found only weak evidence that doing more, or getting more reward from life, is what lowers depression.",
+      "scope": "Studies of adults having BA for depression.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Weak evidence for a reason is not evidence against it; the studies were few and used mixed questionnaires."
+      ],
+      "evidence": [
+        {
+          "source": "janssen-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 14 studies with formal mediation analyses, support for activation or reward as the route to improvement was weak.",
+          "source_excerpt": "The evidence for both activation and environmental reward as mediators was weak"
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Authors' conclusions",
+          "evidence_summary": "Calls for research on how BA works.",
+          "source_excerpt": null
+        },
+        {
+          "source": "santos-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that understanding of how BA works is limited.",
+          "source_excerpt": "Our understanding of how Behavioral Activation (BA) for depression works is limited"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "BA's results vary a lot between trials, many trials are low quality, and some reviews found signs that positive results were more likely to be published. So BA will not help everyone, and the average benefit may be overstated.",
+      "scope": "Trials of BA for adults with depression.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Reviews disagree on publication bias: one found signs of it, another did not."
+      ],
+      "evidence": [
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High variation between trials, a prediction range that crosses zero, and only 40 of 105 trials at low risk of bias.",
+          "source_excerpt": null
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Main results",
+          "evidence_summary": "BA's advantage over usual care disappeared in worst-case and intention-to-treat checks.",
+          "source_excerpt": "confidence in these findings is limited"
+        },
+        {
+          "source": "stein-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Study quality was generally low and there were signs of publication bias.",
+          "source_excerpt": "Study quality was generally low, and there was evidence of publication bias"
+        },
+        {
+          "source": "ekers-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Most studies were low quality with short follow-up, though no sign of publication bias was found.",
+          "source_excerpt": "Study quality was low in the majority of studies and follow-up time periods short"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Nearly all BA evidence is from adults with depression (diagnosed or just below that level), mostly helped by a trained worker. There are too few trials in children and teens, self-guided BA helps less, and no study has tested BA through an AI companion.",
+      "scope": "The BA evidence base as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No AI companion study\" means none was found in searches, not that a study proved it does not work."
+      ],
+      "evidence": [
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Too few trials in children and teenagers (4); self-guided BA had a smaller effect than BA overall.",
+          "source_excerpt": null
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Selection criteria",
+          "evidence_summary": "Included only adults with diagnosed or subthreshold depression, and excluded inpatients.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "BA trials do not cover people in crisis: the large COBRA trial left out people who were acutely suicidal or had attempted suicide in the past two months, and the Cochrane review left out trials with hospital inpatients.",
+      "scope": "Shown for one large trial and one review; other trials may differ.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not every trial has been checked for the same exclusions."
+      ],
+      "evidence": [
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Methods, participants",
+          "evidence_summary": "Excluded people who were acutely suicidal or had recently attempted suicide, along with drug or alcohol dependence, bipolar disorder or psychosis.",
+          "source_excerpt": "were acutely suicidal or had attempted suicide in the previous 2 months"
+        },
+        {
+          "source": "uphoff-2020",
+          "stance": "supports",
+          "source_locator": "Selection criteria",
+          "evidence_summary": "Trials in inpatient settings were excluded.",
+          "source_excerpt": "We excluded RCTs conducted in inpatient settings"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+  }
+}

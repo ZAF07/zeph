@@ -1,0 +1,439 @@
+{
+  "framework": {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  "item": {
+    "slug": "three-kinds-of-friendship",
+    "name": "Three kinds of friendship",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Aristotle's idea that friendship (goodwill that both people feel and both know about) comes in three kinds, sorted by what each loves in the other: what the other is useful for, the fun or pleasure they bring, or who they are, their good character. It is about why two people are friends, not how close they are or how many friends someone has.",
+    "explanation": "From the inside, this often shows up as puzzlement or guilt when a friendship fades: a work friend who vanished after a job change, a party friend who went quiet once someone had a baby, a friend who only calls when they need something. Aristotle's view is that friendships of use or pleasure are still friendships, in a looser sense, and that it is not unnatural for them to end when what held them goes; a character friendship, where each wishes the other well for who they are, is rarer and slower to build. Aristotle thought many quarrels come from a mismatch: one person thought they were loved for themselves, while the other was in it for use or fun. This is a lens from philosophy, not a tested theory, and having friendships of use or pleasure does not make anyone a lesser person or a failure. Zeph could explore what the friendship was built around, what changed, whether the two of them saw it the same way, and what the person would like to keep or honour from it.",
+    "mechanism": "In Aristotle's account, a use or pleasure friendship rests on something other than the person, so it ends easily once one of them stops being useful or fun, for example when a shared job, course or hobby ends. A character friendship lasts better because character is fairly stable, but it needs a lot of time together, so it is rare and possible with only a few people. He held that distance pauses the activity of friendship rather than ending it, though a long absence can make friends forget it. Modern studies sit nearby without testing this: in one study of students starting college, keeping in touch mattered more for how much best friendships faded than distance itself did.",
+    "components": [
+      {
+        "name": "Friendship of use",
+        "description": "Each values what the other is useful for, like a colleague, study partner or business contact. Aristotle still counts it as a friendship, though it tends to end when the usefulness does."
+      },
+      {
+        "name": "Friendship of pleasure",
+        "description": "Each values the fun or enjoyment the other brings, like a party friend or a gym or gaming mate. Tends to change when tastes or routines change."
+      },
+      {
+        "name": "Friendship of character",
+        "description": "Each wishes the other well for who they are. Also useful and pleasant, but slow to build, needs lots of time together, and is possible with only a few people."
+      }
+    ],
+    "indicators": [
+      "says a friendship faded after they left a job, a course, a team or a city: \"we just stopped seeing each other\"",
+      "says \"they only ever call when they need something\" or \"we only ever talk about work\"",
+      "says \"we used to have so much fun, but now we have nothing to talk about\" after one of them had a baby, changed interests or stopped going out",
+      "feels hurt or used: \"I thought we were real friends, but they were only there for the parties\"",
+      "feels guilty for letting an old friendship go, or asks whether it was ever real",
+      "says they have lots of mates but no one they could really confide in, or wonders why new friendships stay shallow",
+      "worries that a close friend who moved away is slipping, or no longer \"counts\""
+    ],
+    "applicability": [
+      "When a person is puzzled, sad or guilty about a friendship that faded after a shared setting ended (a job, a course, a team, a city).",
+      "When they feel used, or feel a friend saw the friendship differently from them.",
+      "When they wonder why they have many friendly contacts but few close friends, or why closeness takes so long to build.",
+      "When a close friend has moved away and they worry the friendship is ending."
+    ],
+    "limitations": [
+      "A philosophy concept, not a tested psychological theory. No study sorts friendships into use, pleasure and character, so Zeph should never say research confirms Aristotle. Findings on contact and time together are nearby points only.",
+      "Friendships of use or pleasure are not fake, and having them does not make anyone a lesser person or a failure. A common myth says Aristotle thought only character friendships are real; in fact he calls all three friendships. Scholars also disagree on how much use and pleasure friends care for each other's own sake, so Zeph should not say they \"don't really care\".",
+      "Myth: \"if a friendship ended, it was never real\". Aristotle treats endings as normal for use and pleasure friendships, discusses character friendships ending too, and suggests remembering the closeness that was there. A fading friendship does not show either person lacks good character.",
+      "Myth: \"Aristotle said you can only have about five real friends\". He gives no number; character friends are few because you can only share your life with a few. Nor did he define a friend in the Ethics as \"a single soul dwelling in two bodies\"; that is a later anecdote about him.",
+      "Aristotle's remark that older people are not much given to friendship and seek useful ties should not be applied to older adults. One long-term study found their networks shrank mostly through losing loose contacts, while close ties stayed fairly stable.",
+      "Often confused with communal versus exchange relationships (whether people give to meet a need or to repay a debt). That is about the rules of giving; Aristotle's kinds are about why you love the person.",
+      "May not fit when a friendship ended through betrayal, a fight or abuse (then the question is about harm and trust), when the person is lonely in general rather than puzzled by one friendship, or for family ties, which Aristotle's wider word philia covered but which the three-way split fits less well."
+    ],
+    "aliases": [
+      "Aristotle on friendship",
+      "Aristotle's three types of friendship",
+      "friendships of utility, pleasure and virtue",
+      "friendship of the good",
+      "perfect friendship",
+      "virtue friendship",
+      "philia"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "aristotle-ne-8-ross",
+      "title": "Nicomachean Ethics, Book VIII (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Aristotle/nicomachaen.8.viii.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908."
+      }
+    },
+    {
+      "key": "aristotle-ne-1157b-rackham",
+      "title": "Nicomachean Ethics, Bekker page 1157b (tr. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:bekker%20page=1157b",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "note": "Loeb Classical Library."
+      }
+    },
+    {
+      "key": "aristotle-ne-1165b-rackham",
+      "title": "Nicomachean Ethics, Bekker page 1165b (tr. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:bekker%20page=1165b",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "note": "Loeb Classical Library."
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2001, revised 11 Aug 2026. Section 9, Friendship."
+      }
+    },
+    {
+      "key": "helm-sep-friendship",
+      "title": "Friendship",
+      "authors": [
+        "Bennett Helm"
+      ],
+      "publication_year": 2021,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/friendship/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2005, revised 30 Jul 2021."
+      }
+    },
+    {
+      "key": "oswald-clark-2003",
+      "title": "Best friends forever?: High school best friendships and the transition to college",
+      "authors": [
+        "Debra L. Oswald",
+        "Eddie M. Clark"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1111/1475-6811.00045",
+      "url": "https://doi.org/10.1111/1475-6811.00045",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "wrzus-2013",
+      "title": "Social network changes and life events across the life span: A meta-analysis",
+      "authors": [
+        "Cornelia Wrzus",
+        "Martha Hänel",
+        "Jenny Wagner",
+        "Franz J. Neyer"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0028601",
+      "url": "https://doi.org/10.1037/a0028601",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "hall-2012",
+      "title": "Friendship standards: The dimensions of ideal expectations",
+      "authors": [
+        "Jeffrey A. Hall"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0265407512448274",
+      "url": "https://doi.org/10.1177/0265407512448274",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "For Aristotle, friendship is goodwill (wishing someone well) that is returned and that both people know about. There are three kinds, depending on what each loves in the other: usefulness, pleasure, or good character.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Aristotle's word, philia, is wider than English \"friendship\" and also covers family and fellow citizens."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 2-3",
+          "evidence_summary": "Defines friendship as returned goodwill that both recognise, and names three kinds, matching the three things that are lovable.",
+          "source_excerpt": "three kinds of friendship, equal in number to the things that are lovable"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Reads Aristotle as defining friendship as returned goodwill that each sees in the other, with three bases.",
+          "source_excerpt": "friendship is reciprocal good will, provided that each recognizes the presence of this attitude in the other"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "In a character friendship, each wishes the other well for the other's own sake, because of who they are. Such friends are also useful and pleasant to each other, so this kind contains the other two.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Aristotle ties it to people \"alike in virtue\". That does not mean a friendship that fades shows either person lacks good character."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 3",
+          "evidence_summary": "Describes the friendship of good people who wish each other well for their own sake, and who are also useful and pleasant to each other.",
+          "source_excerpt": "the good are both good without qualification and useful to each other"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship (1156b9-11)",
+          "evidence_summary": "Notes that character friendships are also advantageous and pleasant.",
+          "source_excerpt": "there is considerable pleasure in these relationships as well"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "In Aristotle's view, use and pleasure friendships end easily when the thing that held them goes: \"if the one party is no longer pleasant or useful the other ceases to love him\". He thinks it \"not unnatural\" that such a friendship is broken off.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Aristotle's account of why these friendships end, not a tested cause."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 3",
+          "evidence_summary": "Says use and pleasure friendships dissolve once one person stops being useful or pleasant.",
+          "source_excerpt": "if the one party is no longer pleasant or useful the other ceases to love him"
+        },
+        {
+          "source": "aristotle-ne-1165b-rackham",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3 (Bekker 1165b)",
+          "evidence_summary": "Says that when a friendship rests on use or pleasure, breaking it off once that is gone is not unnatural.",
+          "source_excerpt": "it is not unnatural that it should be broken off when our friends no longer possess the attribute of being useful or agreeable"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Reads the lesser friendships as easily and abruptly broken off.",
+          "source_excerpt": "ready to break off their association abruptly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Aristotle says character friendship lasts because character is fairly stable. But it is rare, needs \"time and familiarity\", and is possible with only a few people: \"a wish for friendship may arise quickly, but friendship does not\".",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Permanent\" is Aristotle's word; he also discusses character friendships that end, so it does not mean true friendships never end.",
+        "Aristotle gives no fixed number of such friends."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 3 and 6",
+          "evidence_summary": "Calls character friendship lasting but rare, slow to form, needing time together, and possible with only a few.",
+          "source_excerpt": "a wish for friendship may arise quickly, but friendship does not"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Reads Aristotle as saying this friendship needs a great deal of time together, so one can have at most a handful.",
+          "source_excerpt": "at most a handful"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Aristotle held that distance pauses the activity of friendship, not the friendship itself. But he also said a long absence can make friends forget it, quoting a poet: \"Full many a man finds friendship end / For lack of converse with his friend.\"",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one passage in two translations; no scholarly reading of it was checked.",
+        "Aristotle's view, not a research result."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 5",
+          "evidence_summary": "Says distance breaks off only the activity of friendship, but a lasting absence can make people forget the friendship.",
+          "source_excerpt": "distance does not break off the friendship absolutely, but only the activity of it"
+        },
+        {
+          "source": "aristotle-ne-1157b-rackham",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 5 (Bekker 1157b)",
+          "evidence_summary": "Same passage in Rackham, with the quoted verse about friendship ending for lack of talk.",
+          "source_excerpt": "Full many a man finds friendship end / For lack of converse with his friend"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Scholars disagree on how much care use and pleasure friendships hold. Kraut reads Aristotle as keeping care for the other's own sake mainly for character friendship; Cooper argues use and pleasure friends also wish each other well for their own sake.",
+      "scope": "A live debate among readers of Aristotle; not settled either way.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Cooper's side is known here only through a note in the SEP entry on friendship; his paper was not read.",
+        "Either way, Aristotle still calls all three friendships, so Zeph should never say use or pleasure friends don't really care."
+      ],
+      "evidence": [
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Says Aristotle first seems to allow goodwill in all three kinds, then speaks as if only character friendship has it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helm-sep-friendship",
+          "stance": "supports",
+          "source_locator": "Section 1 and note 2",
+          "evidence_summary": "Presents use and pleasure friendships as deficient on the usual reading, and notes Cooper's argument that their members are also wished well for their own sake.",
+          "source_excerpt": "Cooper (1977a) tries to refute this understanding of Aristotle"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In one study, high-school best friendships tended to weaken in the first year of college. Distance itself did not predict this, but how much the friends kept talking did.",
+      "scope": "One study of US students moving from high school to college; self-reported; sample size not in the abstract.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A nearby point, not a test of Aristotle's three kinds.",
+        "One transition in one study; read from the abstract."
+      ],
+      "evidence": [
+        {
+          "source": "oswald-clark-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Best friendships declined over the first college year; proximity did not affect them, while level of communication softened the decline.",
+          "source_excerpt": "Proximity did not influence the friendships; however, level of communication did moderate friendship deterioration"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "No study tests Aristotle's three kinds. Research shows friendships fade when contact, shared settings and time together drop away, which sits close to his account, but it does not confirm his scheme.",
+      "scope": "Applies to the whole item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Based on a search that was not exhaustive.",
+        "Modern measures sort what people expect of friends (such as enjoyment, practical help, closeness), not why they love them."
+      ],
+      "evidence": [
+        {
+          "source": "hall-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sorts what people expect from an ideal friend into six standards; these are expectations, not kinds of friendship, and the paper does not link them to Aristotle.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wrzus-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sorts networks by role (friends, family, coworkers), not by what holds a friendship together.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Presents the three kinds as Aristotle's philosophical account.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+  }
+}

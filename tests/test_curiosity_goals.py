@@ -40,7 +40,7 @@ from tests.test_curiosities import (
 )
 from tests.test_curiosities_ask_by_migration import add_curiosity, add_user
 from tests.test_curiosity_pace import NOW
-from tests.test_curiosity_pace_in_replies import NONE_OFFERED, raise_first, send
+from tests.test_curiosity_pace_in_replies import raise_first, send
 from tests.test_needs_treat_curiosities import set_treatment
 from tests.test_older_summaries import set_settings
 from tests.test_photo_viewing import stored_setting
@@ -284,7 +284,7 @@ def test_a_partly_learned_curiosity_is_offered_again_only_after_the_wait(
     clock.advance(timedelta(days=1, hours=1))
     after_the_wait = send(client, chat_model, clock, "morning again")
 
-    assert NONE_OFFERED in too_soon
+    assert f"] {PRESENTATION}" not in too_soon
     assert f"[1] {PRESENTATION}" in after_the_wait
 
 

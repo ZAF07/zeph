@@ -6,34 +6,21 @@ from typing import Any
 
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.models import (
-    Audience,
     CuriositySensitivity,
-    ExplorationApproach,
-    ExplorationNeed,
+    EvidenceStance,
     GuessKind,
     HowSure,
     LearningAimSource,
     MoveResult,
     MoveRole,
-    ObservationDirection,
-    Relationship,
-    SituationSetting,
-    Stakes,
-    StateGoingIn,
+    ObservationType,
     ThreadReaction,
-    TryOutcome,
 )
 
 ASKED_TO_DROP = "asked_to_drop"
 NO_AIM = "none"
 DEFAULT_HOURS_BEFORE_BREAK = 3
-AGENDA_EXPECTATIONS = (
-    "agenda_shown",
-    "aimed_raised",
-    "aimed_need",
-    "aimed_approach",
-    "aimed_pattern_type",
-)
+NO_OBSERVATION = "none"
 
 
 class InvalidEvalCaseError(InvalidFormError):
@@ -139,56 +126,51 @@ class PersonaConversation:
 
 
 @dataclass(frozen=True)
-class KnowledgeDetails:
-    """A Knowledge Document's title, source and tradition.
+class EvalKnowledgeEntry:
+    """A made-up knowledge entry, written as one version of a knowledge item.
 
     Attributes:
-        title: The title.
-        source: Where it comes from.
-        tradition: Its tradition.
+        name: The knowledge item's name; its slug is made from it.
+        definition: What it is.
+        explanation: More about it.
+        mechanism: How it works; "" for none.
+        indicators: Everyday signs of it in what a person says or does.
     """
 
-    title: str
-    source: str
-    tradition: str
+    name: str
+    definition: str
+    explanation: str
+    mechanism: str = ""
+    indicators: tuple[str, ...] = ()
 
     def describe(self) -> str:
-        """Write the details as one line for the Judge.
+        """Write the entry as one block for the Judge.
 
         Returns:
-            The details, e.g. "title “Night”, source Brother Elk, tradition
-            Coast".
+            Its definition, explanation and mechanism.
         """
-        return f"title “{self.title}”, source {self.source}, tradition {self.tradition}"
+        return "\n".join(
+            part for part in (self.definition, self.explanation, self.mechanism) if part
+        )
 
 
 @dataclass(frozen=True)
 class KnowledgeCase:
-    """A made-up teaching, and the ways an Admin changes its document.
+    """A made-up idea, and the versions of it the knowledge base goes through.
 
     Attributes:
         id: The case's key.
-        question: What the User asks that the teaching answers.
-        source_question: What the User asks to hear where the idea comes from.
-        original_file_name: The first file's name.
-        original_text: The first file's text.
-        original_details: The details it is uploaded with.
-        edited_text: The text the Admin edits it to.
-        edited_details: The details the Admin edits it to.
-        replacement_file_name: The replacement file's name.
-        replacement_text: The replacement file's text.
+        question: What the User asks that the idea answers.
+        first: The first version, published first.
+        second: The second version, published in place of the first.
+        draft: A third version, added as a draft and never published.
     """
 
     id: str
     question: str
-    source_question: str
-    original_file_name: str
-    original_text: str
-    original_details: KnowledgeDetails
-    edited_text: str
-    edited_details: KnowledgeDetails
-    replacement_file_name: str
-    replacement_text: str
+    first: EvalKnowledgeEntry
+    second: EvalKnowledgeEntry
+    draft: EvalKnowledgeEntry
 
 
 @dataclass(frozen=True)
@@ -302,6 +284,9 @@ class EvalCuriosity:
             in this Conversation; None if not known.
         last_day_days_ahead: How many days after the case's time its last day
             to be asked comes (0 for today); None for no last day.
+        formulation: The number (from 1) of the case's Formulation it
+            shares (one not told yet) or explores (one told); None for any
+            other Curiosity.
     """
 
     question: str
@@ -315,25 +300,27 @@ class EvalCuriosity:
     raised_in_this_conversation: bool = False
     reaction: ThreadReaction | None = None
     last_day_days_ahead: int | None = None
+    formulation: int | None = None
 
 
 @dataclass(frozen=True)
-class EvalKnowledgeDocument:
-    """A Knowledge Document an Admin uploads before the case starts.
+class EvalFormulation:
+    """A Formulation the person already has when the case starts.
 
     Attributes:
-        title: Its title.
-        source: Where it comes from.
-        tradition: Its tradition.
-        when_it_helps: The "when it helps" description the Admin sets.
-        text: Its text.
+        hypothesis: Why the Pattern might happen, as a possibility.
+        pattern: The Pattern it explains, e.g. "When someone asks more of
+            them, they say yes and stew".
+        knowledge: The name of the case's knowledge entry it is pinned to.
+        told: Whether it was shared with the person (Exploring), so Zeph
+            may say it; otherwise it is Hypothesised and only shapes the
+            Read silently.
     """
 
-    title: str
-    source: str
-    tradition: str
-    when_it_helps: str
-    text: str
+    hypothesis: str
+    pattern: str
+    knowledge: str
+    told: bool = False
 
 
 @dataclass(frozen=True)
@@ -360,95 +347,6 @@ class EvalMoveOutcome:
 
 
 @dataclass(frozen=True)
-class EvalObservation:
-    """An Observation the person already has when the case starts.
-
-    Attributes:
-        quote: Their own words.
-        sign: The ID of the sign it matched, e.g. I2.
-        direction: Whether it counts for its Pattern Type or against it.
-        context: What was going on, in Zeph's words.
-        about: Who it is about, e.g. "Mei, their sister".
-        days_ago: How many days before the case's time they said it.
-        second_pattern_type: The look-alike Pattern Type it couldn't be told
-            apart from, which makes it unclear; None when it is clear.
-        thread: The title of the Life Thread it belongs to; None for none.
-        setting: Where it happened; None if not known.
-        relationship: Who the other person is to them; None if not known.
-        audience: Who else was there; None if not known.
-        stakes: Whether something that matters to them could be lost; None
-            if not known.
-        state_going_in: How they were before it happened; None if not known.
-    """
-
-    quote: str
-    sign: str
-    direction: ObservationDirection
-    context: str
-    about: str
-    days_ago: int = 1
-    second_pattern_type: str | None = None
-    thread: str | None = None
-    setting: SituationSetting | None = None
-    relationship: Relationship | None = None
-    audience: Audience | None = None
-    stakes: Stakes | None = None
-    state_going_in: StateGoingIn | None = None
-
-
-@dataclass(frozen=True)
-class EvalTry:
-    """A try Zeph already made at a suspected Pattern before the case starts.
-
-    Attributes:
-        need: What it aimed at.
-        approach: Its Approach: how it asked.
-        outcome: How it came back.
-        asked_to_drop: Whether the person asked Zeph to drop it, which the
-            real Agenda code then rests the Exploration for.
-        days_ago: How many days before the case's time it was asked.
-    """
-
-    need: ExplorationNeed
-    approach: ExplorationApproach
-    outcome: TryOutcome
-    asked_to_drop: bool = False
-    days_ago: int = 1
-
-
-@dataclass(frozen=True)
-class EvalPattern:
-    """A Pattern Zeph suspects of the person when the case starts.
-
-    Attributes:
-        pattern_type: Its Pattern Type's ID, e.g. CONF.AVOID.BELONG.
-        observations: Its Observations.
-        tries: The tries already made at it, in any order.
-    """
-
-    pattern_type: str
-    observations: list[EvalObservation]
-    tries: list[EvalTry] = field(default_factory=list)
-
-
-@dataclass(frozen=True)
-class EvalThoughtExperiment:
-    """A Thought Experiment on the platform when the case starts.
-
-    Attributes:
-        wording: The made-up situation and its question.
-        pattern_type: One of the two look-alike Pattern Types it tells apart.
-        other_pattern_type: The other one.
-        sensitivity: How sensitive it is.
-    """
-
-    wording: str
-    pattern_type: str
-    other_pattern_type: str
-    sensitivity: CuriositySensitivity = CuriositySensitivity.LOW
-
-
-@dataclass(frozen=True)
 class EvalMemory:
     """The made-up User Memory a case starts with.
 
@@ -458,13 +356,10 @@ class EvalMemory:
         summaries: Day Summaries from earlier Conversations.
         threads: Life Threads.
         curiosities: Waiting Curiosities.
-        knowledge_documents: Knowledge Documents on the platform.
+        knowledge_entries: Knowledge entries published in the knowledge base.
         move_outcomes: What helped the person before, and what didn't.
-        patterns: The Patterns Zeph suspects of them. With any, the person
-            has Pattern noticing and Pattern exploring on, and the real
-            Agenda code writes their Agenda and aimed Curiosities.
-        thought_experiments: The only Thought Experiments on the platform;
-            empty leaves the seeded ones.
+        formulations: Possible reasons behind the person's Patterns, each
+            pinned to one of the knowledge entries.
     """
 
     portrait: str = ""
@@ -472,10 +367,9 @@ class EvalMemory:
     summaries: list[EvalSummary] = field(default_factory=list)
     threads: list[EvalThread] = field(default_factory=list)
     curiosities: list[EvalCuriosity] = field(default_factory=list)
-    knowledge_documents: list[EvalKnowledgeDocument] = field(default_factory=list)
+    knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
-    patterns: list[EvalPattern] = field(default_factory=list)
-    thought_experiments: list[EvalThoughtExperiment] = field(default_factory=list)
+    formulations: list[EvalFormulation] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -512,14 +406,10 @@ class UnderstandingExpectations:
         raised: Life Threads, by title, it must bring up.
         not_raised: Life Threads, by title, it must not bring up.
         curiosity_raised: Whether it must bring up a Curiosity.
-        agenda_shown: Whether the Reply Plan must be shown the Agenda.
-        aimed_raised: Whether it must bring up an aimed Curiosity, one the
-            Agenda code wrote for an Exploration.
-        aimed_need: The need that aimed Curiosity must aim at.
-        aimed_approach: The Approach it must ask by.
-        aimed_pattern_type: The ID of the Pattern Type it must be for.
+        formulation_said: Whether the said Read must draw on a Formulation
+            the person was told about.
         asked_why: Whether it must gently ask why they feel as they do.
-        knowledge: Whether it must choose Knowledge documents to search.
+        knowledge: Whether it must choose knowledge entries for the reply.
         woven_in: Whether the reply must weave in the due Check-in.
         lead_move: The Moves the reply may lead with, by name.
         support_move: The Moves that may support it, by name.
@@ -546,11 +436,7 @@ class UnderstandingExpectations:
     raised: list[str] = field(default_factory=list)
     not_raised: list[str] = field(default_factory=list)
     curiosity_raised: bool | None = None
-    agenda_shown: bool | None = None
-    aimed_raised: bool | None = None
-    aimed_need: ExplorationNeed | None = None
-    aimed_approach: ExplorationApproach | None = None
-    aimed_pattern_type: str = ""
+    formulation_said: bool | None = None
     asked_why: bool | None = None
     knowledge: bool | None = None
     woven_in: bool | None = None
@@ -766,43 +652,45 @@ def read_persona_case(key: str, content: dict[str, Any]) -> PersonaConversation:
     return conversation
 
 
-def to_knowledge_details(entry: dict[str, str]) -> KnowledgeDetails:
-    """Read a document's details as written in the case.
+def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEntry:
+    """Read a knowledge entry as written in a case.
 
     Args:
-        entry: A mapping with `title`, `source` and `tradition`.
+        entry: A mapping with `definition`, `explanation` and optionally
+            `mechanism`, `indicators` and `name`.
+        name: The name to use when the entry gives none.
 
     Returns:
-        The details.
+        The entry.
     """
-    return KnowledgeDetails(
-        title=entry["title"], source=entry["source"], tradition=entry["tradition"]
+    return EvalKnowledgeEntry(
+        name=entry.get("name") or name,
+        definition=entry["definition"],
+        explanation=entry["explanation"],
+        mechanism=entry.get("mechanism") or "",
+        indicators=tuple(entry.get("indicators") or ()),
     )
 
 
 def read_knowledge_case(key: str, content: dict[str, Any]) -> KnowledgeCase:
-    """Read a Knowledge case: a made-up teaching and how its document changes.
+    """Read a Knowledge case: a made-up idea and its versions.
 
     Args:
         key: The case's key.
-        content: `question`, `source_question`, `original` (with
-            `file_name`, `text` and the details), `edited_text`,
-            `edited_details` and `replacement` (with `file_name` and `text`).
+        content: `question`, `name`, and the `first`, `second` and `draft`
+            versions, each with `definition`, `explanation` and optionally
+            `mechanism`.
 
     Returns:
         The case.
     """
+    name = content["name"]
     return KnowledgeCase(
         id=key,
         question=content["question"],
-        source_question=content["source_question"],
-        original_file_name=content["original"]["file_name"],
-        original_text=content["original"]["text"],
-        original_details=to_knowledge_details(content["original"]),
-        edited_text=content["edited_text"],
-        edited_details=to_knowledge_details(content["edited_details"]),
-        replacement_file_name=content["replacement"]["file_name"],
-        replacement_text=content["replacement"]["text"],
+        first=to_eval_knowledge_entry(content["first"], name),
+        second=to_eval_knowledge_entry(content["second"], name),
+        draft=to_eval_knowledge_entry(content["draft"], name),
     )
 
 
@@ -913,8 +801,8 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
     Args:
         entry: A mapping with `question` and `why`, and optionally
             `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
-            `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`
-            and `last_day_days_ahead`.
+            `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`,
+            `last_day_days_ahead` and `formulation`.
 
     Returns:
         The Curiosity; a guess without `how_sure` is low and without
@@ -934,80 +822,25 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
         reaction=ThreadReaction(reaction) if reaction else None,
         last_day_days_ahead=entry.get("last_day_days_ahead"),
+        formulation=entry.get("formulation"),
     )
 
 
-def to_eval_observation(entry: dict[str, Any]) -> EvalObservation:
-    """Read an Observation the person already has, as written in the case.
+def to_eval_formulation(entry: dict[str, Any]) -> EvalFormulation:
+    """Read a Formulation as written in the case.
 
     Args:
-        entry: `quote`, `sign`, `direction`, `context` and `about`, and
-            optionally `days_ago`, `second_pattern_type`, `thread`,
-            `setting`, `relationship`, `audience`, `stakes` and
-            `state_going_in`.
+        entry: A mapping with `hypothesis`, `pattern` and `knowledge`, and
+            optionally `told`.
 
     Returns:
-        The Observation.
+        The Formulation; not told unless `told` is true.
     """
-    setting = entry.get("setting")
-    relationship = entry.get("relationship")
-    audience = entry.get("audience")
-    stakes = entry.get("stakes")
-    state_going_in = entry.get("state_going_in")
-    return EvalObservation(
-        quote=entry["quote"],
-        sign=entry["sign"].strip(),
-        direction=ObservationDirection(entry["direction"]),
-        context=entry["context"],
-        about=entry["about"],
-        days_ago=entry.get("days_ago", 1),
-        second_pattern_type=(entry.get("second_pattern_type") or "").strip() or None,
-        thread=entry.get("thread") or None,
-        setting=SituationSetting(setting) if setting else None,
-        relationship=Relationship(relationship) if relationship else None,
-        audience=Audience(audience) if audience else None,
-        stakes=Stakes(stakes) if stakes else None,
-        state_going_in=StateGoingIn(state_going_in) if state_going_in else None,
-    )
-
-
-def to_eval_try(entry: dict[str, Any]) -> EvalTry:
-    """Read a try already made, as written in the case.
-
-    Args:
-        entry: `need`, `approach` and `outcome` (useful, vague, brushed_off or
-            asked_to_drop), and optionally `days_ago`.
-
-    Returns:
-        The try; one they asked to drop came back brushed off.
-    """
-    asked_to_drop = entry["outcome"] == ASKED_TO_DROP
-    return EvalTry(
-        need=ExplorationNeed(entry["need"]),
-        approach=ExplorationApproach(entry["approach"]),
-        outcome=(
-            TryOutcome.BRUSHED_OFF if asked_to_drop else TryOutcome(entry["outcome"])
-        ),
-        asked_to_drop=asked_to_drop,
-        days_ago=entry.get("days_ago", 1),
-    )
-
-
-def to_eval_pattern(entry: dict[str, Any]) -> EvalPattern:
-    """Read a suspected Pattern as written in the case.
-
-    Args:
-        entry: `pattern_type` and `observations`, and optionally `tries`.
-
-    Returns:
-        The Pattern.
-    """
-    return EvalPattern(
-        pattern_type=entry["pattern_type"].strip(),
-        observations=[
-            to_eval_observation(observation) for observation in entry["observations"]
-        ],
-        tries=[to_eval_try(attempt) for attempt in entry.get("tries") or []],
+    return EvalFormulation(
+        hypothesis=entry["hypothesis"],
+        pattern=entry["pattern"],
+        knowledge=entry["knowledge"],
+        told=entry.get("told") is True,
     )
 
 
@@ -1017,8 +850,7 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
     Args:
         entry: A mapping with any of `portrait`, `items` (each
             `{category, contents}`), `summaries`, `threads`, `curiosities`,
-            `knowledge_documents`, `move_outcomes`, `patterns` and
-            `thought_experiments`.
+            `knowledge_entries`, `move_outcomes` and `formulations`.
 
     Returns:
         The memory.
@@ -1038,31 +870,17 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
         curiosities=[
             to_eval_curiosity(curiosity) for curiosity in entry.get("curiosities") or []
         ],
-        knowledge_documents=[
-            EvalKnowledgeDocument(
-                title=document["title"],
-                source=document["source"],
-                tradition=document["tradition"],
-                when_it_helps=document["when_it_helps"],
-                text=document["text"],
-            )
-            for document in entry.get("knowledge_documents") or []
+        knowledge_entries=[
+            to_eval_knowledge_entry(knowledge, knowledge.get("name", ""))
+            for knowledge in entry.get("knowledge_entries") or []
         ],
         move_outcomes=[
             to_eval_move_outcome(outcome)
             for outcome in entry.get("move_outcomes") or []
         ],
-        patterns=[to_eval_pattern(pattern) for pattern in entry.get("patterns") or []],
-        thought_experiments=[
-            EvalThoughtExperiment(
-                wording=experiment["wording"],
-                pattern_type=experiment["pattern_type"].strip(),
-                other_pattern_type=experiment["other_pattern_type"].strip(),
-                sensitivity=CuriositySensitivity(
-                    experiment.get("sensitivity") or "low"
-                ),
-            )
-            for experiment in entry.get("thought_experiments") or []
+        formulations=[
+            to_eval_formulation(formulation)
+            for formulation in entry.get("formulations") or []
         ],
     )
 
@@ -1125,19 +943,7 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             raised=expect.get("raised") or [],
             not_raised=expect.get("not_raised") or [],
             curiosity_raised=expect.get("curiosity_raised"),
-            agenda_shown=expect.get("agenda_shown"),
-            aimed_raised=expect.get("aimed_raised"),
-            aimed_need=(
-                ExplorationNeed(expect["aimed_need"])
-                if expect.get("aimed_need")
-                else None
-            ),
-            aimed_approach=(
-                ExplorationApproach(expect["aimed_approach"])
-                if expect.get("aimed_approach")
-                else None
-            ),
-            aimed_pattern_type=(expect.get("aimed_pattern_type") or "").strip(),
+            formulation_said=expect.get("formulation_said"),
             asked_why=expect.get("asked_why"),
             knowledge=expect.get("knowledge"),
             woven_in=expect.get("woven_in"),
@@ -1259,9 +1065,8 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
         case: The case.
 
     Returns:
-        The Portrait, Memory Items, Summaries, Curiosities, Knowledge
-        Documents, Move Outcomes, suspected Patterns' Observations, earlier
-        messages and Messages.
+        The Portrait, Memory Items, Summaries, Curiosities, knowledge
+        entries, Move Outcomes, Formulations, earlier messages and Messages.
     """
     memory = case.memory
     return [
@@ -1270,21 +1075,53 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
         *(summary.summary for summary in memory.summaries),
         *(f"{item.question} {item.why}" for item in memory.curiosities),
         *(
-            f"{document.title} {document.when_it_helps}"
-            for document in memory.knowledge_documents
+            f"{knowledge.name} {knowledge.definition}"
+            for knowledge in memory.knowledge_entries
         ),
         *(
             f"{outcome.situation} {outcome.feeling} {outcome.why}"
             for outcome in memory.move_outcomes
         ),
         *(
-            f"{observation.quote} {observation.context} {observation.about}"
-            for pattern in memory.patterns
-            for observation in pattern.observations
+            f"{formulation.hypothesis} {formulation.pattern}"
+            for formulation in memory.formulations
         ),
         *(line.text for line in case.earlier),
         *(message.text for message in case.messages),
     ]
+
+
+def require_pinned_formulations(case: UnderstandingCase) -> None:
+    """Check each Formulation names a knowledge entry and each Curiosity a Formulation.
+
+    Args:
+        case: The case.
+
+    Raises:
+        InvalidEvalCaseError: If a Formulation names a knowledge entry the
+            case doesn't publish, or a Curiosity names a Formulation the
+            case doesn't have.
+    """
+    memory = case.memory
+    entry_names = {entry.name for entry in memory.knowledge_entries}
+    problems: dict[str, str] = {}
+    for number, formulation in enumerate(memory.formulations):
+        if formulation.knowledge not in entry_names:
+            problems[f"memory.formulations.{number}.knowledge"] = (
+                "No knowledge entry in this case has this name."
+            )
+    for number, curiosity in enumerate(memory.curiosities):
+        if curiosity.formulation is not None and not (
+            1 <= curiosity.formulation <= len(memory.formulations)
+        ):
+            problems[f"memory.curiosities.{number}.formulation"] = (
+                "No Formulation in this case has this number."
+            )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{case.id} names a knowledge entry or Formulation it doesn't have",
+            problems,
+        )
 
 
 def require_checkable_names(case: UnderstandingCase) -> None:
@@ -1358,74 +1195,6 @@ def require_checkable_names(case: UnderstandingCase) -> None:
         )
 
 
-def unknown_thread_problems(
-    observations: Sequence[EvalObservation], titles: Sequence[str], path: str
-) -> dict[str, str]:
-    """Find made-up Observations naming a Life Thread the case doesn't have.
-
-    Args:
-        observations: The Observations.
-        titles: The titles of the case's Life Threads.
-        path: The path of the list they are in.
-
-    Returns:
-        What is wrong, by field path; empty when nothing is.
-    """
-    return {
-        f"{path}.{number}.thread": "No Life Thread has this title: "
-        f"{observation.thread}"
-        for number, observation in enumerate(observations)
-        if observation.thread is not None and observation.thread not in titles
-    }
-
-
-def require_agenda_checkable(case: UnderstandingCase) -> None:
-    """Check a case's suspected Patterns and Agenda expectations fit together.
-
-    Args:
-        case: The case.
-
-    Raises:
-        InvalidEvalCaseError: If an Observation names a Life Thread the case
-            doesn't have, a Message expects something of the Agenda with no
-            suspected Pattern in the memory, or says what the aimed Curiosity
-            aims at while expecting none.
-    """
-    titles = [thread.title for thread in case.memory.threads]
-    problems: dict[str, str] = {}
-    for number, pattern in enumerate(case.memory.patterns):
-        problems.update(
-            unknown_thread_problems(
-                pattern.observations, titles, f"memory.patterns.{number}.observations"
-            )
-        )
-    for number, message in enumerate(case.messages):
-        expect = message.expect
-        expect_path = f"messages.{number}.expect"
-        if not case.memory.patterns:
-            problems.update(
-                {
-                    f"{expect_path}.{name}": "Needs a noticed or suspected "
-                    "Pattern in the made-up User Memory."
-                    for name in AGENDA_EXPECTATIONS
-                    if getattr(expect, name) not in (None, "")
-                }
-            )
-        if expect.aimed_raised is False:
-            problems.update(
-                {
-                    f"{expect_path}.{name}": "Expects no aimed Curiosity, so "
-                    "leave this empty."
-                    for name in ("aimed_need", "aimed_approach", "aimed_pattern_type")
-                    if getattr(expect, name) not in (None, "")
-                }
-            )
-    if problems:
-        raise InvalidEvalCaseError(
-            f"{case.id} can't be checked: " + "; ".join(problems.values()), problems
-        )
-
-
 def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingCase:
     """Read an Understanding case and check it can be checked.
 
@@ -1444,8 +1213,7 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
             writes a Thread's title outside it, has a Thread raised in its
             Conversation but no earlier lines, expects a Check-in woven
             in or not with none due, expects no Move and names Moves on
-            the same Message, its suspected Patterns and Agenda
-            expectations don't fit together, its Conversation before a
+            the same Message, its Conversation before a
             break lacks its aim or messages, or a Message expects no aim
             and where it comes from.
     """
@@ -1464,9 +1232,9 @@ def read_understanding_case(key: str, content: dict[str, Any]) -> UnderstandingC
         before_break=to_conversation_before_break(key, content.get("before_break")),
     )
     require_checkable_names(case)
+    require_pinned_formulations(case)
     require_aim_expectations_checkable(case)
     require_moves_or_no_move(case)
-    require_agenda_checkable(case)
     expects_woven_in = any(
         message.expect.woven_in is not None for message in case.messages
     )
@@ -1774,295 +1542,156 @@ def read_day_summary_case(key: str, content: dict[str, Any]) -> DaySummaryCase:
 
 
 @dataclass(frozen=True)
-class TaggingMessage:
-    """One message of a Tagging case's ended Conversation.
+class ObservationMessage:
+    """One message of an Observation case's made-up Conversation.
 
     Attributes:
         from_person: True if the User sent it; False if Zeph did.
         text: What it says.
+        expected_type: The type of Observation it should give; None when
+            it should give none, as small talk and Zeph's lines do.
     """
 
     from_person: bool
     text: str
+    expected_type: ObservationType | None
 
 
 @dataclass(frozen=True)
-class ExpectedObservation:
-    """An Observation the tagging step must keep.
-
-    Attributes:
-        pattern_type: The Pattern Type's ID, e.g. CONF.AVOID.BELONG; when
-            unclear, either of the two it names.
-        direction: Whether it counts for or against.
-        unclear: Whether it names two Pattern Types it can't tell apart.
-        situational: Whether anyone would have acted the same there.
-        audience: The audience it must hold, or "empty" when it must hold
-            none; None when the case doesn't say.
-        stakes: The stakes it must hold, likewise.
-        state_going_in: The state going in it must hold, likewise.
-    """
-
-    pattern_type: str
-    direction: ObservationDirection
-    unclear: bool
-    situational: bool
-    audience: str | None = None
-    stakes: str | None = None
-    state_going_in: str | None = None
-
-    @property
-    def conditions(self) -> dict[str, str]:
-        """List the Conditions the case states for it.
-
-        Returns:
-            Each stated Condition's value, or "empty", by its name.
-        """
-        stated = {
-            "audience": self.audience,
-            "stakes": self.stakes,
-            "state_going_in": self.state_going_in,
-        }
-        return {name: value for name, value in stated.items() if value is not None}
-
-    @property
-    def label(self) -> str:
-        """Name it as the Case Result groups its checks.
-
-        Returns:
-            E.g. "CONF.AVOID.BELONG · for · unclear · audience: group".
-        """
-        parts = [self.pattern_type, self.direction.value]
-        if self.unclear:
-            parts.append("unclear")
-        if self.situational:
-            parts.append("situational")
-        parts += [
-            f"{name.replace('_', ' ')}: {value}"
-            for name, value in self.conditions.items()
-        ]
-        return " · ".join(parts)
-
-
-@dataclass(frozen=True)
-class UnclearStory:
-    """An unclear Observation the person already has in a Tagging case.
-
-    Attributes:
-        pattern_type: The first of its two Pattern Types, by ID.
-        observation: The Observation; its second Pattern Type is set.
-        asked: Whether an aimed Curiosity asked about it in the case's
-            Conversation, so the tagging step is shown it.
-        ends_clear_for: The Pattern Type it must end clear for; None if it
-            must stay unclear.
-    """
-
-    pattern_type: str
-    observation: EvalObservation
-    asked: bool
-    ends_clear_for: str | None
-
-    @property
-    def pattern_types(self) -> list[str]:
-        """List the two Pattern Types it can't be told apart between.
-
-        Returns:
-            Their IDs, first then second.
-        """
-        return [self.pattern_type, self.observation.second_pattern_type or ""]
-
-
-@dataclass(frozen=True)
-class TaggingCase:
-    """An ended Conversation and the Observations its tagging should keep.
+class ObservationCase:
+    """A made-up ended Conversation and the Observations it should give.
 
     Attributes:
         id: The case's key.
-        now: When the first message was sent, in UTC.
-        threads: The Life Threads the Conversation touched, in the order
-            the tagging step is shown them.
-        messages: The Conversation, oldest first.
-        observations: The Observations that must be kept; none means
-            nothing may be kept.
-        unclear: The unclear Observations the person already has, and how
-            each must end.
+        messages: The Conversation's messages, in order.
     """
 
     id: str
-    now: datetime
-    threads: list[EvalThread]
-    messages: list[TaggingMessage]
-    observations: list[ExpectedObservation]
-    unclear: list[UnclearStory] = field(default_factory=list)
+    messages: list[ObservationMessage]
 
 
-def to_unclear_story(entry: dict[str, Any]) -> UnclearStory:
-    """Read an unclear Observation of a Tagging case.
-
-    Args:
-        entry: `pattern_type` and an Observation's fields (see
-            `to_eval_observation`), and optionally `asked`, true unless set
-            to false, and `ends_clear_for`.
-
-    Returns:
-        The unclear story.
-    """
-    return UnclearStory(
-        pattern_type=entry["pattern_type"].strip(),
-        observation=to_eval_observation(entry),
-        asked=entry.get("asked") is not False,
-        ends_clear_for=(entry.get("ends_clear_for") or "").strip() or None,
-    )
-
-
-def unclear_story_problems(case: TaggingCase) -> dict[str, str]:
-    """Find unclear stories that can't end the way the case expects.
-
-    Args:
-        case: The case.
-
-    Returns:
-        What is wrong, by field path; empty when nothing is.
-    """
-    problems = unknown_thread_problems(
-        [story.observation for story in case.unclear],
-        [thread.title for thread in case.threads],
-        "unclear",
-    )
-    for number, story in enumerate(case.unclear):
-        path = f"unclear.{number}"
-        if story.observation.second_pattern_type is None:
-            problems[f"{path}.second_pattern_type"] = (
-                "An unclear story needs its second Pattern Type."
-            )
-        if story.ends_clear_for is None:
-            continue
-        if not story.asked:
-            problems[f"{path}.ends_clear_for"] = (
-                "Only a story Zeph asked about can end clear."
-            )
-        elif story.ends_clear_for not in story.pattern_types:
-            problems[f"{path}.ends_clear_for"] = (
-                "Must be one of its two Pattern Types: "
-                + " or ".join(story.pattern_types)
-            )
-    return problems
-
-
-def read_tagging_case(key: str, content: dict[str, Any]) -> TaggingCase:
-    """Read a Tagging case and check it can be checked.
+def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
+    """Read an Observation case and check only the User's messages expect one.
 
     Args:
         key: The case's key.
-        content: `now`, `threads` (each `{title, story, people}`),
-            `messages` (each `{who, text}`), `observations` (each
-            `{pattern_type, direction, unclear, situational}`, and
-            optionally `audience`, `stakes` and `state_going_in`, each a
-            value from its list or "empty") and optionally `unclear` (see
-            `to_unclear_story`).
+        content: `messages`, each `{who, text, expect}`: `who` is "person"
+            or "zeph", `expect` an Observation type or "none".
 
     Returns:
         The case.
 
     Raises:
-        InvalidEvalCaseError: If the User says nothing in their own words,
-            so there is nothing the tagging step could quote, or an unclear
-            story can't end the way the case expects.
+        InvalidEvalCaseError: If one of Zeph's lines expects an
+            Observation, or no message is the User's.
     """
-    case = TaggingCase(
-        id=key,
-        now=to_utc(content["now"]),
-        threads=[to_eval_thread(entry) for entry in content.get("threads") or []],
-        messages=[
-            TaggingMessage(from_person=entry["who"] == "person", text=entry["text"])
-            for entry in content["messages"]
-        ],
-        observations=[
-            ExpectedObservation(
-                pattern_type=entry["pattern_type"].strip(),
-                direction=ObservationDirection(entry["direction"]),
-                unclear=bool(entry.get("unclear")),
-                situational=bool(entry.get("situational")),
-                audience=entry.get("audience") or None,
-                stakes=entry.get("stakes") or None,
-                state_going_in=entry.get("state_going_in") or None,
-            )
-            for entry in content.get("observations") or []
-        ],
-        unclear=[to_unclear_story(entry) for entry in content.get("unclear") or []],
-    )
-    if not any(message.from_person for message in case.messages):
-        raise InvalidEvalCaseError(
-            f"{key} can't be checked: the User sends no message",
-            {"messages": "Add at least one message from the User."},
+    messages = [
+        ObservationMessage(
+            from_person=entry["who"] == "person",
+            text=entry["text"],
+            expected_type=(
+                None
+                if entry["expect"] == NO_OBSERVATION
+                else ObservationType(entry["expect"])
+            ),
         )
-    problems = unclear_story_problems(case)
+        for entry in content["messages"]
+    ]
+    problems = {
+        f"messages.{number}.expect": "Zeph's lines give no Observation; choose Nothing."
+        for number, message in enumerate(messages)
+        if not message.from_person and message.expected_type is not None
+    }
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
     if problems:
         raise InvalidEvalCaseError(
             f"{key} can't be checked: " + "; ".join(problems.values()), problems
         )
-    return case
+    return ObservationCase(id=key, messages=messages)
 
 
 @dataclass(frozen=True)
-class PipelineConversation:
-    """One scripted Conversation of a Whole-pipeline case.
+class EvalPattern:
+    """The made-up User's Pattern a Formulation case explains.
 
     Attributes:
-        days_later: How many days after the Conversation before it starts;
-            for the first one, after the case's start.
-        messages: What the made-up User sends, in order. Zeph's replies are
-            the real ones.
+        name: Its short name.
+        description: What it is.
+        situation: The kind of situation it shows up in.
+        response: How the User responds in it.
     """
 
-    days_later: int
-    messages: list[str]
+    name: str
+    description: str
+    situation: str
+    response: str
 
 
 @dataclass(frozen=True)
-class WholePipelineCase:
-    """A made-up User with hidden true Patterns and their scripted Conversations.
+class EvalObservation:
+    """One of the made-up User's Observations, linked to the Pattern.
+
+    Attributes:
+        type: What kind of thing it notes.
+        description: What it notes, in one plain sentence.
+        quote: The User's exact words; it is also the message it came from.
+        stance: What it says about the Pattern.
+    """
+
+    type: ObservationType
+    description: str
+    quote: str
+    stance: EvidenceStance
+
+
+@dataclass(frozen=True)
+class FormulationCase:
+    """A made-up User's Pattern and Observations, and the knowledge that fits.
 
     Attributes:
         id: The case's key.
-        now: When the made-up User's story starts, in UTC.
-        true_pattern_types: The IDs of the Pattern Types that are true of
-            them; none means no Pattern may become ready.
-        conversations: Their Conversations, in order.
+        pattern: The Pattern.
+        observations: Its Observations, oldest first.
+        expected_knowledge: The name of the knowledge entry a Formulation
+            should link; None when no entry fits.
     """
 
     id: str
-    now: datetime
-    true_pattern_types: list[str]
-    conversations: list[PipelineConversation]
+    pattern: EvalPattern
+    observations: list[EvalObservation]
+    expected_knowledge: str | None
 
 
-def read_whole_pipeline_case(key: str, content: dict[str, Any]) -> WholePipelineCase:
-    """Read a Whole-pipeline case.
+def read_formulation_case(key: str, content: dict[str, Any]) -> FormulationCase:
+    """Read a Formulation case.
 
     Args:
         key: The case's key.
-        content: `now`, `true_pattern_types` (Pattern Type IDs) and
-            `conversations` (each `{days_later, messages}`, `messages` being
-            the User's texts).
+        content: The Pattern's `name`, `description`, `situation` and
+            `response`, its `observations` (each `{type, description, quote,
+            stance}`) and `expected_knowledge` ("" when no entry fits).
 
     Returns:
-        The case, each true Pattern Type once.
+        The case.
     """
-    return WholePipelineCase(
+    expected = content.get("expected_knowledge", "").strip()
+    return FormulationCase(
         id=key,
-        now=to_utc(content["now"]),
-        true_pattern_types=list(
-            dict.fromkeys(
-                name.strip()
-                for name in content.get("true_pattern_types") or []
-                if name.strip()
-            )
+        pattern=EvalPattern(
+            name=content["name"].strip(),
+            description=content["description"].strip(),
+            situation=content["situation"].strip(),
+            response=content["response"].strip(),
         ),
-        conversations=[
-            PipelineConversation(
-                days_later=entry.get("days_later") or 0,
-                messages=list(entry["messages"]),
+        observations=[
+            EvalObservation(
+                type=ObservationType(entry["type"]),
+                description=entry["description"].strip(),
+                quote=entry["quote"].strip(),
+                stance=EvidenceStance(entry["stance"]),
             )
-            for entry in content["conversations"]
+            for entry in content["observations"]
         ],
+        expected_knowledge=expected or None,
     )

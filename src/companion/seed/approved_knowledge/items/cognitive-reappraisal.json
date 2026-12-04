@@ -1,0 +1,814 @@
+{
+  "framework": {
+    "slug": "emotion-regulation-research",
+    "name": "Emotion regulation research",
+    "domain": "psychology",
+    "description": "Research on how people influence which emotions they have, when, how strongly, and how they show them, through strategies such as choosing situations, shifting attention, reinterpreting events or suppressing expression, each with different short- and long-term effects.",
+    "purpose": "Identify how a person tends to handle strong feelings, what each strategy gets them in the moment and what it costs over time, and explore whether a different strategy would fit the situation better.",
+    "limitations": "No strategy is good or bad in every situation; what helps depends on the context and the goal. Much evidence comes from lab tasks and questionnaires. Culture shapes which ways of handling feelings are expected. Zeph should not assume a person 'can't regulate' their emotions or that a strong feeling is a problem."
+  },
+  "item": {
+    "slug": "cognitive-reappraisal",
+    "name": "Cognitive reappraisal",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Changing how you think about a situation, or what it means for you, so that how it makes you feel changes; usually to feel less bad, sometimes to feel more good. In the main model researchers use, it works early, on how the situation is understood, unlike suppression, which hides the outward signs of a feeling already there; and it is not the same as forcing yourself to think positively.",
+    "explanation": "From the inside, a first reading of an event often lands fast (\"she didn't reply because she's angry with me\", \"this ruins everything\") and the feeling follows that reading. Reappraising means pausing on the reading itself: is there another way to see what happened, how likely is the bad version really, and how would it look to someone watching from outside? It is not pretending things are fine, and it is not hiding the feeling. Zeph could explore what the person thinks the event means, what other readings might also fit, how it looks from a step back or through a friend's eyes, and whether the situation can still be changed, since then acting on it may matter more than re-thinking it. If the person already says they try to see things differently, Zeph can build on that rather than teach it.",
+    "mechanism": "How it works is not settled. In the main model researchers use, reappraisal acts early, changing how a situation is understood before the feeling has fully formed, rather than hiding a feeling that is already there. One theory is that it works by changing the story of what is happening (reconstrual) or by changing which goals the situation is judged against (repurposing). In lab experiments, changing how you think about a situation lowers the feeling a small-to-medium amount on average. The cost: researchers argue people often struggle to do it, and in one diary study it gave no help with bad feelings for about half the people; and when a feeling is intense, people tend to choose distraction instead.",
+    "components": [
+      {
+        "name": "Reinterpreting",
+        "description": "Finding another way to read what is happening, so it means something different for you."
+      },
+      {
+        "name": "Reality check",
+        "description": "Questioning how real or likely the bad reading actually is."
+      },
+      {
+        "name": "Distancing",
+        "description": "Stepping back to see the situation as an outside observer would. Some researchers treat it as its own strategy rather than a kind of reappraisal."
+      }
+    ],
+    "indicators": [
+      "feels hurt or angry because of one reading of an event, like \"she didn't reply because she's angry with me\", and hasn't considered any other explanation",
+      "calls a single setback total and final, like \"this ruins everything\" after one bad exam, review or date",
+      "replays a hurtful moment as if it is happening again, from inside it, rather than looking back at it from a distance",
+      "asks \"how do I stop getting so worked up?\" ahead of a stressful event like an exam, a talk or an interview",
+      "keeps feeling stuck on something that really is out of their hands, like a decision someone else has already made, saying \"there's nothing I can do\"",
+      "says they usually try to look at things another way, but can't find a different way to see this one"
+    ],
+    "applicability": [
+      "When someone's feeling hangs on how they read a situation (a late reply, a comment at work, a setback) and they seem stuck on one reading.",
+      "When the situation can't be changed, and the person is looking for a way to feel differently about it rather than fix it.",
+      "Before a stressful event they can see coming, when they ask how to stay calmer about it.",
+      "When they ask for something to try with a feeling. In lab studies, people tend to choose distraction instead when a feeling is intense, so Zeph should check how strong the feeling is right now."
+    ],
+    "limitations": [
+      "A common belief is that reappraisal means forcing yourself to think positively or pretending things are fine. In fact it can mean checking how realistic the bad reading is, or stepping back from it, and researchers treat it as different from positive thinking. Zeph should never push a bright-side reading the person doesn't believe.",
+      "A common belief is that reappraisal is always the healthy choice, and the more the better. Researchers now argue its benefit depends on the person and the situation. People who say they often reappraise do report somewhat better well-being, but the link is small, comes from questionnaires, and does not show that reappraisal causes it; in daily-life studies the benefit varies a lot.",
+      "A common belief is that you can just change how you think and the bad feeling goes away. In lab experiments the effect is small to medium, researchers argue people are often unable to reappraise well, and when feelings are intense people tend to choose distraction. Zeph should say re-thinking \"may\" help, never that it will.",
+      "Whether it helps may depend on whether the problem can be fixed. One study found reappraisal ability went with more depression when stress was controllable, but a larger, pre-planned repeat of a related daily-life study found no evidence that matching the strategy to the situation goes with better well-being. This is contested: when a problem can still be fixed, acting on it may matter more, but Zeph should not state it as settled.",
+      "Often confused with suppression, which hides the outward signs of a feeling already there (a separate item); with distraction, which turns attention away instead of engaging with what the situation means; and with rumination, going over a problem again and again, which is much more strongly linked to mental health problems than low reappraisal is. Reappraising a racing heart before a stressful task as helpful energy is one narrow form, studied in a single lab experiment, not the whole of reappraisal.",
+      "Closely related to cognitive restructuring in CBT (cognitive behavioural therapy, a common talking therapy), which also re-examines thoughts, but restructuring is tailored to the person and done with a therapist. They are not the same thing, and Zeph is not doing CBT.",
+      "Most evidence comes from lab tasks and questionnaires, and how much people say they reappraise in general does not line up well with how much they report doing it day to day. How evenly the findings hold across cultures is not well tested, and no study has tested reappraisal prompted by a chat companion or AI.",
+      "People with mental health conditions report using reappraisal less, but nobody knows which comes first. Zeph should never treat someone's difficulty reappraising as a hint of any condition, or say that not reappraising causes one."
+    ],
+    "aliases": [
+      "reappraisal",
+      "reframing",
+      "cognitive reframing",
+      "reinterpretation",
+      "looking at it another way",
+      "seeing it differently"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "gross-1998",
+      "title": "Antecedent- and response-focused emotion regulation: Divergent consequences for experience, expression, and physiology",
+      "authors": [
+        "James J. Gross"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.74.1.224",
+      "url": "https://doi.org/10.1037/0022-3514.74.1.224",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gross-john-2003",
+      "title": "Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being",
+      "authors": [
+        "James J. Gross",
+        "Oliver P. John"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.2.348",
+      "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "buhle-2014",
+      "title": "Cognitive reappraisal of emotion: A meta-analysis of human neuroimaging studies",
+      "authors": [
+        "J. T. Buhle",
+        "J. A. Silvers",
+        "T. D. Wager",
+        "R. Lopez",
+        "C. Onyemekwu",
+        "H. Kober",
+        "J. Weber",
+        "K. N. Ochsner"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1093/cercor/bht154",
+      "url": "https://doi.org/10.1093/cercor/bht154",
+      "publisher": "Oxford University Press",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cerebral Cortex"
+      }
+    },
+    {
+      "key": "troy-2013",
+      "title": "A person-by-situation approach to emotion regulation: Cognitive reappraisal can either help or hurt, depending on the context",
+      "authors": [
+        "A. S. Troy",
+        "A. J. Shallcross",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613496434",
+      "url": "https://doi.org/10.1177/0956797613496434",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "troy-2010",
+      "title": "Seeing the silver lining: Cognitive reappraisal ability moderates the relationship between stress and depressive symptoms",
+      "authors": [
+        "A. S. Troy",
+        "F. H. Wilhelm",
+        "A. J. Shallcross",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0020262",
+      "url": "https://doi.org/10.1037/a0020262",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "haines-2016",
+      "title": "The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being",
+      "authors": [
+        "S. J. Haines",
+        "J. Gleeson",
+        "P. Kuppens",
+        "T. Hollenstein",
+        "J. Ciarrochi",
+        "I. Labuschagne",
+        "C. Grace",
+        "P. Koval"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/0956797616669086",
+      "url": "https://doi.org/10.1177/0956797616669086",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "willroth-2025",
+      "title": "Preregistered direct replication and extension of \"The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being\"",
+      "authors": [
+        "E. C. Willroth",
+        "G. Young",
+        "B. Q. Ford",
+        "A. Troy",
+        "D. Swierzewicz",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/09567976251335567",
+      "url": "https://doi.org/10.1177/09567976251335567",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "mcrae-2012",
+      "title": "Unpacking cognitive reappraisal: Goals, tactics, and outcomes",
+      "authors": [
+        "K. McRae",
+        "B. Ciesielski",
+        "J. J. Gross"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0026351",
+      "url": "https://doi.org/10.1037/a0026351",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "denny-ochsner-2014",
+      "title": "Behavioral effects of longitudinal training in cognitive reappraisal",
+      "authors": [
+        "B. T. Denny",
+        "K. N. Ochsner"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0035276",
+      "url": "https://doi.org/10.1037/a0035276",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "powers-labar-2019",
+      "title": "Regulating emotion through distancing: A taxonomy, neurocognitive model, and supporting meta-analysis",
+      "authors": [
+        "J. P. Powers",
+        "K. S. LaBar"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.neubiorev.2018.04.023",
+      "url": "https://doi.org/10.1016/j.neubiorev.2018.04.023",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews"
+      }
+    },
+    {
+      "key": "uusberg-2019",
+      "title": "Reappraising reappraisal",
+      "authors": [
+        "A. Uusberg",
+        "J. L. Taxer",
+        "J. Yih",
+        "H. Uusberg",
+        "J. J. Gross"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1177/1754073919862617",
+      "url": "https://doi.org/10.1177/1754073919862617",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion Review"
+      }
+    },
+    {
+      "key": "hu-2014",
+      "title": "Relation between emotion regulation and mental health: A meta-analysis review",
+      "authors": [
+        "Tianqiang Hu",
+        "Dajun Zhang",
+        "Jinliang Wang",
+        "Ritesh Mistry",
+        "Guangming Ran",
+        "Xinqiang Wang"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.2466/03.20.PR0.114k22w4",
+      "url": "https://doi.org/10.2466/03.20.PR0.114k22w4",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Reports"
+      }
+    },
+    {
+      "key": "aldao-2010",
+      "title": "Emotion-regulation strategies across psychopathology: A meta-analytic review",
+      "authors": [
+        "A. Aldao",
+        "S. Nolen-Hoeksema",
+        "S. Schweizer"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2009.11.004",
+      "url": "https://doi.org/10.1016/j.cpr.2009.11.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "goldin-2012",
+      "title": "Cognitive reappraisal self-efficacy mediates the effects of individual cognitive-behavioral therapy for social anxiety disorder",
+      "authors": [
+        "P. R. Goldin",
+        "M. Ziv",
+        "H. Jazaieri",
+        "K. Werner",
+        "H. Kraemer",
+        "R. G. Heimberg",
+        "J. J. Gross"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0028555",
+      "url": "https://doi.org/10.1037/a0028555",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "ford-troy-2019",
+      "title": "Reappraisal reconsidered: A closer look at the costs of an acclaimed emotion-regulation strategy",
+      "authors": [
+        "B. Q. Ford",
+        "A. S. Troy"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1177/0963721419827526",
+      "url": "https://doi.org/10.1177/0963721419827526",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "sheppes-2011",
+      "title": "Emotion-regulation choice",
+      "authors": [
+        "G. Sheppes",
+        "S. Scheibe",
+        "G. Suri",
+        "J. J. Gross"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1177/0956797611418350",
+      "url": "https://doi.org/10.1177/0956797611418350",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "brockman-2017",
+      "title": "Emotion regulation strategies in daily life: Mindfulness, cognitive reappraisal and emotion suppression",
+      "authors": [
+        "R. Brockman",
+        "J. Ciarrochi",
+        "P. Parker",
+        "T. Kashdan"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2016.1218926",
+      "url": "https://doi.org/10.1080/16506073.2016.1218926",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "shurick-2012",
+      "title": "Durable effects of cognitive restructuring on conditioned fear",
+      "authors": [
+        "Ashley A. Shurick",
+        "Jeffrey R. Hamilton",
+        "Lasana T. Harris",
+        "Amy K. Roy",
+        "James J. Gross",
+        "Elizabeth A. Phelps"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0029143",
+      "url": "https://doi.org/10.1037/a0029143",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion",
+        "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3971472/"
+      }
+    },
+    {
+      "key": "wang-yin-2023",
+      "title": "A new understanding of the cognitive reappraisal technique: an extension based on the schema theory",
+      "authors": [
+        "Ya-Xin Wang",
+        "Bin Yin"
+      ],
+      "publication_year": 2023,
+      "type": "review",
+      "doi": "10.3389/fnbeh.2023.1174585",
+      "url": "https://doi.org/10.3389/fnbeh.2023.1174585",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Behavioral Neuroscience"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Cognitive reappraisal is changing how you think about a situation, or what it means for you, so that how it makes you feel changes. It is usually used to feel less bad, but it can also be used to feel more good.",
+      "scope": "The standard meaning across emotion research labs.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Labs word it slightly differently (a stimulus, a situation, an event)."
+      ],
+      "evidence": [
+        {
+          "source": "buhle-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines reappraisal as changing how one thinks about something in order to change its emotional impact; most brain studies used it to lower negative feeling.",
+          "source_excerpt": "involves changing the way one thinks about a stimulus in order to change its affective impact"
+        },
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes cognitive reappraisal as reframing an emotional situation.",
+          "source_excerpt": "cognitive reappraisal (reframing an emotional situation)"
+        },
+        {
+          "source": "mcrae-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People were asked either to increase positive emotion or decrease negative emotion by reappraising.",
+          "source_excerpt": "reappraisal can be implemented in the service of different emotion goals"
+        },
+        {
+          "source": "gross-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The reappraisal instruction asked people to think about a film so that they would feel nothing.",
+          "source_excerpt": "think about the film in such a way that they would feel nothing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In the main model researchers use, reappraisal acts early, on how a situation is understood, before the feeling has fully formed. Suppression acts late, by hiding the outward signs of a feeling that is already there.",
+      "scope": "The process model of emotion regulation, used widely in emotion research.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Early\" and \"late\" are categories in a model, not timings measured in each person."
+      ],
+      "evidence": [
+        {
+          "source": "gross-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes the split between regulating before a feeling forms (reappraisal) and acting on the response afterwards (suppression).",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent team sorts 306 comparisons by stage of the process model, separating changing thoughts from changing the response, such as suppressing expression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measures reappraisal and suppression as the two regulation processes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Reappraisal is not one move. Tactics include reinterpreting what is happening, questioning how real or likely the bad reading is, and stepping back to see it as an outside observer would (distancing).",
+      "scope": "Lab studies of how people reappraise, from several research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Tactic names and boundaries vary between labs; some work treats distancing as its own strategy."
+      ],
+      "evidence": [
+        {
+          "source": "mcrae-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sorted how people reappraised, named a reality challenge tactic, and found different tactics went with different outcomes.",
+          "source_excerpt": "different tactics … associated with different outcomes"
+        },
+        {
+          "source": "denny-ochsner-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trained two reappraisal tactics: distancing and reinterpretation.",
+          "source_excerpt": "two types of reappraisal tactics: psychological distancing and reinterpretation"
+        },
+        {
+          "source": "powers-labar-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes distancing as a tactic that imagines a new perspective to change how close and strong an event feels.",
+          "source_excerpt": "involves simulating a new perspective to alter the psychological distance and emotional impact of a stimulus"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Identifies four types of cognitive change, including perspective taking.",
+          "source_excerpt": "4 types of cognitive change"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "One theory is that reappraisal works by shifting how a situation is judged: either changing the story of what is happening (reconstrual) or changing which goals it is judged against (repurposing).",
+      "scope": "A theoretical framework from one research group, not a tested finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Read from the abstract only; present it as one way researchers explain it."
+      ],
+      "evidence": [
+        {
+          "source": "uusberg-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that reappraisal shifts appraisals by changing either the construal or the set of goals.",
+          "source_excerpt": "either by changing the construal (reconstrual) or by changing the goal set (repurposing)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "A meta-analysis (a study that pools many studies) of 306 lab comparisons found changing how you think had a small-to-medium effect on emotion. Taking another perspective did best; reappraising the feeling itself, rather than the situation, did less well.",
+      "scope": "Lab studies where people were told how to regulate their feelings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An average over very different lab tasks, not what any one person can expect.",
+        "A published comment on this meta-analysis exists and was not read."
+      ],
+      "evidence": [
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cognitive change had a small-to-medium effect overall; perspective taking was strongest and reappraising the emotional response weakest.",
+          "source_excerpt": "cognitive change had a small-to-medium effect (d(+) = 0.36)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "People who say they often reappraise tend to report more positive and less negative emotion, better relationships and better well-being. The links are small and come from questionnaires, so they show the two go together, not that reappraisal causes well-being.",
+      "scope": "Questionnaire studies; one meta-analysis pooled 48 studies with 21,150 participants.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Self-report only; say \"is linked to\", never \"makes you happier\"."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who reappraise more report more positive and less negative emotion, better relationships and better well-being.",
+          "source_excerpt": "reappraisers experience and express greater positive emotion and lesser negative emotion"
+        },
+        {
+          "source": "hu-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 48 studies, reappraisal had small links with better mental health (r = .26 with positive, r = -.20 with negative indicators).",
+          "source_excerpt": null
+        },
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal's link with mental health problems was small to medium.",
+          "source_excerpt": null
+        },
+        {
+          "source": "willroth-2025",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Questionnaire reappraisal went with lower depression (r = -.25).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Whether reappraisal helps may depend on the situation, but this is contested. One study found that being better at reappraising went with less depression when stress couldn't be controlled and more when it could; a larger repeat of a related daily-life study found no such pattern.",
+      "scope": "One cross-sectional study (a snapshot at one point in time) of 170 people; a daily-life study of 74 healthy people, and its preregistered repeat (plan fixed in advance) in 285 U.S. adults.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The repeat study re-ran the daily-life study, not the 170-person study directly.",
+        "A correction to the 170-person study exists and was not read."
+      ],
+      "evidence": [
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Higher reappraisal ability went with less depression under uncontrollable stress, but more depression under controllable stress.",
+          "source_excerpt": "for participants with uncontrollable stress, higher cognitive-reappraisal ability was associated with lower levels of depression"
+        },
+        {
+          "source": "troy-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a community sample of 78 women, high reappraisal ability went with less depression at high stress, with no link at low stress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "haines-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In daily reports over a week, higher well-being went with using reappraisal more when situations felt less controllable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "willroth-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A preregistered direct replication of the daily-life study found no evidence for matching strategy to situation.",
+          "source_excerpt": "We failed to replicate the original findings and found no evidence for the strategy-situation fit hypothesis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Researchers argue that people are often unable to reappraise successfully, and that even when it works, using it to feel better is not always helpful.",
+      "scope": "A review's argument, not one measured result.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Read from the abstract only; say \"researchers argue\"."
+      ],
+      "evidence": [
+        {
+          "source": "ford-troy-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues reappraisal is often not used successfully and is not always helpful even when it works, depending on skill and how intense the stress is.",
+          "source_excerpt": "people are often unable to use reappraisal successfully"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Distraction (turning attention away) is different from reappraisal (engaging with what the situation means). In lab experiments, people chose reappraisal for mild upsetting situations but distraction for intense ones, and distraction also worked.",
+      "scope": "Lab experiments using upsetting pictures and electric shocks.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows what people chose, not that reappraisal fails when feelings are intense."
+      ],
+      "evidence": [
+        {
+          "source": "sheppes-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across three experiments, people preferred distraction for high-intensity situations and reappraisal for low-intensity ones.",
+          "source_excerpt": "engagement reappraisal, which allows emotional processing"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Distraction was an effective way to regulate emotions in experiments.",
+          "source_excerpt": "distraction was an effective way to regulate emotions (d(+) = 0.27)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "In daily life the benefit varies a lot. In one diary study (people reporting each day), reappraisal went with more daily positive feeling but not less negative feeling, and gave no help with negative feeling for about half the people.",
+      "scope": "One daily diary study of 187 people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-report; in the same study, reappraisal went with more negative feeling for 17- to 19-year-olds."
+      ],
+      "evidence": [
+        {
+          "source": "brockman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal went with daily positive but not negative feeling, and gave no benefit for negative feeling in about half the sample.",
+          "source_excerpt": "no benefit to the regulation of negative affect in approximately half the sample"
+        },
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal's link with mental health problems was only small to medium, which the authors call surprising given its place in treatment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "definition",
+      "statement": "Cognitive restructuring, a technique from CBT (cognitive behavioural therapy, a common talking therapy) for spotting and re-examining unhelpful thoughts, is closely related to reappraisal: both reinterpret what set off a feeling. Restructuring is tailored to the person and done with a therapist.",
+      "scope": "Stated in a study's introduction and a theory paper; not tested as a direct comparison.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Closely related, not the same thing; Zeph is not doing CBT."
+      ],
+      "evidence": [
+        {
+          "source": "shurick-2012",
+          "stance": "supports",
+          "source_locator": "Abstract; Introduction (PMC full text)",
+          "evidence_summary": "Calls cognitive restructuring a CBT technique similar to reappraisal; both reinterpret what sets off a feeling, but restructuring is tailored and done with a therapist.",
+          "source_excerpt": "CR and cognitive reappraisal both involve reinterpreting emotion-eliciting stimuli to change their emotional impact"
+        },
+        {
+          "source": "wang-yin-2023",
+          "stance": "supports",
+          "source_locator": "Section 1",
+          "evidence_summary": "Notes reappraisal is commonly used in CBT to help people change their beliefs.",
+          "source_excerpt": "commonly used in cognitive behavioral therapy to help clients modify their belief systems"
+        },
+        {
+          "source": "goldin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Confidence in reappraising rose during CBT and explained part of its effect.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+  }
+}

@@ -38,7 +38,7 @@ def logged_failures() -> Iterator[list[str]]:
     """Collect the failures the app logs on this thread while the block runs.
 
     Yields:
-        The failures so far, e.g. "Could not score Patterns:
+        The failures so far, e.g. "Could not keep Curiosities:
         ValueError('no settings')", oldest first.
     """
     collector = FailureCollector()

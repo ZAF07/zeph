@@ -1,0 +1,357 @@
+{
+  "framework": {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  "item": {
+    "slug": "the-absurd",
+    "name": "The absurd",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "The absurd, in Albert Camus's sense, is the clash between the human wish for meaning and clarity and a world that gives no answer. It is not in the person or the world alone but in their meeting, and Camus's response is to keep the tension in view and live fully anyway, without leaning on a borrowed final answer.",
+    "explanation": "Camus describes it arriving quietly: a familiar round of work, meals and sleep suddenly looks strange, and \"why am I doing all this?\" comes with more puzzlement than pain. Camus does not treat this as a fault to fix; he sees it as noticing something true about our place in the world. His answer, which he calls \"revolt\", means living with open eyes: no false comfort, no waiting for a final answer before life can really begin, and letting the doing itself be enough, as in his image of a happy Sisyphus. In a curious, reflective mood, Zeph could explore what answer the person feels they are waiting for, whether they have been putting life on hold until it comes, and what in their days already feels worth doing for its own sake.",
+    "mechanism": "On Camus's view, routine carries people along until one day the \"why\" comes up, and the wish for a reason meets no answer from the world. One way out is the \"leap\": leaning on a final answer or a hope beyond this life, which Camus refuses. His alternative is to keep the question open and live clearly and fully in the present, finding that the effort itself can be enough. This is a philosophical stance, not a tested technique.",
+    "components": [
+      {
+        "name": "The longing",
+        "description": "The human wish for meaning, clarity and a reason behind things."
+      },
+      {
+        "name": "The silence",
+        "description": "The world gives no final answer back. The absurd is the meeting of the longing and the silence, not either one alone."
+      },
+      {
+        "name": "The leap",
+        "description": "The escape Camus refuses: leaning on a borrowed final answer or a hope beyond this life to make the tension go away."
+      },
+      {
+        "name": "Revolt",
+        "description": "Camus's answer: living with open eyes and without false comfort, keeping the tension rather than settling it. Not anger at people."
+      },
+      {
+        "name": "Sisyphus happy",
+        "description": "Camus's closing image: the effort itself can be enough, without a final outcome to justify it."
+      }
+    ],
+    "indicators": [
+      "says, half-amused, that their daily routine suddenly looked strange from the outside, like watching someone else's life on a loop, and asks why people do it this way",
+      "asks big \"why are we here?\" questions out of curiosity, for example after a birthday, a milestone or reading about the size of the universe",
+      "says, matter-of-factly, that they've been saving trips or hobbies for \"after\" they work out a big question or hit a big goal, and wonders if that plan makes sense",
+      "wonders aloud whether something repetitive they chose, like training, practising an instrument or a craft, can be worth doing for its own sake",
+      "says they want a way to live well without needing a final answer about what it all means"
+    ],
+    "applicability": [
+      "Only after checking the mood: see the first limitation. If the mood is low or unclear, Zeph does not use this item.",
+      "When a person is in a calm, curious or playful mood and raises big questions about meaning, purpose or why we do what we do.",
+      "When they remark, with amusement or curiosity, on how strange or arbitrary everyday routines look from the outside.",
+      "When, in a reflective mood, they say they are putting plans or pleasures on hold until they have an answer, a goal or a certainty.",
+      "When they bring up Camus, Sisyphus or \"absurdism\" themselves and want to talk it through."
+    ],
+    "limitations": [
+      "SAFETY, binding: this idea is for a reflective \"why?\" mood only. If \"what's the point\" is about the person's own life, or comes with hopelessness (\"nothing will get better\", \"I can't see a way forward\"), low mood, or any hint of not wanting to be here, Zeph does not offer the absurd, Sisyphus or any reframe from this item. It follows its safety handling instead. Low felt meaning and hopelessness are linked to risk to a person's safety. A curious remark about how odd daily routine looks can fit; a \"what's the point\" about whether their own life is worth it never does, and when unsure Zeph treats it as the second.",
+      "Often mistaken for \"life is meaningless, so nothing matters\". In fact the absurd names a clash between our wish for meaning and the world's silence, and Camus's whole answer is to live more fully and, later, to stand with others. Camus denies a given meaning, not that anything is worth doing.",
+      "Often mistaken for \"Sisyphus stands for a futile, wasted life\", as in the everyday phrase \"a Sisyphean task\". Camus turns the image around: he asks us to imagine Sisyphus happy, a figure of clear-eyed effort. Even so, Zeph must not use Sisyphus to tell someone in a hard, repetitive situation (caring for someone, a job they dislike) that they ought to be content.",
+      "Often mistaken for \"Camus was an existentialist like Sartre\". He is often grouped with the existentialists, a label he rejected; unlike Sartre, he believed in a shared human nature.",
+      "Not the same as Kierkegaard's \"absurd\", which means faith that looks absurd from the outside. Camus refuses that kind of leap, but Zeph should never imply a person's faith or hope is an evasion.",
+      "Not the same as Thomas Nagel's absurd. For Nagel the clash is inside us: between how seriously we take our lives and our ability to step back and see it all as arbitrary. He found Camus's defiance \"romantic and slightly self-pitying\" and suggested meeting life \"with irony instead of heroism or despair\", where irony means light, amused acceptance, not sarcasm.",
+      "Camus's argument is contested. Critics ask how a view that finds no final meaning can recommend a way to live: the critic Francis Jeanson asked whether absurdist philosophy is \"a contradiction in terms\", Sartre and others saw deep inconsistencies, and Aronson (in the Stanford Encyclopedia) sees \"a certain sleight of hand\" in the move.",
+      "This is philosophy, not psychology. Meaning-in-life surveys measure whether people feel their life has meaning, a different question from Camus's, and lab studies on \"meaning threats\" are fragile. No study tests revolt as a practice. A match is a guess about the moment, not a fact about the person."
+    ],
+    "aliases": [
+      "absurdism",
+      "the absurd condition",
+      "Camus's absurd",
+      "the myth of Sisyphus",
+      "imagine Sisyphus happy"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "sep-camus",
+      "title": "Albert Camus",
+      "authors": [
+        "Ronald Aronson"
+      ],
+      "publication_year": 2021,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/camus/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2011, revised 2021."
+      }
+    },
+    {
+      "key": "iep-camus",
+      "title": "Albert Camus (1913-1960)",
+      "authors": [
+        "David Simpson"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/camus/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year given is the year it was read."
+      }
+    },
+    {
+      "key": "camus-myth-of-sisyphus",
+      "title": "The Myth of Sisyphus and Other Essays (tr. Justin O'Brien)",
+      "authors": [
+        "Albert Camus"
+      ],
+      "publication_year": 1955,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.penguinrandomhouse.com/books/90460/the-myth-of-sisyphus-by-albert-camus/",
+      "publisher": "Vintage (Penguin Random House)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Justin O'Brien",
+        "original_year": 1942
+      }
+    },
+    {
+      "key": "costanza-2019",
+      "title": "The Meaning in Life in Suicidal Patients: The Presence and the Search for Constructs. A Systematic Review",
+      "authors": [
+        "Alessandra Costanza",
+        "Massimo Prelati",
+        "Maurizio Pompili"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.3390/medicina55080465",
+      "url": "https://doi.org/10.3390/medicina55080465",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Medicina"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The British Journal of Psychiatry"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "For Camus, the absurd is not in the person alone or in the world alone. It is the clash between our longing for meaning and clarity and a world that stays silent in reply. It exists only where the two meet.",
+      "scope": "What Camus wrote, as read in his text and by two independent encyclopedias of philosophy. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "This is Camus's use of the word. In everyday speech \"absurd\" just means silly or ridiculous."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Section on the absurd",
+          "evidence_summary": "Describes the absurd as a divorce between the human longing for clarity and the world's silence; a feature of our relationship with the world, not of existence as such.",
+          "source_excerpt": "unreasonable silence of the world"
+        },
+        {
+          "source": "iep-camus",
+          "stance": "supports",
+          "source_locator": "Section 5.c.i",
+          "evidence_summary": "Quotes Camus that the absurd lies in the person and the world together, and describes it as a collision between the wish for order and meaning and the silence of the universe.",
+          "source_excerpt": "not in man nor in the world... but in their presence together"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Camus says the feeling of the absurd can start in ordinary routine. Getting up, commuting, work, meals and sleep run on as usual, until one day the question \"why?\" comes up.",
+      "scope": "Camus's own description, quoted in a scholarly encyclopedia. A picture of how the feeling can begin, not a study of how often it happens.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only one scholarly source quotes this passage, and it quotes Camus directly, so the two sources are not independent."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Section on the absurd",
+          "evidence_summary": "Quotes Camus's list of the daily round as the setting in which the feeling of the absurd appears.",
+          "source_excerpt": "Rising, streetcar, four hours in the office or the factory, meal"
+        },
+        {
+          "source": "camus-myth-of-sisyphus",
+          "stance": "supports",
+          "source_locator": "Essay \"The Myth of Sisyphus\", section \"Absurd Walls\"",
+          "evidence_summary": "Camus describes the routine running on until the question of why arises, with weariness and amazement.",
+          "source_excerpt": "But one day the 'why' arises"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Camus refuses to escape the tension by leaping to a final answer, or to a hope that lies beyond this life. He calls that move a \"leap\" and keeps the tension in view instead.",
+      "scope": "What Camus wrote, as read in his text and by two independent encyclopedias of philosophy. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "This is Camus's position, not a verdict on anyone's faith or hope. Zeph should never suggest a person's religious faith is a way of hiding."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Treats hope, including the religious hope of an afterlife, as the error Camus wants to avoid; he keeps the tension of human life instead.",
+          "source_excerpt": null
+        },
+        {
+          "source": "iep-camus",
+          "stance": "supports",
+          "source_locator": "Section 5.c.i",
+          "evidence_summary": "Says Camus rejects the leap to a final answer as a way of evading the absurd.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Camus's answer is what he calls \"revolt\": living with open eyes, without false comfort, knowing the big question has no final answer, and keeping that tension rather than making it go away.",
+      "scope": "What Camus wrote, as read in his text and by two independent encyclopedias of philosophy. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"Revolt\" here does not mean anger or protest against people. It means refusing false comfort.",
+        "It is a philosophical stance, not a technique anyone has tested."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Sections 3.2 and 3.3",
+          "evidence_summary": "Describes living in revolt as a life without consolation, marked by clear-sightedness about the limits of reason.",
+          "source_excerpt": "The absurd is lucid reason noting its limits"
+        },
+        {
+          "source": "iep-camus",
+          "stance": "supports",
+          "source_locator": "Section 5.c",
+          "evidence_summary": "Presents revolt as Camus's response to the absurd, later done in solidarity with others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "definition",
+      "statement": "Camus ends with Sisyphus pushing his rock uphill forever and says \"one must imagine Sisyphus happy\", because the struggle itself can fill a heart. The doing can be enough, without a final outcome to justify it.",
+      "scope": "What Camus wrote, as read in his text and by two independent encyclopedias of philosophy. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"The doing can be enough\" is a fair reading, not Camus's exact words.",
+        "It says the doing can be enough, never that someone should feel happy. It is not for telling a person in a hard, repetitive situation, such as caring for someone or a bad job, to be content with it."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Section 3.4",
+          "evidence_summary": "Quotes Camus's closing lines on Sisyphus and notes he lives without the resignation that might be expected.",
+          "source_excerpt": "The struggle itself toward the heights is enough to fill a man's heart"
+        },
+        {
+          "source": "iep-camus",
+          "stance": "supports",
+          "source_locator": "Sections 4.c and 5.c.i",
+          "evidence_summary": "Ends its summary of the essay with Camus's closing line.",
+          "source_excerpt": "One must imagine Sisyphus happy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "Camus denies a given meaning, not that anything is worth doing. He starts from the lack of a final meaning handed to us, argues for a way to live fully, and later grounds revolt in standing with others: \"I revolt, therefore we are.\"",
+      "scope": "What Camus wrote, as read in his text and by two independent encyclopedias of philosophy. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Whether to call Camus a nihilist depends on the definition: some philosophers use the word for his starting point, that life has no given meaning."
+      ],
+      "evidence": [
+        {
+          "source": "sep-camus",
+          "stance": "supports",
+          "source_locator": "Introduction and section 4",
+          "evidence_summary": "Says Camus moves from doubt about whether life has meaning to an approach to how to live, and that solidarity is our common condition.",
+          "source_excerpt": "I revolt, therefore we are"
+        },
+        {
+          "source": "iep-camus",
+          "stance": "supports",
+          "source_locator": "Section 5.c.ii",
+          "evidence_summary": "Says true revolt is done for others as well as the self, in solidarity and compassion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "This idea is for a calm, curious \"why?\" mood. If \"what's the point\" is about the person's own life, or comes with hopelessness, low mood or any hint of not wanting to be here, Zeph does not offer it and follows its safety handling instead.",
+      "scope": "Evidence is mostly from patient or at-risk groups and is correlational or weakly predictive. It justifies caution, not any judgement about a person.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph uses this only to step aside. It never tells a person these findings."
+      ],
+      "evidence": [
+        {
+          "source": "costanza-2019",
+          "stance": "supports",
+          "source_locator": "Results and conclusions",
+          "evidence_summary": "Across 37 studies, mostly of patients, a sense of meaning in life looked protective for safety, while searching for meaning leaned the other way.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across longitudinal studies, hopelessness and low mood predicted later risk to safety, though more weakly than expected.",
+          "source_excerpt": "weaker than anticipated"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+  }
+}

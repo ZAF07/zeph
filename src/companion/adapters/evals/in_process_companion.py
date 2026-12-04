@@ -1,7 +1,6 @@
-import time
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 from typing import Any, Protocol
 from uuid import UUID, uuid4
 
@@ -21,34 +20,33 @@ from companion.adapters.evals.stand_ins import (
     RunningClock,
     TokenCounter,
 )
-from companion.adapters.knowledge_seed import read_knowledge_seed
-from companion.adapters.pgvector.vector_store import PgvectorKnowledgeVectorStore
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
     PostgresEvalImageRepository,
     PostgresEvalRunRepository,
     PostgresJudgeSettingsRepository,
 )
+from companion.adapters.postgres.knowledge_base_seed import (
+    VersionStatus,
+    add_knowledge_version,
+    search_text,
+)
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
 from companion.app import AppDependencies, create_app
-from companion.core.agenda import AgendaEntry, AgendaKeeper, AgendaReader
-from companion.core.evals.cases import EvalWebResult
+from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
+from companion.core.formulations import FormulationKeeper
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
-    Feature,
-    LifeThread,
-    PatternMoveCause,
+    Observation,
     PhotoImage,
     TraceKind,
     UserSnapshot,
 )
 from companion.core.move_outcomes import MoveOutcomeKeeper
-from companion.core.observations import PatternTagger, PlannedObservations
-from companion.core.pattern_catalog import PatternCatalogService
-from companion.core.pattern_scoring import PatternScorer
+from companion.core.observations import ObservationKeeper
+from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
@@ -64,13 +62,11 @@ USER_AUTH_ID = "user_maya"
 USER_EMAIL = "user_maya@example.com"
 TELEGRAM_USER_ID = 5551001
 TELEGRAM_USERNAME = "maya_l"
-READY_TIMEOUT_SECONDS = 120
 ONBOARDING_WITH_CHECK_INS = {
     "name": "Maya",
     "ai_notice_acknowledged": True,
     "onboarding_reasons": ["Being more present", "Relationships"],
     "onboarding_note": "New job, running on autopilot.",
-    "user_memory_enabled": True,
     "country": "SG",
     "time_zone": "Asia/Singapore",
     "check_ins_enabled": True,
@@ -194,7 +190,6 @@ class InProcessCompanion:
         photo_viewer: PhotoViewer,
         embedder: Embedder,
         images: Sequence[EvalImage],
-        knowledge_seed_file: Path,
     ) -> None:
         """Build and start the app on the Eval database.
 
@@ -204,12 +199,10 @@ class InProcessCompanion:
             photo_viewer: The real photo viewer.
             embedder: The real embedder.
             images: The test images the case sends.
-            knowledge_seed_file: The starter Knowledge library's seed file.
         """
         self._engine = engine
         self._embedder = embedder
         self._images = {image.name: image for image in images}
-        self._knowledge_seed_file = knowledge_seed_file
         self._counter = TokenCounter()
         self._chat_model = CountingChatModel(chat_model, self._counter)
         self._judge_chat_model = CountingChatModel(chat_model, self._counter)
@@ -233,9 +226,7 @@ class InProcessCompanion:
             photo_viewer=self._photo_viewer,
             auth_verifier=self._accounts,
             auth_accounts=self._accounts,
-            text_extractor=PypdfTextExtractor(),
             embedder=embedder,
-            knowledge_vector_store=PgvectorKnowledgeVectorStore(engine),
             web_search=self._web_search,
             clock=self._clock,
             scheduler=self._scheduler,
@@ -496,124 +487,51 @@ class InProcessCompanion:
         )["events"]
         return [str(event["risk_type"]) for event in events]
 
-    def upload_starter_library(self) -> None:
-        """Upload the starter Knowledge library as an Admin."""
-        for upload in read_knowledge_seed(self._knowledge_seed_file):
-            self.upload_knowledge(
-                upload.file_name,
-                upload.content,
-                title=upload.title,
-                source=upload.source,
-                tradition=upload.tradition,
-            )
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> UUID:
+        """Publish a knowledge entry as the next version of its item.
 
-    def upload_knowledge(
-        self, file_name: str, content: bytes, title: str, source: str, tradition: str
-    ) -> str:
-        """Upload a Knowledge Document as an Admin.
+        The item is made from the entry's name if it isn't there yet; its
+        published version, if any, is retired.
 
         Args:
-            file_name: The file's name.
-            content: The file.
-            title: Its title.
-            source: Where it comes from.
-            tradition: Its tradition.
+            entry: The knowledge entry.
 
         Returns:
-            The document's ID.
+            The published knowledge version's ID.
         """
-        document = require_status(
-            self._client.post(
-                "/api/admin/knowledge-documents",
-                files={"file": (file_name, content)},
-                data={"title": title, "source": source, "tradition": tradition},
-                headers=self._admin_headers(),
-            ),
-            201,
-            f"Uploading {file_name}",
-        )
-        return str(document["id"])
+        return self._add_knowledge_version(entry, VersionStatus.PUBLISHED)
 
-    def wait_until_knowledge_ready(self, document_id: str) -> None:
-        """Wait until a Knowledge Document is Ready.
+    def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+        """Add a knowledge entry as the next version of its item, as a draft.
 
         Args:
-            document_id: The document.
-
-        Raises:
-            EvalSetupError: If it failed or wasn't Ready in time.
+            entry: The knowledge entry.
         """
-        deadline = time.monotonic() + READY_TIMEOUT_SECONDS
-        while time.monotonic() < deadline:
-            document = require_status(
-                self._client.get(
-                    f"/api/admin/knowledge-documents/{document_id}",
-                    headers=self._admin_headers(),
-                ),
-                200,
-                "Reading a Knowledge Document",
-            )
-            if document["status"] == "ready":
-                return
-            if document["status"] == "failed":
-                raise EvalSetupError(
-                    f"Knowledge Document failed: {document['failure_reason']}"
-                )
-            time.sleep(1)
-        raise EvalSetupError(f"Knowledge Document {document_id} was not Ready in time")
+        self._add_knowledge_version(entry, VersionStatus.DRAFT)
 
-    def edit_knowledge_text(self, document_id: str, text: str) -> None:
-        """Edit a Knowledge Document's text as an Admin.
+    def _add_knowledge_version(
+        self, entry: EvalKnowledgeEntry, status: VersionStatus
+    ) -> UUID:
+        """Embed a knowledge entry and add it as the next version of its item.
 
         Args:
-            document_id: The document.
-            text: The new text.
+            entry: The knowledge entry.
+            status: Whether it goes in as a draft or published.
+
+        Returns:
+            The new knowledge version's ID.
         """
-        require_status(
-            self._client.put(
-                f"/api/admin/knowledge-documents/{document_id}/text",
-                json={"text": text},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Editing a Knowledge Document's text",
-        )
-
-    def edit_knowledge_details(self, document_id: str, details: dict[str, str]) -> None:
-        """Edit a Knowledge Document's details as an Admin.
-
-        Args:
-            document_id: The document.
-            details: The details to change, e.g. `title` or `when_it_helps`.
-        """
-        require_status(
-            self._client.patch(
-                f"/api/admin/knowledge-documents/{document_id}",
-                json=details,
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Editing a Knowledge Document's details",
-        )
-
-    def replace_knowledge_file(
-        self, document_id: str, file_name: str, content: bytes
-    ) -> None:
-        """Replace a Knowledge Document's file as an Admin.
-
-        Args:
-            document_id: The document.
-            file_name: The new file's name.
-            content: The new file.
-        """
-        require_status(
-            self._client.put(
-                f"/api/admin/knowledge-documents/{document_id}/file",
-                files={"file": (file_name, content)},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Replacing a Knowledge Document's file",
+        version = {
+            "name": entry.name,
+            "definition": entry.definition,
+            "explanation": entry.explanation,
+            "mechanism": entry.mechanism,
+            "indicators": list(entry.indicators),
+            "limitations": [],
+        }
+        [embedding] = self._embedder.embed_passages([search_text(version)])
+        return add_knowledge_version(
+            self._engine, version, embedding, status, self._clock
         )
 
     def keep_move_outcomes(self, conversation_id: UUID) -> None:
@@ -627,8 +545,7 @@ class InProcessCompanion:
             conversation_id: The made-up User's finished Conversation.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
+            EvalSetupError: If no User is connected.
         """
         snapshot = self._conversation_end_snapshot()
         keeper = MoveOutcomeKeeper(
@@ -642,94 +559,6 @@ class InProcessCompanion:
             conversation_id,
             self._repositories.conversations.list_messages(conversation_id),
         )
-
-    def turn_pattern_noticing_on(self) -> None:
-        """Turn Pattern noticing on for the made-up User.
-
-        An Admin switches it on for them, so the tagging step runs for them.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        if self._user_id is None:
-            raise EvalSetupError("Connect the User before turning Pattern noticing on")
-        require_status(
-            self._client.put(
-                f"/api/admin/users/{self._user_id}/features/pattern_noticing",
-                json={"switch": "on"},
-                headers=self._admin_headers(),
-            ),
-            200,
-            "Turning Pattern noticing on",
-        )
-
-    def turn_pattern_exploring_on(self) -> None:
-        """Turn Pattern noticing and exploring on for the made-up User.
-
-        An Admin switches each on for them. Pattern sharing stays off.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        self.turn_pattern_noticing_on()
-        self._switch_feature_on("pattern_exploring")
-
-    def turn_pattern_sharing_on(self) -> None:
-        """Turn Pattern noticing, exploring and sharing on for the made-up User.
-
-        An Admin switches each on for them, in the order they need each
-        other.
-
-        Raises:
-            EvalSetupError: If no User is connected.
-        """
-        self.turn_pattern_exploring_on()
-        self._switch_feature_on("pattern_sharing")
-
-    def score_patterns(self) -> None:
-        """Score the made-up User's Patterns from their Observations.
-
-        The scorer is built the way the app builds it for the quiet gap.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        snapshot = self._conversation_end_snapshot()
-        PatternScorer(self._repositories, self._pattern_catalog(), self._clock).score(
-            snapshot.user, snapshot.settings, PatternMoveCause.CONVERSATION_TAGGED
-        )
-
-    def keep_agenda(self, conversation_id: UUID) -> None:
-        """Keep the made-up User's Agenda as if a Conversation just ended.
-
-        The keeper is built the way the app builds it for the quiet gap.
-
-        Args:
-            conversation_id: The Conversation that just ended.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        AgendaKeeper(self._repositories, self._pattern_catalog(), self._clock).keep(
-            self._conversation_end_snapshot(), conversation_id
-        )
-
-    def read_agenda(self) -> list[AgendaEntry]:
-        """Read the made-up User's Agenda as the Reply Plan is given it.
-
-        Returns:
-            Their active Explorations with what each still needs to learn,
-            as for a User who isn't struggling.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        return AgendaReader(
-            self._repositories, self._pattern_catalog(), self._clock
-        ).read(self._conversation_end_snapshot(), struggling=False)
 
     def end_conversation(self) -> list[str]:
         """Let the made-up User's Conversation go quiet and run the scheduled work.
@@ -766,47 +595,6 @@ class InProcessCompanion:
             )
         return failures
 
-    def tag_observations(
-        self, conversation_id: UUID, touched: Sequence[LifeThread]
-    ) -> PlannedObservations | None:
-        """Run the Conversation-end tagging step alone on a Conversation.
-
-        It is built the way the app builds it after Life Threads, with the
-        Model Call Log keeping full content, and runs in its own
-        Conversation-end trace.
-
-        Args:
-            conversation_id: The made-up User's ended Conversation.
-            touched: The Life Threads it touched, in the order shown.
-
-        Returns:
-            The Observations kept and those dropped; None when the step
-            didn't run or its answer couldn't be read.
-
-        Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
-        """
-        snapshot = self._conversation_end_snapshot()
-        tagger = PatternTagger(
-            self._repositories,
-            self._pattern_catalog(),
-            self._conversation_end_chat_model(),
-            ModelCallLog(
-                self._repositories,
-                self._clock,
-                content_for_everyone=True,
-                developer_logs=False,
-            ),
-            self._clock,
-        )
-        return tagger.tag_from(
-            snapshot,
-            conversation_id,
-            self._repositories.conversations.list_messages(conversation_id),
-            touched,
-        )
-
     def write_day_summary(self) -> None:
         """Run the Conversation-end Day Summary step alone, on the latest Conversation.
 
@@ -815,8 +603,8 @@ class InProcessCompanion:
         Conversation-end trace.
 
         Raises:
-            EvalSetupError: If no User is connected, User Memory doesn't work
-                for them, or they have no Conversation.
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
         """
         snapshot = self._conversation_end_snapshot()
         conversations = self._repositories.conversations
@@ -832,6 +620,57 @@ class InProcessCompanion:
         writer.write(
             snapshot, conversation, conversations.list_messages(conversation.id)
         )
+
+    def keep_observations(self) -> list[Observation]:
+        """Run the Conversation-end Observation step alone, on the latest Conversation.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Returns:
+            The Observations it kept.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        snapshot = self._conversation_end_snapshot()
+        conversations = self._repositories.conversations
+        conversation = conversations.get_latest_for_user(snapshot.user.id)
+        if conversation is None:
+            raise EvalSetupError("The made-up User has no Conversation")
+        keeper = ObservationKeeper(
+            self._repositories,
+            self._conversation_end_chat_model(),
+            self._embedder,
+            self._clock,
+        )
+        return keeper.keep_from(snapshot, conversations.list_messages(conversation.id))
+
+    def keep_formulations(self) -> None:
+        """Run the Conversation-end Formulation step alone, for the made-up User.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Raises:
+            EvalSetupError: If no User is connected, or a Formulation call
+                failed; it then names the failures logged.
+        """
+        keeper = FormulationKeeper(
+            self._repositories,
+            self._conversation_end_chat_model(),
+            self._embedder,
+            PastDayTool(self._repositories),
+            self._clock,
+        )
+        snapshot = self._conversation_end_snapshot()
+        with logged_failures() as failures:
+            keeper.keep_for(snapshot)
+        if failures:
+            raise EvalSetupError("; ".join(["A Formulation call failed", *failures]))
 
     def _switch_feature_on(self, feature: str) -> None:
         """Switch a Feature on for the made-up User, as an Admin.
@@ -849,14 +688,6 @@ class InProcessCompanion:
             f"Turning {feature} on",
         )
 
-    def _pattern_catalog(self) -> PatternCatalogService:
-        """Build the service that reads the Eval database's Pattern Catalog.
-
-        Returns:
-            The service.
-        """
-        return PatternCatalogService(self._repositories.pattern_catalog)
-
     def _conversation_end_snapshot(self) -> UserSnapshot:
         """Read the made-up User as a Conversation-end step reads them.
 
@@ -865,19 +696,15 @@ class InProcessCompanion:
             Settings, in a new Conversation-end trace.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
+            EvalSetupError: If no User is connected.
         """
         if self._user_id is None:
             raise EvalSetupError("Connect the made-up User first")
-        snapshot = UserSnapshotLoader(self._repositories, self._clock).load(
+        return UserSnapshotLoader(self._repositories, self._clock).load(
             self._user_id,
             self._repositories.platform_settings.load(),
             start_trace(TraceKind.CONVERSATION_END),
         )
-        if not snapshot.works(Feature.USER_MEMORY):
-            raise EvalSetupError("User Memory doesn't work for the made-up User")
-        return snapshot
 
     def _conversation_end_chat_model(self) -> UsageRecordingChatModel:
         """Build the chat model a Conversation-end step uses.

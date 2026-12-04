@@ -35,7 +35,6 @@ SETTINGS_TOOLS = [
     "resume_check_ins",
     "change_check_in_frequency",
     "change_quiet_hours",
-    "turn_user_memory_on_or_off",
     "turn_photo_viewing_on_or_off",
     "change_directness",
     "list_memories",
@@ -261,92 +260,32 @@ def test_unclear_quiet_hours_change_nothing(
     assert me(client, headers)["changed_in_chat"] == {}
 
 
-def test_turning_user_memory_off_and_on_in_chat(
+def test_user_memory_cannot_be_turned_off_in_chat_and_the_reply_is_told_so(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
 ) -> None:
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
-
-    off = reply_call(
-        client,
-        chat_model,
-        "stop remembering things about me",
-        ToolCall("turn_user_memory_on_or_off", {"on": False}),
-        "Okay, memory is off.",
-    )
-    assert me(client, headers)["user_memory_enabled"] is False
-    assert "off" in off.tool_results[0]
-
-    reply_call(
-        client,
-        chat_model,
-        "actually turn memory back on",
-        ToolCall("turn_user_memory_on_or_off", {"on": True}),
-        "Memory's back on.",
-    )
-    assert me(client, headers)["user_memory_enabled"] is True
-    assert "user_memory" in me(client, headers)["changed_in_chat"]
-
-
-def test_turning_user_memory_off_in_chat_always_sends_the_fixed_line(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    seeded_settings: dict[str, Any],
-) -> None:
-    set_up_user_with_check_ins(client, auth_verifier, chat_channel)
-    fixed_line = seeded_settings["memory_off_chat_line"]
-    assert "Nothing is deleted" in fixed_line
-    assert "Delete My Data" in fixed_line
-
     chat_channel.sent.clear()
-    off = reply_call(
+
+    call = reply_call(
         client,
         chat_model,
         "stop remembering things about me",
-        ToolCall("turn_user_memory_on_or_off", {"on": False}),
-        "Okay, memory is off.",
+        "I can't turn my memory off, but you can delete anything I remember.",
     )
 
+    assert "turn_user_memory_on_or_off" not in [tool.name for tool in call.tools]
+    assert "always on and can't be turned off" in call.instructions
+    assert "forget one thing" in call.instructions
+    assert "Memories page" in call.instructions
+    assert "delete all their data" in call.instructions
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        "Okay, memory is off.",
-        fixed_line,
+        "I can't turn my memory off, but you can delete anything I remember."
     ]
-    assert "still use what you already know" in off.tool_results[0]
-
-    chat_channel.sent.clear()
-    reply_call(
-        client,
-        chat_model,
-        "actually turn memory back on",
-        ToolCall("turn_user_memory_on_or_off", {"on": True}),
-        "Memory's back on.",
-    )
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["Memory's back on."]
-
-
-def test_the_memory_off_line_is_not_sent_when_memory_was_not_turned_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-) -> None:
-    headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
-    chat_channel.sent.clear()
-
-    reply_call(
-        client,
-        chat_model,
-        "stop remembering things about me",
-        ToolCall("turn_user_memory_on_or_off", {"on": "nope"}),
-        "Did you want memory off?",
-    )
-
-    assert me(client, headers)["user_memory_enabled"] is True
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["Did you want memory off?"]
+    assert "user_memory_enabled" not in me(client, headers)
+    assert me(client, headers)["changed_in_chat"] == {}
 
 
 def test_forgetting_a_named_memory_item_in_chat(
@@ -657,9 +596,9 @@ def test_saving_the_profile_without_changing_the_time_zone_keeps_its_mark(
     reply_call(
         client,
         chat_model,
-        "I'm in London now, and stop remembering things",
+        "I'm in London now, and stop looking at my photos",
         ToolCall("change_time_zone", {"time_zone": "Europe/London"}),
-        ToolCall("turn_user_memory_on_or_off", {"on": False}),
+        ToolCall("turn_photo_viewing_on_or_off", {"on": False}),
         "Done.",
     )
 
@@ -669,14 +608,14 @@ def test_saving_the_profile_without_changing_the_time_zone_keeps_its_mark(
             "name": "Maya L",
             "country": "SG",
             "time_zone": "Europe/London",
-            "user_memory_enabled": False,
+            "photo_viewing_enabled": False,
         },
         headers=headers,
     )
 
     assert me(client, headers)["changed_in_chat"].keys() == {
         "time_zone",
-        "user_memory",
+        "photo_viewing",
     }
 
 

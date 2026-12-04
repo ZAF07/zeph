@@ -34,8 +34,6 @@ class FeatureDetails:
         needs: The Feature it works only while, if any.
         in_reply_note: Whether replies are told when it isn't available,
             so they can say so if the User asks for it.
-        reply_note_name: What replies are told it is called when it isn't
-            available; None to use its name.
     """
 
     feature: Feature
@@ -44,16 +42,6 @@ class FeatureDetails:
     on_by_default: bool = True
     needs: Feature | None = None
     in_reply_note: bool = True
-    reply_note_name: str | None = None
-
-    @property
-    def name_in_reply_note(self) -> str:
-        """What replies are told this Feature is called when it isn't available.
-
-        Returns:
-            Its reply note name, or its name if it has none.
-        """
-        return self.reply_note_name or self.name
 
 
 FEATURES: tuple[FeatureDetails, ...] = (
@@ -87,19 +75,6 @@ FEATURES: tuple[FeatureDetails, ...] = (
         description=(
             "Zeph can message a User first now and then. It works only while "
             "the User has Check-ins on too."
-        ),
-    ),
-    FeatureDetails(
-        feature=Feature.USER_MEMORY,
-        name="User Memory",
-        description=(
-            "Zeph learns what matters about a User. It works only while the "
-            "User has User Memory on too. Turning it off stops learning, but "
-            "Zeph still uses what it already knows and deletes nothing."
-        ),
-        reply_note_name=(
-            "learning new things about them (you still remember and use "
-            "everything you already know about them)"
         ),
     ),
     FeatureDetails(
@@ -137,58 +112,15 @@ FEATURES: tuple[FeatureDetails, ...] = (
         name="Curiosities",
         description=(
             "Zeph saves things it wants to ask a User later and may bring one "
-            "up when they talk or in a Check-in. Users never see them. New ones "
-            "are made only while User Memory works. Turning it off deletes "
-            "nothing."
+            "up when they talk or in a Check-in. Users never see them. Turning "
+            "it off deletes nothing."
         ),
-        in_reply_note=False,
-    ),
-    FeatureDetails(
-        feature=Feature.PATTERN_NOTICING,
-        name="Pattern noticing",
-        description=(
-            "When a Conversation ends, Zeph notes what the User said that is "
-            "evidence for or against a Pattern Type in the Pattern Catalog, "
-            "with their exact words. It is silent: nothing reaches a reply. "
-            "It works only while User Memory works. Turning it off deletes "
-            "nothing."
-        ),
-        on_by_default=False,
-        in_reply_note=False,
-    ),
-    FeatureDetails(
-        feature=Feature.PATTERN_EXPLORING,
-        name="Pattern exploring",
-        description=(
-            "Zeph keeps an Agenda of what it is trying to learn about a User's "
-            "suspected Patterns and asks aimed Curiosities to learn it, coming "
-            "back later by a different Approach when an answer says little. It "
-            "works "
-            "only while Pattern noticing works. Turning it off deletes nothing."
-        ),
-        on_by_default=False,
-        needs=Feature.PATTERN_NOTICING,
-        in_reply_note=False,
-    ),
-    FeatureDetails(
-        feature=Feature.PATTERN_SHARING,
-        name="Pattern sharing",
-        description=(
-            "Zeph tells a User a Pattern once code finds it ready, as its "
-            "view, with their own quotes and one Prediction to test, in chat "
-            "or as a Check-in. It works only while Pattern exploring works. "
-            "Turning it off shares nothing and ready Patterns wait."
-        ),
-        on_by_default=False,
-        needs=Feature.PATTERN_EXPLORING,
         in_reply_note=False,
     ),
 )
 
 NEEDED_FEATURE_OFF_REASONS = {
     Feature.STICKERS: FeatureReason.STICKERS_OFF,
-    Feature.PATTERN_NOTICING: FeatureReason.PATTERN_NOTICING_OFF,
-    Feature.PATTERN_EXPLORING: FeatureReason.PATTERN_EXPLORING_OFF,
 }
 
 
@@ -286,9 +218,7 @@ class FeatureService:
     ) -> str:
         """Write the reply note naming the Features a User doesn't have.
 
-        Features that aren't named in the reply note are left out. User
-        Memory is named as learning new things, so replies don't claim they
-        can't remember what is already saved.
+        Features that aren't named in the reply note are left out.
 
         Args:
             unavailable: The Features the Admin side has off for the User
@@ -305,9 +235,7 @@ class FeatureService:
         ]
         if not named:
             return ""
-        names = ", ".join(
-            feature_details(feature).name_in_reply_note for feature in named
-        )
+        names = ", ".join(feature_details(feature).name for feature in named)
         note = settings.get(REPLY_FEATURES_UNAVAILABLE_NOTE)
         return note.replace(FEATURES_PLACEHOLDER, names).replace(
             DASHBOARD_URL_PLACEHOLDER, self._dashboard_url
@@ -508,8 +436,6 @@ def own_switch_on(user: User | None, feature: Feature) -> bool | None:
     """
     if user is None:
         return None
-    if feature == Feature.USER_MEMORY:
-        return user.user_memory_enabled
     if feature == Feature.CHECK_INS:
         return user.check_ins.enabled
     if feature == Feature.PHOTO_VIEWING:

@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
 from companion.core.curiosities import ASKED_CHECK_PROMPT, read_asked_answer
-from companion.core.models import CuriosityState
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -31,16 +30,9 @@ from tests.test_curiosity_pace_in_replies import (
     three_are_due,
 )
 from tests.test_curiosity_reply_rules import RAISE_BOTH, two_curiosities_are_due
-from tests.test_explorations import talk
 from tests.test_model_call_log import newest_call
 from tests.test_needs_treat_curiosities import reply_to
 from tests.test_older_summaries import set_settings
-from tests.test_prediction_follow_up import (
-    ASK_FIRST,
-    FOLLOW_UP,
-    share_and_end,
-    waiting,
-)
 
 
 def test_a_picked_curiosity_the_reply_never_asked_stays_waiting_and_is_offered_again(
@@ -186,7 +178,7 @@ def test_the_model_call_log_says_whether_the_curiosity_was_really_asked(
     reply_plan_sees(client, chat_model, "so anyway")
     asked = newest_call(client, headers, "reply_plan")["reply_plan_shape"]
 
-    assert left_out["curiosities_offered"] == 1
+    assert left_out["curiosities_offered"] == 2
     assert left_out["curiosity_asked"] is False
     assert asked_check["step"] == "curiosity_asked_check"
     assert asked["curiosity_asked"] is True
@@ -217,40 +209,6 @@ def test_an_unasked_curiosity_never_counts_as_a_brush_off(
     assert set(reactions(engine).values()) == {None}
     assert "was meant to ask" not in next_saw
     assert f"[1] {PRESENTATION}" in next_saw
-
-
-def test_a_prediction_follow_up_picked_but_not_asked_is_still_waiting(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    user_id = share_and_end(
-        client,
-        auth_verifier,
-        chat_channel,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-    )
-    [follow_up] = waiting(client.engine, user_id)
-    clock.advance(timedelta(days=8))
-
-    chat_model.script_asked_check("no")
-    talk(client, chat_model, clock, "hello", **ASK_FIRST)
-    [still_waiting] = waiting(client.engine, user_id)
-    offered_again = talk(client, chat_model, clock, "anyway")
-    talk(client, chat_model, clock, "what's new", **ASK_FIRST)
-
-    assert still_waiting.id == follow_up.id
-    assert still_waiting.state == CuriosityState.WAITING
-    assert still_waiting.raised_at is None
-    assert FOLLOW_UP in offered_again
-    assert waiting(client.engine, user_id) == []
 
 
 @pytest.mark.parametrize("answer", ["no", "No.", " NO, it never asks it", "**no**"])

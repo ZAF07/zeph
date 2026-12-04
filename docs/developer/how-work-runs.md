@@ -97,7 +97,8 @@ Each tick runs these, in order:
 | Job | Code | What it does |
 |---|---|---|
 | End quiet Conversations | `conversations.end_quiet` | Ends each open Conversation quiet for the quiet gap |
-| Conversation-end steps | `PostConversationProcessor.process` | For each ended, unprocessed Conversation |
+| Intelligence backfill (one-time) | `IntelligenceBackfill.run_next` | For each User, their oldest Conversation marked `awaits_intelligence_backfill` (migration 0136 marked every Conversation processed before the Intelligence Engine) gets Observations, Patterns and Formulations, and the mark is cleared. When a User's last one is done, their Formulation Curiosities are planned (code only), so a ready Formulation waits as a Share Curiosity. Does nothing once no mark is left |
+| Conversation-end steps | `PostConversationProcessor.process` | For each ended, unprocessed Conversation, except a User's whose backfill isn't done yet (it waits, so Observations stay oldest first) |
 | Portrait rewrites | `PortraitWriter.rewrite_requested` | Rewrites the User Portraits a deletion asked for, or clears them |
 | Check-ins | `CheckInService.send_due` | Decides a Check-in for every User due one now |
 | Message Retention | `MessageRetention.delete_expired` | Deletes messages and Model Call Log entries older than `message_retention_days` (30) |

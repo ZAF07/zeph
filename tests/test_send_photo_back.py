@@ -303,23 +303,6 @@ def test_another_users_shared_photo_is_never_shown_or_sent(
     assert chat_channel.sent_photos == []
 
 
-def test_with_user_memory_off_shared_photos_are_still_shown_and_the_tool_offered(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-) -> None:
-    headers = connect_maya_with_a_shared_cat(client, auth_verifier, chat_channel)
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-    chat_model.script_reply_plan(reply_plan_answer(memory_categories=["Shared Photos"]))
-
-    call = reply_call(client, chat_model, telegram_text_update("Miso!"), "hi")
-
-    assert len(chat_model.reply_plan_calls) == 1
-    assert CAT in call.instructions
-    assert send_photo_tools(call) != []
-
-
 def test_when_telegram_refuses_the_photo_the_text_still_goes_out_and_it_is_logged(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

@@ -1,0 +1,810 @@
+{
+  "framework": {
+    "slug": "attachment-theory",
+    "name": "Attachment theory",
+    "domain": "psychology",
+    "description": "A theory that early experiences with caregivers shape internal expectations about whether others will be available and whether one is worth caring for, which carry into adult relationships as tendencies towards anxiety about closeness, avoidance of closeness, or security.",
+    "purpose": "Recognise recurring patterns in how a person seeks or pulls back from closeness, reacts to distance or conflict, and asks for reassurance, and explore what fears or expectations might sit behind them.",
+    "limitations": "Adult attachment is a set of tendencies on a spectrum, not fixed types, and it can change with new relationships. Early childhood is not destiny, and Zeph cannot know a person's childhood from their adult behaviour. Popular 'attachment styles' talk often oversimplifies the research. Zeph should not label a person or their partner."
+  },
+  "item": {
+    "slug": "avoidant-attachment",
+    "name": "Avoidant attachment",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Researchers describe attachment avoidance as discomfort with emotional closeness and with depending on others, together with a pull toward distance and self-reliance in close relationships. It is a score that runs from low to high, not a type, and it is separate from attachment anxiety (worry about being rejected or left).",
+    "explanation": "From the inside, this can feel like needing room to breathe: when someone gets close, wants to talk about feelings, or offers help, part of the person tenses up and wants to step back. Leaning on others may feel risky or pointless, so sorting things out alone feels safer. The leading theory says this way of coping may form when turning to others for comfort did not work well, though Zeph cannot know a person's history from how they act now. Zeph could explore what happens inside the person when someone gets close, what they expect would happen if they leaned on someone, whether it is the same with everyone or stronger with one person, and what the distance protects them from and what it costs them.",
+    "mechanism": "The leading theory (from researchers Mikulincer and Shaver) says avoidance works by turning the need for others down: playing down that need, keeping emotional and physical distance, avoiding depending on people or opening up, and pushing away thoughts of rejection or loss. In the short term, the theory suggests, this spares the person the risk of reaching out and not being met. Higher avoidance is linked to poorer relationship quality, though most studies cannot show which comes first, and in one couples study more avoidant people met a partner's request to change with more anger and pulling away. Whether the calm that distance brings is real or covers hidden distress is still debated: it may be real in easy moments but take effort, and it can slip under heavy strain.",
+    "components": [
+      {
+        "name": "Discomfort with closeness",
+        "description": "Unease when someone wants to be very close, or when they ask the person to share how they feel deep down."
+      },
+      {
+        "name": "Reluctance to depend on others",
+        "description": "Finding it hard to lean on a partner or friend, and preferring to handle problems alone."
+      },
+      {
+        "name": "Turning the need down",
+        "description": "What the theory says keeps it going: playing down the need for others and pushing away thoughts of rejection or loss."
+      }
+    ],
+    "indicators": [
+      "changes the subject or goes quiet when a partner asks how they really feel, and says they would rather not show that side of themselves",
+      "says leaning on a partner or friend feels uncomfortable or risky, so they sort problems out alone even when it is clearly weighing on them",
+      "feels uneasy or \"smothered\" when a partner wants more closeness, like moving in, texting more or saying \"I love you\", and pulls back soon after",
+      "keeps a stressful thing, like a health scare or trouble at work, from their partner until it is over, or waves away comfort when it is offered",
+      "gets irritated or withdraws when a partner asks them to change, and calms down when the partner asks in a way that respects their independence and shows they are valued",
+      "says \"I don't really need anyone\", yet clearly brightens when they are included or told they are wanted"
+    ],
+    "applicability": [
+      "When someone describes pulling back as a relationship gets closer: feeling crowded, needing space, going cold after a good stretch.",
+      "When they say they find it hard to rely on anyone, or keep problems to themselves even when they are struggling.",
+      "When a partner or friend has told them \"you shut me out\" or \"you never let me in\", and they are puzzled or hurt by it.",
+      "When they shut down or get angry when a partner asks for change, and want to understand why.",
+      "When they use \"I'm avoidant\" or \"my partner is avoidant\" language, so Zeph can gently swap the label for a sliding scale and look at what actually happens."
+    ],
+    "limitations": [
+      "A sliding scale, not a type. Studies suggest adult attachment is a matter of degree, and it can differ from one relationship to another. Zeph should never call the person or their partner \"an avoidant\" or \"an avoidant type\". The popular labels come from early three-group research and from self-help books built on it.",
+      "People may say \"dismissive avoidant\" or \"fearful avoidant\". These words come from an older four-group model, where \"dismissive\" meant high avoidance while seeing yourself well and others poorly. In today's two-score view, \"fearful\" means high on both avoidance and anxiety (wanting closeness but fearing hurt), so Zeph should treat them as words people meet, not boxes people are in.",
+      "Often confused with anxious attachment. Attachment anxiety is worry about being rejected or left, and often wanting more closeness and reassurance. Avoidance is discomfort with closeness and with depending on others. They are separate scores, only modestly related, so someone can be high on one, both or neither.",
+      "Not the same as introversion or simply liking time alone. Avoidance overlaps only a little with being less sociable; a quiet person can be very close to a few people. Valuing independence is also not by itself discomfort with closeness, but no study has drawn a clear line between the two, so Zeph should ask rather than assume.",
+      "Pulling back from one person may be about that relationship, not a general pattern: people can be more avoidant with a partner than with a parent or friend.",
+      "Not the same as avoidant personality disorder, a diagnosed condition (one a clinician identifies) with strong fear of rejection and criticism, low self-esteem and real distress. Attachment avoidance is an everyday score measured in ordinary people. Zeph should never suggest the person has that disorder.",
+      "A common belief is \"avoidant people don't have feelings or don't need love\". In studies, people high in avoidance still felt better when they learned others accepted them, and pushed-away distress came back under heavy mental strain. Whether their calm is real or hides distress is still debated, so Zeph should not say they \"secretly feel everything\" either.",
+      "A common belief is \"your attachment style is set in childhood and can't change\". Attachment is only moderately stable over the years, and later relationships, such as close friendships, also shape it. Early care does leave a lasting pull, so Zeph should not say childhood doesn't matter, and cannot know a person's childhood from how they act now.",
+      "A common belief is that avoidant attachment is a \"bad\" or broken style. Theory treats it as a way of coping that makes sense when comfort was not reliably there. It can have costs in close relationships, but it is not a disorder or a verdict on the person.",
+      "Researchers think avoidance may lessen in relationships that give good experiences of depending on someone, and partners can soften avoidant reactions in the moment. This is mainly theory still being tested, so Zeph should never say a partner's love or a good relationship will \"fix\" it.",
+      "Most evidence comes from questionnaires filled in by students and couples, mainly in Western countries, so it shows links, not causes, and may not hold the same way everywhere. Zeph should not draw conclusions about men versus women or about any culture from it."
+    ],
+    "aliases": [
+      "attachment avoidance",
+      "avoidant attachment style",
+      "avoidant attachment orientation",
+      "dismissive avoidant",
+      "dismissing attachment",
+      "avoidance of closeness"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "brennan-1998",
+      "title": "Self-report measurement of adult romantic attachment: An integrative overview",
+      "authors": [
+        "Kelly A. Brennan",
+        "Catherine L. Clark",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 1998,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://labs.psychology.illinois.edu/~rcfraley/measures/brennan.html",
+      "publisher": "Guilford Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Attachment theory and close relationships",
+        "editors": "J. A. Simpson & W. S. Rholes",
+        "pages": "46-76",
+        "read_at": "Summary reproduced on R. Chris Fraley's lab site"
+      }
+    },
+    {
+      "key": "fraley-ecr-r-items",
+      "title": "The Experiences in Close Relationships-Revised (ECR-R) Questionnaire",
+      "authors": [
+        "R. Chris Fraley"
+      ],
+      "publication_year": 2005,
+      "type": "website",
+      "doi": null,
+      "url": "https://labs.psychology.illinois.edu/~rcfraley/measures/ecrritems.htm",
+      "publisher": "University of Illinois at Urbana-Champaign",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "site": "R. Chris Fraley's lab site",
+        "entry_updated": "2005-06-30",
+        "published_source_doi": "10.1037/0022-3514.78.2.350"
+      }
+    },
+    {
+      "key": "mikulincer-shaver-2003",
+      "title": "The attachment behavioral system in adulthood: Activation, psychodynamics, and interpersonal processes",
+      "authors": [
+        "Mario Mikulincer",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 2003,
+      "type": "book_chapter",
+      "doi": "10.1016/s0065-2601(03)01002-5",
+      "url": "https://doi.org/10.1016/s0065-2601(03)01002-5",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Advances in Experimental Social Psychology, Vol. 35",
+        "read_at": "Authors' final draft on the UC Davis adult attachment lab site"
+      }
+    },
+    {
+      "key": "noftle-shaver-2006",
+      "title": "Attachment dimensions and the big five personality traits: Associations and comparative ability to predict relationship quality",
+      "authors": [
+        "Erik E. Noftle",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2004.11.003",
+      "url": "https://doi.org/10.1016/j.jrp.2004.11.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "fraley-2015",
+      "title": "Are adult attachment styles categorical or dimensional? A taxometric analysis of general and relationship-specific attachment orientations",
+      "authors": [
+        "R. Chris Fraley",
+        "Nathan W. Hudson",
+        "Marie E. Heffernan",
+        "Noam Segal"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000027",
+      "url": "https://doi.org/10.1037/pspp0000027",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "fraley-shaver-1997",
+      "title": "Adult attachment and the suppression of unwanted thoughts",
+      "authors": [
+        "R. Chris Fraley",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.73.5.1080",
+      "url": "https://doi.org/10.1037/0022-3514.73.5.1080",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mikulincer-2004",
+      "title": "Attachment-related strategies during thought suppression: Ironic rebounds and vulnerable self-representations",
+      "authors": [
+        "Mario Mikulincer",
+        "Tamar Dolev",
+        "Phillip R. Shaver"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.87.6.940",
+      "url": "https://doi.org/10.1037/0022-3514.87.6.940",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "carvallo-gabriel-2006",
+      "title": "No man is an island: The need to belong and dismissing avoidant attachment style",
+      "authors": [
+        "Mauricio Carvallo",
+        "Shira Gabriel"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1177/0146167205285451",
+      "url": "https://doi.org/10.1177/0146167205285451",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "li-chan-2012",
+      "title": "How anxious and avoidant attachment affect romantic relationship quality differently: A meta-analytic review",
+      "authors": [
+        "Tianyuan Li",
+        "Darius K.-S. Chan"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1002/ejsp.1842",
+      "url": "https://doi.org/10.1002/ejsp.1842",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology"
+      }
+    },
+    {
+      "key": "overall-2013",
+      "title": "Buffering attachment-related avoidance: Softening emotional and behavioral defenses during conflict discussions",
+      "authors": [
+        "Nickola C. Overall",
+        "Jeffry A. Simpson",
+        "Helena Struthers"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031798",
+      "url": "https://doi.org/10.1037/a0031798",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "simpson-overall-2014",
+      "title": "Partner buffering of attachment insecurity",
+      "authors": [
+        "Jeffry A. Simpson",
+        "Nickola C. Overall"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1177/0963721413510933",
+      "url": "https://doi.org/10.1177/0963721413510933",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "arriaga-2018",
+      "title": "Revising working models across time: Relationship situations that enhance attachment security",
+      "authors": [
+        "Ximena B. Arriaga",
+        "Madoka Kumashiro",
+        "Jeffry A. Simpson",
+        "Nickola C. Overall"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1177/1088868317705257",
+      "url": "https://doi.org/10.1177/1088868317705257",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "pinquart-2013",
+      "title": "Meta-analytic evidence for stability in attachments from infancy to early adulthood",
+      "authors": [
+        "Martin Pinquart",
+        "Christina Feußner",
+        "Lieselotte Ahnert"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1080/14616734.2013.746257",
+      "url": "https://doi.org/10.1080/14616734.2013.746257",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Attachment & Human Development"
+      }
+    },
+    {
+      "key": "fraley-2002",
+      "title": "Attachment stability from infancy to adulthood: Meta-analysis and dynamic modeling of developmental mechanisms",
+      "authors": [
+        "R. Chris Fraley"
+      ],
+      "publication_year": 2002,
+      "type": "meta_analysis",
+      "doi": "10.1207/S15327957PSPR0602_03",
+      "url": "https://doi.org/10.1207/S15327957PSPR0602_03",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "fraley-2013",
+      "title": "Interpersonal and genetic origins of adult attachment styles: A longitudinal study from infancy to early adulthood",
+      "authors": [
+        "R. Chris Fraley",
+        "Glenn I. Roisman",
+        "Cathryn Booth-LaForce",
+        "Margaret Tresch Owen",
+        "Ashley S. Holland"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031435",
+      "url": "https://doi.org/10.1037/a0031435",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "fraley-2011",
+      "title": "The Experiences in Close Relationships—Relationship Structures questionnaire: A method for assessing attachment orientations across relationships",
+      "authors": [
+        "R. Chris Fraley",
+        "Marie E. Heffernan",
+        "Amanda M. Vicary",
+        "Claudia Chloe Brumbaugh"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022898",
+      "url": "https://doi.org/10.1037/a0022898",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "schmitt-2004",
+      "title": "Patterns and universals of adult romantic attachment across 62 cultural regions",
+      "authors": [
+        "David P. Schmitt",
+        "Lidia Alcalay",
+        "Melissa Allensworth",
+        "et al."
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1177/0022022104266105",
+      "url": "https://doi.org/10.1177/0022022104266105",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cross-Cultural Psychology"
+      }
+    },
+    {
+      "key": "del-giudice-2011",
+      "title": "Sex differences in romantic attachment: A meta-analysis",
+      "authors": [
+        "Marco Del Giudice"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1177/0146167210392789",
+      "url": "https://doi.org/10.1177/0146167210392789",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "apa-dictionary-avpd",
+      "title": "Avoidant personality disorder",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/avoidant-personality-disorder",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "site": "APA Dictionary of Psychology",
+        "entry_updated": "2023-11-15"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Researchers describe attachment avoidance as discomfort with emotional closeness and with depending on others, and a preference for distance and self-reliance in close relationships. They measure it as a score that runs from low to high.",
+      "scope": "Adults' own answers about close, mostly romantic, relationships. The definition comes from one research group (Shaver and colleagues).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Every definition source comes from one research network; no independent definition was checked."
+      ],
+      "evidence": [
+        {
+          "source": "brennan-1998",
+          "stance": "supports",
+          "source_locator": "Chapter summary on Fraley's lab page",
+          "evidence_summary": "Hundreds of attachment questionnaire items boiled down to two main factors, named Avoidance and Anxiety.",
+          "source_excerpt": "two essentially independent factors that correspond to the already-familiar Avoidance and Anxiety dimensions"
+        },
+        {
+          "source": "fraley-ecr-r-items",
+          "stance": "supports",
+          "source_locator": "ECR-R items 19-36 (avoidance)",
+          "evidence_summary": "The avoidance items ask about not showing feelings, finding it hard to depend on partners and discomfort when a partner wants to be close.",
+          "source_excerpt": "I find it difficult to allow myself to depend on romantic partners."
+        },
+        {
+          "source": "mikulincer-shaver-2003",
+          "stance": "supports",
+          "source_locator": "Authors' final draft, pp. 36-37",
+          "evidence_summary": "People higher in avoidance seek distance, control and self-reliance, and avoid situations that call for intimacy, interdependence and opening up.",
+          "source_excerpt": "distance, control, and self-reliance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Avoidance is separate from attachment anxiety (worry about being rejected or abandoned). The two are only modestly related, so a person can be high on one, on both, or on neither.",
+      "scope": "Self-report studies of adults. In one large sample of students at a US university, the two scores were only weakly related.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The first study called them \"essentially independent\", but later data show a small positive link; both sources are from the same research network."
+      ],
+      "evidence": [
+        {
+          "source": "brennan-1998",
+          "stance": "supports",
+          "source_locator": "Chapter summary on Fraley's lab page",
+          "evidence_summary": "Avoidance and anxiety came out as two separate factors; grouping people on both gave four groups.",
+          "source_excerpt": "two essentially independent factors"
+        },
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "In 8,318 students, the anxiety and avoidance scores were only modestly linked.",
+          "source_excerpt": "modestly correlated (r = .22)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "Studies testing whether adult attachment comes in types or in degrees suggest it fits degrees better, both for attachment in general and within particular relationships, such as with parents and friends.",
+      "scope": "Adults in two samples in one paper, plus questionnaire research from the same research network.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Mostly one paper; this suggests a sliding scale rather than proving it."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across two samples, differences between people looked more like degrees than separate types, for general and relationship-specific attachment.",
+          "source_excerpt": "appear more consistent with a dimensional rather than a categorical model"
+        },
+        {
+          "source": "brennan-1998",
+          "stance": "supports",
+          "source_locator": "Chapter summary on Fraley's lab page",
+          "evidence_summary": "Two continuous scores sit underneath the many self-report attachment questionnaires.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "The leading theory says avoidance works by turning the need for others down: playing down that need, keeping distance, avoiding depending on people or opening up, and pushing away thoughts of rejection or loss. It says this may form when seeking comfort repeatedly did not work.",
+      "scope": "A theory from the model's own authors (Mikulincer and Shaver), about adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How it forms is theory, not directly tested; Zeph should never say a person's parents were cold or unavailable."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-shaver-2003",
+          "stance": "supports",
+          "source_locator": "Authors' final draft, pp. 12-13 and 36-37",
+          "evidence_summary": "Describes these strategies as a 'flight' reaction to an unavailable attachment figure, firmed up by repeated unavailability.",
+          "source_excerpt": "denial of attachment needs"
+        },
+        {
+          "source": "fraley-shaver-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adults higher in dismissing avoidance could actively hold back thoughts about a partner leaving.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "Whether the calm of people high in avoidance is real or covers hidden distress is still debated. Some experiments suggest they can truly turn distress down; others suggest this takes effort and fails under heavy mental strain.",
+      "scope": "Small lab experiments from one research network; the strain studies used Israeli university students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Lab tasks used to create strain are far from real life."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-shaver-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "When asked to push away thoughts of a partner leaving, more avoidant adults had those thoughts less and showed lower body arousal, read as real turning down of distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mikulincer-2004",
+          "stance": "supports",
+          "source_locator": "Introduction and Studies 1-2",
+          "evidence_summary": "With an easy task, people higher in avoidance kept breakup thoughts away; with a demanding task the thoughts came back and negative self-views rose.",
+          "source_excerpt": "one of the most controversial issues in the attachment literature"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In two studies, people high in dismissing avoidance (high avoidance, seeing themselves well and others poorly) had better mood and self-esteem after learning others accepted them or they would do well socially, suggesting they still share the human need to belong.",
+      "scope": "Two studies from one team; mood measured just after feedback.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short-term mood after feedback, not long-term wellbeing."
+      ],
+      "evidence": [
+        {
+          "source": "carvallo-gabriel-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acceptance feedback, and learning of future social success, raised mood and self-esteem in highly dismissing people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "A meta-analysis (a study that pools the results of many studies) of 73 studies and 21,602 people found that both attachment avoidance and attachment anxiety are linked to poorer romantic relationship quality.",
+      "scope": "People in romantic relationships, across 118 samples; mostly questionnaires.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Linked to\", not \"causes\": most of these studies cannot show which comes first."
+      ],
+      "evidence": [
+        {
+          "source": "li-chan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Anxiety and avoidance were both tied to worse thinking, feeling and behaviour in relationships.",
+          "source_excerpt": null
+        },
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two student samples, attachment scores predicted relationship quality better than personality traits did.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In 180 couples' talks where one partner wanted the other to change, more avoidant people reacted with more anger and pulling away. This eased when the partner softened the request by respecting their independence and showing they were valued.",
+      "scope": "One study of heterosexual couples, filmed during a discussion; a review from the same lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study; the review summarising it comes from the same research team."
+      ],
+      "evidence": [
+        {
+          "source": "overall-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More avoidant partners showed more anger and withdrawal, which dropped when the other partner respected their independence and showed they were valued.",
+          "source_excerpt": null
+        },
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Partners can soften the insecure reactions of people higher in anxiety or avoidance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "mechanism",
+      "statement": "Researchers propose that avoidance may lessen in relationships that give good experiences of depending on someone and build trust in others, but this is mainly a theory still being tested.",
+      "scope": "A theory-building model and a review, from overlapping research teams.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No long-term study showing avoidance falling was checked; never say a good partner will fix it."
+      ],
+      "evidence": [
+        {
+          "source": "arriaga-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that avoidance should drop most in situations involving positive dependence that build trust in close others.",
+          "source_excerpt": null
+        },
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Describes how partners may buffer avoidant reactions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Attachment is only moderately stable over the years and is not fixed in early childhood. Early care does seem to have a lasting pull, but later relationships, such as close friendships, also shape adult attachment.",
+      "scope": "Mostly security with parents from infancy to early adulthood, not adult romantic avoidance itself.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Across 127 papers stability was medium, and none was found over gaps longer than 15 years; this is about attachment in general, not avoidance alone."
+      ],
+      "evidence": [
+        {
+          "source": "pinquart-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 127 papers, attachment was moderately stable overall, with no significant stability over gaps longer than 15 years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fraley-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Attachment security was moderately stable across the first 19 years, fitting a model with a lasting early influence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adult attachment at 18 was traced both to early care and to the quality of best friendships.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "People can be more avoidant in one relationship than another, for example with a partner versus a parent or friend. Scores for a specific relationship predicted how that relationship goes better than general scores did.",
+      "scope": "Mostly online and student samples, studied by one research team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One measurement paper plus related work from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2011",
+          "stance": "supports",
+          "source_locator": "Studies 1-2",
+          "evidence_summary": "Relationship-specific measures generally predicted outcomes in that relationship better than broad measures.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fraley-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Attachment was studied both in general and within specific relationships, such as with parents and peers.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Avoidance overlaps only modestly with personality: it went with being a bit less agreeable and less outgoing (less warm and sociable), yet attachment scores predicted relationship quality better than broad personality traits did.",
+      "scope": "Two student samples from one US university.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Student samples only, so this may differ in other groups."
+      ],
+      "evidence": [
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Studies 1-2 and abstract",
+          "evidence_summary": "Avoidance was weakly tied to lower agreeableness and lower warmth and sociability, while attachment still predicted relationship quality better than the Big Five (five broad personality traits).",
+          "source_excerpt": "still predict relationship quality better"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Most of this evidence comes from questionnaires filled in by students and couples, mainly in Western countries, so it mostly shows links, not causes. Across 62 cultural regions one attachment measure did not work the same way everywhere, and sex differences were small and varied.",
+      "scope": "The evidence base for adult attachment as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Mainly Western\" is a reading of the samples seen, not a counted review. Never generalise about men versus women or about a culture from these."
+      ],
+      "evidence": [
+        {
+          "source": "schmitt-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 17,804 people across 62 regions, the measure's two scores did not map onto its four groups the same way in every culture.",
+          "source_excerpt": null
+        },
+        {
+          "source": "del-giudice-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Men scored slightly higher on avoidance, with large differences between studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "li-chan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether behaviour was self-reported or observed changed the links found.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "definition",
+      "statement": "Avoidant attachment is not the same as avoidant personality disorder, a diagnosed condition (one a clinician identifies) with strong fear of rejection and criticism, low self-esteem and real distress. Attachment avoidance is an everyday score measured in ordinary people.",
+      "scope": "A dictionary definition of the disorder, set against a large study of ordinary students; no study compares the two directly.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No direct comparison study; Zeph must never suggest the person has this disorder."
+      ],
+      "evidence": [
+        {
+          "source": "apa-dictionary-avpd",
+          "stance": "supports",
+          "source_locator": "Dictionary entry",
+          "evidence_summary": "Defines the disorder by sensitivity to rejection and criticism, withdrawal despite wanting affection, low self-esteem, and significant distress or impairment.",
+          "source_excerpt": "hypersensitivity to rejection and criticism"
+        },
+        {
+          "source": "noftle-shaver-2006",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Avoidance was measured as a continuous score in 8,318 ordinary students.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+  }
+}

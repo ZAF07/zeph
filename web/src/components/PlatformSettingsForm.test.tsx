@@ -86,65 +86,20 @@ const settings: AdminSettings = {
   ),
   life_threads_closeness_percent: seeded(68),
   life_thread_brushed_off_wait_days: seeded(14),
-  pattern_closeness_percent: seeded(
-    52,
-    "How close in meaning a Pattern must be for Recall to bring it to mind with no Thread.",
+  pattern_fade_days: seeded(90),
+  formulation_calls_per_conversation_end: seeded(3),
+  formulation_knowledge_entries: seeded(5),
+  formulations_open_per_pattern: seeded(2),
+  formulations_open_per_user: seeded(5),
+  formulations_exploring_at_once: seeded(1),
+  formulation_share_gap_days: seeded(7),
+  formulation_next_share_days: seeded(14),
+  curiosity_wait_again_days_gentle: seeded(
+    5,
+    "Days Zeph waits before asking a gentle User about it again.",
   ),
-  pattern_weak_sign_points: seeded(30),
-  pattern_moderate_sign_points: seeded(70),
-  pattern_strong_sign_points: seeded(140),
-  pattern_real_story_percent: seeded(100),
-  pattern_reported_habit_percent: seeded(70),
-  pattern_what_if_percent: seeded(40),
-  pattern_own_opinion_percent: seeded(30),
-  pattern_unclear_percent: seeded(25),
-  pattern_half_life_days: seeded(
-    75,
-    "After this many days an Observation counts half.",
-  ),
-  pattern_people_per_situation: seeded(3),
-  narrowing_stories_needed: seeded(2),
-  narrowings_per_pattern: seeded(2),
-  pattern_suspected_situations: seeded(2),
-  pattern_suspected_points: seeded(100),
-  pattern_closed_under_points: seeded(-150),
-  agenda_size: seeded(
-    3,
-    "How many of a User's suspected Patterns Zeph explores at once.",
-  ),
-  exploration_wait_days_gentle: seeded(5),
-  exploration_wait_days: seeded(3),
-  exploration_wait_days_direct: seeded(2),
-  exploration_rest_after_tries_gentle: seeded(3),
-  exploration_rest_after_tries: seeded(4),
-  exploration_rest_after_tries_direct: seeded(5),
-  condition_one_sided_stories: seeded(2),
-  thought_experiments_per_pattern_per_week: seeded(1),
-  pattern_ready_situations: seeded(3),
-  pattern_ready_conversations: seeded(2),
-  pattern_ready_points: seeded(300, "The lowest score to be shared."),
-  pattern_ready_against_under_points: seeded(100),
-  pattern_safeguard_quiet_days: seeded(14),
-  pattern_exclusion_summary_days: seeded(7),
-  patterns_shared_per_week: seeded(1),
-  pattern_share_wait_days: seeded(5),
-  prediction_follow_up_wait_days: seeded(7),
-  prediction_follow_up_drop_days: seeded(21),
-  predictions_to_confirm: seeded(2),
-  predictions_to_close: seeded(2),
-  predictions_unanswered_to_stop: seeded(2),
-  pattern_confirm_points_after_sharing: seeded(300),
-  pattern_ruled_out_topics: seeded(
-    ["abuse", "self-harm or suicide"],
-    "Topics no Pattern is drawn or shared from unless the User raised them.",
-  ),
-  familiarity_conversations: seeded(5),
-  familiarity_life_threads: seeded(3),
-  familiarity_real_stories: seeded(0),
-  starter_thought_experiments: seeded(4),
-  starter_thought_experiment_days: seeded(14),
-  starter_thought_experiments_per_conversation: seeded(1),
-  unmatched_grouping_closeness_percent: seeded(80),
+  curiosity_wait_again_days: seeded(3),
+  curiosity_wait_again_days_direct: seeded(2),
   move_outcomes_per_understanding: seeded(3),
   move_outcomes_closeness_percent: seeded(65),
   curiosities_per_conversation: seeded(1),
@@ -168,6 +123,7 @@ const settings: AdminSettings = {
   follow_ups_per_conversation: seeded(3),
   curiosity_brush_offs_to_back_off: seeded(2),
   curiosity_back_off_days: seeded(3),
+  knowledge_entries_per_reply: seeded(3),
   knowledge_closeness_percent: seeded(60),
   photo_retry_count: seeded(2),
   model_retry_count: seeded(2),
@@ -181,7 +137,6 @@ const settings: AdminSettings = {
   photo_not_viewed_note: seeded("Say the photo didn't come through."),
   photo_viewing_off_note: seeded("Say you didn't look at the photo."),
   onboarding_unfinished_reply: seeded("Finish setting up: {dashboard_url}"),
-  memory_off_chat_line: seeded("Nothing is deleted."),
   data_deleted_reply: seeded("Done, all deleted."),
 };
 
@@ -210,8 +165,8 @@ describe("PlatformSettingsForm", () => {
     expect(await screen.findByLabelText("Conversation quiet gap")).toHaveValue(
       60,
     );
-    expect(screen.getByLabelText(/“Memory off” line in chat/)).toHaveValue(
-      "Nothing is deleted.",
+    expect(screen.getByLabelText(/“Data deleted” reply/)).toHaveValue(
+      "Done, all deleted.",
     );
     expect(screen.getAllByText("Using the starting values")[0]).toBeVisible();
   });
@@ -224,8 +179,6 @@ describe("PlatformSettingsForm", () => {
       /AI notice/,
       /Memory explanation/,
       /Photo Viewing explanation/,
-      /Memory is paused/,
-      /Memory isn’t available/,
       /“Delete my data” description/,
     ]) {
       expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
@@ -402,30 +355,6 @@ describe("PlatformSettingsForm", () => {
     });
   });
 
-  it("shows and saves the Pattern closeness bar, with its hint", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<PlatformSettingsForm />);
-    await expandAllGroups(user);
-    const bar = await screen.findByLabelText("Pattern closeness bar");
-    expect(bar).toHaveValue(52);
-    expect(
-      screen.getByText(
-        "How close in meaning a Pattern must be for Recall to bring it to mind with no Thread.",
-      ),
-    ).toBeVisible();
-    expect(screen.getByRole("region", { name: "Memory" })).toContainElement(
-      bar,
-    );
-
-    await user.clear(bar);
-    await user.type(bar, "58");
-    await user.click(screen.getByRole("button", { name: "Save settings" }));
-
-    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      pattern_closeness_percent: 58,
-    });
-  });
-
   it("shows and saves the Move Outcome number and closeness bar", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
@@ -572,83 +501,36 @@ describe("PlatformSettingsForm", () => {
     });
   });
 
-  it("shows and saves the Pattern scoring numbers, a negative floor too", async () => {
+  it("shows and saves the waits before asking again in the Curiosities section", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const halfLife = await screen.findByLabelText("Pattern evidence half-life");
-    const floor = screen.getByLabelText("Score that closes a Pattern");
-    expect(halfLife).toHaveValue(75);
-    expect(floor).toHaveValue(-150);
-    expect(screen.getByLabelText("Points for a strong sign")).toHaveValue(140);
-    expect(screen.getByLabelText("Unclear counts")).toHaveValue(25);
-    expect(screen.getByLabelText("Situations to be suspected")).toHaveValue(2);
-    expect(
-      screen.getByLabelText("Stories before a Condition narrows a Pattern"),
-    ).toHaveValue(2);
-    expect(screen.getByLabelText("Most narrowings per Pattern")).toHaveValue(2);
-    expect(
-      screen.getByText("After this many days an Observation counts half."),
-    ).toBeInTheDocument();
-
-    await user.clear(halfLife);
-    await user.type(halfLife, "60");
-    await user.clear(floor);
-    await user.type(floor, "-200");
-    await user.click(screen.getByRole("button", { name: "Save settings" }));
-
-    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      pattern_half_life_days: 60,
-      pattern_closed_under_points: -200,
-    });
-  });
-
-  it("shows and saves the Agenda numbers in the Patterns section", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<PlatformSettingsForm />);
-    const size = await screen.findByLabelText("Explorations on the Agenda");
-    const wait = screen.getByLabelText(
-      "Wait after a try with nothing: balanced",
+    const waitForGentle = await screen.findByLabelText(
+      "Wait before asking again: gentle",
     );
-    const waitForGentle = screen.getByLabelText(
-      "Wait after a try with nothing: gentle",
-    );
-    const rest = screen.getByLabelText(
-      "Tries with nothing before resting: balanced",
-    );
-    expect(size).toHaveValue(3);
+    const wait = screen.getByLabelText("Wait before asking again: balanced");
     expect(waitForGentle).toHaveValue(5);
     expect(wait).toHaveValue(3);
     expect(
-      screen.getByLabelText("Wait after a try with nothing: direct"),
+      screen.getByLabelText("Wait before asking again: direct"),
     ).toHaveValue(2);
     expect(
-      screen.getByLabelText("Tries with nothing before resting: gentle"),
-    ).toHaveValue(3);
-    expect(rest).toHaveValue(4);
-    expect(
-      screen.getByLabelText("Tries with nothing before resting: direct"),
-    ).toHaveValue(5);
-    expect(screen.getByRole("region", { name: "Patterns" })).toContainElement(
-      size,
-    );
+      screen.getByRole("region", { name: "Curiosities" }),
+    ).toContainElement(waitForGentle);
     expect(
       screen.getByText(
-        "How many of a User's suspected Patterns Zeph explores at once.",
+        "Days Zeph waits before asking a gentle User about it again.",
       ),
     ).toBeInTheDocument();
 
-    await user.clear(size);
-    await user.type(size, "2");
     await user.clear(waitForGentle);
     await user.type(waitForGentle, "7");
-    await user.clear(rest);
-    await user.type(rest, "5");
+    await user.clear(wait);
+    await user.type(wait, "4");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      agenda_size: 2,
-      exploration_wait_days_gentle: 7,
-      exploration_rest_after_tries: 5,
+      curiosity_wait_again_days_gentle: 7,
+      curiosity_wait_again_days: 4,
     });
   });
 
@@ -664,6 +546,21 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       knowledge_closeness_percent: 70,
+    });
+  });
+
+  it("shows and saves the knowledge entries per reply", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const entries = await screen.findByLabelText("Knowledge entries per reply");
+    expect(entries).toHaveValue(3);
+
+    await user.clear(entries);
+    await user.type(entries, "5");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      knowledge_entries_per_reply: 5,
     });
   });
 
@@ -824,42 +721,6 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       message_wait_trailing_words: ["and", "hmm", "lol"],
-    });
-  });
-
-  it("shows and saves the ready bars and the ruled-out topics under Patterns", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<PlatformSettingsForm />);
-    await expandAllGroups(user);
-    const points = await screen.findByLabelText("Score to be ready");
-    const topics = screen.getByLabelText(/Ruled-out topics/);
-    const patterns = screen.getByRole("region", { name: "Patterns" });
-    expect(points).toHaveValue(300);
-    expect(topics).toHaveValue("abuse, self-harm or suicide");
-    expect(patterns).toContainElement(points);
-    expect(patterns).toContainElement(topics);
-    expect(screen.getByLabelText("Situations to be ready")).toHaveValue(3);
-    expect(screen.getByLabelText("Conversations to be ready")).toHaveValue(2);
-    expect(
-      screen.getByLabelText("Evidence against must stay under"),
-    ).toHaveValue(100);
-    expect(
-      screen.getByLabelText("Days no Pattern is ready after a Safeguard Event"),
-    ).toHaveValue(14);
-    expect(
-      screen.getByLabelText("Day Summaries read for exclusions"),
-    ).toHaveValue(7);
-    expect(screen.getByText("The lowest score to be shared.")).toBeVisible();
-
-    await user.clear(points);
-    await user.type(points, "350");
-    await user.clear(topics);
-    await user.type(topics, "abuse, money");
-    await user.click(screen.getByRole("button", { name: "Save settings" }));
-
-    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      pattern_ready_points: 350,
-      pattern_ruled_out_topics: ["abuse", "money"],
     });
   });
 
@@ -1026,12 +887,12 @@ describe("PlatformSettingsForm", () => {
   it("discards unsaved changes", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const line = await screen.findByLabelText(/“Memory off” line in chat/);
+    const line = await screen.findByLabelText(/“Data deleted” reply/);
 
     await user.type(line, " Extra.");
     await user.click(screen.getByRole("button", { name: "Discard" }));
 
-    expect(line).toHaveValue("Nothing is deleted.");
+    expect(line).toHaveValue("Done, all deleted.");
   });
 
   it("says so when saving fails", async () => {
@@ -1040,7 +901,7 @@ describe("PlatformSettingsForm", () => {
     renderWithQueries(<PlatformSettingsForm />);
 
     await user.type(
-      await screen.findByLabelText(/“Memory off” line in chat/),
+      await screen.findByLabelText(/“Data deleted” reply/),
       " Extra.",
     );
     await user.click(screen.getByRole("button", { name: "Save settings" }));
@@ -1048,8 +909,8 @@ describe("PlatformSettingsForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Couldn’t save. The platform keeps running on the last saved values.",
     );
-    expect(screen.getByLabelText(/“Memory off” line in chat/)).toHaveValue(
-      "Nothing is deleted. Extra.",
+    expect(screen.getByLabelText(/“Data deleted” reply/)).toHaveValue(
+      "Done, all deleted. Extra.",
     );
   });
 
@@ -1065,7 +926,7 @@ describe("PlatformSettingsForm", () => {
     expect(memory).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByLabelText("Conversation quiet gap")).toBeVisible();
     expect(screen.getByText("groups", { exact: false })).toHaveTextContent(
-      "11 groups",
+      "10 groups",
     );
 
     await user.click(memory);
@@ -1162,22 +1023,20 @@ describe("PlatformSettingsForm", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows and saves the memory-off line and the data deleted reply", async () => {
+  it("shows and saves the data deleted reply", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const line = await screen.findByLabelText(/“Memory off” line in chat/);
-    const deleted = screen.getByLabelText(/“Data deleted” reply/);
-    expect(line).toHaveValue("Nothing is deleted.");
+    const deleted = await screen.findByLabelText(/“Data deleted” reply/);
+    expect(
+      screen.queryByLabelText(/“Memory off” line in chat/),
+    ).not.toBeInTheDocument();
     expect(deleted).toHaveValue("Done, all deleted.");
 
-    await user.clear(line);
-    await user.type(line, "Nothing was deleted.");
     await user.clear(deleted);
     await user.type(deleted, "All gone.");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      memory_off_chat_line: "Nothing was deleted.",
       data_deleted_reply: "All gone.",
     });
   });

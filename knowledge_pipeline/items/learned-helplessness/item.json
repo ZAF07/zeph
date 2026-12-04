@@ -1,0 +1,517 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "learned-helplessness",
+    "name": "Learned helplessness",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Giving up, or no longer trying, after repeated bad experiences that a person (or animal) could not control, and carrying on not trying even later, when a way to change things has become available. The key is that the person has stopped acting when acting could now work, not just that they feel low or that things are hard.",
+    "explanation": "From the inside it can feel like plain realism: \"I tried, nothing worked, so why try?\" After enough knock-backs the person may stop applying, asking or pushing, and may not notice when a new door opens. In the 1978 human version of the theory, how people explain the setbacks matters: the theory says that seeing the cause as lasting, as touching everything, or as about themselves leads to giving up for longer, in more areas, and to feeling worse about themselves. Zeph could explore what the person tried before, what made it feel out of their hands, whether anything is different now, and how they explain why things went wrong (\"is it me, is it always, is it everything?\"). Zeph could also gently ask whether the giving up has spread from one area of life to others.",
+    "mechanism": "The theory suggests that when someone comes to expect that what they do won't change the outcome, they try less, and that same expectation makes it harder to notice later when their actions do work, so the expectation can keep itself going. Newer brain research in rats points the other way round from the name: passivity (not acting or trying) looks like the brain's built-in default response to long stress, and having control is what switches it off. On that view, what is learned (in rats) is control, and a long run without it leaves the default in place. How far the rat work explains everyday giving up in people is still unknown.",
+    "components": [
+      {
+        "name": "Not trying",
+        "description": "Less effort to act or change things, because it seems nothing will make a difference."
+      },
+      {
+        "name": "Not noticing what now works",
+        "description": "Finding it harder to see, or learn from, a time when their actions did make a difference."
+      },
+      {
+        "name": "Feeling low",
+        "description": "Upset, flat or low mood that comes with the sense of having no control."
+      }
+    ],
+    "indicators": [
+      "says \"why bother, nothing I do makes any difference\" about a job hunt, a relationship or their health",
+      "stops applying, asking or trying after a run of rejections, even when a new opening comes up",
+      "after a setback in one area, such as losing a job, gives up quickly on unrelated things too",
+      "explains a bad event as \"it's me, it'll always be like this, I mess everything up\"",
+      "turns down a practical fix someone offers (\"there's no point, it won't work\") without trying it",
+      "says they fought hard at first, then went flat and stopped trying after things kept going wrong"
+    ],
+    "applicability": [
+      "When a person describes a run of setbacks they could not control (rejections, a long illness, a situation at home or work that never changed) and says they have stopped trying.",
+      "When they wave away a new option or a friend's suggestion with \"what's the point\", even though the situation may have changed.",
+      "When they explain bad events as lasting, as spreading to everything, or as their own fault, and the giving up seems to be spreading from one area of life to others."
+    ],
+    "limitations": [
+      "Not a diagnosis and not the same as depression. It is a lab model that was linked to depression (and suggested for PTSD, a reaction to trauma), so Zeph should never tell someone they \"have\" learned helplessness. A match is a possibility to explore, not a fact about the person.",
+      "Zeph should not say that explaining things pessimistically causes depression: long-term studies show only a small link once earlier low mood is counted, and they cannot show cause.",
+      "Myth: once learned, helplessness is permanent. In rats the passivity (not acting or trying) fades within days, and in young people the habit of explaining bad events pessimistically is only moderately stable over time and can shift a little. Zeph should not overstate the other way either and say it simply goes away by itself.",
+      "Myth: people who give up are lazy or weak. The research suggests giving up follows repeated experiences of having no control, and a built-in stress response, not a flaw in character.",
+      "Myth: animals and people \"learn to be helpless\". The original researchers now say the theory got this backwards: passivity (not acting or trying) looks like the default response to long stress and what is learned is control. This rests on rat brain work and has not been shown in human brains.",
+      "Not every failure leads to giving up. Some studies found people first get frustrated and push harder, and only give up after several failures, or not at all when the task did not matter to them. Stopping in a situation that truly still cannot be changed is not this pattern.",
+      "The human lab evidence is weaker and less consistent than the animal evidence, and other explanations have been proposed, such as test anxiety. Zeph should treat it as a possible explanation, not an established one.",
+      "Often confused with low self-efficacy (doubting you can do what's needed). The 1978 paper treats \"I can't, though others could\" as one kind of helplessness and \"nothing anyone does changes the outcome\" as another. What marks learned helplessness is a history of setbacks the person could not control, and no longer trying when an option is now open. Also not the same as an external locus of control (a general belief that luck or other people run what happens): someone can feel helpless while blaming themselves.",
+      "Often mixed up with hopelessness theory, a 1989 revision about expecting bad outcomes and feeling unable to change that. Most of that evidence is from questionnaires in people with mild low mood, not depression diagnosed by a doctor.",
+      "Zeph should not stretch the idea to abusive relationships, poverty or workplaces as if research had settled it, and should not use the \"chained baby elephant\" story as evidence: it is an analogy with no research behind it."
+    ],
+    "aliases": [
+      "learnt helplessness",
+      "helplessness theory",
+      "giving up after repeated setbacks",
+      "\"what's the point\" thinking"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "apa-dictionary-learned-helplessness",
+      "title": "Learned helplessness",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/learned-helplessness",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "site": "APA Dictionary of Psychology",
+        "entry_updated": "2018-04-19"
+      }
+    },
+    {
+      "key": "maier-seligman-2016",
+      "title": "Learned helplessness at fifty: Insights from neuroscience",
+      "authors": [
+        "Steven F. Maier",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1037/rev0000033",
+      "url": "https://doi.org/10.1037/rev0000033",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/"
+      }
+    },
+    {
+      "key": "maier-watkins-2005",
+      "title": "Stressor controllability and learned helplessness: The roles of the dorsal raphe nucleus, serotonin, and corticotropin-releasing factor",
+      "authors": [
+        "Steven F. Maier",
+        "Linda R. Watkins"
+      ],
+      "publication_year": 2005,
+      "type": "review",
+      "doi": "10.1016/j.neubiorev.2005.03.021",
+      "url": "https://doi.org/10.1016/j.neubiorev.2005.03.021",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews"
+      }
+    },
+    {
+      "key": "abramson-1978",
+      "title": "Learned helplessness in humans: Critique and reformulation",
+      "authors": [
+        "Lyn Y. Abramson",
+        "Martin E. P. Seligman",
+        "John D. Teasdale"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.87.1.49",
+      "url": "https://doi.org/10.1037/0021-843x.87.1.49",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "hiroto-seligman-1975",
+      "title": "Generality of learned helplessness in man",
+      "authors": [
+        "Donald S. Hiroto",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 1975,
+      "type": "journal_article",
+      "doi": "10.1037/h0076270",
+      "url": "https://doi.org/10.1037/h0076270",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "amat-2005",
+      "title": "Medial prefrontal cortex determines how stressor controllability affects behavior and dorsal raphe nucleus",
+      "authors": [
+        "Jose Amat",
+        "Michael V. Baratta",
+        "Evan Paul",
+        "Sondra T. Bland",
+        "Linda R. Watkins",
+        "Steven F. Maier"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1038/nn1399",
+      "url": "https://doi.org/10.1038/nn1399",
+      "publisher": "Springer Nature",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Neuroscience"
+      }
+    },
+    {
+      "key": "huang-2015",
+      "title": "Relation between attributional style and subsequent depressive symptoms: A systematic review and meta-analysis of longitudinal studies",
+      "authors": [
+        "Chiungjung Huang"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10608-015-9700-x",
+      "url": "https://doi.org/10.1007/s10608-015-9700-x",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "mikulincer-1988",
+      "title": "Reactance and helplessness following exposure to unsolvable problems: The effects of attributional style",
+      "authors": [
+        "Mario Mikulincer"
+      ],
+      "publication_year": 1988,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.54.4.679",
+      "url": "https://doi.org/10.1037/0022-3514.54.4.679",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "barber-winefield-1987",
+      "title": "Three accounts of the learned helplessness effect",
+      "authors": [
+        "James G. Barber",
+        "Anthony H. Winefield"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3609723/",
+      "publisher": "Heldref Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Genetic, Social, and General Psychology Monographs"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Learned helplessness is when repeated stress a person (or animal) cannot control leads them to stop trying, even later when a way to change things becomes available.",
+      "scope": "The standard meaning in psychology. It was built from animal shock studies; using it for everyday human giving up is an extension.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The term comes from lab work with animals, so applying it to a person's everyday life is a step beyond the original studies."
+      ],
+      "evidence": [
+        {
+          "source": "apa-dictionary-learned-helplessness",
+          "stance": "supports",
+          "source_locator": "Entry: learned helplessness",
+          "evidence_summary": "Defines it as failing to use control options that later become available, after repeated uncontrollable stress; lists motivational, learning and emotional deficits.",
+          "source_excerpt": "repeated exposure to uncontrollable stressors results in individuals failing to use any control options that may later become available"
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Original experiments section",
+          "evidence_summary": "Dogs given inescapable shock later failed to escape in a shuttle box and passively waited the shock out.",
+          "source_excerpt": "failed to escape altogether in the shuttlebox and passively waited the shock out"
+        },
+        {
+          "source": "maier-watkins-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the behaviour changes that follow uncontrollable stressors but do not happen when the stressor can be controlled.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The 1978 human version says how people explain their helplessness matters: a lasting cause predicts helplessness that lasts, a cause that touches everything predicts it spreading to other areas, and a cause about oneself predicts lower self-esteem.",
+      "scope": "What the 1978 revised theory says about people; it is a theory, and the tests of it are the explaining-style studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is what the theory proposes, not proof that it works this way.",
+        "Both sources include the same author (Seligman)."
+      ],
+      "evidence": [
+        {
+          "source": "abramson-1978",
+          "stance": "supports",
+          "source_locator": "Reformulation: attributional dimensions",
+          "evidence_summary": "Says the cause a person blames sets how general and long-lasting the helplessness is, and whether self-esteem drops.",
+          "source_excerpt": "The causal attribution he makes then determines the generality and chronicity of his helplessness deficits as well as his lowered self-esteem"
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Section on the attributional reformulation",
+          "evidence_summary": "Permanent causes lead to long-term helplessness; pervasive causes to passivity across situations, local causes only in the original one.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In lab studies, college students given loud noise they could not stop, or unsolvable problems, did worse afterwards on new tasks such as anagrams (word puzzles) than students who could stop the noise or had none. Some said \"nothing worked so why try?\"",
+      "scope": "Short lab tasks with college students in the 1970s.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short lab tasks, not real-life setbacks.",
+        "The human effect is weaker and less consistent than the animal one, and the accounts come from the same research group."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Human studies section",
+          "evidence_summary": "Describes students given inescapable noise or unsolvable anagrams doing worse later; quotes them.",
+          "source_excerpt": "nothing worked so why try?"
+        },
+        {
+          "source": "abramson-1978",
+          "stance": "supports",
+          "source_locator": "Description of Hiroto (1974)",
+          "evidence_summary": "Describes the controllable noise, uncontrollable noise and no-noise groups tested on a hand shuttle box.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hiroto-seligman-1975",
+          "stance": "supports",
+          "source_locator": "Study design (citation checked)",
+          "evidence_summary": "Tested whether helplessness from noise or unsolvable problems carried over to anagrams.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Rat brain research suggests passivity (not acting or trying) is the brain's unlearned default response to long stress. When the stress can be controlled, the front of the brain (medial prefrontal cortex) detects this and damps the stress response. On this view, what is learned is control.",
+      "scope": "Rats, from one research lab. Barely tested in people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never present this as how a human brain works.",
+        "All three sources come from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Neuroscience sections; conclusion",
+          "evidence_summary": "Argues passivity is the default response to long stress and that the brain detects control and switches it off.",
+          "source_excerpt": "the default, unlearned response to prolonged aversive events"
+        },
+        {
+          "source": "amat-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In rats, the ventral medial prefrontal cortex detects whether a stressor is controllable and then holds back stress activity deeper in the brain.",
+          "source_excerpt": "the presence of control inhibits stress-induced neural activity"
+        },
+        {
+          "source": "maier-watkins-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uncontrollable stressors make a set of serotonin brain cells more reactive in rats.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "The theory suggests that a person who expects their actions won't change the outcome tries less, and that expectation also makes it harder to notice later when their actions do work, so it can keep itself going.",
+      "scope": "A theoretical account for people and animals; not tested as a loop in everyday life.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study was found that tests this self-keeping loop in daily life, so Zeph should offer it as a possibility, not a fact."
+      ],
+      "evidence": [
+        {
+          "source": "abramson-1978",
+          "stance": "supports",
+          "source_locator": "Statement of the theory",
+          "evidence_summary": "Expecting responses not to matter lowers responding, and learning an outcome is uncontrollable makes it hard to learn later that responses work.",
+          "source_excerpt": "If the organism expects that its responses will not affect some outcome, then the likelihood of emitting such responses decreases"
+        },
+        {
+          "source": "apa-dictionary-learned-helplessness",
+          "stance": "supports",
+          "source_locator": "Entry: learned helplessness",
+          "evidence_summary": "Lists a motivational deficit and a learning deficit (trouble learning from successful coping).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "A 2015 meta-analysis (a study pooling 52 long-term studies, 12,594 people) found that once earlier low mood was counted, a pessimistic way of explaining bad events predicted later symptoms of depression only weakly.",
+      "scope": "Mostly self-report questionnaire studies that followed people over time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Observational studies, so they show a small link, not a cause.",
+        "Once earlier low mood was counted, the link was small (β = .10, a weak effect)."
+      ],
+      "evidence": [
+        {
+          "source": "huang-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "52 longitudinal studies, 57 samples, 12,594 people; after controlling for earlier symptoms the effect was small.",
+          "source_excerpt": "Controlling for prior depressive symptoms, the weighted mean effect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Some studies found not every failure leads to giving up: students given one unsolvable problem got frustrated and did better afterwards, and only after four did they do worse; failing a task that did not matter did not lower later performance.",
+      "scope": "Two single lab studies with students, in Israel and Australia.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Sample sizes were not seen.",
+        "The one-versus-four result was strongest in people who tend to blame themselves."
+      ],
+      "evidence": [
+        {
+          "source": "mikulincer-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After one unsolvable problem, people who blamed themselves showed frustration and better later performance; after four, worse performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "barber-winefield-1987",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uncontrollable experiences did not harm performance when the failed task was unimportant.",
+          "source_excerpt": "did not impair performance when the failed task was unimportant"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "In rats the passivity (not acting or trying) after uncontrollable shock lasts only a few days. The authors call their brain evidence \"strong\" but \"not conclusive\", and whether it explains people's everyday giving up is still speculation.",
+      "scope": "The researchers' own judgement of their rat work.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Discussion; cautions",
+          "evidence_summary": "Says passivity is short-lived, the evidence is strong but not conclusive, and human brain studies are few.",
+          "source_excerpt": "transient, lasting for only a few days"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Learned helplessness is a lab model linked to depression (and suggested for PTSD, a lasting reaction to trauma), not a diagnosis. In animals it reproduced most depression symptoms but not suicidal thinking.",
+      "scope": "The model as used in research; the symptom match is the authors' own mapping.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph must never tell someone they \"have\" learned helplessness."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Section on the model and depression",
+          "evidence_summary": "The model produced eight of nine depression symptoms, all but suicidal thoughts, and perhaps fits PTSD.",
+          "source_excerpt": "produced eight of the nine symptoms, with the only exception being suicide and suicidal thoughts"
+        },
+        {
+          "source": "apa-dictionary-learned-helplessness",
+          "stance": "supports",
+          "source_locator": "Entry: learned helplessness",
+          "evidence_summary": "Describes it as a theory proposed to explain vulnerability to depression, later linked with PTSD.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "It is debated what drives the human effect. Some studies find it weaker and less consistent than in animals and propose other causes, such as test anxiety or frustration then giving up; one even found the drop with no failure set up. Others show the effect in students.",
+      "scope": "Lab studies with students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The rival accounts also come from single lab studies."
+      ],
+      "evidence": [
+        {
+          "source": "barber-winefield-1987",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Compared test anxiety, learned helplessness and a frustration-then-helplessness account; performance drops happened without set-up failure.",
+          "source_excerpt": "occurred without experimenter-induced failure"
+        },
+        {
+          "source": "mikulincer-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found frustration and more effort after one failure, giving up only after four.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "qualifies",
+          "source_locator": "Human studies section",
+          "evidence_summary": "The other side: the noise and anagram studies did produce the helplessness pattern in students.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+  }
+}

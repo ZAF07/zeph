@@ -1,7 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { ChangedInChatCaption } from "@/components/ChangedInChatCaption";
 import { SaveFailedNote } from "@/components/SaveFailedNote";
 import { Switch } from "@/components/Switch";
@@ -10,10 +8,7 @@ import { paragraphs } from "@/lib/paragraphs";
 import { useUpdatePreferences } from "@/lib/queries";
 
 /** The User's own on/off settings that a `PreferenceSwitch` can save. */
-export type SwitchPreference =
-  | "user_memory_enabled"
-  | "photo_viewing_enabled"
-  | "contested_gathering_enabled";
+export type SwitchPreference = "photo_viewing_enabled";
 
 const settingParagraph = "mt-0 mb-2 max-w-[620px] text-[14px] text-soft";
 
@@ -26,8 +21,7 @@ const settingParagraph = "mt-0 mb-2 max-w-[620px] text-[14px] text-soft";
  *   `available` is false when an Admin has the feature off for the User,
  *   which disables the switch; `explanation` is the Admin-worded text;
  *   `changedInChatAt` is when it was last changed in chat, if it was;
- *   `timeZone` is the User's; `copy` holds the Account page's Copy;
- *   `children` is shown above the explanation.
+ *   `timeZone` is the User's; `copy` holds the Account page's Copy.
  * @returns The card.
  */
 export function PreferenceSwitch({
@@ -39,7 +33,6 @@ export function PreferenceSwitch({
   changedInChatAt,
   timeZone,
   copy,
-  children,
 }: {
   preference: SwitchPreference;
   title: string;
@@ -49,7 +42,6 @@ export function PreferenceSwitch({
   changedInChatAt: string | undefined;
   timeZone?: string;
   copy: Copy;
-  children?: ReactNode;
 }) {
   const accountCopy = (slot: string) => readCopy(copy, `account.${slot}`);
   const updatePreferences = useUpdatePreferences();
@@ -71,7 +63,6 @@ export function PreferenceSwitch({
           {available ? null : (
             <p className={settingParagraph}>{accountCopy("not_available")}</p>
           )}
-          {children ? <div className="mb-2">{children}</div> : null}
           {paragraphs(explanation).map((paragraph) => (
             <p key={paragraph} className={settingParagraph}>
               {paragraph}

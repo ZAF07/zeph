@@ -17,7 +17,6 @@ dependencies = [
     "psycopg[binary]>=3.3.8",
     "pydantic-settings>=2.16.2",
     "pyjwt[crypto]>=2.15.1",
-    "pypdf>=7.0.1",
     "python-multipart>=0.0.33",
     "pyyaml>=6.0.3",
     "sqlalchemy>=2",
@@ -67,5 +66,5 @@ ban-relative-imports = "all"
 
 [tool.mypy]
 strict = true
-files = ["src", "scripts"]
+files = ["src", "scripts", "knowledge_pipeline"]
 plugins = ["pydantic.mypy"]

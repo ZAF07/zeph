@@ -289,9 +289,8 @@ class MemoryRetrieval:
     def read(self, snapshot: UserSnapshot) -> SavedMemory:
         """Read what the Companion has saved about the User, once per reply.
 
-        Archived categories are left out. The User Portrait is read too. What
-        is saved is used even while User Memory is off, since off only stops
-        learning; no Shared Photo is used when Photo Viewing doesn't work.
+        Archived categories are left out. The User Portrait is read too. No
+        Shared Photo is used when Photo Viewing doesn't work.
 
         Args:
             snapshot: The User being answered.

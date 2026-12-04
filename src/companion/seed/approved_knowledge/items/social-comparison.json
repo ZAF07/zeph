@@ -1,0 +1,531 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "social-comparison",
+    "name": "Social comparison",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Judging yourself (your abilities, success, looks, opinions or life) by holding it up against other people, especially when there is no objective yardstick. It can point upward (someone better off), downward (someone worse off) or sideways (someone similar). It is the measuring itself, not the envy or low mood that can follow.",
+    "explanation": "It may not feel like a choice: a friend's promotion, a classmate's grade or a stranger's holiday photos land, and the person suddenly feels behind (or, next to someone struggling, a little better off). People compare to find out where they stand, to feel better about themselves, or to learn how to do better. Zeph could explore who they are comparing with and why that person, whether it is a fair yardstick, which reason seems to be driving it right now, and whether the comparison leaves them deflated, relieved or fired up.",
+    "mechanism": "When there is no clear measure of how well you are doing, other people become the measure, so comparing is common and ordinary rather than a flaw. A comparison can offer something quick: a sense of where you stand, a lift, or ideas for how to improve. Some experiments suggest comparisons can happen fast and without meaning to, and are only corrected afterwards. The usual reaction is contrast: next to someone better, people rate themselves lower and feel worse; next to someone worse, they rate themselves higher. Those are short-term effects measured straight after; research has not shown a clear long-term loop.",
+    "components": [
+      {
+        "name": "Direction",
+        "description": "Who the comparison is with: someone better off (upward), worse off (downward) or similar (lateral)."
+      },
+      {
+        "name": "Reaction",
+        "description": "Contrast (feeling further from them: worse next to better, better next to worse) or, less often, assimilation (feeling more like them)."
+      },
+      {
+        "name": "Reason",
+        "description": "What the comparison is for: seeing where you stand, feeling better about yourself, or learning how to improve."
+      }
+    ],
+    "indicators": [
+      "says \"everyone my age has a house, a partner or a promotion except me\"",
+      "scrolls through friends' or influencers' posts and feels worse about their own life or body afterwards",
+      "checks what colleagues or classmates scored or got paid before deciding how they feel about their own result",
+      "says they can't enjoy a good result because someone else did better",
+      "compares their partner, kids or family with other people's (\"her husband plans dates, mine never does\")",
+      "says \"at least I'm not as badly off as them\" to get through a hard time",
+      "seeks out someone who has been through the same thing and come out well, for tips or hope",
+      "says they \"can't help\" comparing, even with people they know aren't a fair yardstick, like a celebrity"
+    ],
+    "applicability": [
+      "When a person measures their own progress, looks, money, relationship or worth against friends, colleagues, family or people online.",
+      "When they feel low or behind after seeing someone else's news, result or posts, and can't say what changed in their own life.",
+      "When they use a worse-off or better-off person to cope with a hard time, and it is worth asking how that comparison is really landing."
+    ],
+    "limitations": [
+      "Myth: \"comparison is the thief of joy\", so all comparison harms you and you should just stop. Comparing is ordinary and often automatic, people readily choose to compare upward, better-off people can give information and hope, and how it feels depends on the person and situation. Don't swing to \"comparison is good\" either: feeling worse next to someone better is the usual reaction.",
+      "Myth: looking at people worse off always makes you feel better. On average a downward comparison does lift how people rate themselves, but not always: in studies of people with cancer and of married adults, people low in self-esteem or sense of control found it threatening. Whether people under threat turn to worse-off others for comfort is contested: earlier theory and interviews say yes; a 2018 review of choice studies found no sign that downward choice becomes the main one under threat.",
+      "Myth: social media makes people depressed through comparison, as a settled fact. Short experiments find a small, short-lived dip after seeing better-off people online. One lab found passive scrolling lowered mood through envy, but a large review of survey studies mostly did not back that. In a small number of survey studies, making more upward comparisons online went with feeling more depressed, and across many studies comparing looks is linked to being unhappy with your body. These are links, not causes: people who feel low may compare more. Zeph should not tell someone social media or comparing is why they feel bad.",
+      "A better-off person can sometimes inspire rather than deflate, for example when their success in your own field seems within reach. This rests on thin evidence, and contrast is still the usual reaction, so Zeph should not promise that comparing upward will motivate.",
+      "Direction alone does not decide how a comparison feels: in some groups, low self-esteem, low sense of control or uncertainty made both directions feel worse. Zeph should not tell a person their self-esteem is why comparisons hurt.",
+      "The strong links between rating yourself as worse than others and feeling worse come from studies of people in treatment for depression or anxiety. They don't apply to ordinary conversations, and Zeph should never suggest a person has depression, anxiety or low self-esteem.",
+      "Much of this research seems to use North American and European samples, often students. In one study, Asian Canadians sought more upward comparisons, especially after failure, apparently to improve, so \"comparison makes you feel bad\" may not fit everyone.",
+      "Often confused with envy, the painful feeling about someone else's good fortune that can follow an upward comparison. One line of research separates benign envy, which pushes people to improve, from malicious envy, which pushes them to pull the other person down. A match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "comparing yourself to others",
+      "comparing yourself with others",
+      "comparison",
+      "upward comparison",
+      "downward comparison",
+      "keeping up with the Joneses",
+      "comparisonitis"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "suls-wheeler-2011",
+      "title": "Social comparison theory",
+      "authors": [
+        "Jerry Suls",
+        "Ladd Wheeler"
+      ],
+      "publication_year": 2011,
+      "type": "book_chapter",
+      "doi": "10.4135/9781446249215.n23",
+      "url": "https://doi.org/10.4135/9781446249215.n23",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Theories of Social Psychology, Vol. 1",
+        "pages": "460-482"
+      }
+    },
+    {
+      "key": "veleda-2024",
+      "title": "Cross-cultural adaptation and psychometric properties of the Iowa-Netherlands Comparison Orientation Measure for the Brazilian context",
+      "authors": [
+        "G. W. Veleda",
+        "G. R. Seoane",
+        "G. R. Ezequiel"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.47626/2237-6089-2022-0573",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11332682/",
+      "publisher": "Associação de Psiquiatria do Rio Grande do Sul",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Psychiatry and Psychotherapy",
+        "pmc": "PMC11332682"
+      }
+    },
+    {
+      "key": "gilbert-1995",
+      "title": "When comparisons arise",
+      "authors": [
+        "Daniel T. Gilbert",
+        "R. Brian Giesler",
+        "Kathryn A. Morris"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.69.2.227",
+      "url": "https://doi.org/10.1037/0022-3514.69.2.227",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gerber-2018",
+      "title": "A social comparison theory meta-analysis 60+ years on",
+      "authors": [
+        "Jonathan P. Gerber",
+        "Ladd Wheeler",
+        "Jerry Suls"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000127",
+      "url": "https://doi.org/10.1037/bul0000127",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "mussweiler-2003",
+      "title": "Comparison processes in social judgment: Mechanisms and consequences",
+      "authors": [
+        "Thomas Mussweiler"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.110.3.472",
+      "url": "https://doi.org/10.1037/0033-295x.110.3.472",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "buunk-1990",
+      "title": "The affective consequences of social comparison: Either direction has its ups and downs",
+      "authors": [
+        "Bram P. Buunk",
+        "Rebecca L. Collins",
+        "Shelley E. Taylor",
+        "Nico W. VanYperen",
+        "Gayle A. Dakof"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.59.6.1238",
+      "url": "https://doi.org/10.1037/0022-3514.59.6.1238",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "taylor-lobel-1989",
+      "title": "Social comparison activity under threat: Downward evaluation and upward contacts",
+      "authors": [
+        "Shelley E. Taylor",
+        "Marci Lobel"
+      ],
+      "publication_year": 1989,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.96.4.569",
+      "url": "https://doi.org/10.1037/0033-295x.96.4.569",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "white-lehman-2005",
+      "title": "Culture and social comparison seeking: The role of self-motives",
+      "authors": [
+        "Katherine White",
+        "Darrin R. Lehman"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204271326",
+      "url": "https://doi.org/10.1177/0146167204271326",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "gibbons-buunk-1999",
+      "title": "Individual differences in social comparison: Development of a scale of social comparison orientation",
+      "authors": [
+        "Frederick X. Gibbons",
+        "Bram P. Buunk"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.1.129",
+      "url": "https://doi.org/10.1037/0022-3514.76.1.129",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mccomb-2023",
+      "title": "A meta-analysis of the effects of social media exposure to upward comparison targets on self-evaluations and emotions",
+      "authors": [
+        "Carly A. McComb",
+        "Eric J. Vanman",
+        "Stephanie J. Tobin"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1080/15213269.2023.2180647",
+      "url": "https://doi.org/10.1080/15213269.2023.2180647",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Media Psychology"
+      }
+    },
+    {
+      "key": "verduyn-2015",
+      "title": "Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence",
+      "authors": [
+        "Philippe Verduyn",
+        "David Seungjae Lee",
+        "Jiyoung Park",
+        "Holly Shablack",
+        "Ariana Orvell",
+        "Joseph Bayer",
+        "Oscar Ybarra",
+        "John Jonides",
+        "Ethan Kross"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000057",
+      "url": "https://doi.org/10.1037/xge0000057",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "valkenburg-2022",
+      "title": "The associations of active and passive social media use with well-being: A critical scoping review",
+      "authors": [
+        "Patti M. Valkenburg",
+        "Irene I. van Driel",
+        "Ine Beyens"
+      ],
+      "publication_year": 2022,
+      "type": "review",
+      "doi": "10.1177/14614448211065425",
+      "url": "https://doi.org/10.1177/14614448211065425",
+      "publisher": "SAGE",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "New Media & Society"
+      }
+    },
+    {
+      "key": "orben-przybylski-2019",
+      "title": "The association between adolescent well-being and digital technology use",
+      "authors": [
+        "Amy Orben",
+        "Andrew K. Przybylski"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1038/s41562-018-0506-1",
+      "url": "https://doi.org/10.1038/s41562-018-0506-1",
+      "publisher": "Springer Nature",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Human Behaviour"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Social comparison is looking for and using information about how other people are doing (their standing, abilities or opinions) to judge your own, especially when there is no objective yardstick to go by.",
+      "scope": "People in general; described across decades of research, mostly in North American and European samples.",
+      "limitations": [
+        "Festinger (1954) first set out the idea, but his paper was not opened here, so his exact wording is not used."
+      ],
+      "evidence": [
+        {
+          "source": "suls-wheeler-2011",
+          "stance": "supports",
+          "source_locator": "Chapter introduction",
+          "evidence_summary": "Defines social comparison as searching for and using information about others' standing and opinions, and names Festinger (1954) as the first to study it systematically.",
+          "source_excerpt": "the search for and utilization of information about other persons' standings and opinions"
+        },
+        {
+          "source": "veleda-2024",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Restates the idea that people evaluate their abilities and opinions against others when non-social yardsticks are missing.",
+          "source_excerpt": "especially as objective and non-social means are not available"
+        },
+        {
+          "source": "gilbert-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that people learn about their own abilities by comparing with others.",
+          "source_excerpt": "People acquire information about their abilities by comparison"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Comparisons can be upward (with someone better off), downward (worse off) or lateral (similar). The reaction is either contrast (you feel further from them) or assimilation (you feel more like them).",
+      "scope": "The standard vocabulary of comparison research, mostly from lab and survey studies of adults and students.",
+      "limitations": [
+        "Assimilation is a clear category in theory but shows up rarely in the data."
+      ],
+      "evidence": [
+        {
+          "source": "gerber-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Codes comparison choices as up, down or lateral, and reactions as contrast or assimilation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mussweiler-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the consequences of comparison as either assimilation or contrast.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats upward and downward comparisons as the standard directions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "People compare for different reasons: to see where they stand, to feel better about themselves, or to learn how to improve. Under threat these can split: judging yourself against someone worse off, while seeking out better-off people for tips and hope.",
+      "scope": "Theory and studies of adults and students, including people facing serious illness and other threats.",
+      "limitations": [
+        "The three reasons are pieced together from several sources; how often each one drives a given comparison is not known."
+      ],
+      "evidence": [
+        {
+          "source": "suls-wheeler-2011",
+          "stance": "supports",
+          "source_locator": "Chapter introduction",
+          "evidence_summary": "Names accurate self-assessment and self-esteem enhancement or protection as motives, and notes the field's shift towards self-enhancement.",
+          "source_excerpt": "from self-evaluation to self-enhancement as a dominant motive"
+        },
+        {
+          "source": "taylor-lobel-1989",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under threat, people evaluate themselves against less fortunate others but seek contact with more fortunate others to improve their situation.",
+          "source_excerpt": "increase motivation and hope"
+        },
+        {
+          "source": "white-lehman-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds comparison seeking is driven by a wish to improve, especially after failure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "well_established",
+      "statement": "Across 60+ years of experiments, the usual reaction to a comparison is contrast: people rate themselves lower next to someone better and higher next to someone worse. Assimilation is rare. Effects are strongest for judging ability and for mood.",
+      "scope": "Mostly lab experiments with set-up comparison targets; about immediate self-ratings, not lasting wellbeing.",
+      "limitations": [
+        "Few of the studies had a no-comparison control group."
+      ],
+      "evidence": [
+        {
+          "source": "gerber-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds contrast was by far the dominant response, strongest for ability and mood, with upward and downward effects similar in size where controls existed.",
+          "source_excerpt": "contrast was, by far, the dominant response"
+        },
+        {
+          "source": "mccomb-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds contrast, not assimilation, is the main response to upward comparison targets on social media.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In experiments, seeing better-off people on social media lowered how people felt about themselves a little, straight afterwards (an average effect of g = -0.24 across 48 articles and 7,679 people), including how they felt about their bodies.",
+      "scope": "Short lab exposures, with mood or self-ratings measured right after.",
+      "limitations": [
+        "The effect is small and short-term. It says nothing about lasting effects or about any one person."
+      ],
+      "evidence": [
+        {
+          "source": "mccomb-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 48 articles, 7,679 participants and 118 effect sizes comparing upward targets with downward or control conditions; g = -0.24.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Whether social media harms people through comparison is unsettled. One lab's experiments found passive scrolling lowered mood through envy, but a review of 40 survey studies found most did not back this, and broad links between teens' tech use and wellbeing are very small.",
+      "scope": "Mostly young people and adults in survey and experience-sampling studies.",
+      "limitations": [
+        "Studies measure \"passive use\" in dozens of different ways, so they may not be testing the same thing.",
+        "The teen study is about digital technology use in general, not comparison, and its findings have been disputed in published comments."
+      ],
+      "evidence": [
+        {
+          "source": "verduyn-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lab and experience-sampling studies in which passive Facebook use lowered mood over time by increasing envy.",
+          "source_excerpt": "by increasing envy"
+        },
+        {
+          "source": "valkenburg-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Scoping review of 40 survey studies and 172 associations; most did not support the claim that passive use lowers wellbeing.",
+          "source_excerpt": "Most studies did not support the hypothesized associations"
+        },
+        {
+          "source": "orben-przybylski-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds digital technology use explains at most 0.4% of the variation in adolescent wellbeing.",
+          "source_excerpt": "at most 0.4%"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Comparing yourself with others is ordinary. Scoring high on a comparison scale says how often someone compares, not that anything is wrong.",
+      "scope": "The comparison orientation scale, built on American and Dutch samples and adapted elsewhere.",
+      "limitations": [
+        "Based on what the scale was built to measure, not on a study of harm."
+      ],
+      "evidence": [
+        {
+          "source": "gibbons-buunk-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Builds the scale assuming the tendency to compare is universal, and measures how much people differ in it.",
+          "source_excerpt": "assuming that the tendency toward social comparison is universal"
+        },
+        {
+          "source": "veleda-2024",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Shows that about half the scale's items are about opinions and learning from others in similar situations, not ranking.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+  }
+}

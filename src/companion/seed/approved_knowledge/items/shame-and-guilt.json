@@ -1,0 +1,566 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "shame-and-guilt",
+    "name": "Shame and guilt",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Two painful feelings after doing wrong or falling short, which psychologists commonly tell apart by where the blame lands: shame is about the whole self (\"I am bad\"), guilt is about one thing you did (\"I did a bad thing\"). This is a useful lens, not the only view, and the two often come together.",
+    "explanation": "From the inside, shame is often described as shrinking or feeling small and exposed, with a pull to hide, deny or get away. Guilt more often feels like tension and regret about the act, with a pull to own up, apologise or put it right. People tend to replay shame as \"if only I weren't so…\" and guilt as \"if only I hadn't…\". The research is more mixed than the popular \"guilt good, shame bad\" line suggests. Zeph could explore whether the person is judging who they are or what they did, whether the harm still feels fixable, and whether the thing was ever in their control.",
+    "mechanism": "Shame tends to blame a part of yourself that feels fixed and out of your control, so there seems to be nothing to put right and the pull is to hide or pull away. Guilt tends to blame an act that could have gone differently, so the pull is to repair. Whether the damage feels fixable seems to matter: shame can also lead to making amends when it does. Guilt about things someone could not control has nothing to repair, and is linked to low mood about as much as shame is.",
+    "components": [
+      {
+        "name": "Shame",
+        "description": "A painful feeling about the whole self (\"I am bad\"), often with a sense of being small or exposed and an urge to hide or get away."
+      },
+      {
+        "name": "Guilt",
+        "description": "A painful feeling about one act (\"I did a bad thing\"), often with tension and regret and an urge to own up, apologise or fix it."
+      }
+    ],
+    "indicators": [
+      "says \"I'm such an idiot\" or \"I'm a terrible person\" about one mistake, rather than \"I did a stupid thing\"",
+      "says \"if only I weren't so stupid\" or \"so needy\" rather than \"if only I hadn't done that\"",
+      "after a mistake at work, wants to disappear, keeps it hidden or avoids the people involved",
+      "says \"I can't tell anyone about this\" about something they did",
+      "keeps thinking about how to apologise or make it up to a friend or partner they let down",
+      "says they feel guilty about something that was never in their control, or guilty all the time without knowing why"
+    ],
+    "applicability": [
+      "When a person talks about a mistake, a let-down or a wrong they did, and the way they blame themselves seems to land on who they are rather than on what they did.",
+      "When they want to hide, avoid people or give up after a slip, and it may help to look at whether the harm can still be put right.",
+      "When they carry guilt for things they could not control, or say guilt never leaves them, and the idea that guilt is always the healthy feeling may not fit."
+    ],
+    "limitations": [
+      "Common belief: \"guilt is good and shame is always bad.\" Correction: \"I did a bad thing\" rather than \"I am bad\" is a useful lens, but shame can lead to repair when the damage feels fixable, and guilt can be harmful when it is about things someone could not control.",
+      "Not simply \"shame is public, guilt is private\": both are often felt alone, and both rise when others find out. Studies disagree on whether being seen matters more for shame.",
+      "Often confused with embarrassment, which one study found people feel as a different feeling, not just a milder one; with humiliation, which some researchers describe as focused on the harm someone else did to you rather than on what is wrong with yourself; and with low self-esteem, an overall view of yourself rather than a feeling set off by an event.",
+      "Most studies are questionnaires, often with US students, so they show what goes together, not what causes what. Zeph should not say shame causes low mood, should not label the person as shame-prone, and should treat a match as a possibility to explore, not a fact about them."
+    ],
+    "aliases": [
+      "shame vs guilt",
+      "guilt versus shame",
+      "I am bad vs I did a bad thing",
+      "self-conscious emotions",
+      "moral emotions"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "tangney-2007",
+      "title": "Moral emotions and moral behavior",
+      "authors": [
+        "June Price Tangney",
+        "Jeff Stuewig",
+        "Debra J. Mashek"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.56.091103.070145",
+      "url": "https://doi.org/10.1146/annurev.psych.56.091103.070145",
+      "publisher": "Annual Reviews",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3083636/"
+      }
+    },
+    {
+      "key": "cohen-2011",
+      "title": "Introducing the GASP scale: A new measure of guilt and shame proneness",
+      "authors": [
+        "Taya R. Cohen",
+        "Scott T. Wolf",
+        "A. T. Panter",
+        "Chester A. Insko"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022641",
+      "url": "https://doi.org/10.1037/a0022641",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "tracy-robins-2006",
+      "title": "Appraisal antecedents of shame and guilt: Support for a theoretical model",
+      "authors": [
+        "Jessica L. Tracy",
+        "Richard W. Robins"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1177/0146167206290212",
+      "url": "https://doi.org/10.1177/0146167206290212",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "zhang-2023",
+      "title": "Revisiting the role of public exposure and moral beliefs on feelings of shame and guilt: Replication Registered Report of Smith et al. (2002)'s Study 1",
+      "authors": [
+        "Yikang Zhang",
+        "Fung Chit Cheung",
+        "Hei Tung Wong",
+        "Lok Yee Yuen",
+        "Hui Ching Sin",
+        "Hiu Tung Kristy Chow",
+        "Gilad Feldman"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1525/collabra.77610",
+      "url": "https://doi.org/10.1525/collabra.77610",
+      "publisher": "University of California Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Collabra: Psychology"
+      }
+    },
+    {
+      "key": "tangney-1996",
+      "title": "Are shame, guilt, and embarrassment distinct emotions?",
+      "authors": [
+        "June Price Tangney",
+        "Rowland S. Miller",
+        "Laura Flicker",
+        "Deborah Hill Barlow"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1256",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1256",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "smith-2002",
+      "title": "The role of public exposure in moral and nonmoral shame and guilt",
+      "authors": [
+        "Richard H. Smith",
+        "J. Matthew Webster",
+        "W. Gerrod Parrott",
+        "Heidi L. Eyre"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.83.1.138",
+      "url": "https://doi.org/10.1037/0022-3514.83.1.138",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "niedenthal-1994",
+      "title": "\"If only I weren't\" versus \"if only I hadn't\": Distinguishing shame and guilt in counterfactual thinking",
+      "authors": [
+        "Paula M. Niedenthal",
+        "June Price Tangney",
+        "Igor Gavanski"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.67.4.585",
+      "url": "https://doi.org/10.1037/0022-3514.67.4.585",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kim-2011",
+      "title": "Shame, guilt, and depressive symptoms: A meta-analytic review",
+      "authors": [
+        "Sangmoon Kim",
+        "Ryan Thibodeau",
+        "Randall S. Jorgensen"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0021466",
+      "url": "https://doi.org/10.1037/a0021466",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "orth-2006",
+      "title": "Self-conscious emotions and depression: Rumination explains why shame but not guilt is maladaptive",
+      "authors": [
+        "Ulrich Orth",
+        "Matthias Berking",
+        "Simone Burkhardt"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1177/0146167206292958",
+      "url": "https://doi.org/10.1177/0146167206292958",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "leach-cidam-2015",
+      "title": "When is shame linked to constructive approach orientation? A meta-analysis",
+      "authors": [
+        "Colin Wayne Leach",
+        "Atilla Cidam"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1037/pspa0000037",
+      "url": "https://doi.org/10.1037/pspa0000037",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "de-hooge-2008",
+      "title": "Not so ugly after all: When shame acts as a commitment device",
+      "authors": [
+        "Ilona E. de Hooge",
+        "Seger M. Breugelmans",
+        "Marcel Zeelenberg"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0011991",
+      "url": "https://doi.org/10.1037/a0011991",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "tignor-colvin-2017",
+      "title": "The interpersonal adaptiveness of dispositional guilt and shame: A meta-analytic investigation",
+      "authors": [
+        "Stefanie M. Tignor",
+        "C. Randall Colvin"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1111/jopy.12244",
+      "url": "https://doi.org/10.1111/jopy.12244",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "montes-sanchez-2014",
+      "title": "Intersubjectivity and interaction as crucial for understanding the moral role of shame: A critique of TOSCA-based shame research",
+      "authors": [
+        "Alba Montes Sánchez"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2014.00814",
+      "url": "https://doi.org/10.3389/fpsyg.2014.00814",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Psychologists commonly separate the two this way: shame is a painful feeling about your whole self (\"I am bad\"), and guilt is a painful feeling about one thing you did (\"I did a bad thing\").",
+      "scope": "A distinction used across independent research teams, mostly with adults and students in Western countries.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is a useful lens, not the only view: some researchers and philosophers put more weight on how we stand with others and reject a strict split."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Shame and guilt section",
+          "evidence_summary": "States that shame is a negative judgment of the whole self and guilt of a specific behaviour.",
+          "source_excerpt": "shame involves a negative evaluation of the global self; guilt involves a negative evaluation of a specific behavior"
+        },
+        {
+          "source": "cohen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent scale whose guilt subscales measure negative judgments of behaviour and whose shame subscales measure negative judgments of the self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tracy-robins-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent lab found shame tied to stable, uncontrollable self-blame and guilt to changeable, controllable self-blame, consistent with the self vs act split.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhang-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "An independent replication team describes the two as tied to negative judgments of oneself or of one's behaviour.",
+          "source_excerpt": "Shame and guilt are unpleasant self-conscious emotions associated with negative evaluations of oneself or one's behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The two tend to feel and push differently: shame is often described as shrinking or feeling small and exposed, with an urge to hide or get away; guilt more often brings tension and regret, with an urge to own up, apologise or put things right.",
+      "scope": "Tendencies, not rules. The feel of each comes mostly from US students rating remembered events; the urges are also backed by an independent scale.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shame can also push towards repair when the damage feels fixable."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Shame and guilt section",
+          "evidence_summary": "Describes shame as shrinking and feeling exposed with attempts to hide or escape, and guilt as tension and regret with apologies and repair.",
+          "source_excerpt": "corresponds with attempts to deny, hide, or escape"
+        },
+        {
+          "source": "tangney-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "182 undergraduates rated remembered shame and guilt events as feeling different.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cohen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Guilt subscales include repair tendencies and shame subscales include withdrawal tendencies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "Studies disagree on whether shame is the \"public\" feeling and guilt the \"private\" one. Both are often felt alone, and when others find out about a wrong, both feelings rise; some studies find being seen matters a bit more for shame.",
+      "scope": "Students rating scenarios or remembered events.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A large 2023 replication did not repeat the earlier finding that exposure is tied more to shame."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shame was no more likely than guilt to happen in public, and many shame and guilt events happened alone.",
+          "source_excerpt": "a significant proportion of shame and guilt events occurred when respondents were alone"
+        },
+        {
+          "source": "smith-2002",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four studies, public exposure was more closely tied to shame than to guilt.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhang-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A registered replication (N = 1272) found exposure raised both shame and guilt, so the two could not be told apart by exposure alone.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "People tend to undo shame in their heads by changing who they are (\"if only I weren't so…\") and guilt by changing what they did (\"if only I hadn't…\"). Shame goes with blaming a fixed part of yourself, guilt with blaming a changeable action.",
+      "scope": "Student samples and lab tasks.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"if only\" result comes from one paper co-authored by the main shame researcher."
+      ],
+      "evidence": [
+        {
+          "source": "niedenthal-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People undid shame situations by changing qualities of the self and guilt situations by changing actions.",
+          "source_excerpt": "Ss tended to undo shame situations by altering qualities of the self and to undo guilt situations by altering actions"
+        },
+        {
+          "source": "tracy-robins-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four studies, stable and uncontrollable self-blame went with shame, and changeable, controllable self-blame with guilt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Across 108 studies, shame was more strongly linked to low mood than guilt was, and feeling looked down on by others was linked most strongly.",
+      "scope": "22,411 people across 108 studies, mostly self-report questionnaires.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A link, not a cause: the data cannot show which comes first.",
+        "Not a basis for suggesting any diagnosis."
+      ],
+      "evidence": [
+        {
+          "source": "kim-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis giving the shame, guilt and external shame links with depressive symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "orth-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 149 separated parents, shame but not guilt had a strong unique link with depression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "Guilt is not always the healthy one: guilt about things you could not control, and guilt that floats free of any event, are about as strongly linked to low mood as shame is.",
+      "scope": "Correlational studies; fewer of them measured these kinds of guilt.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "kim-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Guilt with exaggerated responsibility for uncontrollable events (r = .39) and free-floating guilt (r = .42) were linked to low mood about as much as shame (r = .43).",
+          "source_excerpt": null
+        },
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Shame and guilt section",
+          "evidence_summary": "Guilt is most likely to be harmful when it fuses with shame or comes with an exaggerated sense of responsibility.",
+          "source_excerpt": "guilt is most likely to be maladaptive when it becomes fused with shame"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Shame does not always lead to hiding: a review pooling 90 groups of people found shame went with trying to improve or make amends when the failure seemed fixable, and with the opposite when it did not. Lab experiments also found that shame about the choice at hand can increase helping.",
+      "scope": "90 samples (12,364 people) in the meta-analysis; the experiments used lab games with more self-interested people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shame can lead to repair; it does not always."
+      ],
+      "evidence": [
+        {
+          "source": "leach-cidam-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shame was linked to constructive approach when failure was more fixable (g = .47) and the reverse when less fixable (g = -.34).",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-hooge-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four experiments found shame about the choice at hand increased helping among more self-interested people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Whether guilt is generally \"good\" and shame generally \"bad\" is debated: one research group finds that clear pattern, but independent work finds the links are small, depend on how they are measured, and can reverse with the situation.",
+      "scope": "Research on people's general tendency to feel shame or guilt.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "What is debated is the simple good/bad verdict, not the self vs act lens."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "qualifies",
+          "source_locator": "Review conclusions",
+          "evidence_summary": "Presents the side that guilt is generally adaptive and shame generally harmful.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tignor-colvin-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis: guilt-proneness only weakly linked to caring about others (r = .13), shame barely (r = -.05), and results depended on the measures used.",
+          "source_excerpt": "such relationships depend largely on the methodological choices of the researcher"
+        },
+        {
+          "source": "leach-cidam-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether shame links to repair depends on whether the failure is fixable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "montes-sanchez-2014",
+          "stance": "supports",
+          "source_locator": "Critique of TOSCA",
+          "evidence_summary": "Argues the good/bad contrast is built into the main questionnaire used to find it.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+  }
+}

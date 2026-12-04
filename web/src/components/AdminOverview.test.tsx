@@ -62,14 +62,4 @@ describe("AdminOverview", () => {
       within(chart).getByRole("link", { name: "Open Usage" }),
     ).toHaveAttribute("href", "/admin/usage");
   });
-
-  it("sums up Knowledge and links to the Knowledge page", () => {
-    render(<AdminOverview overview={overviewSample} />);
-
-    const knowledge = screen.getByRole("region", { name: "Knowledge" });
-    expect(within(knowledge).getByText("5 documents")).toBeInTheDocument();
-    expect(
-      within(knowledge).getByRole("link", { name: "Open Knowledge" }),
-    ).toHaveAttribute("href", "/admin/knowledge");
-  });
 });

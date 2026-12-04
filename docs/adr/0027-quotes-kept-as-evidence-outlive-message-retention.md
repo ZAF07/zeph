@@ -12,6 +12,6 @@ Message Retention deletes a User's raw messages after an Admin-set number of day
 ## Consequences
 
 - Users see every kept quote under "Things you said that Zeph kept", with its line and day and no Pattern named, and can delete it; its Pattern is scored again at once. This holds even while the Pattern itself is hidden.
-- Delete My Data and Account Deletion remove all Observations. With User Memory off, none are made.
+- Delete My Data and Account Deletion remove all Observations. With User Memory off, none are made (User Memory is always on since 4 Dec 2026, ADR-0040).
 - Admins never see quotes, only counts.
 - Users are told plainly, wherever Message Retention is explained, that quotes kept as evidence stay until they delete them. Users do not have to accept Pattern noticing: while it is on, it works for every User, new or existing (owner, Pattern pipeline issue 45, 1 Dec 2026). It is a main feature of the platform. This replaces the issue 13 rule that no quote was kept until a User pressed "Got it" on a Dashboard notice; in prod that rule quietly kept noticing off for Users who never opened the Dashboard.

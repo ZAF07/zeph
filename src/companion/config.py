@@ -56,12 +56,12 @@ class Settings(BaseSettings):
     clock_adapter: str = "system"
     chat_model_adapter: str = "openrouter"
     embedder_adapter: str = "fastembed"
-    vector_store_adapter: str = "pgvector"
-    text_extractor_adapter: str = "pypdf"
     web_search_adapter: str = "tavily"
     scheduler_adapter: str = "in_process"
 
     model_call_developer_logs: bool = False
+
+    load_knowledge_seed: bool = False
 
     message_pool_size: int = Field(default=50, ge=1)
 

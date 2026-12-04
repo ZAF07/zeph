@@ -1,18 +1,16 @@
 import os
+import sys
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 import pytest
-import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url, text
 from testcontainers.community.postgres import PostgresContainer
 
-from companion.adapters.pgvector.vector_store import PgvectorKnowledgeVectorStore
 from companion.adapters.postgres.database import (
-    load_pattern_catalog,
     migrate,
     seed_check_in_kinds,
     seed_copy,
@@ -21,7 +19,6 @@ from companion.adapters.postgres.database import (
     seed_moves,
     seed_needs,
     seed_platform_settings,
-    seed_thought_experiments,
 )
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
@@ -30,7 +27,7 @@ from companion.adapters.postgres.eval_repositories import (
     PostgresJudgeSettingsRepository,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.app import AppDependencies, create_app
 from tests.fakes import (
     FakeAuthVerifier,
@@ -44,26 +41,30 @@ from tests.fakes import (
     FakeWebSearch,
     ScriptedChatModel,
 )
+from tests.full_run_lock import (
+    full_run_lock_path,
+    is_full_suite_run,
+    take_full_run_lock,
+)
 
 WEBHOOK_SECRET = "test-webhook-secret"
 BOT_USERNAME = "zeph_test_bot"
 DASHBOARD_URL = "http://dashboard.test"
 INITIAL_ADMIN_EMAIL = "owner@example.com"
 POSTGRES_CONTAINER = pytest.StashKey[PostgresContainer]()
+FULL_RUN_LOCK = pytest.StashKey[TextIO]()
 os.environ.setdefault("TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE", "/var/run/docker.sock")
 
 SEED_DIR = Path(__file__).parent.parent / "src/companion/seed"
 SEED_FILE = SEED_DIR / "platform_settings.yaml"
 HELPLINES_SEED_FILE = SEED_DIR / "helplines.yaml"
 COPY_SEED_FILE = SEED_DIR / "copy.yaml"
-PATTERN_CATALOG_DIR = SEED_DIR / "pattern_catalog"
 MEMORY_CATEGORIES_SEED_FILE = SEED_DIR / "memory_categories.yaml"
 CHECK_IN_KINDS_SEED_FILE = SEED_DIR / "check_in_kinds.yaml"
 NEEDS_SEED_FILE = SEED_DIR / "needs.yaml"
 MOVES_SEED_FILE = SEED_DIR / "moves.yaml"
-THOUGHT_EXPERIMENTS_SEED_FILE = SEED_DIR / "thought_experiments.yaml"
 JUDGE_SEED_FILE = SEED_DIR / "evals" / "judge.yaml"
-KNOWLEDGE_SEED_FILE = SEED_DIR / "knowledge" / "knowledge.yaml"
+KNOWLEDGE_BASE_SEED_FILE = SEED_DIR / "knowledge_base.yaml"
 
 
 class CompanionTestClient(TestClient):
@@ -76,15 +77,37 @@ class CompanionTestClient(TestClient):
         self.timer = timer
 
 
-def pytest_unconfigure(config: pytest.Config) -> None:
-    """Stop the test run's Postgres once the run is over, if it was started.
+def pytest_configure(config: pytest.Config) -> None:
+    """Make a whole-suite run wait its turn behind another worktree's.
 
     Args:
-        config: This pytest process's config, which keeps the container.
+        config: This pytest process's config, which keeps the held lock.
+    """
+    full_suite_run = is_full_suite_run(
+        test_paths_given=config.args_source != pytest.Config.ArgsSource.TESTPATHS,
+        worker_count=config.getoption("numprocesses", default=None),
+        is_xdist_worker=hasattr(config, "workerinput"),
+    )
+    if not full_suite_run:
+        return
+    lock_path = full_run_lock_path()
+    if lock_path is not None:
+        config.stash[FULL_RUN_LOCK] = take_full_run_lock(lock_path, sys.stderr)
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    """Stop the test run's Postgres, then let the next full run go.
+
+    Args:
+        config: This pytest process's config, which keeps the container and
+            the full-run lock.
     """
     postgres = config.stash.get(POSTGRES_CONTAINER, None)
     if postgres is not None:
         postgres.stop()
+    held_lock = config.stash.get(FULL_RUN_LOCK, None)
+    if held_lock is not None:
+        held_lock.close()
 
 
 @pytest.hookimpl(optionalhook=True)
@@ -187,27 +210,23 @@ def engine(database_url: str) -> Iterator[Engine]:
             text(
                 "TRUNCATE users, telegram_connections, connection_tokens, "
                 "conversations, conversation_messages, platform_settings, copy_slots, "
-                "pattern_types, "
                 "helplines, safeguard_events, memory_categories, memory_items, "
-                "day_summaries, knowledge_documents, knowledge_chunks, "
+                "day_summaries, frameworks, knowledge_items, sources, "
                 "daily_usage, stickers, check_in_kinds, check_ins, "
                 "feature_switches, user_feature_switches, shared_photos, "
                 "personal_stickers, pending_auth_account_deletions, needs, moves, "
-                "thought_experiments, unmatched_entries, "
                 "eval_cases, eval_runs, eval_images, eval_judge_settings CASCADE"
             )
         )
     seed_platform_settings(engine, SEED_FILE)
     seed_copy(engine, COPY_SEED_FILE)
-    load_pattern_catalog(engine, PATTERN_CATALOG_DIR)
     seed_helplines(engine, HELPLINES_SEED_FILE)
     seed_memory_categories(engine, MEMORY_CATEGORIES_SEED_FILE)
     seed_check_in_kinds(engine, CHECK_IN_KINDS_SEED_FILE)
     seed_needs(engine, NEEDS_SEED_FILE)
     seed_moves(engine, MOVES_SEED_FILE, NEEDS_SEED_FILE)
-    seed_thought_experiments(engine, THOUGHT_EXPERIMENTS_SEED_FILE)
     PostgresJudgeSettingsRepository(engine).add_missing(
-        yaml.safe_load(JUDGE_SEED_FILE.read_text()), datetime.now(UTC)
+        read_seed_yaml(JUDGE_SEED_FILE), datetime.now(UTC)
     )
     yield engine
     engine.dispose()
@@ -277,16 +296,12 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         reply_plan_prompt=seeded_settings["reply_plan_prompt"],
         sticker_keeping_prompt=seeded_settings["personal_sticker_keeping_prompt"],
         thread_keeping_prompt=seeded_settings["life_thread_keeping_prompt"],
-        knowledge_when_it_helps_prompt=seeded_settings[
-            "knowledge_when_it_helps_prompt"
-        ],
         portrait_prompt=seeded_settings["portrait_prompt"],
         curiosity_keeping_prompt=seeded_settings["curiosity_keeping_prompt"],
         move_outcome_keeping_prompt=seeded_settings["move_outcome_keeping_prompt"],
-        pattern_keeping_prompt=seeded_settings["pattern_keeping_prompt"],
-        pattern_tagging_prompt=seeded_settings["pattern_tagging_prompt"],
-        pattern_matching_prompt=seeded_settings["pattern_matching_prompt"],
-        pattern_other_side_prompt=seeded_settings["pattern_other_side_prompt"],
+        observation_prompt=seeded_settings["observation_prompt"],
+        pattern_prompt=seeded_settings["pattern_prompt"],
+        formulation_prompt=seeded_settings["formulation_prompt"],
     )
 
 
@@ -307,7 +322,7 @@ def client(
     """A test client for the backend wired with fakes and the real database.
 
     Replies run through the real core services, as in production. Knowledge
-    uses the real pgvector store and text extractor with a fake embedder. The
+    uses the real knowledge base tables with a fake embedder. The
     app is started, so its scheduler has the tick.
     """
 
@@ -322,9 +337,7 @@ def client(
         photo_viewer=photo_viewer,
         auth_verifier=auth_verifier,
         auth_accounts=auth_verifier,
-        text_extractor=PypdfTextExtractor(),
         embedder=embedder,
-        knowledge_vector_store=PgvectorKnowledgeVectorStore(engine),
         web_search=web_search,
         clock=clock,
         scheduler=scheduler,
@@ -342,5 +355,5 @@ def client(
 @pytest.fixture
 def seeded_settings() -> dict[str, Any]:
     """The platform settings from the seed file, as a fresh install has them."""
-    settings: dict[str, Any] = yaml.safe_load(SEED_FILE.read_text())
+    settings: dict[str, Any] = read_seed_yaml(SEED_FILE)
     return settings

@@ -25,7 +25,6 @@ from companion.adapters.load_test.web_search import EmptyWebSearch
 from companion.adapters.openrouter.chat_model import OpenRouterChatModel
 from companion.adapters.openrouter.chat_model import logger as openrouter_logger
 from companion.adapters.openrouter.photo_viewer import OpenRouterPhotoViewer
-from companion.adapters.pgvector.vector_store import PgvectorKnowledgeVectorStore
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
     PostgresEvalImageRepository,
@@ -33,7 +32,6 @@ from companion.adapters.postgres.eval_repositories import (
     PostgresJudgeSettingsRepository,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.adapters.pypdf.text_extractor import PypdfTextExtractor
 from companion.adapters.scheduler import InProcessScheduler
 from companion.adapters.tavily.web_search import TavilyWebSearch
 from companion.adapters.telegram.chat_channel import TelegramChatChannel
@@ -48,9 +46,7 @@ from companion.core.ports import (
     ChatChannel,
     ChatModel,
     Clock,
-    DocumentTextExtractor,
     Embedder,
-    KnowledgeVectorStore,
     PhotoViewer,
     Repositories,
     Scheduler,
@@ -61,13 +57,12 @@ SEED_DIR = Path(__file__).parent / "seed"
 SEED_FILE = SEED_DIR / "platform_settings.yaml"
 HELPLINES_SEED_FILE = SEED_DIR / "helplines.yaml"
 COPY_SEED_FILE = SEED_DIR / "copy.yaml"
-PATTERN_CATALOG_DIR = SEED_DIR / "pattern_catalog"
 MEMORY_CATEGORIES_SEED_FILE = SEED_DIR / "memory_categories.yaml"
 CHECK_IN_KINDS_SEED_FILE = SEED_DIR / "check_in_kinds.yaml"
 NEEDS_SEED_FILE = SEED_DIR / "needs.yaml"
 MOVES_SEED_FILE = SEED_DIR / "moves.yaml"
-THOUGHT_EXPERIMENTS_SEED_FILE = SEED_DIR / "thought_experiments.yaml"
-KNOWLEDGE_SEED_FILE = SEED_DIR / "knowledge" / "knowledge.yaml"
+KNOWLEDGE_BASE_SEED_FILE = SEED_DIR / "knowledge_base.yaml"
+APPROVED_KNOWLEDGE_DIR = SEED_DIR / "approved_knowledge"
 EVAL_CASES_DIR = SEED_DIR / "evals" / "cases"
 EVAL_IMAGES_DIR = SEED_DIR / "evals" / "images"
 JUDGE_SEED_FILE = SEED_DIR / "evals" / "judge.yaml"
@@ -133,41 +128,6 @@ def build_embedder(settings: Settings) -> Embedder:
     if settings.embedder_adapter == "fastembed":
         return FastEmbedEmbedder()
     raise UnknownAdapterError("EMBEDDER_ADAPTER", settings.embedder_adapter)
-
-
-def build_text_extractor(settings: Settings) -> DocumentTextExtractor:
-    """Build the Knowledge text extractor chosen in `.env`.
-
-    Args:
-        settings: The loaded settings.
-
-    Returns:
-        The text extractor.
-
-    Raises:
-        UnknownAdapterError: If the chosen adapter does not exist.
-    """
-    if settings.text_extractor_adapter == "pypdf":
-        return PypdfTextExtractor()
-    raise UnknownAdapterError("TEXT_EXTRACTOR_ADAPTER", settings.text_extractor_adapter)
-
-
-def build_vector_store(settings: Settings, engine: Engine) -> KnowledgeVectorStore:
-    """Build the Knowledge vector store chosen in `.env`.
-
-    Args:
-        settings: The loaded settings.
-        engine: The database engine.
-
-    Returns:
-        The vector store.
-
-    Raises:
-        UnknownAdapterError: If the chosen adapter does not exist.
-    """
-    if settings.vector_store_adapter == "pgvector":
-        return PgvectorKnowledgeVectorStore(engine)
-    raise UnknownAdapterError("VECTOR_STORE_ADAPTER", settings.vector_store_adapter)
 
 
 def build_web_search(settings: Settings) -> WebSearch:
@@ -446,9 +406,7 @@ def build_production_app() -> FastAPI:
         photo_viewer=build_photo_viewer(settings),
         auth_verifier=build_auth_verifier(settings),
         auth_accounts=build_auth_accounts(settings),
-        text_extractor=build_text_extractor(settings),
         embedder=build_embedder(settings),
-        knowledge_vector_store=build_vector_store(settings, engine),
         web_search=build_web_search(settings),
         clock=build_clock(settings),
         scheduler=build_scheduler(settings),

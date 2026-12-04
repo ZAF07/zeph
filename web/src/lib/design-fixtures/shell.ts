@@ -10,18 +10,13 @@ export const alex: Me = {
   country: "SG",
   time_zone: "Asia/Singapore",
   ai_notice_acknowledged_at: "2026-11-02T10:00:00+08:00",
-  user_memory_enabled: true,
-  user_memory_available: true,
   photo_viewing_enabled: true,
   photo_viewing_available: true,
   directness: "balanced",
-  contested_gathering_enabled: true,
-  pattern_sharing_works: true,
   personal_stickers_available: true,
   onboarding_completed_at: "2026-11-02T10:00:00+08:00",
   role: "user",
   changed_in_chat: {
-    user_memory: "2026-11-12T21:00:00+08:00",
     quiet_hours: "2026-11-12T21:00:00+08:00",
   },
 };

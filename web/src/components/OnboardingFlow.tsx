@@ -63,7 +63,6 @@ type Answers = {
   aiNoticeAcknowledged: boolean;
   reasons: string[];
   note: string;
-  userMemoryEnabled: boolean;
   country: string;
   timeZone: string;
   checkInsEnabled: boolean;
@@ -86,7 +85,6 @@ function startingAnswers(me: Me, checkIns: CheckIns): Answers {
     aiNoticeAcknowledged: me.ai_notice_acknowledged_at !== null,
     reasons: me.onboarding_reasons,
     note: me.onboarding_note ?? "",
-    userMemoryEnabled: me.user_memory_enabled,
     country: me.country ?? countryFromBrowser(navigator.languages) ?? "",
     timeZone: me.time_zone ?? timeZoneFromBrowser(),
     checkInsEnabled: checkIns.enabled,
@@ -99,7 +97,7 @@ function startingAnswers(me: Me, checkIns: CheckIns): Answers {
 /**
  * The onboarding steps a new User goes through before Connect Telegram:
  * name and AI notice, what brings them here, country and time zone,
- * Check-ins (off by default), User Memory consent, then Telegram. Answers
+ * Check-ins (off by default), the notice that Zeph remembers, then Telegram. Answers
  * are saved when they leave the Memory step. A User who already finished
  * onboarding goes to the Dashboard. Every word is Copy, apart from the
  * reason choices, which are a Platform Setting. The User Memory explanation
@@ -203,7 +201,6 @@ export function OnboardingFlow({
         ai_notice_acknowledged: answers.aiNoticeAcknowledged,
         onboarding_reasons: answers.reasons,
         onboarding_note: answers.note.trim() || null,
-        user_memory_enabled: answers.userMemoryEnabled,
         country: answers.country,
         time_zone: answers.timeZone,
         check_ins_enabled: answers.checkInsEnabled,
@@ -433,16 +430,6 @@ export function OnboardingFlow({
         <>
           <h1 className={stepHeading}>{onboardingCopy("memory.heading")}</h1>
           <div className={stepPanel}>
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[15px] font-normal text-text">
-                {onboardingCopy("memory.switch_label")}
-              </span>
-              <Switch
-                label={onboardingCopy("memory.switch_label")}
-                checked={answers.userMemoryEnabled}
-                onChange={(userMemoryEnabled) => change({ userMemoryEnabled })}
-              />
-            </div>
             {paragraphs(readCopy(copy, "shared.memory_explanation")).map(
               (paragraph) => (
                 <p key={paragraph} className="m-0 text-[14px] text-soft">

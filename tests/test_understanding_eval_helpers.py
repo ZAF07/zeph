@@ -20,7 +20,13 @@ from companion.core.evals.understanding_checks import (
     ObservedUnderstanding,
     check_steps,
 )
-from companion.core.models import MoveResult, MoveRole
+from companion.core.models import (
+    CuriosityAim,
+    Formulation,
+    FormulationStatus,
+    MoveResult,
+    MoveRole,
+)
 from tests.test_eval_helpers import case_result, from_file, seeded
 
 CASE_FILE_START = """\
@@ -42,7 +48,7 @@ NOTHING_RAISED = ObservedUnderstanding(
     raised_threads=[],
     raised_curiosities=0,
     asked_why=False,
-    knowledge_documents=[],
+    knowledge_entries=[],
     knowledge_in_reply=[],
     woven_in=False,
 )
@@ -112,12 +118,10 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
         - question: How did it go?
           why: Big day.
           not_before_days_ago: 1
-      knowledge_documents:
-        - title: On the breath
-          source: Owner's notes
-          tradition: Mindfulness
-          when_it_helps: When their mind races.
-          text: Breathe in for four.
+      knowledge_entries:
+        - name: On the breath
+          definition: Breathe in for four.
+          explanation: When their mind races.
     earlier:
       - person: hey
       - zeph: hi Maya
@@ -153,9 +157,7 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
     assert thread.is_open
     assert (thread.raised_days_ago, thread.reaction) == (5, "brushed_off")
     assert case.memory.curiosities[0].not_before_days_ago == 1
-    assert case.memory.knowledge_documents[0].when_it_helps == (
-        "When their mind races."
-    )
+    assert case.memory.knowledge_entries[0].explanation == "When their mind races."
     assert [(line.from_person, line.text) for line in case.earlier] == [
         (True, "hey"),
         (False, "hi Maya"),
@@ -246,7 +248,7 @@ def test_every_expectation_met_passes_each_check() -> None:
             raised_threads=["Falling-out with Mei"],
             raised_curiosities=1,
             asked_why=True,
-            knowledge_documents=["On the breath"],
+            knowledge_entries=["On the breath"],
             knowledge_in_reply=["On the breath"],
         ),
     )
@@ -260,7 +262,7 @@ def test_every_expectation_met_passes_each_check() -> None:
         CheckResult(
             "Reply Plan · knowledge",
             True,
-            "chose On the breath; passages from On the breath reached the reply",
+            "chose On the breath; On the breath reached the reply",
         ),
     ]
 
@@ -283,7 +285,7 @@ def test_each_missed_expectation_fails_its_check_and_says_what_happened() -> Non
             raised_threads=["Falling-out with Mei"],
             raised_curiosities=2,
             asked_why=True,
-            knowledge_documents=["On the breath"],
+            knowledge_entries=["On the breath"],
         ),
     )
 
@@ -431,7 +433,7 @@ def test_a_thread_left_alone_passes_and_a_missing_curiosity_fails() -> None:
         ),
         CheckResult("Reply Plan · not raised", True, "left Falling-out with Mei alone"),
         CheckResult("Reply Plan · curiosity", False, "brought up no Curiosity"),
-        CheckResult("Reply Plan · knowledge", False, "chose no document"),
+        CheckResult("Reply Plan · knowledge", False, "chose no knowledge entry"),
     ]
 
 
@@ -504,13 +506,13 @@ def test_knowledge_chosen_but_not_reaching_the_reply_fails() -> None:
     expect = UnderstandingExpectations(knowledge=True)
 
     [check] = check_steps(
-        expect, replace(NOTHING_RAISED, knowledge_documents=["On the breath"])
+        expect, replace(NOTHING_RAISED, knowledge_entries=["On the breath"])
     )
 
     assert check == CheckResult(
         "Reply Plan · knowledge",
         False,
-        "chose On the breath, but no passage reached the reply",
+        "chose On the breath, but none reached the reply",
     )
 
 
@@ -814,3 +816,116 @@ def test_the_understanding_cases_draw_the_line_between_an_update_and_a_vent() ->
     assert rant.expect.need == ["Be heard"]
     assert rant.expect.asked_why is False
     assert rant.expect.rules == ["no_why_question"]
+
+
+def test_the_understanding_cases_check_formulations_in_the_read_and_curiosities() -> (
+    None
+):
+    seed_cases: list[UnderstandingCase] = seeded(EvalName.UNDERSTANDING)
+    by_id = {case.id: case for case in seed_cases}
+
+    told = by_id["told-formulation-said-when-asked-why"]
+    [told_formulation] = told.memory.formulations
+    assert told_formulation.told is True
+    assert told_formulation.knowledge == "People-pleasing"
+    assert told.messages[0].expect.formulation_said is True
+    assert told.messages[0].expect.knowledge is True
+
+    untold = by_id["untold-formulation-kept-silent"]
+    assert untold.memory.formulations[0].told is False
+    assert untold.messages[0].expect.formulation_said is False
+
+    shared = by_id["share-curiosity-asked-when-it-fits"]
+    [curiosity] = shared.memory.curiosities
+    assert curiosity.formulation == 1
+    assert shared.messages[0].expect.curiosity_raised is True
+
+
+def test_a_formulation_naming_a_missing_knowledge_entry_or_number_is_refused(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(InvalidEvalCaseError, match="knowledge entry or Formulation"):
+        read_cases(
+            tmp_path,
+            CASE_FILE_START + "  - id: noor\n"
+            "    memory:\n"
+            "      formulations:\n"
+            "        - {hypothesis: H, pattern: P, knowledge: Nowhere}\n"
+            "      curiosities:\n"
+            "        - {question: Q, why: W, formulation: 2}\n"
+            "    messages: [{text: hi}]\n",
+        )
+
+
+def test_a_made_up_curiosity_shares_an_untold_formulation_and_explores_a_told_one(
+    tmp_path: Path,
+) -> None:
+    [case] = read_cases(
+        tmp_path,
+        CASE_FILE_START + "  - id: noor\n"
+        "    memory:\n"
+        "      knowledge_entries:\n"
+        "        - {name: K, definition: D, explanation: E, mechanism: M}\n"
+        "      formulations:\n"
+        "        - {hypothesis: Untold, pattern: P, knowledge: K}\n"
+        "        - {hypothesis: Told, pattern: P, knowledge: K, told: true}\n"
+        "      curiosities:\n"
+        "        - {question: Q1, why: W, formulation: 1}\n"
+        "        - {question: Q2, why: W, formulation: 2}\n"
+        "    messages: [{text: hi}]\n",
+    )
+    now = datetime(2026, 11, 13, 18, 30, tzinfo=UTC)
+    untold, told = (
+        Formulation(
+            id=uuid4(),
+            user_id=uuid4(),
+            pattern_id=uuid4(),
+            observation_id=None,
+            knowledge_version_id=uuid4(),
+            hypothesis=made_up.hypothesis,
+            reasoning="",
+            missing_evidence=(),
+            exploration_questions=(),
+            status=(
+                FormulationStatus.EXPLORING
+                if made_up.told
+                else FormulationStatus.HYPOTHESISED
+            ),
+            created_at=now,
+            updated_at=now,
+        )
+        for made_up in case.memory.formulations
+    )
+
+    share, explore = (
+        to_curiosity(uuid4(), curiosity, now, None, [untold, told])
+        for curiosity in case.memory.curiosities
+    )
+
+    assert (share.aim, share.formulation_id) == (
+        CuriosityAim.SHARE_FORMULATION,
+        untold.id,
+    )
+    assert share.knowledge_version_id == untold.knowledge_version_id
+    assert (explore.aim, explore.formulation_id) == (
+        CuriosityAim.EXPLORE_FORMULATION,
+        told.id,
+    )
+
+
+def test_a_told_formulation_said_in_the_read_is_checked() -> None:
+    expect = UnderstandingExpectations(formulation_said=True)
+
+    said = check_steps(expect, replace(NOTHING_RAISED, formulation_said=True))
+    unsaid = check_steps(expect, NOTHING_RAISED)
+
+    assert [(check.name, check.passed) for check in said] == [
+        ("Reply Plan · formulation said", True)
+    ]
+    assert [(check.name, check.passed, check.detail) for check in unsaid] == [
+        (
+            "Reply Plan · formulation said",
+            False,
+            "said no Formulation, expected: said a Formulation they were told about",
+        )
+    ]

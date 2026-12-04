@@ -1,0 +1,785 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "negative-visualisation",
+    "name": "Negative visualisation",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "An ancient practice, taken up by the Stoics, of deliberately imagining that you could lose something or someone you have, as a reminder that it is not yours for ever. Unlike gratitude practice it starts by picturing the good thing gone, and unlike worry it is chosen, about what is possible rather than likely (and, as Zeph offers it, short), and meant to end in acceptance and appreciation, not dread.",
+    "explanation": "Done as intended, it is a small, sobering pause: holding a favourite cup and remembering it could break, or looking at someone you love and remembering they will not be here for ever, then turning back to them with more warmth. People might be drawn to it when they notice they take a partner, their health or their home for granted, or after a loss that caught them off guard. Zeph could explore what the person feels they take for granted, what it might be like to value it now without waiting to lose it, and whether thinking about loss leaves them steadier or more uneasy. If it brings dread instead of appreciation, that is the sign to stop.",
+    "mechanism": "The Stoics argued two reasons. First, a loss that is sudden and unforeseen hits hardest, so thinking about it ahead of time was meant to make it lighter when it comes. Second, remembering that what you love can be lost was meant to help you value it now, without clinging so hard that losing it would undo you. Neither reason has been tested directly. Related exercises, like writing how a good thing might never have come into your life, suggest a small lift in mood, while prompts to miss a pleasant moment can lower enjoyment by stirring anxiety.",
+    "components": [
+      {
+        "name": "Picture the possible loss",
+        "description": "Briefly and on purpose imagine losing something you have: a thing, your health, your home, a person you love."
+      },
+      {
+        "name": "Remember what it is",
+        "description": "Epictetus's version: while enjoying or loving something, remind yourself what kind of thing it is, a cup that can break, a person who is mortal."
+      },
+      {
+        "name": "Turn back to what you have",
+        "description": "The aim the ancient texts give is to value and enjoy it now, without prizing it so much that losing it would undo you."
+      },
+      {
+        "name": "Possible, not likely",
+        "description": "Accept that the loss could happen, without predicting it or suffering it in advance. Stop if it turns into replaying fears."
+      }
+    ],
+    "indicators": [
+      "says they only notice how much a partner, parent or their health matters when something goes wrong, and wants to value them before that happens",
+      "says something they once wanted badly, like a job, a flat or a relationship, now feels ordinary, and wonders how much they would miss it if it were gone",
+      "says a loss or sudden change some time ago floored them because they never saw it coming, and, now that it no longer feels raw, asks how to be less thrown next time",
+      "asks how to love someone fully while knowing they could lose them one day, without clinging or holding back",
+      "asks how the Stoics thought about losing the people or things they love"
+    ],
+    "applicability": [
+      "When someone who is feeling fairly steady says they take people, health or everyday comforts for granted and wants to appreciate them more.",
+      "When someone looks back on a loss that blindsided them and asks how to be less thrown next time, but only if the loss no longer feels raw. Share the Stoic reason as what the Stoics argued, not a promise that it will soften a future loss.",
+      "When someone asks how to love fully while knowing nothing lasts, or is curious about how the Stoics faced loss.",
+      "Offer it gently, as a brief idea to try, and check how it lands. If thinking about loss leaves them more afraid, drop it."
+    ],
+    "limitations": [
+      "When not to offer it: someone grieving, caring for someone who is dying, expecting a real loss soon, seeming anxious or on edge right now, or saying they worry a lot, or caught in \"what if\" thinking. In caregivers, heavy grieving before a death went with harder grief afterwards, and dwelling on losses that may never come can turn into worry or rumination (going over the same fears again and again).",
+      "Someone who says they spoil good moments by thinking \"this won't last\" needs less of this, not more: in student studies, a \"you will miss this moment\" prompt lowered enjoyment of pleasant moments by stirring anxiety, and in one real-day study, for students already content with life.",
+      "Often confused with look-alikes. Gratitude practice dwells on good things being present; this starts by imagining them gone. Savouring is paying close attention to enjoyment as it happens. Worry and catastrophising (jumping to the worst case and treating it as likely) are hard to stop and focused on what will go wrong; this is chosen, brief and about what is possible. Nor is it defensive pessimism, setting low expectations before a risky performance so anxiety helps rather than overwhelms; that aims at performance, not appreciation.",
+      "A common belief is that the Stoics wanted people to stop caring so loss cannot hurt. Epictetus treated affection for family and friends as natural and right; the point is to love with awareness that it is fragile. Seneca wrote: \"We may weep, but we must not wail.\" Nor is it everyday \"stiff upper lip\" stoicism, keeping feelings in and going it alone, which researchers link to delayed help-seeking.",
+      "A common belief is that it means expecting the worst or being a pessimist. The texts ask people to accept that misfortune is possible, not to predict it, and warn against suffering before it comes.",
+      "A common belief is that science has shown it works. The practice itself has barely been tested: the one trial found mixed it with other Stoic exercises. Zeph may say related exercises suggest a small lift in mood, never that it is proven or that foreseeing a loss makes real grief lighter."
+    ],
+    "aliases": [
+      "negative visualization",
+      "premeditatio malorum",
+      "praemeditatio malorum",
+      "premeditation of future evils",
+      "imagining losing what you have"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "cicero-tusculan-3-peabody-1886",
+      "title": "Cicero's Tusculan Disputations, Book III: On Grief",
+      "authors": [
+        "Marcus Tullius Cicero",
+        "Andrew P. Peabody (translator)"
+      ],
+      "publication_year": 1886,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/cicerostusculand00cice",
+      "publisher": "Little, Brown",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Internet Archive (archive.org) scan",
+        "translator": "A. P. Peabody",
+        "numbering_note": "Peabody's §§13–16 are roughly the standard Tusculan Disputations 3.28–34"
+      }
+    },
+    {
+      "key": "seneca-letter-91-gummere-1920",
+      "title": "Moral Letters to Lucilius, Letter 91: On the lesson to be drawn from the burning of Lyons",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1920,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_91",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 2"
+      }
+    },
+    {
+      "key": "seneca-letter-63-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 63: On grief for lost friends",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_63",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "seneca-letter-13-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 13: On groundless fears",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "seneca-letter-24-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 24: On despising death",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_24",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "epictetus-enchiridion-21-higginson-1890",
+      "title": "The Enchiridion, chapter 21",
+      "authors": [
+        "Epictetus",
+        "Thomas Wentworth Higginson (translator)"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=21",
+      "publisher": "Thomas Nelson and Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Perseus Digital Library",
+        "translator": "T. W. Higginson",
+        "edition": "The Works of Epictetus"
+      }
+    },
+    {
+      "key": "epictetus-enchiridion-3-long-1890",
+      "title": "The Encheiridion, chapter 3",
+      "authors": [
+        "Epictetus",
+        "George Long (translator)"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=3",
+      "publisher": "George Bell and Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Perseus Digital Library",
+        "translator": "G. Long",
+        "edition": "The Discourses of Epictetus, with the Encheiridion and Fragments"
+      }
+    },
+    {
+      "key": "epictetus-discourses-3-24-oldfather-1928",
+      "title": "Discourses, Book 3, Chapter 24",
+      "authors": [
+        "Epictetus",
+        "William Abbott Oldfather (translator)"
+      ],
+      "publication_year": 1928,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_3/Chapter_24",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "W. A. Oldfather",
+        "edition": "Loeb Classical Library, volume 2"
+      }
+    },
+    {
+      "key": "marcus-aurelius-7-long-1889",
+      "title": "The Thoughts of the Emperor Marcus Aurelius Antoninus, Book VII",
+      "authors": [
+        "Marcus Aurelius",
+        "George Long (translator)"
+      ],
+      "publication_year": 1889,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VII",
+      "publisher": "Little, Brown",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "G. Long"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007-10-17",
+        "entry_updated": "2024-02-13"
+      }
+    },
+    {
+      "key": "chouinard-2023",
+      "title": "The Cyrenaics on the Premeditation of Future Evils",
+      "authors": [
+        "Isabelle Chouinard"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1163/15685284-bja10075",
+      "url": "https://doi.org/10.1163/15685284-bja10075",
+      "publisher": "Brill",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Phronesis"
+      }
+    },
+    {
+      "key": "koo-2008",
+      "title": "It's a wonderful life: Mentally subtracting positive events improves people's affective states, contrary to their affective forecasts",
+      "authors": [
+        "Minkyung Koo",
+        "Sara B. Algoe",
+        "Timothy D. Wilson",
+        "Daniel T. Gilbert"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0013316",
+      "url": "https://doi.org/10.1037/a0013316",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "pmc": "PMC2746912"
+      }
+    },
+    {
+      "key": "hatori-2018",
+      "title": "Effects of mentally subtracting positive events on affective status in Japanese college students",
+      "authors": [
+        "K. Hatori",
+        "I. Ishimura",
+        "M. Kodama"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1111/jpr.12233",
+      "url": "https://doi.org/10.1111/jpr.12233",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Japanese Psychological Research"
+      }
+    },
+    {
+      "key": "zhou-2020",
+      "title": "This won't last forever: Benefits and costs of anticipatory nostalgia",
+      "authors": [
+        "X.-Y. Zhou",
+        "R. Huang",
+        "K. I. Batcho",
+        "W.-L. Ye"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2020.577308",
+      "url": "https://doi.org/10.3389/fpsyg.2020.577308",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "maclellan-derakshan-2021",
+      "title": "The effects of Stoic training and adaptive working memory training on emotional vulnerability in high worriers",
+      "authors": [
+        "A. MacLellan",
+        "N. Derakshan"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-020-10183-4",
+      "url": "https://doi.org/10.1007/s10608-020-10183-4",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "accepted_manuscript": "Birkbeck eprint 41952"
+      }
+    },
+    {
+      "key": "nielsen-2016",
+      "title": "Do we need to change our understanding of anticipatory grief in caregivers? A systematic review of caregiver studies during end-of-life caregiving and bereavement",
+      "authors": [
+        "M. K. Nielsen",
+        "M. A. Neergaard",
+        "A. B. Jensen",
+        "F. Bro",
+        "M. B. Guldin"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2016.01.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.01.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "hebert-2006",
+      "title": "Preparedness for the death of a loved one and mental health in bereaved caregivers of patients with dementia: Findings from the REACH study",
+      "authors": [
+        "R. S. Hebert",
+        "Q. Dang",
+        "R. Schulz"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1089/jpm.2006.9.683",
+      "url": "https://doi.org/10.1089/jpm.2006.9.683",
+      "publisher": "Mary Ann Liebert",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Palliative Medicine"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-2008",
+      "title": "Rethinking rumination",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Blair E. Wisco",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "url": "https://doi.org/10.1111/j.1745-6924.2008.00088.x",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Negative visualisation is an ancient practice of deliberately thinking ahead about misfortunes that could happen, like losing things, health, home, the people you love or your own life, so they do not arrive unforeseen. The Stoics and other ancient thinkers practised it.",
+      "scope": "What the ancient texts describe (Cicero, Seneca, Epictetus). A philosophical practice, not a tested therapy.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Cicero, the fullest source, was not a Stoic and credits the practice to the Cyrenaics, an earlier Greek school. The Stoic authors each stress it a little differently. Say the Stoics practised it, not that they invented it."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-tusculan-3-peabody-1886",
+          "stance": "supports",
+          "source_locator": "§14 (standard numbering about 3.29–30)",
+          "evidence_summary": "Cicero says thinking long beforehand about events you see coming makes them less grievous, and that a person should think on all things that can happen to people.",
+          "source_excerpt": "this premeditation on future events which long beforehand you have seen coming makes their advent less grievous"
+        },
+        {
+          "source": "seneca-letter-91-gummere-1920",
+          "stance": "supports",
+          "source_locator": "Letter 91, §§4 and 8",
+          "evidence_summary": "Seneca says nothing should be unexpected; the mind should be sent ahead to meet all problems, including exile, disease, war and shipwreck.",
+          "source_excerpt": "nothing ought to be unexpected by us. Our minds should be sent forward in advance to meet all problems"
+        },
+        {
+          "source": "epictetus-enchiridion-21-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 21",
+          "evidence_summary": "Epictetus tells the reader to keep death, exile and other things that seem terrible daily before their eyes.",
+          "source_excerpt": "Let death and exile, and all other things which appear terrible, be daily before your eyes, but death chiefly"
+        },
+        {
+          "source": "chouinard-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A scholarly study of Cicero's report of the practice of premeditating future evils (praemeditatio malorum).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Epictetus ties the practice to love: when you enjoy or love something, remind yourself what kind of thing it is. A jug can break; a person you love is mortal. He even says to tell yourself, while kissing your child, that they may die tomorrow.",
+      "scope": "Epictetus's own teaching, in his Enchiridion and Discourses.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Quoted bare, the kissing example sounds cold. Zeph should put it gently, and add that Epictetus meant loving with awareness, not loving less."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-3-long-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "If you love a clay jug, say it is a clay jug you love; the same for a child or wife, who can die.",
+          "source_excerpt": "If you love an earthen vessel, say it is an earthen vessel which you love"
+        },
+        {
+          "source": "epictetus-discourses-3-24-oldfather-1928",
+          "stance": "supports",
+          "source_locator": "Discourses 3.24, §§84–88",
+          "evidence_summary": "Remind yourself that what you love is mortal, even at the moment of kissing your child.",
+          "source_excerpt": "At the very moment you are kissing your child, and say, 'To-morrow you will die'"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: we should love children, siblings and friends while reminding ourselves of their mortality.",
+          "source_excerpt": "should love our children, siblings, and friends while also reminding ourselves of their mortality"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "The first reason the ancient texts give is surprise: Cicero and Seneca argued that misfortune hits hardest when it is sudden and unforeseen, so thinking about it in advance makes it lighter when it comes; Epictetus taught that if you keep in mind what a thing is, its loss will not disturb you.",
+      "scope": "What the ancient authors argued. It has not been tested on imagined loss.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Well established as what the texts say, not as a fact about people. Zeph says \"the Stoics argued\", never that foreseeing a loss makes real grief lighter."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-tusculan-3-peabody-1886",
+          "stance": "supports",
+          "source_locator": "§14 (standard numbering about 3.29–30)",
+          "evidence_summary": "Cicero says all supposed evils are worse when sudden, and that foresight and preparing the mind can do much to lessen pain.",
+          "source_excerpt": "all reputed evils are more severe when they are sudden"
+        },
+        {
+          "source": "seneca-letter-91-gummere-1920",
+          "stance": "supports",
+          "source_locator": "Letter 91, §3",
+          "evidence_summary": "Seneca says the unexpected weighs on us most.",
+          "source_excerpt": "it is the unexpected that puts the heaviest load upon us"
+        },
+        {
+          "source": "epictetus-enchiridion-3-long-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "Keep in mind what a thing is, so that if it is lost you will not be disturbed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: one can be fond of a goblet without being upset when it breaks, having known from the start that it was fragile.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "The second reason is appreciation: Marcus Aurelius and Seneca urged people to think how much they would miss the good things they have if those were gone, and to enjoy loved ones while they can, but not to prize them so much that losing them would undo them.",
+      "scope": "What the ancient authors urged, resting on short passages.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Modern studies of related exercises bear on this reason only by analogy; none tests the Stoic practice itself."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-aurelius-7-long-1889",
+          "stance": "supports",
+          "source_locator": "Meditations 7.27",
+          "evidence_summary": "Think of what you have rather than what you lack, and how eagerly you would seek the best of it if you lacked it, but take care not to value it so much that losing it would disturb you.",
+          "source_excerpt": "Think not so much of what thou hast not as of what thou hast"
+        },
+        {
+          "source": "seneca-letter-63-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 63, §8",
+          "evidence_summary": "Seneca urges enjoying friends now, since we do not know how long we will have them.",
+          "source_excerpt": "Let us greedily enjoy our friends, because we do not know how long this privilege will be ours."
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: love family and friends while also remembering they are mortal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "In Stoic terms the practice corrects the belief that what we love is ours for ever. Epictetus meant loving with awareness that it is fragile, not loving less, and the Stoics held that affection for family and friends is natural and right.",
+      "scope": "Epictetus's teaching as read by a leading scholarly reference.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The wider Stoic view of emotion is subtle; this is as far as Zeph should go."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-24-oldfather-1928",
+          "stance": "supports",
+          "source_locator": "Discourses 3.24, §§84–88",
+          "evidence_summary": "What you love is given to you for now, not for ever, like a fig or a bunch of grapes in season.",
+          "source_excerpt": "given you for the present, not inseparably nor for ever, but like a fig, or a cluster of grapes"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6 (Appropriate other-concern)",
+          "evidence_summary": "Care for others and enjoying their company are part of human nature, and need not make us prey to crushing emotion.",
+          "source_excerpt": "Concern for others, and enjoyment of their company, is indeed part of human nature"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "A related exercise, not the Stoic practice: in four small studies, people who wrote how a good event, or their partner, might never have come into their lives felt slightly happier or more satisfied than those who wrote how it came about. People asked to predict the result did not expect this.",
+      "scope": "US university students (University of Virginia in two studies), and adults in relationships of at least 5 years whose satisfaction was at or above the sample average; a later small study of 62 Japanese college students partly agreed.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is imagining a good thing from the past away, not imagining a future loss, so it supports the appreciation reason only by analogy. Zeph says \"related exercises suggest\".",
+        "Samples were small, each was a single writing session, mood was self-reported, and effects were modest. Why it worked was not shown."
+      ],
+      "evidence": [
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1–4",
+          "evidence_summary": "Writing how a positive event or partner might never have been part of one's life improved mood or relationship satisfaction more than writing how it came about; people asked to predict the result did not anticipate this.",
+          "source_excerpt": "forecasters failed to anticipate this effect"
+        },
+        {
+          "source": "hatori-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 62 Japanese college students, mentally subtracting a good thing raised positive emotion more than no writing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Thinking of loss can backfire. In four student studies, a \"you will miss this moment\" prompt lowered enjoyment of an imagined pleasant experience through anxiety, and raised it for an unpleasant one. On a real campus day it cut enjoyment for students content with life and raised it for the rest.",
+      "scope": "University students; data collected at two universities in China. The prompts were slogans on ads and postcards, not a reflective practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One paper. The link to negative visualisation is indirect, but it is the clearest sign that thinking of loss during good moments can spoil them."
+      ],
+      "evidence": [
+        {
+          "source": "zhou-2020",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1–4",
+          "evidence_summary": "The slogan 'You will miss this moment when it's gone' lowered enjoyment of pleasant experiences through anxiety, raised it for unpleasant ones, and in Study 4 lowered it for students high in life satisfaction.",
+          "source_excerpt": "mediated by anxiety, anticipatory nostalgia decreased enjoyment and positive affect in pleasant situations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "The Stoic practice itself is barely tested. The only trial found bundled \"predicting misfortune\" with two other Stoic exercises in 45 people who worry a lot. It reduced rumination (going over the same worries again and again), but was small and may reflect scores drifting back on their own.",
+      "scope": "One small online trial of high worriers recruited around Birkbeck, London.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Barely tested\" is based on searches; an unpublished or non-English test could exist.",
+        "The trial cannot show what negative visualisation does on its own, and nothing tests whether foreseeing a loss softens it."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Methods and limitations (accepted manuscript)",
+          "evidence_summary": "45 high worriers; Stoic training combined predicting misfortune, examining judgements and a daily review; authors flag group differences at the start and scores that may have drifted back towards average on their own.",
+          "source_excerpt": "three core Stoic practices: predicting misfortune, examining judgments and completing a daily assessment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Rehearsing loss is not the same as being ready for it: in caregivers of dying relatives, heavy grieving before the death went with harder grief afterwards, while feeling prepared went with easier grief. Grieving in advance did not make later grief easier.",
+      "scope": "Family caregivers before and after a real, expected death, including caregivers of people with dementia. Links, not proof of cause, and about real loss, not imagined loss.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the main reason Zeph must not suggest the practice to someone grieving now or caring for someone who is dying."
+      ],
+      "evidence": [
+        {
+          "source": "nielsen-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High grief and low preparedness during caregiving went with poor outcomes after the death; the idea that grieving before the loss eases bereavement was not confirmed; high preparedness went with better outcomes.",
+          "source_excerpt": "The assumptions that grief work before the loss would alleviate bereavement outcome was not confirmed"
+        },
+        {
+          "source": "hebert-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 222 bereaved caregivers of people with dementia, those who felt not at all prepared had more depression, anxiety and long-lasting, hard grief.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "It can slide into worry or rumination. Epicurus, as Cicero reports, called dwelling on evils that may never come a constant misery; Seneca warned against being unhappy before trouble comes; research links rumination (dwelling on distress again and again) to depression and anxiety.",
+      "scope": "The ancient objections, plus research on rumination in general, not on this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Seneca rejected suffering in advance, not the practice itself: in Letter 24 he goes on to recommend picturing the feared thing and measuring the fear.",
+        "No study shows this practice causes rumination; that risk is an inference."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-tusculan-3-peabody-1886",
+          "stance": "supports",
+          "source_locator": "§15",
+          "evidence_summary": "Cicero reports Epicurus's view that thinking about evils to come, which may never come, is foolish and a lasting evil in itself.",
+          "source_excerpt": "to him who has always thought that something adverse may happen to him that very thought is a perpetual evil"
+        },
+        {
+          "source": "seneca-letter-13-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 13, §4",
+          "evidence_summary": "Seneca says we suffer more in imagination than in reality, and advises not being unhappy before the crisis comes.",
+          "source_excerpt": "we suffer more often in imagination than in reality"
+        },
+        {
+          "source": "seneca-letter-24-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 24, §§1–2",
+          "evidence_summary": "Seneca calls it foolish to be unhappy now about possible future unhappiness, then recommends assuming the feared thing will happen and measuring the fear.",
+          "source_excerpt": "It is indeed foolish to be unhappy now because you may be unhappy at some future time"
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews evidence that rumination makes depression worse and is linked to anxiety.",
+          "source_excerpt": "evidence that rumination exacerbates depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "A common belief is that the Stoics wanted people to stop caring so loss cannot hurt. In fact Epictetus treats affection for family and friends as natural and right, and Seneca wrote: \"We may weep, but we must not wail.\"",
+      "scope": "Epictetus and Seneca, as read by leading scholarly references.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Scholars disagree on how much grief Seneca's letters of comfort allow, so Zeph should not say the Stoics approved of ordinary grief; only quote Seneca's own words."
+      ],
+      "evidence": [
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "Care for others is part of human nature; we should love family while remembering they are mortal.",
+          "source_excerpt": "is indeed part of human nature"
+        },
+        {
+          "source": "seneca-letter-63-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 63, §1",
+          "evidence_summary": "Seneca allows tears for a lost friend but not wailing.",
+          "source_excerpt": "We may weep, but we must not wail."
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "§3.3",
+          "evidence_summary": "Stoic theory aims at freedom from passions, but scholars dispute whether Seneca's letters of comfort recommend moderate grief.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+  }
+}

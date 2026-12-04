@@ -70,33 +70,10 @@ export function StatesSheet() {
             action={<PillLink href="#" label="Talk to Zeph" />}
           />
         </StatesSheetSample>
-        <StatesSheetSample label="Patterns, none confirmed">
-          <EmptyState
-            title="No patterns yet"
-            body="When Zeph notices the same thing across different parts of your life, and you agree with it, it appears here with what it is based on."
-          />
-        </StatesSheetSample>
-        <StatesSheetSample label="Things you said, none kept">
-          <EmptyState
-            title="Nothing kept yet"
-            body="When something you say helps Zeph notice what you do again and again, it may keep your exact words here after the Conversation ends."
-          />
-        </StatesSheetSample>
         <StatesSheetSample label="Check-ins, none sent">
           <EmptyState
             title="No check-ins yet"
             body="When Zeph checks in, you’ll see it here with whether you replied."
-          />
-        </StatesSheetSample>
-        <StatesSheetSample label="Memories, switched off">
-          <PausedNotice
-            title="Memory is off"
-            body="Zeph isn’t keeping new details. What it already remembers stays until you delete it."
-            action={
-              <button type="button" className={secondaryButton}>
-                Turn memory on
-              </button>
-            }
           />
         </StatesSheetSample>
         <StatesSheetSample label="Check-ins, paused">
@@ -106,17 +83,6 @@ export function StatesSheet() {
             action={
               <button type="button" className={secondaryButton}>
                 Resume now
-              </button>
-            }
-          />
-        </StatesSheetSample>
-        <StatesSheetSample label="Home and Memories, before Zeph keeps quotes">
-          <PausedNotice
-            title="Zeph now keeps some of your words."
-            body="To notice what you do again and again, Zeph may keep short quotes of what you say, with a note on what was going on. They stay after your messages are deleted, until you delete them. See them on your Memories page under Things you said. Nothing is kept until you press Got it."
-            action={
-              <button type="button" className={secondaryButton}>
-                Got it
               </button>
             }
           />

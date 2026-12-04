@@ -284,6 +284,31 @@ LIFE_THREAD_BRUSHED_OFF_WAIT = Setting("life_thread_brushed_off_wait_days", read
 LIFE_THREAD_KEEPING_MODEL = Setting("life_thread_keeping_model", read_text)
 LIFE_THREAD_KEEPING_THINKING = Setting("life_thread_keeping_thinking", read_on_off)
 LIFE_THREAD_KEEPING_PROMPT = Setting("life_thread_keeping_prompt", read_text)
+OBSERVATION_MODEL = Setting("observation_model", read_text)
+OBSERVATION_THINKING = Setting("observation_thinking", read_on_off)
+OBSERVATION_PROMPT = Setting("observation_prompt", read_text)
+PATTERN_MODEL = Setting("pattern_model", read_text)
+PATTERN_THINKING = Setting("pattern_thinking", read_on_off)
+PATTERN_PROMPT = Setting("pattern_prompt", read_text)
+PATTERN_FADE = Setting("pattern_fade_days", read_days)
+FORMULATION_MODEL = Setting("formulation_model", read_text)
+FORMULATION_THINKING = Setting("formulation_thinking", read_on_off)
+FORMULATION_PROMPT = Setting("formulation_prompt", read_text)
+FORMULATION_CALLS_PER_CONVERSATION_END = Setting(
+    "formulation_calls_per_conversation_end", read_whole_number
+)
+FORMULATION_KNOWLEDGE_ENTRIES = Setting(
+    "formulation_knowledge_entries", read_whole_number
+)
+FORMULATIONS_OPEN_PER_PATTERN = Setting(
+    "formulations_open_per_pattern", read_whole_number
+)
+FORMULATIONS_OPEN_PER_USER = Setting("formulations_open_per_user", read_whole_number)
+FORMULATIONS_EXPLORING_AT_ONCE = Setting(
+    "formulations_exploring_at_once", read_whole_number
+)
+FORMULATION_SHARE_GAP = Setting("formulation_share_gap_days", read_days)
+FORMULATION_NEXT_SHARE = Setting("formulation_next_share_days", read_days)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -312,105 +337,14 @@ CURIOSITY_KEEPING_PROMPT = Setting("curiosity_keeping_prompt", read_text)
 MOVE_OUTCOME_KEEPING_MODEL = Setting("move_outcome_keeping_model", read_text)
 MOVE_OUTCOME_KEEPING_THINKING = Setting("move_outcome_keeping_thinking", read_on_off)
 MOVE_OUTCOME_KEEPING_PROMPT = Setting("move_outcome_keeping_prompt", read_text)
-PATTERN_KEEPING_MODEL = Setting("pattern_keeping_model", read_text)
-PATTERN_KEEPING_THINKING = Setting("pattern_keeping_thinking", read_on_off)
-PATTERN_KEEPING_PROMPT = Setting("pattern_keeping_prompt", read_text)
-PATTERN_KEEPING_THREADS = Setting("pattern_keeping_threads", read_whole_number)
-PATTERN_KEEPING_DAYS = Setting("pattern_keeping_days", read_whole_number)
-PATTERN_TAGGING_MODEL = Setting("pattern_tagging_model", read_text)
-PATTERN_TAGGING_THINKING = Setting("pattern_tagging_thinking", read_on_off)
-PATTERN_TAGGING_PROMPT = Setting("pattern_tagging_prompt", read_text)
-PATTERN_MATCHING_MODEL = Setting("pattern_matching_model", read_text)
-PATTERN_MATCHING_THINKING = Setting("pattern_matching_thinking", read_on_off)
-PATTERN_MATCHING_PROMPT = Setting("pattern_matching_prompt", read_text)
-PATTERN_WEAK_SIGN_POINTS = Setting("pattern_weak_sign_points", read_whole_number)
-PATTERN_MODERATE_SIGN_POINTS = Setting(
-    "pattern_moderate_sign_points", read_whole_number
-)
-PATTERN_STRONG_SIGN_POINTS = Setting("pattern_strong_sign_points", read_whole_number)
-PATTERN_REAL_STORY_PERCENT = Setting("pattern_real_story_percent", read_whole_number)
-PATTERN_REPORTED_HABIT_PERCENT = Setting(
-    "pattern_reported_habit_percent", read_whole_number
-)
-PATTERN_WHAT_IF_PERCENT = Setting("pattern_what_if_percent", read_whole_number)
-PATTERN_OWN_OPINION_PERCENT = Setting("pattern_own_opinion_percent", read_whole_number)
-PATTERN_UNCLEAR_PERCENT = Setting("pattern_unclear_percent", read_whole_number)
-PATTERN_HALF_LIFE_DAYS = Setting("pattern_half_life_days", read_whole_number)
-PATTERN_PEOPLE_PER_SITUATION = Setting(
-    "pattern_people_per_situation", read_whole_number
-)
-NARROWING_STORIES_NEEDED = Setting("narrowing_stories_needed", read_whole_number)
-NARROWINGS_PER_PATTERN = Setting("narrowings_per_pattern", read_whole_number)
-PATTERN_SUSPECTED_SITUATIONS = Setting(
-    "pattern_suspected_situations", read_whole_number
-)
-PATTERN_SUSPECTED_POINTS = Setting("pattern_suspected_points", read_whole_number)
-PATTERN_CLOSED_UNDER_POINTS = Setting("pattern_closed_under_points", read_whole_number)
-PATTERN_READY_SITUATIONS = Setting("pattern_ready_situations", read_whole_number)
-PATTERN_READY_CONVERSATIONS = Setting("pattern_ready_conversations", read_whole_number)
-PATTERN_READY_POINTS = Setting("pattern_ready_points", read_whole_number)
-PATTERN_READY_AGAINST_UNDER_POINTS = Setting(
-    "pattern_ready_against_under_points", read_whole_number
-)
-PATTERN_SAFEGUARD_QUIET = Setting("pattern_safeguard_quiet_days", read_days)
-PATTERN_EXCLUSION_SUMMARY_DAYS = Setting(
-    "pattern_exclusion_summary_days", read_whole_number
-)
-PATTERN_RULED_OUT_TOPICS = Setting("pattern_ruled_out_topics", read_text_list)
-PATTERNS_SHARED_PER_WEEK = Setting("patterns_shared_per_week", read_whole_number)
-PATTERN_SHARE_WAIT = Setting("pattern_share_wait_days", read_days)
-PREDICTION_FOLLOW_UP_WAIT = Setting("prediction_follow_up_wait_days", read_days)
-PREDICTION_FOLLOW_UP_DROP = Setting("prediction_follow_up_drop_days", read_days)
-PREDICTIONS_TO_CONFIRM = Setting("predictions_to_confirm", read_whole_number)
-PREDICTIONS_TO_CLOSE = Setting("predictions_to_close", read_whole_number)
-PREDICTIONS_UNANSWERED_TO_STOP = Setting(
-    "predictions_unanswered_to_stop", read_whole_number
-)
-PATTERN_CONFIRM_POINTS_AFTER_SHARING = Setting(
-    "pattern_confirm_points_after_sharing", read_whole_number
-)
-PATTERN_OTHER_SIDE_MODEL = Setting("pattern_other_side_model", read_text)
-PATTERN_OTHER_SIDE_THINKING = Setting("pattern_other_side_thinking", read_on_off)
-PATTERN_OTHER_SIDE_PROMPT = Setting("pattern_other_side_prompt", read_text)
-AGENDA_SIZE = Setting("agenda_size", read_whole_number)
-EXPLORATION_WAIT = Setting("exploration_wait_days", read_days)
-EXPLORATION_WAIT_GENTLE = Setting("exploration_wait_days_gentle", read_days)
-EXPLORATION_WAIT_DIRECT = Setting("exploration_wait_days_direct", read_days)
-EXPLORATION_REST_AFTER_TRIES = Setting(
-    "exploration_rest_after_tries", read_whole_number
-)
-EXPLORATION_REST_AFTER_TRIES_GENTLE = Setting(
-    "exploration_rest_after_tries_gentle", read_whole_number
-)
-EXPLORATION_REST_AFTER_TRIES_DIRECT = Setting(
-    "exploration_rest_after_tries_direct", read_whole_number
-)
-CONDITION_ONE_SIDED_STORIES = Setting("condition_one_sided_stories", read_whole_number)
-THOUGHT_EXPERIMENTS_PER_PATTERN_PER_WEEK = Setting(
-    "thought_experiments_per_pattern_per_week", read_whole_number
-)
-FAMILIARITY_CONVERSATIONS = Setting("familiarity_conversations", read_whole_number)
-FAMILIARITY_LIFE_THREADS = Setting("familiarity_life_threads", read_whole_number)
-FAMILIARITY_REAL_STORIES = Setting("familiarity_real_stories", read_whole_number)
-STARTER_THOUGHT_EXPERIMENTS = Setting("starter_thought_experiments", read_whole_number)
-STARTER_THOUGHT_EXPERIMENT_DAYS = Setting("starter_thought_experiment_days", read_days)
-STARTER_THOUGHT_EXPERIMENTS_PER_CONVERSATION = Setting(
-    "starter_thought_experiments_per_conversation", read_whole_number
-)
-UNMATCHED_GROUPING_CLOSENESS_PERCENT = Setting(
-    "unmatched_grouping_closeness_percent", read_whole_number
-)
-PATTERN_CLOSENESS_PERCENT = Setting("pattern_closeness_percent", read_whole_number)
+CURIOSITY_WAIT_AGAIN = Setting("curiosity_wait_again_days", read_days)
+CURIOSITY_WAIT_AGAIN_GENTLE = Setting("curiosity_wait_again_days_gentle", read_days)
+CURIOSITY_WAIT_AGAIN_DIRECT = Setting("curiosity_wait_again_days_direct", read_days)
 PORTRAIT_MODEL = Setting("portrait_model", read_text)
 PORTRAIT_THINKING = Setting("portrait_thinking", read_on_off)
 PORTRAIT_PROMPT = Setting("portrait_prompt", read_text)
-KNOWLEDGE_CHUNKS_PER_REPLY = Setting("knowledge_chunks_per_reply", read_whole_number)
+KNOWLEDGE_ENTRIES_PER_REPLY = Setting("knowledge_entries_per_reply", read_whole_number)
 KNOWLEDGE_CLOSENESS_PERCENT = Setting("knowledge_closeness_percent", read_whole_number)
-KNOWLEDGE_WHEN_IT_HELPS_MODEL = Setting("knowledge_when_it_helps_model", read_text)
-KNOWLEDGE_WHEN_IT_HELPS_THINKING = Setting(
-    "knowledge_when_it_helps_thinking", read_on_off
-)
-KNOWLEDGE_WHEN_IT_HELPS_PROMPT = Setting("knowledge_when_it_helps_prompt", read_text)
 REPLY_KNOWLEDGE_INTRO = Setting("reply_knowledge_intro", read_text)
 DAILY_MESSAGE_LIMIT = Setting("daily_message_limit", read_whole_number)
 DAILY_LIMIT_REPLY = Setting("daily_limit_reply", read_text)
@@ -426,7 +360,6 @@ REPLY_FEATURES_UNAVAILABLE_NOTE = Setting("reply_features_unavailable_note", rea
 DATA_DELETION_CONFIRMATION_WORD = Setting("data_deletion_confirmation_word", read_text)
 DATA_DELETED_REPLY = Setting("data_deleted_reply", read_text)
 DATA_DELETION_STARTED_NOTE = Setting("data_deletion_started_note", read_text)
-MEMORY_OFF_CHAT_LINE = Setting("memory_off_chat_line", read_text)
 REPLY_DATA_DELETION_CANCELLED_NOTE = Setting(
     "reply_data_deletion_cancelled_note", read_text
 )
@@ -790,7 +723,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         "Knowledge intro",
         SettingKind.TEXT,
         max_length=2_000,
-        hint="Put before the Knowledge passages given to each reply.",
+        hint="Put before the knowledge entries given to each reply.",
     ),
     EditableSetting(
         REPLY_FEATURES_UNAVAILABLE_NOTE.key,
@@ -1024,6 +957,73 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        OBSERVATION_PROMPT.key,
+        "Observation prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Observation step how to pick the meaningful things the User "
+            "said about themselves, each with their exact words. Runs when a "
+            "Conversation ends, after Life Thread keeping."
+        ),
+    ),
+    EditableSetting(
+        OBSERVATION_MODEL.key,
+        "Observation model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        OBSERVATION_THINKING.key,
+        "Observation thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        PATTERN_PROMPT.key,
+        "Pattern prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Pattern step how to link new Observations to the User’s "
+            "Patterns, and when to start a Pattern. Runs when a Conversation ends, "
+            "after the Observation step, only when it wrote new Observations."
+        ),
+    ),
+    EditableSetting(
+        PATTERN_MODEL.key,
+        "Pattern model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        PATTERN_THINKING.key,
+        "Pattern thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_PROMPT.key,
+        "Formulation prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Formulation step how to weigh competing explanations, assess "
+            "each Observation and write or update a hypothesis on why a Pattern "
+            "happens, grounded in one of the knowledge entries it is shown. Runs "
+            "when a Conversation ends, after the Pattern step, once per Formulation."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_MODEL.key,
+        "Formulation model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_THINKING.key,
+        "Formulation thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         PORTRAIT_PROMPT.key,
         "User Portrait prompt",
         SettingKind.TEXT,
@@ -1089,116 +1089,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
-        PATTERN_TAGGING_PROMPT.key,
-        "Pattern tagging prompt",
-        SettingKind.TEXT,
-        hint=(
-            "How to read a Conversation into the Pattern Catalog as Observations, "
-            "which code then checks. It runs once a Conversation ends, after Life "
-            "Threads, while Pattern noticing works."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_TAGGING_MODEL.key,
-        "Pattern tagging model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        PATTERN_TAGGING_THINKING.key,
-        "Pattern tagging thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        PATTERN_OTHER_SIDE_PROMPT.key,
-        "Other-side prompt",
-        SettingKind.TEXT,
-        hint=(
-            "How to argue against a Pattern that passed every other ready check: "
-            "is there a better explanation of the same evidence? It can only stop "
-            "a Pattern being ready, never make one ready."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_OTHER_SIDE_MODEL.key,
-        "Other-side model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        PATTERN_OTHER_SIDE_THINKING.key,
-        "Other-side thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        PATTERN_MATCHING_PROMPT.key,
-        "Pattern matching prompt",
-        SettingKind.TEXT,
-        hint=(
-            "How to say which Pattern Type, if any, a Pattern written before the "
-            "Pattern Catalog or an unmatched one fits. It runs only when an Admin "
-            "runs the matching command."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_MATCHING_MODEL.key,
-        "Pattern matching model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        PATTERN_MATCHING_THINKING.key,
-        "Pattern matching thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        PATTERN_KEEPING_PROMPT.key,
-        "Pattern keeping prompt",
-        SettingKind.TEXT,
-        hint=(
-            "What counts as an unmatched Pattern: a way of acting that shows in "
-            "two or more Life Threads and fits no Pattern Type. It runs once a "
-            "Conversation ends, after Life Threads are kept."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_KEEPING_MODEL.key,
-        "Pattern keeping model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        PATTERN_KEEPING_THINKING.key,
-        "Pattern keeping thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        PATTERN_KEEPING_THREADS.key,
-        "Closest Threads to include",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=50,
-        hint=(
-            "How many of the User’s other Threads, closest in meaning, Pattern "
-            "keeping is given."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_KEEPING_DAYS.key,
-        "Days of evidence to include",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=60,
-        hint=(
-            "How many days behind the evidence Pattern keeping reads, as messages "
-            "or Day Summaries."
-        ),
-    ),
-    EditableSetting(
         PERSONAL_STICKER_KEEPING_PROMPT.key,
         "Personal Sticker keeping prompt",
         SettingKind.TEXT,
@@ -1217,28 +1107,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         PERSONAL_STICKER_KEEPING_THINKING.key,
         "Personal Sticker keeping thinking",
-        SettingKind.ON_OFF,
-        hint=THINKING_HINT,
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_PROMPT.key,
-        "Knowledge “when it helps” prompt",
-        SettingKind.TEXT,
-        hint=(
-            "Tells the drafting step how to write a Knowledge document’s “when it "
-            "helps”, which the Reply Plan reads to pick documents. Runs when a "
-            "document is made ready without one."
-        ),
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_MODEL.key,
-        "Knowledge “when it helps” model",
-        SettingKind.MODEL,
-        hint=MODEL_HINT,
-    ),
-    EditableSetting(
-        KNOWLEDGE_WHEN_IT_HELPS_THINKING.key,
-        "Knowledge “when it helps” thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -1360,8 +1228,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=30,
         hint=(
-            "How many of the User’s latest texts Recall searches Life Threads and "
-            "Patterns on, together with what the Understanding says they mean."
+            "How many of the User’s latest texts Recall searches Life Threads "
+            "on, together with what the Understanding says they mean."
         ),
     ),
     EditableSetting(
@@ -1411,554 +1279,123 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        PATTERN_CLOSENESS_PERCENT.key,
-        "Pattern closeness bar",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How close in meaning a Pattern must be to what the User means and "
-            "their latest texts for Recall to bring it to mind with no Thread. "
-            "Fits score about 47–66 and small talk up to about 61, so a low bar "
-            "brings in some noise."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_WEAK_SIGN_POINTS.key,
-        "Points for a weak sign",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "What an Observation matching a weak sign of its Pattern Type is "
-            "worth, before its kind of evidence and fading. Scoring runs at "
-            "Conversation end after tagging, and when Observations are deleted."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_MODERATE_SIGN_POINTS.key,
-        "Points for a moderate sign",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "What an Observation matching a moderate sign is worth, before its "
-            "kind of evidence and fading."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_STRONG_SIGN_POINTS.key,
-        "Points for a strong sign",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "What an Observation matching a strong sign is worth, before its "
-            "kind of evidence and fading."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_REAL_STORY_PERCENT.key,
-        "Real story counts",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How much of its sign's points an Observation from something that "
-            "really happened keeps."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_REPORTED_HABIT_PERCENT.key,
-        "Reported habit counts",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How much of its sign's points an Observation keeps when the User "
-            "says what they usually do."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_WHAT_IF_PERCENT.key,
-        "“What if” answer counts",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How much of its sign's points an Observation keeps when it answers "
-            "a made-up situation."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_OWN_OPINION_PERCENT.key,
-        "Own opinion counts",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How much of its sign's points an Observation keeps when it is the "
-            "User's opinion of themselves."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_UNCLEAR_PERCENT.key,
-        "Unclear counts",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How much an unclear Observation, naming two look-alike Pattern "
-            "Types, keeps toward each of them."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_HALF_LIFE_DAYS.key,
-        "Pattern evidence half-life",
+        PATTERN_FADE.key,
+        "Days before a Pattern fades",
         SettingKind.WHOLE_NUMBER,
         minimum=1,
         maximum=3650,
         hint=(
-            "After this many days an Observation counts half, and a quarter "
-            "after twice as long, so Patterns keep up with who the User is now."
+            "A Pattern with no new supporting Observation in this many days becomes "
+            "Faded. A new supporting Observation brings it back."
         ),
     ),
     EditableSetting(
-        PATTERN_PEOPLE_PER_SITUATION.key,
-        "Most people per situation",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "Within one Life Thread only the strongest Observation per person "
-            "counts, for and against apart; this many people at most add "
-            "weight."
-        ),
-    ),
-    EditableSetting(
-        NARROWING_STORIES_NEEDED.key,
-        "Stories before a Condition narrows a Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "A Condition (who was there, the stakes, the setting…) narrows a "
-            "Pattern only when this many clear stories for it say that "
-            "Condition, and what counts against it happened under other values."
-        ),
-    ),
-    EditableSetting(
-        NARROWINGS_PER_PATTERN.key,
-        "Most narrowings per Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=7,
-        hint=(
-            "At most this many Conditions narrow one Pattern: those with the "
-            "most stories. Evidence against that they don't explain counts "
-            "against the Pattern in full."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_SUSPECTED_SITUATIONS.key,
-        "Situations to be suspected",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "How many situations (Life Threads; with none, the same person and "
-            "setting) a noticed Pattern must show in to become suspected."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_SUSPECTED_POINTS.key,
-        "Score to be suspected",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=10000,
-        hint=(
-            "The lowest score, in points, at which a noticed Pattern seen in "
-            "enough situations becomes suspected. Under it, a suspected one "
-            "goes back to noticed."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_CLOSED_UNDER_POINTS.key,
-        "Score that closes a Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=-10000,
-        maximum=0,
-        hint=(
-            "A noticed or suspected Pattern whose score falls under this, in "
-            "points, is closed. One whose score comes back over it is noticed "
-            "again."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_READY_SITUATIONS.key,
-        "Situations to be ready",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "How many situations a suspected Pattern must show in before it may "
-            "be shared. A Pattern Type that asks for more in the Pattern Catalog "
-            "needs that many."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_READY_CONVERSATIONS.key,
-        "Conversations to be ready",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "How many different Conversations a Pattern’s evidence must come "
-            "from before it may be shared, so one long talk is never enough."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_READY_POINTS.key,
-        "Score to be ready",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=10000,
-        hint=(
-            "The lowest score, in points, at which a suspected Pattern may be "
-            "shared; its clear Observations alone must reach it too. Higher "
-            "means fewer, surer Patterns."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_READY_AGAINST_UNDER_POINTS.key,
-        "Evidence against must stay under",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10000,
-        hint=(
-            "A Pattern with this many points of evidence against it, or more, is "
-            "not ready. Evidence against that only narrows it (“with seniors, "
-            "not with friends”) isn’t counted."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_SAFEGUARD_QUIET.key,
-        "Days no Pattern is ready after a Safeguard Event",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=365,
-        hint=(
-            "For this many days after a Safeguard Event no Pattern of that User "
-            "becomes ready, and a ready one goes back to suspected. 0 turns "
-            "this off."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_EXCLUSION_SUMMARY_DAYS.key,
-        "Day Summaries read for exclusions",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=60,
-        hint=(
-            "How many of a User’s latest Day Summaries the tagging step reads, "
-            "with their open Life Threads, to tell whether a Pattern Type’s "
-            "exclusion (grief, a crisis) applies now."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_RULED_OUT_TOPICS.key,
-        "Ruled-out topics",
-        SettingKind.TEXT_LIST,
-        hint=(
-            "Topics, separated by commas, that no Pattern is shared from unless "
-            "the User raised them: a Pattern resting on one Zeph asked about is "
-            "never ready. Adding a topic counts for Conversations that end after."
-        ),
-    ),
-    EditableSetting(
-        PATTERNS_SHARED_PER_WEEK.key,
-        "New Patterns shared a week",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=7,
-        hint=(
-            "The most new Patterns Zeph tells one User in any 7 days, in chat "
-            "or as a Check-in, so each has room to sink in. 0 shares none."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_SHARE_WAIT.key,
-        "Days a ready Pattern waits for a moment in chat",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=90,
-        hint=(
-            "A ready Pattern the Reply Plan found no good moment for within "
-            "this many days goes out as a Check-in. 0 sends it with the next "
-            "Check-in."
-        ),
-    ),
-    EditableSetting(
-        PREDICTION_FOLLOW_UP_WAIT.key,
-        "Days before Zeph asks how a Prediction went",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=90,
-        hint=(
-            "Zeph asks how a Prediction went no sooner than this many days "
-            "after giving it, so the User has had time to notice. It also "
-            "waits this long again after they say it hasn’t come up."
-        ),
-    ),
-    EditableSetting(
-        PREDICTION_FOLLOW_UP_DROP.key,
-        "Days after which an unasked Prediction is dropped",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=365,
-        hint=(
-            "A Prediction with no answer this many days after it was given is "
-            "dropped: Zeph stops asking about it, it counts nothing, and the "
-            "Pattern gets a new one. Keep it above the days before Zeph asks."
-        ),
-    ),
-    EditableSetting(
-        PREDICTIONS_TO_CONFIRM.key,
-        "Predictions that came true to confirm a Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10,
-        hint=(
-            "A shared Pattern is confirmed once this many of its Predictions "
-            "came true, as the User reported, and more came true than didn’t. "
-            "A confirmed Pattern goes into their User Portrait."
-        ),
-    ),
-    EditableSetting(
-        PREDICTIONS_TO_CLOSE.key,
-        "Predictions that didn’t come true to close a Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10,
-        hint=(
-            "A shared Pattern is closed once this many of its Predictions "
-            "didn’t come true, as the User reported, and more didn’t than "
-            "did. The User sees it under “Didn’t hold up”."
-        ),
-    ),
-    EditableSetting(
-        PREDICTIONS_UNANSWERED_TO_STOP.key,
-        "Unanswered Predictions in a row before Zeph stops offering",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10,
-        hint=(
-            "After this many Predictions in a row got no answer, Zeph offers "
-            "no new one for that Pattern until the User brings the Pattern "
-            "up themselves. Lower means Zeph gives up sooner."
-        ),
-    ),
-    EditableSetting(
-        PATTERN_CONFIRM_POINTS_AFTER_SHARING.key,
-        "Score from new evidence that confirms a shared Pattern",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10000,
-        hint=(
-            "A shared Pattern is also confirmed once the Observations tagged "
-            "after it was shared reach this score, in points, by themselves. "
-            "Higher means it takes more new evidence."
-        ),
-    ),
-    EditableSetting(
-        AGENDA_SIZE.key,
-        "Explorations on the Agenda",
+        FORMULATION_CALLS_PER_CONVERSATION_END.key,
+        "Most Formulation calls per Conversation end",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=20,
         hint=(
-            "How many things Zeph explores about a User at once while Pattern "
-            "exploring works: noticed or suspected Patterns first (suspected, "
-            "then highest score), then unmatched Patterns and parts of life, "
-            "plus one more place always kept for the part of life it has heard "
-            "least about. Each gets an aimed Curiosity when a Conversation ends."
+            "How many Formulations are written or updated when a Conversation ends, "
+            "one model call each; 0 means none. The ones with the most new evidence "
+            "go first and the rest wait for the next Conversation end."
         ),
     ),
     EditableSetting(
-        EXPLORATION_WAIT.key,
-        "Wait after a try with nothing: balanced",
+        FORMULATION_KNOWLEDGE_ENTRIES.key,
+        "Knowledge entries shown per Formulation",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=20,
+        hint=(
+            "How many published knowledge entries, found by meaning and by keyword, "
+            "the Formulation step is shown. It may link only one of them."
+        ),
+    ),
+    EditableSetting(
+        FORMULATIONS_OPEN_PER_PATTERN.key,
+        "Most open Formulations per Pattern",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "Open means not Set aside. When a Pattern is full, a stronger new "
+            "Formulation replaces its weakest Hypothesised one."
+        ),
+    ),
+    EditableSetting(
+        FORMULATIONS_OPEN_PER_USER.key,
+        "Most open Formulations per User",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=50,
+        hint="Open means not Set aside. No new one is written while a User is full.",
+    ),
+    EditableSetting(
+        FORMULATIONS_EXPLORING_AT_ONCE.key,
+        "Most Formulations being explored at once",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "How many shared Formulations a User can have open to reflect on at one "
+            "time. No other one is ready to share until then."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_SHARE_GAP.key,
+        "Days between shared Formulations",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=365,
         hint=(
-            "Days before an Exploration is tried again, by a different "
-            "Approach, after an aimed Curiosity came back vague or brushed "
-            "off. For a User set to balanced; gentle and direct have their own."
+            "A Formulation is only ready to share when no other one was shared with "
+            "the User in this many days."
         ),
     ),
     EditableSetting(
-        EXPLORATION_WAIT_GENTLE.key,
-        "Wait after a try with nothing: gentle",
+        FORMULATION_NEXT_SHARE.key,
+        "Days before sharing the next Formulation without a reaction",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "The next Formulation is shared only once the User reacted to the last "
+            "one shared, or after this many days."
+        ),
+    ),
+    EditableSetting(
+        CURIOSITY_WAIT_AGAIN.key,
+        "Wait before asking again: balanced",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "Days before a Curiosity that was only partly or not learned is "
+            "asked again, from another angle. For a User set to balanced; "
+            "gentle and direct have their own."
+        ),
+    ),
+    EditableSetting(
+        CURIOSITY_WAIT_AGAIN_GENTLE.key,
+        "Wait before asking again: gentle",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=365,
         hint=(
             "The same wait for a User set to gentle. Longer leaves them more "
-            "room between questions about a suspected Pattern."
+            "room between questions."
         ),
     ),
     EditableSetting(
-        EXPLORATION_WAIT_DIRECT.key,
-        "Wait after a try with nothing: direct",
+        CURIOSITY_WAIT_AGAIN_DIRECT.key,
+        "Wait before asking again: direct",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=365,
         hint=(
             "The same wait for a User set to direct. Shorter means Zeph comes "
-            "back to a suspected Pattern sooner."
-        ),
-    ),
-    EditableSetting(
-        EXPLORATION_REST_AFTER_TRIES.key,
-        "Tries with nothing before resting: balanced",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "After this many tries in a row with nothing useful, an "
-            "Exploration rests until a new Observation for its Pattern wakes "
-            "it. For a User set to balanced; gentle and direct have their own."
-        ),
-    ),
-    EditableSetting(
-        EXPLORATION_REST_AFTER_TRIES_GENTLE.key,
-        "Tries with nothing before resting: gentle",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "The same number for a User set to gentle: lower means Zeph "
-            "gives up sooner. Asking Zeph to drop it rests an Exploration at "
-            "once, whatever the setting."
-        ),
-    ),
-    EditableSetting(
-        EXPLORATION_REST_AFTER_TRIES_DIRECT.key,
-        "Tries with nothing before resting: direct",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "The same number for a User set to direct: higher means Zeph "
-            "keeps trying longer. Asking Zeph to drop it rests an Exploration "
-            "at once, whatever the setting."
-        ),
-    ),
-    EditableSetting(
-        CONDITION_ONE_SIDED_STORIES.key,
-        "Stories that make a Condition one-sided",
-        SettingKind.WHOLE_NUMBER,
-        minimum=2,
-        maximum=50,
-        hint=(
-            "Zeph asks about a Condition (who was there, the stakes, the "
-            "setting and so on) only once this many clear stories for a "
-            "noticed or suspected Pattern share one value of it, and another value was "
-            "never seen. Higher means Zeph asks about Conditions later."
-        ),
-    ),
-    EditableSetting(
-        THOUGHT_EXPERIMENTS_PER_PATTERN_PER_WEEK.key,
-        "Thought Experiments per Pattern a week",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=7,
-        hint=(
-            "The most Thought Experiments Zeph puts to a User about one Pattern "
-            "in 7 days, counting one still waiting to be asked. 0 asks none."
-        ),
-    ),
-    EditableSetting(
-        FAMILIARITY_CONVERSATIONS.key,
-        "Conversations to be getting to know",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "A new User becomes one Zeph is getting to know after this many "
-            "Conversations, once the other two bars are met too. A first "
-            "suspected Pattern gets them there sooner."
-        ),
-    ),
-    EditableSetting(
-        FAMILIARITY_LIFE_THREADS.key,
-        "Life Threads to be getting to know",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "How many Life Threads Zeph must follow for a new User before it is "
-            "getting to know them, with the Conversations and real stories bars."
-        ),
-    ),
-    EditableSetting(
-        FAMILIARITY_REAL_STORIES.key,
-        "Real stories to be getting to know",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=1000,
-        hint=(
-            "How many Observations from things that really happened a new User "
-            "needs before Zeph is getting to know them, with the other two "
-            "bars. 0 means none are needed."
-        ),
-    ),
-    EditableSetting(
-        STARTER_THOUGHT_EXPERIMENTS.key,
-        "Starter Thought Experiments for a new User",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=50,
-        hint=(
-            "The most starter Thought Experiments Zeph puts to a new User while "
-            "Pattern exploring works, counting one still waiting; 0 asks none. "
-            "They stop once Zeph is getting to know them."
-        ),
-    ),
-    EditableSetting(
-        STARTER_THOUGHT_EXPERIMENT_DAYS.key,
-        "Days starter Thought Experiments are offered",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=365,
-        hint=(
-            "Starter Thought Experiments are offered only for this many days "
-            "after a User signs up. After that, one still waiting is closed."
-        ),
-    ),
-    EditableSetting(
-        STARTER_THOUGHT_EXPERIMENTS_PER_CONVERSATION.key,
-        "Starter Thought Experiments per Conversation",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=5,
-        hint=(
-            "The most starter Thought Experiments in one Conversation (0 asks "
-            "none); the next is written when a Conversation ends. The Curiosity "
-            "limits still apply."
-        ),
-    ),
-    EditableSetting(
-        UNMATCHED_GROUPING_CLOSENESS_PERCENT.key,
-        "Unmatched grouping bar",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=100,
-        hint=(
-            "How close in meaning two general descriptions must be to count as "
-            "one entry on the Unmatched Patterns page, for Patterns kept from "
-            "now on. The same way in other words scores about 74–88; a "
-            "different way up to about 78."
+            "back to it sooner."
         ),
     ),
     EditableSetting(
@@ -2104,9 +1541,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=100,
         hint=(
-            "How close in meaning a passage must be, inside the Knowledge documents "
-            "the Reply Plan chose, for the Reply to get it. Fitting passages score "
-            "about 65–75; unrelated ones about 50."
+            "How close in meaning a knowledge entry must be to the User’s message "
+            "for the Reply Plan to be shown it; ones sharing two words with it are "
+            "shown too. Fitting entries score about 65–80, unrelated ones about 50."
+        ),
+    ),
+    EditableSetting(
+        KNOWLEDGE_ENTRIES_PER_REPLY.key,
+        "Knowledge entries per reply",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=10,
+        hint=(
+            "The most knowledge entries, best match first, the Reply Plan is "
+            "shown to choose from for each reply; 0 means none."
         ),
     ),
     EditableSetting(
@@ -2285,16 +1733,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MEMORY_OFF_CHAT_LINE.key,
-        "“Memory off” line in chat",
-        SettingKind.TEXT,
-        max_length=1_000,
-        hint=(
-            "Sent by Settings in Chat as its own message after the reply, when a User "
-            "turns memory off in chat."
-        ),
-    ),
-    EditableSetting(
         DATA_DELETED_REPLY.key,
         "“Data deleted” reply",
         SettingKind.TEXT,
@@ -2411,7 +1849,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Life Thread keeping",
-        runs_when="After quiet gap, while User Memory works",
+        runs_when="After quiet gap",
         description=(
             "Starts and adds to the User’s Life Threads: the ongoing stories "
             "in their life, open or settled, with the people or things in "
@@ -2424,8 +1862,48 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=LIFE_THREAD_KEEPING_THINKING.key,
     ),
     CoreService(
+        name="Observations",
+        runs_when="After quiet gap",
+        description=(
+            "Picks the meaningful things the User said about themselves in the "
+            "Conversation, each from one message with their exact words. Small "
+            "talk gives none. Code drops any whose quote isn’t word for word in "
+            "its message."
+        ),
+        prompt_key=OBSERVATION_PROMPT.key,
+        model_key=OBSERVATION_MODEL.key,
+        thinking_key=OBSERVATION_THINKING.key,
+    ),
+    CoreService(
+        name="Patterns",
+        runs_when="After quiet gap, when the Conversation gave new Observations",
+        description=(
+            "Links each new Observation to the User’s Patterns (supports, "
+            "contradicts or unclear), and starts a Pattern when at least 2 "
+            "Observations share a similar situation and response. Code sets each "
+            "Pattern’s status: Emerging, Established or Faded."
+        ),
+        prompt_key=PATTERN_PROMPT.key,
+        model_key=PATTERN_MODEL.key,
+        thinking_key=PATTERN_THINKING.key,
+    ),
+    CoreService(
+        name="Formulations",
+        runs_when="After quiet gap, when the Conversation gave new Observations",
+        description=(
+            "Writes or updates a hypothesis on why a Pattern happens, one call per "
+            "Formulation: it weighs competing explanations, assesses each "
+            "Observation and names what is missing and what to ask. Code finds the "
+            "evidence and the knowledge entries, refuses a link to an entry it "
+            "didn’t show, and sets every status and limit."
+        ),
+        prompt_key=FORMULATION_PROMPT.key,
+        model_key=FORMULATION_MODEL.key,
+        thinking_key=FORMULATION_THINKING.key,
+    ),
+    CoreService(
         name="Curiosity keeping",
-        runs_when="After quiet gap, while User Memory and Curiosities work",
+        runs_when="After quiet gap, while Curiosities work",
         description=(
             "Writes the things Zeph wants to ask the User later, each with why, "
             "a “not before” day and how sensitive it is. Records how the User "
@@ -2438,7 +1916,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Move Outcome keeping",
-        runs_when="After quiet gap, while User Memory works",
+        runs_when="After quiet gap",
         description=(
             "Writes what Zeph learned about each Move it made: the situation, "
             "how the User felt, whether it helped, didn’t or was mixed, and "
@@ -2451,7 +1929,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="User Portrait",
-        runs_when="After quiet gap while User Memory works, and after a deletion",
+        runs_when="After quiet gap, and after a deletion",
         description=(
             "Writes a short picture of the User from their Memory Items, Life "
             "Threads, Move Outcomes and newest Day Summaries: who "
@@ -2478,19 +1956,6 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=PERSONAL_STICKER_KEEPING_THINKING.key,
     ),
     CoreService(
-        name="Knowledge “when it helps”",
-        runs_when="When a Knowledge document is made ready without one",
-        description=(
-            "Drafts a Knowledge document’s “when it helps” description from "
-            "its details and text. The Reply Plan reads these to decide "
-            "whether any document fits. Admins can rewrite it on the "
-            "document’s page."
-        ),
-        prompt_key=KNOWLEDGE_WHEN_IT_HELPS_PROMPT.key,
-        model_key=KNOWLEDGE_WHEN_IT_HELPS_MODEL.key,
-        thinking_key=KNOWLEDGE_WHEN_IT_HELPS_THINKING.key,
-    ),
-    CoreService(
         name="Check-ins",
         runs_when=(
             "Scheduler tick, for Users who are due; after a reply offered a "
@@ -2507,61 +1972,6 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=CHECK_IN_PROMPT.key,
         model_key=CHECK_IN_MODEL.key,
         thinking_key=CHECK_IN_THINKING.key,
-    ),
-    CoreService(
-        name="Pattern tagging",
-        runs_when="Conversation end · after Life Threads, while Pattern noticing works",
-        description=(
-            "Reads the Conversation into the Pattern Catalog: each Observation "
-            "with its Pattern Type and sign, for or against, the User’s exact "
-            "quote and its situation tags. Code drops any whose Pattern Type, "
-            "sign, quote or tags don’t check out. Nothing reaches a reply."
-        ),
-        prompt_key=PATTERN_TAGGING_PROMPT.key,
-        model_key=PATTERN_TAGGING_MODEL.key,
-        thinking_key=PATTERN_TAGGING_THINKING.key,
-    ),
-    CoreService(
-        name="Other side",
-        runs_when=(
-            "Conversation end · after scoring, only for a Pattern that passed "
-            "every other ready check"
-        ),
-        description=(
-            "Argues against a Pattern about to become ready: is there a better "
-            "explanation of the same evidence, such as a look-alike or what "
-            "anyone would do? A yes, an unreadable answer or a failed call "
-            "stops it being ready. It can never make a Pattern ready."
-        ),
-        prompt_key=PATTERN_OTHER_SIDE_PROMPT.key,
-        model_key=PATTERN_OTHER_SIDE_MODEL.key,
-        thinking_key=PATTERN_OTHER_SIDE_THINKING.key,
-    ),
-    CoreService(
-        name="Pattern matching",
-        runs_when="Only when an Admin runs the matching command",
-        description=(
-            "Says which Pattern Type, if any, a Pattern with none fits. Code keeps "
-            "the answer only when the Pattern Type is in the Pattern Catalog, then "
-            "tags the Conversations behind the Pattern’s evidence again against it."
-        ),
-        prompt_key=PATTERN_MATCHING_PROMPT.key,
-        model_key=PATTERN_MATCHING_MODEL.key,
-        thinking_key=PATTERN_MATCHING_THINKING.key,
-    ),
-    CoreService(
-        name="Pattern keeping",
-        runs_when="Conversation end · after Life Threads",
-        description=(
-            "Looks across Life Threads for the same way of thinking, feeling or "
-            "acting that fits no Pattern Type, and keeps it as an unmatched "
-            "Pattern. It never starts, confirms or closes a Pattern of a Pattern "
-            "Type."
-        ),
-        prompt_key=PATTERN_KEEPING_PROMPT.key,
-        model_key=PATTERN_KEEPING_MODEL.key,
-        thinking_key=PATTERN_KEEPING_THINKING.key,
-        limit_keys=(PATTERN_KEEPING_THREADS.key, PATTERN_KEEPING_DAYS.key),
     ),
 )
 

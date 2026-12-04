@@ -40,13 +40,9 @@ describe("SidebarNav", () => {
       "Prompts & models",
       "Safety",
       "Safeguard Events",
-      "Knowledge",
       "Memory Categories",
       "Needs",
       "Moves",
-      "Pattern Catalog",
-      "Thought Experiments",
-      "Unmatched Patterns",
       "Check-in Kinds",
       "Check-in log",
       "Check-in Schedule",
@@ -66,13 +62,13 @@ describe("SidebarNav", () => {
 
   it("keeps an admin link marked on the pages under it", async () => {
     apiClient.getMe.mockResolvedValue(userWithRole("admin"));
-    navigation.pathname = "/admin/knowledge/letters";
+    navigation.pathname = "/admin/evals/judge";
 
     renderWithQueries(<SidebarNav copy={seedCopy()} />);
 
     const adminGroup = await screen.findByRole("group", { name: "Admin" });
     expect(
-      within(adminGroup).getByRole("link", { name: "Knowledge" }),
+      within(adminGroup).getByRole("link", { name: "Evals" }),
     ).toHaveAttribute("aria-current", "page");
   });
 

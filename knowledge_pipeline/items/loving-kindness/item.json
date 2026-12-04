@@ -1,0 +1,608 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "loving-kindness",
+    "name": "Loving-kindness",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A meditation in which a person deliberately wishes well-being to themselves and others, usually by silently repeating phrases like \"may you be happy, may you be safe\" towards a widening circle of people, from someone easy to wish well to someone difficult. It aims at goodwill towards people, not at easing one's own pain (self-compassion) or easing others' suffering (compassion meditation).",
+    "explanation": "In practice it is a few quiet minutes of holding someone in mind and wishing them well in simple words, starting with someone it is easy to feel warmly towards and slowly widening out to a stranger, a difficult person and everyone. The words state an intention; warm feelings may come slowly, a little, or not at all, and that is normal. People might be drawn to it when they feel cold or cut off from others, when a grudge keeps eating at them, or when caring for someone has worn their patience thin. Zeph could explore who would be easy for the person to wish well, who would be hard, what wishing someone well (without liking them, excusing them or making up) would mean to them, and how it feels to turn the same wishes towards themselves.",
+    "mechanism": "The Buddhist texts describe it as a way to make ill will die down, and warn that it goes wrong when it turns into clinging or selfish affection. In psychology, one theory (broaden-and-build) suggests it lifts small, everyday positive feelings, which over weeks build things like a sense of purpose and support from others. This rests mostly on one lab's trials. Gains seen in studies are small, take weeks of regular practice, and are mostly compared with people on a waitlist (people who had not started yet); against other helpful activities it has not clearly done better.",
+    "components": [
+      {
+        "name": "Phrases of goodwill",
+        "description": "Silently repeating simple wishes such as \"may you be happy, may you be safe, may you be at ease\". They express an intention; they do not need to produce a feeling."
+      },
+      {
+        "name": "A widening circle",
+        "description": "Moving from people who are easy to wish well (a dear friend, someone respected, oneself) to a neutral person, a difficult person and finally everyone. The order can change."
+      },
+      {
+        "name": "Starting easy and stepping back",
+        "description": "Not beginning with someone hostile; if resentment or distress rises, going back to an easier person until it settles, then returning."
+      },
+      {
+        "name": "Staying with the felt sense",
+        "description": "If repeating the phrases feels forced or too \"in the head\", simply resting in a sense of goodwill instead."
+      }
+    ],
+    "indicators": [
+      "says a grudge against someone who hurt them keeps eating at them, and wants to stop wishing that person ill without having to forgive them or make up",
+      "says they feel cold or cut off from the people around them, like colleagues or strangers on the commute, and wishes they felt warmer towards others",
+      "says they keep snapping at or feeling irritated by people over small things, like a colleague's habits or slow drivers, and wishes they felt more goodwill",
+      "describes looking after a parent, partner or child for a long time and feeling irritation or resentment creep in, and wants to feel kinder towards them again",
+      "asks for a short meditation for being kinder towards other people, rather than one for calming down"
+    ],
+    "applicability": [
+      "When someone fairly steady says they want to feel warmer or less irritable towards other people, including strangers, a difficult colleague or someone they care for.",
+      "When a grudge or ill will towards someone keeps coming back and the person wants to loosen it for their own sake, without excusing what was done.",
+      "When someone asks about Buddhist practices of goodwill or kindness, or wants a short practice that is about other people rather than relaxation.",
+      "Offer it gently and as a choice, never as homework: suggest starting with someone easy, keeping it to a few minutes, and checking afterwards how it felt. If it stirs up grief, shame or old pain, slow down or stop; there is no need to push through."
+    ],
+    "limitations": [
+      "Kindness towards oneself can feel hard. Self-compassion teachers call it \"backdraft\" when turning kindness inward brings up grief, shame, thoughts like \"I'm unlovable\", or pulling away; this is their clinical description, not a measured effect of loving-kindness. In one questionnaire study, people who were very self-critical tended to find kindness towards themselves hard, even frightening. Zeph should go slowly: start with someone easy, go back to an easier person when it gets hard, drop the phrases if they feel forced, and skip the self part if needed. If it brings up overwhelming distress or memories of trauma, Zeph should suggest stopping and talking to someone they trust or a professional (Zeph's own safety default, not a tested rule).",
+      "Not a treatment and not proven to beat other options. Gains in studies are small and short-term: they took weeks to show, bad feelings did not drop, and most trials compared it with a waitlist (people who had not started yet). Against relaxation, light exercise or other meditation it has not clearly done better. Zeph must never offer it as a treatment for depression, trauma or PTSD (lasting distress after a frightening event), or instead of therapy, and must not say it causes lasting change.",
+      "Often confused with look-alikes. Self-compassion is a way of meeting your own pain with kindness, a sense that others suffer too, and balanced awareness; loving-kindness wishes well to yourself and others whether or not anyone is in pain. Compassion meditation wishes people free from suffering; loving-kindness wishes them happiness and welfare. If the person's trouble is that good things do not register or that they cannot enjoy good moments, gratitude practice or savouring may fit better. Goodwill is also not liking someone, clinging to them, being nice to everyone, or excusing harm.",
+      "Common beliefs to correct. \"Meditation is always calming\": in one training study, loving-kindness took more effort and raised heart rate more than breath meditation, though people came to like it more with practice. \"It tones the vagus nerve and builds physical health\": this rests on one trial from one lab; an independent reanalysis found no clear effect, the original authors defend their result, and no one has repeated it, so Zeph never says it improves physical health. \"You must love yourself first\": in the Visuddhimagga (a 5th-century Buddhist manual), starting with oneself is only an example for wishing others well, and the early texts do not single out the self. \"You must force a feeling of love\": mettā is closer to goodwill, and feelings may come slowly or not much at all.",
+      "No study tests loving-kindness suggested by an AI companion in a chat; in the closest, an online video course, 82% of people dropped out. Most studies are of Western adults, and non-religious versions leave out the ethical and religious setting the practice comes from."
+    ],
+    "aliases": [
+      "loving-kindness meditation",
+      "loving kindness",
+      "lovingkindness",
+      "LKM",
+      "metta",
+      "mettā",
+      "metta meditation",
+      "metta bhavana",
+      "goodwill meditation",
+      "benevolence meditation"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "hofmann-2011",
+      "title": "Loving-kindness and compassion meditation: Potential for psychological interventions",
+      "authors": [
+        "Stefan G. Hofmann",
+        "Paul Grossman",
+        "Devon E. Hinton"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2011.07.003",
+      "url": "https://doi.org/10.1016/j.cpr.2011.07.003",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "kearney-2021",
+      "title": "Loving-kindness meditation vs cognitive processing therapy for posttraumatic stress disorder among veterans: A randomized clinical trial",
+      "authors": [
+        "David J. Kearney",
+        "Carol A. Malte",
+        "Meghan Storms",
+        "Tracy L. Simpson"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1001/jamanetworkopen.2021.6604",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2021.6604",
+      "publisher": "American Medical Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JAMA Network Open"
+      }
+    },
+    {
+      "key": "fredrickson-2008",
+      "title": "Open hearts build lives: Positive emotions, induced through loving-kindness meditation, build consequential personal resources",
+      "authors": [
+        "Barbara L. Fredrickson",
+        "Michael A. Cohn",
+        "Kimberly A. Coffey",
+        "Jolynn Pek",
+        "Sandra M. Finkel"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0013262",
+      "url": "https://doi.org/10.1037/a0013262",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "pmc": "PMC3156028"
+      }
+    },
+    {
+      "key": "fredrickson-2017",
+      "title": "Positive emotion correlates of meditation practice: A comparison of mindfulness meditation and loving-kindness meditation",
+      "authors": [
+        "Barbara L. Fredrickson",
+        "Aaron J. Boulton",
+        "Ann M. Firestine",
+        "Patty Van Cappellen",
+        "Sara B. Algoe",
+        "Mary M. Brantley",
+        "Sumi Loundon Kim",
+        "Jeffrey Brantley",
+        "Sharon Salzberg"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-017-0735-9",
+      "url": "https://doi.org/10.1007/s12671-017-0735-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "visuddhimagga-nanamoli-2011",
+      "title": "The Path of Purification (Visuddhimagga), chapter IX: The Divine Abidings",
+      "authors": [
+        "Buddhaghosa",
+        "Bhikkhu Ñāṇamoli (translator)"
+      ],
+      "publication_year": 2011,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Access to Insight (PDF)",
+        "translator": "Bhikkhu Ñāṇamoli",
+        "edition": "Buddhist Publication Society, 2011 edition",
+        "page_note": "Book pages 291–294 (§§1–15) and 311–313 (§§93–98); PDF pages 349–352 and 369–371"
+      }
+    },
+    {
+      "key": "analayo-2019",
+      "title": "Immeasurable meditations and mindfulness",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-019-01237-0",
+      "url": "https://doi.org/10.1007/s12671-019-01237-0",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "accepted_manuscript": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/immeasurablemindfulness.pdf"
+      }
+    },
+    {
+      "key": "zeng-2015",
+      "title": "The effect of loving-kindness meditation on positive emotions: A meta-analytic review",
+      "authors": [
+        "Xianglong Zeng",
+        "Cleo P. K. Chiu",
+        "Rong Wang",
+        "Tian P. S. Oei",
+        "Freedom Y. K. Leung"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.3389/fpsyg.2015.01693",
+      "url": "https://doi.org/10.3389/fpsyg.2015.01693",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "galante-2014",
+      "title": "Effect of kindness-based meditation on health and well-being: A systematic review and meta-analysis",
+      "authors": [
+        "Julieta Galante",
+        "Ignacio Galante",
+        "Marie-Jet Bekkers",
+        "John Gallacher"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0037249",
+      "url": "https://doi.org/10.1037/a0037249",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "gu-2022",
+      "title": "The effects of loving-kindness and compassion meditation on life satisfaction: A systematic review and meta-analysis",
+      "authors": [
+        "X. Gu",
+        "W. Luo",
+        "X. Zhao",
+        "Y. Chen",
+        "Y. Zheng",
+        "J. Zhou"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1111/aphw.12367",
+      "url": "https://doi.org/10.1111/aphw.12367",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being",
+        "authors_note": "First six authors listed; more authors follow (et al.)"
+      }
+    },
+    {
+      "key": "galante-2016",
+      "title": "Loving-kindness meditation effects on well-being and altruism: A mixed-methods online RCT",
+      "authors": [
+        "Julieta Galante",
+        "Marie-Jet Bekkers",
+        "Clive Mitchell",
+        "John Gallacher"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1111/aphw.12074",
+      "url": "https://doi.org/10.1111/aphw.12074",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being"
+      }
+    },
+    {
+      "key": "kirby-2017",
+      "title": "A meta-analysis of compassion-based interventions: Current state of knowledge and future directions",
+      "authors": [
+        "James N. Kirby",
+        "Cassandra L. Tellegen",
+        "Stanley R. Steindl"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.beth.2017.06.003",
+      "url": "https://doi.org/10.1016/j.beth.2017.06.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "neff-germer-2022",
+      "title": "The role of self-compassion in psychotherapy",
+      "authors": [
+        "Kristin Neff",
+        "Christopher Germer"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1002/wps.20925",
+      "url": "https://doi.org/10.1002/wps.20925",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "World Psychiatry",
+        "pmc": "PMC8751548"
+      }
+    },
+    {
+      "key": "germer-neff-2013",
+      "title": "Self-compassion in clinical practice",
+      "authors": [
+        "Christopher K. Germer",
+        "Kristin D. Neff"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.22021",
+      "url": "https://doi.org/10.1002/jclp.22021",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Loving-kindness meditation is deliberately wishing well-being to yourself and others, usually by silently repeating phrases of goodwill such as \"may you be happy\" or \"may you be safe\" towards a widening circle of people, to grow warm, kindly feelings.",
+      "scope": "Modern non-religious versions as described by separate research teams.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Versions differ in the exact phrases and in the order of people; the example phrases are illustrations."
+      ],
+      "evidence": [
+        {
+          "source": "hofmann-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes loving-kindness and compassion meditation as exercises that aim to grow kind and compassionate feelings.",
+          "source_excerpt": "exercises oriented toward enhancing unconditional, positive emotional states of kindness and compassion"
+        },
+        {
+          "source": "kearney-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the practice as silently repeating phrases meant to bring up kindness for oneself and others.",
+          "source_excerpt": "involves silent repetition of phrases intended to elicit feelings of kindness for oneself and others"
+        },
+        {
+          "source": "fredrickson-2008",
+          "stance": "supports",
+          "source_locator": "Method (full text, PMC3156028)",
+          "evidence_summary": "The meditation moved from oneself to loved ones, acquaintances, strangers and all living beings.",
+          "source_excerpt": "built from self, to loved ones, to acquaintances, to strangers, and finally, to all living beings"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The step-by-step order most people learn comes from the Visuddhimagga, a 5th-century Buddhist manual: oneself as an example, then a respected teacher, a dear friend, a neutral person and a hostile person. One scholar argues this order came later and need not be the only way.",
+      "scope": "What one traditional manual teaches, and one scholar's historical reading of it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"later addition\" view is one scholar's argument; he also says the method has real practical value. Modern teachers often use self, friend, neutral person, difficult person."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "Ch. IX, §§8–12 (book pp. 292–293)",
+          "evidence_summary": "Start with oneself as an example, then a teacher or respected person, a dearly loved friend, a neutral person and a hostile person.",
+          "source_excerpt": "Just as I want to be happy and dread pain ... so do other beings, too"
+        },
+        {
+          "source": "analayo-2019",
+          "stance": "supports",
+          "source_locator": "Abstract and main text (author's pre-copyedit copy)",
+          "evidence_summary": "The person-by-person method is not found in the early texts and is a later element, though it has practical value and need not be the only way.",
+          "source_excerpt": "is a later element. This does not mean that there is anything wrong with it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "A 5th-century Buddhist manual, the Visuddhimagga, says loving-kindness is meant to make ill will die down, and that it fails when it turns into selfish affection. It calls greed its \"near enemy\", a look-alike that can pass for kindness.",
+      "scope": "What one traditional Buddhist manual teaches about the practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A teaching, not a tested psychological mechanism. Zeph says \"the Buddhist texts describe\", never states it as a fact about the mind."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "Ch. IX, §§93, 97–98 and note 14 (book pp. 311–313)",
+          "evidence_summary": "Loving-kindness wards off ill will; it succeeds when ill will subsides and fails when it produces selfish affection; greed is its near enemy and ill will its far enemy.",
+          "source_excerpt": "It succeeds when it makes ill will subside, and it fails when it produces (selfish) affection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "One theory, broaden-and-build, suggests loving-kindness lifts everyday positive feelings, which over weeks build things like purpose and support from others. In a trial of 139 working adults against a waitlist (people yet to start), these gains predicted more life satisfaction and less depression.",
+      "scope": "One trial of 139 adults, mostly White and educated, against a waitlist (people who had not started yet), with self-reported measures; a later study of midlife adults compared it only with mindfulness.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Both studies come from the theory's own lab, and nobody else has tested this chain. Zeph says \"one theory suggests\" and \"in one study\".",
+        "The gains in positive feelings took weeks to show and were not large."
+      ],
+      "evidence": [
+        {
+          "source": "fredrickson-2008",
+          "stance": "supports",
+          "source_locator": "Results and Discussion (full text, PMC3156028)",
+          "evidence_summary": "Loving-kindness raised daily positive emotions, which increased personal resources, which in turn predicted more life satisfaction and fewer depressive symptoms.",
+          "source_excerpt": "produced increases in a wide range of personal resources"
+        },
+        {
+          "source": "fredrickson-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Midlife adults randomly assigned to mindfulness or loving-kindness both gained in daily positive emotions, more so with more practice time.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "A meta-analysis (a study that pools the results of many studies) of 24 studies found loving-kindness raised daily positive feelings by a medium amount in the short term, mostly compared with people on a waitlist who had not started yet.",
+      "scope": "Short-term trials, most compared with a waitlist (people who had not started yet) rather than another activity.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About two in five studies had a high risk of bias, and the authors call their conclusions exploratory.",
+        "Against other helpful activities, like relaxation or light exercise, most comparisons found no clear difference (see FC-008)."
+      ],
+      "evidence": [
+        {
+          "source": "zeng-2015",
+          "stance": "supports",
+          "source_locator": "Results (full text)",
+          "evidence_summary": "24 studies (N = 1,759); medium effects on daily positive emotions; loving-kindness-focused practice g = 0.42.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Compared with other helpful activities, like relaxation, light exercise or other meditation, loving-kindness has not clearly done better: results are mixed or show no difference, and for life satisfaction it did worse than such activities in one review that pooled many studies.",
+      "scope": "The few trials that compared it with another helpful activity; studies are small and of low to moderate quality.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A broader review pooling trials of compassion-based programmes found gains held against other helpful activities, so Zeph should say \"not clearly better\", not \"no better\"."
+      ],
+      "evidence": [
+        {
+          "source": "galante-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Results were inconclusive for some outcomes, especially against other helpful activities (active controls).",
+          "source_excerpt": "Results were inconclusive for some outcomes, in particular against active controls"
+        },
+        {
+          "source": "zeng-2015",
+          "stance": "supports",
+          "source_locator": "Results (full text)",
+          "evidence_summary": "Three of four comparisons with another helpful activity (an active control) found no significant difference.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gu-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For life satisfaction, loving-kindness and compassion meditation did worse than other helpful activities but better than waitlists (people who had not started yet).",
+          "source_excerpt": "inferior to active control group, but superior to waitlist condition"
+        },
+        {
+          "source": "galante-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In an online trial of 809 adults, loving-kindness and a light-exercise course both raised well-being, with no significant difference.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kirby-2017",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 21 trials of compassion-based programmes (not only loving-kindness), self-reported gains held when comparisons with other helpful activities were included.",
+          "source_excerpt": "results remained when including active control comparisons"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Loving-kindness can be emotionally intense and hard for some people. A review says it may at first be challenging; in an online trial people found it intense and, for some, hard to process; one person said the phrases felt too \"brainy\" to connect with.",
+      "scope": "One review, one online trial and participant quotes; no rates are known.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The online trial lost 82% of its participants, so how common these difficulties are is unknown."
+      ],
+      "evidence": [
+        {
+          "source": "galante-2014",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes that kindness-based meditation may be challenging at first for some people.",
+          "source_excerpt": "Exposure to KBM may initially be challenging for some people"
+        },
+        {
+          "source": "galante-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Participants found loving-kindness emotionally intense, bringing deep reflection and connectedness, but hard for some to process; attrition was 82%.",
+          "source_excerpt": "difficult for some to process"
+        },
+        {
+          "source": "analayo-2019",
+          "stance": "supports",
+          "source_locator": "Section on difficulties (author's pre-copyedit copy)",
+          "evidence_summary": "Reviews reported difficulties with the practice, quoting a participant from another study who could not connect with the phrases.",
+          "source_excerpt": "really cognitive, really brainy, and I couldn't connect with it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Self-compassion teachers Neff and Germer describe \"backdraft\": when people turn kindness towards themselves, old pain can surface as grief, shame, thoughts like \"I'm unlovable\", body aches or pulling away. They see it as part of the process and say to go slowly.",
+      "scope": "Clinical writing about self-compassion in therapy; their training programme includes loving-kindness meditations.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Written by the founders of a self-compassion programme, about self-compassion rather than loving-kindness, with no data or rates. Zeph says \"self-compassion teachers call this backdraft\", never that it is a measured effect of loving-kindness."
+      ],
+      "evidence": [
+        {
+          "source": "neff-germer-2022",
+          "stance": "supports",
+          "source_locator": "Main text (full text, PMC8751548)",
+          "evidence_summary": "Backdraft is the distress that arises when people give compassion to themselves; it can show as thoughts, emotions, body aches or behaviours, and therapists need to go slowly.",
+          "source_excerpt": "the distress that arises when people give compassion to themselves"
+        },
+        {
+          "source": "germer-neff-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Their Mindful Self-Compassion programme includes loving-kindness meditations, linking the idea to this practice.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "When the practice stirs up distress, the sources point to slowing down: self-compassion therapists say go slowly; a 5th-century Buddhist manual, the Visuddhimagga, says not to start with a hostile person, and to go back to an easier one if resentment rises; a scholar says drop forced phrases.",
+      "scope": "Guidance from clinicians and the tradition, not tested in trials.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source gives a rule for when to stop entirely. Suggesting a pause and support when distress is overwhelming is Zeph's own safety default, not a study finding."
+      ],
+      "evidence": [
+        {
+          "source": "neff-germer-2022",
+          "stance": "supports",
+          "source_locator": "Main text (full text, PMC8751548)",
+          "evidence_summary": "Therapists should go slowly and make sure people are not overwhelmed, especially when traumatic memories come up.",
+          "source_excerpt": "This is a delicate process, and therapists need to go slowly"
+        },
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "Ch. IX, §§4–5 and 14 (book pp. 291–293)",
+          "evidence_summary": "Do not begin with a hostile person, as anger springs up; if resentment arises, return to one of the earlier, easier persons, then come back.",
+          "source_excerpt": "Anger springs up in him"
+        },
+        {
+          "source": "analayo-2019",
+          "stance": "supports",
+          "source_locator": "Section on difficulties (author's pre-copyedit copy)",
+          "evidence_summary": "For some, too much thinking is counterproductive; they can rest in the felt sense of goodwill instead of repeating phrases.",
+          "source_excerpt": "For some practitioners too much cognitive effort and thinking activity can be counterproductive"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+  }
+}

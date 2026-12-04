@@ -1,15 +1,9 @@
 import sys
 from collections.abc import Callable
-from functools import partial
-from pathlib import Path
-
-import yaml
-from sqlalchemy import Engine
 
 from companion.adapters.eval_case_seed import read_eval_case_seed, read_eval_image_seed
-from companion.adapters.knowledge_seed import read_knowledge_seed
+from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.database import (
-    load_pattern_catalog,
     migrate,
     seed_check_in_kinds,
     seed_copy,
@@ -18,39 +12,33 @@ from companion.adapters.postgres.database import (
     seed_moves,
     seed_needs,
     seed_platform_settings,
-    seed_thought_experiments,
 )
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
     PostgresEvalImageRepository,
     PostgresJudgeSettingsRepository,
 )
+from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
+from companion.adapters.seed_yaml import read_seed_yaml
 from companion.adapters.telegram.chat_channel import TelegramChatChannel
 from companion.config import MissingSettingsError, Settings, load_settings
 from companion.core.evals.case_seed import add_seed_cases, add_seed_judge_settings
-from companion.core.knowledge import KnowledgeService
-from companion.core.pattern_catalog import InvalidPatternCatalogError
 from companion.main import (
+    APPROVED_KNOWLEDGE_DIR,
     CHECK_IN_KINDS_SEED_FILE,
     COPY_SEED_FILE,
     EVAL_CASES_DIR,
     EVAL_IMAGES_DIR,
     HELPLINES_SEED_FILE,
     JUDGE_SEED_FILE,
-    KNOWLEDGE_SEED_FILE,
+    KNOWLEDGE_BASE_SEED_FILE,
     MEMORY_CATEGORIES_SEED_FILE,
     MOVES_SEED_FILE,
     NEEDS_SEED_FILE,
-    PATTERN_CATALOG_DIR,
     SEED_FILE,
-    THOUGHT_EXPERIMENTS_SEED_FILE,
-    build_chat_model,
     build_clock,
     build_database_engine,
     build_embedder,
-    build_repositories,
-    build_text_extractor,
-    build_vector_store,
 )
 
 
@@ -74,50 +62,44 @@ def register_telegram_webhook(
     print(f"Telegram webhook registered at {webhook_url}")
 
 
-def load_pattern_catalog_or_keep_last(engine: Engine, seed_dir: Path) -> None:
-    """Load the Pattern Catalog, or say why not and keep the last one loaded.
+def load_dev_knowledge_seed(settings: Settings, load_seed: Callable[[], None]) -> None:
+    """Load the dev knowledge seed, unless turned off as in production.
 
-    A catalog that can't be loaded must not stop Zeph from replying, so the
-    problems are printed and the start goes on with the stored catalog.
+    It is off unless `LOAD_KNOWLEDGE_SEED=true`, so production never gets the
+    hand-written dev entries; the owner's pipeline fills the knowledge base
+    there.
 
     Args:
-        engine: The database engine.
-        seed_dir: The folder holding one YAML file per Pattern Type.
+        settings: The settings holding the switch.
+        load_seed: Loads the dev knowledge seed into the database.
     """
-    try:
-        load_pattern_catalog(engine, seed_dir)
-    except InvalidPatternCatalogError as error:
-        print(
-            f"{error}\nThe backend starts with the catalog as it was last loaded.",
-            file=sys.stderr,
-        )
+    if not settings.load_knowledge_seed:
+        print("The dev knowledge seed is turned off; skipping it")
+        return
+    load_seed()
+    print("Dev knowledge seed loaded")
 
 
 def prepare() -> None:
     """Get everything ready before the backend starts serving.
 
     Checks settings, migrates the database, loads seed data (making Copy
-    follow its seed file while keeping Admin-edited text, making the Pattern
-    Catalog follow its files while keeping past versions, or keeping the last
-    catalog loaded when the files can't be loaded, adding new Eval
+    follow its seed file while keeping Admin-edited text, adding new Eval
     Cases by key with their images, and Judge settings not stored yet,
-    embedding the starter Knowledge and drafting when each document helps on first run,
-    finishing any upload a restart interrupted and saving the text of
-    documents uploaded before text was saved) and registers the Telegram
-    webhook unless turned off.
+    and, outside production where `LOAD_KNOWLEDGE_SEED` is on, the dev
+    knowledge seed), loads the owner's approved knowledge in every
+    environment, and registers the Telegram webhook unless turned off.
     """
     settings = load_settings()
     migrate(settings.database_url)
     engine = build_database_engine(settings)
     seed_platform_settings(engine, SEED_FILE)
     seed_copy(engine, COPY_SEED_FILE)
-    load_pattern_catalog_or_keep_last(engine, PATTERN_CATALOG_DIR)
     seed_helplines(engine, HELPLINES_SEED_FILE)
     seed_memory_categories(engine, MEMORY_CATEGORIES_SEED_FILE)
     seed_check_in_kinds(engine, CHECK_IN_KINDS_SEED_FILE)
     seed_needs(engine, NEEDS_SEED_FILE)
     seed_moves(engine, MOVES_SEED_FILE, NEEDS_SEED_FILE)
-    seed_thought_experiments(engine, THOUGHT_EXPERIMENTS_SEED_FILE)
     seed_cases = read_eval_case_seed(EVAL_CASES_DIR, EVAL_IMAGES_DIR)
     add_seed_cases(
         PostgresEvalCaseRepository(engine),
@@ -128,22 +110,22 @@ def prepare() -> None:
     )
     add_seed_judge_settings(
         PostgresJudgeSettingsRepository(engine),
-        yaml.safe_load(JUDGE_SEED_FILE.read_text()),
+        read_seed_yaml(JUDGE_SEED_FILE),
         build_clock(settings),
     )
-    knowledge_service = KnowledgeService(
-        repositories=build_repositories(settings, engine),
-        text_extractor=build_text_extractor(settings),
-        embedder=build_embedder(settings),
-        vector_store=build_vector_store(settings, engine),
-        chat_model=build_chat_model(settings),
-        clock=build_clock(settings),
+    load_dev_knowledge_seed(
+        settings,
+        lambda: seed_knowledge_base(
+            engine,
+            KNOWLEDGE_BASE_SEED_FILE,
+            build_embedder(settings),
+            build_clock(settings),
+        ),
     )
-    knowledge_service.ingest_pending()
-    knowledge_service.read_missing_texts()
-    knowledge_service.seed_starter_set(
-        partial(read_knowledge_seed, KNOWLEDGE_SEED_FILE)
-    )
+    for outcome in load_approved_knowledge(
+        engine, APPROVED_KNOWLEDGE_DIR, build_embedder(settings)
+    ):
+        print(f"Approved knowledge {outcome.slug}: {outcome.action} v{outcome.version}")
     engine.dispose()
     register_telegram_webhook(
         settings, TelegramChatChannel(settings.telegram_bot_token).register_webhook
