@@ -389,6 +389,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Life Thread keeping",
         "Observations",
         "Patterns",
+        "Formulations",
         "Curiosity keeping",
         "Move Outcome keeping",
         "User Portrait",

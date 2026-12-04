@@ -8,7 +8,12 @@ import { secondaryButton } from "@/components/button-styles";
 import { SavedNote } from "@/components/SavedNote";
 import { SaveFailedNote } from "@/components/SaveFailedNote";
 import { UserFeatureSwitches } from "@/components/UserFeatureSwitches";
-import { ApiError, type AdminUser, type UserRole } from "@/lib/api-client";
+import {
+  ApiError,
+  type AdminUser,
+  type FormulationStatus,
+  type UserRole,
+} from "@/lib/api-client";
 import { formatDay } from "@/lib/dates";
 import { queryKeys, reloadUserPages } from "@/lib/queries";
 import { useApiClient } from "@/lib/use-api-client";
@@ -16,13 +21,21 @@ import { displayNameOf, roleLabel } from "@/lib/users";
 
 type RoleNote = { text: string; isError: boolean };
 
+const formulationStatuses: { id: FormulationStatus; label: string }[] = [
+  { id: "hypothesised", label: "hypothesised" },
+  { id: "exploring", label: "exploring" },
+  { id: "supported_and_relevant", label: "supported" },
+  { id: "set_aside", label: "set aside" },
+];
+
 const sectionHeading =
   "mt-[18px] mb-1 text-[13px] font-medium tracking-[1.5px] text-soft uppercase";
 
 /**
  * The Users page's side panel for one User: their role and a button to
  * make or remove an Admin, their Features switches, what Zeph holds about
- * them (counts only, and whether their Portrait is written) and a link to
+ * them (counts only, with Formulations counted per status, and whether
+ * their Portrait is written) and a link to
  * their Check-ins. Its heading takes focus when it opens.
  *
  * @param props - `user` is the User being managed.
@@ -70,6 +83,12 @@ export function UserManagePanel({ user }: { user: AdminUser }) {
 
   const holds = [
     { label: "Life threads", value: String(user.life_thread_count) },
+    { label: "Observations", value: String(user.observation_count) },
+    { label: "Patterns", value: String(user.pattern_count) },
+    ...formulationStatuses.map((status) => ({
+      label: `Formulations, ${status.label}`,
+      value: String(user.formulation_counts[status.id]),
+    })),
     { label: "Move outcomes", value: String(user.move_outcome_count) },
     { label: "Portrait", value: user.has_portrait ? "Written" : "Not written" },
   ];

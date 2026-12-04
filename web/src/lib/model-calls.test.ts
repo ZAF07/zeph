@@ -18,6 +18,7 @@ describe("model call labels", () => {
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
     expect(modelStepLabel("observations")).toBe("Observations");
     expect(modelStepLabel("patterns")).toBe("Patterns");
+    expect(modelStepLabel("formulations")).toBe("Formulations");
     expect(modelStepLabel("move_outcomes")).toBe("Move Outcomes");
     expect(modelStepLabel("curiosity_asked_check")).toBe(
       "Curiosity asked check",

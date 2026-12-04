@@ -24,6 +24,14 @@ function listedUser(
     life_thread_count: 0,
     move_outcome_count: 0,
     has_portrait: false,
+    observation_count: 0,
+    pattern_count: 0,
+    formulation_counts: {
+      hypothesised: 0,
+      exploring: 0,
+      supported_and_relevant: 0,
+      set_aside: 0,
+    },
     ...user,
   };
 }

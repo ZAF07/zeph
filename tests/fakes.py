@@ -706,6 +706,7 @@ class ScriptedChatModel:
         move_outcome_keeping_prompt: str = "",
         observation_prompt: str = "",
         pattern_prompt: str = "",
+        formulation_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -730,6 +731,8 @@ class ScriptedChatModel:
             observation_prompt: The instructions that mark an Observation
                 call.
             pattern_prompt: The instructions that mark a Pattern call.
+            formulation_prompt: The instructions that mark a Formulation
+                call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -744,6 +747,7 @@ class ScriptedChatModel:
         self._move_outcome_keeping_answers: list[str | Exception] = []
         self._observation_answers: list[str | Exception] = []
         self._pattern_answers: list[str | Exception] = []
+        self._formulation_answers: list[str | Exception | ToolCall] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
         self.safeguard_prompt = safeguard_prompt
@@ -757,6 +761,7 @@ class ScriptedChatModel:
         self.move_outcome_keeping_prompt = move_outcome_keeping_prompt
         self.observation_prompt = observation_prompt
         self.pattern_prompt = pattern_prompt
+        self.formulation_prompt = formulation_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
@@ -770,6 +775,7 @@ class ScriptedChatModel:
         self.move_outcome_keeping_calls: list[ChatModelCall] = []
         self.observation_calls: list[ChatModelCall] = []
         self.pattern_calls: list[ChatModelCall] = []
+        self.formulation_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
         self.call_order: list[str] = []
@@ -872,6 +878,16 @@ class ScriptedChatModel:
                 Pattern calls should get them.
         """
         self._pattern_answers.extend(answers)
+
+    def script_formulations(self, *answers: str | Exception | ToolCall) -> None:
+        """Queue answers for the next Formulation calls.
+
+        Args:
+            answers: The answers, failures to raise, or tool calls to make
+                before the next answer, in the order the Formulation calls
+                should get them.
+        """
+        self._formulation_answers.extend(answers)
 
     def script_move_outcome_keeping(self, *answers: str | Exception) -> None:
         """Queue Move Outcome keeping answers, one per call.
@@ -1006,6 +1022,27 @@ class ScriptedChatModel:
                 if self._pattern_answers
                 else json.dumps({"links": [], "new_patterns": []})
             )
+        elif self.formulation_prompt and instructions == self.formulation_prompt:
+            self.formulation_calls.append(call)
+            self.call_order.append("formulations")
+            formulation_answer = (
+                self._formulation_answers.pop(0)
+                if self._formulation_answers
+                else json.dumps({"formulation": None, "competing": []})
+            )
+            while isinstance(formulation_answer, ToolCall):
+                [tool] = [
+                    tool for tool in tools if tool.name == formulation_answer.name
+                ]
+                result = tool.run(formulation_answer.arguments)
+                call.tool_results.append(result)
+                tool_calls.append(
+                    ToolCallRecord(
+                        formulation_answer.name, formulation_answer.arguments, result
+                    )
+                )
+                formulation_answer = self._formulation_answers.pop(0)
+            answer = formulation_answer
         elif (
             self.memory_processing_prompt
             and instructions == self.memory_processing_prompt

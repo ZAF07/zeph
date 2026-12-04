@@ -1,6 +1,7 @@
 import re
 from collections import defaultdict
 from collections.abc import Sequence
+from datetime import datetime
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
@@ -29,7 +30,8 @@ def published_versions() -> Select[Any]:
     """Select the published versions of active knowledge items.
 
     Returns:
-        The query, with each version's item and framework names.
+        The query, with each version's item name and its framework's name,
+        description, purpose and limitations.
     """
     return (
         select(
@@ -42,6 +44,9 @@ def published_versions() -> Select[Any]:
             knowledge_items.c.slug,
             knowledge_items.c.name,
             frameworks.c.name.label("framework"),
+            frameworks.c.description.label("framework_description"),
+            frameworks.c.purpose.label("framework_purpose"),
+            frameworks.c.limitations.label("framework_limitations"),
         )
         .select_from(
             knowledge_versions.join(
@@ -158,6 +163,9 @@ def with_claims_and_sources(
             limitations=tuple(row.limitations),
             claims=tuple(claims[row.id]),
             sources=tuple(cited[row.id]),
+            framework_description=row.framework_description or "",
+            framework_purpose=row.framework_purpose or "",
+            framework_limitations=row.framework_limitations or "",
         )
         for row in rows
     ]
@@ -279,3 +287,21 @@ class PostgresKnowledgeBaseRepository:
                 by_id[version_id] for version_id in version_ids if version_id in by_id
             ]
             return with_claims_and_sources(connection, ordered)
+
+    def last_published_at(self) -> datetime | None:
+        """Tell when a knowledge version was last published.
+
+        Returns:
+            When the newest published version was reviewed, or written if
+            it has no review time; None if nothing is published.
+        """
+        published_at = func.coalesce(
+            knowledge_versions.c.reviewed_at, knowledge_versions.c.created_at
+        )
+        with self._database.connect() as connection:
+            newest: datetime | None = connection.execute(
+                select(func.max(published_at)).where(
+                    knowledge_versions.c.status == VersionStatus.PUBLISHED
+                )
+            ).scalar_one()
+        return newest

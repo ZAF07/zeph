@@ -487,8 +487,18 @@ curiosities = Table(
     Column("outcome", Text),
     Column("guess_result", Text),
     Column("times_raised", Integer, nullable=False, server_default="0"),
-    Column("formulation_id", Uuid),
-    Column("knowledge_version_id", Uuid),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    Column(
+        "knowledge_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="SET NULL"),
+        index=True,
+    ),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -549,6 +559,7 @@ patterns = Table(
     Column("last_observed_at", DateTime(timezone=True), nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("formulation_checked_at", DateTime(timezone=True)),
     CheckConstraint(
         "status IN ('emerging', 'established', 'faded')",
         name="ck_patterns_status",
@@ -581,6 +592,88 @@ pattern_evidence = Table(
     CheckConstraint(
         "stance IN ('supports', 'contradicts', 'unclear')",
         name="ck_pattern_evidence_stance",
+    ),
+)
+
+formulations = Table(
+    "formulations",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "pattern_id",
+        Uuid,
+        ForeignKey("patterns.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    Column(
+        "observation_id",
+        Uuid,
+        ForeignKey("observations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    Column(
+        "knowledge_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    ),
+    Column("hypothesis", Text, nullable=False),
+    Column("reasoning", Text, nullable=False),
+    Column("missing_evidence", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("exploration_questions", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("status", Text, nullable=False),
+    Column("shared_at", DateTime(timezone=True)),
+    Column("recognised_at", DateTime(timezone=True)),
+    Column("rejected_at", DateTime(timezone=True)),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "status IN ('hypothesised', 'exploring', 'supported_and_relevant', "
+        "'set_aside')",
+        name="ck_formulations_status",
+    ),
+    CheckConstraint(
+        "pattern_id IS NOT NULL OR observation_id IS NOT NULL",
+        name="ck_formulations_pattern_or_observation",
+    ),
+)
+
+formulation_evidence = Table(
+    "formulation_evidence",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "observation_id",
+        Uuid,
+        ForeignKey("observations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("stance", Text, nullable=False),
+    Column("reasoning", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint(
+        "formulation_id",
+        "observation_id",
+        name="uq_formulation_evidence_formulation_observation",
+    ),
+    CheckConstraint(
+        "stance IN ('supports', 'contradicts', 'unclear')",
+        name="ck_formulation_evidence_stance",
     ),
 )
 

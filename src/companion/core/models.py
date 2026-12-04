@@ -349,6 +349,11 @@ class UserOverview:
         has_portrait: Whether they have a User Portrait.
         move_outcome_count: How many Move Outcomes the Companion keeps for
             them.
+        observation_count: How many Observations the Companion keeps for
+            them.
+        pattern_count: How many Patterns the Companion keeps for them.
+        formulation_counts: How many Formulations they have in each status;
+            a status with none is left out.
     """
 
     user: User
@@ -358,6 +363,9 @@ class UserOverview:
     life_thread_count: int
     has_portrait: bool
     move_outcome_count: int
+    observation_count: int = 0
+    pattern_count: int = 0
+    formulation_counts: Mapping["FormulationStatus", int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -1255,6 +1263,8 @@ class Pattern:
         created_at: When the Pattern was first written.
         updated_at: When it last changed.
         reported_outcome: What the User says comes of it; None if not said.
+        formulation_checked_at: When the Formulation step last looked for
+            knowledge that fits it; None if it never has.
     """
 
     id: UUID
@@ -1269,6 +1279,7 @@ class Pattern:
     created_at: datetime
     updated_at: datetime
     reported_outcome: str | None = None
+    formulation_checked_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -1319,6 +1330,131 @@ class SupportingObservation:
     pattern_id: UUID
     situation: str | None
     occurred_at: datetime
+
+
+@dataclass(frozen=True)
+class PatternObservation:
+    """One Observation linked to a Pattern, as the Formulation step reads it.
+
+    Attributes:
+        pattern_id: The Pattern it is linked to.
+        stance: What the Observation says about the Pattern.
+        linked_at: When the link was made.
+        observation: The Observation.
+    """
+
+    pattern_id: UUID
+    stance: EvidenceStance
+    linked_at: datetime
+    observation: Observation
+
+
+class FormulationStatus(StrEnum):
+    """Where a Formulation is; always set by code."""
+
+    HYPOTHESISED = "hypothesised"
+    EXPLORING = "exploring"
+    SUPPORTED_AND_RELEVANT = "supported_and_relevant"
+    SET_ASIDE = "set_aside"
+
+
+@dataclass(frozen=True)
+class Formulation:
+    """A hypothesis on why a User's Pattern happens, grounded in knowledge.
+
+    Attributes:
+        id: Our ID for the Formulation.
+        user_id: The User it is about.
+        pattern_id: The Pattern it explains; None if it explains one
+            Observation.
+        observation_id: The Observation it explains; None if it explains a
+            Pattern.
+        knowledge_version_id: The knowledge version it is grounded in.
+        hypothesis: Why it might happen, as a possibility, never a
+            diagnosis.
+        reasoning: How the evidence and the knowledge lead to it.
+        missing_evidence: What isn't known yet that would test it.
+        exploration_questions: What Zeph could ask to learn it.
+        status: Where it is.
+        created_at: When it was first written.
+        updated_at: When it last changed.
+        shared_at: When it was shared with the User; None if not yet.
+        recognised_at: When the User said it fits; None if they haven't.
+        rejected_at: When the User said it doesn't fit; None if they
+            haven't. A rejected Formulation is never reopened.
+    """
+
+    id: UUID
+    user_id: UUID
+    pattern_id: UUID | None
+    observation_id: UUID | None
+    knowledge_version_id: UUID
+    hypothesis: str
+    reasoning: str
+    missing_evidence: tuple[str, ...]
+    exploration_questions: tuple[str, ...]
+    status: FormulationStatus
+    created_at: datetime
+    updated_at: datetime
+    shared_at: datetime | None = None
+    recognised_at: datetime | None = None
+    rejected_at: datetime | None = None
+
+
+@dataclass(frozen=True)
+class FormulationEvidence:
+    """A link from one Observation to one Formulation, with why.
+
+    Attributes:
+        id: Our ID for the link.
+        formulation_id: The Formulation.
+        observation_id: The Observation.
+        stance: Whether the Observation supports the Formulation, goes
+            against it, or is unclear.
+        reasoning: Why, in the model's words.
+        created_at: When the link was made.
+    """
+
+    id: UUID
+    formulation_id: UUID
+    observation_id: UUID
+    stance: EvidenceStance
+    reasoning: str
+    created_at: datetime
+
+
+@dataclass(frozen=True)
+class AssessedObservation:
+    """What a Formulation's status needs to know about one of its Observations.
+
+    Attributes:
+        formulation_id: The Formulation it was assessed for.
+        observation_id: The Observation.
+        stance: What the Observation says about the Formulation.
+        occurred_at: When the User said it.
+    """
+
+    formulation_id: UUID
+    observation_id: UUID
+    stance: EvidenceStance
+    occurred_at: datetime
+
+
+@dataclass(frozen=True)
+class FormulationChanges:
+    """What one Formulation call changes, saved together or not at all.
+
+    Attributes:
+        added: The Formulations to start.
+        updated: The stored Formulations to write again.
+        evidence: The evidence links to add, to new or stored Formulations.
+        removed_ids: The Formulations a stronger one replaces.
+    """
+
+    added: tuple[Formulation, ...] = ()
+    updated: tuple[Formulation, ...] = ()
+    evidence: tuple[FormulationEvidence, ...] = ()
+    removed_ids: tuple[UUID, ...] = ()
 
 
 class BringUpWay(StrEnum):
@@ -2078,6 +2214,12 @@ class KnowledgeEntry:
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
             (Neff, 2003)".
+        framework_description: What its framework proposes about behaviour
+            and its mechanisms; "" if not written or it has no framework.
+        framework_purpose: What Zeph can understand or investigate through
+            its framework; "" if not written.
+        framework_limitations: What its framework can't explain, and what
+            Zeph should avoid assuming; "" if not written.
     """
 
     version_id: UUID
@@ -2091,6 +2233,9 @@ class KnowledgeEntry:
     limitations: tuple[str, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
+    framework_description: str = ""
+    framework_purpose: str = ""
+    framework_limitations: str = ""
 
 
 @dataclass(frozen=True)
@@ -2487,6 +2632,7 @@ class ModelStep(StrEnum):
     LIFE_THREADS = "life_threads"
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
+    FORMULATIONS = "formulations"
     CURIOSITIES = "curiosities"
     MOVE_OUTCOMES = "move_outcomes"
     CURIOSITY_ASKED_CHECK = "curiosity_asked_check"

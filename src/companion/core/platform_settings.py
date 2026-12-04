@@ -291,6 +291,23 @@ PATTERN_MODEL = Setting("pattern_model", read_text)
 PATTERN_THINKING = Setting("pattern_thinking", read_on_off)
 PATTERN_PROMPT = Setting("pattern_prompt", read_text)
 PATTERN_FADE = Setting("pattern_fade_days", read_days)
+FORMULATION_MODEL = Setting("formulation_model", read_text)
+FORMULATION_THINKING = Setting("formulation_thinking", read_on_off)
+FORMULATION_PROMPT = Setting("formulation_prompt", read_text)
+FORMULATION_CALLS_PER_CONVERSATION_END = Setting(
+    "formulation_calls_per_conversation_end", read_whole_number
+)
+FORMULATION_KNOWLEDGE_ENTRIES = Setting(
+    "formulation_knowledge_entries", read_whole_number
+)
+FORMULATIONS_OPEN_PER_PATTERN = Setting(
+    "formulations_open_per_pattern", read_whole_number
+)
+FORMULATIONS_OPEN_PER_USER = Setting("formulations_open_per_user", read_whole_number)
+FORMULATIONS_EXPLORING_AT_ONCE = Setting(
+    "formulations_exploring_at_once", read_whole_number
+)
+FORMULATION_SHARE_GAP = Setting("formulation_share_gap_days", read_days)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -983,6 +1000,29 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        FORMULATION_PROMPT.key,
+        "Formulation prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Formulation step how to weigh competing explanations, assess "
+            "each Observation and write or update a hypothesis on why a Pattern "
+            "happens, grounded in one of the knowledge entries it is shown. Runs "
+            "when a Conversation ends, after the Pattern step, once per Formulation."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_MODEL.key,
+        "Formulation model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_THINKING.key,
+        "Formulation thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         PORTRAIT_PROMPT.key,
         "User Portrait prompt",
         SettingKind.TEXT,
@@ -1246,6 +1286,70 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "A Pattern with no new supporting Observation in this many days becomes "
             "Faded. A new supporting Observation brings it back."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_CALLS_PER_CONVERSATION_END.key,
+        "Most Formulation calls per Conversation end",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=20,
+        hint=(
+            "How many Formulations are written or updated when a Conversation ends, "
+            "one model call each; 0 means none. The ones with the most new evidence "
+            "go first and the rest wait for the next Conversation end."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_KNOWLEDGE_ENTRIES.key,
+        "Knowledge entries shown per Formulation",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=20,
+        hint=(
+            "How many published knowledge entries, found by meaning and by keyword, "
+            "the Formulation step is shown. It may link only one of them."
+        ),
+    ),
+    EditableSetting(
+        FORMULATIONS_OPEN_PER_PATTERN.key,
+        "Most open Formulations per Pattern",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "Open means not Set aside. When a Pattern is full, a stronger new "
+            "Formulation replaces its weakest Hypothesised one."
+        ),
+    ),
+    EditableSetting(
+        FORMULATIONS_OPEN_PER_USER.key,
+        "Most open Formulations per User",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=50,
+        hint="Open means not Set aside. No new one is written while a User is full.",
+    ),
+    EditableSetting(
+        FORMULATIONS_EXPLORING_AT_ONCE.key,
+        "Most Formulations being explored at once",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "How many shared Formulations a User can have open to reflect on at one "
+            "time. No other one is ready to share until then."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_SHARE_GAP.key,
+        "Days between shared Formulations",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "A Formulation is only ready to share when no other one was shared with "
+            "the User in this many days."
         ),
     ),
     EditableSetting(
@@ -1770,6 +1874,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=PATTERN_PROMPT.key,
         model_key=PATTERN_MODEL.key,
         thinking_key=PATTERN_THINKING.key,
+    ),
+    CoreService(
+        name="Formulations",
+        runs_when="After quiet gap, when the Conversation gave new Observations",
+        description=(
+            "Writes or updates a hypothesis on why a Pattern happens, one call per "
+            "Formulation: it weighs competing explanations, assesses each "
+            "Observation and names what is missing and what to ask. Code finds the "
+            "evidence and the knowledge entries, refuses a link to an entry it "
+            "didn’t show, and sets every status and limit."
+        ),
+        prompt_key=FORMULATION_PROMPT.key,
+        model_key=FORMULATION_MODEL.key,
+        thinking_key=FORMULATION_THINKING.key,
     ),
     CoreService(
         name="Curiosity keeping",

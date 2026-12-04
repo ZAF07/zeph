@@ -11,6 +11,7 @@ from companion.core.models import ChatLine, ModelAnswer, PhotoImage, PlatformSet
 from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
+    FORMULATION_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -53,6 +54,7 @@ class CallShape(StrEnum):
     LIFE_THREADS = "life threads"
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
+    FORMULATIONS = "formulations"
     CURIOSITIES = "curiosities"
     MOVE_OUTCOMES = "move outcomes"
     PORTRAIT = "portrait"
@@ -89,6 +91,7 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(LIFE_THREAD_KEEPING_PROMPT): CallShape.LIFE_THREADS,
         settings.get(OBSERVATION_PROMPT): CallShape.OBSERVATIONS,
         settings.get(PATTERN_PROMPT): CallShape.PATTERNS,
+        settings.get(FORMULATION_PROMPT): CallShape.FORMULATIONS,
         settings.get(CURIOSITY_KEEPING_PROMPT): CallShape.CURIOSITIES,
         settings.get(MOVE_OUTCOME_KEEPING_PROMPT): CallShape.MOVE_OUTCOMES,
         settings.get(PORTRAIT_PROMPT): CallShape.PORTRAIT,
@@ -272,6 +275,8 @@ class LoadTestChatModel:
                 return json.dumps({"observations": []})
             case CallShape.PATTERNS:
                 return json.dumps({"links": [], "new_patterns": []})
+            case CallShape.FORMULATIONS:
+                return json.dumps({"formulation": None, "competing": []})
             case CallShape.CURIOSITIES:
                 return json.dumps({"curiosities": []})
             case CallShape.MOVE_OUTCOMES:

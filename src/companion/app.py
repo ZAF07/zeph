@@ -38,6 +38,7 @@ from companion.core.evals.ports import (
 from companion.core.evals.runs import EvalRunService
 from companion.core.evals.setting_overrides import SettingOverrideService
 from companion.core.features import FeatureService
+from companion.core.formulations import FormulationKeeper
 from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
@@ -380,6 +381,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 repositories=dependencies.repositories,
                 chat_model=chat_model,
                 embedder=dependencies.embedder,
+                clock=dependencies.clock,
+            ),
+            formulation_keeper=FormulationKeeper(
+                repositories=dependencies.repositories,
+                chat_model=chat_model,
+                embedder=dependencies.embedder,
+                past_day_tool=PastDayTool(repositories=dependencies.repositories),
                 clock=dependencies.clock,
             ),
             curiosity_keeper=CuriosityKeeper(

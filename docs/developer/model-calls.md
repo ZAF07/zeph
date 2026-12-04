@@ -84,6 +84,7 @@ Each value of `ModelStep` (`src/companion/core/models.py`). Setting names are ke
 | `move_outcomes` | Keeps Move Outcomes | `move_outcome_keeping_prompt` | `move_outcome_keeping_model` | `move_outcome_keeping_thinking` |
 | `observations` | Writes Observations from the User's messages | `observation_prompt` | `observation_model` | `observation_thinking` |
 | `patterns` | Links new Observations to Patterns; starts Patterns | `pattern_prompt` | `pattern_model` | `pattern_thinking` |
+| `formulations` | Writes or updates one Formulation: competing explanations, evidence, hypothesis. Has the past-day tool | `formulation_prompt` | `formulation_model` | `formulation_thinking` |
 | `pattern_matching` | Matches an unmatched Pattern to a new Pattern Type (Admin command) | `pattern_matching_prompt` | `pattern_matching_model` | `pattern_matching_thinking` |
 | `pattern_other_side` | Argues the other side before a Pattern is ready | `pattern_other_side_prompt` | `pattern_other_side_model` | `pattern_other_side_thinking` |
 | `pattern_shared_check` | Was the Pattern shared? | fixed in code: `SHARED_CHECK_PROMPT` | `check_in_model` | off |

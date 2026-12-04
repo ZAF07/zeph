@@ -1,6 +1,6 @@
 # Knowledge is a versioned knowledge base; Formulations pin a version
 
-Status: accepted (the owner, 3 Dec 2026, intelligence-engine grill). Built in part: intelligence-engine issue 02 (the tables, the dev seed, replies, Knowledge Documents removed, 4 Dec 2026). Formulations pinning a version come with issue 04. PRD: `.scratch/intelligence-engine/PRD.md`.
+Status: accepted (the owner, 3 Dec 2026, intelligence-engine grill). Built in part: intelligence-engine issue 02 (the tables, the dev seed, replies, Knowledge Documents removed, 4 Dec 2026). Formulations pin a version since issue 04 (4 Dec 2026): `formulations.knowledge_version_id` is required and a linked version can't be deleted. PRD: `.scratch/intelligence-engine/PRD.md`.
 
 Zeph's Knowledge was a library of Knowledge Documents: files an Admin uploaded, cut into chunks, embedded and searched by a phrase the Reply Plan wrote. It was fine for quoting a practice, but the Intelligence Engine needs more. A Formulation (a possible reason why a User does something) must rest on established knowledge, never on Zeph's own guess, and it must stay traceable to exactly what it used. A chunk of a file can be edited or re-indexed under a Formulation, and it has no definition, mechanism, signs to match a Pattern against, or claims with sources.
 

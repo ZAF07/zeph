@@ -1,3 +1,4 @@
+from collections import defaultdict
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import asdict
@@ -43,6 +44,8 @@ from companion.adapters.postgres.tables import (
     daily_usage,
     day_summaries,
     feature_switches,
+    formulation_evidence,
+    formulations,
     helplines,
     life_threads,
     life_threads_in_mind,
@@ -71,6 +74,7 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
+    AssessedObservation,
     BringUpWay,
     ChannelPhoto,
     ChannelSticker,
@@ -109,6 +113,9 @@ from companion.core.models import (
     EvidenceStance,
     Feature,
     FeatureSwitch,
+    Formulation,
+    FormulationChanges,
+    FormulationStatus,
     GuessKind,
     GuessResult,
     HeldBack,
@@ -154,6 +161,7 @@ from companion.core.models import (
     OfferedTool,
     Pattern,
     PatternEvidence,
+    PatternObservation,
     PatternStatus,
     PatternToSave,
     PersonalSticker,
@@ -898,6 +906,18 @@ class PostgresUserRepository:
             .where(move_outcomes.c.user_id == users.c.id)
             .scalar_subquery()
         )
+        observation_count = (
+            select(func.count())
+            .select_from(observations)
+            .where(observations.c.user_id == users.c.id)
+            .scalar_subquery()
+        )
+        pattern_count = (
+            select(func.count())
+            .select_from(patterns)
+            .where(patterns.c.user_id == users.c.id)
+            .scalar_subquery()
+        )
         has_portrait = (
             select(user_portraits.c.user_id)
             .where(
@@ -919,9 +939,21 @@ class PostgresUserRepository:
             life_thread_count.label("life_thread_count"),
             has_portrait.label("has_portrait"),
             move_outcome_count.label("move_outcome_count"),
+            observation_count.label("observation_count"),
+            pattern_count.label("pattern_count"),
         ).order_by(users.c.created_at.desc())
+        formulation_counts: dict[UUID, dict[FormulationStatus, int]] = defaultdict(dict)
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
+            for counted in connection.execute(
+                select(
+                    formulations.c.user_id,
+                    formulations.c.status,
+                    func.count().label("how_many"),
+                ).group_by(formulations.c.user_id, formulations.c.status)
+            ):
+                status = FormulationStatus(counted.status)
+                formulation_counts[counted.user_id][status] = counted.how_many
         return [
             UserOverview(
                 user=_to_user(row),
@@ -931,6 +963,9 @@ class PostgresUserRepository:
                 life_thread_count=row.life_thread_count,
                 has_portrait=row.has_portrait,
                 move_outcome_count=row.move_outcome_count,
+                observation_count=row.observation_count,
+                pattern_count=row.pattern_count,
+                formulation_counts=formulation_counts.get(row.id, {}),
             )
             for row in rows
         ]
@@ -6098,7 +6133,53 @@ def _to_pattern(row: Row[Any]) -> Pattern:
         created_at=row.created_at,
         updated_at=row.updated_at,
         reported_outcome=row.reported_outcome,
+        formulation_checked_at=row.formulation_checked_at,
     )
+
+
+def _to_formulation(row: Row[Any]) -> Formulation:
+    """Turn a `formulations` row into a Formulation.
+
+    Args:
+        row: The row.
+
+    Returns:
+        The Formulation.
+    """
+    return Formulation(
+        id=row.id,
+        user_id=row.user_id,
+        pattern_id=row.pattern_id,
+        observation_id=row.observation_id,
+        knowledge_version_id=row.knowledge_version_id,
+        hypothesis=row.hypothesis,
+        reasoning=row.reasoning,
+        missing_evidence=tuple(row.missing_evidence),
+        exploration_questions=tuple(row.exploration_questions),
+        status=FormulationStatus(row.status),
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        shared_at=row.shared_at,
+        recognised_at=row.recognised_at,
+        rejected_at=row.rejected_at,
+    )
+
+
+def _formulation_values(formulation: Formulation) -> dict[str, Any]:
+    """Write a Formulation as its `formulations` columns.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        The column values.
+    """
+    return {
+        **asdict(formulation),
+        "status": formulation.status.value,
+        "missing_evidence": list(formulation.missing_evidence),
+        "exploration_questions": list(formulation.exploration_questions),
+    }
 
 
 class PostgresObservationRepository:
@@ -6428,6 +6509,237 @@ class PostgresPatternRepository:
         with self._database.begin() as connection:
             connection.execute(delete(patterns).where(patterns.c.user_id == user_id))
 
+    def list_observations(self, user_id: UUID) -> list[PatternObservation]:
+        """List the Observations linked to each of a User's Patterns.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per link, whatever its stance, the Observation said
+            first first.
+        """
+        statement = (
+            select(
+                pattern_evidence.c.pattern_id,
+                pattern_evidence.c.stance,
+                pattern_evidence.c.created_at.label("linked_at"),
+                *OBSERVATION_COLUMNS,
+            )
+            .select_from(
+                pattern_evidence.join(patterns).join(
+                    observations,
+                    observations.c.id == pattern_evidence.c.observation_id,
+                )
+            )
+            .where(patterns.c.user_id == user_id)
+            .order_by(observations.c.occurred_at, observations.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            PatternObservation(
+                pattern_id=row.pattern_id,
+                stance=EvidenceStance(row.stance),
+                linked_at=row.linked_at,
+                observation=_to_observation(row),
+            )
+            for row in rows
+        ]
+
+    def mark_formulation_checked(
+        self, pattern_ids: Sequence[UUID], checked_at: datetime
+    ) -> None:
+        """Note that the Formulation step looked for knowledge that fits some Patterns.
+
+        Args:
+            pattern_ids: The Patterns' IDs.
+            checked_at: When it looked.
+        """
+        if not pattern_ids:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(patterns)
+                .where(patterns.c.id.in_(list(pattern_ids)))
+                .values(formulation_checked_at=checked_at)
+            )
+
+
+class PostgresFormulationRepository:
+    """Stores Formulations and their evidence in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def list_for_user(self, user_id: UUID) -> list[Formulation]:
+        """List a User's Formulations, whatever their status.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Formulations, the first written first.
+        """
+        statement = (
+            select(formulations)
+            .where(formulations.c.user_id == user_id)
+            .order_by(formulations.c.created_at, formulations.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [_to_formulation(row) for row in rows]
+
+    def list_assessed(self, user_id: UUID) -> list[AssessedObservation]:
+        """List the Observations assessed for each of a User's Formulations.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per evidence link of each of their Formulations.
+        """
+        statement = (
+            select(
+                formulation_evidence.c.formulation_id,
+                formulation_evidence.c.observation_id,
+                formulation_evidence.c.stance,
+                observations.c.occurred_at,
+            )
+            .select_from(
+                formulation_evidence.join(formulations).join(
+                    observations,
+                    observations.c.id == formulation_evidence.c.observation_id,
+                )
+            )
+            .where(formulations.c.user_id == user_id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            AssessedObservation(
+                formulation_id=row.formulation_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                occurred_at=row.occurred_at,
+            )
+            for row in rows
+        ]
+
+    def save_changes(self, changes: FormulationChanges) -> None:
+        """Save what one Formulation call changed, all of it or none.
+
+        A Formulation of a Pattern the User deleted meanwhile is left out,
+        with its evidence. A link a pair already has is kept as it was. A
+        Formulation to remove is kept if it was shared meanwhile.
+
+        Args:
+            changes: The Formulations to start, write again and remove, and
+                the evidence links to add.
+        """
+        with self._database.begin() as connection:
+            if changes.removed_ids:
+                connection.execute(
+                    delete(formulations).where(
+                        formulations.c.id.in_(list(changes.removed_ids)),
+                        formulations.c.status == FormulationStatus.HYPOTHESISED.value,
+                    )
+                )
+            stored_pattern_ids = set(
+                connection.execute(
+                    select(patterns.c.id)
+                    .where(
+                        patterns.c.id.in_(
+                            [
+                                formulation.pattern_id
+                                for formulation in changes.added
+                                if formulation.pattern_id is not None
+                            ]
+                        )
+                    )
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            added = [
+                _formulation_values(formulation)
+                for formulation in changes.added
+                if formulation.pattern_id is None
+                or formulation.pattern_id in stored_pattern_ids
+            ]
+            if added:
+                connection.execute(insert(formulations).values(added))
+            for formulation in changes.updated:
+                connection.execute(
+                    update(formulations)
+                    .where(formulations.c.id == formulation.id)
+                    .values(
+                        knowledge_version_id=formulation.knowledge_version_id,
+                        hypothesis=formulation.hypothesis,
+                        reasoning=formulation.reasoning,
+                        missing_evidence=list(formulation.missing_evidence),
+                        exploration_questions=list(formulation.exploration_questions),
+                        updated_at=formulation.updated_at,
+                    )
+                )
+            stored_formulation_ids = set(
+                connection.execute(
+                    select(formulations.c.id)
+                    .where(
+                        formulations.c.id.in_(
+                            [link.formulation_id for link in changes.evidence]
+                        )
+                    )
+                    .with_for_update(key_share=True)
+                ).scalars()
+            )
+            links = [
+                {**asdict(link), "stance": link.stance.value}
+                for link in changes.evidence
+                if link.formulation_id in stored_formulation_ids
+            ]
+            if links:
+                connection.execute(
+                    insert(formulation_evidence)
+                    .values(links)
+                    .on_conflict_do_nothing(
+                        constraint="uq_formulation_evidence_formulation_observation"
+                    )
+                )
+
+    def update_statuses(self, changed: Sequence[Formulation]) -> None:
+        """Store some Formulations' status and when they were shared.
+
+        Args:
+            changed: The Formulations, with their new status.
+        """
+        with self._database.begin() as connection:
+            for formulation in changed:
+                connection.execute(
+                    update(formulations)
+                    .where(formulations.c.id == formulation.id)
+                    .values(
+                        status=formulation.status.value,
+                        shared_at=formulation.shared_at,
+                        updated_at=formulation.updated_at,
+                    )
+                )
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete every one of a User's Formulations, with their evidence.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulations).where(formulations.c.user_id == user_id)
+            )
+
 
 class PostgresMoveOutcomeRepository:
     """Stores Move Outcomes in Postgres, each with its embedding."""
@@ -6578,6 +6890,7 @@ def _build_repositories(
         life_threads=PostgresLifeThreadRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
+        formulations=PostgresFormulationRepository(database),
         curiosities=PostgresCuriosityRepository(database),
         move_outcomes=PostgresMoveOutcomeRepository(database),
         user_portraits=PostgresUserPortraitRepository(database),

@@ -22,9 +22,10 @@ def delete_user_data(repositories: Repositories, user_id: UUID) -> None:
     """Delete a User's data in one transaction, keeping their account.
 
     Their Conversations and messages, Model Call Log entries, Memory Items,
-    Day Summaries, Shared Photos, Life Threads, Observations, Patterns
-    with their evidence, Move Outcomes, Curiosities, User Portrait, Personal
-    Stickers, Check-in history, connection tokens and Telegram Connection go.
+    Day Summaries, Shared Photos, Life Threads, Observations, Patterns and
+    Formulations with their evidence, Move Outcomes, Curiosities, User
+    Portrait, Personal Stickers, Check-in history, connection tokens and
+    Telegram Connection go.
     Their profile, settings, Usage, Safeguard Events and Feature Switches
     stay.
 
@@ -38,6 +39,7 @@ def delete_user_data(repositories: Repositories, user_id: UUID) -> None:
         in_transaction.model_calls.delete_for_user(user_id)
         in_transaction.user_memory.delete_for_user(user_id)
         in_transaction.curiosities.delete_for_user(user_id)
+        in_transaction.formulations.delete_for_user(user_id)
         in_transaction.observations.delete_for_user(user_id)
         in_transaction.patterns.delete_for_user(user_id)
         in_transaction.life_threads.delete_for_user(user_id)

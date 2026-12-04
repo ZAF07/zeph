@@ -30,6 +30,14 @@ const maya: AdminUser = {
   life_thread_count: 7,
   move_outcome_count: 3,
   has_portrait: true,
+  observation_count: 12,
+  pattern_count: 4,
+  formulation_counts: {
+    hypothesised: 2,
+    exploring: 1,
+    supported_and_relevant: 5,
+    set_aside: 6,
+  },
 };
 
 const ren: AdminUser = {
@@ -44,6 +52,14 @@ const ren: AdminUser = {
   life_thread_count: 0,
   move_outcome_count: 0,
   has_portrait: false,
+  observation_count: 0,
+  pattern_count: 0,
+  formulation_counts: {
+    hypothesised: 0,
+    exploring: 0,
+    supported_and_relevant: 0,
+    set_aside: 0,
+  },
 };
 
 function rowFor(name: string): HTMLElement {
@@ -142,6 +158,20 @@ describe("AdminUsers", () => {
     ).toBeInTheDocument();
     expect(panel.getByText("Life threads").nextSibling).toHaveTextContent("7");
     expect(panel.getByText("Move outcomes").nextSibling).toHaveTextContent("3");
+    expect(panel.getByText("Observations").nextSibling).toHaveTextContent("12");
+    expect(panel.getByText("Patterns").nextSibling).toHaveTextContent("4");
+    expect(
+      panel.getByText("Formulations, hypothesised").nextSibling,
+    ).toHaveTextContent("2");
+    expect(
+      panel.getByText("Formulations, exploring").nextSibling,
+    ).toHaveTextContent("1");
+    expect(
+      panel.getByText("Formulations, supported").nextSibling,
+    ).toHaveTextContent("5");
+    expect(
+      panel.getByText("Formulations, set aside").nextSibling,
+    ).toHaveTextContent("6");
     expect(panel.getByText("Portrait").nextSibling).toHaveTextContent(
       "Written",
     );

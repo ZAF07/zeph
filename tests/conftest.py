@@ -301,6 +301,7 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         move_outcome_keeping_prompt=seeded_settings["move_outcome_keeping_prompt"],
         observation_prompt=seeded_settings["observation_prompt"],
         pattern_prompt=seeded_settings["pattern_prompt"],
+        formulation_prompt=seeded_settings["formulation_prompt"],
     )
 
 

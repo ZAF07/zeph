@@ -1,0 +1,1143 @@
+import json
+import logging
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass, replace
+from datetime import datetime
+from typing import Any
+from uuid import UUID, uuid4
+
+from companion.core.formulation_rules import (
+    EvidenceCounts,
+    FormulationLimits,
+    FormulationWork,
+    admit,
+    count_evidence,
+    count_evidence_by_formulation,
+    is_open,
+    list_work,
+    pick_work,
+    plan_statuses,
+    strength_of,
+)
+from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
+from companion.core.life_threads import describe_thread, read_text
+from companion.core.memory_retrieval import format_calendar_day, format_day
+from companion.core.models import (
+    ChatLine,
+    ChatRole,
+    DaySummary,
+    EvidenceStance,
+    Formulation,
+    FormulationChanges,
+    FormulationEvidence,
+    FormulationStatus,
+    KnowledgeEntry,
+    LifeThread,
+    MemoryCategory,
+    MemoryItem,
+    ModelStep,
+    Pattern,
+    PatternObservation,
+    PlatformSettings,
+    UserSnapshot,
+)
+from companion.core.observations import describe_observation
+from companion.core.past_day import PastDayTool
+from companion.core.patterns import STANCE_WORDS, STANCES, describe_pattern, read_number
+from companion.core.platform_settings import (
+    FORMULATION_CALLS_PER_CONVERSATION_END,
+    FORMULATION_KNOWLEDGE_ENTRIES,
+    FORMULATION_MODEL,
+    FORMULATION_PROMPT,
+    FORMULATION_SHARE_GAP,
+    FORMULATION_THINKING,
+    FORMULATIONS_EXPLORING_AT_ONCE,
+    FORMULATIONS_OPEN_PER_PATTERN,
+    FORMULATIONS_OPEN_PER_USER,
+    thinking_to_use,
+)
+from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.usage import UsageRecordingChatModel
+
+logger = logging.getLogger(__name__)
+
+MOST_OBSERVATIONS_SHOWN = 20
+MOST_LINES_PER_LIST = 5
+CLOSEST_LIFE_THREADS = 5
+CLOSEST_DAY_SUMMARIES = 5
+NOT_ASSESSED_REASONING = "The Formulation step gave no assessment of it."
+STATUS_WORDS = {
+    FormulationStatus.HYPOTHESISED: "hypothesised, not shared yet",
+    FormulationStatus.EXPLORING: "shared, being explored",
+    FormulationStatus.SUPPORTED_AND_RELEVANT: "supported, they recognised it",
+    FormulationStatus.SET_ASIDE: "set aside",
+}
+
+
+@dataclass(frozen=True)
+class FormulationAnswer:
+    """What the Formulation model said in one call.
+
+    Attributes:
+        formulation: The Formulation it wrote or updated, as the model
+            wrote it; None when it says no knowledge entry fits.
+        competing: The strong competing explanations, as the model wrote
+            them; each is checked before it is used.
+    """
+
+    formulation: dict[str, Any] | None
+    competing: list[Any]
+
+
+@dataclass(frozen=True)
+class Proposal:
+    """One Formulation as the model wrote it, read but not yet checked.
+
+    Attributes:
+        knowledge: The knowledge entry it links; None if it named none.
+        names_unshown_knowledge: Whether it named an entry it wasn't shown.
+        hypothesis: Why the Pattern might happen; None if not given.
+        reasoning: How the evidence and knowledge lead there; None if not
+            given.
+        missing_evidence: What isn't known yet.
+        exploration_questions: What Zeph could ask.
+        assessments: Its stance and reasoning on each shown Observation it
+            assessed, by Observation ID.
+    """
+
+    knowledge: KnowledgeEntry | None
+    names_unshown_knowledge: bool
+    hypothesis: str | None
+    reasoning: str | None
+    missing_evidence: tuple[str, ...]
+    exploration_questions: tuple[str, ...]
+    assessments: dict[UUID, tuple[EvidenceStance, str]]
+
+
+@dataclass(frozen=True)
+class RememberedFacts:
+    """A User's Memory Items, read once for all of a run's Formulation calls.
+
+    Attributes:
+        memory_items: Their Memory Items.
+        categories: Every Memory Category, to name each item's.
+    """
+
+    memory_items: Sequence[MemoryItem]
+    categories: Sequence[MemoryCategory]
+
+
+@dataclass(frozen=True)
+class PersonalEvidence:
+    """What Zeph knows about a User beyond a Pattern's own Observations.
+
+    Attributes:
+        memory_items: Their Memory Items.
+        categories: Every Memory Category, to name each item's.
+        life_threads: Their Life Threads closest in meaning to the Pattern.
+        day_summaries: Their Day Summaries closest in meaning to it.
+    """
+
+    memory_items: Sequence[MemoryItem]
+    categories: Sequence[MemoryCategory]
+    life_threads: Sequence[LifeThread]
+    day_summaries: Sequence[DaySummary]
+
+
+@dataclass(frozen=True)
+class FormulationCall:
+    """Everything one Formulation call is shown, and is checked against.
+
+    Attributes:
+        work: The Formulation to update, or the Pattern to explain.
+        observations_by_number: The Pattern's Observations shown, by
+            number.
+        new_observation_ids: The shown Observations not yet assessed for
+            the Formulation; all of them for a first Formulation.
+        knowledge_by_number: The knowledge entries shown, by number. Only
+            these may be linked.
+        formulations: All of the User's Formulations.
+        counts_by_id: Their evidence, added up, by Formulation ID.
+        limits: The Admin-set limits.
+    """
+
+    work: FormulationWork
+    observations_by_number: dict[int, PatternObservation]
+    new_observation_ids: frozenset[UUID]
+    knowledge_by_number: dict[int, KnowledgeEntry]
+    formulations: Sequence[Formulation]
+    counts_by_id: Mapping[UUID, EvidenceCounts]
+    limits: FormulationLimits
+
+
+def limits_from(settings: PlatformSettings) -> FormulationLimits:
+    """Read the Formulation limits from the Platform Settings.
+
+    Args:
+        settings: The Platform Settings.
+
+    Returns:
+        The limits.
+    """
+    return FormulationLimits(
+        open_per_pattern=settings.get(FORMULATIONS_OPEN_PER_PATTERN),
+        open_per_user=settings.get(FORMULATIONS_OPEN_PER_USER),
+        exploring_at_once=settings.get(FORMULATIONS_EXPLORING_AT_ONCE),
+        share_gap=settings.get(FORMULATION_SHARE_GAP),
+    )
+
+
+def read_formulation_answer(answer: str) -> FormulationAnswer | None:
+    """Read the Formulation model's JSON answer.
+
+    Text around the JSON object, such as a code fence, is ignored.
+
+    Args:
+        answer: The model's answer.
+
+    Returns:
+        The Formulation and the competing explanations it wrote; None if
+        it can't be read.
+    """
+    start, end = answer.find("{"), answer.rfind("}")
+    if start == -1 or end < start:
+        return None
+    try:
+        parsed = json.loads(answer[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict) or "formulation" not in parsed:
+        return None
+    formulation, competing = parsed["formulation"], parsed.get("competing", [])
+    if formulation is not None and not isinstance(formulation, dict):
+        return None
+    if not isinstance(competing, list):
+        return None
+    return FormulationAnswer(formulation=formulation, competing=competing)
+
+
+def read_text_list(entry: dict[str, Any], key: str) -> tuple[str, ...]:
+    """Read a short list of texts from one entry a model wrote.
+
+    Args:
+        entry: The entry, as the model wrote it.
+        key: The field's name.
+
+    Returns:
+        Its non-empty texts, at most 5; none if it isn't a list.
+    """
+    values = entry.get(key)
+    if not isinstance(values, list):
+        return ()
+    texts = [value.strip() for value in values if isinstance(value, str)]
+    return tuple(text for text in texts if text)[:MOST_LINES_PER_LIST]
+
+
+def read_assessments(
+    entry: dict[str, Any], observations_by_number: Mapping[int, PatternObservation]
+) -> dict[UUID, tuple[EvidenceStance, str]]:
+    """Read the model's assessment of each Observation it was shown.
+
+    An assessment is skipped when it names an unknown Observation, has an
+    unknown stance or no reasoning. The first one of an Observation counts.
+
+    Args:
+        entry: The Formulation, as the model wrote it.
+        observations_by_number: The Observations it was shown, by number.
+
+    Returns:
+        Each assessed Observation's stance and reasoning, by Observation
+        ID.
+    """
+    assessments: dict[UUID, tuple[EvidenceStance, str]] = {}
+    evidence = entry.get("evidence")
+    for item in evidence if isinstance(evidence, list) else []:
+        if not isinstance(item, dict):
+            continue
+        shown = observations_by_number.get(read_number(item, "observation") or 0)
+        stance, reasoning = item.get("stance"), read_text(item, "reasoning")
+        if shown is None or stance not in STANCES or reasoning is None:
+            continue
+        assessments.setdefault(
+            shown.observation.id, (EvidenceStance(stance), reasoning)
+        )
+    return assessments
+
+
+def read_proposal(
+    entry: dict[str, Any],
+    knowledge_by_number: Mapping[int, KnowledgeEntry],
+    observations_by_number: Mapping[int, PatternObservation],
+) -> Proposal:
+    """Read one Formulation the model wrote.
+
+    Args:
+        entry: The Formulation, as the model wrote it.
+        knowledge_by_number: The knowledge entries it was shown, by number.
+        observations_by_number: The Observations it was shown, by number.
+
+    Returns:
+        What it wrote; whether it named a knowledge entry it wasn't shown
+        is noted, not fixed.
+    """
+    named = entry.get("knowledge")
+    knowledge = knowledge_by_number.get(read_number(entry, "knowledge") or 0)
+    return Proposal(
+        knowledge=knowledge,
+        names_unshown_knowledge=named is not None and knowledge is None,
+        hypothesis=read_text(entry, "hypothesis"),
+        reasoning=read_text(entry, "reasoning"),
+        missing_evidence=read_text_list(entry, "missing_evidence"),
+        exploration_questions=read_text_list(entry, "exploration_questions"),
+        assessments=read_assessments(entry, observations_by_number),
+    )
+
+
+def count_assessments(
+    assessments: Mapping[UUID, tuple[EvidenceStance, str]],
+    observations_by_number: Mapping[int, PatternObservation],
+) -> EvidenceCounts:
+    """Add up the model's assessments of the Observations it was shown.
+
+    Args:
+        assessments: Each assessed Observation's stance and reasoning.
+        observations_by_number: The Observations it was shown, by number.
+
+    Returns:
+        How many support and contradict, and when the newest of each was
+        said.
+    """
+    said_at = {
+        shown.observation.id: shown.observation.occurred_at
+        for shown in observations_by_number.values()
+    }
+    return count_evidence(
+        [
+            (stance, said_at[observation_id])
+            for observation_id, (stance, _) in assessments.items()
+        ]
+    )
+
+
+def to_evidence(
+    formulation_id: UUID,
+    assessments: Mapping[UUID, tuple[EvidenceStance, str]],
+    now: datetime,
+) -> list[FormulationEvidence]:
+    """Turn the model's assessments into evidence links for one Formulation.
+
+    Args:
+        formulation_id: The Formulation they are evidence for.
+        assessments: Each assessed Observation's stance and reasoning.
+        now: When the links are made.
+
+    Returns:
+        One link per assessed Observation.
+    """
+    return [
+        FormulationEvidence(
+            id=uuid4(),
+            formulation_id=formulation_id,
+            observation_id=observation_id,
+            stance=stance,
+            reasoning=reasoning,
+            created_at=now,
+        )
+        for observation_id, (stance, reasoning) in assessments.items()
+    ]
+
+
+def with_unassessed_as_unclear(
+    assessments: Mapping[UUID, tuple[EvidenceStance, str]],
+    observation_ids: Collection[UUID],
+) -> dict[UUID, tuple[EvidenceStance, str]]:
+    """Give every Observation a stance, so none is asked about again.
+
+    Args:
+        assessments: The model's stance and reasoning on the Observations
+            it assessed.
+        observation_ids: The Observations that need a stance.
+
+    Returns:
+        Each of those Observations with the model's assessment, or unclear
+        where it gave none.
+    """
+    return {
+        observation_id: assessments.get(
+            observation_id, (EvidenceStance.UNCLEAR, NOT_ASSESSED_REASONING)
+        )
+        for observation_id in observation_ids
+    }
+
+
+def plan_new_formulation(
+    proposal: Proposal, pattern: Pattern, now: datetime
+) -> Formulation | None:
+    """Turn a Formulation the model wrote into a new one that is safe to save.
+
+    Args:
+        proposal: The Formulation, as read from the model's answer.
+        pattern: The Pattern it explains.
+        now: When it is written.
+
+    Returns:
+        The new Formulation, Hypothesised; None when it links no knowledge
+        entry or one the model wasn't shown, has no hypothesis or
+        reasoning, has no supporting Observation, or more Observations
+        contradict it than support it.
+    """
+    stances = [stance for stance, _ in proposal.assessments.values()]
+    supporting = stances.count(EvidenceStance.SUPPORTS)
+    if (
+        proposal.knowledge is None
+        or proposal.hypothesis is None
+        or proposal.reasoning is None
+        or supporting == 0
+        or stances.count(EvidenceStance.CONTRADICTS) > supporting
+    ):
+        return None
+    return Formulation(
+        id=uuid4(),
+        user_id=pattern.user_id,
+        pattern_id=pattern.id,
+        observation_id=None,
+        knowledge_version_id=proposal.knowledge.version_id,
+        hypothesis=proposal.hypothesis,
+        reasoning=proposal.reasoning,
+        missing_evidence=proposal.missing_evidence,
+        exploration_questions=proposal.exploration_questions,
+        status=FormulationStatus.HYPOTHESISED,
+        created_at=now,
+        updated_at=now,
+    )
+
+
+def plan_update(
+    formulation: Formulation,
+    proposal: Proposal | None,
+    new_observation_ids: Collection[UUID],
+    now: datetime,
+) -> tuple[Formulation, list[FormulationEvidence]]:
+    """Turn the model's update of a Formulation into changes safe to save.
+
+    The knowledge link, hypothesis and reasoning stay as they were where
+    the model gave none. Only Observations not assessed before get an
+    evidence link; one the model was shown and didn't assess is stored as
+    unclear, so the same call isn't made again at every Conversation end.
+
+    Args:
+        formulation: The Formulation as stored.
+        proposal: Its update, as read from the model's answer; None when
+            the update is refused or the model said no entry fits, so the
+            Formulation stays as it is.
+        new_observation_ids: The shown Observations not assessed before.
+        now: When the update is made.
+
+    Returns:
+        The Formulation as it should be stored, and its new evidence links.
+    """
+    if proposal is None:
+        return formulation, to_evidence(
+            formulation.id, with_unassessed_as_unclear({}, new_observation_ids), now
+        )
+    updated = replace(
+        formulation,
+        knowledge_version_id=(
+            proposal.knowledge.version_id
+            if proposal.knowledge is not None
+            else formulation.knowledge_version_id
+        ),
+        hypothesis=proposal.hypothesis or formulation.hypothesis,
+        reasoning=proposal.reasoning or formulation.reasoning,
+        missing_evidence=proposal.missing_evidence,
+        exploration_questions=proposal.exploration_questions,
+        updated_at=now,
+    )
+    assessments = with_unassessed_as_unclear(proposal.assessments, new_observation_ids)
+    return updated, to_evidence(formulation.id, assessments, now)
+
+
+def read_accepted_proposal(
+    answer: FormulationAnswer, call: FormulationCall
+) -> Proposal | None:
+    """Read the Formulation the model wrote, unless code refuses it.
+
+    Args:
+        answer: What the model said.
+        call: What it was shown.
+
+    Returns:
+        The Formulation it wrote; None when it said no knowledge entry
+        fits, or named an entry it wasn't shown, which is refused.
+    """
+    if answer.formulation is None:
+        return None
+    proposal = read_proposal(
+        answer.formulation, call.knowledge_by_number, call.observations_by_number
+    )
+    if proposal.names_unshown_knowledge:
+        logger.warning("Refused a Formulation linking knowledge it wasn't shown")
+        return None
+    return proposal
+
+
+def plan_new_formulations(
+    proposals: Sequence[Proposal],
+    call: FormulationCall,
+    standing: Mapping[UUID, Formulation],
+    now: datetime,
+) -> FormulationChanges:
+    """Turn the new Formulations the model wrote into ones safe to start.
+
+    Each must link a shown entry no other Formulation of the Pattern
+    links, and is started only within the limits. A stronger one replaces
+    the Pattern's weakest Hypothesised one, also one started a moment
+    before in the same call. A shown Observation it didn't assess is
+    stored as unclear.
+
+    Args:
+        proposals: The Formulations, as read from the model's answer.
+        call: What the model was shown, and the User's limits.
+        standing: The User's Formulations as they stand after any update,
+            by ID.
+        now: When they are written.
+
+    Returns:
+        The Formulations to start with their evidence, and the stored ones
+        they replace.
+    """
+    pattern = call.work.pattern
+    shown_ids = [shown.observation.id for shown in call.observations_by_number.values()]
+    standing = dict(standing)
+    counts_by_id = dict(call.counts_by_id)
+    added: dict[UUID, Formulation] = {}
+    evidence: dict[UUID, list[FormulationEvidence]] = {}
+    removed_ids: list[UUID] = []
+    for proposal in proposals:
+        new = plan_new_formulation(proposal, pattern, now)
+        linked_versions = {
+            formulation.knowledge_version_id
+            for formulation in standing.values()
+            if formulation.pattern_id == pattern.id
+        }
+        if new is None or new.knowledge_version_id in linked_versions:
+            continue
+        counts = count_assessments(proposal.assessments, call.observations_by_number)
+        admission = admit(
+            pattern.id,
+            strength_of(counts),
+            [formulation for formulation in standing.values() if is_open(formulation)],
+            counts_by_id,
+            call.limits,
+        )
+        if not admission.admitted:
+            continue
+        if admission.replaced is not None:
+            del standing[admission.replaced.id]
+            if admission.replaced.id in added:
+                del added[admission.replaced.id]
+                del evidence[admission.replaced.id]
+            else:
+                removed_ids.append(admission.replaced.id)
+        added[new.id] = standing[new.id] = new
+        counts_by_id[new.id] = counts
+        evidence[new.id] = to_evidence(
+            new.id, with_unassessed_as_unclear(proposal.assessments, shown_ids), now
+        )
+    return FormulationChanges(
+        added=tuple(added.values()),
+        evidence=tuple(link for links in evidence.values() for link in links),
+        removed_ids=tuple(removed_ids),
+    )
+
+
+def plan_changes(
+    answer: FormulationAnswer, call: FormulationCall, now: datetime
+) -> FormulationChanges:
+    """Turn one Formulation call's answer into changes that are safe to save.
+
+    When the model says no knowledge entry fits, or the Formulation it
+    wrote names an entry it wasn't shown, no Formulation is started or
+    rewritten. In an update the new Observations are then stored as
+    unclear, so the same call isn't made again at every Conversation end.
+    Otherwise the Formulation is updated, or started with any strong
+    competing explanations, within the limits.
+
+    Args:
+        answer: What the model said.
+        call: What it was shown, and the User's Formulations and limits.
+        now: When the changes are made.
+
+    Returns:
+        The Formulations to start, write again and remove, and the
+        evidence links to add.
+    """
+    accepted = read_accepted_proposal(answer, call)
+    stored = call.work.formulation
+    if stored is None and accepted is None:
+        return FormulationChanges()
+    competing = [
+        read_proposal(entry, call.knowledge_by_number, call.observations_by_number)
+        for entry in answer.competing
+        if isinstance(entry, dict) and accepted is not None
+    ]
+    standing = {formulation.id: formulation for formulation in call.formulations}
+    if stored is None:
+        return plan_new_formulations(
+            [proposal for proposal in (accepted, *competing) if proposal is not None],
+            call,
+            standing,
+            now,
+        )
+    updated, new_links = plan_update(stored, accepted, call.new_observation_ids, now)
+    started = plan_new_formulations(
+        competing, call, {**standing, stored.id: updated}, now
+    )
+    return FormulationChanges(
+        added=started.added,
+        updated=(updated,) if updated != stored else (),
+        evidence=(*new_links, *started.evidence),
+        removed_ids=started.removed_ids,
+    )
+
+
+def pick_observations_to_show(
+    linked: Sequence[PatternObservation], assessed_ids: Collection[UUID], limit: int
+) -> list[PatternObservation]:
+    """Pick which of a Pattern's Observations a Formulation call is shown.
+
+    Args:
+        linked: The Observations linked to the Pattern.
+        assessed_ids: The ones already assessed for the Formulation.
+        limit: The most to show.
+
+    Returns:
+        The newest not yet assessed first of all, then the newest assessed
+        ones while there is room; shown oldest first.
+    """
+    newest_first = sorted(
+        linked, key=lambda shown: shown.observation.occurred_at, reverse=True
+    )
+    not_assessed = [
+        shown for shown in newest_first if shown.observation.id not in assessed_ids
+    ]
+    assessed = [shown for shown in newest_first if shown.observation.id in assessed_ids]
+    picked = [*not_assessed, *assessed][: max(limit, 0)]
+    return sorted(picked, key=lambda shown: shown.observation.occurred_at)
+
+
+def describe_lines(lines: Sequence[str]) -> str:
+    """Write a list as lines for a model.
+
+    Args:
+        lines: The lines.
+
+    Returns:
+        One "- " line each; "None." with none.
+    """
+    return "\n".join(f"- {line}" for line in lines) or "None."
+
+
+def describe_formulation(
+    formulation: Formulation, knowledge_by_number: Mapping[int, KnowledgeEntry]
+) -> str:
+    """Write the Formulation a call updates, as the model reads it.
+
+    Args:
+        formulation: The Formulation as stored.
+        knowledge_by_number: The knowledge entries shown, by number.
+
+    Returns:
+        Its status, linked entry, hypothesis, reasoning, missing evidence
+        and exploration questions.
+    """
+    linked = [
+        f"[{number}]"
+        for number, entry in knowledge_by_number.items()
+        if entry.version_id == formulation.knowledge_version_id
+    ]
+    link = linked[0] if linked else "an entry that is no longer published"
+    return (
+        f"Status: {STATUS_WORDS[formulation.status]}.\n"
+        f"Linked knowledge entry: {link}.\n"
+        f"Hypothesis: {formulation.hypothesis}\n"
+        f"Reasoning: {formulation.reasoning}\n"
+        f"Missing evidence:\n{describe_lines(formulation.missing_evidence)}\n"
+        f"Exploration questions:\n{describe_lines(formulation.exploration_questions)}"
+    )
+
+
+def describe_other_formulations(
+    work: FormulationWork, formulations: Sequence[Formulation]
+) -> str:
+    """Write the Pattern's other Formulations, so the model doesn't repeat them.
+
+    Args:
+        work: The Formulation being updated, or the Pattern being explained.
+        formulations: All of the User's Formulations.
+
+    Returns:
+        One line per other Formulation of the Pattern, with its status and
+        whether the User rejected it; "None." with none.
+    """
+    lines = []
+    for formulation in formulations:
+        is_the_one_updated = (
+            work.formulation is not None and formulation.id == work.formulation.id
+        )
+        if formulation.pattern_id != work.pattern.id or is_the_one_updated:
+            continue
+        status = STATUS_WORDS[formulation.status]
+        if formulation.rejected_at is not None:
+            status += "; they said it isn't them"
+        lines.append(f"({status}) {formulation.hypothesis}")
+    return describe_lines(lines)
+
+
+def describe_observations(
+    call: FormulationCall,
+    stances_by_observation: Mapping[UUID, EvidenceStance],
+    time_zone: str | None,
+) -> str:
+    """Write the Pattern's Observations a call is shown, numbered.
+
+    Args:
+        call: What the call is shown.
+        stances_by_observation: The stance each Observation already has
+            for the Formulation being updated, by Observation ID.
+        time_zone: The User's IANA time zone, for the days.
+
+    Returns:
+        One line per Observation: its day, what it says about the Pattern,
+        whether it is new or how it was assessed before, and their words.
+    """
+    lines = []
+    for number, shown in call.observations_by_number.items():
+        observation = shown.observation
+        notes = [f"{STANCE_WORDS[shown.stance]} the Pattern"]
+        if call.work.formulation is not None:
+            stance = stances_by_observation.get(observation.id)
+            notes.append(
+                "new, not assessed yet"
+                if stance is None
+                else f"assessed before: {STANCE_WORDS[stance]} the Formulation"
+            )
+        lines.append(
+            f"[{number}] {format_day(observation.occurred_at, time_zone)} "
+            f"({'; '.join(notes)}): {describe_observation(observation)} "
+            f'Their words: "{observation.source_excerpt}"'
+        )
+    return "\n".join(lines)
+
+
+def describe_personal_evidence(
+    personal: PersonalEvidence, time_zone: str | None
+) -> str:
+    """Write what else Zeph knows about the User, as the model reads it.
+
+    Args:
+        personal: Their Memory Items, and the Life Threads and Day
+            Summaries closest in meaning to the Pattern.
+        time_zone: The User's IANA time zone, for the days.
+
+    Returns:
+        The three lists, each "None." when empty.
+    """
+    category_names = {category.id: category.name for category in personal.categories}
+    memory_lines = [
+        f"({category_names.get(item.category_id, 'Other')}) {item.content}"
+        for item in personal.memory_items
+    ]
+    thread_lines = [
+        describe_thread(thread, time_zone) for thread in personal.life_threads
+    ]
+    summary_lines = [
+        f"{format_calendar_day(summary.day)}: {summary.summary} Mood: {summary.mood}"
+        for summary in personal.day_summaries
+    ]
+    return (
+        f"What Zeph remembers about them:\n{describe_lines(memory_lines)}\n\n"
+        f"Their Life Threads closest to this Pattern:\n"
+        f"{describe_lines(thread_lines)}\n\n"
+        f"Their Day Summaries closest to this Pattern:\n"
+        f"{describe_lines(summary_lines)}"
+    )
+
+
+def describe_frameworks(entries: Sequence[KnowledgeEntry]) -> str:
+    """Write the frameworks some knowledge entries come from, each one once.
+
+    Args:
+        entries: The knowledge entries shown.
+
+    Returns:
+        Each framework's name with what it proposes, what Zeph can
+        understand through it and its limitations, leaving out what isn't
+        written; "None." when no entry has a framework with any of them.
+    """
+    described: dict[str, str] = {}
+    for entry in entries:
+        if entry.framework is None or entry.framework in described:
+            continue
+        named_parts = {
+            "What it proposes": entry.framework_description,
+            "What Zeph can understand through it": entry.framework_purpose,
+            "What it can't explain, and what not to assume": (
+                entry.framework_limitations
+            ),
+        }
+        parts = [f"{name}: {text}" for name, text in named_parts.items() if text]
+        if parts:
+            described[entry.framework] = "\n".join([entry.framework, *parts])
+    return "\n\n".join(described.values()) or "None."
+
+
+def describe_formulation_call(
+    call: FormulationCall,
+    stances_by_observation: Mapping[UUID, EvidenceStance],
+    personal: PersonalEvidence,
+    time_zone: str | None,
+) -> str:
+    """Write what the Formulation model is given for one call.
+
+    Args:
+        call: The Formulation or Pattern, its Observations and the
+            knowledge entries shown.
+        stances_by_observation: The stance each Observation already has
+            for the Formulation being updated.
+        personal: What else Zeph knows about the User.
+        time_zone: The User's IANA time zone, for the days.
+
+    Returns:
+        The Pattern, its Observations, the Formulation so far (or that
+        there is none), the Pattern's other Formulations, the knowledge
+        entries that may be linked, the frameworks they come from, each
+        once, and the personal evidence.
+    """
+    work = call.work
+    so_far = (
+        "The Formulation to update:\n"
+        + describe_formulation(work.formulation, call.knowledge_by_number)
+        if work.formulation is not None
+        else "This Pattern has no Formulation yet. Write its first one, if an "
+        "entry fits."
+    )
+    knowledge = "\n\n".join(
+        f"[{number}] {format_knowledge_entry(entry)}"
+        for number, entry in call.knowledge_by_number.items()
+    )
+    return (
+        f"The Pattern:\n{describe_pattern(work.pattern)}\n\n"
+        f"Their Observations linked to this Pattern:\n"
+        f"{describe_observations(call, stances_by_observation, time_zone)}\n\n"
+        f"{so_far}\n\n"
+        f"Other Formulations of this Pattern:\n"
+        f"{describe_other_formulations(work, call.formulations)}\n\n"
+        f"Knowledge entries you may link (only these):\n{knowledge or 'None.'}\n\n"
+        f"The frameworks these entries come from:\n"
+        f"{describe_frameworks(list(call.knowledge_by_number.values()))}\n\n"
+        f"{describe_personal_evidence(personal, time_zone)}"
+    )
+
+
+def describe_pattern_for_search(
+    pattern: Pattern, shown: Sequence[PatternObservation]
+) -> str:
+    """Write a Pattern and its Observations as the text knowledge is searched with.
+
+    Args:
+        pattern: The Pattern.
+        shown: Its Observations the call is shown.
+
+    Returns:
+        The Pattern's name, description, situation and response, then each
+        Observation's description.
+    """
+    return "\n".join(
+        [
+            f"{pattern.name}. {pattern.description} Situation: {pattern.situation} "
+            f"Response: {pattern.response}",
+            *[linked.observation.description for linked in shown],
+        ]
+    )
+
+
+class FormulationKeeper:
+    """Keeps a User's Formulations when a Conversation ends.
+
+    Code loads each Formulation, gathers the User's own evidence and finds
+    the published knowledge entries closest to the Pattern. One model call
+    per Formulation then weighs competing explanations, assesses each
+    Observation and updates the hypothesis, what is missing and what to
+    ask. Code refuses a link to an entry the model wasn't shown, and sets
+    every status and limit.
+    """
+
+    def __init__(
+        self,
+        repositories: Repositories,
+        chat_model: UsageRecordingChatModel,
+        embedder: Embedder,
+        past_day_tool: PastDayTool,
+        clock: Clock,
+    ) -> None:
+        """Set up the keeper.
+
+        Args:
+            repositories: Where Patterns, Formulations and knowledge are
+                stored.
+            chat_model: Writes each Formulation and records the tokens used.
+            embedder: Embeds a Pattern to search knowledge and memory with.
+            past_day_tool: Lets the model read a past day's messages.
+            clock: Tells the current time.
+        """
+        self._repositories = repositories
+        self._chat_model = chat_model
+        self._embedder = embedder
+        self._past_day_tool = past_day_tool
+        self._clock = clock
+
+    def keep_for(self, snapshot: UserSnapshot) -> None:
+        """Write and update the User's Formulations after an ended Conversation.
+
+        At most the Admin-set number of calls are made, the ones with the
+        most new evidence first; the rest wait for the next Conversation
+        end. A call that fails is logged and the others still run. Every
+        Formulation's status is then set from its evidence.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+        """
+        user_id = snapshot.user.id
+        patterns, formulations = (
+            self._repositories.patterns,
+            self._repositories.formulations,
+        )
+        linked = patterns.list_observations(user_id)
+        work = pick_work(
+            list_work(
+                patterns.list_for_user(user_id),
+                formulations.list_for_user(user_id),
+                linked,
+                formulations.list_assessed(user_id),
+                self._repositories.knowledge_base.last_published_at(),
+            ),
+            snapshot.settings.get(FORMULATION_CALLS_PER_CONVERSATION_END),
+        )
+        remembered = RememberedFacts(
+            memory_items=self._repositories.user_memory.list_items(user_id),
+            categories=self._repositories.memory_categories.list_all(),
+        )
+        for item in work:
+            try:
+                self._work_on(
+                    snapshot,
+                    item,
+                    [shown for shown in linked if shown.pattern_id == item.pattern.id],
+                    remembered,
+                )
+            except Exception:
+                logger.exception("A Formulation call failed")
+        self._set_statuses(snapshot)
+
+    def _work_on(
+        self,
+        snapshot: UserSnapshot,
+        work: FormulationWork,
+        linked: Sequence[PatternObservation],
+        remembered: RememberedFacts,
+    ) -> None:
+        """Make one Formulation call and save what is safe.
+
+        An unreadable answer is asked again once; if it is still
+        unreadable nothing changes, and the call is made again at a later
+        Conversation end.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            work: The Formulation to update, or the Pattern to explain.
+            linked: The Observations linked to the Pattern.
+            remembered: The User's Memory Items and their categories.
+        """
+        user_id = snapshot.user.id
+        formulations = self._repositories.formulations.list_for_user(user_id)
+        assessed = self._repositories.formulations.list_assessed(user_id)
+        stances_by_observation = {
+            observation.observation_id: observation.stance
+            for observation in assessed
+            if work.formulation is not None
+            and observation.formulation_id == work.formulation.id
+        }
+        shown = pick_observations_to_show(
+            linked, stances_by_observation.keys(), MOST_OBSERVATIONS_SHOWN
+        )
+        search_text = describe_pattern_for_search(work.pattern, shown)
+        embedding = self._embedder.embed_query(search_text)
+        call = FormulationCall(
+            work=work,
+            observations_by_number=dict(enumerate(shown, start=1)),
+            new_observation_ids=frozenset(
+                linked_observation.observation.id
+                for linked_observation in shown
+                if linked_observation.observation.id not in stances_by_observation
+            ),
+            knowledge_by_number=dict(
+                enumerate(
+                    self._find_knowledge(
+                        snapshot, work, formulations, search_text, embedding
+                    ),
+                    start=1,
+                )
+            ),
+            formulations=formulations,
+            counts_by_id=count_evidence_by_formulation(assessed),
+            limits=limits_from(snapshot.settings),
+        )
+        answer = self._ask(
+            snapshot,
+            describe_formulation_call(
+                call,
+                stances_by_observation,
+                self._gather_personal_evidence(user_id, remembered, embedding),
+                snapshot.user.time_zone,
+            ),
+        )
+        if answer is None:
+            logger.warning("The Formulation step gave no readable answer")
+            return
+        now = self._clock.now()
+        self._repositories.formulations.save_changes(plan_changes(answer, call, now))
+        if work.formulation is None:
+            self._repositories.patterns.mark_formulation_checked([work.pattern.id], now)
+
+    def _find_knowledge(
+        self,
+        snapshot: UserSnapshot,
+        work: FormulationWork,
+        formulations: Sequence[Formulation],
+        search_text: str,
+        embedding: list[float],
+    ) -> list[KnowledgeEntry]:
+        """Find the published knowledge entries one call may link.
+
+        Published versions are matched by meaning and by the words they
+        share with the Pattern, and the two lists are merged. Entries
+        another Formulation of the Pattern already links are left out, so
+        an explanation is never written twice. The entry the Formulation
+        being updated links comes first, while it is still published.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            work: The Formulation to update, or the Pattern to explain.
+            formulations: All of the User's Formulations.
+            search_text: The Pattern and its Observations, in words.
+            embedding: That text, embedded.
+
+        Returns:
+            At most the Admin-set number of entries, best match first,
+            after the Formulation's own.
+        """
+        knowledge_base = self._repositories.knowledge_base
+        taken = {
+            formulation.knowledge_version_id
+            for formulation in formulations
+            if formulation.pattern_id == work.pattern.id
+        }
+        limit = snapshot.settings.get(FORMULATION_KNOWLEDGE_ENTRIES)
+        search_size = limit + len(taken)
+        found = fuse_rankings(
+            [
+                knowledge_base.closest_in_meaning(
+                    embedding, min_closeness=0.0, limit=search_size
+                ),
+                knowledge_base.matching_words(search_text, limit=search_size),
+            ],
+            search_size,
+        )
+        own = (
+            knowledge_base.published([work.formulation.knowledge_version_id])
+            if work.formulation is not None
+            else []
+        )
+        others = [entry for entry in found if entry.version_id not in taken]
+        return [*own, *others[: max(limit, 0)]]
+
+    def _gather_personal_evidence(
+        self, user_id: UUID, remembered: RememberedFacts, embedding: list[float]
+    ) -> PersonalEvidence:
+        """Gather what else Zeph knows about the User, for one call.
+
+        Args:
+            user_id: The User's ID.
+            remembered: The User's Memory Items and their categories.
+            embedding: The Pattern and its Observations, embedded.
+
+        Returns:
+            Their Memory Items, and the Life Threads and Day Summaries
+            closest in meaning to the Pattern.
+        """
+        user_memory = self._repositories.user_memory
+        return PersonalEvidence(
+            memory_items=remembered.memory_items,
+            categories=remembered.categories,
+            life_threads=self._repositories.life_threads.find_closest(
+                user_id, embedding, leave_out=[], limit=CLOSEST_LIFE_THREADS
+            ),
+            day_summaries=user_memory.find_summaries_by_meaning(
+                user_id,
+                [embedding],
+                min_closeness=0.0,
+                limit=CLOSEST_DAY_SUMMARIES,
+                leave_out=[],
+            ),
+        )
+
+    def _set_statuses(self, snapshot: UserSnapshot) -> None:
+        """Set each of the User's Formulations' status from its evidence.
+
+        Args:
+            snapshot: The User whose Formulations they are.
+        """
+        formulations = self._repositories.formulations
+        user_id = snapshot.user.id
+        changed = plan_statuses(
+            formulations.list_for_user(user_id),
+            count_evidence_by_formulation(formulations.list_assessed(user_id)),
+            limits_from(snapshot.settings),
+            self._clock.now(),
+        )
+        if changed:
+            formulations.update_statuses(changed)
+
+    def _ask(
+        self, snapshot: UserSnapshot, description: str
+    ) -> FormulationAnswer | None:
+        """Ask the model about one Formulation, once more if it can't be read.
+
+        The model may read a past day's messages with the past-day tool.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            description: The Pattern, evidence and knowledge, as the model
+                reads them.
+
+        Returns:
+            Its answer, or None if both answers were unreadable.
+        """
+        settings = snapshot.settings
+        for _ in range(2):
+            answer = self._chat_model.generate(
+                snapshot=snapshot,
+                step=ModelStep.FORMULATIONS,
+                model=settings.get(FORMULATION_MODEL),
+                thinking=thinking_to_use(
+                    settings, FORMULATION_MODEL, FORMULATION_THINKING
+                ),
+                instructions=settings.get(FORMULATION_PROMPT),
+                history=[ChatLine(role=ChatRole.USER, text=description)],
+                tools=[self._past_day_tool.tool_for(snapshot, lambda _: None)],
+            )
+            formulation_answer = read_formulation_answer(answer)
+            if formulation_answer is not None:
+                return formulation_answer
+        return None
