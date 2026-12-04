@@ -38,10 +38,12 @@ from companion.core.evals.ports import (
 from companion.core.evals.runs import EvalRunService
 from companion.core.evals.setting_overrides import SettingOverrideService
 from companion.core.features import FeatureService
+from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.formulations import FormulationKeeper
 from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
+from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
 from companion.core.me import MeService
@@ -354,58 +356,67 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         chat_model=chat_model,
         clock=dependencies.clock,
     )
-    scheduled_work = ScheduledWork(
+    post_conversation = PostConversationProcessor(
         repositories=dependencies.repositories,
-        post_conversation=PostConversationProcessor(
+        user_snapshots=user_snapshots,
+        chat_model=chat_model,
+        personal_sticker_keeper=PersonalStickerKeeper(
             repositories=dependencies.repositories,
-            user_snapshots=user_snapshots,
             chat_model=chat_model,
-            personal_sticker_keeper=PersonalStickerKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                clock=dependencies.clock,
-            ),
-            life_thread_keeper=LifeThreadKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                clock=dependencies.clock,
-            ),
-            observation_keeper=ObservationKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                clock=dependencies.clock,
-            ),
-            pattern_keeper=PatternKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                clock=dependencies.clock,
-            ),
-            formulation_keeper=FormulationKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                past_day_tool=PastDayTool(repositories=dependencies.repositories),
-                clock=dependencies.clock,
-            ),
-            curiosity_keeper=CuriosityKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                clock=dependencies.clock,
-                model_call_log=model_call_log,
-            ),
-            move_outcome_keeper=MoveOutcomeKeeper(
-                repositories=dependencies.repositories,
-                chat_model=chat_model,
-                embedder=dependencies.embedder,
-                clock=dependencies.clock,
-            ),
-            portrait_writer=portrait_writer,
+            clock=dependencies.clock,
+        ),
+        life_thread_keeper=LifeThreadKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
+        ),
+        observation_keeper=ObservationKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        pattern_keeper=PatternKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        formulation_keeper=FormulationKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            past_day_tool=PastDayTool(repositories=dependencies.repositories),
+            clock=dependencies.clock,
+        ),
+        curiosity_keeper=CuriosityKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+            model_call_log=model_call_log,
+        ),
+        move_outcome_keeper=MoveOutcomeKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        portrait_writer=portrait_writer,
+        embedder=dependencies.embedder,
+        clock=dependencies.clock,
+    )
+    scheduled_work = ScheduledWork(
+        repositories=dependencies.repositories,
+        post_conversation=post_conversation,
+        intelligence_backfill=IntelligenceBackfill(
+            repositories=dependencies.repositories,
+            user_snapshots=user_snapshots,
+            post_conversation=post_conversation,
+            formulation_follow_up=FormulationFollowUp(
+                dependencies.repositories, dependencies.clock
+            ),
         ),
         portrait_writer=portrait_writer,
         check_ins=check_in_service,

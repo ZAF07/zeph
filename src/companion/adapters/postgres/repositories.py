@@ -1556,6 +1556,48 @@ class PostgresConversationRepository:
             ).all()
         return [_to_conversation(row) for row in rows]
 
+    def list_next_to_backfill(self) -> list[Conversation]:
+        """List each User's oldest Conversation awaiting the Intelligence backfill.
+
+        Returns:
+            At most one Conversation per User: their oldest one still marked.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(conversations)
+                .where(conversations.c.awaits_intelligence_backfill)
+                .order_by(conversations.c.user_id, conversations.c.started_at)
+                .ext(distinct_on(conversations.c.user_id))
+            ).all()
+        return [_to_conversation(row) for row in rows]
+
+    def mark_backfilled(self, conversation_id: UUID) -> None:
+        """Clear a Conversation's Intelligence backfill mark.
+
+        Args:
+            conversation_id: The Conversation the backfill has taken.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                update(conversations)
+                .where(conversations.c.id == conversation_id)
+                .values(awaits_intelligence_backfill=False)
+            )
+
+    def users_awaiting_backfill(self) -> set[UUID]:
+        """Find the Users with a Conversation still awaiting the Intelligence backfill.
+
+        Returns:
+            Their IDs.
+        """
+        with self._database.connect() as connection:
+            user_ids = connection.execute(
+                select(conversations.c.user_id)
+                .where(conversations.c.awaits_intelligence_backfill)
+                .distinct()
+            ).scalars()
+            return set(user_ids)
+
     def delete_messages_sent_before(self, cutoff: datetime) -> None:
         """Delete every message sent before a time; Conversations stay.
 

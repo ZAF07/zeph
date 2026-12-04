@@ -812,6 +812,30 @@ class ConversationRepository(Protocol):
         """
         ...
 
+    def list_next_to_backfill(self) -> list[Conversation]:
+        """List each User's oldest Conversation awaiting the Intelligence backfill.
+
+        Returns:
+            At most one Conversation per User: their oldest one still marked.
+        """
+        ...
+
+    def mark_backfilled(self, conversation_id: UUID) -> None:
+        """Clear a Conversation's Intelligence backfill mark.
+
+        Args:
+            conversation_id: The Conversation the backfill has taken.
+        """
+        ...
+
+    def users_awaiting_backfill(self) -> set[UUID]:
+        """Find the Users with a Conversation still awaiting the Intelligence backfill.
+
+        Returns:
+            Their IDs.
+        """
+        ...
+
     def delete_messages_sent_before(self, cutoff: datetime) -> None:
         """Delete every message sent before a time; Conversations stay.
 
