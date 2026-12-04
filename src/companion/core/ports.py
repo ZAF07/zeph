@@ -1426,10 +1426,10 @@ class FormulationRepository(Protocol):
         ...
 
     def update_statuses(self, changed: Sequence[Formulation]) -> None:
-        """Store some Formulations' status and when they were shared.
+        """Store some Formulations' status, sharing and the User's reactions.
 
         Args:
-            changed: The Formulations, with their new status.
+            changed: The Formulations, with their new status and reactions.
         """
         ...
 
@@ -1612,6 +1612,17 @@ class CuriosityRepository(Protocol):
 
         Returns:
             The Curiosities.
+        """
+        ...
+
+    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Curiosities that shares or explores a Formulation.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
         """
         ...
 

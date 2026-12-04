@@ -48,6 +48,7 @@ LIMITS = FormulationLimits(
     open_per_user=5,
     exploring_at_once=1,
     share_gap=timedelta(days=7),
+    next_share_after=timedelta(days=14),
 )
 HYPOTHESISED = FormulationStatus.HYPOTHESISED
 EXPLORING = FormulationStatus.EXPLORING

@@ -17,6 +17,15 @@ from companion.core.curiosities import (
     offered_under,
     why_none_asked,
 )
+from companion.core.formulation_read import (
+    NO_FORMULATIONS_IN_MIND,
+    FormulationsInMind,
+    describe_formulations_for_reply_plan,
+    formulations_in_mind,
+    read_formulations_said,
+    with_pinned_knowledge,
+)
+from companion.core.formulation_rules import count_evidence_by_formulation
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -383,6 +392,7 @@ def describe_message_for_reply_plan(
     last_conversation_where: str = "",
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
+    formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -412,12 +422,15 @@ def describe_message_for_reply_plan(
             Conversation among the Recent Messages; None for none.
         check_in_aim: The Learning Aim the Check-in they are replying to
             carried; None unless this is the Conversation's first Reply Plan.
+        formulations: The User's Formulations, sorted into those it may say
+            and those it keeps silent.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
         (left out while they are struggling), Needs, Moves and which each
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
+        User's Formulations (those told and those not), the
         User's open Curiosities whose time has come and how each Need treats
         them, the topics they asked to drop, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
@@ -446,6 +459,9 @@ def describe_message_for_reply_plan(
         format_knowledge_entry_for_choosing(number, entry)
         for number, entry in knowledge_entries.items()
     )
+    knowledge_numbers = {
+        entry.version_id: number for number, entry in knowledge_entries.items()
+    }
     check_in_section = (
         "\n\nA Check-in with them is due. Check-in Kinds you may weave in:\n"
         + "\n".join(f"- {kind.name}: {kind.description}" for kind in check_in_kinds)
@@ -476,6 +492,7 @@ def describe_message_for_reply_plan(
         f"\n\nLife Threads in mind: those this message reminds you of, open "
         f"ones first, then those from earlier in this Conversation:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}"
+        f"{describe_formulations_for_reply_plan(formulations, knowledge_numbers)}"
         f"\n\nTheir open Curiosities: things you've been wondering about them, "
         f"whose time has come:\n"
         f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
@@ -777,6 +794,7 @@ def read_reply_plan_form(
     due: DueCuriosities,
     knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
+    formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
 ) -> ReplyPlanForm | None:
     """Read the Reply Plan model's JSON form.
 
@@ -789,6 +807,8 @@ def read_reply_plan_form(
     allowed, and a missing or odd "ask_why" as not said. The Read is said
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
+    The Formulations the Read draws on are named by their numbers among the
+    sayable ones, and kept only when the Read is said.
 
     Args:
         answer: The model's answer.
@@ -798,6 +818,7 @@ def read_reply_plan_form(
             number.
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
+        formulations: The Formulations it was shown.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -838,6 +859,9 @@ def read_reply_plan_form(
         where_we_are=read_form_text(parsed.get("where_we_are")),
         read=read,
         say_read=say_read,
+        formulations_said=read_formulations_said(
+            parsed.get("formulations_said"), formulations, say_read
+        ),
         check_in=read_check_in_choice(parsed.get("check_in"), check_in_kinds),
         curiosity_not_asked_why=read_form_text(parsed.get("no_curiosity_why")),
         curiosity_taken=read_curiosity_taken(parsed.get("curiosity_taken"), due),
@@ -1324,7 +1348,12 @@ class ReplyPlanService:
             earlier,
             snapshot.settings.get(FOLLOW_UPS_PER_CONVERSATION),
         )
-        knowledge_entries = number_knowledge_entries(knowledge_candidates)
+        formulations = self._formulations_in_mind(snapshot)
+        knowledge_entries = number_knowledge_entries(
+            with_pinned_knowledge(
+                knowledge_candidates, self._pinned_knowledge(snapshot, formulations)
+            )
+        )
         previous_plans = self._previous_conversation_plans(recent)
         previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
         previous_aim = last_held_aim(previous_plans)
@@ -1350,12 +1379,14 @@ class ReplyPlanService:
                 previous_where,
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
+                formulations,
             ),
             reminded,
             due,
             knowledge_entries,
             check_in_kinds,
             past_days.append,
+            formulations,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1431,6 +1462,41 @@ class ReplyPlanService:
             shape=shape,
         )
 
+    def _formulations_in_mind(self, snapshot: UserSnapshot) -> FormulationsInMind:
+        """Read the User's Formulations, sorted into sayable and silent.
+
+        Args:
+            snapshot: The User being answered.
+
+        Returns:
+            Their Formulations, as the Reply Plan is shown them.
+        """
+        store = self._repositories.formulations
+        user_id = snapshot.user.id
+        return formulations_in_mind(
+            store.list_for_user(user_id),
+            count_evidence_by_formulation(store.list_assessed(user_id)),
+        )
+
+    def _pinned_knowledge(
+        self, snapshot: UserSnapshot, formulations: FormulationsInMind
+    ) -> list[KnowledgeEntry]:
+        """Read the knowledge entries the sayable Formulations are pinned to.
+
+        Args:
+            snapshot: The User being answered.
+            formulations: Their Formulations, sorted.
+
+        Returns:
+            The still published entries, in the order of the Formulations;
+            none when Knowledge doesn't work for the User.
+        """
+        if not formulations.pinned or not snapshot.works(Feature.KNOWLEDGE):
+            return []
+        return self._repositories.knowledge_base.published(
+            list(dict.fromkeys(formulations.pinned.values()))
+        )
+
     def _previous_conversation_plans(self, recent: RecentMessages) -> list[ReplyPlan]:
         """List the Reply Plans of the previous Conversation among the Recent Messages.
 
@@ -1497,6 +1563,7 @@ class ReplyPlanService:
         knowledge_entries: dict[int, KnowledgeEntry],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
+        formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
     ) -> ReplyPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1512,6 +1579,7 @@ class ReplyPlanService:
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
                 tool read.
+            formulations: The Formulations it was shown.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1541,6 +1609,7 @@ class ReplyPlanService:
             due,
             knowledge_entries,
             check_in_kinds,
+            formulations,
         )
         if form is None:
             logger.warning(

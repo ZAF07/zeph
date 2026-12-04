@@ -2530,10 +2530,13 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         form: The form.
 
     Returns:
-        The form, with each Thread's, Curiosity's and knowledge version's
-        ID as text, the Learning Aim's too.
+        The form, with each Thread's, Curiosity's, knowledge version's and
+        Formulation's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
+    values["formulations_said"] = [
+        str(formulation_id) for formulation_id in form.formulations_said
+    ]
     for field_name in ("bring_up", "left_alone"):
         values[field_name] = [
             {**item, "thread_id": str(item["thread_id"])} for item in values[field_name]
@@ -2582,8 +2585,8 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    said why no Curiosity was asked or held a
-    Learning Aim, reads as having none.
+    said why no Curiosity was asked, held a Learning Aim or named the
+    Formulations its Read drew on, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2652,6 +2655,10 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
+        formulations_said=tuple(
+            UUID(formulation_id)
+            for formulation_id in stored.get("formulations_said") or []
+        ),
     )
 
 
@@ -3376,6 +3383,26 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(curiosities.c.raised_conversation_id == conversation_id)
                 .order_by(curiosities.c.raised_at, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Curiosities that shares or explores a Formulation.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .where(
+                    curiosities.c.user_id == user_id,
+                    curiosities.c.formulation_id.is_not(None),
+                )
+                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 
@@ -6162,6 +6189,9 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         shared_at=row.shared_at,
         recognised_at=row.recognised_at,
         rejected_at=row.rejected_at,
+        reacted_at=row.reacted_at,
+        brush_offs=row.brush_offs,
+        brushed_off_at=row.brushed_off_at,
     )
 
 
@@ -6712,10 +6742,10 @@ class PostgresFormulationRepository:
                 )
 
     def update_statuses(self, changed: Sequence[Formulation]) -> None:
-        """Store some Formulations' status and when they were shared.
+        """Store some Formulations' status, sharing and the User's reactions.
 
         Args:
-            changed: The Formulations, with their new status.
+            changed: The Formulations, with their new status and reactions.
         """
         with self._database.begin() as connection:
             for formulation in changed:
@@ -6725,6 +6755,11 @@ class PostgresFormulationRepository:
                     .values(
                         status=formulation.status.value,
                         shared_at=formulation.shared_at,
+                        recognised_at=formulation.recognised_at,
+                        rejected_at=formulation.rejected_at,
+                        reacted_at=formulation.reacted_at,
+                        brush_offs=formulation.brush_offs,
+                        brushed_off_at=formulation.brushed_off_at,
                         updated_at=formulation.updated_at,
                     )
                 )

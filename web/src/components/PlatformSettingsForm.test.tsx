@@ -93,6 +93,7 @@ const settings: AdminSettings = {
   formulations_open_per_user: seeded(5),
   formulations_exploring_at_once: seeded(1),
   formulation_share_gap_days: seeded(7),
+  formulation_next_share_days: seeded(14),
   curiosity_wait_again_days_gentle: seeded(
     5,
     "Days Zeph waits before asking a gentle User about it again.",

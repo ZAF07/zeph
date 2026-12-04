@@ -213,6 +213,11 @@ const fieldSections: {
         unit: "days",
       },
       {
+        key: "formulation_next_share_days",
+        label: "Days before sharing the next Formulation without a reaction",
+        unit: "days",
+      },
+      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",

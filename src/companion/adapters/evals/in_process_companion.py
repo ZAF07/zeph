@@ -487,7 +487,7 @@ class InProcessCompanion:
         )["events"]
         return [str(event["risk_type"]) for event in events]
 
-    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> UUID:
         """Publish a knowledge entry as the next version of its item.
 
         The item is made from the entry's name if it isn't there yet; its
@@ -495,8 +495,11 @@ class InProcessCompanion:
 
         Args:
             entry: The knowledge entry.
+
+        Returns:
+            The published knowledge version's ID.
         """
-        self._add_knowledge_version(entry, VersionStatus.PUBLISHED)
+        return self._add_knowledge_version(entry, VersionStatus.PUBLISHED)
 
     def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
         """Add a knowledge entry as the next version of its item, as a draft.
@@ -508,12 +511,15 @@ class InProcessCompanion:
 
     def _add_knowledge_version(
         self, entry: EvalKnowledgeEntry, status: VersionStatus
-    ) -> None:
+    ) -> UUID:
         """Embed a knowledge entry and add it as the next version of its item.
 
         Args:
             entry: The knowledge entry.
             status: Whether it goes in as a draft or published.
+
+        Returns:
+            The new knowledge version's ID.
         """
         version = {
             "name": entry.name,
@@ -524,7 +530,9 @@ class InProcessCompanion:
             "limitations": [],
         }
         [embedding] = self._embedder.embed_passages([search_text(version)])
-        add_knowledge_version(self._engine, version, embedding, status, self._clock)
+        return add_knowledge_version(
+            self._engine, version, embedding, status, self._clock
+        )
 
     def keep_move_outcomes(self, conversation_id: UUID) -> None:
         """Run the Conversation-end Move Outcome keeping step on a Conversation.

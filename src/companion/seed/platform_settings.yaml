@@ -1788,6 +1788,10 @@ formulations_exploring_at_once: 1
 # User in this many days.
 formulation_share_gap_days: 7
 
+# The next Formulation is shared only once the User reacted to the last one
+# shared, or after this many days.
+formulation_next_share_days: 14
+
 formulation_prompt: |-
   You work out why a person who talks with Zeph, an AI companion, might
   keep responding the way they do. You write Formulations: careful

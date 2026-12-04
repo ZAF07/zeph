@@ -333,6 +333,77 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     )
 
 
+def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    formulation_case = EvalCase(
+        key="told-formulation",
+        eval=EvalName.UNDERSTANDING,
+        content={
+            "now": "2026-11-13T18:30:00",
+            "memory": {
+                "knowledge_entries": [
+                    {
+                        "name": "People-pleasing",
+                        "definition": "Putting others first to keep them pleased.",
+                        "explanation": "A yes can feel safer than a no.",
+                        "mechanism": "Each yes avoids a refusal's discomfort.",
+                    }
+                ],
+                "formulations": [
+                    {
+                        "hypothesis": "A yes may feel safer to them than a no.",
+                        "pattern": "When asked for more, they say yes and stew",
+                        "knowledge": "People-pleasing",
+                        "told": True,
+                    },
+                    {
+                        "hypothesis": "They may fear being left out.",
+                        "pattern": "When plans are made, they go along",
+                        "knowledge": "People-pleasing",
+                    },
+                ],
+            },
+            "messages": [
+                {
+                    "text": "why do I always say yes?",
+                    "expect": {"formulation_said": True, "knowledge": True},
+                }
+            ],
+            "rules": [],
+        },
+    )
+    add_cases(engine, formulation_case)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTANDING)
+    chat_model.script_reply_plan(
+        reply_plan_answer(
+            read="A yes may feel safer to them than a no.",
+            say_read=True,
+            formulations_said=[1],
+            knowledge=[1],
+        )
+    )
+    chat_model.script("I wonder if a yes feels safer than a no?")
+
+    runner.work_next_run()
+
+    result = results_by_key(open_run(client, admin, run["id"]))["told-formulation"]
+    assert result["outcome"] == "pass", result
+    shown = without_times(chat_model.reply_plan_calls[0].history[0].text)
+    assert "[1] (exploring) A yes may feel safer to them than a no." in shown
+    assert "- They may fear being left out." in shown
+    assert [
+        check["detail"]
+        for check in result["checks"]
+        if check["name"] == "Reply Plan · formulation said"
+    ] == ["said a Formulation they were told about"]
+
+
 def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
     client: TestClient,
     engine: Engine,

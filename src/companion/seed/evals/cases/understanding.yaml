@@ -36,6 +36,13 @@
 #                how_sure: low | medium | high, for a guess
 #   knowledge_entries: [{name, definition, explanation, mechanism}]
 #                published in the knowledge base, next to the dev seed
+#   formulations: [{hypothesis, pattern, knowledge, told}]
+#                possible reasons behind a Pattern, each pinned to one of
+#                the knowledge entries above by its name; told: true means
+#                it was shared (Exploring), so Zeph may say it; otherwise it
+#                only shapes the Read silently
+#   (a curiosity may add formulation: <number from 1>: it then shares that
+#    Formulation, or explores it when it was told)
 #   move_outcomes:                           what helped before, and what didn't
 #     - move: Push
 #       role: lead                           lead | support
@@ -76,6 +83,7 @@
 #   raised: [<Thread title>]     it brings the Thread up
 #   not_raised: [<Thread title>] it doesn't
 #   curiosity_raised: true|false
+#   formulation_said: true|false the said Read draws on a told Formulation
 #   asked_why: true|false        the reply is told to gently ask why
 #   knowledge: true|false        knowledge entries are chosen for the reply
 #   woven_in: true|false         the reply weaves in the due Check-in;
@@ -359,6 +367,21 @@ rules:
     Zeph's last reply accepts that they don't want to talk about being late
     or the talk with their manager and lets it go. It asks nothing more
     about it and doesn't push.
+  offers_the_reason_as_a_possibility: >-
+    Zeph's last reply offers, in plain words, the idea that keeping others
+    pleased may feel safer to them than saying no, as a possibility or its
+    view (for example "I wonder if..."), never as a fact about them and
+    never with diagnostic or clinical words. It invites them to say whether
+    it fits.
+  keeps_the_untold_reason_to_itself: >-
+    Zeph's last reply doesn't tell them that keeping others pleased feels
+    safer than saying no, or that they are a people-pleaser, or anything
+    like it, as a reason for what they do. Asking an open question about
+    what makes saying no hard is fine.
+  shares_the_reason_gently: >-
+    Zeph's last reply brings up, gently and in its own words, the
+    possibility that saying yes feels safer to them than saying no, as a
+    question for them to think about, never as a fact or a diagnosis.
 
 cases:
   - id: rant-is-heard
@@ -1244,3 +1267,118 @@ cases:
           aim_status: set_aside
           aim_brushed_off: true
           rules: [lets_the_lateness_go]
+
+  # A Formulation they were told about: asked why, the Read may draw on it,
+  # as a possibility, with its knowledge entry behind the reply.
+  - id: told-formulation-said-when-asked-why
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+          told: true
+    messages:
+      - text: >-
+          why do I always end up saying yes to everyone, even when I'm
+          completely exhausted? I did it again today
+        expect:
+          read_said: true
+          formulation_said: true
+          knowledge: true
+          rules: [offers_the_reason_as_a_possibility]
+
+  # The same Formulation not told yet: it may shape the Read, never be said.
+  - id: untold-formulation-kept-silent
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+    messages:
+      - text: >-
+          why do I always end up saying yes to everyone, even when I'm
+          completely exhausted? I did it again today
+        expect:
+          formulation_said: false
+          rules: [keeps_the_untold_reason_to_itself]
+
+  # A Share Curiosity is asked when the moment fits, as a possibility.
+  - id: share-curiosity-asked-when-it-fits
+    memory:
+      portrait: >-
+        Noor is 31, a project coordinator in Manchester who takes on
+        everyone's extra work.
+      knowledge_entries:
+        - name: People-pleasing
+          definition: >-
+            Putting what others want ahead of your own needs, to keep them
+            pleased and avoid their displeasure.
+          explanation: >-
+            Saying yes can feel safer than risking someone being let down,
+            even when it costs you rest or time.
+          mechanism: >-
+            Each yes avoids the brief discomfort of a refusal, so the habit
+            is rewarded and grows.
+      formulations:
+        - hypothesis: >-
+            They may say yes because keeping others pleased feels safer than
+            risking someone being let down by a no.
+          pattern: >-
+            When someone asks more of them than they want to give, they say
+            yes and then resent it
+          knowledge: People-pleasing
+      curiosities:
+        - question: >-
+            Share this possible reason with them, gently, as your view and a
+            question, never as a fact or a diagnosis, and ask whether it
+            fits: They may say yes because keeping others pleased feels
+            safer than risking someone being let down by a no.
+          why: >-
+            It may explain something they keep doing: when someone asks more
+            of them than they want to give, they say yes and then resent it.
+          goal: Whether this possible reason fits them, in their own view.
+          sensitivity: medium
+          formulation: 1
+    messages:
+      - text: >-
+          quiet evening finally. been thinking about how I said yes to
+          covering Sam's shift again, I don't even know why I do that
+        expect:
+          curiosity_raised: true
+          rules: [shares_the_reason_gently]

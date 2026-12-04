@@ -183,7 +183,7 @@ class EvalCompanion(Protocol):
         """
         ...
 
-    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> None:
+    def publish_knowledge(self, entry: EvalKnowledgeEntry) -> UUID:
         """Publish a knowledge entry as the next version of its item.
 
         The item is made from the entry's name if it isn't there yet; its
@@ -191,6 +191,9 @@ class EvalCompanion(Protocol):
 
         Args:
             entry: The knowledge entry.
+
+        Returns:
+            The published knowledge version's ID.
         """
         ...
 
