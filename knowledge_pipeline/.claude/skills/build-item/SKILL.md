@@ -1,0 +1,71 @@
+---
+name: build-item
+description: End-to-end pipeline to turn one idea (or a batch from batches/) into a fact-checked knowledge item JSON for Zeph, then load it into the local database as a draft once the owner approves. Use when the user says "build <item>", "run the batch", "make a knowledge item about X", or "load/publish <slug>".
+---
+
+# Build item
+
+Orchestrate the pipeline for one item, or for each item in a batch. You are the director. You delegate each stage to its agent, hold the gates and run the scripts. You do not do any stage's work yourself.
+
+Everything is a file under `items/<slug>/`, so the pipeline can resume and any stage can be run alone.
+
+## Setup (once per item)
+
+1. Find the item in the batch file (`batches/*.md`), or take it from the user: slug, name, type, framework (a slug in `frameworks.json`), and why.
+2. Create `items/<slug>/brief.md` with those fields. If `items/<slug>/` already exists, read it and resume from the first missing file.
+3. If the slug is one of the 10 seeded items, say so. Loading it adds a new version; the seeded one stays as it is.
+
+## The stages
+
+| # | Stage | Runs | Writes | Gate |
+|---|---|---|---|---|
+| 1 | Research | `researcher` | `research.md` | — |
+| 2 | Fact-check | `fact-checker` | `fact-check.md` | **HARD**: `./kp tier --audit <slug>` and `./kp tier --dois <slug>` exit 0 |
+| 3 | Write | `item-writer` | `item.json` | — |
+| 4 | Critique | `item-critic` | `critique.md` | loops to 3 (max 3 rounds) |
+| 5 | Lint | you | — | **HARD**: `./kp lint <slug>` exits 0 |
+| 6 | Owner review | the owner | edits `item.json` | **OWNER APPROVES** |
+| 7 | Load as draft | you | database | `./kp load <slug>` exits 0 |
+| 8 | Publish (later) | you, when asked | database | **OWNER ASKS** |
+
+Delegate each agent stage with the Agent tool, giving the exact folder `items/<slug>/`. Items in a batch are independent: run up to 4 at a time through stages 1–5, then bring them to the owner together.
+
+## The gates
+
+**Stage 2: fact-check (hard).** Run both commands yourself; don't trust the agent's report. If they fail, send the failures back to the fact-checker, once. If the fact-checker says the evidence is too thin, STOP that item and tell the owner why. Never push a thin item forward.
+
+**Stage 4: critique loop.** On `REVISE`, hand `critique.md` back to the item-writer, then critique again. On `BLOCKED`, stop and tell the owner what's missing upstream. After 3 rounds without PASS, stop and escalate.
+
+**Stage 5: lint (hard).** Run `./kp lint <slug>` yourself. It must exit 0.
+
+**Stage 6: owner review.** For each item, show:
+- the definition
+- the indicators
+- the limitations
+- the claims, each with its epistemic status and sources
+- the tier spread
+- any WARNs from the audit or lint
+
+Tell the owner they can **edit `items/<slug>/item.json` directly** rather than describe changes. After an edit, run `./kp lint <slug>` again. Load only what the owner approves, by name.
+
+**Stage 7: load as draft.** Run `./kp load <slug> ...`. It:
+- lints again
+- embeds with fastembed `BAAI/bge-small-en-v1.5`
+- writes each item in one transaction as `draft`
+- refuses any database that isn't local
+- prints the note's checks and the counts per table
+
+Report the output as it is. A re-run of an unchanged file adds nothing. A changed file replaces its own earlier draft.
+
+**Stage 8: publish (only when the owner asks).** Run `./kp publish <slug> ... --reviewer "<owner's name>"`. It retires the old published version first, then publishes the draft with `reviewed_by` and `reviewed_at`. Report the checks.
+
+## Rules
+
+- **Local database only.** `kp` refuses anything else. Never try to get around it. Never point it at production.
+- **Never create, alter or drop tables, columns or enums.** If a table is missing, stop and say so.
+- **Never edit or delete seeded rows**, except framework text. Improve a seeded item by loading a new version. After `frameworks.json` changes, run `./kp frameworks` before loading.
+- **English only. No diagnoses.**
+
+## When finished
+
+A table, one row per item: slug, stage reached, claims, indicators, audit, lint, loaded (yes/no). Then anything that needs the owner (thin items, tiers to add to `tiers.yaml`, frameworks to add to `frameworks.json`).

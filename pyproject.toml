@@ -66,5 +66,5 @@ ban-relative-imports = "all"
 
 [tool.mypy]
 strict = true
-files = ["src", "scripts"]
+files = ["src", "scripts", "knowledge_pipeline"]
 plugins = ["pydantic.mypy"]

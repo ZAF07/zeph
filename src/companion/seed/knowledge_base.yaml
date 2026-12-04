@@ -18,51 +18,111 @@ frameworks:
     name: Cognitive behavioural therapy
     domain: psychology
     description: >-
-      A family of approaches that look at how thoughts, feelings and actions
-      keep each other going.
-    purpose: Explains how habits of thinking keep a difficulty going.
-    limitations: Says less about where a habit came from in someone's past.
+      A family of psychological approaches that examines how interpretations
+      of situations, automatic thoughts, underlying beliefs, emotions,
+      physical responses and behaviours interact and reinforce one another.
+    purpose: >-
+      Identify recurring thinking and behavioural patterns that maintain
+      difficulties, uncover underlying beliefs and assumptions, and explore
+      whether alternative interpretations or behaviours could lead to more
+      constructive outcomes.
+    limitations: >-
+      Does not explain every aspect of human behaviour or establish the
+      origins of beliefs with certainty. Negative emotions and thoughts are
+      not necessarily irrational. Biological, environmental, social and
+      historical factors must also be considered. Inferred beliefs and
+      cognitive distortions should be treated as hypotheses rather than
+      established facts.
   - slug: acceptance-and-commitment-therapy
     name: Acceptance and commitment therapy
     domain: psychology
     description: >-
-      An approach that helps people make room for hard thoughts and feelings
-      and act on what matters to them.
-    purpose: Explains how avoiding inner experiences narrows a life.
-    limitations: Its broad processes can be hard to pin down and measure.
+      An approach proposing that much suffering comes from struggling with or
+      avoiding painful thoughts, feelings and memories, and from getting
+      caught up in thoughts as if they were literal truths. Avoidance gives
+      short-term relief but narrows life away from what a person values.
+    purpose: >-
+      Notice where a person avoids inner experiences or is ruled by a thought,
+      at what cost to what they care about, and explore whether making room
+      for discomfort and acting on their values would open their life up
+      again.
+    limitations: >-
+      Does not say a thought is true or false, and is not a reason to accept
+      situations that are harmful or should be changed. Some avoidance is
+      sensible. Its processes (such as 'psychological flexibility') are broad
+      and hard to measure. A person's values are theirs to name; Zeph should
+      not assume what they are.
   - slug: self-compassion-research
     name: Self-compassion research
     domain: psychology
     description: >-
-      Research on treating yourself with the kindness you would give a friend
-      when things go wrong.
-    purpose: Explains how a kind inner stance supports coping.
-    limitations: Most studies are self-report and correlational.
+      Research proposing that how people treat themselves when they fail or
+      suffer matters: responding with kindness, a sense that struggle is part
+      of being human, and balanced awareness of pain, rather than harsh
+      self-criticism, isolation or getting swept up in it.
+    purpose: >-
+      Notice how a person talks to themselves after a setback, whether
+      self-criticism is driving or blocking them, and explore whether a
+      kinder, more balanced stance would help them cope and keep going.
+    limitations: >-
+      Most evidence is self-report and correlational, so it shows links more
+      than causes. Self-compassion is not self-pity, excuse-making or lowering
+      standards, and some people find it uncomfortable at first. Harsh
+      self-talk may come from real pressures or past experiences that kindness
+      alone does not resolve.
   - slug: interpersonal-psychology
     name: Interpersonal and personality psychology
     domain: psychology
     description: >-
-      Research on how people relate to others and the stable ways they tend
-      to do so.
-    purpose: Explains patterns in how people care for others and themselves.
-    limitations: Traits describe tendencies, not fixed facts about a person.
+      Research on the stable ways people tend to think, feel and act across
+      situations, and on how they relate to others: how they seek approval,
+      handle conflict, give and take care, and protect their sense of worth in
+      relationships.
+    purpose: >-
+      Identify recurring patterns in how a person relates to others and sees
+      themselves, what each pattern protects or gains for them, and where it
+      costs them, across work, friendships, family and partners.
+    limitations: >-
+      Traits describe tendencies, not fixed facts about a person, and
+      behaviour depends heavily on the situation and culture. A pattern seen
+      in one relationship may not hold in others. Zeph should not label a
+      person's personality or assume why they relate as they do.
   - slug: stoicism
     name: Stoicism
     domain: philosophy
     description: >-
-      An ancient Greek and Roman philosophy about living well by focusing on
-      what is up to you.
-    purpose: Offers ways to meet difficulty with steadiness.
+      An ancient Greek and Roman philosophy holding that distress comes less
+      from events than from our judgements about them, and that a good life
+      comes from acting well, with reason and virtue, while accepting what is
+      not in our control.
+    purpose: >-
+      Help a person separate what is up to them from what is not, examine the
+      judgements behind their distress, and find steadier ways to meet
+      difficulty, loss and other people's behaviour.
     limitations: >-
-      Can be misread as suppressing feelings, which the Stoics did not mean.
+      Not a psychological treatment, and its claims are philosophical, not
+      tested. Often misread as suppressing feelings or not caring, which the
+      Stoics did not mean. Some distress is a fitting response to real harm or
+      injustice, and 'it's outside your control' must not be used to dismiss a
+      problem a person can or should act on.
   - slug: mindfulness
     name: Mindfulness
     domain: mindfulness
     description: >-
-      Paying attention to the present moment on purpose, with openness and
-      without judging it.
-    purpose: Offers ways to notice thoughts and feelings without being run by them.
-    limitations: Not a fix for everything; some people find it unsettling at first.
+      Practices, rooted in Buddhist contemplative traditions and adapted in
+      modern psychology, that train paying attention to present experience on
+      purpose and without judging it, so thoughts, feelings and sensations are
+      seen as passing events rather than facts or commands.
+    purpose: >-
+      Notice when a person is caught in autopilot, rumination or reactivity,
+      and explore whether stepping back to observe their experience, or a
+      specific practice, could give them more room to choose how to respond.
+    limitations: >-
+      Not a cure-all: effects in studies are often modest, and much research
+      is small or uncontrolled. For some people, especially after trauma,
+      turning attention inward can raise distress. Being present does not
+      replace acting on real problems, and secular mindfulness simplifies the
+      traditions it comes from.
 
 sources:
   - key: shafran-2002
