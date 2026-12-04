@@ -887,22 +887,45 @@ class FormulationKeeper:
         Args:
             snapshot: The User whose Conversation it was.
         """
+        self._keep(
+            snapshot, snapshot.settings.get(FORMULATION_CALLS_PER_CONVERSATION_END)
+        )
+
+    def keep_all_for(self, snapshot: UserSnapshot) -> None:
+        """Make every Formulation call the User's evidence asks for, with no cap.
+
+        Used once at the end of a User's Intelligence backfill, so their
+        Formulations are written from all their past Conversations at once.
+
+        Args:
+            snapshot: The User whose backfill is done.
+        """
+        self._keep(snapshot, None)
+
+    def _keep(self, snapshot: UserSnapshot, most_calls: int | None) -> None:
+        """Make the Formulation calls asked for, then set every status.
+
+        A call that fails is logged and the others still run.
+
+        Args:
+            snapshot: The User whose Formulations to keep.
+            most_calls: The most calls to make, the ones with the most new
+                evidence first; None makes every one.
+        """
         user_id = snapshot.user.id
         patterns, formulations = (
             self._repositories.patterns,
             self._repositories.formulations,
         )
         linked = patterns.list_observations(user_id)
-        work = pick_work(
-            list_work(
-                patterns.list_for_user(user_id),
-                formulations.list_for_user(user_id),
-                linked,
-                formulations.list_assessed(user_id),
-                self._repositories.knowledge_base.last_published_at(),
-            ),
-            snapshot.settings.get(FORMULATION_CALLS_PER_CONVERSATION_END),
+        all_work = list_work(
+            patterns.list_for_user(user_id),
+            formulations.list_for_user(user_id),
+            linked,
+            formulations.list_assessed(user_id),
+            self._repositories.knowledge_base.last_published_at(),
         )
+        work = pick_work(all_work, len(all_work) if most_calls is None else most_calls)
         remembered = RememberedFacts(
             memory_items=self._repositories.user_memory.list_items(user_id),
             categories=self._repositories.memory_categories.list_all(),

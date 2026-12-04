@@ -53,9 +53,10 @@ class ScheduledWork:
     def tick(self) -> None:
         """Process quiet Conversations, rewrite Portraits, send Check-ins, tidy up.
 
-        Before the ended Conversations are processed, each User's next
-        Conversation awaiting the one-time Intelligence backfill is backfilled.
-        A User's ended Conversations wait until their backfill is done, so
+        Before the ended Conversations are processed, the one-time
+        Intelligence backfill of each User awaiting it is queued, to run in the
+        background. A User's ended Conversations wait until their backfill is
+        done, so
         their Observations are always written oldest first. Old data is
         messages past the retention period and auth accounts still to delete.
         A Conversation whose processing fails, or an auth account whose
@@ -69,7 +70,7 @@ class ScheduledWork:
         conversations.end_quiet(
             quiet_since=now - settings.get(CONVERSATION_QUIET_GAP), ended_at=now
         )
-        awaiting_backfill = self._intelligence_backfill.run_next(settings)
+        awaiting_backfill = self._intelligence_backfill.start(settings)
         for conversation in conversations.list_ended_unprocessed():
             if conversation.user_id in awaiting_backfill:
                 continue

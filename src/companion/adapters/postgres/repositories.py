@@ -1556,18 +1556,23 @@ class PostgresConversationRepository:
             ).all()
         return [_to_conversation(row) for row in rows]
 
-    def list_next_to_backfill(self) -> list[Conversation]:
-        """List each User's oldest Conversation awaiting the Intelligence backfill.
+    def list_to_backfill(self, user_id: UUID) -> list[Conversation]:
+        """List a User's Conversations awaiting the Intelligence backfill.
+
+        Args:
+            user_id: The User's ID.
 
         Returns:
-            At most one Conversation per User: their oldest one still marked.
+            The Conversations, oldest first.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
                 select(conversations)
-                .where(conversations.c.awaits_intelligence_backfill)
-                .order_by(conversations.c.user_id, conversations.c.started_at)
-                .ext(distinct_on(conversations.c.user_id))
+                .where(
+                    conversations.c.user_id == user_id,
+                    conversations.c.awaits_intelligence_backfill,
+                )
+                .order_by(conversations.c.started_at)
             ).all()
         return [_to_conversation(row) for row in rows]
 
@@ -6297,6 +6302,27 @@ class PostgresObservationRepository:
                     ]
                 )
             )
+
+    def exist_for_conversation(self, conversation_id: UUID) -> bool:
+        """Tell whether any Observation came from a Conversation's messages.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            True when at least one did.
+        """
+        with self._database.connect() as connection:
+            found = connection.execute(
+                select(observations.c.id)
+                .join(
+                    conversation_messages,
+                    conversation_messages.c.id == observations.c.message_id,
+                )
+                .where(conversation_messages.c.conversation_id == conversation_id)
+                .limit(1)
+            ).first()
+        return found is not None
 
     def list_closest_earlier(
         self,

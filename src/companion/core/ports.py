@@ -812,11 +812,14 @@ class ConversationRepository(Protocol):
         """
         ...
 
-    def list_next_to_backfill(self) -> list[Conversation]:
-        """List each User's oldest Conversation awaiting the Intelligence backfill.
+    def list_to_backfill(self, user_id: UUID) -> list[Conversation]:
+        """List a User's Conversations awaiting the Intelligence backfill.
+
+        Args:
+            user_id: The User's ID.
 
         Returns:
-            At most one Conversation per User: their oldest one still marked.
+            The Conversations, oldest first.
         """
         ...
 
@@ -1276,6 +1279,17 @@ class ObservationRepository(Protocol):
 
         Args:
             observations_to_save: The Observations to save.
+        """
+        ...
+
+    def exist_for_conversation(self, conversation_id: UUID) -> bool:
+        """Tell whether any Observation came from a Conversation's messages.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            True when at least one did.
         """
         ...
 
