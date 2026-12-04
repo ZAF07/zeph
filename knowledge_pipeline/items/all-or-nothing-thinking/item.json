@@ -1,0 +1,557 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "all-or-nothing-thinking",
+    "name": "All-or-nothing thinking",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Judging things in two extreme boxes, such as success or failure, good or bad, and not seeing the shades of grey in between (\"I got a B+, so I failed\"). It is about squeezing a mixed result into one of two boxes, not about predicting the worst or expecting a bad pattern to repeat.",
+    "explanation": "From the inside, it feels like simply seeing things as they are: the result was either good enough or it wasn't, the friend is either on your side or not. A clear answer can feel safer than a messy \"partly\". The catch is that most results are partly good, so a lot of ordinary days end up in the \"failure\" box. Zeph could explore what the person counts as success, what the middle ground would look like, what part of the result did go well, and what they would say to a friend who got the same result.",
+    "mechanism": "Two boxes make judging quick and simple, and some researchers think this can help fast decisions. In CBT (cognitive behavioural therapy, a common talking therapy) models of perfectionism, self-worth rests on meeting high standards: falling short brings harsh self-criticism, and meeting them leads to raising the bar, so \"good enough\" never counts. All-or-nothing judging is thought to be one of the thinking styles behind this. Clinicians also describe a pattern where one slip on a diet, habit or plan feels like total failure (\"I've blown it\"), bringing guilt that makes giving up on the whole plan more likely; this route is likely but has not been tested for all-or-nothing thinking directly.",
+    "components": [
+      {
+        "name": "Preferring clear-cut answers",
+        "description": "Liking things to be one way or the other and feeling uneasy with \"it depends\". One part on one questionnaire (Oshio's Dichotomous Thinking Inventory)."
+      },
+      {
+        "name": "Believing things really are all-or-nothing",
+        "description": "Believing that things truly fall into two categories, not just finding it easier to sort them that way. Another part on the same questionnaire."
+      },
+      {
+        "name": "Profit-and-loss thinking",
+        "description": "The third part on the same questionnaire. The source gives only the name, so Zeph should not read much into it on its own."
+      }
+    ],
+    "indicators": [
+      "calls a good-but-not-perfect result a failure, like \"I got a B+, so I failed\" or \"90% isn't good enough\"",
+      "after one slip on a diet, budget or habit, says \"I've blown it now\" and drops the whole plan for the day or week",
+      "says the whole day, trip or evening was \"ruined\" by one bad moment",
+      "won't start or hand in something unless it can be done perfectly, saying \"if I can't do it properly, there's no point\"",
+      "after a goal goes mostly well, still calls it a fail because one part fell short",
+      "moves a friend from \"good\" to \"bad\" after one let-down, with nothing in between"
+    ],
+    "applicability": [
+      "When a person judges a mixed result at work, school, sport or a personal goal as a total failure, or as worthless unless it was perfect. People report this kind of thinking more about achievement than about friends and relationships.",
+      "When they describe one slip (a missed workout, a treat on a diet, an overspend) as having wrecked the whole plan, and they have given up on it since.",
+      "When they keep raising the bar after each success and say nothing they do is ever good enough.",
+      "When they sum up a day, a trip, a person or themselves with one extreme word like \"ruined\", \"useless\" or \"perfect\" after one moment that went badly or well."
+    ],
+    "limitations": [
+      "Saying \"always\" or \"never\" does not by itself mean someone thinks in black and white. \"I'm never going to find someone\" is usually overgeneralization (seeing one event as the start of an endless pattern). Words like \"ruined\", \"failure\" or \"perfect or worthless\" fit better, and even then a match is a guess to explore, not a fact about the person.",
+      "Not always a fault: some choices really are two-way (take the job or not), and some researchers think quick two-box sorting can help in risky situations. Zeph should not treat every clear-cut view as a thinking error.",
+      "Often confused with perfectionism (high standards with self-worth tied to them), catastrophising (expecting the worst outcome) and labelling (\"I'm a loser\"). All-or-nothing thinking is the two-box judging itself, which is thought to feed perfectionism; it is not the same thing. One study found it went more with the distressing side of high standards than the healthy side, so it is unlikely to be what drives success.",
+      "Whether black-and-white thinking marks borderline personality is contested, and studies disagree. Zeph should never link a person's thinking to any personality disorder.",
+      "Most evidence is from questionnaires at one point in time, in students, dieters or people in treatment. It shows links with low mood, perfectionism and weight regain, not causes, so Zeph should not say this thinking caused any of those."
+    ],
+    "aliases": [
+      "black-and-white thinking",
+      "dichotomous thinking",
+      "polarized thinking",
+      "polarised thinking",
+      "all or nothing thinking"
+    ],
+    "content": {}
+  },
+  "sources": [
+    {
+      "key": "apa-dichotomous-thinking",
+      "title": "Dichotomous thinking",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/dichotomous-thinking",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA Dictionary of Psychology",
+        "entry_updated": "2018-04-19"
+      }
+    },
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Adam Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "oshio-2009",
+      "title": "Development and validation of the Dichotomous Thinking Inventory",
+      "authors": [
+        "Atsushi Oshio"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.2224/sbp.2009.37.6.729",
+      "url": "https://doi.org/10.2224/sbp.2009.37.6.729",
+      "publisher": "Scientific Journal Publishers",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Behavior and Personality: An International Journal"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: A cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/s0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "egan-2007",
+      "title": "The role of dichotomous thinking and rigidity in perfectionism",
+      "authors": [
+        "Sarah J. Egan",
+        "Jan P. Piek",
+        "Murray J. Dyck",
+        "Clare S. Rees"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2007.02.002",
+      "url": "https://doi.org/10.1016/j.brat.2007.02.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "larimer-1999",
+      "title": "Relapse prevention: An overview of Marlatt's cognitive-behavioral model",
+      "authors": [
+        "Mary E. Larimer",
+        "Rebekka S. Palmer",
+        "G. Alan Marlatt"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6760427/",
+      "publisher": "National Institute on Alcohol Abuse and Alcoholism",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Alcohol Research & Health"
+      }
+    },
+    {
+      "key": "polivy-2010",
+      "title": "Getting a bigger slice of the pie. Effects on eating and emotion in restrained and unrestrained eaters",
+      "authors": [
+        "Janet Polivy",
+        "C. Peter Herman",
+        "Rajbir Deo"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.appet.2010.07.015",
+      "url": "https://doi.org/10.1016/j.appet.2010.07.015",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Appetite"
+      }
+    },
+    {
+      "key": "al-mosaiwi-2018",
+      "title": "In an absolute state: Elevated use of absolutist words is a marker specific to anxiety, depression, and suicidal ideation",
+      "authors": [
+        "Mohammed Al-Mosaiwi",
+        "Tom Johnstone"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/2167702617747074",
+      "url": "https://doi.org/10.1177/2167702617747074",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science"
+      }
+    },
+    {
+      "key": "napolitano-2007",
+      "title": "Dichotomous thinking in borderline personality disorder",
+      "authors": [
+        "Lisa A. Napolitano",
+        "Dean McKay"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-007-9123-4",
+      "url": "https://doi.org/10.1007/s10608-007-9123-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "sieswerda-2013",
+      "title": "Neither dichotomous nor split, but schema-related negative interpersonal evaluations characterize borderline patients",
+      "authors": [
+        "Simkje Sieswerda",
+        "Sven Barnow",
+        "Roel Verheul",
+        "Arnoud Arntz"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1521/pedi.2013.27.1.36",
+      "url": "https://doi.org/10.1521/pedi.2013.27.1.36",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Disorders"
+      }
+    },
+    {
+      "key": "oshio-2012",
+      "title": "An all-or-nothing thinking turns into darkness: Relations between dichotomous thinking and personality disorders",
+      "authors": [
+        "Atsushi Oshio"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1111/j.1468-5884.2012.00515.x",
+      "url": "https://doi.org/10.1111/j.1468-5884.2012.00515.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Japanese Psychological Research"
+      }
+    },
+    {
+      "key": "mieda-2023",
+      "title": "Association between individual differences in dichotomous thinking and current and childhood high-crime environments",
+      "authors": [
+        "Takahiro Mieda",
+        "Shinya Yoshino",
+        "Atsushi Oshio"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/14747049231218726",
+      "url": "https://doi.org/10.1177/14747049231218726",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Evolutionary Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "All-or-nothing (dichotomous, black-and-white) thinking means judging things in two extreme boxes, such as good or bad, success or failure, and not seeing the shades of grey in between (e.g. \"I either do great, or my performance is a failure\").",
+      "scope": "The standard CBT meaning, used in a psychology dictionary and on questionnaires tested in students and adults.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Research definitions are short dictionary or questionnaire wordings, not a tested model, so the edges of the idea are not sharply drawn."
+      ],
+      "evidence": [
+        {
+          "source": "apa-dichotomous-thinking",
+          "stance": "supports",
+          "source_locator": "Dictionary entry",
+          "evidence_summary": "Defines dichotomous thinking as thinking in polar opposites, only the best or the worst, with no middle ground; also called polarized thinking.",
+          "source_excerpt": "the tendency to think in terms of polar opposites"
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 3 (all-or-nothing thinking)",
+          "evidence_summary": "Describes all-or-nothing thinking as seeing something as either good or bad rather than in shades of grey, with the example of a student who gets a B+.",
+          "source_excerpt": "When a person considers something as being either good or bad, we call that all-or-nothing thinking"
+        },
+        {
+          "source": "oshio-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the Dichotomous Thinking Inventory as a self-report measure of a black-and-white thinking style.",
+          "source_excerpt": "a self-report measure used to assess a black-and-white cognitive thinking style or worldview"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "One questionnaire (Oshio's Dichotomous Thinking Inventory) splits it into three parts: preferring clear-cut answers (\"preference for dichotomy\"), believing things really fall into all-or-nothing categories (\"dichotomous belief\"), and \"profit-and-loss\" thinking.",
+      "scope": "One author's questionnaire; the three parts come from a statistical analysis of that one scale.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The three parts come from a statistical analysis of one scale, so other researchers may not split it the same way."
+      ],
+      "evidence": [
+        {
+          "source": "oshio-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A factor analysis of the scale found three parts: preference for dichotomy, dichotomous beliefs and profit-and-loss thinking.",
+          "source_excerpt": "Factor analysis of the DTI revealed 3 components: preference for dichotomy, dichotomous beliefs, and profit-and-loss thinking"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "CBT models of perfectionism describe a loop: self-worth rests on meeting high standards, falling short brings harsh self-criticism, and meeting them leads to raising the bar, so \"good enough\" never counts. All-or-nothing judging is thought to be one of the thinking styles behind this.",
+      "scope": "A clinical model of perfectionism; the link to all-or-nothing thinking comes from one study of clinical, athlete and student samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The loop is a clinical model, and the link to all-or-nothing thinking is a correlation from one study, not shown cause."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes perfectionism as kept going by self-criticism after falling short and by raising standards after meeting them.",
+          "source_excerpt": "If they do meet their standards, the standards are re-evaluated as being insufficiently demanding"
+        },
+        {
+          "source": "egan-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats dichotomous thinking as theoretically linked to perfectionism and finds it the strongest predictor of the distressing kind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "In relapse models, one lapse can bring guilt and a sense of personal failure that makes a full relapse more likely; dieters show a similar \"I've blown it\" pattern. This is a likely route for all-or-nothing thinking, but it has not been tested for it directly.",
+      "scope": "Relapse research is about alcohol and drugs; the eating result is one lab study of people who diet a lot.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Neither source measures all-or-nothing thinking, so this is an inference, not a finding about it.",
+        "The \"stronger commitment to total abstinence goes with more relapse\" result is reported second-hand in a review."
+      ],
+      "evidence": [
+        {
+          "source": "larimer-1999",
+          "stance": "supports",
+          "source_locator": "Section on the abstinence violation effect",
+          "evidence_summary": "People who blame a lapse on personal failure tend to feel guilt that can lead to more drinking; reports that a stronger commitment to absolute abstinence went with more relapse.",
+          "source_excerpt": "who attribute the lapse to their own personal failure are likely to experience guilt and negative emotions"
+        },
+        {
+          "source": "polivy-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Restrained eaters who believed they had eaten a large slice of pizza went on to eat more cookies, while unrestrained eaters ate less.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In two student studies (318 people in all), people reported all-or-nothing thinking more often about achievement (school, work) than about social life.",
+      "scope": "Undergraduate students, rating how often they think this way.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "People estimated how often they think this way, so this is self-report, and they may have rated the example stories rather than their own thinking.",
+        "Repeated within one paper, not by another research group."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Study 1 and Study 2 results",
+          "evidence_summary": "Catastrophising, all-or-nothing thinking and should statements were reported more often in achievement than in social situations, in both studies.",
+          "source_excerpt": "catastrophizing, all-or-nothing thinking, and should statements occur more frequently in achievement situations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "One study of 252 people (people in treatment, athletes and students) found dichotomous thinking was the strongest predictor of the distressing kind of perfectionism, and was less linked to the healthier kind.",
+      "scope": "Adults from clinical, athlete and student groups, measured once by questionnaire.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single study at one point in time; \"predictor\" is a statistical term here, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "egan-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dichotomous thinking was the variable most predictive of negative perfectionism and less strongly related to positive perfectionism.",
+          "source_excerpt": "Dichotomous thinking emerged as the variable most predictive of negative perfectionism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Most evidence comes from self-report questionnaires in students, dieters or people in treatment, mostly at one point in time, so it shows links, not causes. Distortion questionnaires also tend to measure general \"distorted thinking\" more than all-or-nothing thinking on its own.",
+      "scope": "The research on all-or-nothing thinking as a whole.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The scale is not a direct measure of thinking errors, was tested only in undergraduates, and its items fit one general factor.",
+          "source_excerpt": "the CDS is not a direct measure of cognitive errors"
+        },
+        {
+          "source": "egan-2007",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A one-time comparison of clinical, athlete and student samples, not a study over time.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Saying \"always\" or \"never\" does not by itself mean someone thinks in black and white: \"I'm never going to…\" is classed as overgeneralization in CBT lists, and the main absolutist-words study compared online forums, not individual people.",
+      "scope": "How to read a person's words in conversation.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Absolutist words are a group-level marker in forum text, never a test of one person, and never a sign of suicide risk for a person."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, overgeneralization item",
+          "evidence_summary": "Overgeneralization is seeing a negative event as the start of a pattern, with the example \"I am never going to get into a stable relationship\".",
+          "source_excerpt": "They see the negative event as the start of a pattern"
+        },
+        {
+          "source": "al-mosaiwi-2018",
+          "stance": "supports",
+          "source_locator": "Discussion (limitations)",
+          "evidence_summary": "The authors measured differences between groups of forums and did not look at variation within one person.",
+          "source_excerpt": "we have not addressed within-person variation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Whether all-or-nothing thinking marks borderline personality is contested. One small study found extreme but mixed judgements, another found no all-or-nothing thinking at all, only negative judgements, while student questionnaire studies link it to personality-disorder traits.",
+      "scope": "Tiny patient samples (16 to 18 per group) and Japanese student questionnaire studies.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Studies measure \"dichotomous\" in different ways, so they may not be testing the same thing.",
+        "Never a reason to link a person's thinking to any personality disorder."
+      ],
+      "evidence": [
+        {
+          "source": "napolitano-2007",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with borderline personality in treatment made extreme judgements of film characters, but these mixed good and bad traits and also appeared for neutral and positive clips.",
+          "source_excerpt": "reflected a mix of positive and negative attributes, suggesting that DT is multidimensional"
+        },
+        {
+          "source": "sieswerda-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found negative judgements tied to the person's own deep beliefs about people, but no all-or-nothing thinking and no seeing others as all-good or all-bad.",
+          "source_excerpt": "No evidence was found for dichotomous thinking or splitting in BPD"
+        },
+        {
+          "source": "oshio-2012",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 152 Japanese undergraduates, dichotomous thinking scores were linked to personality-disorder traits.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "All-or-nothing thinking is not always a fault: some choices really are two-way, and some researchers think quick two-box sorting helps fast decisions. One large Japanese survey linked a high-crime childhood area with more of it, which the authors read as a possible adaptation.",
+      "scope": "Mostly theory; the survey data are from 41,284 Japanese adults, measured once.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "All three sources involve the same researcher, and the \"adaptive\" idea is evolutionary theory, not shown.",
+        "The crime link held for two of the questionnaire's three parts, not for believing things really are all-or-nothing."
+      ],
+      "evidence": [
+        {
+          "source": "mieda-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues dichotomous thinking can be useful in dangerous, resource-limited settings; a high-crime childhood area was linked with it, except for dichotomous belief.",
+          "source_excerpt": "can be useful in dangerous and resource-limited environments"
+        },
+        {
+          "source": "oshio-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests this thinking style may be useful for quick decision-making.",
+          "source_excerpt": "this thinking style may be useful for quick decision-making"
+        },
+        {
+          "source": "oshio-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who scored high were rated by friends as articulate and straightforward.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+  }
+}
