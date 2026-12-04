@@ -103,7 +103,7 @@
       "authors": [
         "Shuling Gao",
         "Mark Assink",
-        "Tianyuan Liu",
+        "Tinting Liu",
         "Ko Ling Chan",
         "Patrick Ip"
       ],
@@ -254,7 +254,7 @@
         "Michela Balsamo",
         "Beth Fairfield",
         "Mariantonietta Fabbricatore",
-        "Antonio Tamburello",
+        "Antonino Tamburello",
         "Aristide Saggino"
       ],
       "publication_year": 2014,
@@ -521,6 +521,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-04T11:18:44.657464+00:00"
   }
 }
