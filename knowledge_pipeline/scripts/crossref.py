@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -59,7 +60,12 @@ def fetch_crossref_work(doi: str) -> dict[str, Any] | None:
 
 
 def check_doi(
-    doi: str, title: str, year: int | None, fetch_work: FetchWork
+    doi: str,
+    title: str,
+    year: int | None,
+    fetch_work: FetchWork,
+    authors: list[str] | None = None,
+    author_note: str = "",
 ) -> DoiCheck:
     """Check a cited DOI is real, is the work named, and is not retracted.
 
@@ -69,6 +75,10 @@ def check_doi(
             title check.
         year: The year the pipeline gives it, or None.
         fetch_work: Fetches the Crossref record (None when not found).
+        authors: The author names the pipeline gives, or None to skip the
+            author check.
+        author_note: Why a name differs from Crossref on purpose (Crossref
+            itself is wrong); when given, a differing name is only a warning.
 
     Returns:
         The check, with problems that block citing it.
@@ -86,7 +96,83 @@ def check_doi(
     crossref_year = published_year(work)
     if year is not None and crossref_year is not None and abs(year - crossref_year) > 1:
         warnings.append(f"Year {year} differs from Crossref's {crossref_year}.")
+    for difference in author_differences(authors or [], work.get("author") or []):
+        if author_note:
+            warnings.append(f"{difference[:-1]} (noted).")
+        else:
+            problems.append(difference)
     return DoiCheck(doi, problems, warnings, crossref_title)
+
+
+def name_parts(name: str) -> list[str]:
+    """Split a name into plain lower-case parts, without accents or dots.
+
+    Args:
+        name: A name or part of one, e.g. "S.-J." or "Rıza Gökçer".
+
+    Returns:
+        Its parts, e.g. ["s", "j"] or ["riza", "gokcer"].
+    """
+    flat = unicodedata.normalize("NFKD", name.replace("ı", "i"))
+    letters = "".join(c for c in flat if not unicodedata.combining(c)).lower()
+    return WORD.findall(letters)
+
+
+def same_first_name(ours: list[str], theirs: list[str]) -> bool:
+    """Whether two given names agree, allowing an initial for a full name.
+
+    Args:
+        ours: The pipeline's given-name parts.
+        theirs: Crossref's given-name parts.
+
+    Returns:
+        True if the first parts are equal, or one is an initial and the
+        first letters are equal.
+    """
+    if not ours or not theirs:
+        return True
+    if len(ours[0]) == 1 or len(theirs[0]) == 1:
+        return ours[0][0] == theirs[0][0]
+    return ours[0] == theirs[0]
+
+
+def author_differences(
+    authors: list[str], crossref_authors: list[dict[str, Any]]
+) -> list[str]:
+    """List the pipeline's authors whose first name differs from Crossref's.
+
+    An author is compared with every Crossref author of the same surname, so
+    two authors sharing a surname both match. Authors Crossref doesn't list
+    by that surname, and single-word names, are not checked.
+
+    Args:
+        authors: The pipeline's names, given name first.
+        crossref_authors: Crossref's `author` list, each with `given` and
+            `family`.
+
+    Returns:
+        One message per differing author.
+    """
+    differences = []
+    for author in authors:
+        parts = name_parts(author)
+        if len(parts) < 2:
+            continue
+        namesakes = [
+            person
+            for person in crossref_authors
+            if person.get("given")
+            and name_parts(person.get("family", ""))[-1:] == parts[-1:]
+        ]
+        if not namesakes:
+            continue
+        given = name_parts(author.rsplit(" ", 1)[0])
+        if not any(same_first_name(given, name_parts(p["given"])) for p in namesakes):
+            crossref_name = f"{namesakes[0]['given']} {namesakes[0]['family']}"
+            differences.append(
+                f"Author '{author}' differs from Crossref's '{crossref_name}'."
+            )
+    return differences
 
 
 def is_retracted(work: dict[str, Any]) -> bool:
