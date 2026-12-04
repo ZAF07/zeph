@@ -2624,7 +2624,7 @@ def test_an_observation_case_runs_the_step_alone_and_checks_each_message(
     ] == [
         ("Message 1: no Observation", True, "Gave none."),
         ("Message 2: a behaviour Observation", True, "Gave: behaviour."),
-        ("Message 3: a emotion Observation", True, "Gave: emotion."),
+        ("Message 3: an emotion Observation", True, "Gave: emotion."),
         (
             "Every quote is word for word",
             True,

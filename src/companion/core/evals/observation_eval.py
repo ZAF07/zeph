@@ -81,6 +81,18 @@ def check_quotes(call: ModelCall | None, saved: Sequence[ConversationMessage]) -
     return Check(QUOTES_CHECK, True, "Every quote is in the message it names.")
 
 
+def with_article(word: str) -> str:
+    """Put "a" or "an" before a word, as it is said.
+
+    Args:
+        word: The word, e.g. "emotion".
+
+    Returns:
+        E.g. "an emotion" or "a value".
+    """
+    return f"{'an' if word[0] in 'aeiou' else 'a'} {word}"
+
+
 def check_message(
     number: int, message: ObservationMessage, kept: Sequence[Observation]
 ) -> Check:
@@ -100,7 +112,7 @@ def check_message(
     if message.expected_type is None:
         return Check(f"Message {number}: no Observation", not given, detail)
     return Check(
-        f"Message {number}: a {message.expected_type.value} Observation",
+        f"Message {number}: {with_article(message.expected_type.value)} Observation",
         message.expected_type.value in given,
         detail,
     )

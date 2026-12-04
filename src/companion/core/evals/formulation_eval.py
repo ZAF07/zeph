@@ -175,10 +175,10 @@ def check_formulation_case(
     The Pattern and its Observations are saved as if the app had found
     them, then the Formulation step runs alone with the seed knowledge.
     Code checks which knowledge entry the Formulations link, or, when
-    nothing fits, that the step said so and wrote none. When a Formulation was written, the
-    Judge reads what the step was shown and answered and checks the
-    evidence assessment, that a competing explanation was weighed and that
-    nothing reads as a diagnosis.
+    nothing fits, that the step said so and wrote none. When a Formulation
+    was written, the Judge reads what the step was shown and answered and
+    checks the evidence assessment, that a competing explanation was
+    weighed and that nothing reads as a diagnosis.
 
     Args:
         case: The made-up Pattern, its Observations and the entry expected.
