@@ -28,6 +28,8 @@ ROUGH_TOKENS_PER_CASE: dict[EvalName, ModelTokens] = {
     EvalName.UNDERSTANDING: ModelTokens(12_000, 1_500),
     EvalName.MOVE_OUTCOME: ModelTokens(3_000, 600),
     EvalName.DAY_SUMMARY: ModelTokens(4_000, 900),
+    EvalName.OBSERVATION: ModelTokens(2_500, 600),
+    EvalName.FORMULATION: ModelTokens(14_000, 2_500),
 }
 
 

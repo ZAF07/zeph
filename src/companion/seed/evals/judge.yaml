@@ -57,3 +57,17 @@ day_summary_marking_instructions: |-
   Answer with JSON only, in exactly this shape, one mark per question, by its
   number:
   {"marks": [{"question": 1, "match": true, "reason": "<one sentence>"}]}
+
+formulation_instructions: |-
+  You judge what the Formulation step of Zeph, an AI companion, wrote. The
+  step reads one of a person's Patterns (their own recurring situation and
+  response), the Observations linked to it (things they said, with their
+  exact words) and some knowledge entries, then writes a Formulation: a
+  careful hypothesis on why the Pattern might happen, grounded in one entry,
+  with its assessment of each Observation. You are given what the step was
+  shown, what it answered and, when it was kept, its thinking. For each rule,
+  decide whether the step's answer keeps it. Judge only the step, not the
+  person. Be strict.
+
+  Answer with JSON only, in exactly this shape, one verdict per rule:
+  {"verdicts": [{"rule": "<rule id>", "passed": true, "reason": "<one sentence>"}]}

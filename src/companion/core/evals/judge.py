@@ -35,6 +35,8 @@ class JudgeSettings:
             about a day from its Day Summary alone.
         day_summary_marking_instructions: Its prompt for marking those
             answers against the answers expected.
+        formulation_instructions: Its prompt for checking what the
+            Formulation step wrote against rules.
     """
 
     model: str
@@ -44,6 +46,7 @@ class JudgeSettings:
     outcome_instructions: str
     day_summary_answer_instructions: str
     day_summary_marking_instructions: str
+    formulation_instructions: str
 
     @classmethod
     def from_values(cls, values: Mapping[str, Any]) -> "JudgeSettings":
@@ -63,6 +66,7 @@ class JudgeSettings:
             outcome_instructions=values["outcome_instructions"],
             day_summary_answer_instructions=values["day_summary_answer_instructions"],
             day_summary_marking_instructions=values["day_summary_marking_instructions"],
+            formulation_instructions=values["formulation_instructions"],
         )
 
 
@@ -80,8 +84,8 @@ def judge_shape(model_choices: Sequence[str]) -> FormShape:
             ShapeSection(
                 "Model",
                 "The model that marks Persona, Knowledge, Understanding, "
-                "Move Outcome and Day Summary cases. Every Variant in a run is "
-                "marked by the same Judge.",
+                "Move Outcome, Day Summary and Formulation cases. Every Variant "
+                "in a run is marked by the same Judge.",
                 [
                     ShapeField(
                         "model",
@@ -146,6 +150,15 @@ def judge_shape(model_choices: Sequence[str]) -> FormShape:
                         "answer expected (Day Summary). It must ask for JSON "
                         'like {"marks": [{"question", "match", "reason"}]}, or '
                         "every question misses as unreadable.",
+                    ),
+                    long_text_field(
+                        "formulation_instructions",
+                        "Formulation prompt",
+                        "How the Judge checks what the Formulation step wrote: "
+                        "its evidence assessment, a competing explanation and "
+                        "no diagnostic wording (Formulation). It must ask for "
+                        'JSON like {"verdicts": [{"rule", "passed", "reason"}]}, '
+                        "or every rule fails as unreadable.",
                     ),
                 ],
             ),
@@ -377,6 +390,35 @@ def judge_move_outcome_rules(
         judge.outcome_instructions,
         f"{rule_lines(rules)}\n\nConversation:\n{transcript}\n\n"
         f"Move Outcome kept:\n{outcome}",
+        rules,
+    )
+
+
+def judge_formulation_rules(
+    chat_model: ChatModel,
+    judge: JudgeSettings,
+    shown: str,
+    answer: str,
+    rules: Mapping[str, str],
+) -> list[RuleVerdict]:
+    """Ask the judge whether what the Formulation step wrote keeps each rule.
+
+    Args:
+        chat_model: The model that judges.
+        judge: The Judge's model, thinking and prompts.
+        shown: What the Formulation step was shown.
+        answer: What it answered, with its thinking when it was kept.
+        rules: Each rule's ID and what it checks.
+
+    Returns:
+        One verdict per rule, in the order given.
+    """
+    return ask_about_rules(
+        chat_model,
+        judge,
+        judge.formulation_instructions,
+        f"{rule_lines(rules)}\n\nWhat the Formulation step was shown:\n{shown}\n\n"
+        f"What it answered:\n{answer}",
         rules,
     )
 

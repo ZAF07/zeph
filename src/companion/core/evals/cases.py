@@ -7,17 +7,20 @@ from typing import Any
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.models import (
     CuriositySensitivity,
+    EvidenceStance,
     GuessKind,
     HowSure,
     LearningAimSource,
     MoveResult,
     MoveRole,
+    ObservationType,
     ThreadReaction,
 )
 
 ASKED_TO_DROP = "asked_to_drop"
 NO_AIM = "none"
 DEFAULT_HOURS_BEFORE_BREAK = 3
+NO_OBSERVATION = "none"
 
 
 class InvalidEvalCaseError(InvalidFormError):
@@ -1443,4 +1446,160 @@ def read_day_summary_case(key: str, content: dict[str, Any]) -> DaySummaryCase:
             )
             for entry in content["questions"]
         ],
+    )
+
+
+@dataclass(frozen=True)
+class ObservationMessage:
+    """One message of an Observation case's made-up Conversation.
+
+    Attributes:
+        from_person: True if the User sent it; False if Zeph did.
+        text: What it says.
+        expected_type: The type of Observation it should give; None when
+            it should give none, as small talk and Zeph's lines do.
+    """
+
+    from_person: bool
+    text: str
+    expected_type: ObservationType | None
+
+
+@dataclass(frozen=True)
+class ObservationCase:
+    """A made-up ended Conversation and the Observations it should give.
+
+    Attributes:
+        id: The case's key.
+        messages: The Conversation's messages, in order.
+    """
+
+    id: str
+    messages: list[ObservationMessage]
+
+
+def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
+    """Read an Observation case and check only the User's messages expect one.
+
+    Args:
+        key: The case's key.
+        content: `messages`, each `{who, text, expect}`: `who` is "person"
+            or "zeph", `expect` an Observation type or "none".
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If one of Zeph's lines expects an
+            Observation, or no message is the User's.
+    """
+    messages = [
+        ObservationMessage(
+            from_person=entry["who"] == "person",
+            text=entry["text"],
+            expected_type=(
+                None
+                if entry["expect"] == NO_OBSERVATION
+                else ObservationType(entry["expect"])
+            ),
+        )
+        for entry in content["messages"]
+    ]
+    problems = {
+        f"messages.{number}.expect": "Zeph's lines give no Observation; choose Nothing."
+        for number, message in enumerate(messages)
+        if not message.from_person and message.expected_type is not None
+    }
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ObservationCase(id=key, messages=messages)
+
+
+@dataclass(frozen=True)
+class EvalPattern:
+    """The made-up User's Pattern a Formulation case explains.
+
+    Attributes:
+        name: Its short name.
+        description: What it is.
+        situation: The kind of situation it shows up in.
+        response: How the User responds in it.
+    """
+
+    name: str
+    description: str
+    situation: str
+    response: str
+
+
+@dataclass(frozen=True)
+class EvalObservation:
+    """One of the made-up User's Observations, linked to the Pattern.
+
+    Attributes:
+        type: What kind of thing it notes.
+        description: What it notes, in one plain sentence.
+        quote: The User's exact words; it is also the message it came from.
+        stance: What it says about the Pattern.
+    """
+
+    type: ObservationType
+    description: str
+    quote: str
+    stance: EvidenceStance
+
+
+@dataclass(frozen=True)
+class FormulationCase:
+    """A made-up User's Pattern and Observations, and the knowledge that fits.
+
+    Attributes:
+        id: The case's key.
+        pattern: The Pattern.
+        observations: Its Observations, oldest first.
+        expected_knowledge: The name of the knowledge entry a Formulation
+            should link; None when no entry fits.
+    """
+
+    id: str
+    pattern: EvalPattern
+    observations: list[EvalObservation]
+    expected_knowledge: str | None
+
+
+def read_formulation_case(key: str, content: dict[str, Any]) -> FormulationCase:
+    """Read a Formulation case.
+
+    Args:
+        key: The case's key.
+        content: The Pattern's `name`, `description`, `situation` and
+            `response`, its `observations` (each `{type, description, quote,
+            stance}`) and `expected_knowledge` ("" when no entry fits).
+
+    Returns:
+        The case.
+    """
+    expected = content.get("expected_knowledge", "").strip()
+    return FormulationCase(
+        id=key,
+        pattern=EvalPattern(
+            name=content["name"].strip(),
+            description=content["description"].strip(),
+            situation=content["situation"].strip(),
+            response=content["response"].strip(),
+        ),
+        observations=[
+            EvalObservation(
+                type=ObservationType(entry["type"]),
+                description=entry["description"].strip(),
+                quote=entry["quote"].strip(),
+                stance=EvidenceStance(entry["stance"]),
+            )
+            for entry in content["observations"]
+        ],
+        expected_knowledge=expected or None,
     )

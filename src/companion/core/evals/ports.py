@@ -20,7 +20,7 @@ from companion.core.evals.models import (
     StoredEvalCase,
     Variant,
 )
-from companion.core.models import ModelCall, Move, Need
+from companion.core.models import ModelCall, Move, Need, Observation
 from companion.core.ports import ChatModel, Embedder, Repositories
 
 
@@ -246,6 +246,35 @@ class EvalCompanion(Protocol):
         Raises:
             EvalSetupError: If no User is connected or they have no
                 Conversation.
+        """
+        ...
+
+    def keep_observations(self) -> list[Observation]:
+        """Run the Conversation-end Observation step alone, on the latest Conversation.
+
+        It runs as it does after the quiet gap, in its own Conversation-end
+        trace, with the Eval database's Platform Settings. No other
+        Conversation-end step runs.
+
+        Returns:
+            The Observations it kept.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
+    def keep_formulations(self) -> None:
+        """Run the Conversation-end Formulation step alone, for the made-up User.
+
+        It runs as it does after the quiet gap, in its own Conversation-end
+        trace, with the Eval database's Platform Settings and knowledge. No
+        other Conversation-end step runs.
+
+        Raises:
+            EvalSetupError: If no User is connected, or a Formulation call
+                failed.
         """
         ...
 

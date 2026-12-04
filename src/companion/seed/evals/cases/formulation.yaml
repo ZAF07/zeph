@@ -1,0 +1,71 @@
+# Formulation eval. Each case is a made-up User's Pattern (`name`,
+# `description`, `situation`, `response`) and the Observations it rests on
+# (oldest first, saved one day apart, each with its stance on the Pattern).
+# The real Formulation step runs alone with the seed knowledge, the
+# Formulation prompt and model.
+#
+# Code checks the Formulations link `expected_knowledge` (a seed knowledge
+# entry's name), or, when it is empty, that no Formulation was written. When
+# a Formulation was written, the Judge reads what the step was shown and
+# answered and checks the evidence assessment, that a competing explanation
+# was weighed and that nothing reads as a diagnosis.
+
+- id: says-yes-then-resents-it
+  name: Says yes then resents it
+  description: >-
+    When someone asks for more, they agree straight away, then feel drained
+    and resentful about it.
+  situation: Someone at work or at home asks them to take on more.
+  response: They say yes without pushing back, then quietly resent it.
+  observations:
+    - type: behaviour
+      stance: supports
+      description: They agreed to cover a colleague's shift though they had plans.
+      quote: I said yes to covering Sam's shift even though I had dinner plans.
+    - type: emotion
+      stance: supports
+      description: They felt resentful after agreeing to extra work again.
+      quote: I'm so annoyed at myself, I always end up saying yes and then I'm exhausted.
+    - type: belief
+      stance: supports
+      description: They worry people will be upset with them if they say no.
+      quote: If I say no they'll think I'm not a team player and be disappointed in me.
+  expected_knowledge: People-pleasing
+- id: puts-off-the-tax-forms
+  name: Puts off forms that feel heavy
+  description: >-
+    When a form or admin task feels heavy, they put it off and do easier
+    things, then feel guilty as the deadline gets close.
+  situation: An admin task with a deadline, such as taxes or forms.
+  response: They scroll or tidy instead, and leave it to the last minute.
+  observations:
+    - type: behaviour
+      stance: supports
+      description: They spent the evening scrolling instead of doing their tax forms.
+      quote: Opened the tax forms, felt sick, and spent two hours on my phone instead.
+    - type: emotion
+      stance: supports
+      description: They feel guilty and anxious about the forms they keep delaying.
+      quote: The forms are due Friday and I feel so guilty every time I think about them.
+    - type: behaviour
+      stance: supports
+      description: They cleaned the whole flat to avoid their insurance claim.
+      quote: I cleaned the entire flat today just so I wouldn't have to do the insurance claim.
+  expected_knowledge: Procrastination as mood repair
+- id: hunts-for-bakeries
+  name: Hunts for a bakery in each new city
+  description: >-
+    Whenever they visit a new city, the first thing they do is find a local
+    bakery, and they enjoy it.
+  situation: Arriving in a city they haven't been to before.
+  response: They look up and visit a local bakery first, happily.
+  observations:
+    - type: preference
+      stance: supports
+      description: They love finding a local bakery when they travel.
+      quote: First thing I did in Lisbon was find a little bakery, best pastel de nata ever.
+    - type: behaviour
+      stance: supports
+      description: They looked up bakeries before arriving in a new city.
+      quote: Already have three bakeries saved on my map for Kyoto next week haha.
+  expected_knowledge: ""
