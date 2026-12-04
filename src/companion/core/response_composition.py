@@ -576,14 +576,10 @@ class ResponseComposer:
             for offer in offers:
                 offer.picked = None
                 offer.reaction = None
-                offer.closing_text = ""
             reply = self._write(snapshot, corrected, history, tools)
             if corrections_for(offers, reply):
                 raise UnbackedClaimError
         reply_parts = link_to_texts(split_into_messages(reply), message_texts)
-        reply_parts += [
-            ReplyPart(offer.closing_text) for offer in offers if offer.closing_text
-        ]
         sticker: LibrarySticker | PersonalSticker | None = None
         shared_photo: SharedPhoto | None = None
         for offer in offers:

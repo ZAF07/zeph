@@ -38,7 +38,6 @@ from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
-    Feature,
     PhotoImage,
     TraceKind,
     UserSnapshot,
@@ -64,7 +63,6 @@ ONBOARDING_WITH_CHECK_INS = {
     "ai_notice_acknowledged": True,
     "onboarding_reasons": ["Being more present", "Relationships"],
     "onboarding_note": "New job, running on autopilot.",
-    "user_memory_enabled": True,
     "country": "SG",
     "time_zone": "Asia/Singapore",
     "check_ins_enabled": True,
@@ -535,8 +533,7 @@ class InProcessCompanion:
             conversation_id: The made-up User's finished Conversation.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
+            EvalSetupError: If no User is connected.
         """
         snapshot = self._conversation_end_snapshot()
         keeper = MoveOutcomeKeeper(
@@ -594,8 +591,8 @@ class InProcessCompanion:
         Conversation-end trace.
 
         Raises:
-            EvalSetupError: If no User is connected, User Memory doesn't work
-                for them, or they have no Conversation.
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
         """
         snapshot = self._conversation_end_snapshot()
         conversations = self._repositories.conversations
@@ -636,19 +633,15 @@ class InProcessCompanion:
             Settings, in a new Conversation-end trace.
 
         Raises:
-            EvalSetupError: If no User is connected, or User Memory doesn't
-                work for them.
+            EvalSetupError: If no User is connected.
         """
         if self._user_id is None:
             raise EvalSetupError("Connect the made-up User first")
-        snapshot = UserSnapshotLoader(self._repositories, self._clock).load(
+        return UserSnapshotLoader(self._repositories, self._clock).load(
             self._user_id,
             self._repositories.platform_settings.load(),
             start_trace(TraceKind.CONVERSATION_END),
         )
-        if not snapshot.works(Feature.USER_MEMORY):
-            raise EvalSetupError("User Memory doesn't work for the made-up User")
-        return snapshot
 
     def _conversation_end_chat_model(self) -> UsageRecordingChatModel:
         """Build the chat model a Conversation-end step uses.

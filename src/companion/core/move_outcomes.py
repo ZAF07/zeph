@@ -319,8 +319,7 @@ class MoveOutcomeKeeper:
         that can't be embedded is still kept.
 
         Args:
-            snapshot: The User whose Conversation it was; User Memory works
-                for them.
+            snapshot: The User whose Conversation it was.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
         """
@@ -405,8 +404,7 @@ class MoveOutcomeFinder:
     """Finds the User's past Move Outcomes that fit the Message being answered.
 
     No model call: one search compares the User's last few texts with the
-    situation and feeling of each of their own Move Outcomes. They are used
-    even while User Memory is off, since off only stops learning.
+    situation and feeling of each of their own Move Outcomes.
     """
 
     def __init__(self, repositories: Repositories, embedder: Embedder) -> None:

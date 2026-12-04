@@ -128,12 +128,7 @@ def test_home_shows_goals_and_the_newest_memory_items_with_their_category(
     assert home["recently_remembered"][0]["updated_at"] == iso(clock)
 
 
-def memory_flags(response: dict[str, Any]) -> tuple[bool, bool]:
-    """A Home or Me response's User Memory switch and whether it is available."""
-    return response["user_memory_enabled"], response["user_memory_available"]
-
-
-def test_with_memory_on_home_and_me_send_the_flags_and_no_memory_wording(
+def test_home_and_me_send_no_user_memory_switch_and_no_memory_wording(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
 ) -> None:
@@ -143,49 +138,11 @@ def test_with_memory_on_home_and_me_send_the_flags_and_no_memory_wording(
     home = get_home(client, headers)
     me = client.get("/api/me", headers=headers).json()
 
-    assert memory_flags(home) == (True, True)
-    assert memory_flags(me) == (True, True)
     for response in (home, me):
+        assert "user_memory_enabled" not in response
+        assert "user_memory_available" not in response
         assert "memory_note" not in response
         assert "ai_notice" not in response
-
-
-def test_with_user_memory_paused_home_shows_memories_and_says_it_is_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-) -> None:
-    headers = auth_headers(auth_verifier, "user_maya")
-    client.put("/api/onboarding", json=onboarding_answers(), headers=headers)
-    me = client.patch(
-        "/api/me", json={"user_memory_enabled": False}, headers=headers
-    ).json()
-
-    home = get_home(client, headers)
-
-    assert home["goals"] != []
-    assert home["recently_remembered"] != []
-    assert memory_flags(home) == (False, True)
-    assert memory_flags(me) == (False, True)
-
-
-def test_with_user_memory_off_by_an_admin_home_says_it_is_not_available(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-) -> None:
-    admin = owner_headers(client, auth_verifier)
-    headers = auth_headers(auth_verifier, "user_maya")
-    client.put("/api/onboarding", json=onboarding_answers(), headers=headers)
-    client.put("/api/admin/features/user_memory", json={"on": False}, headers=admin)
-
-    home = get_home(client, headers)
-
-    assert home["goals"] != []
-    assert home["recently_remembered"] != []
-    assert memory_flags(home) == (True, False)
-    assert memory_flags(client.get("/api/me", headers=headers).json()) == (
-        True,
-        False,
-    )
 
 
 def test_goals_follow_the_goals_category_when_an_admin_renames_it(

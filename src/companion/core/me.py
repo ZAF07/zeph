@@ -10,8 +10,6 @@ class Me:
 
     Attributes:
         user: The User.
-        user_memory_available: Whether the Admin side allows User Memory for
-            them.
         photo_viewing_available: Whether the Admin side allows Photo Viewing
             for them.
         personal_stickers_available: Whether Personal Stickers works for
@@ -19,7 +17,6 @@ class Me:
     """
 
     user: User
-    user_memory_available: bool
     photo_viewing_available: bool
     personal_stickers_available: bool
 
@@ -46,9 +43,6 @@ class MeService:
         """
         return Me(
             user=user,
-            user_memory_available=self._features.available_for(
-                user.id, Feature.USER_MEMORY
-            ),
             photo_viewing_available=self._features.available_for(
                 user.id, Feature.PHOTO_VIEWING
             ),

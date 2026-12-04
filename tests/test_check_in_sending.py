@@ -3,7 +3,6 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-import pytest
 import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
@@ -23,7 +22,6 @@ from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     auth_headers,
     connect_telegram,
-    owner_headers,
     send_to_webhook,
     telegram_text_update,
 )
@@ -643,68 +641,6 @@ def test_a_reply_to_a_check_in_resets_the_ignored_count(
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
         "hey, how's your weekend shaping up?"
     ]
-
-
-def turn_user_memory_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    headers: dict[str, str],
-    switch: str,
-) -> None:
-    """Turn User Memory off with the User's switch, the Admin's, or both.
-
-    Args:
-        client: The backend's test client.
-        auth_verifier: The fake auth verifier.
-        headers: The User's Dashboard API headers.
-        switch: "user", "admin" or "both".
-    """
-    if switch in ("user", "both"):
-        response = client.patch(
-            "/api/me", json={"user_memory_enabled": False}, headers=headers
-        )
-        assert response.status_code == 200, response.text
-    if switch in ("admin", "both"):
-        response = client.put(
-            "/api/admin/features/user_memory",
-            json={"on": False},
-            headers=owner_headers(client, auth_verifier),
-        )
-        assert response.status_code == 200, response.text
-
-
-@pytest.mark.parametrize("switch", ["user", "admin", "both"])
-def test_with_user_memory_off_every_kind_is_offered_and_saved_memory_is_used(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    switch: str,
-) -> None:
-    headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
-    turn_user_memory_off(client, auth_verifier, headers, switch)
-    chat_model.script(
-        send_answer("hey Maya, how's the new job going?", kind="A follow-up")
-    )
-
-    clock.advance(ONE_DAY)
-    scheduler.tick()
-
-    [line] = chat_model.calls[-1].history
-    for kind in seeded_check_in_kinds():
-        assert kind in line.text
-    assert "New job, running on autopilot." in line.text
-    assert "User Memory is off" not in line.text
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [
-        "hey Maya, how's the new job going?"
-    ]
-    assert recent_check_ins(client, headers)[0]["kind"] == "A follow-up"
-    assert [
-        kind["name"]
-        for kind in client.get("/api/check-ins", headers=headers).json()["kinds"]
-    ] == [kind["name"] for kind in yaml.safe_load(CHECK_IN_KINDS_SEED_FILE.read_text())]
 
 
 def test_an_answer_that_is_not_a_decision_sends_nothing_and_is_tried_again(

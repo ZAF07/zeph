@@ -40,12 +40,8 @@ class Home:
         check_ins_available: Whether the Admin side allows Check-ins for them.
         check_ins_paused: Whether their Check-ins are paused right now.
         last_check_in: The newest Check-in sent to them, if any.
-        goals: Their Memory Items in the Goals Memory Category, newest first,
-            shown whether or not User Memory is on.
-        recently_remembered: Their newest Memory Items, newest first, shown
-            whether or not User Memory is on.
-        user_memory_available: Whether the Admin side allows User Memory for
-            them.
+        goals: Their Memory Items in the Goals Memory Category, newest first.
+        recently_remembered: Their newest Memory Items, newest first.
     """
 
     telegram_connection: TelegramConnection | None
@@ -55,7 +51,6 @@ class Home:
     last_check_in: RecentCheckIn | None
     goals: list[MemoryItem]
     recently_remembered: list[RememberedItem]
-    user_memory_available: bool
 
 
 class HomeService:
@@ -112,9 +107,6 @@ class HomeService:
             last_check_in=self._check_in_service.last_sent(user, settings),
             goals=goals,
             recently_remembered=recently_remembered,
-            user_memory_available=self._features.available_for(
-                user.id, Feature.USER_MEMORY
-            ),
         )
 
     def _goals_and_recently_remembered(

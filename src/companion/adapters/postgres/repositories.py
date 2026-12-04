@@ -251,7 +251,6 @@ def _to_user(row: Row[Any]) -> User:
         country=row.country,
         time_zone=row.time_zone,
         ai_notice_acknowledged_at=row.ai_notice_acknowledged_at,
-        user_memory_enabled=row.user_memory_enabled,
         photo_viewing_enabled=row.photo_viewing_enabled,
         directness=Directness(row.directness),
         onboarding_completed_at=row.onboarding_completed_at,
@@ -829,7 +828,6 @@ class PostgresUserRepository:
                 country=user.country,
                 time_zone=user.time_zone,
                 ai_notice_acknowledged_at=user.ai_notice_acknowledged_at,
-                user_memory_enabled=user.user_memory_enabled,
                 photo_viewing_enabled=user.photo_viewing_enabled,
                 directness=user.directness.value,
                 onboarding_completed_at=user.onboarding_completed_at,
@@ -3007,8 +3005,7 @@ class PostgresLifeThreadRepository:
         """Note that Threads were just brought up in a Conversation.
 
         The last reaction stays until the Conversation's end records a new
-        one, so a brushed-off Thread raised while User Memory is off still
-        waits.
+        one.
 
         Args:
             thread_ids: The Threads' IDs.

@@ -34,8 +34,6 @@ const home: Home = {
       skipped_for_daily_limit: false,
     },
   },
-  user_memory_enabled: true,
-  user_memory_available: true,
   goals: [
     {
       id: "design-goal-1",

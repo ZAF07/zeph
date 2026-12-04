@@ -30,7 +30,7 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 ### Not User Memory either
 
 - **Knowledge** is a shared knowledge base, never about one User.
-- **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, whatever User Memory says, but are separate.
+- **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, but are separate.
 - **Understandings** and **Reply Plans** are removed with the messages they were made for.
 
 ## Conversation-end order
@@ -39,18 +39,18 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 
 | # | Step | Runs when |
 |---|---|---|
-| 0 | Personal Stickers (not User Memory) | Personal Stickers works, whatever User Memory says |
-| a | Day Summary, Memory Item changes, Shared Photos (one call) | User Memory works |
-| b | Life Threads | User Memory works |
-| c | Observations (intelligence-engine issue 03) | User Memory works |
-| c2 | Patterns: link Observations, set statuses (intelligence-engine issue 03) | User Memory works; the model call only with new Observations |
+| 0 | Personal Stickers (not User Memory) | Personal Stickers works |
+| a | Day Summary, Memory Item changes, Shared Photos (one call) | Always |
+| b | Life Threads | Always |
+| c | Observations (intelligence-engine issue 03) | Always |
+| c2 | Patterns: link Observations, set statuses (intelligence-engine issue 03) | Always; the model call only with new Observations |
 | b2 | Tag Observations (removed 4 Dec 2026) | Also Pattern noticing works |
 | b3, b4 | Settle reactions and Predictions, score Patterns, ready gate | Also Pattern noticing works |
-| c | Unmatched Patterns | User Memory works |
+| c | Unmatched Patterns | Always |
 | c2 | Familiarity | **Always** |
 | d | Curiosities, then Agenda, starter Thought Experiments, Prediction follow-ups | Also Curiosities works (each has its own extra gates) |
-| e | Move Outcomes | User Memory works |
-| f | User Portrait | User Memory works |
+| e | Move Outcomes | Always |
+| f | User Portrait | Always |
 
 Why the order matters:
 
@@ -88,21 +88,14 @@ The Reply Plan picks what the reply uses. `MemoryRetrieval.recall` (`core/memory
 
 **Past days word for word.** The Reply Plan can call the `past_day` tool (`core/past_day.py`) to read one day's raw messages. It finds none past `message_retention_days`, and then answers from the Day Summary.
 
-## When User Memory is off
+## User Memory is always on
 
-Off means **Zeph stops learning but keeps using what it has.** It is a Feature: the User's switch and the Admin's both count, and either one off has the same effect.
+User Memory can't be turned off, by a User or an Admin (ADR-0040, intelligence-engine issue 05). There is no switch, no chat tool and no Feature for it, and no step checks for it.
 
-Stops:
-
-- Every Conversation-end step except Personal Stickers and Familiarity. No new Memory Items, Day Summaries, Shared Photos, Threads, Observations, Patterns, Curiosities, Move Outcomes or Portrait.
-- Onboarding answers are not saved as Memory Items.
-
-Still runs:
-
-- Recall reads everything already saved (`MemoryRetrieval.read`, `ThreadReminder`, `MoveOutcomeFinder`). Waiting Curiosities are still offered.
-- Familiarity is still worked out at Conversation end.
-- The User can still see and delete everything on the Dashboard.
-- A Portrait rewrite after a deletion still runs, since it only forgets.
+- Every Conversation-end step above runs for every User. Onboarding answers are always saved as Memory Items (`remember_onboarding`).
+- Users are told at Onboarding (the AI Notice and the Memory step) that Zeph remembers what they share.
+- Asked in chat to stop remembering, Zeph says it can't and says how to delete: forget one thing in chat, delete any memory on the Memories page, or Delete My Data. The words come from `reply_settings_instructions` (and `reply_delete_data_instructions` when Settings in Chat is off).
+- Users stay in control by deleting: single memories, Delete My Data, Account Deletion.
 
 ## The Memories page
 

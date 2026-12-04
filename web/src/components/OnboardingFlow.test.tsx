@@ -46,8 +46,6 @@ function newUser(overrides: Partial<Me> = {}): Me {
     country: null,
     time_zone: null,
     ai_notice_acknowledged_at: null,
-    user_memory_enabled: true,
-    user_memory_available: true,
     photo_viewing_enabled: true,
     photo_viewing_available: true,
     directness: "balanced",
@@ -168,7 +166,7 @@ describe("OnboardingFlow", () => {
     await user.click(screen.getByRole("button", { name: "Continue" }));
 
     expect(
-      screen.getByRole("heading", { name: "Can I remember things?" }),
+      screen.getByRole("heading", { name: "I remember what you share." }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Continue" }));
 
@@ -180,7 +178,6 @@ describe("OnboardingFlow", () => {
       ai_notice_acknowledged: true,
       onboarding_reasons: ["Relationships"],
       onboarding_note: "New job, autopilot.",
-      user_memory_enabled: true,
       country: "SG",
       time_zone: "Asia/Singapore",
       check_ins_enabled: false,
@@ -222,7 +219,7 @@ describe("OnboardingFlow", () => {
     expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled();
   });
 
-  it("explains User Memory from Shared Copy, on by default and can be turned off", async () => {
+  it("says Zeph remembers on the Memory step, from Shared Copy, with no switch", async () => {
     const user = userEvent.setup();
     await renderAtHelloStep(editedCopy);
     await user.type(screen.getByLabelText("What should I call you?"), "Maya");
@@ -237,17 +234,16 @@ describe("OnboardingFlow", () => {
     expect(
       screen.getByText("Edited memory paragraph two."),
     ).toBeInTheDocument();
-    const memorySwitch = screen.getByRole("switch", {
-      name: "Remember meaningful details",
-    });
-    expect(memorySwitch).toHaveAttribute("aria-checked", "true");
+    expect(
+      screen.getByRole("heading", { name: "I remember what you share." }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
 
-    await user.click(memorySwitch);
     await user.click(screen.getByRole("button", { name: "Continue" }));
 
     await screen.findByRole("heading", { name: "Let’s meet on Telegram." });
-    expect(apiClient.completeOnboarding).toHaveBeenCalledWith(
-      expect.objectContaining({ user_memory_enabled: false }),
+    expect(apiClient.completeOnboarding.mock.lastCall?.[0]).not.toHaveProperty(
+      "user_memory_enabled",
     );
   });
 
@@ -267,7 +263,7 @@ describe("OnboardingFlow", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Can I remember things?" }),
+      screen.getByRole("heading", { name: "I remember what you share." }),
     ).toBeInTheDocument();
   });
 
@@ -349,7 +345,7 @@ describe("OnboardingFlow", () => {
       "What brings you here?",
       "Where are you?",
       "Should I check in?",
-      "Can I remember things?",
+      "I remember what you share.",
       "Let’s meet on Telegram.",
     ]);
     expect(screen.getByText("Step 6 of 6")).toBeInTheDocument();

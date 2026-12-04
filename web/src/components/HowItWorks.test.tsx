@@ -28,7 +28,7 @@ describe("HowItWorks", () => {
       "Create your account",
       "Connect Telegram",
       "Talk it through",
-      "It remembers, with your permission",
+      "It remembers what you share",
       "It checks in, if you want it to",
     ]);
   });

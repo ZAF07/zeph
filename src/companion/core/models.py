@@ -190,7 +190,6 @@ class ChatSetting(StrEnum):
     CHECK_IN_PAUSE = "check_in_pause"
     CHECK_IN_FREQUENCY = "check_in_frequency"
     QUIET_HOURS = "quiet_hours"
-    USER_MEMORY = "user_memory"
     PHOTO_VIEWING = "photo_viewing"
     TIME_ZONE = "time_zone"
     DIRECTNESS = "directness"
@@ -232,7 +231,6 @@ class User:
         time_zone: IANA time zone name, e.g. "Asia/Singapore".
         ai_notice_acknowledged_at: When they ticked "I understand" on the
             AI notice, if they have.
-        user_memory_enabled: Whether the Companion may keep User Memory.
         photo_viewing_enabled: Whether the Companion may look at their photos.
         directness: How direct they want the Companion to be, with its Read
             and with how it asks.
@@ -257,7 +255,6 @@ class User:
     country: str | None = None
     time_zone: str | None = None
     ai_notice_acknowledged_at: datetime | None = None
-    user_memory_enabled: bool = True
     photo_viewing_enabled: bool = True
     directness: Directness = Directness.BALANCED
     onboarding_completed_at: datetime | None = None
@@ -372,7 +369,6 @@ class OnboardingAnswers:
         ai_notice_acknowledged: Whether they ticked "I understand".
         onboarding_reasons: The "What brings you here?" choices they picked.
         onboarding_note: What brings them here, in their own words.
-        user_memory_enabled: Whether the Companion may keep User Memory.
         country: Two-letter country code.
         time_zone: IANA time zone name.
         check_ins: Their Check-in choices; left as they are by default.
@@ -382,7 +378,6 @@ class OnboardingAnswers:
     ai_notice_acknowledged: bool
     onboarding_reasons: tuple[str, ...]
     onboarding_note: str | None
-    user_memory_enabled: bool
     country: str
     time_zone: str
     check_ins: CheckInChanges = field(default_factory=CheckInChanges)
@@ -394,7 +389,6 @@ class PreferenceChanges:
 
     Attributes:
         name: What the Companion should call them.
-        user_memory_enabled: Whether the Companion may keep User Memory.
         photo_viewing_enabled: Whether the Companion may look at their photos.
         directness: How direct they want the Companion to be, with its Read
             and with how it asks.
@@ -403,7 +397,6 @@ class PreferenceChanges:
     """
 
     name: str | None = None
-    user_memory_enabled: bool | None = None
     photo_viewing_enabled: bool | None = None
     directness: Directness | None = None
     country: str | None = None
@@ -2357,7 +2350,6 @@ class Feature(StrEnum):
     STICKERS = "stickers"
     KNOWLEDGE = "knowledge"
     CHECK_INS = "check_ins"
-    USER_MEMORY = "user_memory"
     SETTINGS_IN_CHAT = "settings_in_chat"
     PHOTO_VIEWING = "photo_viewing"
     PERSONAL_STICKERS = "personal_stickers"

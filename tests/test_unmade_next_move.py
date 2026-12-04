@@ -11,7 +11,6 @@ from tests.fakes import (
     ScriptedChatModel,
 )
 from tests.telegram_helpers import (
-    auth_headers,
     connect_telegram,
     owner_headers,
     send_to_webhook,
@@ -130,32 +129,6 @@ def test_with_curiosities_off_no_unmade_next_move_is_passed(
     connect_telegram(client, auth_verifier, chat_channel)
     switch_for_everyone(
         client, owner_headers(client, auth_verifier), "curiosities", False
-    )
-
-    hold_plan_steps(client, chat_model)
-    end_current_conversation(
-        chat_model, clock, scheduler, seeded_settings, [new_curiosity(DEPLOY_STEPS)]
-    )
-
-    assert chat_model.curiosity_keeping_calls == []
-    assert stored_curiosities(engine) == []
-
-
-def test_with_user_memory_off_no_unmade_next_move_is_passed(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-    engine: Engine,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    client.patch(
-        "/api/me",
-        json={"user_memory_enabled": False},
-        headers=auth_headers(auth_verifier, "user_maya"),
     )
 
     hold_plan_steps(client, chat_model)

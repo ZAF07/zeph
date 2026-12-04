@@ -76,17 +76,6 @@ export function StatesSheet() {
             body="When Zeph checks in, you’ll see it here with whether you replied."
           />
         </StatesSheetSample>
-        <StatesSheetSample label="Memories, switched off">
-          <PausedNotice
-            title="Memory is off"
-            body="Zeph isn’t keeping new details. What it already remembers stays until you delete it."
-            action={
-              <button type="button" className={secondaryButton}>
-                Turn memory on
-              </button>
-            }
-          />
-        </StatesSheetSample>
         <StatesSheetSample label="Check-ins, paused">
           <PausedNotice
             title="Check-ins are paused until 25 Nov"

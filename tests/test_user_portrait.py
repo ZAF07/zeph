@@ -216,31 +216,6 @@ def test_a_failing_portrait_writer_keeps_the_summary_and_the_old_portrait(
     assert len(chat_model.portrait_calls) == 2
 
 
-def test_with_user_memory_off_no_portrait_is_written_but_the_saved_one_is_used(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
-    end_conversation_with_portrait(
-        client, chat_model, clock, scheduler, seeded_settings
-    )
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    end_conversation_with_portrait(
-        client, chat_model, clock, scheduler, seeded_settings, portrait=REWRITTEN
-    )
-    send_message(client, chat_model, "hey again")
-
-    assert len(chat_model.portrait_calls) == 1
-    assert PORTRAIT in chat_model.calls[-1].instructions
-
-
 def test_deleting_a_memory_item_rewrites_the_portrait_without_it(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
@@ -300,31 +275,6 @@ def test_deleting_a_life_thread_rewrites_the_portrait_without_it(
     assert portrait_shown(client, headers)["text"] == REWRITTEN
 
 
-def test_deleting_with_user_memory_off_still_rewrites_the_portrait_without_it(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
-    end_conversation_with_portrait(
-        client, chat_model, clock, scheduler, seeded_settings
-    )
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    item_id = memory_item_id(client, headers, TEACHER_FACT)
-    client.delete(f"/api/memory-items/{item_id}", headers=headers)
-    chat_model.script_portrait(REWRITTEN)
-    scheduler.tick()
-
-    assert TEACHER_FACT not in chat_model.portrait_calls[-1].history[0].text
-    assert portrait_shown(client, headers)["text"] == REWRITTEN
-
-
 def test_deleting_the_portrait_clears_it_until_a_later_conversation_end_with_memory_on(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
@@ -344,12 +294,7 @@ def test_deleting_the_portrait_clears_it_until_a_later_conversation_end_with_mem
     deleted_again = client.delete("/api/user-portrait", headers=headers)
     send_message(client, chat_model, "hey again")
     reply_after_delete = chat_model.calls[-1].instructions
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-    end_conversation_with_portrait(
-        client, chat_model, clock, scheduler, seeded_settings, portrait=REWRITTEN
-    )
-    shown_while_off = portrait_shown(client, headers)
-    client.patch("/api/me", json={"user_memory_enabled": True}, headers=headers)
+    shown_after_delete = portrait_shown(client, headers)
     chat_model.script_portrait(REWRITTEN)
     have_conversation(
         client,
@@ -364,7 +309,7 @@ def test_deleting_the_portrait_clears_it_until_a_later_conversation_end_with_mem
     assert deleted.status_code == 204
     assert deleted_again.status_code == 404
     assert PORTRAIT not in reply_after_delete
-    assert shown_while_off is None
+    assert shown_after_delete is None
     assert portrait_shown(client, headers)["text"] == REWRITTEN
 
 

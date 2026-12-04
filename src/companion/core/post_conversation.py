@@ -464,8 +464,7 @@ class DayMemoryWriter:
         nothing is saved, but the Conversation is still marked processed.
 
         Args:
-            snapshot: The User whose Conversation it was; User Memory works
-                for them.
+            snapshot: The User whose Conversation it was.
             conversation: The ended Conversation.
             messages: Its messages, oldest first.
         """
@@ -728,10 +727,9 @@ class PostConversationProcessor:
     def process(self, conversation: Conversation, settings: PlatformSettings) -> None:
         """Process one ended Conversation and mark it processed.
 
-        Personal Stickers are kept first, whatever User Memory says; if that
-        fails, the failure is logged and processing goes on. Nothing more is
-        saved when User Memory doesn't work for the User, and no photo is
-        kept when Photo Viewing doesn't. One model call, given all of the
+        Personal Stickers are kept first; if that fails, the failure is
+        logged and processing goes on. No photo is kept when Photo Viewing
+        doesn't work for the User. One model call, given all of the
         day's messages, gives the day's rewritten Day Summary, the operations
         and the photos to keep as Shared Photos; an unreadable answer is asked
         again once, and if it is still unreadable nothing is saved, so a bad
@@ -757,7 +755,7 @@ class PostConversationProcessor:
         messages = self._repositories.conversations.list_messages(conversation.id)
         if snapshot is not None:
             self._keep_personal_stickers(snapshot, messages)
-        if snapshot is None or not snapshot.works(Feature.USER_MEMORY) or not messages:
+        if snapshot is None or not messages:
             self._repositories.user_memory.save_processed_conversation(
                 conversation.id, self._clock.now(), None, NO_CHANGES
             )

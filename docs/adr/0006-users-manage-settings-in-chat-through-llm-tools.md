@@ -4,7 +4,7 @@ Users can change their settings by talking to the Companion in plain words ("giv
 
 ## Consequences
 
-- Allowed in chat: pause or resume Check-ins, change Check-in frequency and quiet hours, turn User Memory on or off, forget a specific Memory Item, change time zone, and "Delete my data".
+- Allowed in chat: pause or resume Check-ins, change Check-in frequency and quiet hours, turn User Memory on or off (removed 4 Dec 2026: User Memory is always on, ADR-0040), forget a specific Memory Item, change time zone, and "Delete my data".
 - "Delete my data" in chat only runs after the User replies with an exact confirmation word; anything else cancels it.
 - Dashboard only: Delete account, country, and disconnecting Telegram — permanent or safety-related, so a misread message must not trigger them.
 - The tools call the same core services as the Dashboard API, so both show one state; each change is recorded as made via chat.

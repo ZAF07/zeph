@@ -4,20 +4,16 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { ChangedInChatCaption } from "@/components/ChangedInChatCaption";
 import { DaySummariesList } from "@/components/DaySummariesList";
 import { LifeThreadsList } from "@/components/LifeThreadsList";
 import { LoadFailed } from "@/components/LoadFailed";
 import { LoadingPanel } from "@/components/LoadingPanel";
 import { MemoriesTabs } from "@/components/MemoriesTabs";
 import { MemoryItemsList } from "@/components/MemoryItemsList";
-import { MemoryOffNotice } from "@/components/MemoryOffNotice";
 import { MoveOutcomesList } from "@/components/MoveOutcomesList";
 import { PageHero } from "@/components/PageHero";
 import { PatternsList } from "@/components/PatternsList";
-import { SaveFailedNote } from "@/components/SaveFailedNote";
 import { SharedPhotosList } from "@/components/SharedPhotosList";
-import { Switch } from "@/components/Switch";
 import { UserPortraitSection } from "@/components/UserPortraitSection";
 import { type Copy, readCopy } from "@/lib/copy";
 import {
@@ -25,20 +21,18 @@ import {
   memoriesTabFromQuery,
   searchWithMemoriesTab,
 } from "@/lib/memories";
-import { memoryOffNote } from "@/lib/memory-off-note";
-import { queryKeys, useMe, useUpdatePreferences } from "@/lib/queries";
+import { queryKeys, useMe } from "@/lib/queries";
 import { useApiClient } from "@/lib/use-api-client";
 
 /**
  * The Memories page: what Zeph remembers, by Memory Category, its User
  * Portrait of the User, the Life Threads it follows, the Patterns it has
  * noticed, what helps them (Move Outcomes), the Day Summaries and the Shared
- * Photos, each deletable, with the User Memory switch. One tab shows at a time; the address's `?tab=`
+ * Photos, each deletable. One tab shows at a time; the address's `?tab=`
  * picks it, and choosing a tab updates `?tab=` without loading the page
  * again. Every word is the Memories tab's Copy.
  *
- * @param props - `copy` holds the Memories page's Copy slots and the Shared
- *   Memory-off notes.
+ * @param props - `copy` holds the Memories page's Copy slots.
  * @returns The page, a loading panel, or an error with Try again.
  */
 export function Memories({ copy }: { copy: Copy }) {
@@ -48,7 +42,6 @@ export function Memories({ copy }: { copy: Copy }) {
   const [tab, setTab] = useState<MemoriesTab>(() =>
     memoriesTabFromQuery(searchParams.get("tab")),
   );
-  const updatePreferences = useUpdatePreferences();
   const meQuery = useMe();
   const groupsQuery = useQuery({
     queryKey: queryKeys.memoryGroups,
@@ -110,17 +103,6 @@ export function Memories({ copy }: { copy: Copy }) {
   const loadFailed = !isLoaded && queries.some((query) => query.isError);
   const timeZone = me?.time_zone ?? undefined;
 
-  const memoryOn = me?.user_memory_enabled ?? false;
-  const memoryUnavailable = me !== undefined && !me.user_memory_available;
-  let switchLabel = memoriesCopy(memoryOn ? "switch.on" : "switch.paused");
-  if (memoryUnavailable) {
-    switchLabel = memoriesCopy("switch.not_available");
-  }
-
-  function changeMemory(enabled: boolean) {
-    updatePreferences.mutate({ user_memory_enabled: enabled });
-  }
-
   function chooseTab(next: MemoriesTab) {
     setTab(next);
     const search = searchWithMemoriesTab(window.location.search, next);
@@ -138,43 +120,7 @@ export function Memories({ copy }: { copy: Copy }) {
         eyebrow={memoriesCopy("hero.eyebrow")}
         title={memoriesCopy("hero.heading")}
         body={memoriesCopy("hero.lead")}
-        actions={
-          me ? (
-            <>
-              <div className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-panel pr-1 pl-[18px]">
-                <span className="text-[14px] font-normal text-text">
-                  {switchLabel}
-                </span>
-                <Switch
-                  label={memoriesCopy("switch.label")}
-                  checked={memoryOn}
-                  disabled={updatePreferences.isPending || memoryUnavailable}
-                  onChange={changeMemory}
-                />
-              </div>
-              <ChangedInChatCaption
-                changedAt={me.changed_in_chat.user_memory}
-                timeZone={timeZone}
-                text={memoriesCopy("switch.changed_in_chat")}
-              />
-            </>
-          ) : null
-        }
       />
-
-      {updatePreferences.isError ? (
-        <SaveFailedNote>{memoriesCopy("switch.save_failed")}</SaveFailedNote>
-      ) : null}
-
-      {me ? (
-        <MemoryOffNotice
-          note={memoryOffNote(copy, me)}
-          canTurnOn={!memoryUnavailable}
-          isSaving={updatePreferences.isPending}
-          onTurnOn={() => changeMemory(true)}
-          turnOnLabel={memoriesCopy("memory_off.turn_on")}
-        />
-      ) : null}
 
       <p className="m-0 text-[13px] text-cream">
         {memoriesCopy("forget_that")}

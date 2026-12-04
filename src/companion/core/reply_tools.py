@@ -39,8 +39,6 @@ class ReplyOffer:
             written, to send after its text; None until one is picked.
         reaction: The emoji a tool picked to react to the User's newest text
             with, before the reply's texts; None until one is picked.
-        closing_text: A fixed text a tool asked to send, word for word, as
-            the last text message of the reply; "" if none.
         correction: Reads the reply as written and returns what to tell the
             model before it writes the reply again, e.g. that it said a
             setting was changed but called no tool; "" when the reply may
@@ -51,7 +49,6 @@ class ReplyOffer:
     instructions: str = ""
     picked: Attachment | None = None
     reaction: str | None = None
-    closing_text: str = ""
     correction: Callable[[str], str] | None = None
 
 

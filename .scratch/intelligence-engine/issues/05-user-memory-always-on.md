@@ -26,3 +26,13 @@ Remove the User Memory off setting everywhere: the Dashboard toggle, the chat se
 - Docs: an ADR "User Memory is always on"; update User Memory and Feature in `CONTEXT.md`.
 
 ## Comments
+
+### 4 Dec 2026: in progress (branch `intelligence-05-user-memory-always-on`)
+
+Decisions taken while building (the issue left them open):
+
+- **The Admin's Feature switch goes too.** "Always on" means no off switch for anyone, so User Memory is no longer a Feature (PRD: "Zeph can't work without it").
+- **Onboarding keeps six steps.** The Memory step stays as a plain notice (heading "I remember what you share." and the explanation), with no switch. The AI Notice a User ticks now says "I remember what you share with me."
+- **Account and Memories lose their memory switch; Home's memory line always shows** ("Zeph remembers what you share.").
+- **Public pages** no longer say "with your permission" (Landing, How it works).
+- **Chat:** no tool; the settings instructions tell the reply to say plainly that memory can't be turned off and how to delete memories or data.

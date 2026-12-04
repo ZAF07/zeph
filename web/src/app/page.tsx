@@ -40,11 +40,7 @@ export default async function RootPage() {
     return (
       <DashboardFrame>
         <DashboardHome
-          copy={pickCopy(copy, [
-            "home.",
-            "onboarding.check_ins.frequency_",
-            "shared.memory_off.",
-          ])}
+          copy={pickCopy(copy, ["home.", "onboarding.check_ins.frequency_"])}
         />
       </DashboardFrame>
     );

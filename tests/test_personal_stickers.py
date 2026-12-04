@@ -197,29 +197,6 @@ def test_stickers_with_a_clear_meaning_are_kept_with_a_note_when_a_conversation_
     assert "file_id" not in kept
 
 
-def test_stickers_are_kept_with_user_memory_off(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    turn_personal_stickers_on(client, owner_headers(client, auth_verifier))
-    connect_telegram(client, auth_verifier, chat_channel)
-    maya = maya_headers(auth_verifier)
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=maya)
-    chat(client, chat_model, telegram_sticker_update("😂", "laugh"))
-
-    clock.advance(quiet_gap(seeded_settings) + timedelta(minutes=1))
-    chat_model.script_sticker_keeping(keeping_answer((1, LAUGHING_NOTE)))
-    scheduler.tick()
-
-    assert chat_model.processing_calls == []
-    assert [s["note"] for s in personal_stickers(client, maya)] == [LAUGHING_NOTE]
-
-
 def test_picks_that_cannot_be_used_are_skipped(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

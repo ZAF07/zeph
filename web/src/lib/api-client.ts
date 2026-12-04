@@ -33,7 +33,6 @@ export type ChatSetting =
   | "check_in_pause"
   | "check_in_frequency"
   | "quiet_hours"
-  | "user_memory"
   | "photo_viewing"
   | "time_zone"
   | "directness";
@@ -44,9 +43,8 @@ export type Directness = "gentle" | "balanced" | "direct";
 /**
  * The signed-in User, with their profile and preferences. `changed_in_chat`
  * says when each setting was last changed in chat; a setting changed on the
- * Dashboard since is left out. `user_memory_available` and
- * `photo_viewing_available` are false when an Admin has that Feature off for
- * them, so they can't switch it. `personal_stickers_available` says whether
+ * Dashboard since is left out. `photo_viewing_available` is false when an
+ * Admin has that Feature off for them, so they can't switch it. `personal_stickers_available` says whether
  * Personal Stickers works for them; they have no switch of their own.
  * `directness` is how direct they want Zeph to be with its Read.
  */
@@ -59,8 +57,6 @@ export type Me = {
   country: string | null;
   time_zone: string | null;
   ai_notice_acknowledged_at: string | null;
-  user_memory_enabled: boolean;
-  user_memory_available: boolean;
   photo_viewing_enabled: boolean;
   photo_viewing_available: boolean;
   directness: Directness;
@@ -89,7 +85,6 @@ export type OnboardingAnswers = {
   ai_notice_acknowledged: boolean;
   onboarding_reasons: string[];
   onboarding_note: string | null;
-  user_memory_enabled: boolean;
   country: string;
   time_zone: string;
   check_ins_enabled: boolean;
@@ -150,7 +145,6 @@ export type CheckInChanges = {
 /** Preferences to change; a field left out stays as it is. */
 export type PreferenceChanges = {
   name?: string;
-  user_memory_enabled?: boolean;
   photo_viewing_enabled?: boolean;
   directness?: Directness;
   country?: string;
@@ -190,7 +184,6 @@ export type Feature =
   | "stickers"
   | "knowledge"
   | "check_ins"
-  | "user_memory"
   | "settings_in_chat"
   | "photo_viewing"
   | "personal_stickers"
@@ -407,9 +400,7 @@ export type HomeCheckIns = {
 
 /**
  * What the Dashboard home shows a User. `goals` and `recently_remembered`
- * are newest first, shown whether or not User Memory is on.
- * `user_memory_enabled` is the User's own User Memory switch and
- * `user_memory_available` is false when an Admin has it off for them.
+ * are newest first.
  */
 export type Home = {
   name: string | null;
@@ -418,8 +409,6 @@ export type Home = {
   telegram_chat_url: string;
   last_conversation_at: string | null;
   check_ins: HomeCheckIns;
-  user_memory_enabled: boolean;
-  user_memory_available: boolean;
   goals: MemoryItem[];
   recently_remembered: RememberedItem[];
 };

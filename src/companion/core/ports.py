@@ -1177,8 +1177,7 @@ class LifeThreadRepository(Protocol):
         """Note that Threads were just brought up in a Conversation.
 
         The last reaction stays until the Conversation's end records a new
-        one, so a brushed-off Thread raised while User Memory is off still
-        waits.
+        one.
 
         Args:
             thread_ids: The Threads' IDs.

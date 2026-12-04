@@ -169,42 +169,6 @@ def test_a_changed_fact_updates_the_old_memory_item_instead_of_adding_one(
     assert "Person: I quit teaching, I'm in product design now" in second_call
 
 
-def test_with_user_memory_off_nothing_is_saved_and_chat_still_works(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    headers = auth_headers(auth_verifier, "user_maya")
-    have_conversation(
-        client,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        "I swim every morning",
-        processing_answer(
-            operations=[{"action": "add", "category": "What helps", "content": "Swims"}]
-        ),
-    )
-    client.patch("/api/me", json={"user_memory_enabled": False}, headers=headers)
-
-    chat_model.script("sounds lovely")
-    send_to_webhook(client, telegram_text_update("I went to the beach today"))
-    clock.advance(quiet_gap(seeded_settings) + timedelta(minutes=1))
-    scheduler.tick()
-
-    assert chat_channel.texts_sent_to(5551001)[-1] == "sounds lovely"
-    assert len(chat_model.processing_calls) == 1
-    summaries = client.get("/api/day-summaries", headers=headers).json()
-    assert len(summaries["summaries"]) == 1
-    assert memory_contents(client, headers) == {"What helps": ["Swims"]}
-
-
 def test_a_message_after_a_conversation_ended_starts_a_new_one(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

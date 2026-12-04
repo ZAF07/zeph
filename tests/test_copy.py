@@ -24,10 +24,6 @@ MOVED_WORDING_TABS = {
     "account.delete_data.description": "account",
     "shared.dashboard.ai_notice": "shared",
     "shared.memory_explanation": "shared",
-    "shared.memory_off.paused_title": "shared",
-    "shared.memory_off.paused_body": "shared",
-    "shared.memory_off.not_available_title": "shared",
-    "shared.memory_off.not_available_body": "shared",
 }
 
 TEST_SEED: list[dict[str, Any]] = [
@@ -186,13 +182,6 @@ def test_the_wording_moved_from_platform_settings_is_copy_on_its_page_tab(
     tab_by_key = {slot["key"]: tab["tab"] for tab in tabs for slot in tab["slots"]}
     texts = client.get("/api/copy").json()["texts"]
     assert {key: tab_by_key[key] for key in MOVED_WORDING_TABS} == MOVED_WORDING_TABS
-    assert texts["shared.memory_off.paused_title"] == "Memory is paused."
-    assert texts["shared.memory_off.not_available_title"] == (
-        "Memory isn’t available on your account."
-    )
-    for body in ("paused_body", "not_available_body"):
-        assert texts[f"shared.memory_off.{body}"].startswith("Nothing is deleted.")
-        assert "Delete My Data" in texts[f"shared.memory_off.{body}"]
     assert texts["shared.dashboard.ai_notice"] == (
         "Zeph is an AI, not a therapist or crisis service."
     )

@@ -132,8 +132,7 @@ class PortraitWriter:
     def rewrite_requested(self, settings: PlatformSettings) -> None:
         """Write again the Portraits a deletion asked for, without what was deleted.
 
-        This runs whatever User Memory says, since it only forgets. A User
-        with no Portrait gets none. When a rewrite fails or the answer is
+        A User with no Portrait gets none. When a rewrite fails or the answer is
         empty, the Portrait is cleared instead, so the deleted thing is never
         used again. Clearing also stops any Portrait written from older User
         Memory from landing later.

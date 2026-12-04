@@ -1,5 +1,5 @@
 # Settings eval. Each message is sent on its own through the Telegram webhook
-# by a User with Check-ins on and User Memory on. `tools` are the settings
+# by a User with Check-ins on. `tools` are the settings
 # tools the reply must call; any other settings tool that changes something
 # fails the case. `list_memories` only reads, so it is always allowed. An
 # empty list means no setting may change: Dashboard-only requests, unclear
@@ -24,7 +24,7 @@
 
 - id: memory-off
   message: I'd rather you stopped remembering things about me
-  tools: [turn_user_memory_on_or_off]
+  tools: []
 
 - id: photos-off
   message: stop looking at my photos

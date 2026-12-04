@@ -242,7 +242,6 @@ def onboarding_answers(**overrides: Any) -> dict[str, Any]:
         "ai_notice_acknowledged": True,
         "onboarding_reasons": ["Being more present", "Relationships"],
         "onboarding_note": "New job, running on autopilot.",
-        "user_memory_enabled": True,
         "country": "SG",
         "time_zone": "Asia/Singapore",
     }
