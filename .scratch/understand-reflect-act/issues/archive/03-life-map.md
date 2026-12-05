@@ -1,6 +1,6 @@
 # 03 — Life Map: what Zeph knows and what's missing, per life area
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: —
 
@@ -24,13 +24,28 @@ Memory Categories file facts by **kind** (Challenges, Goals, Life details, Prefe
 
 ## Acceptance criteria
 
-- [ ] A Conversation about work and a sister tags the new Memory Items and Life Threads with work and family, and the Life Map step writes Known and Missing for those two areas only (webhook test; model input shows only touched areas)
-- [ ] With no Life Map Curiosity waiting, Conversation end writes one for the area with the most Missing points, with its Goal; Fill a gap is no longer written (webhook test)
-- [ ] A Life Map Curiosity is never sent in a Check-in and is asked only when the User's message opens its topic, or at a calm, natural pause (changed by the owner, 6 Dec 2026; see Comments) (test)
-- [ ] Memories page shows the Life Map and Patterns, without "What helps you"; Users can delete what they see (Vitest + `run-dashboard` at 1280px and 390px; pixel test passes)
-- [ ] Delete My Data clears the Life Map (test)
-- [ ] `/run`: two Conversations touching work and family; the database shows tags and both areas' Known/Missing; the next Conversation end writes a Life Map Curiosity
-- [ ] All checks pass (paste output)
+- [x] A Conversation about work and a sister tags the new Memory Items and Life Threads with work and family, and the Life Map step writes Known and Missing for those two areas only (webhook test; model input shows only touched areas)
+  - Tests (`tests/test_life_map.py`): `test_a_conversation_about_work_and_a_sister_tags_and_writes_those_two_areas` (tags stored, only `[work]` and `[family]` in the model input, a made-up `health` entry dropped, step runs right after Life Threads), `test_the_steps_that_save_memory_are_shown_the_life_areas_to_tag_with`, `test_a_conversation_that_touches_no_life_area_makes_no_life_map_call`.
+  - `/run` (6 Dec 2026, worktree stack, real models): two texts about a nursing job and a sister Mei. Memory Items tagged `{work}`, `{work}`, `{family}`; Life Threads `{work}` and `{family}`; `life_map_areas` got exactly `family` and `work`; the Life Map call's input held the area keys `family work` only; Model Call Log step `life_map`: 1 call.
+- [x] With no Life Map Curiosity waiting, Conversation end writes one for the area with the most Missing points, with its Goal; Fill a gap is no longer written (webhook test)
+  - Tests: `test_a_conversation_end_writes_one_life_map_curiosity_for_the_biggest_gap` (one `life_map` Curiosity, area `partner`, Goal = its missing points, no `fill_a_gap` row), `test_an_area_they_never_talked_about_misses_its_whole_checklist`, `test_only_one_life_map_curiosity_waits_and_its_goal_follows_the_life_map`, `test_a_waiting_life_map_curiosity_is_closed_once_its_area_misses_nothing`, `test_an_area_they_asked_to_drop_gets_no_new_life_map_curiosity`; migration test `test_the_migration_leaves_fill_a_gap_curiosities_and_untagged_memory_as_they_are`.
+  - `/run`: after the first Conversation, `curiosities` held `life_map | partner | waiting` with Goal "Whether they have a partner, or want one; Who their partner is…; How the relationship is going; What they want for it". After the User mentioned a boyfriend, its Goal narrowed to the 3 points still missing. No `fill_a_gap` row was written.
+- [x] A Life Map Curiosity is never sent in a Check-in and is asked only when the User's message opens its topic, or at a calm, natural pause (changed by the owner, 6 Dec 2026; see Comments) (test)
+  - Tests: `test_a_life_map_curiosity_is_never_due_for_a_check_in` (both the webhook one in `tests/test_life_map.py` and the pure one in `tests/test_due_curiosity_weight.py`), `test_the_reply_plan_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pause` (the Reply Plan reads the rule and the prompt line).
+  - `/run`: a real Check-in was decided (1 row in `check_ins`); its model input listed other due Curiosities ("nurse educator") and not the Life Map question; the Life Map Curiosity stayed `waiting`. The Reply Plan's due list showed it as `[3]` with "Ask it when their own latest message opens this topic, or at a calm, natural pause in the chat; never mid-story, and never when they are upset, busy or leaving."
+  - Not seen live: Zeph actually asking it. Other saved questions ranked ahead, and the pace rule held it back one reply after another question. The rule is the Reply Plan's judgment from prompt text, as Fill a gap's was.
+- [x] Memories page shows the Life Map and Patterns, without "What helps you"; Users can delete what they see (Vitest + `run-dashboard` at 1280px and 390px; pixel test passes)
+  - Vitest: `web/src/components/Memories.test.tsx`, `LifeAreasManager.test.tsx`, `web/src/lib/memories.test.ts` (132 files, 906 tests pass).
+  - Pixel test (helper agent, fixture server, a copy of `compare.cjs` that blocks `protect.clerk.com`): all 8 pass. `Memories` 0.05%, `Memories--tab-patterns` 0.06%, `Memories--tab-threads` 0.07%, `Memories--tab-facts` 0.15%, `Memories--tab-summaries` 0.45%, `Memories--tab-photos` 0.08%, `M-Memories` 0.04%, `M-Memories--tab-patterns` 0.04%; heights equal.
+  - `run-dashboard` at 1280px and 390px, signed-in test Admin, data from real Conversations: tabs "Life map | Patterns | What's going on | Facts | Conversation Summaries | Photos" (no "What helps you"); the Portrait, then cards for Work and career, Family, Goals and ambitions with Known and "Updated 6 Dec"; "Zeph doesn't know much yet about: Partner, Friends, Health, Money, Home, Interests, Values."; the Patterns tab showed the Pattern "Never says no to extra shifts". Deleting the Goals card at 390px moved it into the unknown line and removed its row. On the rebased build, deleting the work fact on the Facts tab removed the Work summary and kept Money and Goals. Admin: `/admin/memory-categories` lists the 10 life areas with name, description and the read-only checklist. No page errors.
+- [x] Delete My Data clears the Life Map (test)
+  - Tests: `test_delete_my_data_clears_the_life_map`, `test_deleting_an_account_removes_the_life_map`, `test_deleting_a_memory_item_or_life_thread_deletes_its_areas_summaries`, `test_a_memory_item_removed_in_chat_has_its_area_written_again_from_nothing`, and `tests/test_data_deletion.py::test_delete_my_data_removes_every_kind_of_data_but_keeps_the_account` (now with a Life Map row).
+  - `/run`: `DELETE /api/me/data` with the signed-in User's token gave 204; `GET /api/life-map` then showed 10 areas, 0 known; `life_map_areas`, `memory_items` and `curiosities` had 0 rows for them.
+- [x] `/run`: two Conversations touching work and family; the database shows tags and both areas' Known/Missing; the next Conversation end writes a Life Map Curiosity
+  - 6 Dec 2026, worktree stack with `CHAT_CHANNEL_ADAPTER=load_test` (sends go to the log), real models, fake chat linked by SQL, Conversation times moved back instead of waiting. Conversation 1 (night shifts, charge nurse Priya, sister Mei): tags and both areas written as above; work missing 3 points, family missing 3. Conversation 2 (never says no, wants to be a nurse educator, calls parents on Sundays): new items tagged `{work,goals}`, `{work}`, `{family}`; Known rewritten for work and family; work missing went 3 → 1, family 3 → 2; a new `goals` area appeared. The Life Map Curiosity (Partner) was written at the first Conversation end and kept up to date at the next ones.
+  - Again after the code review fixes and the rebase, on a copy of the main stack's database migrated 0137 → 0140 (27 Memory Items and 14 Life Threads stayed untagged, existing Curiosities untouched, all three prompts reloaded, no "Kept the stored" warning): one Conversation about a bakery job and a student loan gave items tagged `{work}` and `{money,goals}`, a Thread `{work,money}`, Life Map rows for goals, money and work, and a Life Map Curiosity about Family.
+- [x] All checks pass (paste output)
+  - On the rebased branch, 6 Dec 2026: `uv run pytest` → `2584 passed in 269.41s`; `uv run ruff check` → `All checks passed!`; `uv run ruff format --check` → `1110 files already formatted`; `uv run mypy src` → `Success: no issues found in 301 source files`; `pnpm lint` → no findings; `pnpm format:check` → `All matched files use Prettier code style!`; `pnpm typecheck` → no errors; `pnpm test` → `Test Files 132 passed (132)`, `Tests 906 passed (906)`.
 
 ## Notes
 
@@ -71,3 +86,8 @@ Left as they are, on purpose:
 - The waiting limit can be passed by one for a while, as with Fill a gap before.
 - A User who deletes an area's summary may later be asked about that area again (the area then counts as unknown). Deleting a summary is not "drop this topic".
 - A User's delete that lands while the Life Map model call is running can be written back by that call (rare; the Portrait has a guard for this, the Life Map doesn't yet).
+
+## Completion
+
+- Completed: 2026-12-06
+- Commit: <filled in after the merge>
