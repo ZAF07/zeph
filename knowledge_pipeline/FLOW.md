@@ -25,6 +25,11 @@
 - **Indicators:** would you recognise each one in a friend's message? Zeph matches people against these.
 - **Overclaiming:** nothing says "causes" unless the evidence is strong.
 - **Limitations:** they say when the item doesn't fit, and what Zeph should not assume.
+- **The type's own fields** (rules and examples: `item-craft`, "Per-type fields"):
+  - construct, mechanism: **`origins`**: would someone recognise their own past in each route, without feeling blamed?
+  - concept: **`reflection_questions`**: would you be glad to be asked each one? **`misreadings`**: are these the ways people really get it wrong? **`not_when`**: is anyone missing who this could hurt?
+  - practice: **`steps`**: could you do it right now from these alone? **`dose`**: is it realistic? **`signs_its_working`** and **`obstacles`**: do they sound like what a person would say? **`not_when`**: is anyone missing who should not do this?
+- **Links:** does each concept really help someone reflect on, and each practice really help change, the items it links? A wrong link sends a person from a Formulation to something that doesn't fit.
 
 To change something, **edit `items/<slug>/item.json` directly**. Then say *"approved"* (or name the items). That's your last step.
 

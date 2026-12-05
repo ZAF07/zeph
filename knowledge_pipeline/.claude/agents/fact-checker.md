@@ -27,9 +27,15 @@ Your only job is to establish **what the evidence supports and how strongly**. Y
 3. **Find the weakest link.** What was actually measured (self-report? lab task? clinical sample?), and does it generalise to an ordinary adult? Did it replicate? A claim is only as strong as its weakest link.
 4. **Causal wording.** "X causes Y" needs experimental or longitudinal evidence. Otherwise rewrite the claim as "X is linked to Y" and say so in Notes.
 5. **Myths.** For a popular belief that's false, record the belief, where it came from, and the correction. Rule it `limitation only` (Kind `limitation`, stated as the correction) or `DO NOT USE`.
-6. **Rule on each claim** and give it a verdict and an epistemic status, per the skill.
-7. **Run `./kp tier --dois <slug>`.** Any FAIL (unknown DOI, wrong title, retracted) means fixing or dropping that source.
-8. **Run `./kp tier --audit <slug>` and fix every FAIL.** WARNs need one sentence in your final message.
+6. **Origins, dose and safety get their own ledger claims.** The item's `origins`, `dose` and `not_when` fields each name a ledger claim, so each must rest on one you cleared. From the research's "Type fields (raw)" section, make:
+   - one claim per origin route, or one claim covering routes the same source supports (`Kind: finding`) — construct and mechanism items
+   - one claim for the dose: how long, how often and for how many weeks, as the protocol or trials used it (`Kind: finding`) — practice items
+   - one claim per safety point: who it isn't right for, or what can go wrong (`Kind: limitation`) — concept and practice items
+
+   Each needs its sources like any other claim. A `finding` needs a T1 source. Word an origin as a possibility ("is linked to", "often follows"), never as a cause, unless the evidence is longitudinal or experimental. If no source supports a route, a dose or a safety point, rule it `DO NOT USE`; the writer then leaves it out.
+7. **Rule on each claim** and give it a verdict and an epistemic status, per the skill.
+8. **Run `./kp tier --dois <slug>`.** Any FAIL (unknown DOI, wrong title, retracted) means fixing or dropping that source.
+9. **Run `./kp tier --audit <slug>` and fix every FAIL.** WARNs need one sentence in your final message.
 
 ## Output: `items/<slug>/fact-check.md`
 
@@ -41,12 +47,20 @@ Exactly the shape in `templates/fact-check.example.md`:
 - Corrections to the Research
 - Green-Light
 
-**Green-Light is the binding set.** List only usable ids. It must include at least one `definition` and one `limitation` claim, or there is no item.
+**Green-Light is the binding set.** List only usable ids. It must include at least one `definition` and one `limitation` claim, or there is no item. It must also include what the item's type needs (see item-craft, "Per-type fields"):
+
+| Type | Green-lit claims needed |
+|---|---|
+| `construct`, `mechanism` | `finding` claims covering at least 2 origin routes |
+| `concept` | at least 1 `limitation` claim for `not_when` |
+| `practice` | 1 `finding` claim for the dose, and at least 1 `limitation` claim for `not_when` |
+
+If one is missing, say so loudly and stop: the item can't pass lint without it.
 
 If the evidence is too thin for an honest item, **say so loudly and stop**. That is a valid outcome and much cheaper here than after Zeph repeats it.
 
 Your final message:
 - verdict counts and tier spread
 - the DOI check and audit results
-- the green-lit ids
+- the green-lit ids, and which of them back origins, the dose and `not_when`
 - any domain to add to `tiers.yaml`

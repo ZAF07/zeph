@@ -1,6 +1,6 @@
 # Understand, Reflect, Act: Journeys, Tiers and typed knowledge
 
-Status: accepted (the owner, 5 Dec 2026, understand-reflect-act grill). Not built. Decisions in full: `.scratch/understand-reflect-act/GRILL.md`. Builds on ADR-0038, ADR-0039 and ADR-0041 (the ERD's moves are Curiosities).
+Status: accepted (the owner, 5 Dec 2026, understand-reflect-act grill). Built in part: typed knowledge (per-type fields, Knowledge Links, the Formulation search kept to constructs and mechanisms, the type rules in replies; issue 01, 6 Dec 2026). The rest is not built. Decisions in full: `.scratch/understand-reflect-act/GRILL.md`. Builds on ADR-0038, ADR-0039 and ADR-0041 (the ERD's moves are Curiosities).
 
 Zeph feels passive. It has the parts (Curiosities, Learning Aims, Check-ins, Formulations) but no destination: each Conversation is chosen locally, and nothing says what matters next for a User. In production most Curiosities have no Goal and none links to a Formulation, except Share ones (84 look-backs, 6 with a Goal). The knowledge base stores a type per item (construct, mechanism, practice, concept) that nothing reads, so 10 of 15 production Formulations rest on a practice or a concept and read as a description of what the User does, not a why.
 

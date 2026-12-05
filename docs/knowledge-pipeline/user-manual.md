@@ -26,7 +26,8 @@ framework (e.g. CBT)
 
 - **Framework:** the school of thought. Many items share one.
 - **Knowledge item:** the idea itself. It never changes; it only gets new versions.
-- **Knowledge version:** the item's content at one point in time. Only one is published at a time. Changing an approved item adds a new version and retires the old one.
+- **Knowledge version:** the item's content at one point in time. Only one is published at a time. Changing an approved item adds a new version and retires the old one. It also holds the fields of the item's type: `origins` (construct, mechanism); `reflection_questions`, `misreadings`, `not_when` (concept); `steps`, `dose`, `signs_its_working`, `obstacles`, `not_when` (practice).
+- **Links:** a concept pairs with, and a practice targets, a construct or mechanism. They are written in the item's `links` block by slug, and stored between items, so they stay when an item gets a new version.
 - **Claims:** belong to one version. A new version has its own claims.
 - **Evidence and sources:** each claim cites one or more sources. A source used by many claims or items is stored once.
 
@@ -37,6 +38,7 @@ What one item adds (e.g. `mind-reading`):
 | `frameworks` | 0 (reuses one; a new framework is added only if needed) |
 | `knowledge_items` | 1 |
 | `knowledge_versions` | 1 |
+| `knowledge_links` | 0 for a construct or mechanism; one per linked item for a concept or practice |
 | `knowledge_claims` | about 4–8 (`mind-reading`: 8) |
 | `claim_evidence` | about 1–2 per claim (`mind-reading`: 10) |
 | `sources` | about 3–11, fewer if already stored (`mind-reading`: 11) |
@@ -118,4 +120,6 @@ The agents run these for you. You only need them by hand to check something.
 | `Refusing host ...` / `this .env is production's` | The safety check stopped a write to a non-local database. Working as intended. |
 | `connection refused` | The stack isn't running. Run `make up`. |
 | `FAIL ... does not pass lint; nothing approved` | Fix the item (see the FAIL lines), or ask the agent to. |
+| `FAIL ... version.<field> is required for a <type>` | The item was built before each type had its own fields. Ask the agent to build it again. |
+| `FAIL ... links <slug>, not approved yet` | The item links one that isn't approved. Approve them together, e.g. `./kp approve body-scan rumination`. |
 | An item stopped at fact-check | Its evidence was too thin. Drop it, or narrow the idea and build it again. |
