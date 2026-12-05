@@ -395,9 +395,9 @@ Without them nothing breaks: Zeph just keeps its old emoji habits.
 
 Without it nothing breaks: the reaction tool is still offered (its own description says when to use it) and a reply of just one friendly emoji is still sent as a reaction; Zeph just reacts less often.
 
-### 0138: the Life Map (6 Dec 2026)
+### 0139: the Life Map (6 Dec 2026)
 
-0138 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
+0139 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
 
 If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
 

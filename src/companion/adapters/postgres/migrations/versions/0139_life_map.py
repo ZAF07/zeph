@@ -14,8 +14,8 @@ now tag with life areas) and `reply_plan_prompt` (its Fill a gap line now
 speaks of Life Map Curiosities), each only where no Admin edited it
 (understand-reflect-act issue 03).
 
-Revision ID: 0138
-Revises: 0137
+Revision ID: 0139
+Revises: 0138
 Create Date: 2026-12-05
 """
 
@@ -25,8 +25,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0138"
-down_revision: str | None = "0137"
+revision: str = "0139"
+down_revision: str | None = "0138"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

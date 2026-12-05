@@ -36,10 +36,10 @@ EARLIER_HERO_LEADS = [
 ADMIN_HERO_LEAD = "Our own line about what Zeph remembers."
 
 
-def migrate_from_0138_with_hero_lead(
+def migrate_from_0139_with_hero_lead(
     engine: Engine, database_url: str, stored_text: str
 ) -> None:
-    """Move back to revision 0138, store the line, then migrate and seed.
+    """Move back to revision 0139, store the line, then migrate and seed.
 
     Args:
         engine: The test database.
@@ -47,7 +47,7 @@ def migrate_from_0138_with_hero_lead(
         stored_text: The line under the Memories heading as stored before.
     """
     seed_copy(engine, COPY_SEED_FILE)
-    downgrade_to(database_url, "0138")
+    downgrade_to(database_url, "0139")
     try:
         set_copy_text(engine, HERO_LEAD, stored_text)
     finally:
@@ -59,7 +59,7 @@ def migrate_from_0138_with_hero_lead(
 def test_an_earlier_seed_line_under_the_memories_heading_reloads(
     engine: Engine, database_url: str, earlier_text: str
 ) -> None:
-    migrate_from_0138_with_hero_lead(engine, database_url, earlier_text)
+    migrate_from_0139_with_hero_lead(engine, database_url, earlier_text)
 
     assert copy_text(engine, HERO_LEAD) == NEW_HERO_LEAD
 
@@ -67,7 +67,7 @@ def test_an_earlier_seed_line_under_the_memories_heading_reloads(
 def test_an_admins_line_under_the_memories_heading_stays(
     engine: Engine, database_url: str
 ) -> None:
-    migrate_from_0138_with_hero_lead(engine, database_url, ADMIN_HERO_LEAD)
+    migrate_from_0139_with_hero_lead(engine, database_url, ADMIN_HERO_LEAD)
 
     assert copy_text(engine, HERO_LEAD) == ADMIN_HERO_LEAD
 

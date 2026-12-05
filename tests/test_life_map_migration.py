@@ -9,7 +9,7 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0138 = Path(__file__).parent / "seed_prompts_before_0138"
+SEED_PROMPTS_BEFORE_0139 = Path(__file__).parent / "seed_prompts_before_0139"
 RELOADED_PROMPTS = (
     "memory_processing_prompt",
     "life_thread_keeping_prompt",
@@ -21,12 +21,12 @@ USER_ID = "11111111-1111-1111-1111-111111111111"
 def test_the_migration_reloads_the_prompts_that_tag_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0137")
+    downgrade_to(database_url, "0138")
     try:
         store_prompts(
             engine,
             {
-                key: (SEED_PROMPTS_BEFORE_0138 / f"{key}.txt").read_text()
+                key: (SEED_PROMPTS_BEFORE_0139 / f"{key}.txt").read_text()
                 for key in RELOADED_PROMPTS
             },
         )
@@ -46,7 +46,7 @@ def test_the_migration_reloads_the_prompts_that_tag_where_unedited(
 def test_the_migration_keeps_prompts_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0137")
+    downgrade_to(database_url, "0138")
     try:
         store_prompts(engine, {key: f"Our own {key}." for key in RELOADED_PROMPTS})
     finally:
@@ -60,7 +60,7 @@ def test_the_migration_keeps_prompts_an_admin_edited(
 def test_the_migration_leaves_fill_a_gap_curiosities_and_untagged_memory_as_they_are(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0137")
+    downgrade_to(database_url, "0138")
     try:
         with engine.begin() as connection:
             connection.execute(

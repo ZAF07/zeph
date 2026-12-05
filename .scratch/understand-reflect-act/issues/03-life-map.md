@@ -52,7 +52,7 @@ Memory Categories file facts by **kind** (Challenges, Goals, Life details, Prefe
 - **Deleting a Memory Item or Life Thread also deletes the Life Map summary of each area it is tagged with** (and deleting all Memory Items deletes the whole Life Map), since the summary may repeat the deleted fact. Not in the issue; added for the User's privacy.
 - **The area key is kept on the Curiosity** in `curiosities.life_area`, for issue 04 to map to purpose and target.
 - **User Portrait does not read the Life Map yet** (PRD says "may"); left out to keep the change small.
-- **Prod prompts (checked read-only, 6 Dec 2026):** `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` all equal the seed, so migration 0138 reloads them; nothing to merge by hand.
+- **Prod prompts (checked read-only, 6 Dec 2026):** `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` all equal the seed, so migration 0139 reloads them (0138 before the rebase onto issue 01's migration); nothing to merge by hand.
 
 ### 6 Dec 2026 — code review (standards and spec, two reviewers) and what was done
 
