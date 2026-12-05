@@ -184,7 +184,9 @@ def test_a_link_to_a_slug_that_does_not_exist_is_refused_and_nothing_loads(
     with pytest.raises(KnowledgeLinkError) as refused:
         load_approved_knowledge(engine, folder, embedder)
 
-    assert f"'{CONCEPT}' links 'no-such-item' (pairs_with)" in str(refused.value)
+    assert f"'{CONCEPT}' links 'no-such-item' (pairs_with), which doesn't exist" in (
+        str(refused.value)
+    )
     with engine.connect() as connection:
         assert connection.execute(select(knowledge_items.c.slug)).all() == []
 
@@ -200,7 +202,8 @@ def test_a_link_between_types_it_cannot_join_is_refused(
         load_approved_knowledge(engine, folder, embedder)
 
     assert "only to a construct or mechanism" in str(refused.value)
-    assert stored_links(engine) == set()
+    with engine.connect() as connection:
+        assert connection.execute(select(knowledge_items.c.slug)).all() == []
 
 
 def test_a_new_version_with_other_links_replaces_the_items_links(
@@ -348,3 +351,27 @@ def test_the_reply_plan_and_the_reply_are_told_each_entrys_type_and_its_rule(
             assert line.split(" (")[1].split(",")[0] in set(KnowledgeType)
     for field in ("Steps:", "Dose:", "Origins:", "Reflection questions:"):
         assert field not in entries
+
+
+def test_an_approved_file_with_another_type_retypes_the_item(
+    engine: Engine, embedder: FakeEmbedder, tmp_path: Path
+) -> None:
+    concept = concept_item()
+    concept["links"] = {}
+    write_approved_folder(tmp_path, [concept])
+    load_approved_knowledge(engine, tmp_path, embedder)
+    as_mechanism = example_item()
+    as_mechanism["item"] = {**concept["item"], "type": "mechanism"}
+    write_approved_folder(tmp_path, [as_mechanism])
+
+    [outcome] = load_approved_knowledge(engine, tmp_path, embedder)
+
+    assert (outcome.action, outcome.version) == ("added", 2)
+    [entry] = PostgresKnowledgeBaseRepository(engine).matching_words("worst", 5)
+    assert (entry.slug, entry.type, entry.version) == (
+        CONCEPT,
+        KnowledgeType.MECHANISM,
+        2,
+    )
+    assert len(entry.origins) == 2
+    assert entry.reflection_questions == ()

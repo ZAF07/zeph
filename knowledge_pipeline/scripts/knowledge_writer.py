@@ -23,6 +23,10 @@ from companion.core.ports import Embedder
 EMBEDDING_WIDTH = 384
 
 
+class ItemTypeChangedError(ValueError):
+    """Raised when a draft's type differs from its item's type in the database."""
+
+
 def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadOutcome:
     """Load one item JSON into the local database as a draft, to try it out.
 
@@ -40,6 +44,10 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
 
     Returns:
         What was done.
+
+    Raises:
+        ItemTypeChangedError: If the file gives the item another type than
+            the database holds; only an approval retypes an item.
     """
     slug = item["item"]["slug"]
     fingerprint = file_hash(item)
@@ -47,6 +55,15 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
     with engine.begin() as connection:
         framework_id = find_or_add_framework(connection, item["framework"])
         item_id = find_or_add_item(connection, item["item"], framework_id)
+        stored_type = connection.execute(
+            text("SELECT type FROM knowledge_items WHERE id = :id"), {"id": item_id}
+        ).scalar_one()
+        if stored_type != item["item"]["type"]:
+            raise ItemTypeChangedError(
+                f"'{slug}' is a {stored_type} in the database and a "
+                f"{item['item']['type']} in its file. A draft can't change an "
+                "item's type; approve the item to retype it."
+            )
         versions = known_versions(connection, item_id)
         for known in versions:
             if known.file_hash == fingerprint:

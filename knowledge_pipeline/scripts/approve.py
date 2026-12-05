@@ -109,7 +109,7 @@ def main(arguments: list[str]) -> int:
     parsed = parser.parse_args(arguments)
     env = dotenv_values(ENV_FILE)
     engine = create_engine(local_database_url(env, parsed.host))
-    item_types = known_item_types(ITEMS_DIR, database_item_types(env))
+    item_types = known_item_types(ITEMS_DIR, database_item_types(env, parsed.host))
     approved_slugs = {path.stem for path in APPROVED_ITEMS_DIR.glob("*.json")}
     approved_slugs.update(parsed.slugs)
     for slug in parsed.slugs:

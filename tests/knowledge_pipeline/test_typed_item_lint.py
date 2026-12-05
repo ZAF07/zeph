@@ -192,6 +192,24 @@ def a_dose_resting_on_no_claim(item: dict[str, Any]) -> None:
     item["version"]["dose"]["fact_check_id"] = "FC-002"
 
 
+def a_dose_resting_on_a_limitation(item: dict[str, Any]) -> None:
+    item["version"]["dose"]["fact_check_id"] = "FC-003"
+
+
+def an_origin_resting_on_the_definition(item: dict[str, Any]) -> None:
+    item["version"]["origins"][0]["fact_check_id"] = "FC-001"
+
+
+def a_not_when_resting_on_a_finding(item: dict[str, Any]) -> None:
+    item["version"]["not_when"][0]["fact_check_id"] = "FC-004"
+
+
+def a_leading_question(item: dict[str, Any]) -> None:
+    item["version"]["reflection_questions"][3]["question"] = (
+        "Might it help to let go of the outcome?"
+    )
+
+
 def a_dose_as_text(item: dict[str, Any]) -> None:
     item["version"]["dose"] = "10 minutes a day"
 
@@ -242,7 +260,8 @@ def an_obstacle_without_how_it_feels(item: dict[str, Any]) -> None:
         (
             "concept",
             a_yes_or_no_question,
-            "reflection_questions[0].question starts with 'do'",
+            "reflection_questions[0].question starts with 'do'; an open question "
+            "starts with one of: what, how, where, when, which, who.",
         ),
         (
             "concept",
@@ -290,6 +309,29 @@ def an_obstacle_without_how_it_feels(item: dict[str, Any]) -> None:
             "practice",
             a_dose_resting_on_no_claim,
             "dose.fact_check_id is 'FC-002', not one of the item's claims.",
+        ),
+        (
+            "practice",
+            a_dose_resting_on_a_limitation,
+            "dose.fact_check_id is 'FC-003', a limitation claim; it must name a "
+            "finding claim.",
+        ),
+        (
+            "mechanism",
+            an_origin_resting_on_the_definition,
+            "origins[0].fact_check_id is 'FC-001', a definition claim; it must "
+            "name a finding claim.",
+        ),
+        (
+            "concept",
+            a_not_when_resting_on_a_finding,
+            "not_when[0].fact_check_id is 'FC-004', a finding claim; it must name "
+            "a limitation claim.",
+        ),
+        (
+            "concept",
+            a_leading_question,
+            "reflection_questions[3].question starts with 'might'",
         ),
         ("practice", a_dose_as_text, "dose is required for a practice: one object."),
         (

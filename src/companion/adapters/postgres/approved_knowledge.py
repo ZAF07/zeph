@@ -1,5 +1,6 @@
 import hashlib
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -128,8 +129,9 @@ def load_approved_knowledge(
     as the next published version, retiring the old one, in its own
     transaction. Then each item's links are written, so two new items can
     link whatever their file order. A link to a slug that is neither in the
-    folder nor in the database is refused before anything is written. Safe
-    to run again and from several backends at once.
+    folder nor in the database, or between types it can't join, is refused
+    before anything is written. Safe to run again and from several backends
+    at once.
 
     Args:
         engine: The database.
@@ -148,11 +150,11 @@ def load_approved_knowledge(
     sync_frameworks(engine, framework_blocks)
     item_files = sorted((folder / ITEMS_DIR_NAME).glob("*.json"))
     items = [json.loads(path.read_text("utf-8")) for path in item_files]
-    refuse_unknown_link_slugs(engine, items)
+    refuse_links_that_cannot_be_written(engine, items)
     outcomes = [load_approved_item(engine, item, embedder) for item in items]
-    for item in items:
-        with engine.begin() as connection:
-            connection.execute(LOCK_STATEMENT)
+    with engine.begin() as connection:
+        connection.execute(LOCK_STATEMENT)
+        for item in items:
             write_links(connection, item)
     return outcomes
 
@@ -171,37 +173,78 @@ def linked_slugs(item: dict[str, Any]) -> list[tuple[KnowledgeLinkKind, str]]:
     return [(kind, slug) for kind in KnowledgeLinkKind for slug in links.get(kind, [])]
 
 
-def refuse_unknown_link_slugs(engine: Engine, items: list[dict[str, Any]]) -> None:
-    """Refuse the whole load if any item links a slug that doesn't exist.
+def link_refusals(item: dict[str, Any], item_types: Mapping[str, str]) -> list[str]:
+    """Say why each of an item's links that can't be written is refused.
+
+    A concept may pair with, and a practice may target, a construct or
+    mechanism that exists; nothing else.
+
+    Args:
+        item: The parsed item JSON.
+        item_types: The type of every item that exists or is about to, by
+            slug, this item included.
+
+    Returns:
+        One line per refused link; empty when every link can be written.
+    """
+    slug = item["item"]["slug"]
+    item_type = item_types[slug]
+    refusals: list[str] = []
+    for kind, linked_slug in linked_slugs(item):
+        if linked_slug not in item_types:
+            refusals.append(
+                f"'{slug}' links '{linked_slug}' ({kind.value}), which doesn't exist."
+            )
+        elif (
+            item_type != LINKING_TYPE[kind]
+            or item_types[linked_slug] not in LINKED_TO_TYPES
+        ):
+            refusals.append(
+                f"'{slug}' ({item_type}) can't link '{linked_slug}' "
+                f"({item_types[linked_slug]}) with {kind.value}: only a "
+                f"{LINKING_TYPE[kind].value} may, and only to a construct or "
+                "mechanism."
+            )
+    return refusals
+
+
+def refuse_links_that_cannot_be_written(
+    engine: Engine, items: list[dict[str, Any]]
+) -> None:
+    """Refuse the whole load if any item has a link that can't be written.
+
+    Checked before anything is written, against the items in the database
+    and the ones about to be loaded, each with the type its file gives it.
 
     Args:
         engine: The database.
         items: Every approved item JSON about to be loaded.
 
     Raises:
-        KnowledgeLinkError: Naming each item and the unknown slug it links.
+        KnowledgeLinkError: Naming each refused link.
     """
     with engine.connect() as connection:
-        known = set(connection.execute(select(knowledge_items.c.slug)).scalars())
-    known |= {item["item"]["slug"] for item in items}
-    unknown = [
-        f"'{item['item']['slug']}' links '{slug}' ({kind.value})"
-        for item in items
-        for kind, slug in linked_slugs(item)
-        if slug not in known
+        item_types = {
+            row.slug: row.type
+            for row in connection.execute(
+                select(knowledge_items.c.slug, knowledge_items.c.type)
+            )
+        }
+    item_types.update((item["item"]["slug"], item["item"]["type"]) for item in items)
+    refusals = [
+        refusal for item in items for refusal in link_refusals(item, item_types)
     ]
-    if unknown:
+    if refusals:
         raise KnowledgeLinkError(
-            "Approved knowledge links items that don't exist; nothing was "
-            "loaded: " + "; ".join(unknown)
+            "Approved knowledge has links that can't be written; nothing was "
+            "loaded: " + " ".join(refusals)
         )
 
 
 def write_links(connection: Connection, item: dict[str, Any]) -> None:
     """Make an item's links in the database the ones its JSON asks for.
 
-    Nothing is written when they are the same already. A concept may pair
-    with, and a practice may target, a construct or mechanism; nothing else.
+    Nothing is written when they are the same already.
 
     Args:
         connection: The open transaction.
@@ -213,29 +256,26 @@ def write_links(connection: Connection, item: dict[str, Any]) -> None:
     """
     slug = item["item"]["slug"]
     wanted_slugs = linked_slugs(item)
-    types_by_slug = {
-        row.slug: (row.id, row.type)
+    stored_items = {
+        row.slug: row
         for row in connection.execute(
-            select(knowledge_items.c.id, knowledge_items.c.slug, knowledge_items.c.type)
+            select(
+                knowledge_items.c.id, knowledge_items.c.slug, knowledge_items.c.type
+            ).where(
+                knowledge_items.c.slug.in_(
+                    [slug, *(linked for _, linked in wanted_slugs)]
+                )
+            )
         )
     }
-    item_id, item_type = types_by_slug[slug]
-    wanted: set[tuple[UUID, str]] = set()
-    for kind, linked_slug in wanted_slugs:
-        if linked_slug not in types_by_slug:
-            raise KnowledgeLinkError(
-                f"'{slug}' links '{linked_slug}' ({kind.value}), which doesn't exist."
-            )
-        linked_id, linked_type = types_by_slug[linked_slug]
-        if item_type != LINKING_TYPE[kind] or linked_type not in LINKED_TO_TYPES:
-            raise KnowledgeLinkError(
-                f"'{slug}' ({item_type}) can't link '{linked_slug}' "
-                f"({linked_type}) with {kind.value}: only a "
-                f"{LINKING_TYPE[kind].value} may, and only to a construct or "
-                "mechanism."
-            )
-        wanted.add((linked_id, kind.value))
-    stored = {
+    refusals = link_refusals(
+        item, {stored.slug: stored.type for stored in stored_items.values()}
+    )
+    if refusals:
+        raise KnowledgeLinkError(" ".join(refusals))
+    item_id = stored_items[slug].id
+    wanted = {(stored_items[linked].id, kind.value) for kind, linked in wanted_slugs}
+    stored_links = {
         (row.to_item_id, row.kind)
         for row in connection.execute(
             select(knowledge_links.c.to_item_id, knowledge_links.c.kind).where(
@@ -243,7 +283,7 @@ def write_links(connection: Connection, item: dict[str, Any]) -> None:
             )
         )
     }
-    if stored == wanted:
+    if stored_links == wanted:
         return
     connection.execute(
         delete(knowledge_links).where(knowledge_links.c.from_item_id == item_id)
@@ -265,7 +305,8 @@ def load_approved_item(
 
     If the same content is a draft, that draft is published. Otherwise it is
     added as the next version and published; an earlier pipeline draft in
-    the way is removed. The old published version is retired first.
+    the way is removed. The old published version is retired first, and the
+    item then takes the file's type, so an approved file can retype an item.
 
     Args:
         engine: The database.
@@ -302,6 +343,7 @@ def load_approved_item(
             remove_version(connection, latest.id)
             number = latest.version
         retire_published(connection, item_id)
+        retype_item(connection, item_id, item["item"]["type"])
         version_id = add_version(
             connection,
             item,
@@ -398,6 +440,24 @@ def find_or_add_item(
         .returning(knowledge_items.c.id)
     ).scalar_one()
     return added
+
+
+def retype_item(connection: Connection, item_id: UUID, item_type: str) -> None:
+    """Give an item the type its approved file states, if it differs.
+
+    Run after the old published version is retired: the database refuses a
+    type that a draft or published version's fields don't fit.
+
+    Args:
+        connection: The open transaction.
+        item_id: The knowledge item.
+        item_type: The type in the approved file.
+    """
+    connection.execute(
+        update(knowledge_items)
+        .where(knowledge_items.c.id == item_id, knowledge_items.c.type != item_type)
+        .values(type=item_type)
+    )
 
 
 def add_sources(

@@ -926,6 +926,9 @@ knowledge_links = Table(
         server_default=text("now()"),
     ),
     UniqueConstraint("from_item_id", "to_item_id", "kind"),
+    CheckConstraint(
+        "from_item_id <> to_item_id", name="knowledge_links_join_two_items"
+    ),
 )
 
 knowledge_claims = Table(

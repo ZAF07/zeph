@@ -15,6 +15,7 @@ from companion.adapters.postgres.tables import (
     sources,
 )
 from knowledge_pipeline.scripts.knowledge_writer import (
+    ItemTypeChangedError,
     final_checks,
     load_item,
     load_links,
@@ -183,3 +184,19 @@ def test_a_draft_linking_an_item_not_loaded_writes_no_link(
         refused.value
     )
     assert count(engine, knowledge_items) == 1
+
+
+def test_a_draft_cannot_change_its_items_type(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    load_item(engine, example_item(), embedder)
+    as_practice = practice_item()
+    as_practice["item"]["slug"] = "catastrophising-example"
+
+    with pytest.raises(ItemTypeChangedError) as refused:
+        load_item(engine, as_practice, embedder)
+
+    assert "is a mechanism in the database and a practice in its file" in str(
+        refused.value
+    )
+    assert versions_of(engine, "catastrophising-example") == [(1, "draft", None)]

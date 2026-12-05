@@ -6,7 +6,9 @@ and Act: `origins` (construct, mechanism), `reflection_questions` and
 (practice), and `not_when` (concept, practice). All are empty on existing
 versions. A field set for a type that may not have it is refused: the type is
 on `knowledge_items`, which a CHECK constraint cannot read, so two triggers
-check it, one when a version is written and one when an item's type changes.
+check it, one when a version is written and one when an item's type changes
+(retired versions are left out, so an item can be retyped once its old
+version is retired).
 
 `knowledge_links` links a concept (`pairs_with`) or a practice (`targets`) to
 a construct or mechanism, by item, so links survive new versions.
@@ -97,6 +99,7 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM knowledge_versions stored
         WHERE stored.knowledge_item_id = NEW.id
+            AND stored.status <> 'retired'
             AND NOT knowledge_fields_fit_type(NEW.type, stored)
     ) THEN
         RAISE EXCEPTION 'A knowledge item''s versions have fields its new '

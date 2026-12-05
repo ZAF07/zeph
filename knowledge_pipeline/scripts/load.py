@@ -13,6 +13,7 @@ from knowledge_pipeline.scripts.database import (
     local_database_url,
 )
 from knowledge_pipeline.scripts.knowledge_writer import (
+    ItemTypeChangedError,
     final_checks,
     load_item,
     load_links,
@@ -50,7 +51,7 @@ def main(arguments: list[str]) -> int:
     engine = create_engine(local_database_url(env, parsed.host))
     print(f"Database: {engine.url.render_as_string(hide_password=True)}")
     if not parsed.checks:
-        item_types = known_item_types(ITEMS_DIR, database_item_types(env))
+        item_types = known_item_types(ITEMS_DIR, database_item_types(env, parsed.host))
         items: list[dict[str, Any]] = []
         for slug in parsed.slugs:
             problems, _ = lint_item(item_dir(slug), None, item_types)
@@ -59,11 +60,14 @@ def main(arguments: list[str]) -> int:
                 return 1
             items.append(json.loads((item_dir(slug) / ITEM_FILE_NAME).read_text()))
         embedder = FastEmbedEmbedder()
-        for item in items:
-            outcome = load_item(engine, item, embedder)
-            print(f"{outcome.action:<9} {outcome.slug} v{outcome.version} (draft)")
         try:
+            for item in items:
+                outcome = load_item(engine, item, embedder)
+                print(f"{outcome.action:<9} {outcome.slug} v{outcome.version} (draft)")
             load_links(engine, items)
+        except ItemTypeChangedError as error:
+            print(f"FAIL  {error}")
+            return 1
         except KnowledgeLinkError as error:
             print(f"FAIL  {error} Load the item it links first; no link written.")
             return 1

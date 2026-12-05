@@ -115,6 +115,54 @@ def describe_source(row: Row[Any, Any, Any, Any]) -> str:
     return f"{row.title} ({byline})"
 
 
+def typed_fields(row: Row[Any]) -> dict[str, Any]:
+    """Read a version row's per-type fields as `KnowledgeEntry` takes them.
+
+    Args:
+        row: The version, with the per-type columns; each is None on a type
+            that doesn't have it and on versions written before they existed.
+
+    Returns:
+        The `KnowledgeEntry` fields from `origins` on.
+    """
+    return {
+        "origins": tuple(
+            KnowledgeOrigin(entry["route"], entry["looked_like"])
+            for entry in row.origins or []
+        ),
+        "reflection_questions": tuple(
+            ReflectionQuestion(entry["question"], entry["about"])
+            for entry in row.reflection_questions or []
+        ),
+        "misreadings": tuple(
+            KnowledgeMisreading(entry["misreading"], entry["correction"])
+            for entry in row.misreadings or []
+        ),
+        "steps": tuple(
+            PracticeStep(entry["do"], entry["how_long"], entry["notice"])
+            for entry in row.steps or []
+        ),
+        "dose": (
+            PracticeDose(
+                row.dose["how_long"], row.dose["how_often"], row.dose["try_for"]
+            )
+            if row.dose
+            else None
+        ),
+        "signs_its_working": tuple(row.signs_its_working or []),
+        "obstacles": tuple(
+            PracticeObstacle(
+                entry["obstacle"], entry["feels_like"], entry["way_through"]
+            )
+            for entry in row.obstacles or []
+        ),
+        "not_when": tuple(
+            KnowledgeNotWhen(entry["situation"], entry["why"])
+            for entry in row.not_when or []
+        ),
+    }
+
+
 def with_claims_and_sources(
     connection: Connection, rows: Sequence[Row[Any]]
 ) -> list[KnowledgeEntry]:
@@ -195,42 +243,7 @@ def with_claims_and_sources(
             framework_description=row.framework_description or "",
             framework_purpose=row.framework_purpose or "",
             framework_limitations=row.framework_limitations or "",
-            origins=tuple(
-                KnowledgeOrigin(origin["route"], origin["looked_like"])
-                for origin in row.origins or []
-            ),
-            reflection_questions=tuple(
-                ReflectionQuestion(asked["question"], asked["about"])
-                for asked in row.reflection_questions or []
-            ),
-            misreadings=tuple(
-                KnowledgeMisreading(misread["misreading"], misread["correction"])
-                for misread in row.misreadings or []
-            ),
-            steps=tuple(
-                PracticeStep(step["do"], step["how_long"], step["notice"])
-                for step in row.steps or []
-            ),
-            dose=(
-                PracticeDose(
-                    row.dose["how_long"], row.dose["how_often"], row.dose["try_for"]
-                )
-                if row.dose
-                else None
-            ),
-            signs_its_working=tuple(row.signs_its_working or []),
-            obstacles=tuple(
-                PracticeObstacle(
-                    obstacle["obstacle"],
-                    obstacle["feels_like"],
-                    obstacle["way_through"],
-                )
-                for obstacle in row.obstacles or []
-            ),
-            not_when=tuple(
-                KnowledgeNotWhen(unsafe["situation"], unsafe["why"])
-                for unsafe in row.not_when or []
-            ),
+            **typed_fields(row),
         )
         for row in rows
     ]

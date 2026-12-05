@@ -50,7 +50,9 @@ def local_database_url(env: Mapping[str, str | None], host: str) -> URL:
     )
 
 
-def database_item_types(env: Mapping[str, str | None]) -> dict[str, str]:
+def database_item_types(
+    env: Mapping[str, str | None], host: str = LOCAL_HOSTS[0]
+) -> dict[str, str]:
     """Read the type of every knowledge item in the local database.
 
     Lint uses it to check link slugs. Lint also runs with the stack down:
@@ -58,11 +60,12 @@ def database_item_types(env: Mapping[str, str | None]) -> dict[str, str]:
 
     Args:
         env: The `.env` values, as for `local_database_url`.
+        host: The host to connect to.
 
     Returns:
         Types by slug; empty when the database can't be reached.
     """
-    engine = create_engine(local_database_url(env, LOCAL_HOSTS[0]))
+    engine = create_engine(local_database_url(env, host))
     try:
         with engine.connect() as connection:
             rows = connection.execute(text("SELECT slug, type FROM knowledge_items"))

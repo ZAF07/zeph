@@ -37,28 +37,7 @@ TYPES_NEEDING_MECHANISM = ("construct", "mechanism")
 MIN_DESCRIBED_WORDS = 6
 MIN_SIGNS_ITS_WORKING = 3
 SIGNS_ITS_WORKING_TYPES = ("practice",)
-CLOSED_QUESTION_STARTS = (
-    "do",
-    "does",
-    "did",
-    "is",
-    "are",
-    "was",
-    "were",
-    "can",
-    "could",
-    "should",
-    "would",
-    "will",
-    "have",
-    "has",
-    "had",
-    "don't",
-    "doesn't",
-    "didn't",
-    "isn't",
-    "aren't",
-)
+OPEN_QUESTION_STARTS = ("what", "how", "where", "when", "which", "who")
 LINK_KINDS = {"pairs_with": "concept", "targets": "practice"}
 LINKED_TO_TYPES = ("construct", "mechanism")
 
@@ -74,8 +53,8 @@ class TypedField:
             `MIN_DESCRIBED_WORDS` words, so none is a vague one-liner.
         min_entries: The fewest entries.
         max_entries: The most entries, or None for no limit.
-        rests_on_claim: Whether each entry names one of the item's claims
-            in `fact_check_id`.
+        rests_on: The type of claim each entry names in `fact_check_id`
+            ("finding" or "limitation"), or None if it names none.
         is_one_object: Whether the field is one object, not a list.
     """
 
@@ -84,7 +63,7 @@ class TypedField:
     described: tuple[str, ...]
     min_entries: int = 1
     max_entries: int | None = None
-    rests_on_claim: bool = False
+    rests_on: str | None = None
     is_one_object: bool = False
 
 
@@ -95,7 +74,7 @@ TYPED_FIELDS = {
         described=("looked_like",),
         min_entries=2,
         max_entries=4,
-        rests_on_claim=True,
+        rests_on="finding",
     ),
     "reflection_questions": TypedField(
         types=("concept",),
@@ -120,7 +99,7 @@ TYPED_FIELDS = {
         types=("practice",),
         named=("how_long", "how_often", "try_for"),
         described=(),
-        rests_on_claim=True,
+        rests_on="finding",
         is_one_object=True,
     ),
     "obstacles": TypedField(
@@ -133,7 +112,7 @@ TYPED_FIELDS = {
         types=("concept", "practice"),
         named=(),
         described=("situation", "why"),
-        rests_on_claim=True,
+        rests_on="limitation",
     ),
 }
 
@@ -163,8 +142,10 @@ def item_problems(item: dict[str, Any]) -> list[str]:
     source_keys, source_problems = sources_problems(item["sources"])
     problems += source_problems
     problems += claims_problems(item["claims"], source_keys)
-    claim_ids = {claim.get("fact_check_id") for claim in item["claims"]}
-    problems += typed_fields_problems(item["version"], item_type, claim_ids)
+    claim_types = {
+        claim.get("fact_check_id"): claim.get("type") for claim in item["claims"]
+    }
+    problems += typed_fields_problems(item["version"], item_type, claim_types)
     used = {
         evidence.get("source")
         for claim in item["claims"]
@@ -251,7 +232,7 @@ def version_problems(version: dict[str, Any], item_type: str) -> list[str]:
 
 
 def typed_fields_problems(
-    version: dict[str, Any], item_type: str, claim_ids: set[str]
+    version: dict[str, Any], item_type: str, claim_types: Mapping[str, str]
 ) -> list[str]:
     """Check the per-type fields: there for their types, deep enough, nowhere else.
 
@@ -261,7 +242,8 @@ def typed_fields_problems(
     Args:
         version: The version block.
         item_type: The item's type.
-        claim_ids: The `fact_check_id` of each of the item's claims.
+        claim_types: The type of each of the item's claims, by its
+            `fact_check_id`.
 
     Returns:
         The broken rules.
@@ -290,7 +272,7 @@ def typed_fields_problems(
             problems += entry_count_problems(name, len(value), rule)
             entries = [(f"{name}[{index}]", entry) for index, entry in enumerate(value)]
         for entry_name, entry in entries:
-            problems += entry_problems(entry_name, entry, rule, claim_ids)
+            problems += entry_problems(entry_name, entry, rule, claim_types)
     for index, asked in enumerate(version.get("reflection_questions") or []):
         if isinstance(asked, dict) and item_type == "concept":
             problems += open_question_problems(
@@ -320,7 +302,7 @@ def entry_count_problems(name: str, count: int, rule: TypedField) -> list[str]:
 
 
 def entry_problems(
-    name: str, entry: dict[str, Any], rule: TypedField, claim_ids: set[str]
+    name: str, entry: dict[str, Any], rule: TypedField, claim_types: Mapping[str, str]
 ) -> list[str]:
     """Check one entry of a per-type field has every part, deep enough.
 
@@ -328,7 +310,8 @@ def entry_problems(
         name: How to name the entry in a problem.
         entry: The entry.
         rule: Its field's rules.
-        claim_ids: The `fact_check_id` of each of the item's claims.
+        claim_types: The type of each of the item's claims, by its
+            `fact_check_id`.
 
     Returns:
         The broken rules.
@@ -342,12 +325,18 @@ def entry_problems(
                 f"it has {words}."
             )
     allowed = {*rule.named, *rule.described}
-    if rule.rests_on_claim:
+    if rule.rests_on is not None:
         allowed.add("fact_check_id")
-        if entry.get("fact_check_id") not in claim_ids:
+        claim_id = str(entry.get("fact_check_id"))
+        claim_type = claim_types.get(claim_id)
+        if claim_type is None:
             problems.append(
-                f"{name}.fact_check_id is '{entry.get('fact_check_id')}', "
-                "not one of the item's claims."
+                f"{name}.fact_check_id is '{claim_id}', not one of the item's claims."
+            )
+        elif claim_type != rule.rests_on:
+            problems.append(
+                f"{name}.fact_check_id is '{claim_id}', a {claim_type} claim; "
+                f"it must name a {rule.rests_on} claim."
             )
     for extra in sorted(set(entry) - allowed):
         problems.append(f"{name}.{extra} is not a part of this field.")
@@ -355,7 +344,7 @@ def entry_problems(
 
 
 def open_question_problems(name: str, question: str) -> list[str]:
-    """Check a reflection question is open: no yes-or-no opener, ends in "?".
+    """Check a reflection question is open: an open first word, ends in "?".
 
     Args:
         name: How to name the question in a problem.
@@ -370,10 +359,10 @@ def open_question_problems(name: str, question: str) -> list[str]:
     if not question.endswith("?"):
         problems.append(f"{name} must end with a question mark.")
     first_word = question.split()[0].lower().strip(",")
-    if first_word in CLOSED_QUESTION_STARTS:
+    if first_word not in OPEN_QUESTION_STARTS:
         problems.append(
-            f"{name} starts with '{first_word}', so it can be answered yes or "
-            "no; ask an open question (what, how, where, when, which)."
+            f"{name} starts with '{first_word}'; an open question starts with "
+            f"one of: {', '.join(OPEN_QUESTION_STARTS)}."
         )
     return problems
 

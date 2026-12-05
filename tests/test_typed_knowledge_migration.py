@@ -168,7 +168,7 @@ def test_a_field_is_refused_on_a_version_whose_type_may_not_have_it(
         )
 
 
-def test_a_field_is_kept_for_its_type_and_the_item_cannot_be_retyped_away_from_it(
+def test_an_item_is_retyped_away_from_its_fields_only_once_the_version_is_retired(
     engine: Engine, embedder: FakeEmbedder
 ) -> None:
     version_id = add_knowledge(
@@ -187,6 +187,15 @@ def test_a_field_is_kept_for_its_type_and_the_item_cannot_be_retyped_away_from_i
         )
 
     with pytest.raises(IntegrityError), engine.begin() as connection:
+        connection.execute(
+            text("UPDATE knowledge_items SET type = 'concept' WHERE slug = :slug"),
+            {"slug": "lantern-breath"},
+        )
+    with engine.begin() as connection:
+        connection.execute(
+            text("UPDATE knowledge_versions SET status = 'retired' WHERE id = :id"),
+            {"id": version_id},
+        )
         connection.execute(
             text("UPDATE knowledge_items SET type = 'concept' WHERE slug = :slug"),
             {"slug": "lantern-breath"},

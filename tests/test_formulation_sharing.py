@@ -353,7 +353,7 @@ def test_the_reply_plan_may_say_shared_formulations_and_keeps_the_rest_silent(
     assert f"[1] (exploring) {PLEASING_HYPOTHESIS} Knowledge entry: [1]." in shown
     assert f"- {AVOIDANCE_HYPOTHESIS}" in shown[silent:]
     assert AVOIDANCE_HYPOTHESIS not in shown[:silent]
-    assert "[1] People-pleasing:" in shown
+    assert "[1] People-pleasing (mechanism):" in shown
     with engine.connect() as connection:
         said = connection.execute(
             text("SELECT form -> 'formulations_said' FROM reply_plans")

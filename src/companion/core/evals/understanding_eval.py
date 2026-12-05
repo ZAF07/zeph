@@ -40,7 +40,9 @@ from companion.core.ports import ChatModel, Repositories
 
 TRACES_READ_AT_MOST = 200
 CHECK_IN_DUE_FOR = timedelta(hours=1)
-KNOWLEDGE_ENTRY_NAME = re.compile(r"^(.+?) \(knowledge version ", re.MULTILINE)
+KNOWLEDGE_ENTRY_NAME = re.compile(
+    r"^(.+?) \((?:\w+, )?knowledge version ", re.MULTILINE
+)
 
 
 def calls_in_new_traces(

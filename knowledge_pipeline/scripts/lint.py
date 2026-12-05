@@ -38,11 +38,15 @@ def known_item_types(items_dir: Path, in_database: Mapping[str, str]) -> dict[st
         in_database: The type of each item in the local database, by slug.
 
     Returns:
-        Types by slug: the database's items, then the folder's on top.
+        Types by slug: the database's items, then the folder's on top. A
+        folder whose `item.json` can't be read is left out.
     """
     types = dict(in_database)
     for item_file in sorted(items_dir.glob(f"*/{ITEM_FILE_NAME}")):
-        knowledge_item = json.loads(item_file.read_text("utf-8")).get("item", {})
+        try:
+            knowledge_item = json.loads(item_file.read_text("utf-8")).get("item", {})
+        except json.JSONDecodeError:
+            continue
         types[item_file.parent.name] = knowledge_item.get("type", "")
     return types
 
