@@ -17,6 +17,7 @@ from companion.core.life_map import (
     life_area_details,
     plan_life_map,
     read_life_areas,
+    whole_life_map,
 )
 from companion.core.models import (
     Curiosity,
@@ -53,6 +54,8 @@ WORK_OPERATION = {
     "content": "Works as a nurse on a night ward",
     "areas": ["work"],
 }
+PARTNER_QUESTION = "What would they tell you about this part of their life: Partner?"
+PARTNER_GOAL = "; ".join(LIFE_AREA_CHECKLISTS[LifeArea.PARTNER])
 SISTER_THREAD = {
     "title": "Falling-out with Mei",
     "story": "On 5 Dec 2026 they said their sister Mei stopped replying.",
@@ -196,6 +199,19 @@ def test_the_area_with_the_most_missing_points_is_picked_first_in_order_on_a_tie
 
     assert area_with_most_missing(life_map, []) == life_map[1]
     assert area_with_most_missing([entry(LifeArea.WORK, 0)], []) is None
+
+
+def test_an_area_they_never_talked_about_misses_its_whole_checklist() -> None:
+    work = entry(LifeArea.WORK, 1)
+
+    life_map = whole_life_map([work], USER_ID, NOW)
+
+    assert [each.area for each in life_map] == list(LifeArea)
+    assert life_map[0] == work
+    assert life_map[1] == LifeMapArea(
+        USER_ID, LifeArea.FAMILY, "", LIFE_AREA_CHECKLISTS[LifeArea.FAMILY], NOW
+    )
+    assert area_with_most_missing(life_map, []) == life_map[1]
 
 
 def test_an_area_they_asked_to_drop_is_never_picked_again() -> None:
@@ -380,10 +396,12 @@ def test_a_conversation_that_touches_no_life_area_makes_no_life_map_call(
 
     assert chat_model.life_map_calls == []
     assert life_map_rows(engine) == {}
-    assert rows(engine, "SELECT * FROM curiosities") == []
+    [curiosity] = rows(engine, "SELECT * FROM curiosities")
+    assert curiosity["life_area"] == "work"
+    assert curiosity["goal"] == "; ".join(LIFE_AREA_CHECKLISTS[LifeArea.WORK])
 
 
-def test_a_conversation_end_writes_one_life_map_curiosity_and_no_fill_a_gap_one(
+def test_a_conversation_end_writes_one_life_map_curiosity_for_the_biggest_gap(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -402,12 +420,11 @@ def test_a_conversation_end_writes_one_life_map_curiosity_and_no_fill_a_gap_one(
         client, chat_model, clock, scheduler, seeded_settings, "still tired", []
     )
 
-    work = LIFE_AREA_CHECKLISTS[LifeArea.WORK]
     [curiosity] = rows(engine, "SELECT * FROM curiosities")
     assert curiosity["aim"] == "life_map"
-    assert curiosity["life_area"] == "work"
-    assert curiosity["question"] == WORK_QUESTION
-    assert curiosity["goal"] == f"{work[1]}; {work[2]}; {work[3]}"
+    assert curiosity["life_area"] == "partner"
+    assert curiosity["question"] == PARTNER_QUESTION
+    assert curiosity["goal"] == PARTNER_GOAL
     assert curiosity["state"] == "waiting"
     assert (curiosity["not_before"], curiosity["not_after"]) == (None, None)
 
@@ -428,10 +445,9 @@ def test_the_reply_plan_is_told_to_ask_a_life_map_curiosity_only_at_their_openin
 
     saw = without_times(reply_plan_sees(client, chat_model, "work was odd today"))
 
-    work = LIFE_AREA_CHECKLISTS[LifeArea.WORK]
-    assert f"[1] {WORK_QUESTION}" in saw
+    assert f"[1] {PARTNER_QUESTION}" in saw
     assert "Ask it only when their own latest message opens this topic" in saw
-    assert f"What Zeph wants to learn: {work[1]}; {work[2]}; {work[3]}" in saw
+    assert f"What Zeph wants to learn: {PARTNER_GOAL}" in saw
     assert "A Life Map Curiosity is about a part of their life" in (
         chat_model.reply_plan_calls[-1].instructions
     )

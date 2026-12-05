@@ -321,6 +321,37 @@ def plan_life_map(
     return list(planned.values())
 
 
+def whole_life_map(
+    entries: Sequence[LifeMapArea], user_id: UUID, now: datetime
+) -> list[LifeMapArea]:
+    """Give a User's Life Map with every life area on it.
+
+    Args:
+        entries: The User's Life Map entries written so far.
+        user_id: The User.
+        now: The current time.
+
+    Returns:
+        One entry per life area, in the fixed order: the written one where
+        there is one, else an entry with nothing known and the area's whole
+        checklist missing, since Zeph knows nothing about it yet.
+    """
+    written = {entry.area: entry for entry in entries}
+    return [
+        written.get(
+            area,
+            LifeMapArea(
+                user_id=user_id,
+                area=area,
+                known="",
+                missing=LIFE_AREA_CHECKLISTS[area],
+                updated_at=now,
+            ),
+        )
+        for area in LifeArea
+    ]
+
+
 @dataclass(frozen=True)
 class LifeMapContext:
     """What the Life Map model is shown about a User, beyond the Conversation.

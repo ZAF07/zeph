@@ -26,7 +26,7 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
-from companion.core.life_map import life_area_details
+from companion.core.life_map import life_area_details, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -1866,7 +1866,9 @@ def area_with_most_missing(
     """Pick the life area a new Life Map Curiosity asks about.
 
     Args:
-        life_map: The User's Life Map entries.
+        life_map: The User's Life Map with every life area on it
+            (`whole_life_map`), so an area they never talked about counts
+            with its whole checklist missing.
         asked_to_drop: The Curiosities they asked Zeph to drop.
 
     Returns:
@@ -1932,7 +1934,8 @@ def plan_life_map_curiosity(
     """Plan the User's one waiting Life Map Curiosity from their Life Map.
 
     Args:
-        life_map: The User's Life Map entries.
+        life_map: The User's Life Map with every life area on it
+            (`whole_life_map`).
         areas: Every life area's wording.
         waiting: The User's waiting Curiosities.
         asked_to_drop: The Curiosities they asked Zeph to drop.
@@ -1942,7 +1945,7 @@ def plan_life_map_curiosity(
         With none waiting, a new one for the area with the most missing
         points (`area_with_most_missing`). With one waiting, its goal set
         to what its area misses now, or it is closed once the area misses
-        nothing or has no entry any more. No change otherwise.
+        nothing. No change otherwise.
     """
     no_change = CuriosityChanges(added=[], updated=[], reactions={})
     entries = {entry.area: entry for entry in life_map}
@@ -1974,7 +1977,8 @@ class CuriosityKeeper:
     It also records how the User took each Curiosity raised in the
     Conversation. No more than the Admin-set number wait at once: the oldest
     waiting ones are closed. Then, when no Life Map Curiosity is waiting,
-    code writes one for the life area with the most missing points.
+    code writes one for the life area with the most missing points; an area
+    the User never talked about misses its whole checklist.
     """
 
     def __init__(
@@ -2163,7 +2167,7 @@ class CuriosityKeeper:
         life_map = self._repositories.life_map
         store.save_changes(
             plan_life_map_curiosity(
-                life_map.list_for_user(user_id),
+                whole_life_map(life_map.list_for_user(user_id), user_id, now),
                 life_area_details(life_map.list_edited_areas()),
                 store.list_waiting(user_id),
                 asked_to_drop,
