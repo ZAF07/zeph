@@ -119,16 +119,17 @@ class UserMemoryService:
         Raises:
             MemoryNotFoundError: If the User has no such Memory Item.
         """
-        user_memory = self._repositories.user_memory
-        areas = [
-            area
-            for item in user_memory.list_items(user_id)
-            if item.id == item_id
-            for area in item.life_areas
-        ]
-        if not user_memory.delete_item(user_id, item_id):
-            raise MemoryNotFoundError
-        self._repositories.life_map.delete_areas(user_id, areas)
+        with self._repositories.transaction() as transaction:
+            in_transaction = transaction.repositories
+            areas = [
+                area
+                for item in in_transaction.user_memory.list_items(user_id)
+                if item.id == item_id
+                for area in item.life_areas
+            ]
+            if not in_transaction.user_memory.delete_item(user_id, item_id):
+                raise MemoryNotFoundError
+            in_transaction.life_map.delete_areas(user_id, areas)
         self._rewrite_portrait(user_id)
 
     def delete_all_items(self, user_id: UUID) -> None:
@@ -139,8 +140,9 @@ class UserMemoryService:
         Args:
             user_id: The User's ID.
         """
-        self._repositories.user_memory.delete_all_items(user_id)
-        self._repositories.life_map.delete_for_user(user_id)
+        with self._repositories.transaction() as transaction:
+            transaction.repositories.user_memory.delete_all_items(user_id)
+            transaction.repositories.life_map.delete_for_user(user_id)
         self._rewrite_portrait(user_id)
 
     def list_summaries(self, user_id: UUID) -> list[DaySummary]:
@@ -192,16 +194,17 @@ class UserMemoryService:
         Raises:
             LifeThreadNotFoundError: If the User has no such Life Thread.
         """
-        life_threads = self._repositories.life_threads
-        areas = [
-            area
-            for thread in life_threads.list_for_user(user_id)
-            if thread.id == thread_id
-            for area in thread.life_areas
-        ]
-        if not life_threads.delete(user_id, thread_id):
-            raise LifeThreadNotFoundError
-        self._repositories.life_map.delete_areas(user_id, areas)
+        with self._repositories.transaction() as transaction:
+            in_transaction = transaction.repositories
+            areas = [
+                area
+                for thread in in_transaction.life_threads.list_for_user(user_id)
+                if thread.id == thread_id
+                for area in thread.life_areas
+            ]
+            if not in_transaction.life_threads.delete(user_id, thread_id):
+                raise LifeThreadNotFoundError
+            in_transaction.life_map.delete_areas(user_id, areas)
         self._rewrite_portrait(user_id)
 
     def list_patterns(self, user_id: UUID) -> list[Pattern]:

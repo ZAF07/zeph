@@ -174,6 +174,18 @@ def life_area_details(edited: Sequence[LifeAreaDetails]) -> list[LifeAreaDetails
     return [by_area.get(area, DEFAULT_LIFE_AREAS[area]) for area in LifeArea]
 
 
+def list_life_areas(repositories: Repositories) -> list[LifeAreaDetails]:
+    """Read every life area's wording, in the fixed order.
+
+    Args:
+        repositories: Where the wording Admins saved is stored.
+
+    Returns:
+        One per life area, with an Admin's wording where there is one.
+    """
+    return life_area_details(repositories.life_map.list_edited_areas())
+
+
 def read_life_areas(value: Any) -> tuple[LifeArea, ...] | None:
     """Read the life area tags a model wrote for a Memory Item or Life Thread.
 
@@ -213,20 +225,26 @@ def describe_life_areas_to_tag(areas: Sequence[LifeAreaDetails], what: str) -> s
 
 
 def touched_life_areas(
-    items: Sequence[MemoryItem], threads: Sequence[LifeThread]
+    items: Sequence[MemoryItem],
+    threads: Sequence[LifeThread],
+    forgotten: Sequence[LifeArea] = (),
 ) -> list[LifeArea]:
     """Give the life areas a Conversation touched, from the tags.
 
     Args:
         items: The Memory Items the Conversation added or changed.
         threads: The Life Threads it touched.
+        forgotten: The life areas a Memory Item was removed from.
 
     Returns:
-        Every area any of them is tagged with, each once, in the fixed order.
+        Every area any of them is tagged with, and the forgotten ones, each
+        once, in the fixed order.
     """
-    tagged = {area for item in items for area in item.life_areas} | {
-        area for thread in threads for area in thread.life_areas
-    }
+    tagged = (
+        {area for item in items for area in item.life_areas}
+        | {area for thread in threads for area in thread.life_areas}
+        | set(forgotten)
+    )
     return [area for area in LifeArea if area in tagged]
 
 
@@ -254,7 +272,7 @@ def read_life_map_answer(answer: str) -> list[Any] | None:
     return entries
 
 
-def read_missing_points(value: Any, checklist: Sequence[str]) -> tuple[str, ...]:
+def read_missing_points(value: Any, checklist: Sequence[str]) -> tuple[str, ...] | None:
     """Read the checklist points a model said are still missing.
 
     Args:
@@ -264,10 +282,11 @@ def read_missing_points(value: Any, checklist: Sequence[str]) -> tuple[str, ...]
 
     Returns:
         The points it named that are on the checklist, each once, in
-        checklist order; none if it gave no list.
+        checklist order; None if it gave no list, so a broken answer is
+        never read as "nothing is missing".
     """
     if not isinstance(value, list):
-        return ()
+        return None
     numbers = {
         number
         for number in value
@@ -287,7 +306,8 @@ def plan_life_map(
     """Turn the areas the model wrote into Life Map entries that are safe to save.
 
     An entry is skipped when it names an area the Conversation didn't
-    touch, has no summary of what is known, or repeats an area.
+    touch, has no summary of what is known, has no list of missing points,
+    or repeats an area.
 
     Args:
         entries: The areas, as the model wrote them.
@@ -309,13 +329,14 @@ def plan_life_map(
             continue
         if not isinstance(known, str) or not known.strip():
             continue
+        missing = read_missing_points(entry.get("missing"), LIFE_AREA_CHECKLISTS[area])
+        if missing is None:
+            continue
         planned[area] = LifeMapArea(
             user_id=user_id,
             area=area,
             known=known.strip(),
-            missing=read_missing_points(
-                entry.get("missing"), LIFE_AREA_CHECKLISTS[area]
-            ),
+            missing=missing,
             updated_at=now,
         )
     return list(planned.values())
@@ -458,17 +479,22 @@ class LifeMapKeeper:
         snapshot: UserSnapshot,
         messages: Sequence[ConversationMessage],
         touched: Sequence[LifeArea],
+        forgotten: Sequence[LifeArea] = (),
     ) -> list[LifeMapArea]:
         """Update the User's Life Map for the areas a Conversation touched.
 
-        An unreadable answer is asked again once; if it is still unreadable
-        nothing changes.
+        The entry of an area a Memory Item was removed from is deleted
+        first, so what is known there is written again from what is left
+        and never repeats the removed fact. An unreadable answer is asked
+        again once; if it is still unreadable nothing more changes.
 
         Args:
             snapshot: The User whose Conversation it was.
             messages: Its messages, oldest first.
             touched: The life areas it touched, from the tags on the Memory
                 Items and Life Threads it changed.
+            forgotten: Those of them a Memory Item was removed from, or
+                moved out of.
 
         Returns:
             The entries written; none when no area was touched.
@@ -477,10 +503,10 @@ class LifeMapKeeper:
             return []
         user_id = snapshot.user.id
         life_map = self._repositories.life_map
+        life_map.delete_areas(user_id, forgotten)
         context = LifeMapContext(
             areas={
-                details.area: details
-                for details in life_area_details(life_map.list_edited_areas())
+                details.area: details for details in list_life_areas(self._repositories)
             },
             life_map={entry.area: entry for entry in life_map.list_for_user(user_id)},
             items=self._repositories.user_memory.list_items(user_id),
@@ -556,7 +582,7 @@ class LifeMapService:
         Returns:
             One per life area, with an Admin's wording where there is one.
         """
-        return life_area_details(self._repositories.life_map.list_edited_areas())
+        return list_life_areas(self._repositories)
 
     def update_area(
         self, area: LifeArea, name: str, description: str

@@ -53,3 +53,21 @@ Memory Categories file facts by **kind** (Challenges, Goals, Life details, Prefe
 - **The area key is kept on the Curiosity** in `curiosities.life_area`, for issue 04 to map to purpose and target.
 - **User Portrait does not read the Life Map yet** (PRD says "may"); left out to keep the change small.
 - **Prod prompts (checked read-only, 6 Dec 2026):** `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` all equal the seed, so migration 0138 reloads them; nothing to merge by hand.
+
+### 6 Dec 2026 — code review (standards and spec, two reviewers) and what was done
+
+Fixed:
+- A Life Map answer without a list of missing points was saved as "nothing missing" (and would close the waiting Curiosity). Now that entry is skipped.
+- A Memory Item Zeph removes at Conversation end ("forget that"), or moves out of an area, left the area's summary as it was. Now the area's entry is deleted and written again from what is left.
+- An area the User asked to drop in the Conversation that just ended could get a new Life Map Curiosity at once (the dropped list was read before the reactions were saved). Now it is read after.
+- Deleting a Memory Item or Life Thread and clearing its areas' summaries now happen in one transaction.
+- Stale wording after the calm-pause change (docstrings, a constant's name); one helper for reading the life areas.
+
+Left as they are, on purpose:
+- `GET`/`DELETE /api/move-outcomes` stay in the backend (the issue says to leave Move Outcomes working; only the page section goes). A User can no longer delete one Move Outcome on the Dashboard, only all with Delete My Data. Owner's call if a delete is wanted back.
+- "Asked at an opening or a calm pause" is the Reply Plan's judgment from prompt text, as Fill a gap's rule was; code only keeps it out of Check-ins and last in the list.
+- A topic dropped through another kind of Curiosity doesn't block a life area (no target on those until issue 04).
+- A Thread Zeph only brought up counts as touching its areas.
+- The waiting limit can be passed by one for a while, as with Fill a gap before.
+- A User who deletes an area's summary may later be asked about that area again (the area then counts as unknown). Deleting a summary is not "drop this topic".
+- A User's delete that lands while the Life Map model call is running can be written back by that call (rare; the Portrait has a guard for this, the Life Map doesn't yet).

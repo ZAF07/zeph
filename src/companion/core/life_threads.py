@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 
 from companion.core.life_map import (
     describe_life_areas_to_tag,
-    life_area_details,
+    list_life_areas,
     read_life_areas,
 )
 from companion.core.memory_retrieval import format_day
@@ -769,7 +769,7 @@ class LifeThreadKeeper:
                 messages,
                 now,
                 snapshot.user.time_zone,
-                life_area_details(self._repositories.life_map.list_edited_areas()),
+                list_life_areas(self._repositories),
             ),
         )
         if entries is None:

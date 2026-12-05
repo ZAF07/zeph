@@ -11,7 +11,7 @@ from companion.core.formulations import FormulationKeeper
 from companion.core.life_map import (
     LifeMapKeeper,
     describe_life_areas_to_tag,
-    life_area_details,
+    list_life_areas,
     read_life_areas,
     touched_life_areas,
 )
@@ -200,7 +200,8 @@ def plan_memory_changes(
     unknown category, has no content, repeats a fact already remembered, or
     touches an item another operation already changed. Each added or
     updated item takes the life areas the operation names; an update that
-    names none keeps the item's areas.
+    names none keeps the item's areas. The areas of a removed item, and
+    those an update moves an item out of, are given as forgotten.
 
     Args:
         operations: The operations, as the model wrote them.
@@ -212,6 +213,7 @@ def plan_memory_changes(
     added: list[MemoryItem] = []
     updated: list[MemoryItem] = []
     removed_ids: list[UUID] = []
+    forgotten_life_areas: set[LifeArea] = set()
     touched_numbers: set[int] = set()
     known_contents = {item.content.lower() for item in context.items_by_number.values()}
     for operation in operations:
@@ -249,6 +251,8 @@ def plan_memory_changes(
             continue
         if action == "update" and content is not None:
             touched_numbers.add(number)
+            life_areas = read_life_areas(operation.get("areas")) or existing.life_areas
+            forgotten_life_areas.update(set(existing.life_areas) - set(life_areas))
             updated.append(
                 MemoryItem(
                     id=existing.id,
@@ -259,15 +263,21 @@ def plan_memory_changes(
                     source_conversation_id=context.conversation_id,
                     created_at=existing.created_at,
                     updated_at=context.now,
-                    life_areas=(
-                        read_life_areas(operation.get("areas")) or existing.life_areas
-                    ),
+                    life_areas=life_areas,
                 )
             )
         elif action == "remove":
             touched_numbers.add(number)
             removed_ids.append(existing.id)
-    return MemoryChanges(added=added, updated=updated, removed_ids=removed_ids)
+            forgotten_life_areas.update(existing.life_areas)
+    return MemoryChanges(
+        added=added,
+        updated=updated,
+        removed_ids=removed_ids,
+        forgotten_life_areas=tuple(
+            area for area in LifeArea if area in forgotten_life_areas
+        ),
+    )
 
 
 def list_sent_photos(messages: list[ConversationMessage]) -> list[SentPhoto]:
@@ -515,7 +525,7 @@ class DayMemoryWriter:
                 moods,
                 earlier_today,
                 snapshot.user.time_zone,
-                life_area_details(self._repositories.life_map.list_edited_areas()),
+                list_life_areas(self._repositories),
             ),
         )
         if answer is None:
@@ -777,7 +787,9 @@ class PostConversationProcessor:
         answer is never retried forever. Once the Conversation is marked
         processed, its Life Threads are kept, then the Life Map is written
         for the life areas its Memory Items and Life Threads are tagged
-        with (no model call when there are none), then its Observations are
+        with (no model call when there are none), starting again from
+        nothing for an area a Memory Item was removed from, then its
+        Observations are
         written and linked to the User's Patterns and their Formulations are
         written and updated (with no new Observations neither the Pattern
         model nor the Formulation model is called), then its Curiosities are
@@ -811,8 +823,11 @@ class PostConversationProcessor:
             snapshot,
             messages,
             touched_life_areas(
-                [*memory_changes.added, *memory_changes.updated], threads
+                [*memory_changes.added, *memory_changes.updated],
+                threads,
+                memory_changes.forgotten_life_areas,
             ),
+            memory_changes.forgotten_life_areas,
         )
         if self.learn_observations_and_patterns(snapshot, messages):
             self._keep_formulations(snapshot)
@@ -868,7 +883,8 @@ class PostConversationProcessor:
         self,
         snapshot: UserSnapshot,
         messages: list[ConversationMessage],
-        touched: list[LifeArea],
+        touched: Sequence[LifeArea],
+        forgotten: Sequence[LifeArea],
     ) -> None:
         """Write the User's Life Map, logging a failure instead of raising.
 
@@ -876,9 +892,10 @@ class PostConversationProcessor:
             snapshot: The User whose Conversation it was.
             messages: Its messages, oldest first.
             touched: The life areas the Conversation touched.
+            forgotten: Those of them a Memory Item was removed from.
         """
         try:
-            self._life_map_keeper.keep_from(snapshot, messages, touched)
+            self._life_map_keeper.keep_from(snapshot, messages, touched, forgotten)
         except Exception:
             logger.exception("Could not write the Life Map")
 

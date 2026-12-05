@@ -26,7 +26,7 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
-from companion.core.life_map import life_area_details, whole_life_map
+from companion.core.life_map import list_life_areas, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -117,7 +117,7 @@ HOW_TO_RAISE_WORDS = {
         "where you can."
     ),
 }
-AIMS_ASKED_ONLY_AT_AN_OPENING = frozenset(
+AIMS_NEVER_ASKED_IN_A_CHECK_IN = frozenset(
     {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP}
 )
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
@@ -342,8 +342,8 @@ def due_curiosities(
         snapshot: The User.
         for_check_in: Whether a Check-in would ask it, which never asks
             a Life Map one (or a Fill a gap one saved before the Life
-            Map): that is asked only when the User's own message opens the
-            topic.
+            Map): that is asked only in a reply, when the User's own
+            message opens the topic or, for a Life Map one, at a calm pause.
 
     Returns:
         Those with no "not before" day or whose day has come, and whose
@@ -355,7 +355,7 @@ def due_curiosities(
         for curiosity in waiting
         if (curiosity.not_before is None or curiosity.not_before <= snapshot.today)
         and (curiosity.not_after is None or snapshot.today <= curiosity.not_after)
-        and not (for_check_in and curiosity.aim in AIMS_ASKED_ONLY_AT_AN_OPENING)
+        and not (for_check_in and curiosity.aim in AIMS_NEVER_ASKED_IN_A_CHECK_IN)
     ]
     return sorted(
         due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
@@ -373,7 +373,7 @@ def due_curiosity_sort_key(
 
     Returns:
         Its group, then whether it is a Life Map one (those go last in the
-        group, since they wait for the User to open the topic), then when it was
+        group, since they wait for an opening or a calm pause), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
         today, then tomorrow, then guesses and Curiosities that share or
         explore a Formulation, then the rest.
@@ -386,7 +386,7 @@ def due_curiosity_sort_key(
         group = 3
     return (
         group,
-        curiosity.aim in AIMS_ASKED_ONLY_AT_AN_OPENING,
+        curiosity.aim in AIMS_NEVER_ASKED_IN_A_CHECK_IN,
         curiosity.created_at,
     )
 
@@ -1895,7 +1895,7 @@ def life_map_curiosity(
     """Write a Life Map Curiosity about a life area with missing points.
 
     It is due any day with no last day, since it waits for the User to open
-    the topic themselves.
+    the topic themselves, or for a calm pause.
 
     Args:
         entry: The User's Life Map entry for the area.
@@ -2152,26 +2152,27 @@ class CuriosityKeeper:
             read_formulation_reactions(entries, brought_up),
             context.wait_again,
         )
-        self._keep_life_map_curiosity(user_id, asked_to_drop, context.now)
+        self._keep_life_map_curiosity(user_id, context.now)
 
-    def _keep_life_map_curiosity(
-        self, user_id: UUID, asked_to_drop: Sequence[Curiosity], now: datetime
-    ) -> None:
+    def _keep_life_map_curiosity(self, user_id: UUID, now: datetime) -> None:
         """Write the User's waiting Life Map Curiosity, or bring it up to date.
+
+        The Curiosities they asked to drop are read again here, so an area
+        they asked to drop in the Conversation that just ended is skipped.
 
         Args:
             user_id: The User whose Conversation ended.
-            asked_to_drop: The Curiosities they asked Zeph to drop.
             now: When it is written.
         """
         store = self._repositories.curiosities
-        life_map = self._repositories.life_map
         store.save_changes(
             plan_life_map_curiosity(
-                whole_life_map(life_map.list_for_user(user_id), user_id, now),
-                life_area_details(life_map.list_edited_areas()),
+                whole_life_map(
+                    self._repositories.life_map.list_for_user(user_id), user_id, now
+                ),
+                list_life_areas(self._repositories),
                 store.list_waiting(user_id),
-                asked_to_drop,
+                store.list_asked_to_drop(user_id),
                 now,
             )
         )

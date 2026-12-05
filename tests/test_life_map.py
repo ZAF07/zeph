@@ -587,3 +587,85 @@ def test_an_admin_edits_a_life_areas_name_and_description_but_not_its_checklist(
         "/api/admin/life-areas", headers=auth_headers(auth_verifier, "user_maya")
     )
     assert not_admin.status_code == 403
+
+
+def test_an_answer_with_no_list_of_missing_points_is_not_read_as_nothing_missing() -> (
+    None
+):
+    entries = [
+        {"area": "work", "known": "Nurse."},
+        {"area": "family", "known": "A sister.", "missing": "none"},
+    ]
+
+    assert plan_life_map(entries, [LifeArea.WORK, LifeArea.FAMILY], USER_ID, NOW) == []
+
+
+def test_a_memory_item_removed_in_chat_has_its_area_written_again_from_nothing(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    end_work_and_sister_conversation(
+        client, chat_model, clock, scheduler, seeded_settings
+    )
+    headers = auth_headers(auth_verifier, "user_maya")
+    groups = client.get("/api/memory-items", headers=headers).json()["groups"]
+    contents = [item["content"] for group in groups for item in group["items"]]
+    number = contents.index(WORK_OPERATION["content"]) + 1
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "please forget what I said about my job",
+        [],
+        operations=[{"action": "remove", "item": number}],
+    )
+
+    saw = chat_model.life_map_calls[-1].history[0].text
+    assert "[work] Work and career:" in saw
+    assert "[family]" not in saw
+    assert "Known so far: Nothing yet." in saw
+    assert "They are a nurse on a night ward." not in saw
+    assert set(life_map_rows(engine)) == {"family"}
+
+
+def test_an_area_they_asked_to_drop_gets_no_new_life_map_curiosity(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    end_work_and_sister_conversation(
+        client, chat_model, clock, scheduler, seeded_settings
+    )
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE curiosities SET state = 'raised', raised_at = now(), "
+                "reaction = 'asked_to_drop' WHERE life_area = 'partner'"
+            )
+        )
+
+    end_conversation(
+        client, chat_model, clock, scheduler, seeded_settings, "long day", []
+    )
+
+    [waiting] = rows(
+        engine,
+        "SELECT * FROM curiosities WHERE aim = 'life_map' AND state = 'waiting'",
+    )
+    assert waiting["life_area"] == "friends"

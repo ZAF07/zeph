@@ -2203,12 +2203,16 @@ class MemoryChanges:
         updated: Existing Memory Items with their new content and category.
         removed_ids: IDs of Memory Items to delete.
         new_shared_photos: New Shared Photos to save.
+        forgotten_life_areas: The life areas a removed item was tagged
+            with, or an updated item was moved out of, whose Life Map
+            summary may still repeat it.
     """
 
     added: list[MemoryItem]
     updated: list[MemoryItem]
     removed_ids: list[UUID]
     new_shared_photos: list[SharedPhoto] = field(default_factory=list)
+    forgotten_life_areas: tuple[LifeArea, ...] = ()
 
 
 @dataclass(frozen=True)
