@@ -51,7 +51,7 @@ Exactly the shape in `templates/fact-check.example.md`:
 
 | Type | Green-lit claims needed |
 |---|---|
-| `construct`, `mechanism` | `finding` claims covering at least 2 origin routes |
+| `construct`, `mechanism` | `finding` claims covering at least the minimum number of origin routes item-craft gives for `origins` |
 | `concept` | at least 1 `limitation` claim for `not_when` |
 | `practice` | 1 `finding` claim for the dose, and at least 1 `limitation` claim for `not_when` |
 

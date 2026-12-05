@@ -7,6 +7,7 @@ import pytest
 
 from knowledge_pipeline.scripts.approve import approve_item, links_not_approved
 from knowledge_pipeline.scripts.item_rules import item_problems, link_problems
+from knowledge_pipeline.scripts.items import folder_links, link_gaps
 from knowledge_pipeline.scripts.lint import known_item_types, lint_item
 from tests.knowledge_pipeline.helpers import (
     EXAMPLE_TYPES,
@@ -471,3 +472,29 @@ def test_the_approved_copy_keeps_the_fields_and_links(tmp_path: Path) -> None:
     approved = json.loads(approved_file.read_text("utf-8"))
     assert approved["links"] == {"targets": ["catastrophising-example"]}
     assert approved["version"]["dose"] == practice_item()["version"]["dose"]
+
+
+def test_link_gaps_name_each_construct_and_mechanism_missing_a_concept_or_practice(
+    tmp_path: Path,
+) -> None:
+    write_item_folder(tmp_path, practice_item())
+    types = {
+        "catastrophising-example": "mechanism",
+        "perfectionism": "construct",
+        "rumination": "mechanism",
+        "body-scan-example": "practice",
+        "a-lens": "concept",
+    }
+    in_database = {("a-lens", "pairs_with", "rumination")}
+
+    links = folder_links(tmp_path) | in_database
+
+    assert links == {
+        ("body-scan-example", "targets", "catastrophising-example"),
+        ("a-lens", "pairs_with", "rumination"),
+    }
+    assert link_gaps(types, links) == [
+        "catastrophising-example (mechanism): no concept",
+        "perfectionism (construct): no concept or practice",
+        "rumination (mechanism): no practice",
+    ]

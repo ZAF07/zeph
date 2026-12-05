@@ -4,7 +4,7 @@ You are filling Zeph's shared knowledge base: psychology, philosophy and mindful
 
 - Start a build with the `build-item` skill; propose new ideas with `find-items`.
 - Output is JSON for the owner to review: `items/<slug>/item.json`. When the owner says "approved", run `./kp approve` at once: it publishes locally and readies the item for production (the backend loads approved knowledge on every deploy). Then commit.
-- Run scripts with `./kp <tier|lint|load|approve|frameworks> ...` from this folder.
+- Run scripts with `./kp <tier|lint|load|approve|items|frameworks> ...` from this folder.
 - **Local database only.** `kp` refuses any other. Never write to production; production loads approved knowledge itself on deploy.
 - Never create, alter or drop tables, columns, indexes or enums. Never edit or delete seeded rows, except framework text, which is synced from `../src/companion/seed/approved_knowledge/frameworks.json` (owner's decision, 2026-12-04).
 - English only. No diagnoses.

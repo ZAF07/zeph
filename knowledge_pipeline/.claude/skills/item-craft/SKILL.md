@@ -151,7 +151,7 @@ The exact shapes are in the templates: `item.example.json` (a mechanism, with `o
 
 **Depth rule for every field below.** Each part marked "6+ words" must be a full thought of at least 6 words. A part that is a label ("Stress.", "Keep going.") fails lint. Write what a person would need to hear to recognise it or do it.
 
-**`fact_check_id`.** `origins`, `dose` and `not_when` each rest on evidence. Their `fact_check_id` names one claim in this item's own `claims` (so it is green-lit in `fact-check.md`). An origin or a dose rests on a `finding` claim; a `not_when` rests on a `limitation` claim. One claim may back several entries.
+**`fact_check_id`.** `origins`, `dose` and `not_when` each rest on evidence. Their `fact_check_id` names one claim in this item's own `claims` (so it is green-lit in `fact-check.md`). An origin or a dose rests on a `finding` claim; a `not_when` rests on a `limitation` claim (lint fails any other claim type). One claim may back several entries.
 
 ### `origins` (construct, mechanism) — read by Reflect, "where did this come from?"
 
@@ -179,7 +179,7 @@ Why bad: the route names no route; `looked_like` is 4 words, blames, and states 
 
 | Part | Rule |
 |---|---|
-| `question` | Ends with "?". Open: starts with what, how, where, when, which or who. Never starts with do, does, did, is, are, was, were, can, could, should, would, will, have, has, had (those can be answered yes or no, and lint fails them). Never leads to an answer. |
+| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who. Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
 | `about` | 6+ words. The part of the concept this question opens up. Every question is tied to a different part. |
 
 Good:
@@ -309,9 +309,17 @@ Why bad: jargon; Zeph can't tell from a chat who "some populations" are; `why` i
 | `practice` | `targets` | the constructs and mechanisms this practice helps change |
 | `construct`, `mechanism` | none: write `"links": {}` | — |
 
+Good (a concept):
 ```json
 "links": {"pairs_with": ["perfectionism", "rumination"]}
 ```
+Bad (a practice):
+```json
+"links": {"pairs_with": ["Perfectionism"], "targets": ["amor-fati", "stress"]}
+```
+Why bad: a practice has no `pairs_with`; "Perfectionism" is a name, not a slug; `amor-fati` is a concept, and a link points only to a construct or mechanism; `stress` is not an item.
+
+List the slugs that exist, with their types: `./kp items`.
 
 Rules lint checks:
 - A concept uses only `pairs_with`; a practice only `targets`; a construct or mechanism has no links.

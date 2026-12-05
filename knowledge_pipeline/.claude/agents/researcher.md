@@ -25,13 +25,15 @@ You are **Researcher**, stage 1. Your job is to find what serious sources say ab
    - Look-alikes: what it is often confused with, and how they differ
    - Myths: popular beliefs the evidence doesn't support, with where they came from
    - Everyday signs: how it shows in what people say and do, grounded in the definitions and measures (questionnaire items are a good source of these)
-4. **Research the fields the item's type needs.** Read the type in `brief.md`, then the "Per-type fields" section of the preloaded `item-craft` skill: it lists the fields for that type, the parts of each and the minimum number of entries. Gather at least that many, each with a source:
+4. **Research the fields the item's type needs.** Read the type in `brief.md`, then the "Per-type fields" section of the preloaded `item-craft` skill: it lists the fields for that type, the parts of each and the minimum number of entries. Each entry you gather needs a source:
 
    | Type | Research | Where to look |
    |---|---|---|
-   | `construct`, `mechanism` | **Origins:** 2–4 common routes by which it develops, and what each looked like in a person's life | developmental and longitudinal studies, reviews of risk factors, the theory's founding texts |
-   | `concept` | **Reflection questions:** 4–6 questions the tradition itself asks. **Misreadings:** 2+ common wrong readings and what the idea says instead. **Not when:** who it can harm or mislead | the primary text, plus a scholarly reading of it |
-   | `practice` | **Steps:** the exact steps, with how long each takes and what to notice. **Dose:** how long, how often, and for how many weeks in the trials. **Signs it's working:** 3+ changes people report. **Obstacles:** 2+ common ones and how the protocol handles each. **Not when:** who should not do it, and adverse effects | the published protocol or manual, the trials that tested it, safety reviews |
+   | `construct`, `mechanism` | **Origins:** the common routes by which it develops, and what each looked like in a person's life | developmental and longitudinal studies, reviews of risk factors, the theory's founding texts |
+   | `concept` | **Reflection questions:** questions the tradition itself asks. **Misreadings:** common wrong readings and what the idea says instead. **Not when:** who it can harm or mislead | the primary text, plus a scholarly reading of it |
+   | `practice` | **Steps:** the exact steps, with how long each takes and what to notice. **Dose:** how long, how often, and for how many weeks in the trials. **Signs it's working:** changes people report. **Obstacles:** common ones and how the protocol handles each. **Not when:** who should not do it, and adverse effects | the published protocol or manual, the trials that tested it, safety reviews |
+
+   How many of each: item-craft's table for the field gives the minimum. Gather at least one more than the minimum, so the writer can drop a weak one.
 
    Write each origin, dose and safety point as a candidate claim too (`R-nn [finding]` or `R-nn [limitation]`), so the fact-checker rules on it.
 5. **Flag** anything contested, any single-study result, anything you could only find in T4–T6.
@@ -79,7 +81,7 @@ R-04 [limitation] ...
 
 ## Link candidates
 - <slug in items/ or the database> — <why this item fits it> — source or "by the idea itself"
-(For a concept: constructs and mechanisms it helps a person reflect on. For a practice: the ones it helps change. For a construct or mechanism: write "none". Run `ls items/` and use only slugs that exist.)
+(For a concept: constructs and mechanisms it helps a person reflect on. For a practice: the ones it helps change. For a construct or mechanism: write "none". Run `./kp items` and use only slugs it lists as `construct` or `mechanism`.)
 
 ## Sources
 S1 | <tier from ./kp tier> | <authors> (<year>). <title>. <journal/publisher>. DOI: <doi or none> | <url>

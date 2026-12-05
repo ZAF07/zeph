@@ -31,7 +31,7 @@ Open Claude Code **in this folder** (so `.claude/` here is used), then:
 ```
 knowledge_pipeline/
 ├── CLAUDE.md, README.md, FLOW.md
-├── kp                      run a script: ./kp <tier|lint|load|approve|frameworks> ...
+├── kp                      run a script: ./kp <tier|lint|load|approve|items|frameworks> ...
 ├── batches/                proposed batches (you pick)
 ├── items/<slug>/           brief.md, research.md, fact-check.md, item.json, critique.md
 ├── templates/              item.example.json, type-fields.example.json and fact-check.example.md: the exact shapes
@@ -56,6 +56,8 @@ src/companion/seed/approved_knowledge/   the app's copy, loaded on every start
 | `./kp approve <slug> ... [--by owner]` | Lints, checks every linked item is approved too, records the approval, copies the item into the app's seed data, publishes everything approved in the local database with its links, prints the checks |
 | `./kp load <slug> ...` | Loads a hidden draft into the local database with its fields and links, to try it out. Load the items it links first, or with it. Never reaches production. |
 | `./kp load --checks` | Prints only the checks and counts |
+| `./kp items` | Lists every item a link may name, with its type, from `items/` and the local database |
+| `./kp items --gaps` | Lists each construct and mechanism with no concept or no practice linked |
 | `./kp frameworks` | Syncs the frameworks into the local database (`approve` does this too) |
 
 The scripts connect to `localhost:POSTGRES_PORT` from the repo's `.env` (5432 for the main stack, e.g. 5442 for a worktree). They refuse any other host, and a `.env` whose `COMPOSE_PROFILES` includes `prod`. The stack must be running (`make up`).

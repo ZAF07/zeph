@@ -24,25 +24,15 @@ Aim for a mix of types: what people are like (`construct`), why (`mechanism`), l
 1. List what exists:
    - `ls items/`
    - the 10 seeded slugs: `perfectionism`, `experiential-avoidance`, `people-pleasing`, `rumination`, `self-compassion`, `values-clarification`, `procrastination-as-mood-repair`, `catastrophising`, `dichotomy-of-control`, `decentering`
-   - for a database view: `./kp load --checks` shows the counts
+   - `./kp items` lists every slug with its type, from `items/` and the local database together
 2. Brainstorm about twice the batch size across the three domains, then cut:
    - overlaps
    - anything with thin evidence (one quick search: is there a review, or a primary text?)
    - anything only a clinician would see
-3. **Find the link gaps.** Every construct and mechanism should have at least one concept that `pairs_with` it and one practice that `targets` it, so a person who recognises it has somewhere to go next. List the gaps with this command (run from this folder):
+3. **Find the link gaps.** Every construct and mechanism should have at least one concept that `pairs_with` it and one practice that `targets` it, so a person who recognises it has somewhere to go next. List the gaps (from `items/` and the local database together):
 
    ```bash
-   uv run python - <<'PY'
-   import json, pathlib
-   items = [json.loads(p.read_text()) for p in sorted(pathlib.Path("items").glob("*/item.json"))]
-   linked = {kind: {slug for item in items for slug in item.get("links", {}).get(kind, [])} for kind in ("pairs_with", "targets")}
-   for item in items:
-       slug, kind = item["item"]["slug"], item["item"]["type"]
-       if kind in ("construct", "mechanism"):
-           missing = [name for name, key in (("concept", "pairs_with"), ("practice", "targets")) if slug not in linked[key]]
-           if missing:
-               print(f"{slug} ({kind}): no {' or '.join(missing)}")
-   PY
+   ./kp items --gaps
    ```
 
    Prefer ideas that fill a gap. Put the full list of gaps in the batch file.

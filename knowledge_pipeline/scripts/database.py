@@ -78,3 +78,34 @@ def database_item_types(
         return {}
     finally:
         engine.dispose()
+
+
+def database_links(
+    env: Mapping[str, str | None], host: str = LOCAL_HOSTS[0]
+) -> set[tuple[str, str, str]]:
+    """Read every link between knowledge items in the local database.
+
+    Args:
+        env: The `.env` values, as for `local_database_url`.
+        host: The host to connect to.
+
+    Returns:
+        Each link as (linking slug, kind, linked slug); empty when the
+        database can't be reached.
+    """
+    engine = create_engine(local_database_url(env, host))
+    try:
+        with engine.connect() as connection:
+            rows = connection.execute(
+                text(
+                    "SELECT linking.slug, link.kind::text, linked.slug "
+                    "FROM knowledge_links link "
+                    "JOIN knowledge_items linking ON linking.id = link.from_item_id "
+                    "JOIN knowledge_items linked ON linked.id = link.to_item_id"
+                )
+            )
+            return {(row[0], row[1], row[2]) for row in rows}
+    except OperationalError:
+        return set()
+    finally:
+        engine.dispose()

@@ -36,7 +36,7 @@ You are **Item Writer**, stage 3. You turn cleared evidence into one knowledge i
    - write every part the field's table lists, each at or above its minimum
    - for `origins`, `dose` and `not_when`, set `fact_check_id` to the green-lit ledger claim that backs the entry, and include that claim in `claims`. No green-lit claim for an entry: leave the entry out
    - write none of the fields listed under "Must not have" for this type
-6. Fill `links` (item-craft, "Links"). Take the slugs from the research's "Link candidates". Run `ls items/` and keep only slugs that exist there or in the database. A construct or mechanism gets `"links": {}`.
+6. Fill `links` (item-craft, "Links"). Take the slugs from the research's "Link candidates". Run `./kp items` (it prints every slug with its type, from `items/` and the local database) and keep only slugs it lists as `construct` or `mechanism`. A construct or mechanism gets `"links": {}`.
 7. Copy every author's name from the Crossref record (or the source itself); never guess a first name. If only an initial is known, write the initial.
 8. Run `./kp lint <slug>` and fix every FAIL before you finish. It also checks each DOI with Crossref: the title, and each author's first name. If Crossref itself misspells a name, keep the right spelling and say why in the source's `metadata.author_note`.
 
