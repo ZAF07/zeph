@@ -90,4 +90,4 @@ Left as they are, on purpose:
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <filled in after the merge>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026. Code: `830d2a86` (backend), `1b66bf82` (docs), `73dea0d0` (areas never talked about count), `7bb645ac` (calm pause), `d9904f02` (Dashboard), `4bff5547` (code review fixes), `ea9dbaa4` (test list), `52f0dcf6` (migrations renumbered to 0139 and 0140). Close-out: `d9a0eba4` (evidence, criteria ticked, issue archived).
