@@ -1,22 +1,39 @@
 import { describe, expect, it } from "vitest";
 
-import { memoriesTabFromQuery, searchWithMemoriesTab } from "@/lib/memories";
+import {
+  memoriesTabFromQuery,
+  memoriesTabs,
+  searchWithMemoriesTab,
+} from "@/lib/memories";
+
+describe("memoriesTabs", () => {
+  it("lists the Life map first and has no What helps you or About you tab", () => {
+    expect(memoriesTabs).toEqual([
+      "life_map",
+      "patterns",
+      "threads",
+      "facts",
+      "summaries",
+      "photos",
+    ]);
+  });
+});
 
 describe("memoriesTabFromQuery", () => {
   it.each([
-    ["about", "about"],
+    ["patterns", "patterns"],
     ["threads", "threads"],
-    ["helps", "helps"],
+    ["facts", "facts"],
     ["summaries", "summaries"],
     ["photos", "photos"],
   ])("picks the %s tab", (value, tab) => {
     expect(memoriesTabFromQuery(value)).toBe(tab);
   });
 
-  it.each([null, "", "nonsense", "memories"])(
-    "falls back to the Memories tab for %j",
+  it.each([null, "", "nonsense", "life_map", "about", "helps", "memories"])(
+    "falls back to the Life map tab for %j",
     (value) => {
-      expect(memoriesTabFromQuery(value)).toBe("memories");
+      expect(memoriesTabFromQuery(value)).toBe("life_map");
     },
   );
 });
@@ -27,15 +44,15 @@ describe("searchWithMemoriesTab", () => {
   });
 
   it("replaces the tab and keeps other values", () => {
-    expect(searchWithMemoriesTab("?design=menu-open&tab=about", "helps")).toBe(
-      "?design=menu-open&tab=helps",
+    expect(searchWithMemoriesTab("?design=menu-open&tab=about", "facts")).toBe(
+      "?design=menu-open&tab=facts",
     );
   });
 
-  it("drops the tab for the Memories tab", () => {
-    expect(searchWithMemoriesTab("?tab=about", "memories")).toBe("");
+  it("drops the tab for the Life map tab", () => {
+    expect(searchWithMemoriesTab("?tab=facts", "life_map")).toBe("");
     expect(
-      searchWithMemoriesTab("?tab=about&design=menu-open", "memories"),
+      searchWithMemoriesTab("?tab=facts&design=menu-open", "life_map"),
     ).toBe("?design=menu-open");
   });
 });

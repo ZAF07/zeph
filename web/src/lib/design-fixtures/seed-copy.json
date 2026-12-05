@@ -1611,7 +1611,7 @@
         "key": "memories.hero.lead",
         "name": "Line under the heading",
         "max_length": 300,
-        "text": "What Zeph remembers, what it knows about you, what's going on in your life, what helps you, the patterns it has noticed, a short account of each day you talked and the photos it kept. Delete anything you'd rather it forgot."
+        "text": "What Zeph knows about each part of your life, the patterns it has noticed, what's going on in your life, the facts it remembers, a short account of each day you talked and the photos it kept. Delete anything you'd rather it forgot."
       },
       {
         "key": "memories.forget_that",
@@ -1626,22 +1626,10 @@
         "text": "Memories"
       },
       {
-        "key": "memories.tabs.memories",
-        "name": "Tabs: Memories",
+        "key": "memories.tabs.life_map",
+        "name": "Tabs: Life map",
         "max_length": 30,
-        "text": "Memories"
-      },
-      {
-        "key": "memories.tabs.about",
-        "name": "Tabs: About you",
-        "max_length": 30,
-        "text": "About you"
-      },
-      {
-        "key": "memories.tabs.threads",
-        "name": "Tabs: What's going on",
-        "max_length": 30,
-        "text": "What's going on"
+        "text": "Life map"
       },
       {
         "key": "memories.tabs.patterns",
@@ -1650,10 +1638,16 @@
         "text": "Patterns"
       },
       {
-        "key": "memories.tabs.helps",
-        "name": "Tabs: What helps you",
+        "key": "memories.tabs.threads",
+        "name": "Tabs: What's going on",
         "max_length": 30,
-        "text": "What helps you"
+        "text": "What's going on"
+      },
+      {
+        "key": "memories.tabs.facts",
+        "name": "Tabs: Facts",
+        "max_length": 30,
+        "text": "Facts"
       },
       {
         "key": "memories.tabs.summaries",
@@ -1698,178 +1692,86 @@
         "text": "We couldn’t delete that. Please try again."
       },
       {
-        "key": "memories.items.delete",
-        "name": "Memories tab: delete button, read out by screen readers",
-        "max_length": 60,
-        "placeholders": ["memory"],
-        "text": "Delete memory: {memory}"
-      },
-      {
-        "key": "memories.items.from_conversation",
-        "name": "Memories tab: from a conversation line",
-        "max_length": 60,
-        "placeholders": ["day"],
-        "text": "From a conversation · {day}"
-      },
-      {
-        "key": "memories.items.from_onboarding",
-        "name": "Memories tab: from onboarding line",
-        "max_length": 60,
-        "placeholders": ["day"],
-        "text": "From onboarding · {day}"
-      },
-      {
-        "key": "memories.items.empty_title",
-        "name": "Memories tab: nothing yet, title",
-        "max_length": 80,
-        "text": "Nothing remembered yet"
-      },
-      {
-        "key": "memories.items.empty_body",
-        "name": "Memories tab: nothing yet, message",
-        "max_length": 200,
-        "text": "As you talk with Zeph, the details that matter will appear here. You can delete any of them."
-      },
-      {
-        "key": "memories.items.empty_link",
-        "name": "Memories tab: nothing yet, Telegram link",
-        "max_length": 30,
-        "text": "Talk to Zeph"
-      },
-      {
-        "key": "memories.items.delete_all.heading",
-        "name": "Delete all memories: heading",
-        "max_length": 60,
-        "text": "Delete all memories"
-      },
-      {
-        "key": "memories.items.delete_all.body",
-        "name": "Delete all memories: message",
-        "max_length": 200,
-        "text": "Removes every memory. Conversation Summaries and your account stay. This can't be undone."
-      },
-      {
-        "key": "memories.items.delete_all.button",
-        "name": "Delete all memories: button",
-        "max_length": 30,
-        "text": "Delete all memories"
-      },
-      {
-        "key": "memories.items.delete_all.confirm_title",
-        "name": "Delete all memories, asking first: title",
-        "max_length": 60,
-        "text": "Delete all memories?"
-      },
-      {
-        "key": "memories.items.delete_all.confirm_body_one",
-        "name": "Delete all memories, asking first: one memory",
-        "max_length": 200,
-        "text": "Zeph will forget the one memory it holds about you. Conversation Summaries and your account stay. This can’t be undone."
-      },
-      {
-        "key": "memories.items.delete_all.confirm_body_many",
-        "name": "Delete all memories, asking first: several memories",
-        "max_length": 200,
-        "text": "Zeph will forget every memory it holds about you. Conversation Summaries and your account stay. This can’t be undone."
-      },
-      {
-        "key": "memories.items.delete_all.keep",
-        "name": "Delete all memories, asking first: keep button",
-        "max_length": 30,
-        "text": "Keep them"
-      },
-      {
-        "key": "memories.items.delete_all.confirm",
-        "name": "Delete all memories, asking first: delete button",
-        "max_length": 30,
-        "text": "Delete all memories"
-      },
-      {
         "key": "memories.about.heading",
-        "name": "About you tab: heading",
+        "name": "Life map tab, about you: heading",
         "max_length": 60,
         "text": "What I know about you"
       },
       {
         "key": "memories.about.lead",
-        "name": "About you tab: line under the heading",
+        "name": "Life map tab, about you: line under the heading",
         "max_length": 300,
         "text": "Zeph's short picture of you, written from your memories, so every reply comes from knowing you. Delete it and Zeph stops using it; it is written again after a later Conversation."
       },
       {
         "key": "memories.about.delete",
-        "name": "About you tab: delete button, read out by screen readers",
+        "name": "Life map tab, about you: delete button, read out by screen readers",
         "max_length": 60,
         "text": "Delete what Zeph knows about you"
       },
       {
         "key": "memories.about.written",
-        "name": "About you tab: written on",
+        "name": "Life map tab, about you: written on",
         "max_length": 40,
         "placeholders": ["day"],
         "text": "Written {day}"
       },
       {
         "key": "memories.about.empty_title",
-        "name": "About you tab: nothing yet, title",
+        "name": "Life map tab, about you: nothing yet, title",
         "max_length": 80,
         "text": "Nothing here yet"
       },
       {
         "key": "memories.about.empty_body",
-        "name": "About you tab: nothing yet, message",
+        "name": "Life map tab, about you: nothing yet, message",
         "max_length": 200,
         "text": "Zeph writes this a little while after a Conversation ends."
       },
       {
-        "key": "memories.threads.heading",
-        "name": "What's going on tab: heading",
+        "key": "memories.life_map.heading",
+        "name": "Life map tab, life areas: heading",
         "max_length": 60,
-        "text": "What's going on in your life"
+        "text": "Your life map"
       },
       {
-        "key": "memories.threads.lead",
-        "name": "What's going on tab: line under the heading",
+        "key": "memories.life_map.lead",
+        "name": "Life map tab, life areas: line under the heading",
         "max_length": 300,
-        "text": "The ongoing stories Zeph follows, so it can ask how things went. Delete one and Zeph won't bring it up again."
+        "text": "What Zeph knows about each part of your life, from what you have told it. Delete a part and Zeph forgets that summary; it is written again after a later Conversation about it."
       },
       {
-        "key": "memories.threads.delete",
-        "name": "What's going on tab: delete button, read out by screen readers",
+        "key": "memories.life_map.delete",
+        "name": "Life map tab, life areas: delete button, read out by screen readers",
         "max_length": 80,
-        "placeholders": ["story"],
-        "text": "Delete story: {story}"
+        "placeholders": ["area"],
+        "text": "Delete what Zeph knows about: {area}"
       },
       {
-        "key": "memories.threads.open",
-        "name": "What's going on tab: open label",
-        "max_length": 20,
-        "text": "Open"
-      },
-      {
-        "key": "memories.threads.closed",
-        "name": "What's going on tab: closed label",
-        "max_length": 20,
-        "text": "Closed"
-      },
-      {
-        "key": "memories.threads.updated",
-        "name": "What's going on tab: updated on",
+        "key": "memories.life_map.updated",
+        "name": "Life map tab, life areas: updated on",
         "max_length": 40,
         "placeholders": ["day"],
         "text": "Updated {day}"
       },
       {
-        "key": "memories.threads.empty_title",
-        "name": "What's going on tab: nothing yet, title",
+        "key": "memories.life_map.unknown",
+        "name": "Life map tab, life areas: the areas with nothing yet",
+        "max_length": 120,
+        "placeholders": ["areas"],
+        "text": "Zeph doesn't know much yet about: {areas}."
+      },
+      {
+        "key": "memories.life_map.empty_title",
+        "name": "Life map tab, life areas: nothing yet, title",
         "max_length": 80,
         "text": "Nothing here yet"
       },
       {
-        "key": "memories.threads.empty_body",
-        "name": "What's going on tab: nothing yet, message",
+        "key": "memories.life_map.empty_body",
+        "name": "Life map tab, life areas: nothing yet, message",
         "max_length": 200,
-        "text": "When you tell Zeph about something ongoing, it appears here a little while after the Conversation ends."
+        "text": "As you talk with Zeph, what it learns about each part of your life appears here a little while after the Conversation ends."
       },
       {
         "key": "memories.patterns.heading",
@@ -1928,71 +1830,141 @@
         "text": "When Zeph notices you responding the same way in similar situations, it appears here a little while after the Conversation ends."
       },
       {
-        "key": "memories.helps.heading",
-        "name": "What helps you tab: heading",
+        "key": "memories.threads.heading",
+        "name": "What's going on tab: heading",
         "max_length": 60,
-        "text": "What helps you"
+        "text": "What's going on in your life"
       },
       {
-        "key": "memories.helps.lead",
-        "name": "What helps you tab: line under the heading",
+        "key": "memories.threads.lead",
+        "name": "What's going on tab: line under the heading",
         "max_length": 300,
-        "text": "What Zeph learned about the kinds of help that work for you, and when. Delete one and Zeph won't use it again."
+        "text": "The ongoing stories Zeph follows, so it can ask how things went. Delete one and Zeph won't bring it up again."
       },
       {
-        "key": "memories.helps.delete",
-        "name": "What helps you tab: delete button, read out by screen readers",
+        "key": "memories.threads.delete",
+        "name": "What's going on tab: delete button, read out by screen readers",
         "max_length": 80,
-        "placeholders": ["help", "day"],
-        "text": "Delete what helps: {help}, {day}"
+        "placeholders": ["story"],
+        "text": "Delete story: {story}"
       },
       {
-        "key": "memories.helps.helped",
-        "name": "What helps you tab: helped label",
+        "key": "memories.threads.open",
+        "name": "What's going on tab: open label",
         "max_length": 20,
-        "text": "Helped"
+        "text": "Open"
       },
       {
-        "key": "memories.helps.didnt_help",
-        "name": "What helps you tab: didn't help label",
+        "key": "memories.threads.closed",
+        "name": "What's going on tab: closed label",
         "max_length": 20,
-        "text": "Didn’t help"
+        "text": "Closed"
       },
       {
-        "key": "memories.helps.mixed",
-        "name": "What helps you tab: mixed label",
-        "max_length": 20,
-        "text": "Mixed"
+        "key": "memories.threads.updated",
+        "name": "What's going on tab: updated on",
+        "max_length": 40,
+        "placeholders": ["day"],
+        "text": "Updated {day}"
       },
       {
-        "key": "memories.helps.when",
-        "name": "What helps you tab: when label",
-        "max_length": 14,
-        "text": "When"
-      },
-      {
-        "key": "memories.helps.feeling",
-        "name": "What helps you tab: feeling label",
-        "max_length": 14,
-        "text": "Feeling"
-      },
-      {
-        "key": "memories.helps.why",
-        "name": "What helps you tab: why label",
-        "max_length": 14,
-        "text": "Why"
-      },
-      {
-        "key": "memories.helps.empty_title",
-        "name": "What helps you tab: nothing yet, title",
+        "key": "memories.threads.empty_title",
+        "name": "What's going on tab: nothing yet, title",
         "max_length": 80,
         "text": "Nothing here yet"
       },
       {
-        "key": "memories.helps.empty_body",
-        "name": "What helps you tab: nothing yet, message",
+        "key": "memories.threads.empty_body",
+        "name": "What's going on tab: nothing yet, message",
         "max_length": 200,
-        "text": "When Zeph helps you in a chat, what it learned appears here a little while after the Conversation ends."
+        "text": "When you tell Zeph about something ongoing, it appears here a little while after the Conversation ends."
+      },
+      {
+        "key": "memories.items.delete",
+        "name": "Facts tab: delete button, read out by screen readers",
+        "max_length": 60,
+        "placeholders": ["memory"],
+        "text": "Delete memory: {memory}"
+      },
+      {
+        "key": "memories.items.from_conversation",
+        "name": "Facts tab: from a conversation line",
+        "max_length": 60,
+        "placeholders": ["day"],
+        "text": "From a conversation · {day}"
+      },
+      {
+        "key": "memories.items.from_onboarding",
+        "name": "Facts tab: from onboarding line",
+        "max_length": 60,
+        "placeholders": ["day"],
+        "text": "From onboarding · {day}"
+      },
+      {
+        "key": "memories.items.empty_title",
+        "name": "Facts tab: nothing yet, title",
+        "max_length": 80,
+        "text": "Nothing remembered yet"
+      },
+      {
+        "key": "memories.items.empty_body",
+        "name": "Facts tab: nothing yet, message",
+        "max_length": 200,
+        "text": "As you talk with Zeph, the details that matter will appear here. You can delete any of them."
+      },
+      {
+        "key": "memories.items.empty_link",
+        "name": "Facts tab: nothing yet, Telegram link",
+        "max_length": 30,
+        "text": "Talk to Zeph"
+      },
+      {
+        "key": "memories.items.delete_all.heading",
+        "name": "Delete all memories: heading",
+        "max_length": 60,
+        "text": "Delete all memories"
+      },
+      {
+        "key": "memories.items.delete_all.body",
+        "name": "Delete all memories: message",
+        "max_length": 200,
+        "text": "Removes every memory. Conversation Summaries and your account stay. This can't be undone."
+      },
+      {
+        "key": "memories.items.delete_all.button",
+        "name": "Delete all memories: button",
+        "max_length": 30,
+        "text": "Delete all memories"
+      },
+      {
+        "key": "memories.items.delete_all.confirm_title",
+        "name": "Delete all memories, asking first: title",
+        "max_length": 60,
+        "text": "Delete all memories?"
+      },
+      {
+        "key": "memories.items.delete_all.confirm_body_one",
+        "name": "Delete all memories, asking first: one memory",
+        "max_length": 200,
+        "text": "Zeph will forget the one memory it holds about you. Conversation Summaries and your account stay. This can’t be undone."
+      },
+      {
+        "key": "memories.items.delete_all.confirm_body_many",
+        "name": "Delete all memories, asking first: several memories",
+        "max_length": 200,
+        "text": "Zeph will forget every memory it holds about you. Conversation Summaries and your account stay. This can’t be undone."
+      },
+      {
+        "key": "memories.items.delete_all.keep",
+        "name": "Delete all memories, asking first: keep button",
+        "max_length": 30,
+        "text": "Keep them"
+      },
+      {
+        "key": "memories.items.delete_all.confirm",
+        "name": "Delete all memories, asking first: delete button",
+        "max_length": 30,
+        "text": "Delete all memories"
       },
       {
         "key": "memories.summaries.heading",

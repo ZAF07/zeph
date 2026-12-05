@@ -461,16 +461,29 @@ export type Pattern = {
   status: PatternStatus;
 };
 
-/** What Zeph learned about how one Move went: the moment, how and why. */
-export type MoveOutcome = {
-  id: string;
-  move: string;
-  role: "lead" | "support";
-  situation: string;
-  feeling: string;
-  result: "helped" | "didnt_help" | "mixed";
-  why: string;
-  made_at: string;
+/** A part of the User's life the Life Map covers, by its fixed key. */
+export type LifeArea =
+  | "work"
+  | "family"
+  | "partner"
+  | "friends"
+  | "health"
+  | "money"
+  | "home"
+  | "interests"
+  | "goals"
+  | "values";
+
+/**
+ * One life area of the User's Life Map: its name and description, and what
+ * Zeph knows there. `known` is null while Zeph knows nothing about it yet.
+ */
+export type LifeMapArea = {
+  area: LifeArea;
+  name: string;
+  description: string;
+  known: string | null;
+  updated_at: string | null;
 };
 
 /** A photo that matters to the User, kept in their User Memory. */
@@ -661,6 +674,7 @@ export type ModelStep =
   | "check_in"
   | "conversation_end"
   | "life_threads"
+  | "life_map"
   | "observations"
   | "patterns"
   | "formulations"
@@ -844,6 +858,20 @@ export type MemoryCategoryInput = {
   description: string;
   always_include: boolean;
 };
+
+/**
+ * A life area as Admins manage it: its name and description, which can be
+ * changed, and the fixed checklist of what a close friend would know.
+ */
+export type AdminLifeArea = {
+  area: LifeArea;
+  name: string;
+  description: string;
+  checklist: string[];
+};
+
+/** A life area's name and description. */
+export type LifeAreaInput = { name: string; description: string };
 
 /** A sticker in the Sticker Library; Zeph only sends it once it has a note. */
 export type Sticker = {
@@ -1268,8 +1296,8 @@ export type ApiClient = {
   deleteLifeThread: (id: string) => Promise<void>;
   listPatterns: () => Promise<Pattern[]>;
   deletePattern: (id: string) => Promise<void>;
-  listMoveOutcomes: () => Promise<MoveOutcome[]>;
-  deleteMoveOutcome: (id: string) => Promise<void>;
+  listLifeMap: () => Promise<LifeMapArea[]>;
+  deleteLifeMapArea: (area: LifeArea) => Promise<void>;
   getUserPortrait: () => Promise<UserPortrait | null>;
   deleteUserPortrait: () => Promise<void>;
   listSharedPhotos: () => Promise<SharedPhoto[]>;
@@ -1389,6 +1417,11 @@ export type ApiClient = {
   ) => Promise<MemoryCategory>;
   archiveMemoryCategory: (id: string) => Promise<MemoryCategory>;
   restoreMemoryCategory: (id: string) => Promise<MemoryCategory>;
+  listAdminLifeAreas: () => Promise<AdminLifeArea[]>;
+  updateAdminLifeArea: (
+    area: LifeArea,
+    wording: LifeAreaInput,
+  ) => Promise<AdminLifeArea>;
   listStickers: () => Promise<Sticker[]>;
   importStickerSet: (setName: string) => Promise<number>;
   saveStickerNote: (id: string, note: string) => Promise<Sticker>;
@@ -1546,11 +1579,10 @@ export function createApiClient(
     listPatterns: async () =>
       (await request<{ patterns: Pattern[] }>("/api/patterns")).patterns,
     deletePattern: (id) => request<void>(`/api/patterns/${id}`, "DELETE"),
-    listMoveOutcomes: async () =>
-      (await request<{ move_outcomes: MoveOutcome[] }>("/api/move-outcomes"))
-        .move_outcomes,
-    deleteMoveOutcome: (id) =>
-      request<void>(`/api/move-outcomes/${id}`, "DELETE"),
+    listLifeMap: async () =>
+      (await request<{ areas: LifeMapArea[] }>("/api/life-map")).areas,
+    deleteLifeMapArea: (area) =>
+      request<void>(`/api/life-map/${area}`, "DELETE"),
     getUserPortrait: async () =>
       (await request<{ portrait: UserPortrait | null }>("/api/user-portrait"))
         .portrait,
@@ -1868,6 +1900,11 @@ export function createApiClient(
         `/api/admin/memory-categories/${id}/restore`,
         "POST",
       ),
+    listAdminLifeAreas: async () =>
+      (await request<{ areas: AdminLifeArea[] }>("/api/admin/life-areas"))
+        .areas,
+    updateAdminLifeArea: (area, wording) =>
+      request<AdminLifeArea>(`/api/admin/life-areas/${area}`, "PUT", wording),
     listStickers: async () =>
       (await request<{ stickers: Sticker[] }>("/api/admin/stickers")).stickers,
     importStickerSet: async (setName) =>

@@ -13,14 +13,14 @@ import { queryKeys } from "@/lib/queries";
 import { useApiClient } from "@/lib/use-api-client";
 
 /**
- * The "About you" tab, headed "What I know about you": Zeph's User Portrait
- * of the User and when it was last written. It can be deleted, but not
- * edited.
+ * The top of the Life map tab, headed "What I know about you": Zeph's User
+ * Portrait of the User and when it was last written. It can be deleted,
+ * but not edited.
  *
  * @param props - `portrait` is the User's Portrait, or null if they have
  *   none, `copy` is the Memories page's Copy, and `timeZone` is the User's
  *   time zone.
- * @returns The tab's content.
+ * @returns The section.
  */
 export function UserPortraitSection({
   portrait,

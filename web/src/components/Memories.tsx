@@ -5,12 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { DaySummariesList } from "@/components/DaySummariesList";
+import { LifeMapSection } from "@/components/LifeMapSection";
 import { LifeThreadsList } from "@/components/LifeThreadsList";
 import { LoadFailed } from "@/components/LoadFailed";
 import { LoadingPanel } from "@/components/LoadingPanel";
 import { MemoriesTabs } from "@/components/MemoriesTabs";
 import { MemoryItemsList } from "@/components/MemoryItemsList";
-import { MoveOutcomesList } from "@/components/MoveOutcomesList";
 import { PageHero } from "@/components/PageHero";
 import { PatternsList } from "@/components/PatternsList";
 import { SharedPhotosList } from "@/components/SharedPhotosList";
@@ -25,12 +25,12 @@ import { queryKeys, useMe } from "@/lib/queries";
 import { useApiClient } from "@/lib/use-api-client";
 
 /**
- * The Memories page: what Zeph remembers, by Memory Category, its User
- * Portrait of the User, the Life Threads it follows, the Patterns it has
- * noticed, what helps them (Move Outcomes), the Day Summaries and the Shared
- * Photos, each deletable. One tab shows at a time; the address's `?tab=`
- * picks it, and choosing a tab updates `?tab=` without loading the page
- * again. Every word is the Memories tab's Copy.
+ * The Memories page: the Life map tab (Zeph's User Portrait of the User,
+ * then what it knows in each life area), the Patterns it has noticed, the
+ * Life Threads it follows, the facts it remembers by Memory Category, the
+ * Day Summaries and the Shared Photos, each deletable. One tab shows at a
+ * time; the address's `?tab=` picks it, and choosing a tab updates `?tab=`
+ * without loading the page again. Every word is the Memories tab's Copy.
  *
  * @param props - `copy` holds the Memories page's Copy slots.
  * @returns The page, a loading panel, or an error with Try again.
@@ -59,9 +59,9 @@ export function Memories({ copy }: { copy: Copy }) {
     queryKey: queryKeys.patterns,
     queryFn: () => apiClient.listPatterns(),
   });
-  const outcomesQuery = useQuery({
-    queryKey: queryKeys.moveOutcomes,
-    queryFn: () => apiClient.listMoveOutcomes(),
+  const lifeMapQuery = useQuery({
+    queryKey: queryKeys.lifeMap,
+    queryFn: () => apiClient.listLifeMap(),
   });
   const portraitQuery = useQuery({
     queryKey: queryKeys.userPortrait,
@@ -75,9 +75,9 @@ export function Memories({ copy }: { copy: Copy }) {
     meQuery,
     groupsQuery,
     portraitQuery,
+    lifeMapQuery,
     threadsQuery,
     patternsQuery,
-    outcomesQuery,
     summariesQuery,
     photosQuery,
   ];
@@ -86,7 +86,7 @@ export function Memories({ copy }: { copy: Copy }) {
   const groups = groupsQuery.data;
   const threads = threadsQuery.data;
   const patterns = patternsQuery.data;
-  const outcomes = outcomesQuery.data;
+  const lifeMap = lifeMapQuery.data;
   const summaries = summariesQuery.data;
   const photos = photosQuery.data;
   const portrait = portraitQuery.data;
@@ -94,9 +94,9 @@ export function Memories({ copy }: { copy: Copy }) {
     me &&
     groups &&
     portrait !== undefined &&
+    lifeMap &&
     threads &&
     patterns &&
-    outcomes &&
     summaries &&
     photos,
   );
@@ -147,15 +147,18 @@ export function Memories({ copy }: { copy: Copy }) {
 
       {isLoaded ? (
         <div role="tabpanel" className="flex flex-col gap-6">
-          {groups && tab === "memories" ? (
-            <MemoryItemsList groups={groups} copy={copy} timeZone={timeZone} />
+          {portrait !== undefined && lifeMap && tab === "life_map" ? (
+            <>
+              <UserPortraitSection
+                portrait={portrait}
+                copy={copy}
+                timeZone={timeZone}
+              />
+              <LifeMapSection areas={lifeMap} copy={copy} timeZone={timeZone} />
+            </>
           ) : null}
-          {portrait !== undefined && tab === "about" ? (
-            <UserPortraitSection
-              portrait={portrait}
-              copy={copy}
-              timeZone={timeZone}
-            />
+          {patterns && tab === "patterns" ? (
+            <PatternsList patterns={patterns} copy={copy} />
           ) : null}
           {threads && tab === "threads" ? (
             <LifeThreadsList
@@ -164,15 +167,8 @@ export function Memories({ copy }: { copy: Copy }) {
               timeZone={timeZone}
             />
           ) : null}
-          {patterns && tab === "patterns" ? (
-            <PatternsList patterns={patterns} copy={copy} />
-          ) : null}
-          {outcomes && tab === "helps" ? (
-            <MoveOutcomesList
-              outcomes={outcomes}
-              copy={copy}
-              timeZone={timeZone}
-            />
+          {groups && tab === "facts" ? (
+            <MemoryItemsList groups={groups} copy={copy} timeZone={timeZone} />
           ) : null}
           {summaries && tab === "summaries" ? (
             <DaySummariesList summaries={summaries} copy={copy} />
