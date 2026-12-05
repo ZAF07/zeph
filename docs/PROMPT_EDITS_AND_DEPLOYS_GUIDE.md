@@ -394,3 +394,15 @@ Without them nothing breaks: Zeph just keeps its old emoji habits.
    ```
 
 Without it nothing breaks: the reaction tool is still offered (its own description says when to use it) and a reply of just one friendly emoji is still sent as a reaction; Zeph just reacts less often.
+
+### 0138: the Life Map (6 Dec 2026)
+
+0138 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
+
+If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
+
+1. `memory_processing_prompt`: after "Most Conversations change nothing or only one or two items.", add the paragraph that starts "Tag each item you add or update with the life areas it is about", and add `"areas": ["<life area key>"]` to the `add` and `update` operations in the JSON shape. Copy both from the seed file.
+2. `life_thread_keeping_prompt`: after "…or for something that keeps showing up across their stories.", add the paragraph that starts "Tag each Thread you start or update with the life areas it is about", and add `"areas": ["<life area key>"]` to both Threads in the JSON shape.
+3. `reply_plan_prompt`: change the sentence that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." to start "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know."
+
+Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Reply Plan when a Life Map Curiosity may be asked.

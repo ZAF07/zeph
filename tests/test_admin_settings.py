@@ -387,6 +387,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Post-conversation processing",
         "Photo viewing",
         "Life Thread keeping",
+        "Life Map",
         "Observations",
         "Patterns",
         "Formulations",

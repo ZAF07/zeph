@@ -14,6 +14,7 @@ All of these are written when a Conversation ends (after the quiet gap, `convers
 | **Day Summary** | One per User per day: what was said, the mood arc, what Zeph offered and how it landed | Step a, rewritten from all of that day's messages | Newest 3 go into every reply; older ones found by meaning | `day_summaries` | `core/post_conversation.py`, `core/memory_retrieval.py` |
 | **Shared Photo** | A photo that matters, with a description and why it matters ("Miso is their cat") | Step a, only while Photo Viewing works | All of them go into the reply when the Reply Plan picks the "Shared Photos" group | `shared_photos` | `core/photos.py` |
 | **Life Thread** | An ongoing story ("job hunt", "falling-out with sister"), open or settled | Step b, one model call | Recall, before every reply (`ThreadReminder`) | `life_threads` | `core/life_threads.py` |
+| **Life Map** | Per life area (work, family, ... ten, fixed in code): what Zeph knows (Known) and which checklist points are missing (Missing) | Step b2, one model call, only for the areas the Conversation touched (none without one) | The Memories page (Known only); the Life Map Curiosity (Missing) | `life_map_areas` (and `life_areas` for Admin-edited names) | `core/life_map.py` |
 | **Observation** | Something meaningful the User said, with their exact words and one of 7 types | Step c, one model call; code checks each quote | The Pattern step | `observations` | `core/observations.py` |
 | **Pattern** | Their own situation → response, built from at least 2 Observations | Step c2, one model call (none without new Observations); code sets the status | The Memories page; the Formulation step | `patterns`, `pattern_evidence` | `core/patterns.py` |
 | **Formulation** | A hypothesis on why a Pattern happens, grounded in one published knowledge version | Step c3, one model call per Formulation (none without new Observations); code sets the status and limits | Nothing yet; Curiosities and the Read (intelligence-engine issue 06) | `formulations`, `formulation_evidence` | `core/formulations.py`, `core/formulation_rules.py` |
@@ -43,9 +44,10 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 | 0 | Personal Stickers (not User Memory) | Personal Stickers works |
 | a | Day Summary, Memory Item changes, Shared Photos (one call) | Always |
 | b | Life Threads | Always |
+| b2 | Life Map: Known and Missing for the life areas the Conversation touched (understand-reflect-act issue 03) | Always; the model call only when a Memory Item or Life Thread it changed is tagged with an area |
 | c | Observations (intelligence-engine issue 03) | Always |
 | c2 | Patterns: link Observations, set statuses (intelligence-engine issue 03) | Always; the model call only with new Observations |
-| b2 | Tag Observations (removed 4 Dec 2026) | Also Pattern noticing works |
+| (old b2) | Tag Observations (removed 4 Dec 2026) | Also Pattern noticing works |
 | b3, b4 | Settle reactions and Predictions, score Patterns, ready gate | Also Pattern noticing works |
 | c | Unmatched Patterns | Always |
 | c2 | Familiarity | **Always** |
@@ -57,6 +59,7 @@ Why the order matters:
 
 - Life Threads (b) return the Threads the Conversation touched. Tagging (b2) and Patterns (c) need them, so an Observation can link to its Thread.
 - Scoring (b3) needs the Observations from b2. The ready gate needs the scores.
+- The Life Map (b2) needs the area tags steps a and b saved, so it runs right after them.
 - The Portrait (f) is written last, from everything above.
 
 Failures: if step a's model call raises, the Conversation stays unprocessed and the next tick tries again. An unreadable answer is asked once more, then nothing is saved and it is marked processed. Every later step logs its own failure and is not tried again, so nothing is added twice.
@@ -104,11 +107,10 @@ User Memory can't be turned off, by a User or an Admin (ADR-0040, intelligence-e
 
 | Tab (`?tab=`) | Shows | API (`adapters/http/dashboard_api.py`) |
 |---|---|---|
-| Memories (none) | Memory Items by category, archived ones too. Delete one or all | `GET`, `DELETE /api/memory-items`, `DELETE /api/memory-items/{id}` |
-| About you (`about`) | User Portrait. Delete only, no edit | `GET`, `DELETE /api/user-portrait` |
+| Life map (none) | The User Portrait (delete only), then what Zeph knows (Known) in each life area, each deletable; areas with nothing known are named in one line | `GET`, `DELETE /api/user-portrait`; `GET /api/life-map`, `DELETE /api/life-map/{area}` |
+| Patterns (`patterns`) | The User's Patterns | `GET /api/patterns`, `DELETE /api/patterns/{id}` |
 | What's going on (`threads`) | Life Threads, open first. Delete only | `GET /api/life-threads`, `DELETE /api/life-threads/{id}` |
-| Patterns (`patterns`) | Only Patterns Zeph told them | `GET /api/patterns`, `DELETE /api/patterns/{id}` |
-| What helps you (`helps`) | Move Outcomes | `GET /api/move-outcomes`, `DELETE /api/move-outcomes/{id}` |
+| Facts (`facts`) | Memory Items by category, archived ones too. Delete one or all | `GET`, `DELETE /api/memory-items`, `DELETE /api/memory-items/{id}` |
 | Conversation Summaries (`summaries`) | Day Summaries | `GET /api/day-summaries`, `DELETE /api/day-summaries/{id}` |
 | Photos (`photos`) | Shared Photos. The image is fetched from Telegram by `file_id`, never stored by us | `GET /api/shared-photos`, `GET .../{id}/image`, `DELETE .../{id}` |
 | Things you said (`quotes`) | Kept quotes (Observations), no Pattern named | `GET /api/kept-quotes`, `DELETE /api/kept-quotes/{id}` |
@@ -118,6 +120,8 @@ In chat, the User can also forget one Memory Item or Life Thread (`list_memories
 What a delete does (`UserMemoryService` in `core/user_memory.py`, `PhotoService.delete_shared` in `core/photos.py`):
 
 - Deleting a Memory Item, Day Summary, Life Thread, Pattern or Move Outcome asks for a Portrait rewrite (`request_rewrite`). The scheduler tick (every 60 seconds, `SCHEDULER_INTERVAL_SECONDS` in `main.py`) runs `PortraitWriter.rewrite_requested`. If the rewrite fails or comes back empty, the Portrait is cleared instead.
+- Deleting a Memory Item or Life Thread also deletes the Life Map summary of each life area it is tagged with (the summary may repeat it); the area is written again the next time a Conversation touches it. Deleting all Memory Items deletes the whole Life Map.
+- "What helps you" (Move Outcomes) left the page on 6 Dec 2026 (understand-reflect-act issue 03); Move Outcomes are still kept and used for replies, and `GET`, `DELETE /api/move-outcomes` remain.
 - Deleting a Life Thread also removes its Observations and its evidence in Patterns, then scores Patterns again.
 - Deleting a Pattern or a kept quote scores Patterns again. A record of each deleted quote is kept, without its words (`deleted_quotes`). Details in `docs/pattern-pipeline/lifecycle.md`.
 - Deleting the Portrait clears it until a later Conversation end with User Memory working.

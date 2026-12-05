@@ -39,3 +39,16 @@ Memory Categories file facts by **kind** (Challenges, Goals, Life details, Prefe
 - Docs: CONTEXT.md (Life Map, Memory Item, Life Thread, Curiosity: Fill a gap replaced), `docs/message-pipeline/README.md` (new Conversation-end step), `docs/developer/user-memory.md`.
 
 ## Comments
+
+### 6 Dec 2026 — decisions made while building (agent)
+
+- **Admin-edited names:** a small "Life areas" list on the admin Memory Categories page (the issue allowed "a small admin list"). Table `life_areas` holds a row only for an area an Admin edited; the wording fixed in code is used otherwise. Checklists are fixed in code and shown read-only.
+- **Checklists:** 3 or 4 points per area, written by the agent in `LIFE_AREA_CHECKLISTS` (`core/life_map.py`). Owner may want to polish the wording.
+- **Missing is stored as the checklist points' text** (`life_map_areas.missing`, text[]). The model answers with point numbers and code maps them, so it can't invent a point.
+- **Life Map Curiosity only for areas already on the User's Life Map.** An area the User never talked about has no entry and is not picked, even though everything is missing there: the Curiosity is asked only when the User opens the topic, so one about an untouched area would sit in the single waiting slot and block the others.
+- **One waiting Life Map Curiosity is kept up to date:** at each Conversation end its Goal is set to what its area misses now; it is closed once the area misses nothing or its entry was deleted. (Not in the issue; without it Zeph could ask what it just learned.)
+- **Fill a gap:** code that writes it is removed. The aim value `fill_a_gap` stays readable, with the same delivery rules, because existing ones are left as they are. There was no Fill a gap Platform Setting; its constant (`FEW_ITEMS_FOR_A_GAP`) is gone.
+- **Deleting a Memory Item or Life Thread also deletes the Life Map summary of each area it is tagged with** (and deleting all Memory Items deletes the whole Life Map), since the summary may repeat the deleted fact. Not in the issue; added for the User's privacy.
+- **The area key is kept on the Curiosity** in `curiosities.life_area`, for issue 04 to map to purpose and target.
+- **User Portrait does not read the Life Map yet** (PRD says "may"); left out to keep the change small.
+- **Prod prompts (checked read-only, 6 Dec 2026):** `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` all equal the seed, so migration 0138 reloads them; nothing to merge by hand.
