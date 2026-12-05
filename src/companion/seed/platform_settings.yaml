@@ -1069,7 +1069,7 @@ reply_plan_prompt: |-
   - **only if it fits the moment:** pick one only when it connects to what they're talking about, or the chat has reached an easy pause.
   - **never:** pick none.
 
-  A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know. Pick it only when their own latest message opens that topic, and ask it in your own words, building on what they just said. Never jump to it from something else.
+  A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know. The best moment is when their own latest message opens that topic: ask it in your own words, building on what they just said. You may also pick it at a calm, natural pause: the chat is light, nothing they raised is left unanswered, and they aren't upset, busy or leaving. Then ask it lightly, the way a friend who is getting to know them would, so they can let it go. Never jump to it in the middle of something else.
 
   ### no_curiosity_why
 

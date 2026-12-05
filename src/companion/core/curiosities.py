@@ -140,8 +140,9 @@ AIM_WORDS = {
     ),
     CuriosityAim.LIFE_MAP: (
         "a part of their life where Zeph is missing things a close friend "
-        "would know. Ask it only when their own latest message opens this "
-        "topic; never jump to it"
+        "would know. Ask it when their own latest message opens this topic, "
+        "or at a calm, natural pause in the chat; never mid-story, and never "
+        "when they are upset, busy or leaving"
     ),
     CuriosityAim.LEARNING_AIM: (
         "what Zeph was trying to understand in an earlier Conversation and "

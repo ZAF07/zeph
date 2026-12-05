@@ -429,7 +429,7 @@ def test_a_conversation_end_writes_one_life_map_curiosity_for_the_biggest_gap(
     assert (curiosity["not_before"], curiosity["not_after"]) == (None, None)
 
 
-def test_the_reply_plan_is_told_to_ask_a_life_map_curiosity_only_at_their_opening(
+def test_the_reply_plan_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pause(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -446,7 +446,10 @@ def test_the_reply_plan_is_told_to_ask_a_life_map_curiosity_only_at_their_openin
     saw = without_times(reply_plan_sees(client, chat_model, "work was odd today"))
 
     assert f"[1] {PARTNER_QUESTION}" in saw
-    assert "Ask it only when their own latest message opens this topic" in saw
+    assert (
+        "Ask it when their own latest message opens this topic, or at a calm, "
+        "natural pause in the chat; never mid-story" in saw
+    )
     assert f"What Zeph wants to learn: {PARTNER_GOAL}" in saw
     assert "A Life Map Curiosity is about a part of their life" in (
         chat_model.reply_plan_calls[-1].instructions

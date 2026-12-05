@@ -1595,10 +1595,11 @@ class CuriosityAim(StrEnum):
     """What a Curiosity is trying to learn. One with no aim is never made.
 
     Life Map is a life area with checklist points Zeph is missing: code
-    writes it, and it is asked only when the User's own message opens the
-    topic, so it comes last and never in a Check-in. Fill a gap is what
-    code wrote before the Life Map, about a Memory Category; none is
-    written any more, and the ones already saved follow the same rules.
+    writes it, and it is asked when the User's own message opens the topic
+    or at a calm, natural pause, so it comes last and never in a Check-in.
+    Fill a gap is what code wrote before the Life Map, about a Memory
+    Category; none is written any more, and the ones already saved are
+    still asked only when the User's own message opens the topic.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
     the ones the model writes. Share a Formulation and Explore a

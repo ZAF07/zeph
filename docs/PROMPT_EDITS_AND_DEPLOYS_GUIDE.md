@@ -403,6 +403,6 @@ If the log does say "Kept the stored …" for one (you edited it after 6 Dec 202
 
 1. `memory_processing_prompt`: after "Most Conversations change nothing or only one or two items.", add the paragraph that starts "Tag each item you add or update with the life areas it is about", and add `"areas": ["<life area key>"]` to the `add` and `update` operations in the JSON shape. Copy both from the seed file.
 2. `life_thread_keeping_prompt`: after "…or for something that keeps showing up across their stories.", add the paragraph that starts "Tag each Thread you start or update with the life areas it is about", and add `"areas": ["<life area key>"]` to both Threads in the JSON shape.
-3. `reply_plan_prompt`: change the sentence that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." to start "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know."
+3. `reply_plan_prompt`: replace the paragraph that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." with the seed's paragraph that starts "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know." It also lets Zeph ask one at a calm, natural pause, not only when you open the topic.
 
 Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Reply Plan when a Life Map Curiosity may be asked.
