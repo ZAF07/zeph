@@ -15,8 +15,13 @@ def test_the_example_ledger_passes_the_gate() -> None:
 def test_the_ledger_is_parsed_into_claims_and_the_green_light() -> None:
     ledger = parse_ledger(EXAMPLE_LEDGER)
 
-    assert [claim.claim_id for claim in ledger.claims] == ["FC-001", "FC-002", "FC-003"]
-    assert ledger.green_light == ["FC-001", "FC-003"]
+    assert [claim.claim_id for claim in ledger.claims] == [
+        "FC-001",
+        "FC-002",
+        "FC-003",
+        "FC-004",
+    ]
+    assert ledger.green_light == ["FC-001", "FC-003", "FC-004"]
     first = ledger.claims[0]
     assert first.fields["Kind"] == "definition"
     assert [source.label for source in first.sources] == ["T1", "T1"]
@@ -73,14 +78,14 @@ def test_a_verdict_must_match_its_epistemic_status() -> None:
 
 def test_green_lighting_a_do_not_use_claim_fails() -> None:
     text = EXAMPLE_LEDGER.replace(
-        "- use: FC-001, FC-003", "- use: FC-001, FC-002, FC-003"
+        "- use: FC-001, FC-003, FC-004", "- use: FC-001, FC-002, FC-003"
     )
 
     assert "Green-Light lists FC-002, ruled DO NOT USE." in audit(text)
 
 
 def test_a_ledger_without_a_green_lit_limitation_fails() -> None:
-    text = EXAMPLE_LEDGER.replace("- use: FC-001, FC-003", "- use: FC-001")
+    text = EXAMPLE_LEDGER.replace("- use: FC-001, FC-003, FC-004", "- use: FC-001")
 
     assert "No green-lit 'limitation' claim: not enough to build an item." in audit(
         text

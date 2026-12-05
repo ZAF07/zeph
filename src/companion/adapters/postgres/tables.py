@@ -753,6 +753,9 @@ knowledge_item_type = ENUM(
     name="knowledge_item_type",
     create_type=False,
 )
+knowledge_link_kind = ENUM(
+    "pairs_with", "targets", name="knowledge_link_kind", create_type=False
+)
 knowledge_version_status = ENUM(
     "draft", "published", "retired", name="knowledge_version_status", create_type=False
 )
@@ -888,7 +891,41 @@ knowledge_versions = Table(
         nullable=False,
         server_default=text("now()"),
     ),
+    Column("origins", JSONB(none_as_null=True)),
+    Column("reflection_questions", JSONB(none_as_null=True)),
+    Column("misreadings", JSONB(none_as_null=True)),
+    Column("steps", JSONB(none_as_null=True)),
+    Column("dose", JSONB(none_as_null=True)),
+    Column("signs_its_working", ARRAY(Text)),
+    Column("obstacles", JSONB(none_as_null=True)),
+    Column("not_when", JSONB(none_as_null=True)),
     UniqueConstraint("knowledge_item_id", "version"),
+)
+
+knowledge_links = Table(
+    "knowledge_links",
+    metadata,
+    Column("id", Uuid, primary_key=True, server_default=text("gen_random_uuid()")),
+    Column(
+        "from_item_id",
+        Uuid,
+        ForeignKey("knowledge_items.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "to_item_id",
+        Uuid,
+        ForeignKey("knowledge_items.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("kind", knowledge_link_kind, nullable=False),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    ),
+    UniqueConstraint("from_item_id", "to_item_id", "kind"),
 )
 
 knowledge_claims = Table(

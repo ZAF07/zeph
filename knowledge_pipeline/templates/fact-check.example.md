@@ -2,7 +2,7 @@
 
 ## Verdict Summary
 
-- Solid: 1 Supported: 1 Contested: 0 Thin: 0 Myth: 1
+- Solid: 1 Supported: 2 Contested: 0 Thin: 0 Myth: 1
 - Tier distribution: T1=2 T2=0 T3=0 T4=0 T5=0 T6=1 UNKNOWN=0
 - Overall: Enough cleared material for an honest item: a well-corroborated definition and a real limitation.
 
@@ -45,6 +45,18 @@
 - Ruling: use
 - Notes:
 
+### FC-004 — Catastrophic thinking is thought to grow out of earlier experiences that taught a person to expect danger, such as worry modelled at home or a bad outcome that came without warning.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: rests on adults' memories of their past, so it shows a route, not a cause
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-016-9763-3 | describes earlier learning experiences as a route into catastrophic thinking
+- Corroboration: none
+- Ruling: use
+- Notes: used for the item's `origins`.
+
 ## Do-Not-Assert List
 
 - FC-002: never say catastrophising comes from low intelligence.
@@ -55,4 +67,4 @@
 
 ## Green-Light
 
-- use: FC-001, FC-003
+- use: FC-001, FC-003, FC-004

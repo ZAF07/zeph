@@ -350,9 +350,10 @@ def format_knowledge_entry_for_choosing(number: int, entry: KnowledgeEntry) -> s
         entry: The published knowledge version.
 
     Returns:
-        E.g. "[1] Perfectionism: Holding yourself to standards so high ..."
+        E.g. "[1] Perfectionism (construct): Holding yourself to standards
+        so high ..."
     """
-    return f"[{number}] {entry.name}: {entry.definition}"
+    return f"[{number}] {entry.name} ({entry.type.value}): {entry.definition}"
 
 
 def describe_directness(

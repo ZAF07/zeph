@@ -1,4 +1,4 @@
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -34,6 +34,8 @@ from companion.core.models import (
     Helpline,
     HelplineDetails,
     KnowledgeEntry,
+    KnowledgeLinkKind,
+    KnowledgeType,
     LibrarySticker,
     LifeThread,
     LifeThreadToSave,
@@ -2260,7 +2262,11 @@ class KnowledgeBaseRepository(Protocol):
     """
 
     def closest_in_meaning(
-        self, embedding: list[float], min_closeness: float, limit: int
+        self,
+        embedding: list[float],
+        min_closeness: float,
+        limit: int,
+        types: Collection[KnowledgeType] | None = None,
     ) -> list[KnowledgeEntry]:
         """Find the published versions closest in meaning to an embedding.
 
@@ -2270,21 +2276,41 @@ class KnowledgeBaseRepository(Protocol):
             embedding: What to search with.
             min_closeness: How close a version must be, from 0 to 1.
             limit: The most versions to return.
+            types: The only knowledge types to return; None for every type.
 
         Returns:
             The closest versions, best match first.
         """
         ...
 
-    def matching_words(self, text: str, limit: int) -> list[KnowledgeEntry]:
+    def matching_words(
+        self,
+        text: str,
+        limit: int,
+        types: Collection[KnowledgeType] | None = None,
+    ) -> list[KnowledgeEntry]:
         """Find the published versions whose search text shares words with a text.
 
         Args:
             text: What to search with; any of its words may match.
             limit: The most versions to return.
+            types: The only knowledge types to return; None for every type.
 
         Returns:
             The matching versions, best match first.
+        """
+        ...
+
+    def linked_to(self, slug: str, kind: KnowledgeLinkKind) -> list[KnowledgeEntry]:
+        """Read the published items linked to a construct or mechanism.
+
+        Args:
+            slug: The slug of the construct or mechanism linked to.
+            kind: `pairs_with` for its concepts, `targets` for its practices.
+
+        Returns:
+            The published versions of the active items linked to it with
+            that kind, by item name.
         """
         ...
 

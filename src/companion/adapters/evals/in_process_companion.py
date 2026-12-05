@@ -528,6 +528,7 @@ class InProcessCompanion:
             "mechanism": entry.mechanism,
             "indicators": list(entry.indicators),
             "limitations": [],
+            "type": entry.type,
         }
         [embedding] = self._embedder.embed_passages([search_text(version)])
         return add_knowledge_version(

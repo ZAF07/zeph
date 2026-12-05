@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 
-from sqlalchemy import URL
+from sqlalchemy import URL, create_engine, text
+from sqlalchemy.exc import OperationalError
 
 LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 DEFAULT_PORT = "5432"
@@ -47,3 +48,30 @@ def local_database_url(env: Mapping[str, str | None], host: str) -> URL:
         port=int(env.get("POSTGRES_PORT") or DEFAULT_PORT),
         database=env.get("POSTGRES_DB"),
     )
+
+
+def database_item_types(env: Mapping[str, str | None]) -> dict[str, str]:
+    """Read the type of every knowledge item in the local database.
+
+    Lint uses it to check link slugs. Lint also runs with the stack down:
+    then no item is known from the database, and a note says so.
+
+    Args:
+        env: The `.env` values, as for `local_database_url`.
+
+    Returns:
+        Types by slug; empty when the database can't be reached.
+    """
+    engine = create_engine(local_database_url(env, LOCAL_HOSTS[0]))
+    try:
+        with engine.connect() as connection:
+            rows = connection.execute(text("SELECT slug, type FROM knowledge_items"))
+            return {row.slug: row.type for row in rows}
+    except OperationalError:
+        print(
+            "NOTE  the local database is not running; "
+            "links are checked against items/ only."
+        )
+        return {}
+    finally:
+        engine.dispose()

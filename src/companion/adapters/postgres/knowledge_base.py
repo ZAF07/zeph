@@ -1,6 +1,6 @@
 import re
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
@@ -13,10 +13,23 @@ from companion.adapters.postgres.tables import (
     frameworks,
     knowledge_claims,
     knowledge_items,
+    knowledge_links,
     knowledge_versions,
     sources,
 )
-from companion.core.models import KnowledgeClaim, KnowledgeEntry
+from companion.core.models import (
+    KnowledgeClaim,
+    KnowledgeEntry,
+    KnowledgeLinkKind,
+    KnowledgeMisreading,
+    KnowledgeNotWhen,
+    KnowledgeOrigin,
+    KnowledgeType,
+    PracticeDose,
+    PracticeObstacle,
+    PracticeStep,
+    ReflectionQuestion,
+)
 
 if TYPE_CHECKING:
     from companion.adapters.postgres.repositories import Database
@@ -26,14 +39,17 @@ WORD = re.compile(r"[a-z0-9]+")
 MIN_SHARED_WORDS = 2
 
 
-def published_versions() -> Select[Any]:
+def published_versions(types: Collection[KnowledgeType] | None = None) -> Select[Any]:
     """Select the published versions of active knowledge items.
 
+    Args:
+        types: The only knowledge types to select; None for every type.
+
     Returns:
-        The query, with each version's item name and its framework's name,
-        description, purpose and limitations.
+        The query, with each version's item name and type and its
+        framework's name, description, purpose and limitations.
     """
-    return (
+    query = (
         select(
             knowledge_versions.c.id,
             knowledge_versions.c.version,
@@ -41,8 +57,17 @@ def published_versions() -> Select[Any]:
             knowledge_versions.c.explanation,
             knowledge_versions.c.mechanism,
             knowledge_versions.c.limitations,
+            knowledge_versions.c.origins,
+            knowledge_versions.c.reflection_questions,
+            knowledge_versions.c.misreadings,
+            knowledge_versions.c.steps,
+            knowledge_versions.c.dose,
+            knowledge_versions.c.signs_its_working,
+            knowledge_versions.c.obstacles,
+            knowledge_versions.c.not_when,
             knowledge_items.c.slug,
             knowledge_items.c.name,
+            knowledge_items.c.type,
             frameworks.c.name.label("framework"),
             frameworks.c.description.label("framework_description"),
             frameworks.c.purpose.label("framework_purpose"),
@@ -59,6 +84,9 @@ def published_versions() -> Select[Any]:
             knowledge_items.c.is_active.is_(True),
         )
     )
+    if types is None:
+        return query
+    return query.where(knowledge_items.c.type.in_(list(types)))
 
 
 def any_word_query(text: str) -> str:
@@ -155,6 +183,7 @@ def with_claims_and_sources(
             version_id=row.id,
             slug=row.slug,
             name=row.name,
+            type=KnowledgeType(row.type),
             version=row.version,
             framework=row.framework,
             definition=row.definition,
@@ -166,6 +195,42 @@ def with_claims_and_sources(
             framework_description=row.framework_description or "",
             framework_purpose=row.framework_purpose or "",
             framework_limitations=row.framework_limitations or "",
+            origins=tuple(
+                KnowledgeOrigin(origin["route"], origin["looked_like"])
+                for origin in row.origins or []
+            ),
+            reflection_questions=tuple(
+                ReflectionQuestion(asked["question"], asked["about"])
+                for asked in row.reflection_questions or []
+            ),
+            misreadings=tuple(
+                KnowledgeMisreading(misread["misreading"], misread["correction"])
+                for misread in row.misreadings or []
+            ),
+            steps=tuple(
+                PracticeStep(step["do"], step["how_long"], step["notice"])
+                for step in row.steps or []
+            ),
+            dose=(
+                PracticeDose(
+                    row.dose["how_long"], row.dose["how_often"], row.dose["try_for"]
+                )
+                if row.dose
+                else None
+            ),
+            signs_its_working=tuple(row.signs_its_working or []),
+            obstacles=tuple(
+                PracticeObstacle(
+                    obstacle["obstacle"],
+                    obstacle["feels_like"],
+                    obstacle["way_through"],
+                )
+                for obstacle in row.obstacles or []
+            ),
+            not_when=tuple(
+                KnowledgeNotWhen(unsafe["situation"], unsafe["why"])
+                for unsafe in row.not_when or []
+            ),
         )
         for row in rows
     ]
@@ -187,7 +252,11 @@ class PostgresKnowledgeBaseRepository:
         self._database = database
 
     def closest_in_meaning(
-        self, embedding: list[float], min_closeness: float, limit: int
+        self,
+        embedding: list[float],
+        min_closeness: float,
+        limit: int,
+        types: Collection[KnowledgeType] | None = None,
     ) -> list[KnowledgeEntry]:
         """Find the published versions closest in meaning to an embedding.
 
@@ -197,6 +266,7 @@ class PostgresKnowledgeBaseRepository:
             embedding: What to search with.
             min_closeness: How close a version must be, from 0 to 1.
             limit: The most versions to return.
+            types: The only knowledge types to return; None for every type.
 
         Returns:
             The closest versions, best match first.
@@ -206,14 +276,19 @@ class PostgresKnowledgeBaseRepository:
         distance = knowledge_versions.c.embedding.cosine_distance(embedding)
         with self._database.connect() as connection:
             rows = connection.execute(
-                published_versions()
+                published_versions(types)
                 .where(distance <= 1 - min_closeness)
                 .order_by(distance, knowledge_versions.c.id)
                 .limit(limit)
             ).all()
             return with_claims_and_sources(connection, rows)
 
-    def matching_words(self, text: str, limit: int) -> list[KnowledgeEntry]:
+    def matching_words(
+        self,
+        text: str,
+        limit: int,
+        types: Collection[KnowledgeType] | None = None,
+    ) -> list[KnowledgeEntry]:
         """Find the published versions whose search text shares words with a text.
 
         Words are matched by their English stems, and common words like
@@ -227,6 +302,7 @@ class PostgresKnowledgeBaseRepository:
         Args:
             text: What to search with.
             limit: The most versions to return.
+            types: The only knowledge types to return; None for every type.
 
         Returns:
             The matching versions, best match first.
@@ -260,10 +336,34 @@ class PostgresKnowledgeBaseRepository:
                 func.to_tsquery(SEARCH_LANGUAGE, words),
             )
             rows = connection.execute(
-                published_versions()
+                published_versions(types)
                 .where(shared >= min(MIN_SHARED_WORDS, len(stems)))
                 .order_by(shared.desc(), rank.desc(), knowledge_versions.c.id)
                 .limit(limit)
+            ).all()
+            return with_claims_and_sources(connection, rows)
+
+    def linked_to(self, slug: str, kind: KnowledgeLinkKind) -> list[KnowledgeEntry]:
+        """Read the published items linked to a construct or mechanism.
+
+        Args:
+            slug: The slug of the construct or mechanism linked to.
+            kind: `pairs_with` for its concepts, `targets` for its practices.
+
+        Returns:
+            The published versions of the active items linked to it with
+            that kind, by item name.
+        """
+        linked_item_ids = (
+            select(knowledge_links.c.from_item_id)
+            .join(knowledge_items, knowledge_items.c.id == knowledge_links.c.to_item_id)
+            .where(knowledge_items.c.slug == slug, knowledge_links.c.kind == kind)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                published_versions()
+                .where(knowledge_items.c.id.in_(linked_item_ids))
+                .order_by(knowledge_items.c.name, knowledge_versions.c.id)
             ).all()
             return with_claims_and_sources(connection, rows)
 

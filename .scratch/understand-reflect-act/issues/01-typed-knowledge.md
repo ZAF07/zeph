@@ -1,6 +1,6 @@
 # 01 — Typed knowledge: per-type fields, links, pipeline, Formulation filter
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: —
 
@@ -61,3 +61,37 @@ Write every instruction for a Claude Code agent: `item-craft` is the single sour
 - Docs: CONTEXT.md Knowledge Item and Knowledge Version notes (built parts), `knowledge_pipeline/README.md`.
 
 ## Comments
+
+### 5 Dec 2026: field shapes and build decisions (before building)
+
+Branch `ura-01-typed-knowledge`, own worktree.
+
+**Shape of each new `knowledge_versions` column.** All nullable. The item JSON's `version` block uses the same names and shapes; the loader stores them as written.
+
+| Column | Type | Shape | Minimum (lint) |
+|---|---|---|---|
+| `origins` | jsonb | list of `{route, looked_like, fact_check_id}` | 2–4 routes |
+| `reflection_questions` | jsonb | list of `{question, about}` | 4–6, each open and ending in "?" |
+| `misreadings` | jsonb | list of `{misreading, correction}` | 2 or more |
+| `steps` | jsonb | list of `{do, how_long, notice}` | 2 or more |
+| `dose` | jsonb | one `{how_long, how_often, try_for, fact_check_id}` | every part filled |
+| `signs_its_working` | text[] | list of sentences | 3 or more |
+| `obstacles` | jsonb | list of `{obstacle, feels_like, way_through}` | 2 or more |
+| `not_when` | jsonb | list of `{situation, why, fact_check_id}` | 1 or more |
+
+Why:
+- **Lists of small objects, not free text**, where D15 names parts ("each with what it looked like and its source", "what to do, how long, what to notice", "what it feels like and one way through"). Lint can then check each part is there and long enough, and a Journey step can read one route, one step or one obstacle at a time.
+- **`fact_check_id`** on `origins`, `dose` and `not_when` is "its source": it names one of the item's own claims, which lint already ties to a green-lit ledger entry with sources. No new ledger Kind and no new claim type: an origin or a dose is a `finding` claim, a `not_when` is a `limitation` claim.
+- **`signs_its_working` is `text[]`** like `limitations` and `applicability`: plain sentences with no parts.
+- **`dose` is one object**, since a practice has one dose. `try_for` is how long to keep it up before judging it (Act's Review reads it).
+- Descriptive parts (`looked_like`, `about`, `correction`, `do`, `notice`, `feels_like`, `way_through`, `why`, each sign) need at least 6 words, so no part is a vague one-liner.
+
+**The type check is a trigger, not a plain CHECK.** The type is on `knowledge_items`, and a CHECK constraint cannot read another table. So one function (`knowledge_fields_fit_type`) holds the rule and two triggers call it: one when a version is added or changed, one when an item's type is changed (D5 expects items to be retyped). Both raise a check violation. Plain CHECK constraints keep each jsonb column to a list (or an object for `dose`).
+
+**Links.** `knowledge_links (from_item_id, to_item_id, kind)`, unique on the three, kind `pairs_with` or `targets`. The loader checks the from and to types (concept → construct/mechanism, practice → construct/mechanism). An item's links are replaced with the file's each time it is loaded. The approved loader checks every link slug before it writes anything (slugs in the approved folder or the database), then loads all versions, then the links, so two new items can link in one deploy whatever their file order.
+
+**Formulation search.** New Formulations are shown only construct and mechanism entries. A Formulation made before this that links a practice or concept still sees its own entry when it is updated (D21: existing data stays).
+
+**Type in prompts.** The shared entry text now starts "Name (type, knowledge version …)", so the Formulation call also sees each entry's type. Replies get base fields only.
+
+**Template.** `item.example.json` (a mechanism) gains `origins` and `links`. A new `type-fields.example.json` holds the concept and practice blocks, since one item cannot carry every type's fields. Tests lint both.

@@ -33,6 +33,7 @@ from companion.core.models import (
     FormulationEvidence,
     FormulationStatus,
     KnowledgeEntry,
+    KnowledgeType,
     LifeThread,
     MemoryCategory,
     MemoryItem,
@@ -57,6 +58,7 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
+FORMULATION_KNOWLEDGE_TYPES = (KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM)
 MOST_OBSERVATIONS_SHOWN = 20
 MOST_LINES_PER_LIST = 5
 CLOSEST_LIFE_THREADS = 5
@@ -1022,11 +1024,14 @@ class FormulationKeeper:
     ) -> list[KnowledgeEntry]:
         """Find the published knowledge entries one call may link.
 
-        Published versions are matched by meaning and by the words they
-        share with the Pattern, and the two lists are merged. Entries
+        Published constructs and mechanisms are matched by meaning and by
+        the words they share with the Pattern, and the two lists are merged:
+        a Formulation says what a person is like or why, so a concept or a
+        practice is never offered, however close it is. Entries
         another Formulation of the Pattern already links are left out, so
         an explanation is never written twice. The entry the Formulation
-        being updated links comes first, while it is still published.
+        being updated links comes first, while it is still published,
+        whatever its type (one linked before types were read is kept).
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1050,9 +1055,14 @@ class FormulationKeeper:
         found = fuse_rankings(
             [
                 knowledge_base.closest_in_meaning(
-                    embedding, min_closeness=0.0, limit=search_size
+                    embedding,
+                    min_closeness=0.0,
+                    limit=search_size,
+                    types=FORMULATION_KNOWLEDGE_TYPES,
                 ),
-                knowledge_base.matching_words(search_text, limit=search_size),
+                knowledge_base.matching_words(
+                    search_text, limit=search_size, types=FORMULATION_KNOWLEDGE_TYPES
+                ),
             ],
             search_size,
         )

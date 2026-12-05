@@ -2224,14 +2224,139 @@ class KnowledgeClaim:
     epistemic_status: str
 
 
+class KnowledgeType(StrEnum):
+    """What Zeph uses a knowledge item for.
+
+    A construct says what a person is like and a mechanism why (Understand);
+    a concept is a way of seeing (Reflect); a practice is something to try
+    (Act).
+    """
+
+    CONSTRUCT = "construct"
+    MECHANISM = "mechanism"
+    CONCEPT = "concept"
+    PRACTICE = "practice"
+
+
+class KnowledgeLinkKind(StrEnum):
+    """How one knowledge item is linked to a construct or mechanism.
+
+    A concept pairs with it; a practice targets it.
+    """
+
+    PAIRS_WITH = "pairs_with"
+    TARGETS = "targets"
+
+
+@dataclass(frozen=True)
+class KnowledgeOrigin:
+    """One common way a construct or mechanism develops.
+
+    Attributes:
+        route: The route in a few words, e.g. "Praise tied to results".
+        looked_like: What it looked like in the person's life back then.
+    """
+
+    route: str
+    looked_like: str
+
+
+@dataclass(frozen=True)
+class ReflectionQuestion:
+    """An open question a concept gives a person to reflect with.
+
+    Attributes:
+        question: The question, as Zeph could ask it.
+        about: The part of the concept it opens up.
+    """
+
+    question: str
+    about: str
+
+
+@dataclass(frozen=True)
+class KnowledgeMisreading:
+    """A common wrong reading of a concept, and what it really says.
+
+    Attributes:
+        misreading: The wrong reading.
+        correction: What the concept says instead.
+    """
+
+    misreading: str
+    correction: str
+
+
+@dataclass(frozen=True)
+class PracticeStep:
+    """One step of a practice, followable without looking anything up.
+
+    Attributes:
+        do: What to do.
+        how_long: How long the step takes, e.g. "about 2 minutes".
+        notice: What to notice while doing it.
+    """
+
+    do: str
+    how_long: str
+    notice: str
+
+
+@dataclass(frozen=True)
+class PracticeDose:
+    """How much of a practice to do.
+
+    Attributes:
+        how_long: How long one go takes, e.g. "10 minutes".
+        how_often: How often to do it, e.g. "once a day".
+        try_for: How long to keep it up before judging it, e.g. "2 weeks".
+    """
+
+    how_long: str
+    how_often: str
+    try_for: str
+
+
+@dataclass(frozen=True)
+class PracticeObstacle:
+    """Something that commonly gets in the way of a practice.
+
+    Attributes:
+        obstacle: The obstacle in a few words.
+        feels_like: What it feels like from the inside.
+        way_through: One way through it.
+    """
+
+    obstacle: str
+    feels_like: str
+    way_through: str
+
+
+@dataclass(frozen=True)
+class KnowledgeNotWhen:
+    """When a concept or practice isn't right for someone (a safety note).
+
+    Attributes:
+        situation: When not to use it.
+        why: Why not, or what to do instead.
+    """
+
+    situation: str
+    why: str
+
+
 @dataclass(frozen=True)
 class KnowledgeEntry:
     """A published knowledge version, as replies draw on it.
+
+    The fields from `origins` on are filled only for the types that have
+    them, and only on versions written since those fields exist.
 
     Attributes:
         version_id: The knowledge version's ID.
         slug: Its knowledge item's slug, e.g. "perfectionism".
         name: Its knowledge item's name, e.g. "Perfectionism".
+        type: What Zeph uses its knowledge item for.
         version: Its version number, from 1.
         framework: The name of the school of thought it is from, if any.
         definition: What it is, in plain English.
@@ -2248,11 +2373,20 @@ class KnowledgeEntry:
             its framework; "" if not written.
         framework_limitations: What its framework can't explain, and what
             Zeph should avoid assuming; "" if not written.
+        origins: How a construct or mechanism tends to develop.
+        reflection_questions: A concept's open questions.
+        misreadings: A concept's common wrong readings.
+        steps: A practice's steps, in order.
+        dose: How much of a practice to do; None if not given.
+        signs_its_working: Signs a practice is working.
+        obstacles: What commonly gets in the way of a practice.
+        not_when: When a concept or practice isn't right for someone.
     """
 
     version_id: UUID
     slug: str
     name: str
+    type: KnowledgeType
     version: int
     framework: str | None
     definition: str
@@ -2264,6 +2398,14 @@ class KnowledgeEntry:
     framework_description: str = ""
     framework_purpose: str = ""
     framework_limitations: str = ""
+    origins: tuple[KnowledgeOrigin, ...] = ()
+    reflection_questions: tuple[ReflectionQuestion, ...] = ()
+    misreadings: tuple[KnowledgeMisreading, ...] = ()
+    steps: tuple[PracticeStep, ...] = ()
+    dose: PracticeDose | None = None
+    signs_its_working: tuple[str, ...] = ()
+    obstacles: tuple[PracticeObstacle, ...] = ()
+    not_when: tuple[KnowledgeNotWhen, ...] = ()
 
 
 @dataclass(frozen=True)

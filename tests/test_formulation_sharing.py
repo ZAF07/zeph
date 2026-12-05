@@ -414,7 +414,7 @@ def test_why_do_i_do_that_after_a_share_draws_on_the_pinned_knowledge(
     chat_model.script_reply_plan(reply_plan_answer(knowledge=[1]))
     told = reply_instructions(client, chat_model, "why do I do that?")
 
-    assert f"People-pleasing (knowledge version {version_id}" in told
+    assert f"People-pleasing (mechanism, knowledge version {version_id}" in told
     assert "Putting what someone asks ahead of your own needs" in told
 
 

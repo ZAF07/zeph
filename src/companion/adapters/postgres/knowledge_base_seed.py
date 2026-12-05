@@ -19,6 +19,7 @@ from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.ports import Clock, Embedder
 
 SEED_REVIEWER = "dev knowledge seed"
+DEFAULT_ADDED_TYPE = "mechanism"
 NOT_SLUG_CHARACTERS = re.compile(r"[^a-z0-9]+")
 
 
@@ -278,7 +279,9 @@ def add_knowledge_version(
     Args:
         engine: The database engine.
         entry: The version: `name`, `definition`, `explanation` and
-            optionally `mechanism`, `indicators` and `limitations`.
+            optionally `mechanism`, `indicators`, `limitations` and the
+            item's `type` (a mechanism if not given, used only when the
+            item is made).
         embedding: The embedding of its search text.
         status: Whether it goes in as a draft or published.
         clock: Tells when it was reviewed.
@@ -294,7 +297,11 @@ def add_knowledge_version(
         if item_id is None:
             item_id = connection.execute(
                 insert(knowledge_items)
-                .values(slug=slug, name=entry["name"], type="practice")
+                .values(
+                    slug=slug,
+                    name=entry["name"],
+                    type=entry.get("type", DEFAULT_ADDED_TYPE),
+                )
                 .returning(knowledge_items.c.id)
             ).scalar_one()
         latest = connection.execute(

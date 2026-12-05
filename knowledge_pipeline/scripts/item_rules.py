@@ -1,4 +1,6 @@
 import re
+from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from knowledge_pipeline.scripts.ledger import Ledger
@@ -32,6 +34,108 @@ SOURCE_TYPES = (
 ACCESS_LEVELS = ("open", "paywalled", "unknown")
 PUBLICATION_STATUSES = ("published", "preprint")
 TYPES_NEEDING_MECHANISM = ("construct", "mechanism")
+MIN_DESCRIBED_WORDS = 6
+MIN_SIGNS_ITS_WORKING = 3
+SIGNS_ITS_WORKING_TYPES = ("practice",)
+CLOSED_QUESTION_STARTS = (
+    "do",
+    "does",
+    "did",
+    "is",
+    "are",
+    "was",
+    "were",
+    "can",
+    "could",
+    "should",
+    "would",
+    "will",
+    "have",
+    "has",
+    "had",
+    "don't",
+    "doesn't",
+    "didn't",
+    "isn't",
+    "aren't",
+)
+LINK_KINDS = {"pairs_with": "concept", "targets": "practice"}
+LINKED_TO_TYPES = ("construct", "mechanism")
+
+
+@dataclass(frozen=True)
+class TypedField:
+    """The rules of one per-type field whose entries are small objects.
+
+    Attributes:
+        types: The item types that must have the field; no other may.
+        named: The parts of each entry that need some text.
+        described: The parts of each entry that need at least
+            `MIN_DESCRIBED_WORDS` words, so none is a vague one-liner.
+        min_entries: The fewest entries.
+        max_entries: The most entries, or None for no limit.
+        rests_on_claim: Whether each entry names one of the item's claims
+            in `fact_check_id`.
+        is_one_object: Whether the field is one object, not a list.
+    """
+
+    types: tuple[str, ...]
+    named: tuple[str, ...]
+    described: tuple[str, ...]
+    min_entries: int = 1
+    max_entries: int | None = None
+    rests_on_claim: bool = False
+    is_one_object: bool = False
+
+
+TYPED_FIELDS = {
+    "origins": TypedField(
+        types=("construct", "mechanism"),
+        named=("route",),
+        described=("looked_like",),
+        min_entries=2,
+        max_entries=4,
+        rests_on_claim=True,
+    ),
+    "reflection_questions": TypedField(
+        types=("concept",),
+        named=("question",),
+        described=("about",),
+        min_entries=4,
+        max_entries=6,
+    ),
+    "misreadings": TypedField(
+        types=("concept",),
+        named=(),
+        described=("misreading", "correction"),
+        min_entries=2,
+    ),
+    "steps": TypedField(
+        types=("practice",),
+        named=("how_long",),
+        described=("do", "notice"),
+        min_entries=2,
+    ),
+    "dose": TypedField(
+        types=("practice",),
+        named=("how_long", "how_often", "try_for"),
+        described=(),
+        rests_on_claim=True,
+        is_one_object=True,
+    ),
+    "obstacles": TypedField(
+        types=("practice",),
+        named=("obstacle",),
+        described=("feels_like", "way_through"),
+        min_entries=2,
+    ),
+    "not_when": TypedField(
+        types=("concept", "practice"),
+        named=(),
+        described=("situation", "why"),
+        rests_on_claim=True,
+    ),
+}
 
 
 def item_problems(item: dict[str, Any]) -> list[str]:
@@ -54,10 +158,13 @@ def item_problems(item: dict[str, Any]) -> list[str]:
         return problems
     problems += framework_problems(item["framework"])
     problems += knowledge_item_problems(item["item"])
-    problems += version_problems(item["version"], item["item"].get("type", ""))
+    item_type = item["item"].get("type", "")
+    problems += version_problems(item["version"], item_type)
     source_keys, source_problems = sources_problems(item["sources"])
     problems += source_problems
     problems += claims_problems(item["claims"], source_keys)
+    claim_ids = {claim.get("fact_check_id") for claim in item["claims"]}
+    problems += typed_fields_problems(item["version"], item_type, claim_ids)
     used = {
         evidence.get("source")
         for claim in item["claims"]
@@ -140,6 +247,215 @@ def version_problems(version: dict[str, Any], item_type: str) -> list[str]:
         problems.append("version.components must be a list of {name, description}.")
     if not isinstance(version.get("content", {}), dict):
         problems.append("version.content must be an object.")
+    return problems
+
+
+def typed_fields_problems(
+    version: dict[str, Any], item_type: str, claim_ids: set[str]
+) -> list[str]:
+    """Check the per-type fields: there for their types, deep enough, nowhere else.
+
+    The rules and minimums are item-craft's: `TYPED_FIELDS` for the fields
+    made of small objects, and `signs_its_working`, a list of sentences.
+
+    Args:
+        version: The version block.
+        item_type: The item's type.
+        claim_ids: The `fact_check_id` of each of the item's claims.
+
+    Returns:
+        The broken rules.
+    """
+    problems: list[str] = []
+    for field, rule in TYPED_FIELDS.items():
+        name = f"version.{field}"
+        value = version.get(field)
+        if item_type not in rule.types:
+            if value is not None:
+                problems.append(f"{name} is not allowed for a {item_type}.")
+            continue
+        if rule.is_one_object:
+            if not isinstance(value, dict):
+                problems.append(f"{name} is required for a {item_type}: one object.")
+                continue
+            entries = [(name, value)]
+        else:
+            if not isinstance(value, list) or not all(
+                isinstance(entry, dict) for entry in value
+            ):
+                problems.append(
+                    f"{name} is required for a {item_type}: a list of objects."
+                )
+                continue
+            problems += entry_count_problems(name, len(value), rule)
+            entries = [(f"{name}[{index}]", entry) for index, entry in enumerate(value)]
+        for entry_name, entry in entries:
+            problems += entry_problems(entry_name, entry, rule, claim_ids)
+    for index, asked in enumerate(version.get("reflection_questions") or []):
+        if isinstance(asked, dict) and item_type == "concept":
+            problems += open_question_problems(
+                f"version.reflection_questions[{index}].question",
+                text_of(asked, "question"),
+            )
+    problems += signs_its_working_problems(version, item_type)
+    return problems
+
+
+def entry_count_problems(name: str, count: int, rule: TypedField) -> list[str]:
+    """Check a per-type field has neither too few nor too many entries.
+
+    Args:
+        name: How to name the field in a problem.
+        count: How many entries it has.
+        rule: The field's rules.
+
+    Returns:
+        A problem if the count is outside the field's range.
+    """
+    if count < rule.min_entries:
+        return [f"{name} needs at least {rule.min_entries} entries; it has {count}."]
+    if rule.max_entries is not None and count > rule.max_entries:
+        return [f"{name} takes at most {rule.max_entries} entries; it has {count}."]
+    return []
+
+
+def entry_problems(
+    name: str, entry: dict[str, Any], rule: TypedField, claim_ids: set[str]
+) -> list[str]:
+    """Check one entry of a per-type field has every part, deep enough.
+
+    Args:
+        name: How to name the entry in a problem.
+        entry: The entry.
+        rule: Its field's rules.
+        claim_ids: The `fact_check_id` of each of the item's claims.
+
+    Returns:
+        The broken rules.
+    """
+    problems = required_texts(entry, rule.named, name)
+    for part in rule.described:
+        words = len(text_of(entry, part).split())
+        if words < MIN_DESCRIBED_WORDS:
+            problems.append(
+                f"{name}.{part} needs at least {MIN_DESCRIBED_WORDS} words; "
+                f"it has {words}."
+            )
+    allowed = {*rule.named, *rule.described}
+    if rule.rests_on_claim:
+        allowed.add("fact_check_id")
+        if entry.get("fact_check_id") not in claim_ids:
+            problems.append(
+                f"{name}.fact_check_id is '{entry.get('fact_check_id')}', "
+                "not one of the item's claims."
+            )
+    for extra in sorted(set(entry) - allowed):
+        problems.append(f"{name}.{extra} is not a part of this field.")
+    return problems
+
+
+def open_question_problems(name: str, question: str) -> list[str]:
+    """Check a reflection question is open: no yes-or-no opener, ends in "?".
+
+    Args:
+        name: How to name the question in a problem.
+        question: The question.
+
+    Returns:
+        The broken rules; none for a blank question, reported elsewhere.
+    """
+    if not question:
+        return []
+    problems: list[str] = []
+    if not question.endswith("?"):
+        problems.append(f"{name} must end with a question mark.")
+    first_word = question.split()[0].lower().strip(",")
+    if first_word in CLOSED_QUESTION_STARTS:
+        problems.append(
+            f"{name} starts with '{first_word}', so it can be answered yes or "
+            "no; ask an open question (what, how, where, when, which)."
+        )
+    return problems
+
+
+def signs_its_working_problems(version: dict[str, Any], item_type: str) -> list[str]:
+    """Check a practice's signs it's working, and that no other type has any.
+
+    Args:
+        version: The version block.
+        item_type: The item's type.
+
+    Returns:
+        The broken rules.
+    """
+    name = "version.signs_its_working"
+    signs = version.get("signs_its_working")
+    if item_type not in SIGNS_ITS_WORKING_TYPES:
+        return (
+            [f"{name} is not allowed for a {item_type}."] if signs is not None else []
+        )
+    if (
+        not isinstance(signs, list)
+        or not is_text_list(signs)
+        or len(signs) < MIN_SIGNS_ITS_WORKING
+    ):
+        return [
+            f"{name} is required for a {item_type}: at least "
+            f"{MIN_SIGNS_ITS_WORKING} sentences."
+        ]
+    return [
+        f"{name}[{index}] needs at least {MIN_DESCRIBED_WORDS} words."
+        for index, sign in enumerate(signs)
+        if len(sign.split()) < MIN_DESCRIBED_WORDS
+    ]
+
+
+def link_problems(item: dict[str, Any], item_types: Mapping[str, str]) -> list[str]:
+    """Check the `links` block: right kind for the type, to items that exist.
+
+    A concept may list `pairs_with` and a practice `targets`; each slug
+    must be a construct or mechanism that exists.
+
+    Args:
+        item: The parsed `item.json`.
+        item_types: The type of every item that exists (in `items/` or the
+            database), by slug.
+
+    Returns:
+        The broken rules.
+    """
+    links = item.get("links", {})
+    if not isinstance(links, dict):
+        return ["links must be an object with 'pairs_with' and 'targets'."]
+    knowledge_item = item.get("item", {})
+    item_type, own_slug = knowledge_item.get("type", ""), knowledge_item.get("slug")
+    problems: list[str] = []
+    for kind in sorted(set(links) - set(LINK_KINDS)):
+        problems.append(f"links.{kind} is not a kind of link.")
+    for kind, linking_type in LINK_KINDS.items():
+        slugs = links.get(kind, [])
+        if not is_text_list(slugs):
+            problems.append(f"links.{kind} must be a list of slugs.")
+            continue
+        if slugs and item_type != linking_type:
+            problems.append(
+                f"links.{kind} is not allowed for a {item_type}; only a "
+                f"{linking_type} has it."
+            )
+            continue
+        for slug in slugs:
+            if slug == own_slug:
+                problems.append(f"links.{kind} links the item to itself.")
+            elif slug not in item_types:
+                problems.append(
+                    f"links.{kind} names '{slug}', which is not in items/ or "
+                    "the database."
+                )
+            elif item_types[slug] not in LINKED_TO_TYPES:
+                problems.append(
+                    f"links.{kind} names '{slug}', a {item_types[slug]}; a link "
+                    "must point to a construct or mechanism."
+                )
     return problems
 
 

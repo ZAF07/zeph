@@ -19,9 +19,11 @@ from companion.adapters.postgres.tables import (
     frameworks,
     knowledge_claims,
     knowledge_items,
+    knowledge_links,
     knowledge_versions,
     sources,
 )
+from companion.core.models import KnowledgeLinkKind, KnowledgeType
 from companion.core.ports import Embedder
 
 FILE_HASH_KEY = "pipeline_file_hash"
@@ -30,6 +32,26 @@ FRAMEWORKS_FILE_NAME = "frameworks.json"
 ITEMS_DIR_NAME = "items"
 FRAMEWORK_TEXT_FIELDS = ("description", "purpose", "limitations")
 LOCK_STATEMENT = text("SELECT pg_advisory_xact_lock(hashtext('approved_knowledge'))")
+LINKS_KEY = "links"
+TYPED_FIELDS = (
+    "origins",
+    "reflection_questions",
+    "misreadings",
+    "steps",
+    "dose",
+    "signs_its_working",
+    "obstacles",
+    "not_when",
+)
+LINKING_TYPE = {
+    KnowledgeLinkKind.PAIRS_WITH: KnowledgeType.CONCEPT,
+    KnowledgeLinkKind.TARGETS: KnowledgeType.PRACTICE,
+}
+LINKED_TO_TYPES = (KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM)
+
+
+class KnowledgeLinkError(ValueError):
+    """Raised when an item's link can't be written: unknown slug or wrong type."""
 
 
 @dataclass(frozen=True)
@@ -104,7 +126,10 @@ def load_approved_knowledge(
     Run on every start, in every environment. Frameworks are synced from
     `frameworks.json`. Each item in `items/` that isn't loaded yet goes in
     as the next published version, retiring the old one, in its own
-    transaction. Safe to run again and from several backends at once.
+    transaction. Then each item's links are written, so two new items can
+    link whatever their file order. A link to a slug that is neither in the
+    folder nor in the database is refused before anything is written. Safe
+    to run again and from several backends at once.
 
     Args:
         engine: The database.
@@ -114,14 +139,123 @@ def load_approved_knowledge(
 
     Returns:
         What happened to each item, in file name order.
+
+    Raises:
+        KnowledgeLinkError: If an item links a slug that doesn't exist, or
+            an item of a type the link can't join.
     """
     framework_blocks = json.loads((folder / FRAMEWORKS_FILE_NAME).read_text("utf-8"))
     sync_frameworks(engine, framework_blocks)
     item_files = sorted((folder / ITEMS_DIR_NAME).glob("*.json"))
-    return [
-        load_approved_item(engine, json.loads(path.read_text("utf-8")), embedder)
-        for path in item_files
+    items = [json.loads(path.read_text("utf-8")) for path in item_files]
+    refuse_unknown_link_slugs(engine, items)
+    outcomes = [load_approved_item(engine, item, embedder) for item in items]
+    for item in items:
+        with engine.begin() as connection:
+            connection.execute(LOCK_STATEMENT)
+            write_links(connection, item)
+    return outcomes
+
+
+def linked_slugs(item: dict[str, Any]) -> list[tuple[KnowledgeLinkKind, str]]:
+    """List the links an item JSON asks for.
+
+    Args:
+        item: The parsed item JSON; its `links` block holds `pairs_with`
+            and `targets`, each a list of slugs.
+
+    Returns:
+        Each link's kind and the slug it points to.
+    """
+    links = item.get(LINKS_KEY) or {}
+    return [(kind, slug) for kind in KnowledgeLinkKind for slug in links.get(kind, [])]
+
+
+def refuse_unknown_link_slugs(engine: Engine, items: list[dict[str, Any]]) -> None:
+    """Refuse the whole load if any item links a slug that doesn't exist.
+
+    Args:
+        engine: The database.
+        items: Every approved item JSON about to be loaded.
+
+    Raises:
+        KnowledgeLinkError: Naming each item and the unknown slug it links.
+    """
+    with engine.connect() as connection:
+        known = set(connection.execute(select(knowledge_items.c.slug)).scalars())
+    known |= {item["item"]["slug"] for item in items}
+    unknown = [
+        f"'{item['item']['slug']}' links '{slug}' ({kind.value})"
+        for item in items
+        for kind, slug in linked_slugs(item)
+        if slug not in known
     ]
+    if unknown:
+        raise KnowledgeLinkError(
+            "Approved knowledge links items that don't exist; nothing was "
+            "loaded: " + "; ".join(unknown)
+        )
+
+
+def write_links(connection: Connection, item: dict[str, Any]) -> None:
+    """Make an item's links in the database the ones its JSON asks for.
+
+    Nothing is written when they are the same already. A concept may pair
+    with, and a practice may target, a construct or mechanism; nothing else.
+
+    Args:
+        connection: The open transaction.
+        item: The parsed item JSON, whose item is in the database.
+
+    Raises:
+        KnowledgeLinkError: If a linked slug isn't in the database, or the
+            link joins types it can't.
+    """
+    slug = item["item"]["slug"]
+    wanted_slugs = linked_slugs(item)
+    types_by_slug = {
+        row.slug: (row.id, row.type)
+        for row in connection.execute(
+            select(knowledge_items.c.id, knowledge_items.c.slug, knowledge_items.c.type)
+        )
+    }
+    item_id, item_type = types_by_slug[slug]
+    wanted: set[tuple[UUID, str]] = set()
+    for kind, linked_slug in wanted_slugs:
+        if linked_slug not in types_by_slug:
+            raise KnowledgeLinkError(
+                f"'{slug}' links '{linked_slug}' ({kind.value}), which doesn't exist."
+            )
+        linked_id, linked_type = types_by_slug[linked_slug]
+        if item_type != LINKING_TYPE[kind] or linked_type not in LINKED_TO_TYPES:
+            raise KnowledgeLinkError(
+                f"'{slug}' ({item_type}) can't link '{linked_slug}' "
+                f"({linked_type}) with {kind.value}: only a "
+                f"{LINKING_TYPE[kind].value} may, and only to a construct or "
+                "mechanism."
+            )
+        wanted.add((linked_id, kind.value))
+    stored = {
+        (row.to_item_id, row.kind)
+        for row in connection.execute(
+            select(knowledge_links.c.to_item_id, knowledge_links.c.kind).where(
+                knowledge_links.c.from_item_id == item_id
+            )
+        )
+    }
+    if stored == wanted:
+        return
+    connection.execute(
+        delete(knowledge_links).where(knowledge_links.c.from_item_id == item_id)
+    )
+    if wanted:
+        connection.execute(
+            insert(knowledge_links),
+            [
+                {"from_item_id": item_id, "to_item_id": linked_id, "kind": kind}
+                for linked_id, kind in sorted(wanted, key=str)
+            ],
+        )
 
 
 def load_approved_item(
@@ -342,7 +476,7 @@ def add_version(
     reviewer: str | None,
     reviewed_at: datetime | None,
 ) -> UUID:
-    """Insert one version of an item.
+    """Insert one version of an item, with the per-type fields it carries.
 
     Args:
         connection: The open transaction.
@@ -373,6 +507,7 @@ def add_version(
             limitations=version["limitations"],
             aliases=version.get("aliases", []),
             content={**version.get("content", {}), FILE_HASH_KEY: file_hash(item)},
+            **{field: version.get(field) for field in TYPED_FIELDS},
             search_text=search,
             embedding=embedding,
             embedding_model=DEFAULT_MODEL,

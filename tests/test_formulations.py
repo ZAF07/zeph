@@ -283,8 +283,8 @@ def test_the_formulation_call_is_shown_the_pattern_its_evidence_and_knowledge(
     assert 'Their words: "I stayed late and said nothing"' in shown
     assert 'Their words: "I said yes like always"' in shown
     assert "This Pattern has no Formulation yet." in shown
-    assert "[1] People-pleasing (knowledge version" in shown
-    assert "Experiential avoidance (knowledge version" in shown
+    assert "[1] People-pleasing (mechanism, knowledge version" in shown
+    assert "Experiential avoidance (mechanism, knowledge version" in shown
     assert "Draft idea" not in shown
     assert "Talked about their day." in shown
     assert stored_formulations(engine) == []
@@ -726,7 +726,7 @@ def test_a_rejected_formulation_is_never_updated_or_reopened(
     assert "This Pattern has no Formulation yet." in shown
     assert "(set aside; they said it isn't them)" in shown
     assert "[1] Experiential avoidance" in shown
-    assert "People-pleasing (knowledge version" not in shown
+    assert "People-pleasing (mechanism, knowledge version" not in shown
     assert {
         (item["hypothesis"], item["knowledge_version_id"], item["status"])
         for item in stored_formulations(engine)

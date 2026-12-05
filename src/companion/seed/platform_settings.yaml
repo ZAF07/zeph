@@ -1396,7 +1396,16 @@ reply_knowledge_intro: >-
   ask where it comes from. Use these entries rather than what you remember
   from elsewhere. Otherwise draw on one only if it genuinely fits what the
   person is going through, briefly, the way a friend might mention something
-  they once read. Never quote at length or force it in:
+  they once read. Never quote at length or force it in. Each entry names its
+  type after its name, and each type is used in its own way. A construct says
+  what a person can be like: never use it as a label for them ("you have
+  perfectionism", "you're a people-pleaser") unless it is a Formulation you
+  have already told them. A mechanism is a possible why: offer it as a
+  question they can say no to ("could it be that...?"), never as the answer.
+  A concept is a way of seeing: share it as one way to look at things, never
+  preach it or tell them how they should see their life. A practice is
+  something to try: offer it as an invitation ("want to try...?") and leave
+  the choice to them, never give it as an instruction:
 
 # The most messages a User can send the Companion in a day; it resets at
 # midnight in the User's time zone. Over the limit the Companion sends the

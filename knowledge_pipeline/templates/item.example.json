@@ -50,8 +50,21 @@
       "catastrophic thinking",
       "worst-case thinking"
     ],
+    "origins": [
+      {
+        "route": "Growing up around a lot of worry",
+        "looked_like": "A parent or carer often expected the worst out loud, so bracing for disaster came to feel like the normal way to face anything uncertain.",
+        "fact_check_id": "FC-004"
+      },
+      {
+        "route": "A bad outcome that came without warning",
+        "looked_like": "Something went badly wrong when they did not see it coming, and since then expecting the worst has felt like the way to never be caught out again.",
+        "fact_check_id": "FC-004"
+      }
+    ],
     "content": {}
   },
+  "links": {},
   "sources": [
     {
       "key": "gellatly-beck-2016",
@@ -131,6 +144,25 @@
           "stance": "supports",
           "source_locator": "Future directions",
           "evidence_summary": "Calls for experimental and longitudinal work beyond cross-sectional studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "Catastrophic thinking is thought to grow out of earlier experiences that taught a person to expect danger, such as worry modelled at home or a bad outcome that came without warning.",
+      "scope": "Adults looking back; mostly clinical samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on people's own memories of their past, so it shows a possible route, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "gellatly-beck-2016",
+          "stance": "supports",
+          "source_locator": "Development of catastrophic thinking",
+          "evidence_summary": "Describes earlier learning experiences as one route into catastrophic thinking.",
           "source_excerpt": null
         }
       ]

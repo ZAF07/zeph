@@ -23,9 +23,11 @@ def knowledge_version(
     explanation: str = "It is a simple practice.",
     mechanism: str = "",
     indicators: tuple[str, ...] = (),
+    type: str = "mechanism",
 ) -> dict[str, Any]:
     """Write a knowledge version the way the knowledge pipeline would."""
     return {
+        "type": type,
         "name": name,
         "definition": definition,
         "explanation": explanation,

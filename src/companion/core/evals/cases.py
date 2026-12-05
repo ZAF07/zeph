@@ -10,6 +10,7 @@ from companion.core.models import (
     EvidenceStance,
     GuessKind,
     HowSure,
+    KnowledgeType,
     LearningAimSource,
     MoveResult,
     MoveRole,
@@ -135,6 +136,9 @@ class EvalKnowledgeEntry:
         explanation: More about it.
         mechanism: How it works; "" for none.
         indicators: Everyday signs of it in what a person says or does.
+        type: What Zeph uses it for: construct, mechanism, concept or
+            practice. Only constructs and mechanisms are offered to the
+            Formulation step.
     """
 
     name: str
@@ -142,6 +146,7 @@ class EvalKnowledgeEntry:
     explanation: str
     mechanism: str = ""
     indicators: tuple[str, ...] = ()
+    type: KnowledgeType = KnowledgeType.MECHANISM
 
     def describe(self) -> str:
         """Write the entry as one block for the Judge.
@@ -657,7 +662,7 @@ def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEn
 
     Args:
         entry: A mapping with `definition`, `explanation` and optionally
-            `mechanism`, `indicators` and `name`.
+            `mechanism`, `indicators`, `name` and `type`.
         name: The name to use when the entry gives none.
 
     Returns:
@@ -669,6 +674,7 @@ def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEn
         explanation=entry["explanation"],
         mechanism=entry.get("mechanism") or "",
         indicators=tuple(entry.get("indicators") or ()),
+        type=KnowledgeType(entry.get("type") or KnowledgeType.MECHANISM),
     )
 
 

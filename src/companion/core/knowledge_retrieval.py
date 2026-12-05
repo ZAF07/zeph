@@ -61,12 +61,12 @@ def format_knowledge_entry(entry: KnowledgeEntry) -> str:
         entry: The published knowledge version.
 
     Returns:
-        Its name, version, definition, explanation, mechanism, limitations,
-        claims and sources, one per line.
+        Its name, type, version, definition, explanation, mechanism,
+        limitations, claims and sources, one per line.
     """
     framework = f", {entry.framework}" if entry.framework else ""
     lines = [
-        f"{entry.name} (knowledge version {entry.version_id}, "
+        f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
         f"v{entry.version}{framework})",
         f"What it is: {entry.definition}",
         f"More about it: {entry.explanation}",

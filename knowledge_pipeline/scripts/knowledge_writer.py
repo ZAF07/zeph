@@ -12,6 +12,7 @@ from companion.adapters.postgres.approved_knowledge import (
     known_versions,
     remove_version,
     version_search_text,
+    write_links,
 )
 from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
@@ -73,6 +74,25 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
     return LoadOutcome(slug, action, number)
 
 
+def load_links(engine: Engine, items: list[dict[str, Any]]) -> None:
+    """Write the links of items already loaded, so they can link each other.
+
+    Links are between items, not versions, so a draft's links replace its
+    item's links at once (local database only).
+
+    Args:
+        engine: The local database.
+        items: The parsed item JSONs, each loaded with `load_item`.
+
+    Raises:
+        KnowledgeLinkError: If a link names an item that isn't in the
+            database, or joins types it can't. No link is written then.
+    """
+    with engine.begin() as connection:
+        for item in items:
+            write_links(connection, item)
+
+
 FINAL_CHECKS = {
     "published versions breaking a rule (384-wide embedding, 3+ indicators, "
     "1+ limitation, reviewed_at set)": """
@@ -104,6 +124,7 @@ COUNTED_TABLES = (
     "frameworks",
     "knowledge_items",
     "knowledge_versions",
+    "knowledge_links",
     "knowledge_claims",
     "claim_evidence",
     "sources",
