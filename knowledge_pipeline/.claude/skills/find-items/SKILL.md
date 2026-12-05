@@ -9,7 +9,7 @@ Propose ideas worth adding. **The owner picks; you never start building.**
 
 ## What makes a good item
 
-Zeph uses an item to explain *why* a person might think, feel or act a certain way, from what they say in chat. A good item:
+Zeph uses an item by its type (see item-craft): `construct` and `mechanism` to understand *what* a person is like and *why* (Formulations), `concept` to help them reflect on what it means to them, and `practice` to help them act. A good item:
 
 - shows up in **ordinary lives** (work, friends, family, partners, health, money), not only in therapy
 - can be spotted from **what people say or do**, so it can carry 3+ everyday indicators
@@ -17,7 +17,7 @@ Zeph uses an item to explain *why* a person might think, feel or act a certain w
 - is **not a diagnosis** (no disorders, no syndromes)
 - is **distinct** from items already there; or, for a seeded item, the improvement is worth a new version
 
-Aim for a mix of types: patterns people fall into (`construct`, `mechanism`), things they can try (`practice`), and ideas that reframe (`concept`).
+Aim for a mix of types: what people are like (`construct`), why (`mechanism`), lenses to reflect with (`concept`), and things they can try (`practice`). A philosophical idea that holds both a "why" and a lens is proposed as two rows: a `mechanism` and a `concept` (see item-craft).
 
 ## Method
 

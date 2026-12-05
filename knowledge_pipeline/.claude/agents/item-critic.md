@@ -31,7 +31,8 @@ First run `./kp lint <slug>`. A lint FAIL is an automatic REVISE; list it.
 6. **Limitations.** At least one. Look-alikes named. Myths corrected.
 7. **Kindness.** Nothing judging or blaming in the explanation.
 8. **Operational.** Do `applicability`, `explanation` and `limitations` tell Zeph when to use the item, what to explore with the person, and what not to assume? Is the item more specific than its framework, not a repeat of it?
-9. **Fit for Zeph.** Could Zeph use this to offer one gentle "maybe this is why" in a chat? If not, say what's missing.
+9. **Fit for Zeph, by type.** `construct`/`mechanism`: could Zeph use it to offer one gentle "maybe this is why" in a chat? `concept`: could Zeph use it to help someone reflect on what a pattern means to them, without lecturing? `practice`: could Zeph suggest it as something to try, with clear steps? If not, say what's missing.
+10. **Right type.** Does the type match what Zeph would use it for (item-craft)? A `concept` that mostly makes a causal claim should be a `mechanism`, or split into both.
 
 ## Verdict
 

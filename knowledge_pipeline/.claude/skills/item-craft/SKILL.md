@@ -8,7 +8,15 @@ user-invocable: false
 
 ## Who reads this
 
-Zeph, an AI companion, reads it in the middle of a chat with an ordinary person, then explains in its own words *why* they might think, feel or act a certain way (a "Formulation"). So:
+Zeph, an AI companion, reads it in the middle of a chat with an ordinary person. What Zeph does with it depends on the item's `type`, one per stage of Zeph's help:
+
+| Stage | Types | What Zeph does with it |
+|---|---|---|
+| **Understand** | `construct`, `mechanism` | Offers a possible *why* a person thinks, feels or acts a certain way (a "Formulation"), to explore with them. Only these two types are ever linked to a Formulation. |
+| **Reflect** (planned) | `concept` | Once the person recognises a Formulation, helps them reflect on what it means to them. |
+| **Act** (planned) | `practice` | Suggests something they can try to make the change they want. |
+
+So:
 
 - **Zeph never diagnoses.** Items are constructs, mechanisms, practices and concepts, never conditions ("anxious attachment", not "anxiety disorder").
 - **Zeph matches a person's own words against `indicators`.** This field matters most.
@@ -44,7 +52,7 @@ The same three questions run through every level: **when to use it**, **what to 
 | Field | What it should communicate |
 |---|---|
 | `name` | The idea, in the words most people would recognise. |
-| `type` | What kind of help it gives Zeph: a pattern to recognise (`construct`), a loop that keeps something going (`mechanism`), something a person can try (`practice`), or an idea that reframes (`concept`). |
+| `type` | What Zeph uses it for: what a person is like (`construct`), why they are like that (`mechanism`), a lens to reflect with (`concept`), or something to try (`practice`). |
 
 **`knowledge_versions`**
 
@@ -79,10 +87,21 @@ The same three questions run through every level: **when to use it**, **what to 
 
 **`item.slug`**: lowercase kebab-case, the same as the folder name, never changed. **`item.type`**:
 
-- `construct`: a pattern in how a person is (`perfectionism`, `anxious-attachment`)
-- `mechanism`: how something keeps itself going (`rumination`, `mind-reading`)
+The type follows **what Zeph uses the item for**, not which school it comes from.
+
+- `construct`: a lasting pattern in how a person is: *what they are like* (`perfectionism`, `anxious-attachment`)
+- `mechanism`: a causal claim about *why* someone thinks, feels or acts a certain way, that what they say could support or contradict. From any school, philosophy and contemplative traditions included (`rumination`, `mind-reading`)
+- `concept`: a lens or value to reflect with: *what it could mean to them* (`amor-fati`, `impermanence`)
 - `practice`: something a person can do (`urge-surfing`, `body-scan`)
-- `concept`: an idea from philosophy or contemplative traditions (`amor-fati`, `bad-faith`)
+
+**An idea with both a "why" and a lens becomes two items.** Many philosophical ideas hold a causal claim and advice at once. Split them, each with the same framework:
+
+| Idea | `mechanism` item (the why) | `concept` item (the lens) |
+|---|---|---|
+| Dichotomy of control | "Trying to control the uncontrollable": distress comes from trying to control what isn't ours | "Dichotomy of control": judge yourself only on what is yours to control |
+| The second arrow | Suffering is added by how we react to pain, not only by the pain | Notice the second arrow and let it pass |
+
+When the idea is only a "why" (e.g. bad faith: lying to yourself to escape a choice), it is just a `mechanism`.
 
 **`framework`**: copy the block for your framework from `../src/companion/seed/approved_knowledge/frameworks.json` **exactly**. Lint fails on any difference.
 
