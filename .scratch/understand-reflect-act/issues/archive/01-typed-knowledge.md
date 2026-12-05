@@ -196,3 +196,8 @@ Why:
 - **Test and Eval knowledge is a mechanism unless it says otherwise** (`add_knowledge_version`, Eval cases may set `type`). It was a practice, which the Formulation step no longer sees. The Understanding Eval's check for knowledge names reads the new "Name (type, knowledge version …)" header.
 - **Not done here, by the issue's scope:** the reply gets base fields only (issue 05 gates the new ones by Tier); the 40 existing items in `items/` now fail `./kp lint` until issue 02 re-runs them (the published ones keep loading: the loader does not lint); the PRD's Formulation Eval case for "a concept or practice is never linked" is not written (not in this issue's criteria, and Evals cost money to run).
 - **For the owner to confirm:** the type check is two triggers, not a plain CHECK constraint (a CHECK can't read `knowledge_items.type`); and a Formulation that already links a practice or concept is still shown that one entry when it updates (D21).
+
+## Completion
+
+- Completed: 2026-12-06
+- Commit: d100893f (branch `ura-01-typed-knowledge`, merged to main; work commits 93eb14e5..d100893f)
