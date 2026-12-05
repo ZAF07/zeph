@@ -37,6 +37,9 @@ from companion.core.models import (
     KnowledgeLinkKind,
     KnowledgeType,
     LibrarySticker,
+    LifeArea,
+    LifeAreaDetails,
+    LifeMapArea,
     LifeThread,
     LifeThreadToSave,
     MemoryCategory,
@@ -1269,6 +1272,65 @@ class LifeThreadRepository(Protocol):
 
         Returns:
             The closest Threads, closest first.
+        """
+        ...
+
+
+class LifeMapRepository(Protocol):
+    """Stores each User's Life Map and the life areas' Admin-edited wording."""
+
+    def list_edited_areas(self) -> list[LifeAreaDetails]:
+        """List the life areas whose wording an Admin saved.
+
+        Returns:
+            Their wording; areas never edited are left out.
+        """
+        ...
+
+    def save_area_details(self, details: LifeAreaDetails) -> None:
+        """Save an Admin's name and description for a life area.
+
+        Args:
+            details: The area and its new wording.
+        """
+        ...
+
+    def list_for_user(self, user_id: UUID) -> list[LifeMapArea]:
+        """List a User's Life Map entries.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per life area written so far.
+        """
+        ...
+
+    def save_many(self, entries: Sequence[LifeMapArea]) -> None:
+        """Save Life Map entries, each replacing the one its User has for the area.
+
+        Args:
+            entries: The entries.
+        """
+        ...
+
+    def delete_areas(self, user_id: UUID, areas: Sequence[LifeArea]) -> bool:
+        """Delete a User's Life Map entries for some life areas.
+
+        Args:
+            user_id: The User's ID.
+            areas: The life areas.
+
+        Returns:
+            True if any entry was deleted.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete a User's whole Life Map.
+
+        Args:
+            user_id: The User's ID.
         """
         ...
 
@@ -3022,6 +3084,7 @@ class Repositories:
     reply_plans: ReplyPlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
+    life_map: LifeMapRepository
     observations: ObservationRepository
     patterns: PatternRepository
     formulations: FormulationRepository

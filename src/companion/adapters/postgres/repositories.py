@@ -47,6 +47,8 @@ from companion.adapters.postgres.tables import (
     formulation_evidence,
     formulations,
     helplines,
+    life_areas,
+    life_map_areas,
     life_threads,
     life_threads_in_mind,
     memory_categories,
@@ -129,6 +131,9 @@ from companion.core.models import (
     LearningAimSource,
     LearningAimStatus,
     LibrarySticker,
+    LifeArea,
+    LifeAreaDetails,
+    LifeMapArea,
     LifeThread,
     LifeThreadToSave,
     MemoryCategory,
@@ -629,6 +634,30 @@ def _to_personal_sticker(row: Row[Any]) -> PersonalSticker:
     )
 
 
+def _to_life_areas(keys: Sequence[str]) -> tuple[LifeArea, ...]:
+    """Turn stored life area keys into life areas.
+
+    Args:
+        keys: The stored keys.
+
+    Returns:
+        The life areas.
+    """
+    return tuple(LifeArea(key) for key in keys)
+
+
+def _life_area_keys(areas: Sequence[LifeArea]) -> list[str]:
+    """Turn life areas into the keys stored for them.
+
+    Args:
+        areas: The life areas.
+
+    Returns:
+        Their keys.
+    """
+    return [area.value for area in areas]
+
+
 def _to_memory_item(row: Row[Any]) -> MemoryItem:
     """Turn a `memory_items` row into a MemoryItem.
 
@@ -647,6 +676,7 @@ def _to_memory_item(row: Row[Any]) -> MemoryItem:
         source_conversation_id=row.source_conversation_id,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        life_areas=_to_life_areas(row.life_areas),
     )
 
 
@@ -668,6 +698,7 @@ def _memory_item_values(item: MemoryItem) -> dict[str, Any]:
         "source_conversation_id": item.source_conversation_id,
         "created_at": item.created_at,
         "updated_at": item.updated_at,
+        "life_areas": _life_area_keys(item.life_areas),
     }
 
 
@@ -2888,6 +2919,7 @@ def _to_life_thread(row: Row[Any]) -> LifeThread:
         last_reaction=(
             ThreadReaction(row.last_reaction) if row.last_reaction else None
         ),
+        life_areas=_to_life_areas(row.life_areas),
     )
 
 
@@ -3048,6 +3080,9 @@ class PostgresLifeThreadRepository:
                                 "last_reaction": to_save.thread.last_reaction,
                                 "name_keys": list(to_save.name_keys),
                                 "embedding": to_save.embedding,
+                                "life_areas": _life_area_keys(
+                                    to_save.thread.life_areas
+                                ),
                             }
                             for to_save in added
                         ]
@@ -3065,6 +3100,7 @@ class PostgresLifeThreadRepository:
                         is_open=bindparam("new_is_open"),
                         updated_at=bindparam("new_updated_at"),
                         last_reaction=bindparam("new_last_reaction"),
+                        life_areas=bindparam("new_life_areas"),
                         embedding=func.coalesce(
                             bindparam(
                                 "new_embedding", type_=life_threads.c.embedding.type
@@ -3082,6 +3118,9 @@ class PostgresLifeThreadRepository:
                             "new_is_open": to_save.thread.is_open,
                             "new_updated_at": to_save.thread.updated_at,
                             "new_last_reaction": to_save.thread.last_reaction,
+                            "new_life_areas": _life_area_keys(
+                                to_save.thread.life_areas
+                            ),
                             "new_embedding": to_save.embedding,
                         }
                         for to_save in changed
@@ -3199,6 +3238,143 @@ class PostgresLifeThreadRepository:
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
         return [_to_life_thread(row) for row in rows]
+
+
+class PostgresLifeMapRepository:
+    """Stores each User's Life Map and the life areas' edited wording in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def list_edited_areas(self) -> list[LifeAreaDetails]:
+        """List the life areas whose wording an Admin saved.
+
+        Returns:
+            Their wording; areas never edited are left out.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(select(life_areas)).all()
+        return [
+            LifeAreaDetails(
+                area=LifeArea(row.area), name=row.name, description=row.description
+            )
+            for row in rows
+        ]
+
+    def save_area_details(self, details: LifeAreaDetails) -> None:
+        """Save an Admin's name and description for a life area.
+
+        Args:
+            details: The area and its new wording.
+        """
+        statement = insert(life_areas).values(
+            area=details.area.value,
+            name=details.name,
+            description=details.description,
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    index_elements=[life_areas.c.area],
+                    set_={
+                        "name": statement.excluded.name,
+                        "description": statement.excluded.description,
+                    },
+                )
+            )
+
+    def list_for_user(self, user_id: UUID) -> list[LifeMapArea]:
+        """List a User's Life Map entries.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per life area written so far.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(life_map_areas).where(life_map_areas.c.user_id == user_id)
+            ).all()
+        return [
+            LifeMapArea(
+                user_id=row.user_id,
+                area=LifeArea(row.area),
+                known=row.known,
+                missing=tuple(row.missing),
+                updated_at=row.updated_at,
+            )
+            for row in rows
+        ]
+
+    def save_many(self, entries: Sequence[LifeMapArea]) -> None:
+        """Save Life Map entries, each replacing the one its User has for the area.
+
+        Args:
+            entries: The entries.
+        """
+        if not entries:
+            return
+        statement = insert(life_map_areas).values(
+            [
+                {
+                    "user_id": entry.user_id,
+                    "area": entry.area.value,
+                    "known": entry.known,
+                    "missing": list(entry.missing),
+                    "updated_at": entry.updated_at,
+                }
+                for entry in entries
+            ]
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    index_elements=[life_map_areas.c.user_id, life_map_areas.c.area],
+                    set_={
+                        "known": statement.excluded.known,
+                        "missing": statement.excluded.missing,
+                        "updated_at": statement.excluded.updated_at,
+                    },
+                )
+            )
+
+    def delete_areas(self, user_id: UUID, areas: Sequence[LifeArea]) -> bool:
+        """Delete a User's Life Map entries for some life areas.
+
+        Args:
+            user_id: The User's ID.
+            areas: The life areas.
+
+        Returns:
+            True if any entry was deleted.
+        """
+        if not areas:
+            return False
+        with self._database.begin() as connection:
+            result = connection.execute(
+                delete(life_map_areas).where(
+                    life_map_areas.c.user_id == user_id,
+                    life_map_areas.c.area.in_(_life_area_keys(areas)),
+                )
+            )
+        return result.rowcount > 0
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete a User's whole Life Map.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(life_map_areas).where(life_map_areas.c.user_id == user_id)
+            )
 
 
 class PostgresUserPortraitRepository:
@@ -3378,6 +3554,7 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         times_raised=row.times_raised,
         formulation_id=row.formulation_id,
         knowledge_version_id=row.knowledge_version_id,
+        life_area=LifeArea(row.life_area) if row.life_area else None,
     )
 
 
@@ -3975,6 +4152,7 @@ class PostgresUserMemoryRepository:
                         source=item.source.value,
                         source_conversation_id=item.source_conversation_id,
                         updated_at=item.updated_at,
+                        life_areas=_life_area_keys(item.life_areas),
                     )
                 )
             if changes.removed_ids:
@@ -6991,6 +7169,7 @@ def _build_repositories(
         reply_plans=PostgresReplyPlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
+        life_map=PostgresLifeMapRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
         formulations=PostgresFormulationRepository(database),

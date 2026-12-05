@@ -519,6 +519,10 @@ memory_processing_prompt: |-
   - When an item is no longer true, or they asked Zeph to forget it, remove it.
   - Don't add a fact Zeph already remembers.
   Most Conversations change nothing or only one or two items.
+  Tag each item you add or update with the life areas it is about, from the
+  list of life areas you are given: one or more keys, e.g. "My boss Priya
+  moved the launch" is ["work"]; "My sister Mei works with me" is
+  ["family", "work"].
 
   Then pick the photos that matter to the person, the kind a friend would
   remember: their pet, their home, a place they went, something they made, a
@@ -536,8 +540,10 @@ memory_processing_prompt: |-
     "mood": "...",
     "offered": "...",
     "memory_operations": [
-      {"action": "add", "category": "<category name>", "content": "..."},
-      {"action": "update", "item": <number>, "content": "...", "category": "<category name>"},
+      {"action": "add", "category": "<category name>", "content": "...",
+       "areas": ["<life area key>"]},
+      {"action": "update", "item": <number>, "content": "...",
+       "category": "<category name>", "areas": ["<life area key>"]},
       {"action": "remove", "item": <number>}
     ],
     "photos_to_keep": [
@@ -1063,7 +1069,7 @@ reply_plan_prompt: |-
   - **only if it fits the moment:** pick one only when it connects to what they're talking about, or the chat has reached an easy pause.
   - **never:** pick none.
 
-  A Curiosity that fills a gap is about a part of their life Zeph knows little about. Pick it only when their own latest message opens that topic, and ask it in your own words, building on what they just said. Never jump to it from something else.
+  A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know. Pick it only when their own latest message opens that topic, and ask it in your own words, building on what they just said. Never jump to it from something else.
 
   ### no_curiosity_why
 
@@ -1623,6 +1629,11 @@ life_thread_keeping_prompt: |-
   for Patterns, kept elsewhere too. Don't start a Thread for a single fact
   or for something that keeps showing up across their stories.
 
+  Tag each Thread you start or update with the life areas it is about, from
+  the list of life areas you are given: one or more keys, e.g. a falling-out
+  with their sister is ["family"]; a job hunt to pay off a loan is
+  ["work", "money"].
+
   For each Thread marked "brought up in this Conversation", say how they
   took it: "engaged" if they talked about it, "brushed_off" if they changed
   the subject or gave a short answer, "asked_to_drop" if they asked Zeph not
@@ -1634,8 +1645,43 @@ life_thread_keeping_prompt: |-
     "threads": [
       {"thread": <number>, "title": "...", "story": "...",
        "people": ["..."], "open": true | false,
+       "areas": ["<life area key>"],
        "reaction": "engaged" | "brushed_off" | "asked_to_drop"},
-      {"title": "...", "story": "...", "people": ["..."], "open": true}
+      {"title": "...", "story": "...", "people": ["..."], "open": true,
+       "areas": ["<life area key>"]}
+    ]
+  }
+
+# When a Conversation ends, after Memory Items and Life Threads, this call
+# writes the Life Map: for each life area the Conversation touched, what Zeph
+# knows and which checklist points are still missing.
+life_map_model: deepseek/deepseek-v4.1-flash-1017
+life_map_thinking: true
+
+life_map_prompt: |-
+  You keep the Life Map of a person who talks with Zeph, an AI companion.
+  The Life Map says, for each part of their life, what Zeph knows and what
+  a close friend would know that Zeph doesn't yet.
+
+  You are given the life areas the Conversation that just ended touched.
+  Each has a key in square brackets, a numbered checklist of what a close
+  friend would know, what was known so far, and the Memory Items and Life
+  Threads Zeph keeps in that area. Then comes the Conversation.
+
+  For each life area you are given, and no other:
+  - "known": a short summary, two to four plain sentences about "they", of
+    what Zeph now knows about this part of their life. Start from what was
+    known so far and add or correct with what is new. Only what they said
+    or what Zeph keeps; never a guess. Keep names and the facts that
+    matter; leave out passing moods.
+  - "missing": the numbers of the checklist points Zeph still doesn't
+    know. A point is known only when "known" really answers it; half an
+    answer is still missing. With nothing missing, give an empty list.
+
+  Answer with JSON only, in exactly this shape:
+  {
+    "areas": [
+      {"area": "<key>", "known": "...", "missing": [<number>, ...]}
     ]
   }
 

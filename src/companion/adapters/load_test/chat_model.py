@@ -12,6 +12,7 @@ from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     FORMULATION_PROMPT,
+    LIFE_MAP_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -52,6 +53,7 @@ class CallShape(StrEnum):
     CURIOSITY_ASKED_CHECK = "curiosity asked check"
     CONVERSATION_END = "conversation end"
     LIFE_THREADS = "life threads"
+    LIFE_MAP = "life_map"
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"
@@ -89,6 +91,7 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(UNDERSTANDING_PROMPT): CallShape.UNDERSTANDING,
         settings.get(MEMORY_PROCESSING_PROMPT): CallShape.CONVERSATION_END,
         settings.get(LIFE_THREAD_KEEPING_PROMPT): CallShape.LIFE_THREADS,
+        settings.get(LIFE_MAP_PROMPT): CallShape.LIFE_MAP,
         settings.get(OBSERVATION_PROMPT): CallShape.OBSERVATIONS,
         settings.get(PATTERN_PROMPT): CallShape.PATTERNS,
         settings.get(FORMULATION_PROMPT): CallShape.FORMULATIONS,
@@ -271,6 +274,8 @@ class LoadTestChatModel:
                 return conversation_end_answer()
             case CallShape.LIFE_THREADS:
                 return json.dumps({"threads": []})
+            case CallShape.LIFE_MAP:
+                return json.dumps({"areas": []})
             case CallShape.OBSERVATIONS:
                 return json.dumps({"observations": []})
             case CallShape.PATTERNS:

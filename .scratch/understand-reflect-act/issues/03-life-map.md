@@ -1,6 +1,6 @@
 # 03 — Life Map: what Zeph knows and what's missing, per life area
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: —
 

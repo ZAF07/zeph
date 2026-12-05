@@ -94,7 +94,7 @@ def test_due_curiosities_go_last_day_today_tomorrow_guesses_then_the_rest() -> N
     plain_new = waiting("Plain, new?", 1)
     last_day_in_a_week = waiting("Last day in a week?", 8, last_day_in=7)
     guess = waiting("A guess?", 2, CuriosityAim.GUESS, guess="they like it")
-    gap_new = waiting("Gap, new?", 1, CuriosityAim.FILL_A_GAP)
+    gap_new = waiting("Gap, new?", 1, CuriosityAim.LIFE_MAP)
     gap_old = waiting("Gap, old?", 5, CuriosityAim.FILL_A_GAP)
     last_day_tomorrow = waiting("Last day tomorrow?", 3, last_day_in=1)
     last_day_today = waiting("Last day today?", 1, last_day_in=0)
@@ -125,9 +125,9 @@ def test_due_curiosities_go_last_day_today_tomorrow_guesses_then_the_rest() -> N
     ]
 
 
-def test_a_fill_a_gap_curiosity_is_never_due_for_a_check_in() -> None:
+def test_a_life_map_curiosity_is_never_due_for_a_check_in() -> None:
     plain = waiting("Plain?", 2)
-    gap = waiting("Gap?", 3, CuriosityAim.FILL_A_GAP)
+    gap = waiting("Gap?", 3, CuriosityAim.LIFE_MAP)
     snapshot = snapshot_for(USER, *CURIOSITIES_ON)
 
     for_a_reply = due_curiosities([plain, gap], snapshot)

@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from companion.core.check_ins import CheckInService, CheckInsPage, RecentCheckIn
 from companion.core.home import Home, HomeService
+from companion.core.life_map import LifeMapService, ShownLifeMapArea
 from companion.core.me import Me, MeService
 from companion.core.models import (
     ChatSetting,
@@ -20,6 +21,7 @@ from companion.core.models import (
     ConnectionTokenStatus,
     DaySummary,
     Directness,
+    LifeArea,
     LifeThread,
     MemoryGroup,
     MemoryItem,
@@ -287,6 +289,41 @@ class PatternsResponse(BaseModel):
     """A User's Patterns: Established first, then Emerging, then Faded."""
 
     patterns: list[PatternResponse]
+
+
+class LifeMapAreaResponse(BaseModel):
+    """One life area on a User's Life Map: its wording and what Zeph knows."""
+
+    area: LifeArea
+    name: str
+    description: str
+    known: str | None
+    updated_at: datetime | None
+
+
+class LifeMapResponse(BaseModel):
+    """A User's Life Map: every life area, in the fixed order."""
+
+    areas: list[LifeMapAreaResponse]
+
+
+def to_life_map_area_response(shown: ShownLifeMapArea) -> LifeMapAreaResponse:
+    """Turn one life area of a User's Life Map into its API shape.
+
+    Args:
+        shown: The life area's wording and what Zeph knows about it.
+
+    Returns:
+        The response; `known` and `updated_at` are null when Zeph knows
+        nothing yet.
+    """
+    return LifeMapAreaResponse(
+        area=shown.details.area,
+        name=shown.details.name,
+        description=shown.details.description,
+        known=shown.entry.known if shown.entry else None,
+        updated_at=shown.entry.updated_at if shown.entry else None,
+    )
 
 
 class MoveOutcomeResponse(BaseModel):
@@ -584,6 +621,7 @@ def build_dashboard_api_router(
     current_user: Callable[..., User],
     user_service: UserService,
     user_memory_service: UserMemoryService,
+    life_map_service: LifeMapService,
     check_in_service: CheckInService,
     telegram_connection_service: TelegramConnectionService,
     user_data_service: UserDataService,
@@ -603,6 +641,7 @@ def build_dashboard_api_router(
         current_user: The dependency that finds the User making a request.
         user_service: Keeps the User's profile.
         user_memory_service: Shows and deletes the User's User Memory.
+        life_map_service: Shows and deletes the User's Life Map.
         check_in_service: Keeps the User's Check-in settings.
         telegram_connection_service: Issues tokens and reports connection status.
         user_data_service: Deletes the User's data or account.
@@ -1125,6 +1164,44 @@ def build_dashboard_api_router(
             CoreError: 404 if the User has no such Pattern.
         """
         user_memory_service.delete_pattern(user.id, pattern_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @router.get("/life-map")
+    def list_life_map(
+        user: Annotated[User, Depends(current_user)],
+    ) -> LifeMapResponse:
+        """Return the User's Life Map: what Zeph knows in each life area.
+
+        Args:
+            user: The signed-in User.
+
+        Returns:
+            Every life area, in the fixed order.
+        """
+        return LifeMapResponse(
+            areas=[
+                to_life_map_area_response(shown)
+                for shown in life_map_service.list_for_user(user.id)
+            ]
+        )
+
+    @router.delete("/life-map/{area}", status_code=status.HTTP_204_NO_CONTENT)
+    def delete_life_map_area(
+        user: Annotated[User, Depends(current_user)], area: LifeArea
+    ) -> Response:
+        """Delete what Zeph knows about one life area of the User.
+
+        Args:
+            user: The signed-in User.
+            area: The life area.
+
+        Returns:
+            An empty response.
+
+        Raises:
+            CoreError: 404 if their Life Map has nothing for that area.
+        """
+        life_map_service.delete_area(user.id, area)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     @router.get("/move-outcomes")

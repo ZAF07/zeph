@@ -88,11 +88,19 @@ def set_up_user_with_every_kind_of_data(
         json.dumps(
             {
                 "threads": [
-                    {"title": "New job", "story": "Started.", "people": ["design"]},
+                    {
+                        "title": "New job",
+                        "story": "Started.",
+                        "people": ["design"],
+                        "areas": ["work"],
+                    },
                     {"title": "New desk", "story": "Bought.", "people": ["desk"]},
                 ]
             }
         )
+    )
+    chat_model.script_life_map(
+        json.dumps({"areas": [{"area": "work", "known": "A new job.", "missing": [2]}]})
     )
     chat_model.script_portrait("A designer who just started a new job.")
     chat_model.script_move_outcome_keeping(

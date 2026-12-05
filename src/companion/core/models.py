@@ -1118,6 +1118,55 @@ class ThreadReaction(StrEnum):
     ASKED_TO_DROP = "asked_to_drop"
 
 
+class LifeArea(StrEnum):
+    """A part of a User's life the Life Map follows. Fixed in code."""
+
+    WORK = "work"
+    FAMILY = "family"
+    PARTNER = "partner"
+    FRIENDS = "friends"
+    HEALTH = "health"
+    MONEY = "money"
+    HOME = "home"
+    INTERESTS = "interests"
+    GOALS = "goals"
+    VALUES = "values"
+
+
+@dataclass(frozen=True)
+class LifeAreaDetails:
+    """A life area's wording, which Admins can edit.
+
+    Attributes:
+        area: The life area.
+        name: Its name, shown to Users, e.g. "Work and career".
+        description: What belongs in it, shown to the models that tag.
+    """
+
+    area: LifeArea
+    name: str
+    description: str
+
+
+@dataclass(frozen=True)
+class LifeMapArea:
+    """What Zeph knows and is missing about one life area of a User.
+
+    Attributes:
+        user_id: The User it is about.
+        area: The life area.
+        known: A short summary of what Zeph knows about it.
+        missing: The area's checklist points Zeph doesn't know yet.
+        updated_at: When it was last written.
+    """
+
+    user_id: UUID
+    area: LifeArea
+    known: str
+    missing: tuple[str, ...]
+    updated_at: datetime
+
+
 @dataclass(frozen=True)
 class LifeThread:
     """An ongoing story in a User's life, followed across Conversations.
@@ -1136,6 +1185,8 @@ class LifeThread:
             in; None if never, or if that Conversation is gone.
         last_reaction: How the User took it the last time it was brought up;
             None if never, or not yet known.
+        life_areas: The life areas it is about; none for a Thread kept
+            before the Life Map.
     """
 
     id: UUID
@@ -1149,6 +1200,7 @@ class LifeThread:
     last_raised_at: datetime | None = None
     last_raised_conversation_id: UUID | None = None
     last_reaction: ThreadReaction | None = None
+    life_areas: tuple[LifeArea, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1542,9 +1594,11 @@ class CuriosityState(StrEnum):
 class CuriosityAim(StrEnum):
     """What a Curiosity is trying to learn. One with no aim is never made.
 
-    Fill a gap is a part of the User's life (a Memory Category) Zeph knows
-    little about: code writes it, and it is asked only when the User's own
-    message opens the topic, so it comes last and never in a Check-in.
+    Life Map is a life area with checklist points Zeph is missing: code
+    writes it, and it is asked only when the User's own message opens the
+    topic, so it comes last and never in a Check-in. Fill a gap is what
+    code wrote before the Life Map, about a Memory Category; none is
+    written any more, and the ones already saved follow the same rules.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
     the ones the model writes. Share a Formulation and Explore a
@@ -1558,6 +1612,7 @@ class CuriosityAim(StrEnum):
     GUESS = "guess"
     NEXT_MOVE = "next_move"
     FILL_A_GAP = "fill_a_gap"
+    LIFE_MAP = "life_map"
     LEARNING_AIM = "learning_aim"
     SHARE_FORMULATION = "share_formulation"
     EXPLORE_FORMULATION = "explore_formulation"
@@ -1637,6 +1692,8 @@ class Curiosity:
             any other Curiosity.
         knowledge_version_id: The knowledge version it draws on; None for
             any other Curiosity.
+        life_area: The life area a Life Map Curiosity asks about; None for
+            any other Curiosity.
     """
 
     id: UUID
@@ -1663,6 +1720,7 @@ class Curiosity:
     times_raised: int = 0
     formulation_id: UUID | None = None
     knowledge_version_id: UUID | None = None
+    life_area: LifeArea | None = None
 
 
 @dataclass(frozen=True)
@@ -2093,6 +2151,8 @@ class MemoryItem:
             it came from one.
         created_at: When it was first saved.
         updated_at: When it was last changed.
+        life_areas: The life areas it is about; none for an item kept
+            before the Life Map.
     """
 
     id: UUID
@@ -2103,6 +2163,7 @@ class MemoryItem:
     source_conversation_id: UUID | None
     created_at: datetime
     updated_at: datetime
+    life_areas: tuple[LifeArea, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -2800,6 +2861,7 @@ class ModelStep(StrEnum):
     CHECK_IN = "check_in"
     CONVERSATION_END = "conversation_end"
     LIFE_THREADS = "life_threads"
+    LIFE_MAP = "life_map"
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"

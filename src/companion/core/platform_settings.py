@@ -284,6 +284,9 @@ LIFE_THREAD_BRUSHED_OFF_WAIT = Setting("life_thread_brushed_off_wait_days", read
 LIFE_THREAD_KEEPING_MODEL = Setting("life_thread_keeping_model", read_text)
 LIFE_THREAD_KEEPING_THINKING = Setting("life_thread_keeping_thinking", read_on_off)
 LIFE_THREAD_KEEPING_PROMPT = Setting("life_thread_keeping_prompt", read_text)
+LIFE_MAP_MODEL = Setting("life_map_model", read_text)
+LIFE_MAP_THINKING = Setting("life_map_thinking", read_on_off)
+LIFE_MAP_PROMPT = Setting("life_map_prompt", read_text)
 OBSERVATION_MODEL = Setting("observation_model", read_text)
 OBSERVATION_THINKING = Setting("observation_thinking", read_on_off)
 OBSERVATION_PROMPT = Setting("observation_prompt", read_text)
@@ -953,6 +956,28 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         LIFE_THREAD_KEEPING_THINKING.key,
         "Life Thread keeping thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        LIFE_MAP_PROMPT.key,
+        "Life Map prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Life Map step how to write what Zeph knows and is missing "
+            "in each life area the Conversation touched. Runs when a Conversation "
+            "ends, after Life Thread keeping."
+        ),
+    ),
+    EditableSetting(
+        LIFE_MAP_MODEL.key,
+        "Life Map model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        LIFE_MAP_THINKING.key,
+        "Life Map thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -1860,6 +1885,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=LIFE_THREAD_KEEPING_PROMPT.key,
         model_key=LIFE_THREAD_KEEPING_MODEL.key,
         thinking_key=LIFE_THREAD_KEEPING_THINKING.key,
+    ),
+    CoreService(
+        name="Life Map",
+        runs_when="After quiet gap",
+        description=(
+            "Writes, for each life area the Conversation touched, what Zeph "
+            "knows and which points a close friend would know are still "
+            "missing. The areas come from the tags on the Memory Items and "
+            "Life Threads the Conversation changed; with none touched it "
+            "makes no call."
+        ),
+        prompt_key=LIFE_MAP_PROMPT.key,
+        model_key=LIFE_MAP_MODEL.key,
+        thinking_key=LIFE_MAP_THINKING.key,
     ),
     CoreService(
         name="Observations",

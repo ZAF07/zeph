@@ -713,6 +713,7 @@ class ScriptedChatModel:
         observation_prompt: str = "",
         pattern_prompt: str = "",
         formulation_prompt: str = "",
+        life_map_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -739,6 +740,7 @@ class ScriptedChatModel:
             pattern_prompt: The instructions that mark a Pattern call.
             formulation_prompt: The instructions that mark a Formulation
                 call.
+            life_map_prompt: The instructions that mark a Life Map call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -753,6 +755,7 @@ class ScriptedChatModel:
         self._move_outcome_keeping_answers: list[str | Exception] = []
         self._observation_answers: list[str | Exception] = []
         self._pattern_answers: list[str | Exception] = []
+        self._life_map_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
@@ -767,6 +770,7 @@ class ScriptedChatModel:
         self.move_outcome_keeping_prompt = move_outcome_keeping_prompt
         self.observation_prompt = observation_prompt
         self.pattern_prompt = pattern_prompt
+        self.life_map_prompt = life_map_prompt
         self.formulation_prompt = formulation_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -781,6 +785,7 @@ class ScriptedChatModel:
         self.move_outcome_keeping_calls: list[ChatModelCall] = []
         self.observation_calls: list[ChatModelCall] = []
         self.pattern_calls: list[ChatModelCall] = []
+        self.life_map_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
@@ -875,6 +880,15 @@ class ScriptedChatModel:
                 Observation calls should get them.
         """
         self._observation_answers.extend(answers)
+
+    def script_life_map(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Life Map calls.
+
+        Args:
+            answers: The answers, or failures to raise, in the order the
+                Life Map calls should get them.
+        """
+        self._life_map_answers.extend(answers)
 
     def script_patterns(self, *answers: str | Exception) -> None:
         """Queue answers for the next Pattern calls.
@@ -1019,6 +1033,14 @@ class ScriptedChatModel:
                 self._observation_answers.pop(0)
                 if self._observation_answers
                 else json.dumps({"observations": []})
+            )
+        elif self.life_map_prompt and instructions == self.life_map_prompt:
+            self.life_map_calls.append(call)
+            self.call_order.append("life_map")
+            answer = (
+                self._life_map_answers.pop(0)
+                if self._life_map_answers
+                else json.dumps({"areas": []})
             )
         elif self.pattern_prompt and instructions == self.pattern_prompt:
             self.pattern_calls.append(call)

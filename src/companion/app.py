@@ -45,6 +45,7 @@ from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
+from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
 from companion.core.me import MeService
 from companion.core.memory_categories import MemoryCategoryService
@@ -179,6 +180,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         dependencies.repositories,
         dependencies.clock,
     )
+    life_map_service = LifeMapService(dependencies.repositories)
     usage_limiter = UsageLimiter(dependencies.repositories, dependencies.clock)
     model_call_log = ModelCallLog(
         dependencies.repositories,
@@ -378,6 +380,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
+        life_map_keeper=LifeMapKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
         observation_keeper=ObservationKeeper(
             repositories=dependencies.repositories,
             chat_model=chat_model,
@@ -475,6 +482,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             current_user=current_user,
             user_service=user_service,
             user_memory_service=user_memory_service,
+            life_map_service=life_map_service,
             check_in_service=check_in_service,
             telegram_connection_service=telegram_connection_service,
             user_data_service=user_data_service,
@@ -498,6 +506,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             platform_settings_service=platform_settings_service,
             helpline_service=helpline_service,
             safeguard=safeguard,
+            life_map_service=life_map_service,
             memory_category_service=MemoryCategoryService(
                 dependencies.repositories, dependencies.clock
             ),

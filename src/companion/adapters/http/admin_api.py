@@ -19,6 +19,7 @@ from companion.core.check_in_schedule import CheckInScheduleService
 from companion.core.check_ins import CheckInService, LoggedCheckIn
 from companion.core.features import FeatureService, feature_details
 from companion.core.helplines import HelplineService
+from companion.core.life_map import LIFE_AREA_CHECKLISTS, LifeMapService
 from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
@@ -44,6 +45,8 @@ from companion.core.models import (
     LearningAimSource,
     LearningAimStatus,
     LibrarySticker,
+    LifeArea,
+    LifeAreaDetails,
     MemoryCategory,
     MemoryCategoryDetails,
     ModelCall,
@@ -735,6 +738,45 @@ class MemoryCategoryRequest(BaseModel):
         )
 
 
+class LifeAreaRequest(BaseModel):
+    """A life area's new name and description."""
+
+    name: str
+    description: str
+
+
+class LifeAreaResponse(BaseModel):
+    """A life area as Admins see it: its wording and its fixed checklist."""
+
+    area: LifeArea
+    name: str
+    description: str
+    checklist: list[str]
+
+
+class LifeAreasResponse(BaseModel):
+    """Every life area, in the fixed order."""
+
+    areas: list[LifeAreaResponse]
+
+
+def to_life_area_response(details: LifeAreaDetails) -> LifeAreaResponse:
+    """Turn a life area's wording into its admin API shape.
+
+    Args:
+        details: The life area's wording.
+
+    Returns:
+        The response, with the area's checklist.
+    """
+    return LifeAreaResponse(
+        area=details.area,
+        name=details.name,
+        description=details.description,
+        checklist=list(LIFE_AREA_CHECKLISTS[details.area]),
+    )
+
+
 class StickerResponse(BaseModel):
     """A sticker in the Sticker Library as Admins see it."""
 
@@ -1319,6 +1361,7 @@ def build_admin_api_router(
     helpline_service: HelplineService,
     safeguard: Safeguard,
     memory_category_service: MemoryCategoryService,
+    life_map_service: LifeMapService,
     sticker_library: StickerLibraryService,
     personal_sticker_service: PersonalStickerService,
     check_in_kind_service: CheckInKindService,
@@ -1342,6 +1385,7 @@ def build_admin_api_router(
         helpline_service: Manages Helplines and the international fallback.
         safeguard: Lists Safeguard Events.
         memory_category_service: Manages Memory Categories.
+        life_map_service: Reads and changes the life areas' wording.
         sticker_library: Manages the Sticker Library.
         personal_sticker_service: Counts each User's Personal Stickers.
         check_in_kind_service: Manages Check-in Kinds.
@@ -1694,6 +1738,38 @@ def build_admin_api_router(
                 )
                 for overview in memory_category_service.list_overviews()
             ]
+        )
+
+    @router.get("/life-areas")
+    def list_life_areas() -> LifeAreasResponse:
+        """List every life area with its wording and checklist.
+
+        Returns:
+            The life areas, in the fixed order.
+        """
+        return LifeAreasResponse(
+            areas=[
+                to_life_area_response(details)
+                for details in life_map_service.list_areas()
+            ]
+        )
+
+    @router.put("/life-areas/{area}")
+    def update_life_area(area: LifeArea, request: LifeAreaRequest) -> LifeAreaResponse:
+        """Change a life area's name and description.
+
+        Args:
+            area: The life area to change.
+            request: Its new name and description.
+
+        Returns:
+            The saved life area.
+
+        Raises:
+            CoreError: 422 if the name or description is blank or too long.
+        """
+        return to_life_area_response(
+            life_map_service.update_area(area, request.name, request.description)
         )
 
     @router.post("/memory-categories", status_code=status.HTTP_201_CREATED)

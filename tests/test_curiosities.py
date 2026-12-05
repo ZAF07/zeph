@@ -129,17 +129,17 @@ def bring_up_curiosity(chat_model: ScriptedChatModel, *numbers: int) -> None:
 
 
 def stored_curiosities(engine: Engine) -> list[dict[str, Any]]:
-    """Read every saved Curiosity but the Fill a gap ones code writes, oldest first.
+    """Read every saved Curiosity but the Life Map ones code writes, oldest first.
 
-    Code writes a Fill a gap Curiosity at most Conversation ends, so tests
-    about other Curiosities leave it out; `test_fill_a_gap.py` reads it.
+    Code writes a Life Map Curiosity when the Life Map misses something, so
+    tests about other Curiosities leave it out; `test_life_map.py` reads it.
     """
     with engine.connect() as connection:
         return [
             dict(row)
             for row in connection.execute(
                 text(
-                    "SELECT * FROM curiosities WHERE aim <> 'fill_a_gap' "
+                    "SELECT * FROM curiosities WHERE aim <> 'life_map' "
                     "ORDER BY position"
                 )
             ).mappings()

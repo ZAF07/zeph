@@ -26,6 +26,7 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
+from companion.core.life_map import life_area_details
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -58,8 +59,10 @@ from companion.core.models import (
     LearningAim,
     LearningAimSource,
     LearningAimStatus,
+    LifeArea,
+    LifeAreaDetails,
+    LifeMapArea,
     LifeThread,
-    MemoryCategory,
     MemoryItem,
     ModelStep,
     Need,
@@ -107,7 +110,6 @@ CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS: Mapping[Directness, Setting[timedelta]] = {
     Directness.BALANCED: CURIOSITY_WAIT_AGAIN,
     Directness.DIRECT: CURIOSITY_WAIT_AGAIN_DIRECT,
 }
-FEW_ITEMS_FOR_A_GAP = 3
 HOW_TO_RAISE_WORDS = {
     BringUpWay.LEAD: "Open with it.",
     BringUpWay.WEAVE: (
@@ -115,10 +117,14 @@ HOW_TO_RAISE_WORDS = {
         "where you can."
     ),
 }
+AIMS_ASKED_ONLY_AT_AN_OPENING = frozenset(
+    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP}
+)
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
     {
         CuriosityAim.LEARNING_AIM,
         CuriosityAim.FILL_A_GAP,
+        CuriosityAim.LIFE_MAP,
         CuriosityAim.SHARE_FORMULATION,
         CuriosityAim.EXPLORE_FORMULATION,
     }
@@ -131,6 +137,11 @@ AIM_WORDS = {
     CuriosityAim.FILL_A_GAP: (
         "a part of their life Zeph knows little about. Ask it only when their "
         "own latest message opens this topic; never jump to it"
+    ),
+    CuriosityAim.LIFE_MAP: (
+        "a part of their life where Zeph is missing things a close friend "
+        "would know. Ask it only when their own latest message opens this "
+        "topic; never jump to it"
     ),
     CuriosityAim.LEARNING_AIM: (
         "what Zeph was trying to understand in an earlier Conversation and "
@@ -329,8 +340,9 @@ def due_curiosities(
         waiting: A User's waiting Curiosities.
         snapshot: The User.
         for_check_in: Whether a Check-in would ask it, which never asks
-            a Fill a gap one: that is asked only when the User's own
-            message opens the topic.
+            a Life Map one (or a Fill a gap one saved before the Life
+            Map): that is asked only when the User's own message opens the
+            topic.
 
     Returns:
         Those with no "not before" day or whose day has come, and whose
@@ -342,7 +354,7 @@ def due_curiosities(
         for curiosity in waiting
         if (curiosity.not_before is None or curiosity.not_before <= snapshot.today)
         and (curiosity.not_after is None or snapshot.today <= curiosity.not_after)
-        and not (for_check_in and curiosity.aim == CuriosityAim.FILL_A_GAP)
+        and not (for_check_in and curiosity.aim in AIMS_ASKED_ONLY_AT_AN_OPENING)
     ]
     return sorted(
         due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
@@ -359,8 +371,8 @@ def due_curiosity_sort_key(
         today: Today, in the User's time zone.
 
     Returns:
-        Its group, then whether it fills a gap (those go last in the group,
-        since they wait for the User to open the topic), then when it was
+        Its group, then whether it is a Life Map one (those go last in the
+        group, since they wait for the User to open the topic), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
         today, then tomorrow, then guesses and Curiosities that share or
         explore a Formulation, then the rest.
@@ -371,7 +383,11 @@ def due_curiosity_sort_key(
         group = 2
     else:
         group = 3
-    return group, curiosity.aim == CuriosityAim.FILL_A_GAP, curiosity.created_at
+    return (
+        group,
+        curiosity.aim in AIMS_ASKED_ONLY_AT_AN_OPENING,
+        curiosity.created_at,
+    )
 
 
 def how_sure_word(how_sure: HowSure | None) -> str:
@@ -1818,89 +1834,137 @@ def describe_curiosities_to_keep(
     )
 
 
-def fill_a_gap_question(category: MemoryCategory) -> str:
-    """Write the question of a Fill a gap Curiosity for a Memory Category.
+def life_map_question(details: LifeAreaDetails) -> str:
+    """Write the question of a Life Map Curiosity for a life area.
 
     Args:
-        category: The Memory Category Zeph knows little about.
+        details: The life area's wording.
 
     Returns:
-        E.g. "What would they tell you about this part of their life:
-        Relationships?"; the same words for the same category every time,
-        so one they asked to drop is known again.
+        E.g. "What would they tell you about this part of their life: Work
+        and career?".
     """
-    return f"What would they tell you about this part of their life: {category.name}?"
+    return f"What would they tell you about this part of their life: {details.name}?"
 
 
-def gap_to_fill(
-    categories: Sequence[MemoryCategory],
-    items: Sequence[MemoryItem],
-    waiting: Sequence[Curiosity],
-    asked_to_drop: Sequence[Curiosity],
-) -> MemoryCategory | None:
-    """Pick the part of a User's life a new Fill a gap Curiosity asks about.
+def life_map_goal(entry: LifeMapArea) -> str:
+    """Write what a Life Map Curiosity wants to learn: the missing points.
 
     Args:
-        categories: Every Memory Category, in order.
-        items: The User's Memory Items.
-        waiting: The User's waiting Curiosities.
+        entry: The User's Life Map entry for the area.
+
+    Returns:
+        The area's missing checklist points, e.g. "How they feel about it;
+        What they want from their career".
+    """
+    return "; ".join(entry.missing)
+
+
+def area_with_most_missing(
+    life_map: Sequence[LifeMapArea], asked_to_drop: Sequence[Curiosity]
+) -> LifeMapArea | None:
+    """Pick the life area a new Life Map Curiosity asks about.
+
+    Args:
+        life_map: The User's Life Map entries.
         asked_to_drop: The Curiosities they asked Zeph to drop.
 
     Returns:
-        The Memory Category, not archived, with the fewest Memory Items,
-        the first in order on a tie, when it has fewer than
-        `FEW_ITEMS_FOR_A_GAP`; None when a Fill a gap Curiosity is already
-        waiting, Zeph knows enough about every category, or they asked to
-        drop every one it knows little about.
+        The entry with the most missing checklist points, the first in the
+        fixed order of life areas on a tie; None when nothing is missing,
+        or they asked to drop every area that misses something.
     """
-    if any(curiosity.aim == CuriosityAim.FILL_A_GAP for curiosity in waiting):
-        return None
-    dropped = {curiosity.question for curiosity in asked_to_drop}
-    counts = {category.id: 0 for category in categories}
-    for item in items:
-        if item.category_id in counts:
-            counts[item.category_id] += 1
+    dropped = {curiosity.life_area for curiosity in asked_to_drop}
+    order = list(LifeArea)
     candidates = [
-        category
-        for category in categories
-        if not category.archived
-        and counts[category.id] < FEW_ITEMS_FOR_A_GAP
-        and fill_a_gap_question(category) not in dropped
+        entry for entry in life_map if entry.missing and entry.area not in dropped
     ]
     if not candidates:
         return None
-    return min(candidates, key=lambda category: counts[category.id])
+    return min(
+        candidates, key=lambda entry: (-len(entry.missing), order.index(entry.area))
+    )
 
 
-def fill_a_gap_curiosity(
-    category: MemoryCategory, user_id: UUID, now: datetime
+def life_map_curiosity(
+    entry: LifeMapArea, details: LifeAreaDetails, now: datetime
 ) -> Curiosity:
-    """Write a Fill a gap Curiosity about a Memory Category Zeph knows little about.
+    """Write a Life Map Curiosity about a life area with missing points.
 
     It is due any day with no last day, since it waits for the User to open
     the topic themselves.
 
     Args:
-        category: The Memory Category.
-        user_id: The User it is about.
+        entry: The User's Life Map entry for the area.
+        details: The area's wording.
         now: When it is written.
 
     Returns:
-        The waiting Curiosity, with aim Fill a gap and the category's
-        description as what Zeph wants to learn.
+        The waiting Curiosity, with aim Life Map, its life area and the
+        missing points as what Zeph wants to learn.
     """
     return Curiosity(
         id=uuid4(),
-        user_id=user_id,
-        question=fill_a_gap_question(category),
-        why=f"Zeph knows little yet about this part of their life: {category.name}.",
+        user_id=entry.user_id,
+        question=life_map_question(details),
+        why=(
+            "Zeph is missing things a close friend would know about this part "
+            f"of their life: {details.name}."
+        ),
         not_before=None,
         sensitivity=CuriositySensitivity.LOW,
         state=CuriosityState.WAITING,
         created_at=now,
-        aim=CuriosityAim.FILL_A_GAP,
-        goal=category.description,
+        aim=CuriosityAim.LIFE_MAP,
+        goal=life_map_goal(entry),
         guess_kind=GuessKind.NONE,
+        life_area=entry.area,
+    )
+
+
+def plan_life_map_curiosity(
+    life_map: Sequence[LifeMapArea],
+    areas: Sequence[LifeAreaDetails],
+    waiting: Sequence[Curiosity],
+    asked_to_drop: Sequence[Curiosity],
+    now: datetime,
+) -> CuriosityChanges:
+    """Plan the User's one waiting Life Map Curiosity from their Life Map.
+
+    Args:
+        life_map: The User's Life Map entries.
+        areas: Every life area's wording.
+        waiting: The User's waiting Curiosities.
+        asked_to_drop: The Curiosities they asked Zeph to drop.
+        now: When it is planned.
+
+    Returns:
+        With none waiting, a new one for the area with the most missing
+        points (`area_with_most_missing`). With one waiting, its goal set
+        to what its area misses now, or it is closed once the area misses
+        nothing or has no entry any more. No change otherwise.
+    """
+    no_change = CuriosityChanges(added=[], updated=[], reactions={})
+    entries = {entry.area: entry for entry in life_map}
+    waiting_one = next(
+        (curiosity for curiosity in waiting if curiosity.aim == CuriosityAim.LIFE_MAP),
+        None,
+    )
+    if waiting_one is None:
+        entry = area_with_most_missing(life_map, asked_to_drop)
+        if entry is None:
+            return no_change
+        details = {details.area: details for details in areas}[entry.area]
+        return replace(no_change, added=[life_map_curiosity(entry, details, now)])
+    current = entries.get(waiting_one.life_area) if waiting_one.life_area else None
+    if current is None or not current.missing:
+        return replace(
+            no_change, updated=[replace(waiting_one, state=CuriosityState.CLOSED)]
+        )
+    if life_map_goal(current) == waiting_one.goal:
+        return no_change
+    return replace(
+        no_change, updated=[replace(waiting_one, goal=life_map_goal(current))]
     )
 
 
@@ -1909,8 +1973,8 @@ class CuriosityKeeper:
 
     It also records how the User took each Curiosity raised in the
     Conversation. No more than the Admin-set number wait at once: the oldest
-    waiting ones are closed. Then, when no Fill a gap Curiosity is waiting,
-    code writes one for the part of their life Zeph knows least about.
+    waiting ones are closed. Then, when no Life Map Curiosity is waiting,
+    code writes one for the life area with the most missing points.
     """
 
     def __init__(
@@ -1959,8 +2023,9 @@ class CuriosityKeeper:
         Curiosities came from the aims, and how many aims were skipped as
         brushed off, are recorded on the keeping call. Then the reactions
         to the Formulations are recorded and the next one is shared or
-        explored (`FormulationFollowUp`). Last, a Fill a gap Curiosity is
-        written when none is waiting (`gap_to_fill`).
+        explored (`FormulationFollowUp`). Last, the one waiting Life Map
+        Curiosity is written or brought up to date
+        (`plan_life_map_curiosity`).
 
         Args:
             snapshot: The User whose Conversation it was; User Memory and
@@ -2082,40 +2147,27 @@ class CuriosityKeeper:
             read_formulation_reactions(entries, brought_up),
             context.wait_again,
         )
-        self._fill_a_gap(
-            user_id,
-            categories,
-            list(context.items.values()),
-            asked_to_drop,
-            context.now,
-        )
+        self._keep_life_map_curiosity(user_id, asked_to_drop, context.now)
 
-    def _fill_a_gap(
-        self,
-        user_id: UUID,
-        categories: Sequence[MemoryCategory],
-        items: Sequence[MemoryItem],
-        asked_to_drop: Sequence[Curiosity],
-        now: datetime,
+    def _keep_life_map_curiosity(
+        self, user_id: UUID, asked_to_drop: Sequence[Curiosity], now: datetime
     ) -> None:
-        """Write a Fill a gap Curiosity when none is waiting and Zeph knows little.
+        """Write the User's waiting Life Map Curiosity, or bring it up to date.
 
         Args:
             user_id: The User whose Conversation ended.
-            categories: Every Memory Category, in order.
-            items: The User's Memory Items.
             asked_to_drop: The Curiosities they asked Zeph to drop.
             now: When it is written.
         """
         store = self._repositories.curiosities
-        gap = gap_to_fill(categories, items, store.list_waiting(user_id), asked_to_drop)
-        if gap is None:
-            return
+        life_map = self._repositories.life_map
         store.save_changes(
-            CuriosityChanges(
-                added=[fill_a_gap_curiosity(gap, user_id, now)],
-                updated=[],
-                reactions={},
+            plan_life_map_curiosity(
+                life_map.list_for_user(user_id),
+                life_area_details(life_map.list_edited_areas()),
+                store.list_waiting(user_id),
+                asked_to_drop,
+                now,
             )
         )
 

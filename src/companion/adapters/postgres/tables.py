@@ -363,6 +363,7 @@ memory_items = Table(
     ),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("life_areas", ARRAY(Text), nullable=False, server_default="{}"),
 )
 
 day_summaries = Table(
@@ -412,7 +413,31 @@ life_threads = Table(
     ),
     Column("last_reaction", Text),
     Column("embedding", Vector(EMBEDDING_SIZE)),
+    Column("life_areas", ARRAY(Text), nullable=False, server_default="{}"),
     Index("life_threads_name_keys", "name_keys", postgresql_using="gin"),
+)
+
+life_areas = Table(
+    "life_areas",
+    metadata,
+    Column("area", Text, primary_key=True),
+    Column("name", Text, nullable=False),
+    Column("description", Text, nullable=False),
+)
+
+life_map_areas = Table(
+    "life_map_areas",
+    metadata,
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("area", Text, primary_key=True),
+    Column("known", Text, nullable=False),
+    Column("missing", ARRAY(Text), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
 )
 
 life_threads_in_mind = Table(
@@ -511,6 +536,7 @@ curiosities = Table(
         ForeignKey("knowledge_versions.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column("life_area", Text),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
