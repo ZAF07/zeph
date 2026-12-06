@@ -105,6 +105,7 @@ from companion.core.models import (
     CuriosityChanges,
     CuriosityKeepingShape,
     CuriosityOutcome,
+    CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
@@ -127,6 +128,7 @@ from companion.core.models import (
     HowSure,
     KnowledgeLookup,
     LearningAim,
+    LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
@@ -2630,7 +2632,7 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
-        for id_name in ("curiosity_id", "thread_id"):
+        for id_name in ("curiosity_id", "thread_id", "formulation_id"):
             aim[id_name] = str(aim[id_name]) if aim[id_name] else None
     return values
 
@@ -2762,6 +2764,13 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         learned_so_far=tuple(stored["learned_so_far"]),
         still_missing=tuple(stored["still_missing"]),
         changed_because=stored["changed_because"],
+        purpose=LearningAimPurpose(stored["purpose"])
+        if stored.get("purpose")
+        else None,
+        life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
+        formulation_id=(
+            UUID(stored["formulation_id"]) if stored.get("formulation_id") else None
+        ),
     )
 
 
@@ -3555,6 +3564,9 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         formulation_id=row.formulation_id,
         knowledge_version_id=row.knowledge_version_id,
         life_area=LifeArea(row.life_area) if row.life_area else None,
+        purpose=CuriosityPurpose(row.purpose) if row.purpose else None,
+        missing_point=row.missing_point,
+        journey_step_id=row.journey_step_id,
     )
 
 
@@ -3624,7 +3636,12 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.formulation_id.is_not(None),
+                    curiosities.c.aim.in_(
+                        [
+                            CuriosityAim.SHARE_FORMULATION,
+                            CuriosityAim.EXPLORE_FORMULATION,
+                        ]
+                    ),
                 )
                 .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()

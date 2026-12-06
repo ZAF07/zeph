@@ -6,16 +6,19 @@ instead of deciding fresh each time. The last aim carries over a break and
 into a Check-in.
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
 from companion.core.curiosities import NumberedCuriosity
 from companion.core.held_learning_aims import BRUSHED_OFF, describe_progress
+from companion.core.life_map import read_life_areas
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
+    Formulation,
     LearningAim,
+    LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
@@ -29,6 +32,25 @@ SOURCE_WORDS = {
     LearningAimSource.THREAD: "from a Life Thread",
     LearningAimSource.ENGAGING: "keeping it engaging",
 }
+PURPOSE_WORDS = {
+    LearningAimPurpose.LIFE_MAP: "for the Life Map",
+    LearningAimPurpose.JOURNEY: "for a Journey",
+    LearningAimPurpose.NATURAL_CHAT: "for natural chat",
+}
+
+
+def read_purpose(value: Any) -> LearningAimPurpose | None:
+    """Read the purpose the model gave a Learning Aim.
+
+    Args:
+        value: The `purpose` field's value, e.g. "life_map".
+
+    Returns:
+        The purpose; None if it names none.
+    """
+    if value in {purpose.value for purpose in LearningAimPurpose}:
+        return LearningAimPurpose(value)
+    return None
 
 
 def find_listed[Item](value: Any, by_number: dict[int, Item]) -> Item | None:
@@ -65,12 +87,15 @@ def read_learning_aim(
     value: Any,
     curiosities_by_number: dict[int, NumberedCuriosity],
     threads_by_number: dict[int, RemindedThread],
+    formulations_by_number: Mapping[int, Formulation] | None = None,
 ) -> LearningAim | None:
     """Read the form's `learning_aim` field.
 
     An aim points at a due Curiosity only when it comes from one, and at a
     reminded Life Thread only when it comes from one, so at most one is
-    set; a number not in the list shown is dropped and the aim kept.
+    set; a number not in the list shown is dropped and the aim kept. Its
+    purpose's target is kept only for that purpose: a life area for Life
+    Map, a sayable Formulation for Journey.
 
     Args:
         value: The field's value, e.g. {"aim": "...", "from":
@@ -79,11 +104,13 @@ def read_learning_aim(
         curiosities_by_number: The due Curiosities the model was shown, by
             number.
         threads_by_number: The Life Threads the model was shown, by number.
+        formulations_by_number: The sayable Formulations the model was
+            shown, by number; None for none.
 
     Returns:
         The aim; None if the value isn't an object with an aim, a known
         "from" and a known status. A brush-off is saved as "brushed_off"
-        however it is written.
+        however it is written. A missing or odd purpose reads as none.
     """
     if not isinstance(value, dict):
         return None
@@ -107,6 +134,14 @@ def read_learning_aim(
         if source == LearningAimSource.THREAD
         else None
     )
+    purpose = read_purpose(value.get("purpose"))
+    areas = read_life_areas([value.get("area")]) or ()
+    life_area = areas[0] if areas and purpose == LearningAimPurpose.LIFE_MAP else None
+    formulation = (
+        find_listed(value.get("formulation"), dict(formulations_by_number or {}))
+        if purpose == LearningAimPurpose.JOURNEY
+        else None
+    )
     return LearningAim(
         aim=aim,
         source=source,
@@ -118,6 +153,9 @@ def read_learning_aim(
         learned_so_far=read_text_list(value.get("learned_so_far")),
         still_missing=read_text_list(value.get("still_missing")),
         changed_because=read_changed_because(value.get("changed_because")),
+        purpose=purpose,
+        life_area=life_area,
+        formulation_id=formulation.id if formulation else None,
     )
 
 
@@ -137,6 +175,21 @@ def describe_source(aim: LearningAim) -> str:
     return SOURCE_WORDS[aim.source]
 
 
+def describe_purpose(aim: LearningAim) -> str:
+    """Say why Zeph holds a Learning Aim, as the next Reply Plan reads it.
+
+    Args:
+        aim: The Learning Aim.
+
+    Returns:
+        E.g. ", for the Life Map: money"; "" for one held before purposes.
+    """
+    if aim.purpose is None:
+        return ""
+    area = f": {aim.life_area.value}" if aim.life_area else ""
+    return f", {PURPOSE_WORDS[aim.purpose]}{area}"
+
+
 def format_learning_aim(aim: LearningAim) -> str:
     """Write a Learning Aim as a later Reply Plan of the Conversation reads it.
 
@@ -144,9 +197,9 @@ def format_learning_aim(aim: LearningAim) -> str:
         aim: The Learning Aim.
 
     Returns:
-        E.g. "Learning aim (learning, from the conversation): understand
-        their money situation. Learned so far: about 3 months of savings.
-        Still missing: any debts."
+        E.g. "Learning aim (learning, from the conversation, for the Life
+        Map: money): understand their money situation. Learned so far:
+        about 3 months of savings. Still missing: any debts."
     """
     status = aim.status.value.replace("_", " ")
     why = f", {aim.changed_because.replace('_', ' ')}" if aim.changed_because else ""
@@ -154,7 +207,8 @@ def format_learning_aim(aim: LearningAim) -> str:
     return " ".join(
         part
         for part in (
-            f"Learning aim ({status}{why}, {describe_source(aim)}): {aim.aim}.",
+            f"Learning aim ({status}{why}, {describe_source(aim)}"
+            f"{describe_purpose(aim)}): {aim.aim}.",
             progress,
         )
         if part

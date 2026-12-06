@@ -31,10 +31,10 @@ SEED_PROMPTS_BEFORE_0123 = Path(__file__).parent / "seed_prompts_before_0123"
 
 FOLLOW_UP = "A follow-up"
 MONEY_AIM_LINE = (
-    "Learning aim (learning, from the conversation): understand their money "
-    "situation: savings, how long they can last. Learned so far: about 3 "
-    "months of savings; mum may help. Still missing: any debts or fixed "
-    "costs; whether they'd take any job."
+    "Learning aim (learning, from the conversation, for the Life Map: money): "
+    "understand their money situation: savings, how long they can last. "
+    "Learned so far: about 3 months of savings; mum may help. Still missing: "
+    "any debts or fixed costs; whether they'd take any job."
 )
 CARRIED_OVER_A_BREAK = "Your last learning aim in the previous Conversation: "
 CARRIED_BY_THE_CHECK_IN = "The Check-in they are replying to opened with this aim"

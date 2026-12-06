@@ -43,6 +43,7 @@ def new_curiosity(
     sensitivity: str = "low",
     aim: str | None = "look_back",
     goal: str | None = PRESENTATION_GOAL,
+    area: str | None = "work",
     **source: int,
 ) -> dict[str, Any]:
     """Build a new Curiosity as the keeping model writes it."""
@@ -51,6 +52,7 @@ def new_curiosity(
         "ask": ask,
         "why": why,
         "goal": goal,
+        "area": area,
         "not_before": not_before,
         "sensitivity": sensitivity,
         **source,

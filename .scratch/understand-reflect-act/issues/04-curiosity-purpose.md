@@ -1,6 +1,6 @@
 # 04 — Every Curiosity and Learning Aim has a purpose
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 03
 

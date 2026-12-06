@@ -537,6 +537,9 @@ curiosities = Table(
         index=True,
     ),
     Column("life_area", Text),
+    Column("purpose", Text),
+    Column("missing_point", Text),
+    Column("journey_step_id", Uuid),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 

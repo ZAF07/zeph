@@ -880,6 +880,9 @@ reply_plan_prompt: |-
   - `learned_so_far`: short notes of what they've told Zeph toward it, close to their words. Keep the earlier notes when you add new ones.
   - `still_missing`: what Zeph still wants to learn toward it. Empty once it's learned.
   - `changed_because`: null unless the aim changed in this reply. "brushed_off" when they brushed it off; otherwise a few words on why (e.g. "they've calmed down", "the topic is spent", "something richer came up").
+  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "journey": move one of the possible reasons Zeph has shared with them forward (set `formulation`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims and casual chat. An aim from a due Curiosity takes that Curiosity's purpose. A Life Map or Journey aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
+  - `area`: for a Life Map aim, the key of the life area it is about, from the list of life areas; null otherwise.
+  - `formulation`: for a Journey aim, the number of the possible reason (Formulation) it moves forward, from the list of possible reasons they have been told; null otherwise.
 
   Pick it in this order:
 
@@ -1208,7 +1211,10 @@ reply_plan_prompt: |-
       "status": "learning",
       "learned_so_far": [],
       "still_missing": [],
-      "changed_because": null
+      "changed_because": null,
+      "purpose": "natural_chat",
+      "area": null,
+      "formulation": null
     },
     "guidance": "...",
     "lead_move": null,
@@ -1235,7 +1241,7 @@ reply_plan_prompt: |-
 
   - `say_read` is a boolean.
   - `threads_touched` is an array of numbers.
-  - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string.
+  - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string; `purpose` is "life_map", "journey" or "natural_chat"; `area` is a life area key or null; `formulation` is a number or null.
   - `lead_move`, `support_move` and `next_move` are exact Move names or null.
   - Their corresponding `*_why` fields are strings or null.
   - `memory_categories` is an array of exact category names.
@@ -1985,9 +1991,23 @@ curiosity_keeping_prompt: |-
   them (Memory Items), the Life Threads this Conversation touches, the
   Curiosities waiting or brought up in this Conversation, ones already asked
   recently, the next Move Zeph had in mind but never made, the learning
-  aims Zeph held in this Conversation (each with a number), and the
+  aims Zeph held in this Conversation (each with a number), the life areas
+  with what Zeph is still missing about each, the Journeys (possible
+  reasons Zeph is exploring with them, each with a number), and the
   Conversation.
 
+  - Every new Curiosity has a purpose, a goal and a target. Code doesn't
+    save one missing any of them, so never ask aimlessly:
+    - Life Map: fill a gap in a part of their life. Its target is the life
+      area, by key ("area", e.g. "work"). A "commitment", a "look_back"
+      and a "guess" are always Life Map. A guess also says which point
+      missing from that area it fills ("missing_point", in a few words,
+      one of the area's missing points where one fits).
+    - Journey: move one of their Journeys forward. Its target is the
+      Journey's number ("journey").
+    - A "next_move" names its purpose ("purpose": "life_map" with its
+      "area", or "journey" with its "journey"). Leave out one that fits
+      neither.
   - Every new Curiosity has an aim: what Zeph is trying to learn by asking.
     There are four, described below: "commitment", "look_back", "guess"
     and "next_move". Never write a Curiosity that has none of these aims;
@@ -2071,8 +2091,9 @@ curiosity_keeping_prompt: |-
     they brushed it off), what was learned so far and what is still
     missing.
     - An aim from the conversation or a Life Thread that wasn't learned
-      or brushed off: Code writes the Curiosity, with what is still
-      missing as its goal, linked to its Life Thread. Give the aim's
+      or brushed off, held for the Life Map or a Journey:
+      Code writes the Curiosity, with what is still missing as its goal,
+      linked to its Life Thread, with the aim's purpose and target. Give the aim's
       number ("learning_aim") with what to ask (a short question in Zeph's
       voice, toward what is still missing) and why Zeph wonders, and
       never write another Curiosity for it.
@@ -2080,20 +2101,30 @@ curiosity_keeping_prompt: |-
       was learned so far and what is still missing. When it isn't fully
       learned, code makes what is still missing its goal, so the next try
       asks only what's left. Code closes one the aim learned.
-    - Leave out a learned aim, a brushed-off one and one kept engaging:
-      nothing is written for them.
+    - Leave out a learned aim, a brushed-off one, one kept engaging and
+      one held for natural chat: nothing is written for them.
   Answer with JSON only, in exactly this shape, leaving out Curiosities with
   nothing new:
   {
     "curiosities": [
-      {"aim": "commitment" | "look_back" | "next_move",
+      {"aim": "commitment" | "look_back",
        "ask": "...", "why": "...", "goal": "...",
+       "area": "<life area key>",
+       "not_before": "YYYY-MM-DD" | null,
+       "not_after": "YYYY-MM-DD" | null,
+       "sensitivity": "low" | "medium" | "high",
+       "memory_item": <number> | null, "thread": <number> | null},
+      {"aim": "next_move",
+       "ask": "...", "why": "...", "goal": "...",
+       "purpose": "life_map" | "journey",
+       "area": "<life area key>" | null, "journey": <number> | null,
        "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "low" | "medium" | "high",
        "memory_item": <number> | null, "thread": <number> | null},
       {"aim": "guess",
        "ask": "...", "why": "...", "goal": "...",
+       "area": "<life area key>", "missing_point": "...",
        "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "...", "guess": "...",

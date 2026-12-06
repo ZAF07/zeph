@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.curiosity_purpose import keep_only_purposeful
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     EvidenceCounts,
@@ -23,6 +24,7 @@ from companion.core.models import (
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
+    CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
     Formulation,
@@ -253,7 +255,8 @@ def share_curiosity(
     Returns:
         A waiting Curiosity, due at once with no last day, that offers the
         hypothesis as a possibility with a question, linked to the
-        Formulation and its knowledge version.
+        Formulation and its knowledge version; its purpose is Journey and
+        the Formulation its target.
     """
     return Curiosity(
         id=uuid4(),
@@ -272,6 +275,7 @@ def share_curiosity(
         goal=SHARE_GOAL,
         formulation_id=formulation.id,
         knowledge_version_id=formulation.knowledge_version_id,
+        purpose=CuriosityPurpose.JOURNEY,
     )
 
 
@@ -320,7 +324,8 @@ def explore_curiosity(
 
     Returns:
         A waiting Curiosity, with no last day, linked to the Formulation and
-        its knowledge version.
+        its knowledge version; its purpose is Journey and the Formulation
+        its target.
     """
     return Curiosity(
         id=uuid4(),
@@ -335,6 +340,7 @@ def explore_curiosity(
         goal=f"More on whether this possible reason fits: {formulation.hypothesis}",
         formulation_id=formulation.id,
         knowledge_version_id=formulation.knowledge_version_id,
+        purpose=CuriosityPurpose.JOURNEY,
     )
 
 
@@ -512,12 +518,13 @@ def formulations_brought_up(
     Returns:
         Those a raised Curiosity shares or explores, or a said Read drew
         on, by number from 1, the first written first; a rejected one is
-        left out, since its reaction can't change.
+        left out, since its reaction can't change. A Journey Curiosity
+        that only targets a Formulation doesn't bring it up.
     """
     brought_up_ids = {
         curiosity.formulation_id
         for curiosity in raised_here
-        if curiosity.formulation_id is not None
+        if curiosity.formulation_id is not None and curiosity.aim in FORMULATION_AIMS
     } | set(said_in_reads)
     brought_up = [
         formulation
@@ -713,5 +720,6 @@ class FormulationFollowUp:
                 reply_window=reply_window,
             )
         )
+        changes = keep_only_purposeful(changes)
         if changes.added or changes.updated or changes.judged:
             repositories.curiosities.save_changes(changes)

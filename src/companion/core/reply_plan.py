@@ -33,6 +33,7 @@ from companion.core.learning_aims import (
     last_held_aim,
     read_learning_aim,
 )
+from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
@@ -59,6 +60,7 @@ from companion.core.models import (
     KnowledgeEntry,
     KnowledgeLookup,
     LearningAim,
+    LifeAreaDetails,
     ModelStep,
     MoodIntensity,
     Move,
@@ -394,6 +396,7 @@ def describe_message_for_reply_plan(
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+    life_areas: Sequence[LifeAreaDetails] = (),
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -425,6 +428,8 @@ def describe_message_for_reply_plan(
             carried; None unless this is the Conversation's first Reply Plan.
         formulations: The User's Formulations, sorted into those it may say
             and those it keeps silent.
+        life_areas: Every life area's wording, for a Learning Aim's area
+            and each due Curiosity's target; empty to leave them out.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -475,6 +480,16 @@ def describe_message_for_reply_plan(
         if last_conversation_where
         else ""
     )
+    due_lines = describe_due_curiosities(
+        due,
+        snapshot.user.time_zone,
+        snapshot.today,
+        {details.area: details.name for details in life_areas},
+        {
+            formulation.id: number
+            for number, formulation in formulations.sayable.items()
+        },
+    )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"How you understood their latest message:\n"
@@ -496,9 +511,10 @@ def describe_message_for_reply_plan(
         f"{describe_formulations_for_reply_plan(formulations, knowledge_numbers)}"
         f"\n\nTheir open Curiosities: things you've been wondering about them, "
         f"whose time has come:\n"
-        f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
+        f"{due_lines}"
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
+        f"{describe_life_areas_for_aims(life_areas)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge entries that match their latest message, with what each "
         f"is:\n"
@@ -510,6 +526,24 @@ def describe_message_for_reply_plan(
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
+
+
+def describe_life_areas_for_aims(life_areas: Sequence[LifeAreaDetails]) -> str:
+    """Write the life areas a Life Map Learning Aim may name, for the Reply Plan.
+
+    Args:
+        life_areas: Every life area's wording, in order.
+
+    Returns:
+        The section with a blank line before it, e.g. "- work (Work and
+        career)"; "" when none is given.
+    """
+    if not life_areas:
+        return ""
+    lines = "\n".join(
+        f"- {details.area.value} ({details.name})" for details in life_areas
+    )
+    return f"\n\nLife areas, by key, for a Life Map learning aim's area:\n{lines}"
 
 
 def read_number(value: Any) -> int | None:
@@ -873,6 +907,7 @@ def read_reply_plan_form(
             parsed.get("learning_aim"),
             {item.number: item for item in due.offered},
             by_number,
+            formulations.sayable,
         ),
     )
     return keep_held_back_threads_alone(form, reminded)
@@ -1381,6 +1416,7 @@ class ReplyPlanService:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 formulations,
+                list_life_areas(self._repositories),
             ),
             reminded,
             due,

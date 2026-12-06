@@ -1619,6 +1619,17 @@ class CuriosityAim(StrEnum):
     EXPLORE_FORMULATION = "explore_formulation"
 
 
+class CuriosityPurpose(StrEnum):
+    """Why a Curiosity is asked: fill a Life Map gap, or move a Journey forward.
+
+    Every Curiosity saved since Curiosity purposes has one, with a Goal and
+    a target; one saved before has none and still works until it closes.
+    """
+
+    LIFE_MAP = "life_map"
+    JOURNEY = "journey"
+
+
 class GuessKind(StrEnum):
     """What a Curiosity's guess is about.
 
@@ -1693,8 +1704,16 @@ class Curiosity:
             any other Curiosity.
         knowledge_version_id: The knowledge version it draws on; None for
             any other Curiosity.
-        life_area: The life area a Life Map Curiosity asks about; None for
-            any other Curiosity.
+        life_area: The life area it fills a gap in: its target when its
+            purpose is Life Map; None for one with another purpose, or one
+            saved before purposes that isn't a Life Map one.
+        purpose: Why it is asked: Life Map or Journey; None for one saved
+            before purposes.
+        missing_point: The point missing from its life area that a guess
+            fills; None for any other Curiosity.
+        journey_step_id: The Journey Step it moves forward, a target when
+            its purpose is Journey; None until Journey Steps exist, when a
+            Journey one targets its Formulation.
     """
 
     id: UUID
@@ -1722,6 +1741,9 @@ class Curiosity:
     formulation_id: UUID | None = None
     knowledge_version_id: UUID | None = None
     life_area: LifeArea | None = None
+    purpose: CuriosityPurpose | None = None
+    missing_point: str | None = None
+    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -1813,6 +1835,19 @@ class LearningAimSource(StrEnum):
     ENGAGING = "engaging"
 
 
+class LearningAimPurpose(StrEnum):
+    """Why Zeph holds a Learning Aim.
+
+    Life Map and Journey ones not learned by the Conversation's end become
+    Curiosities; a Natural chat one only keeps the chat flowing so the User
+    opens up, and is never saved as a Curiosity.
+    """
+
+    LIFE_MAP = "life_map"
+    JOURNEY = "journey"
+    NATURAL_CHAT = "natural_chat"
+
+
 class LearningAimStatus(StrEnum):
     """How far a Learning Aim has got."""
 
@@ -1840,6 +1875,11 @@ class LearningAim:
         still_missing: What Zeph still wants to learn.
         changed_because: Why it changed in this reply, e.g. "brushed_off";
             "" when it didn't change.
+        purpose: Why Zeph holds it; None for one held before purposes.
+        life_area: The life area a Life Map one fills a gap in; None
+            otherwise.
+        formulation_id: The Formulation a Journey one moves forward; None
+            otherwise.
     """
 
     aim: str
@@ -1852,6 +1892,9 @@ class LearningAim:
     learned_so_far: tuple[str, ...] = ()
     still_missing: tuple[str, ...] = ()
     changed_because: str = ""
+    purpose: LearningAimPurpose | None = None
+    life_area: LifeArea | None = None
+    formulation_id: UUID | None = None
 
 
 @dataclass(frozen=True)

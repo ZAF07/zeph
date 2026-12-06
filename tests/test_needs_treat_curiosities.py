@@ -391,7 +391,7 @@ def test_a_new_curiosity_is_saved_with_its_aim(
         scheduler,
         seeded_settings,
         "work is a lot",
-        [new_curiosity(aim=aim)],
+        [{**new_curiosity(aim=aim), "purpose": "life_map"}],
     )
 
     assert [row["aim"] for row in stored_curiosities(engine)] == [aim]

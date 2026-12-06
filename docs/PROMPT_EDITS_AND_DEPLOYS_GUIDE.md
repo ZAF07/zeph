@@ -406,3 +406,14 @@ If the log does say "Kept the stored …" for one (you edited it after 6 Dec 202
 3. `reply_plan_prompt`: replace the paragraph that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." with the seed's paragraph that starts "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know." It also lets Zeph ask one at a calm, natural pause, not only when you open the topic.
 
 Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Reply Plan when a Life Map Curiosity may be asked.
+
+### 0141: every Curiosity has a purpose (6 Dec 2026)
+
+0141 changes `curiosity_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 04). Each reloads only if you never edited it. Prod is at 0137 (checked 6 Dec 2026, read-only): its `curiosity_keeping_prompt` equals the seed 0141 replaces, and its `reply_plan_prompt` equals the seed 0139 replaces, so 0139 removes it first and the new seed loads. Both reload and there is nothing to merge by hand.
+
+If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
+
+1. `curiosity_keeping_prompt`: in the opening list of what it is given, after "the learning aims Zeph held in this Conversation (each with a number),", add "the life areas with what Zeph is still missing about each, the Journeys (possible reasons Zeph is exploring with them, each with a number),". Right before the bullet that starts "Every new Curiosity has an aim", add the seed's bullet that starts "Every new Curiosity has a purpose, a goal and a target". In the learning aims bullet, add "held for the Life Map or a Journey" to the first sub-bullet and "one held for natural chat" to the last. Replace the JSON shape with the seed's (it adds `area`, `purpose`, `journey` and `missing_point`).
+2. `reply_plan_prompt`: in the `learning_aim` section, after the `changed_because` line, add the seed's `purpose`, `area` and `formulation` lines; add `"purpose": "natural_chat", "area": null, "formulation": null` to `learning_aim` in the JSON shape, and the seed's three types to the `learning_aim` line under it.
+
+Without them, new Curiosities from the keeping step mostly have no life area, and Learning Aims have no purpose, so code doesn't save them (it logs "A new … Curiosity was not saved"). Life Map, Share and Explore Curiosities that code writes are not affected.
