@@ -441,3 +441,14 @@ Prod is at 0137 (checked 6 Dec 2026, read-only) and has no `journey_judging_prom
 4. In the JSON shape, add `| "avoided"` to the answers.
 
 Without them, an Origins step the User steers away from is judged "brushed off" (code still skips it), and a "What I see now" the User only agreed to may be judged reached; code keeps a Reflection only in their own words, word for word.
+
+### 0147: An Act Tier User asks for help directly (6 Dec 2026)
+
+0147 changes `reply_plan_prompt` and `journey_follow_up_prompt` (understand-reflect-act issue 10). Each reloads only if you never edited it. The new `formulation_at_once_prompt` loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` is the seed text 0139 replaces, so the new seed loads whole, with this change too. Prod has no `journey_follow_up_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. `reply_plan_prompt`: after the `journey_step` section's last paragraph (the one that starts "When a stage invitation (a Curiosity) is offered"), add the seed's whole `### act_ask` section. Add `"act_ask": null,` after `"journey_step": null,` in the JSON shape, and the seed's `act_ask` line after the `journey_step` line under it.
+2. `journey_follow_up_prompt`: in "You are given…", after "the possible reason about themselves they recognised", add "(none when the step is to start looking at why they do something they asked help with)"; in the second bullet, after "tied to the possible reason", add "(or to what they asked help with)".
+
+Without them, an Act Tier User's ask for help is answered as today: no Formulation made at once, no Understand Journey, no Act Journey. A Follow-up for an Understand step may talk about a "possible reason they recognised" that doesn't exist yet.

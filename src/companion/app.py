@@ -16,6 +16,7 @@ from companion.adapters.http.errors import add_core_error_handlers
 from companion.adapters.http.eval_api import build_eval_api_router
 from companion.adapters.http.eval_case_api import build_eval_case_api_router
 from companion.adapters.telegram.webhook import build_telegram_webhook_router
+from companion.core.act_ask import DirectAsk
 from companion.core.admin_users import AdminUserService
 from companion.core.chat_settings import SettingsTools
 from companion.core.check_in_kinds import CheckInKindService
@@ -281,6 +282,12 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         model_call_log=model_call_log,
         journey_steering=JourneySteering(
             repositories=dependencies.repositories,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        direct_ask=DirectAsk(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),

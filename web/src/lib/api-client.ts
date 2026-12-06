@@ -761,6 +761,7 @@ export type ModelStep =
   | "observations"
   | "patterns"
   | "formulations"
+  | "formulation_at_once"
   | "curiosities"
   | "journey_judging"
   | "journey_follow_up"

@@ -1,6 +1,6 @@
 # 10 — An Act Tier User asks for help directly
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 08
 
@@ -54,3 +54,19 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
 - **Prompts on prod still at an old seed:** `reply_plan_prompt` (0139 reloads it), `memory_processing_prompt` and `life_thread_keeping_prompt` (0139), `curiosity_keeping_prompt` (0141). On deploy the unrun migrations reload them, so the current seed (which already has those migrations' changes: Life Map, purpose, Journeys, Follow-ups) is what prod will have. Build on the current seed, and use its hash as the previous seed hash in your migration.
 - **Prompts on prod that equal the seed:** all the others. Build on the seed.
 - Re-check on the day: `ssh zeph-deploy` read-only, `alembic_version` and each prompt's hash (see the guide, "Before a deploy"). Copy a prompt again if it was edited since.
+
+### "Another time": a new Understand stage (owner, 6 Dec 2026)
+
+08's job only sends a Follow-up for a Journey Step, and there is no Formulation yet when an Act User says "another time". Owner's choice: add a Journey stage `understand` with one step `start understanding` (Act Tier only). Their message is kept as an Observation when they say "another time", linked to the step. 08 sends the Follow-up at their time; if they say yes, the Formulation is made at once from that Observation, told in the reply, and the Journey ends.
+
+### Plan (6 Dec 2026)
+
+- **Reply Plan input**: for an Act Tier User who isn't struggling, a "If they ask you for help" section with the "no Formulation" lines, and, when they have open Formulations not Supported yet (not held back), those theories numbered with the "open Formulations" lines. Shown on every such reply (no Understanding change, since `understanding_prompt` is Admin-edited on prod); the model judges whether the User asked and which case fits the topic.
+- **Form field `act_ask`**: `case`, `understand` (`now` / `another_time` / null), `practices_now`, `theory` (number), `quote` (their exact words describing it), `about` (one plain sentence about them), `observation_type`. Code keeps it only for an Act User not struggling. Nothing chosen = offer the choice in this reply, with that case's lines.
+- **Start now**: before the reply, code checks the quote is word for word in one of their own texts among the Recent Messages, searches construct and mechanism knowledge (`FORMULATION_KNOWLEDGE_TYPES`) with `about` and the quote, and one new call (`formulation_at_once_prompt`, `_model`, `_thinking`; Model Call Log step `formulation_at_once`) writes the Formulation or null. The reply is told to share it, or to say honestly none fits and offer practices. Only once the reply is sent: the Observation (type and description from `act_ask`, the quote, the message), the Formulation (no Pattern, `observation_id`, Exploring, `shared_at` now, its Observation as supporting evidence) are saved. A dropped reply saves nothing.
+- **Another time**: after the reply is sent, the Observation is kept, and an Understand Journey (one step, in progress, goal names the topic, `journeys.observation_id`) is made with a Journey ask raised by the User, so the Journey judging step stores the time they give, and 08 sends the Follow-up then. When they say yes to it, start now uses the Journey's Observation; the step is reached and the Journey ends.
+- **Practices now**: the reply suggests practices (everyday knowledge, Act gating); after it is sent an Act Journey with no Formulation is made with "choose a change" skipped and "pick a practice" in progress. Nothing steers it until 09 widens `OFFERED_STEPS`.
+- **Hear your theories**: the theory named is shared in the reply; once sent it gets `shared_at` (Exploring), as the Share Curiosity does.
+- **Reactions**: a Formulation shared during the Conversation counts as brought up at Conversation end; one made at once there is marked so their earlier "this is me" isn't read as recognised.
+- **No duplicate Observation**: at Conversation end, a message that already gave an Observation isn't numbered for the Observation step.
+- Journey judging skips ended Journeys.

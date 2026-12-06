@@ -2061,6 +2061,60 @@ class TakenJourneyStep:
     raised_by_user: bool
 
 
+class ActAskCase(StrEnum):
+    """Which case of an Act Tier User's direct ask applies.
+
+    No Formulation: Zeph has no possible reason on the topic. Open
+    Formulations: it has some, none Supported and relevant yet.
+    """
+
+    NO_FORMULATION = "no_formulation"
+    OPEN_FORMULATIONS = "open_formulations"
+
+
+class ActAskUnderstand(StrEnum):
+    """When an Act Tier User asking for help wants to look at why."""
+
+    NOW = "now"
+    ANOTHER_TIME = "another_time"
+
+
+@dataclass(frozen=True)
+class ActAsk:
+    """An Act Tier User asking for help directly, as the Reply Plan read it.
+
+    Nothing chosen means the reply offers the choice.
+
+    Attributes:
+        case: Which case applies.
+        about: What they want help with, in one plain sentence about them.
+        quote: Their exact words describing it; "" for none.
+        observation_type: What kind of thing their words note.
+        understand: Whether they want to look at why now or another time;
+            None for neither.
+        practices_now: Whether they want practices now.
+        theory_id: The open Formulation they asked to hear, by ID; None for
+            none.
+    """
+
+    case: ActAskCase
+    about: str
+    quote: str = ""
+    observation_type: ObservationType = ObservationType.BEHAVIOUR
+    understand: ActAskUnderstand | None = None
+    practices_now: bool = False
+    theory_id: UUID | None = None
+
+    @property
+    def chose(self) -> bool:
+        """Whether they chose anything yet."""
+        return (
+            self.understand is not None
+            or self.practices_now
+            or self.theory_id is not None
+        )
+
+
 @dataclass(frozen=True)
 class ReplyPlanForm:
     """The form the Reply Plan model fills in: what the reply does.
@@ -2108,6 +2162,8 @@ class ReplyPlanForm:
             only ones the User was told about, and only when the Read is
             said.
         journey_step: The Journey Step the reply takes; None for none.
+        act_ask: An Act Tier User asking for help directly, and what they
+            chose; None when they didn't ask.
     """
 
     need: str
@@ -2136,6 +2192,7 @@ class ReplyPlanForm:
     learning_aim: LearningAim | None = None
     formulations_said: tuple[UUID, ...] = ()
     journey_step: TakenJourneyStep | None = None
+    act_ask: ActAsk | None = None
 
 
 @dataclass(frozen=True)
@@ -2961,8 +3018,13 @@ class UserTierStatus:
 
 
 class JourneyStage(StrEnum):
-    """A stage of a Journey after Understand: Reflect, then Act."""
+    """A stage of a Journey: Understand, then Reflect, then Act.
 
+    An Understand Journey comes only from an Act Tier User asking for help
+    and choosing to look at why at a time they pick.
+    """
+
+    UNDERSTAND = "understand"
     REFLECT = "reflect"
     ACT = "act"
 
@@ -2984,6 +3046,7 @@ class JourneyStatus(StrEnum):
 class JourneyStepName(StrEnum):
     """A step of a Journey, fixed in code; each belongs to one stage."""
 
+    START_UNDERSTANDING = "start_understanding"
     MEANING = "meaning"
     ORIGINS = "origins"
     COSTS_AND_GAINS = "costs_and_gains"
@@ -3072,6 +3135,9 @@ class Journey:
         pause_until: When a pause after a first "no" ends; None otherwise.
         no_count: How many times the User said they don't want to go on.
         brush_offs: Brush-offs since the User last raised it themselves.
+        observation_id: The Observation an Understand Journey starts from:
+            what the User asked help with, kept when they chose another
+            time; None for other Journeys.
     """
 
     id: UUID
@@ -3085,6 +3151,7 @@ class Journey:
     pause_until: datetime | None = None
     no_count: int = 0
     brush_offs: int = 0
+    observation_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -3228,6 +3295,7 @@ class ModelStep(StrEnum):
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"
+    FORMULATION_AT_ONCE = "formulation_at_once"
     CURIOSITIES = "curiosities"
     JOURNEY_JUDGING = "journey_judging"
     JOURNEY_FOLLOW_UP = "journey_follow_up"

@@ -41,6 +41,7 @@ from companion.core.models import (
     CuriosityState,
     Formulation,
     Journey,
+    JourneyStatus,
     JourneyStep,
     JourneyStepName,
     MessageDirection,
@@ -145,10 +146,14 @@ def list_items_raised(
 
     Returns:
         The items by number from 1, a Journey's invitation before its step;
-        an invitation or step whose Journey is gone is left out.
+        an invitation or step whose Journey is gone or ended is left out,
+        e.g. an Understand Journey ended when its Formulation was made.
     """
     by_step: dict[UUID, Journey] = {
-        step.id: journey for journey in journeys for step in journey.steps
+        step.id: journey
+        for journey in journeys
+        if journey.status != JourneyStatus.ENDED
+        for step in journey.steps
     }
     steps = {step.id: step for journey in journeys for step in journey.steps}
     items: list[JourneyItem] = []

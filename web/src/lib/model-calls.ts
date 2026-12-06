@@ -24,6 +24,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "observations", label: "Observations" },
   { id: "patterns", label: "Patterns" },
   { id: "formulations", label: "Formulations" },
+  { id: "formulation_at_once", label: "Formulation made at once" },
   { id: "curiosities", label: "Curiosities" },
   { id: "journey_judging", label: "Journey judging" },
   { id: "journey_follow_up", label: "Journey Follow-up" },

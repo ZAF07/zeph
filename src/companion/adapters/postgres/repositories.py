@@ -85,6 +85,9 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
+    ActAsk,
+    ActAskCase,
+    ActAskUnderstand,
     AssessedObservation,
     BringUpWay,
     ChannelPhoto,
@@ -2688,6 +2691,8 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         values["journey_step"]["journey_step_id"] = str(
             values["journey_step"]["journey_step_id"]
         )
+    if values["act_ask"] is not None and values["act_ask"]["theory_id"] is not None:
+        values["act_ask"]["theory_id"] = str(values["act_ask"]["theory_id"])
     return values
 
 
@@ -2720,8 +2725,8 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
     said why no Curiosity was asked, held a Learning Aim, named the
-    Formulations its Read drew on or took a Journey Step, reads as having
-    none.
+    Formulations its Read drew on, took a Journey Step or read a direct
+    ask for help, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2795,6 +2800,32 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             for formulation_id in stored.get("formulations_said") or []
         ),
         journey_step=_to_taken_journey_step(stored.get("journey_step")),
+        act_ask=_to_act_ask(stored.get("act_ask")),
+    )
+
+
+def _to_act_ask(stored: dict[str, Any] | None) -> ActAsk | None:
+    """Turn a saved direct ask for help back into one.
+
+    Args:
+        stored: The ask as saved; None for a form with none, or one saved
+            before direct asks.
+
+    Returns:
+        The ask; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return ActAsk(
+        case=ActAskCase(stored["case"]),
+        about=stored["about"],
+        quote=stored["quote"],
+        observation_type=ObservationType(stored["observation_type"]),
+        understand=(
+            ActAskUnderstand(stored["understand"]) if stored["understand"] else None
+        ),
+        practices_now=stored["practices_now"],
+        theory_id=UUID(stored["theory_id"]) if stored["theory_id"] else None,
     )
 
 
@@ -6789,6 +6820,40 @@ class PostgresObservationRepository:
                 .limit(1)
             ).first()
         return found is not None
+
+    def get(self, observation_id: UUID) -> Observation | None:
+        """Read one Observation.
+
+        Args:
+            observation_id: The Observation's ID.
+
+        Returns:
+            The Observation; None if it is gone.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                select(observations).where(observations.c.id == observation_id)
+            ).first()
+        return _to_observation(row) if row is not None else None
+
+    def message_ids_with_observations(self, message_ids: Sequence[UUID]) -> set[UUID]:
+        """Tell which of some messages already gave an Observation.
+
+        Args:
+            message_ids: The messages.
+
+        Returns:
+            The IDs of those an Observation came from.
+        """
+        if not message_ids:
+            return set()
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(observations.c.message_id)
+                .where(observations.c.message_id.in_(list(message_ids)))
+                .distinct()
+            ).all()
+        return {row.message_id for row in rows}
 
     def list_closest_earlier(
         self,

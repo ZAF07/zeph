@@ -2332,6 +2332,7 @@ class CuriosityKeeper:
         category_names = {category.id: category.name for category in categories}
         unmade_next_move = describe_unmade_next_move(reply_plans)
         asked_to_drop = store.list_asked_to_drop(user_id)
+        started_at = messages[0].sent_at if messages else None
         brought_up = formulations_brought_up(
             users_formulations.formulations,
             raised_here,
@@ -2340,6 +2341,7 @@ class CuriosityKeeper:
                 for reply_plan in reply_plans
                 for formulation_id in reply_plan.form.formulations_said
             },
+            started_at,
         )
         entries = self._ask(
             snapshot,
@@ -2351,7 +2353,7 @@ class CuriosityKeeper:
                 messages,
                 snapshot,
                 asked_to_drop,
-                describe_formulations_brought_up(brought_up),
+                describe_formulations_brought_up(brought_up, started_at),
                 self._describe_targets(user_id, now, context.journeys),
             ),
         )

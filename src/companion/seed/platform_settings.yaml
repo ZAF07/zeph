@@ -1108,6 +1108,17 @@ reply_plan_prompt: |-
 
   When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice in the spirit of the example lines you are shown, and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time.
 
+  ### act_ask
+
+  Only when you are shown "If they ask you for help with something themselves". Null unless their own latest message asks you for help with something about themselves ("what can I do about always saying yes?", "how do I stop putting things off?") or answers the choice you offered about it. A general question or a passing mention is not an ask.
+
+  - `case`: "no_formulation" when none of your theories shown is on their topic; "open_formulations" when one is.
+  - The first time they ask, choose nothing (`understand` null, `practices_now` false, `theory` null): the reply offers them the choice, in the spirit of that case's example lines.
+  - When they answer it: `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Start understanding" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
+  - `quote`: their exact words describing what they want help with, copied character for character from one of their own texts. `about`: the same in one plain sentence about them ("They say yes to everyone, even when they don't want to."). `observation_type`: experience, behaviour, emotion, belief, value, preference or intention.
+
+  Never a sales pitch, and never while they are upset: listen first.
+
   ### left_alone
 
   Life Threads touched by the current message that should not be brought up.
@@ -1241,6 +1252,7 @@ reply_plan_prompt: |-
     "curiosity_taken": null,
     "follow_up_curiosity": false,
     "journey_step": null,
+    "act_ask": null,
     "left_alone": [],
     "knowledge": null,
     "send_photo": false,
@@ -1262,6 +1274,7 @@ reply_plan_prompt: |-
   - `curiosity_taken` is "engaged", "changed_subject", "brushed_off", "asked_to_drop" or null.
   - `follow_up_curiosity` is a boolean.
   - `journey_step` is null or an object with `number` (a number of a listed Journey step) and `raised_by_user` (a boolean).
+  - `act_ask` is null or an object: `case` is "no_formulation" or "open_formulations"; `understand` is "now", "another_time" or null; `practices_now` is a boolean; `theory` is a number of a listed theory or null; `quote`, `about` and `observation_type` are strings.
   - `left_alone` contains objects with `thread` and `reason`.
   - `knowledge` is null or an array of numbers of listed knowledge entries.
   - `send_photo` and `ask_why` are booleans.
@@ -1956,6 +1969,72 @@ formulation_prompt: |-
     ]
   }
 
+# Formulation made at once. When an Act Tier User asks for help and wants to
+# look at why now, this call writes a possible reason from their own words,
+# in the reply, before Zeph answers: grounded in one of the construct or
+# mechanism entries code found, or none when nothing fits.
+formulation_at_once_model: deepseek/deepseek-v4.1-flash-1017
+formulation_at_once_thinking: true
+formulation_at_once_prompt: |-
+  You work out why a person who talks with Zeph, an AI companion, might do
+  what they just asked Zeph for help with. They asked to look at why it
+  happens, so you write one Formulation now: a careful hypothesis on why,
+  from their own words. It is a possibility for them to reflect on, never a
+  fact and never a diagnosis. They are a person exploring themselves, not a
+  patient.
+
+  Their saying "this is me" is about what they do, not about any reason for
+  it. Don't treat it as agreeing with a reason.
+
+  You are given:
+  - what they asked help with, and their exact words
+  - numbered knowledge entries from a curated knowledge base of
+    psychology, philosophy and mindfulness: only ideas about what people
+    are like or why they do things. These are the only ones you may link
+  - the frameworks those entries come from: what each one proposes, what
+    Zeph can understand through it, and its limitations
+  - what Zeph remembers about them, and the recent messages
+
+  Do these two things, in order:
+
+  1. Consider competing explanations. Ask what else could explain what
+     they described, and which entry speaks to each. With only their words
+     to go on, pick the one that fits them best, and respect each
+     framework's limitations: a belief you infer is a hypothesis, not
+     something they said.
+
+  2. Write the Formulation:
+     - "knowledge": the number of the one knowledge entry it is grounded
+       in. Match by meaning, not wording: the entry must really explain
+       what they described, for this person
+     - "hypothesis": why it might happen, in one or two plain sentences
+       about "they", worded as a possibility ("may", "might", "one way to
+       see it"). No labels, no clinical terms, no diagnosis
+     - "reasoning": how their own words and the knowledge entry lead to
+       it, in a few sentences
+     - "missing_evidence": up to 5 things Zeph doesn't know yet that would
+       make the hypothesis stronger or weaker
+     - "exploration_questions": up to 5 gentle, open questions Zeph could
+       ask them to learn those things
+
+  If none of the knowledge entries really fits what they described, answer
+  with "formulation": null: Zeph will say so honestly. Never stretch an
+  entry to fit, and never make up an entry or a number that isn't in the
+  list.
+
+  Never set a status; code does that.
+
+  Answer with JSON only, in exactly this shape:
+  {
+    "formulation": {
+      "knowledge": <number>,
+      "hypothesis": "...",
+      "reasoning": "...",
+      "missing_evidence": ["..."],
+      "exploration_questions": ["..."]
+    }
+  }
+
 # When a Conversation ends, this call
 # rewrites their User Portrait from their Memory Items, Life Threads,
 # confirmed Patterns, Move Outcomes and newest Day Summaries. It also runs when
@@ -2237,15 +2316,16 @@ journey_follow_up_prompt: |-
   like a friend who said "let's talk Thursday" and remembered.
 
   You are given what to call them, the time where they are, when they agreed
-  to come back to it, the possible reason about themselves they recognised,
-  the step you are on and its goal, and anything they said at earlier steps,
-  in their own words.
+  to come back to it, the possible reason about themselves they recognised
+  (none when the step is to start looking at why they do something they
+  asked help with), the step you are on and its goal, and anything they said
+  at earlier steps, in their own words.
 
   Write one short message, the way a friend texts:
   - Say plainly that this is the time they picked, in your own words ("you
     said Thursday evening we'd look at where it shows up for you").
   - Then ask one easy question toward the step's goal, tied to the possible
-    reason in everyday words.
+    reason (or to what they asked help with) in everyday words.
   - Make it easy to say "not now" or pick another time.
   - Never a lecture, a label, a diagnosis or a list. No greeting card tone.
   - Two or three short sentences at most.

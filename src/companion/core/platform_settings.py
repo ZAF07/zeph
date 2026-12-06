@@ -297,6 +297,9 @@ PATTERN_FADE = Setting("pattern_fade_days", read_days)
 FORMULATION_MODEL = Setting("formulation_model", read_text)
 FORMULATION_THINKING = Setting("formulation_thinking", read_on_off)
 FORMULATION_PROMPT = Setting("formulation_prompt", read_text)
+FORMULATION_AT_ONCE_MODEL = Setting("formulation_at_once_model", read_text)
+FORMULATION_AT_ONCE_THINKING = Setting("formulation_at_once_thinking", read_on_off)
+FORMULATION_AT_ONCE_PROMPT = Setting("formulation_at_once_prompt", read_text)
 FORMULATION_CALLS_PER_CONVERSATION_END = Setting(
     "formulation_calls_per_conversation_end", read_whole_number
 )
@@ -1073,6 +1076,30 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         FORMULATION_THINKING.key,
         "Formulation thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_AT_ONCE_PROMPT.key,
+        "Formulation made at once prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the step that writes a possible reason at once, when an Act "
+            "Tier User asks for help and wants to look at why now, how to write "
+            "it from their own words, grounded in one of the construct or "
+            "mechanism entries it is shown. Runs in the reply, before Zeph "
+            "answers."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_AT_ONCE_MODEL.key,
+        "Formulation made at once model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_AT_ONCE_THINKING.key,
+        "Formulation made at once thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -2124,6 +2151,22 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=FORMULATION_PROMPT.key,
         model_key=FORMULATION_MODEL.key,
         thinking_key=FORMULATION_THINKING.key,
+    ),
+    CoreService(
+        name="Formulation made at once",
+        runs_when=(
+            "In the reply, when an Act Tier User asks for help and wants to look "
+            "at why now"
+        ),
+        description=(
+            "Writes a possible reason at once from what the User just said, "
+            "grounded in one construct or mechanism entry it is shown, or says "
+            "none fits. Code keeps their words as an Observation, refuses a link "
+            "to an entry it didn’t show, and tells the reply to share it."
+        ),
+        prompt_key=FORMULATION_AT_ONCE_PROMPT.key,
+        model_key=FORMULATION_AT_ONCE_MODEL.key,
+        thinking_key=FORMULATION_AT_ONCE_THINKING.key,
     ),
     CoreService(
         name="Curiosity keeping",

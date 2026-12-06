@@ -52,6 +52,13 @@ REACTIONS_HEADER = (
     "subject or gave it a short non-answer:"
 )
 
+MADE_AT_ONCE_NOTE = (
+    " (Made in this Conversation from their own words, because they asked to "
+    "look at why. What they said before it was told describes what they do, "
+    "not this reason: it is never a reaction. Judge only how they took this "
+    "possible reason once it was told.)"
+)
+
 
 @dataclass(frozen=True)
 class UsersFormulations:
@@ -506,6 +513,7 @@ def formulations_brought_up(
     formulations: Sequence[Formulation],
     raised_here: Sequence[Curiosity],
     said_in_reads: Collection[UUID],
+    started_at: datetime | None = None,
 ) -> dict[int, Formulation]:
     """List the Formulations Zeph brought up in a Conversation, numbered.
 
@@ -514,18 +522,33 @@ def formulations_brought_up(
         raised_here: The Curiosities raised in the Conversation, a
             Check-in's included.
         said_in_reads: The Formulations its said Reads drew on, by ID.
+        started_at: When the Conversation started; None to leave out those
+            shared in it some other way.
 
     Returns:
-        Those a raised Curiosity shares or explores, or a said Read drew
-        on, by number from 1, the first written first; a rejected one is
-        left out, since its reaction can't change. A Journey Curiosity
-        that only targets a Formulation doesn't bring it up.
+        Those a raised Curiosity shares or explores, a said Read drew on,
+        or that were shared since the Conversation started (one an Act Tier
+        User asked for), by number from 1, the first written first; a
+        rejected one is left out, since its reaction can't change. A
+        Journey Curiosity that only targets a Formulation doesn't bring it
+        up.
     """
-    brought_up_ids = {
-        curiosity.formulation_id
-        for curiosity in raised_here
-        if curiosity.formulation_id is not None and curiosity.aim in FORMULATION_AIMS
-    } | set(said_in_reads)
+    brought_up_ids = (
+        {
+            curiosity.formulation_id
+            for curiosity in raised_here
+            if curiosity.formulation_id is not None
+            and curiosity.aim in FORMULATION_AIMS
+        }
+        | set(said_in_reads)
+        | {
+            formulation.id
+            for formulation in formulations
+            if started_at is not None
+            and formulation.shared_at is not None
+            and formulation.shared_at >= started_at
+        }
+    )
     brought_up = [
         formulation
         for formulation in formulations
@@ -534,11 +557,16 @@ def formulations_brought_up(
     return dict(enumerate(brought_up, start=1))
 
 
-def describe_formulations_brought_up(brought_up: Mapping[int, Formulation]) -> str:
+def describe_formulations_brought_up(
+    brought_up: Mapping[int, Formulation], started_at: datetime | None = None
+) -> str:
     """Write the Formulations brought up, for the Curiosity keeping model to judge.
 
     Args:
         brought_up: The Formulations, by number.
+        started_at: When the Conversation started; one made at once since
+            then is marked, so their own words before it was told aren't
+            read as recognising it. None to mark none.
 
     Returns:
         The section with a blank line before it; "" when none was brought
@@ -548,6 +576,13 @@ def describe_formulations_brought_up(brought_up: Mapping[int, Formulation]) -> s
         return ""
     lines = "\n".join(
         f"[{number}] {formulation.hypothesis}"
+        + (
+            MADE_AT_ONCE_NOTE
+            if started_at is not None
+            and formulation.observation_id is not None
+            and formulation.created_at >= started_at
+            else ""
+        )
         for number, formulation in brought_up.items()
     )
     return f"\n\n{REACTIONS_HEADER}\n{lines}"

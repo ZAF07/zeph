@@ -168,7 +168,8 @@ def describe_conversation_to_observe(
             sent.
 
     Returns:
-        The Conversation, the User's messages numbered with their exact text
+        The Conversation, the User's messages numbered with their exact text,
+        those that already gave an Observation marked and without a number,
         and the Companion's lines without a number.
     """
     numbers_by_id = {
@@ -180,6 +181,8 @@ def describe_conversation_to_observe(
             lines.append(f"Zeph: {readable_content(message, time_zone)}")
         elif message.id in numbers_by_id:
             lines.append(f"[{numbers_by_id[message.id]}] Person: {message.content}")
+        elif message.content:
+            lines.append(f"Person (already kept): {message.content}")
     return "The Conversation:\n" + "\n".join(lines)
 
 
@@ -218,7 +221,9 @@ class ObservationKeeper:
         """Write the Observations of an ended Conversation.
 
         An unreadable answer is asked again once; if it is still unreadable
-        nothing is saved.
+        nothing is saved. A message that already gave an Observation (one
+        kept at once, when an Act Tier User asked for help) isn't numbered,
+        so it never gives a second; it is still shown, as context.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -232,7 +237,18 @@ class ObservationKeeper:
             Exception: Whatever the chat model or the embedder raises;
                 nothing is saved then.
         """
-        messages_by_number = dict(enumerate(incoming_messages(messages), start=1))
+        theirs = incoming_messages(messages)
+        already_observed = (
+            self._repositories.observations.message_ids_with_observations(
+                [message.id for message in theirs]
+            )
+        )
+        messages_by_number = dict(
+            enumerate(
+                [message for message in theirs if message.id not in already_observed],
+                start=1,
+            )
+        )
         if not messages_by_number:
             return []
         entries = self._ask(

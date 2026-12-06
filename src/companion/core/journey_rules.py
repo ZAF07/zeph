@@ -31,6 +31,7 @@ from companion.core.platform_settings import (
 )
 
 STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
+    JourneyStage.UNDERSTAND: (JourneyStepName.START_UNDERSTANDING,),
     JourneyStage.REFLECT: (
         JourneyStepName.MEANING,
         JourneyStepName.ORIGINS,
@@ -47,6 +48,10 @@ STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
     ),
 }
 STEP_GOALS: Mapping[JourneyStepName, str] = {
+    JourneyStepName.START_UNDERSTANDING: (
+        "Whether they want to start looking at why they do what they asked help "
+        "with: now, or at a day and time they pick."
+    ),
     JourneyStepName.MEANING: (
         "Where this pattern shows up in their life: the people, places and "
         "moments where they notice it, in their own words."
@@ -62,6 +67,7 @@ STEP_GOALS: Mapping[JourneyStepName, str] = {
     JourneyStepName.REVIEW: "Whether it is working: keep, adjust or swap.",
 }
 STEP_NAMES: Mapping[JourneyStepName, str] = {
+    JourneyStepName.START_UNDERSTANDING: "Start understanding",
     JourneyStepName.MEANING: "Meaning",
     JourneyStepName.ORIGINS: "Origins",
     JourneyStepName.COSTS_AND_GAINS: "Costs and gains",
@@ -74,10 +80,13 @@ STEP_NAMES: Mapping[JourneyStepName, str] = {
     JourneyStepName.REVIEW: "Review",
 }
 STAGE_TIERS: Mapping[JourneyStage, Tier] = {
+    JourneyStage.UNDERSTAND: Tier.ACT,
     JourneyStage.REFLECT: Tier.REFLECT,
     JourneyStage.ACT: Tier.ACT,
 }
-OFFERED_STEPS = frozenset(STEPS_BY_STAGE[JourneyStage.REFLECT])
+OFFERED_STEPS = frozenset(
+    {JourneyStepName.START_UNDERSTANDING, *STEPS_BY_STAGE[JourneyStage.REFLECT]}
+)
 FINAL_STEPS = frozenset({JourneyStepName.WHAT_I_SEE_NOW})
 FEWEST_BRUSH_OFFS_TO_PAUSE = 2
 WEEK = timedelta(days=7)
@@ -197,6 +206,63 @@ def new_journey(
             for name in STEPS_BY_STAGE[stage]
         ),
     )
+
+
+def understand_journey(
+    user_id: UUID, observation_id: UUID, about: str, now: datetime
+) -> Journey:
+    """Make the Understand Journey of an Act Tier User who chose another time.
+
+    Its one step is in progress at once, so the time they pick is judged
+    and kept, and its Follow-up starts it then.
+
+    Args:
+        user_id: The User.
+        observation_id: The Observation kept from what they asked help with.
+        about: What they asked help with, in one plain sentence about them.
+        now: When they chose.
+
+    Returns:
+        An active Journey with no Formulation, its step in progress, its
+        goal naming what they asked help with.
+    """
+    journey = replace(
+        new_journey(user_id, None, JourneyStage.UNDERSTAND, now),
+        observation_id=observation_id,
+    )
+    step = journey.steps[0]
+    goal = (
+        f"Whether they want to start looking at why, now or at a day and time "
+        f"they pick, about what they asked help with: {about}"
+    )
+    return with_step(
+        journey,
+        step.id,
+        now,
+        lambda found: replace(found, goal=goal, status=JourneyStepStatus.IN_PROGRESS),
+    )
+
+
+def practices_now_journey(
+    user_id: UUID, formulation_id: UUID | None, now: datetime
+) -> Journey:
+    """Make the Act Journey of an Act Tier User who wants practices now.
+
+    It starts at "pick a practice": "choose a change" is skipped, since
+    they already said what they want help with.
+
+    Args:
+        user_id: The User.
+        formulation_id: The Formulation it is about; None for none.
+        now: When they chose.
+
+    Returns:
+        An active Act Journey with "pick a practice" in progress.
+    """
+    journey = new_journey(user_id, formulation_id, JourneyStage.ACT, now)
+    by_name = {step.step: step for step in journey.steps}
+    skipped = skip_step(journey, by_name[JourneyStepName.CHOOSE_A_CHANGE].id, now)
+    return start_step(skipped, by_name[JourneyStepName.PICK_A_PRACTICE].id, now)
 
 
 def next_step(journey: Journey) -> JourneyStep | None:

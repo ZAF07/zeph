@@ -1616,6 +1616,28 @@ class ObservationRepository(Protocol):
         """
         ...
 
+    def get(self, observation_id: UUID) -> Observation | None:
+        """Read one Observation.
+
+        Args:
+            observation_id: The Observation's ID.
+
+        Returns:
+            The Observation; None if it is gone.
+        """
+        ...
+
+    def message_ids_with_observations(self, message_ids: Sequence[UUID]) -> set[UUID]:
+        """Tell which of some messages already gave an Observation.
+
+        Args:
+            message_ids: The messages.
+
+        Returns:
+            The IDs of those an Observation came from.
+        """
+        ...
+
     def list_closest_earlier(
         self,
         user_id: UUID,

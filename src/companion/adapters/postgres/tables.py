@@ -719,7 +719,15 @@ journeys = Table(
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
-    CheckConstraint("stage IN ('reflect', 'act')", name="ck_journeys_stage"),
+    Column(
+        "observation_id",
+        Uuid,
+        ForeignKey("observations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    CheckConstraint(
+        "stage IN ('understand', 'reflect', 'act')", name="ck_journeys_stage"
+    ),
     CheckConstraint(
         "status IN ('active', 'paused', 'ended')", name="ck_journeys_status"
     ),

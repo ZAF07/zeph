@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from companion.core.act_ask import AskContext, DirectAsk
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
 from companion.core.journeys import JourneySteering
@@ -44,7 +45,10 @@ class ReplyService:
     is composed, in its strict priority order, a small check asks whether
     it brought up the Check-in it was offered, and it is delivered, and the
     Threads and Curiosities it brought up are marked raised and the Journey
-    step it took is kept. A struggling
+    step it took is kept. When an Act Tier User asks for help directly,
+    what the reply does about it (a Formulation made at once, its
+    Observation, a Journey) is worked out before the reply is written and
+    kept once it is sent. A struggling
     User is offered none of their Shared Photos back unless they asked for
     one.
     Every step reads the User from the same snapshot.
@@ -66,6 +70,7 @@ class ReplyService:
         recent_messages: RecentMessagesReader,
         model_call_log: ModelCallLog,
         journey_steering: JourneySteering,
+        direct_ask: DirectAsk,
     ) -> None:
         """Set up the service.
 
@@ -92,6 +97,8 @@ class ReplyService:
                 on the Reply Plan's shape.
             journey_steering: Lists the Journey steps each reply may take,
                 and keeps the one it took.
+            direct_ask: Works out what a reply does when an Act Tier User
+                asks for help, before it is written, and keeps it once sent.
         """
         self._reply_gate = reply_gate
         self._conversations = conversations
@@ -107,6 +114,7 @@ class ReplyService:
         self._recent_messages = recent_messages
         self._model_call_log = model_call_log
         self._journey_steering = journey_steering
+        self._direct_ask = direct_ask
 
     def handle(
         self, message: MessageToAnswer, snapshot: UserSnapshot, attempt: ReplyAttempt
@@ -181,6 +189,22 @@ class ReplyService:
             understanding.form.look_up_past,
         )
         knowledge = self._knowledge_retrieval.recall(snapshot, plan.knowledge)
+        asked = self._direct_ask.prepare(
+            snapshot,
+            plan.act_ask,
+            AskContext(
+                recent=recent,
+                theories=planned.theories or {},
+                taken_step_id=(
+                    plan.journey_step.journey_step_id if plan.journey_step else None
+                ),
+            ),
+        )
+        guidance = planned.reply_guidance
+        if asked is not None and asked.reply_section:
+            guidance = replace(
+                guidance, plan=f"{guidance.plan}\n\n{asked.reply_section}"
+            )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
             if planned.check_in is not None
@@ -193,7 +217,7 @@ class ReplyService:
                 snapshot,
                 memory.text,
                 knowledge,
-                guidance=planned.reply_guidance,
+                guidance=guidance,
                 optional_offers=(
                     [
                         ReplyOffer(
@@ -234,12 +258,13 @@ class ReplyService:
         self._journey_steering.record_taken(
             snapshot, message.conversation_id, plan.journey_step, journey_steps
         )
+        self._direct_ask.record(snapshot, message.conversation_id, asked)
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
-        asked = self._curiosity_raiser.mark_asked(
+        curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts
         )
         if planned.shape is None or not plan.curiosities:
             return
-        shape = replace(planned.shape, curiosity_asked=bool(asked))
+        shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))
         if shape != planned.shape:
             self._model_call_log.record_reply_plan_shape(snapshot, shape)

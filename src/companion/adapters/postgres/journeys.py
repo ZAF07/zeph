@@ -79,6 +79,7 @@ def journey_from_row(row: Any, steps: list[JourneyStep]) -> Journey:
         pause_until=row.pause_until,
         no_count=row.no_count,
         brush_offs=row.brush_offs,
+        observation_id=row.observation_id,
     )
 
 
@@ -159,6 +160,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         "pause_until": journey.pause_until,
         "no_count": journey.no_count,
         "brush_offs": journey.brush_offs,
+        "observation_id": journey.observation_id,
         "created_at": journey.created_at,
         "updated_at": journey.updated_at,
     }

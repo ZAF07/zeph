@@ -598,6 +598,7 @@ def reply_plan_answer(
     learning_aim: object = None,
     formulations_said: object = None,
     journey_step: object = None,
+    act_ask: object = None,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -646,6 +647,9 @@ def reply_plan_answer(
         journey_step: The Journey step taken, e.g. {"number": 1,
             "raised_by_user": false}, or anything else a model might write
             there; None leaves it out of the answer.
+        act_ask: An Act Tier User's direct ask, e.g. {"case":
+            "no_formulation", "about": "...", "understand": "now"}, or
+            anything else a model might write there; None leaves it out.
 
     Returns:
         The form as JSON.
@@ -681,6 +685,8 @@ def reply_plan_answer(
         answer["formulations_said"] = formulations_said
     if journey_step is not None:
         answer["journey_step"] = journey_step
+    if act_ask is not None:
+        answer["act_ask"] = act_ask
     return json.dumps(answer)
 
 
@@ -725,6 +731,7 @@ class ScriptedChatModel:
         life_map_prompt: str = "",
         journey_judging_prompt: str = "",
         journey_follow_up_prompt: str = "",
+        formulation_at_once_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -756,6 +763,8 @@ class ScriptedChatModel:
                 judging call.
             journey_follow_up_prompt: The prompt that ends a Journey
                 Follow-up call's instructions, after the Persona.
+            formulation_at_once_prompt: The instructions that mark a
+                Formulation-made-at-once call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -774,6 +783,7 @@ class ScriptedChatModel:
         self._journey_judging_answers: list[str | Exception] = []
         self._journey_follow_up_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
+        self._formulation_at_once_answers: list[str | Exception] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
         self.safeguard_prompt = safeguard_prompt
@@ -791,6 +801,7 @@ class ScriptedChatModel:
         self.journey_judging_prompt = journey_judging_prompt
         self.journey_follow_up_prompt = journey_follow_up_prompt
         self.formulation_prompt = formulation_prompt
+        self.formulation_at_once_prompt = formulation_at_once_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
@@ -808,6 +819,7 @@ class ScriptedChatModel:
         self.journey_judging_calls: list[ChatModelCall] = []
         self.journey_follow_up_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
+        self.formulation_at_once_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
         self.call_order: list[str] = []
@@ -946,6 +958,14 @@ class ScriptedChatModel:
                 should get them.
         """
         self._formulation_answers.extend(answers)
+
+    def script_formulation_at_once(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Formulation-made-at-once calls.
+
+        Args:
+            answers: The answers, or failures to raise, in order.
+        """
+        self._formulation_at_once_answers.extend(answers)
 
     def script_move_outcome_keeping(self, *answers: str | Exception) -> None:
         """Queue Move Outcome keeping answers, one per call.
@@ -1107,6 +1127,17 @@ class ScriptedChatModel:
                 self._pattern_answers.pop(0)
                 if self._pattern_answers
                 else json.dumps({"links": [], "new_patterns": []})
+            )
+        elif (
+            self.formulation_at_once_prompt
+            and instructions == self.formulation_at_once_prompt
+        ):
+            self.formulation_at_once_calls.append(call)
+            self.call_order.append("formulation_at_once")
+            answer = (
+                self._formulation_at_once_answers.pop(0)
+                if self._formulation_at_once_answers
+                else json.dumps({"formulation": None})
             )
         elif self.formulation_prompt and instructions == self.formulation_prompt:
             self.formulation_calls.append(call)
