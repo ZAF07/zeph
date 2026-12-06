@@ -95,6 +95,7 @@ def test_admin_sees_every_user_with_counts_but_no_message_text(
             "supported_and_relevant": 0,
             "set_aside": 0,
         },
+        "tier": "understand",
     }
     assert rows["user_ren@example.com"]["telegram_connected"] is False
     assert rows["user_ren@example.com"]["messages_sent"] == 0

@@ -90,6 +90,7 @@ from companion.core.scheduled_work import ScheduledWork
 from companion.core.sticker_adding import StickerAdding
 from companion.core.stickers import StickerLibraryService, StickerTools
 from companion.core.telegram_connection import TelegramConnectionService
+from companion.core.tiers import TierService
 from companion.core.typing_keeper import TypingKeeper
 from companion.core.understanding import UnderstandingService
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
@@ -176,6 +177,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     feature_service = FeatureService(
         dependencies.repositories, dependencies.clock, dependencies.dashboard_url
     )
+    tier_service = TierService(dependencies.repositories, dependencies.clock)
     user_memory_service = UserMemoryService(
         dependencies.repositories,
         dependencies.clock,
@@ -491,7 +493,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 check_in_service=check_in_service,
                 features=feature_service,
             ),
-            me_service=MeService(features=feature_service),
+            me_service=MeService(features=feature_service, tiers=tier_service),
             photo_service=photo_service,
             personal_sticker_service=personal_sticker_service,
             platform_settings_service=platform_settings_service,
@@ -503,6 +505,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             current_admin=current_admin,
             admin_user_service=AdminUserService(dependencies.repositories),
             feature_service=feature_service,
+            tier_service=tier_service,
             platform_settings_service=platform_settings_service,
             helpline_service=helpline_service,
             safeguard=safeguard,

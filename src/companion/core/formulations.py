@@ -40,6 +40,7 @@ from companion.core.models import (
     ModelStep,
     Pattern,
     PatternObservation,
+    Tier,
     UserSnapshot,
 )
 from companion.core.observations import describe_observation
@@ -778,8 +779,12 @@ def describe_formulation_call(
     stances_by_observation: Mapping[UUID, EvidenceStance],
     personal: PersonalEvidence,
     time_zone: str | None,
+    tier: Tier,
 ) -> str:
     """Write what the Formulation model is given for one call.
+
+    The knowledge entries carry only the base fields: Formulations are the
+    Understand stage.
 
     Args:
         call: The Formulation or Pattern, its Observations and the
@@ -788,6 +793,7 @@ def describe_formulation_call(
             for the Formulation being updated.
         personal: What else Zeph knows about the User.
         time_zone: The User's IANA time zone, for the days.
+        tier: The User's Tier.
 
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
@@ -804,7 +810,7 @@ def describe_formulation_call(
         "entry fits."
     )
     knowledge = "\n\n".join(
-        f"[{number}] {format_knowledge_entry(entry)}"
+        f"[{number}] {format_knowledge_entry(entry, tier, step_reads=Tier.UNDERSTAND)}"
         for number, entry in call.knowledge_by_number.items()
     )
     return (
@@ -1004,6 +1010,7 @@ class FormulationKeeper:
                 stances_by_observation,
                 self._gather_personal_evidence(user_id, remembered, embedding),
                 snapshot.user.time_zone,
+                snapshot.tier,
             ),
         )
         if answer is None:

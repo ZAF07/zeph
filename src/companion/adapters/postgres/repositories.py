@@ -43,6 +43,7 @@ from companion.adapters.postgres.tables import (
     curiosities,
     daily_usage,
     day_summaries,
+    everyone_tier,
     feature_switches,
     formulation_evidence,
     formulations,
@@ -72,6 +73,7 @@ from companion.adapters.postgres.tables import (
     understandings,
     user_feature_switches,
     user_portraits,
+    user_tiers,
     users,
 )
 from companion.core.features import feature_details
@@ -113,6 +115,7 @@ from companion.core.models import (
     DailyUsage,
     DaySummary,
     Directness,
+    EveryoneTier,
     EvidenceStance,
     Feature,
     FeatureSwitch,
@@ -166,6 +169,7 @@ from companion.core.models import (
     ObservationToSave,
     ObservationType,
     OfferedTool,
+    OwnTier,
     Pattern,
     PatternEvidence,
     PatternObservation,
@@ -189,6 +193,7 @@ from companion.core.models import (
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
+    Tier,
     ToolCallRecord,
     TraceKind,
     Understanding,
@@ -5581,6 +5586,125 @@ class PostgresCheckInRepository:
             connection.execute(delete(check_ins).where(check_ins.c.user_id == user_id))
 
 
+class PostgresTierRepository:
+    """Stores the Tier for everyone and each User's own Tier in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def get_for_everyone(self) -> EveryoneTier | None:
+        """Read the stored Tier for everyone.
+
+        Returns:
+            It with its last change; None while it was never set.
+        """
+        statement = select(
+            everyone_tier.c.tier, everyone_tier.c.changed_at, users.c.email
+        ).select_from(
+            everyone_tier.outerjoin(users, users.c.id == everyone_tier.c.changed_by)
+        )
+        with self._database.connect() as connection:
+            row = connection.execute(statement).first()
+        if row is None:
+            return None
+        return EveryoneTier(
+            tier=Tier(row.tier), changed_by_email=row.email, changed_at=row.changed_at
+        )
+
+    def save_for_everyone(
+        self, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save the Tier for everyone.
+
+        Args:
+            tier: The Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        values = {
+            "tier": tier.value,
+            "changed_at": changed_at,
+            "changed_by": changed_by,
+        }
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(everyone_tier)
+                .values(id=True, **values)
+                .on_conflict_do_update(index_elements=["id"], set_=values)
+            )
+
+    def list_for_users(self, user_ids: Sequence[UUID]) -> dict[UUID, OwnTier]:
+        """Read many Users' own Tiers, in one query.
+
+        Args:
+            user_ids: The Users.
+
+        Returns:
+            Each User's own Tier; a User following everyone's is left out.
+        """
+        statement = (
+            select(
+                user_tiers.c.user_id,
+                user_tiers.c.tier,
+                user_tiers.c.changed_at,
+                users.c.email,
+            )
+            .select_from(
+                user_tiers.outerjoin(users, users.c.id == user_tiers.c.changed_by)
+            )
+            .where(user_tiers.c.user_id.in_(user_ids))
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return {
+            row.user_id: OwnTier(
+                tier=Tier(row.tier),
+                changed_by_email=row.email,
+                changed_at=row.changed_at,
+            )
+            for row in rows
+        }
+
+    def save_for_user(
+        self, user_id: UUID, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save a User's own Tier.
+
+        Args:
+            user_id: The User.
+            tier: Their own Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        values = {
+            "tier": tier.value,
+            "changed_at": changed_at,
+            "changed_by": changed_by,
+        }
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(user_tiers)
+                .values(user_id=user_id, **values)
+                .on_conflict_do_update(index_elements=["user_id"], set_=values)
+            )
+
+    def remove_for_user(self, user_id: UUID) -> None:
+        """Remove a User's own Tier, so they follow everyone's.
+
+        Args:
+            user_id: The User.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(user_tiers).where(user_tiers.c.user_id == user_id)
+            )
+
+
 class PostgresFeatureSwitchRepository:
     """Stores each Feature's switches, for everyone and per User, in Postgres."""
 
@@ -7199,6 +7323,7 @@ def _build_repositories(
         personal_stickers=PostgresPersonalStickerRepository(database),
         check_ins=PostgresCheckInRepository(database),
         feature_switches=PostgresFeatureSwitchRepository(database),
+        tiers=PostgresTierRepository(database),
         pending_auth_account_deletions=PostgresPendingAuthAccountDeletionRepository(
             database
         ),

@@ -1181,6 +1181,34 @@ user_feature_switches = Table(
     Column("changed_at", DateTime(timezone=True), nullable=False),
 )
 
+everyone_tier = Table(
+    "everyone_tier",
+    metadata,
+    Column("id", Boolean, primary_key=True, server_default=text("true")),
+    Column("tier", Text, nullable=False),
+    Column("changed_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
+    Column("changed_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint("id", name="everyone_tier_one_row"),
+    CheckConstraint(
+        "tier IN ('understand', 'reflect', 'act')", name="everyone_tier_tier"
+    ),
+)
+
+user_tiers = Table(
+    "user_tiers",
+    metadata,
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("tier", Text, nullable=False),
+    Column("changed_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
+    Column("changed_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint("tier IN ('understand', 'reflect', 'act')", name="user_tiers_tier"),
+)
+
 pending_auth_account_deletions = Table(
     "pending_auth_account_deletions",
     metadata,

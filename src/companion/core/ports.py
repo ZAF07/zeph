@@ -27,6 +27,7 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
+    EveryoneTier,
     Feature,
     FeatureSwitch,
     Formulation,
@@ -61,6 +62,7 @@ from companion.core.models import (
     NextDueTimeChange,
     Observation,
     ObservationToSave,
+    OwnTier,
     Pattern,
     PatternEvidence,
     PatternObservation,
@@ -78,6 +80,7 @@ from companion.core.models import (
     StoredSetting,
     SupportingObservation,
     TelegramConnection,
+    Tier,
     Understanding,
     UnderstandingShape,
     User,
@@ -3060,6 +3063,62 @@ class FeatureSwitchRepository(Protocol):
         ...
 
 
+class TierRepository(Protocol):
+    """Stores the Tier for everyone and each User's own Tier."""
+
+    def get_for_everyone(self) -> EveryoneTier | None:
+        """Read the stored Tier for everyone.
+
+        Returns:
+            It with its last change; None while it was never set.
+        """
+        ...
+
+    def save_for_everyone(
+        self, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save the Tier for everyone.
+
+        Args:
+            tier: The Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        ...
+
+    def list_for_users(self, user_ids: Sequence[UUID]) -> dict[UUID, OwnTier]:
+        """Read many Users' own Tiers, in one query.
+
+        Args:
+            user_ids: The Users.
+
+        Returns:
+            Each User's own Tier; a User following everyone's is left out.
+        """
+        ...
+
+    def save_for_user(
+        self, user_id: UUID, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save a User's own Tier.
+
+        Args:
+            user_id: The User.
+            tier: Their own Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        ...
+
+    def remove_for_user(self, user_id: UUID) -> None:
+        """Remove a User's own Tier, so they follow everyone's.
+
+        Args:
+            user_id: The User.
+        """
+        ...
+
+
 @dataclass(frozen=True)
 class Repositories:
     """Every repository the core needs, so adapters can be swapped as one.
@@ -3097,6 +3156,7 @@ class Repositories:
     personal_stickers: PersonalStickerRepository
     check_ins: CheckInRepository
     feature_switches: FeatureSwitchRepository
+    tiers: TierRepository
     pending_auth_account_deletions: PendingAuthAccountDeletionRepository
     model_calls: ModelCallRepository
     transaction: Callable[[], AbstractContextManager["Transaction"]]

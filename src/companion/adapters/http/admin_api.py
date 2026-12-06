@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from datetime import date, datetime, time
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import (
@@ -33,6 +33,7 @@ from companion.core.models import (
     CheckInScheduleEntry,
     CheckInStatus,
     CuriosityTreatment,
+    EveryoneTier,
     Feature,
     FeatureReason,
     FeatureStatus,
@@ -65,12 +66,14 @@ from companion.core.models import (
     RiskType,
     SafeguardEventOverview,
     StoredSetting,
+    Tier,
     TraceKind,
     UnderstandingShape,
     User,
     UserFeatureSwitch,
     UserOverview,
     UserRole,
+    UserTierStatus,
 )
 from companion.core.moves import MoveService
 from companion.core.needs import NeedService
@@ -82,6 +85,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.safeguard import Safeguard
 from companion.core.stickers import StickerLibraryService
+from companion.core.tiers import TierService
 from companion.core.usage import UsageLimiter
 
 
@@ -102,6 +106,7 @@ class AdminUserResponse(BaseModel):
     observation_count: int
     pattern_count: int
     formulation_counts: dict[FormulationStatus, int]
+    tier: Tier
 
 
 class HeldBackResponse(BaseModel):
@@ -268,6 +273,39 @@ class UserFeatureSwitchRequest(BaseModel):
     """Whether a Feature should be default, on or off for one User."""
 
     switch: UserFeatureSwitch
+
+
+class EveryoneTierResponse(BaseModel):
+    """The Tier for everyone and its last change."""
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+class EveryoneTierRequest(BaseModel):
+    """The new Tier for everyone."""
+
+    tier: Tier
+
+
+class UserTierResponse(BaseModel):
+    """Which Tier one User has, and the choice an Admin made for them.
+
+    `choice` is "default" while they follow everyone's Tier.
+    """
+
+    tier: Tier
+    choice: Literal["default"] | Tier
+    everyone: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+class UserTierRequest(BaseModel):
+    """One User's own Tier, or "default" to follow everyone's."""
+
+    choice: Literal["default"] | Tier
 
 
 class ExtraPromptResponse(BaseModel):
@@ -1247,6 +1285,41 @@ def to_limit_response(key: str) -> LimitResponse:
     return LimitResponse(key=key, label=setting.label, hint=setting.hint)
 
 
+def to_everyone_tier_response(everyone: EveryoneTier) -> EveryoneTierResponse:
+    """Describe the Tier for everyone for the admin area.
+
+    Args:
+        everyone: The Tier for everyone with its last change.
+
+    Returns:
+        The response body.
+    """
+    return EveryoneTierResponse(
+        tier=everyone.tier,
+        changed_by_email=everyone.changed_by_email,
+        changed_at=everyone.changed_at,
+    )
+
+
+def to_user_tier_response(tier_status: UserTierStatus) -> UserTierResponse:
+    """Describe one User's Tier for the admin area.
+
+    Args:
+        tier_status: Which Tier they have, and whether it is their own.
+
+    Returns:
+        The response body.
+    """
+    own = tier_status.own
+    return UserTierResponse(
+        tier=tier_status.tier,
+        choice=own.tier if own is not None else "default",
+        everyone=tier_status.everyone,
+        changed_by_email=own.changed_by_email if own is not None else None,
+        changed_at=own.changed_at if own is not None else None,
+    )
+
+
 def to_feature_response(switch: FeatureSwitch) -> FeatureResponse:
     """Describe a Feature's switch for everyone for the admin area.
 
@@ -1287,11 +1360,12 @@ def to_user_feature_response(status: FeatureStatus) -> UserFeatureResponse:
     )
 
 
-def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
+def to_admin_user_response(overview: UserOverview, tier: Tier) -> AdminUserResponse:
     """Describe a User for the admin area.
 
     Args:
         overview: The User and their activity counts.
+        tier: The User's Tier.
 
     Returns:
         The response body.
@@ -1314,6 +1388,7 @@ def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
             status: overview.formulation_counts.get(status, 0)
             for status in FormulationStatus
         },
+        tier=tier,
     )
 
 
@@ -1357,6 +1432,7 @@ def build_admin_api_router(
     current_admin: Callable[..., User],
     admin_user_service: AdminUserService,
     feature_service: FeatureService,
+    tier_service: TierService,
     platform_settings_service: PlatformSettingsService,
     helpline_service: HelplineService,
     safeguard: Safeguard,
@@ -1381,6 +1457,7 @@ def build_admin_api_router(
         current_admin: The dependency that lets only Admins through.
         admin_user_service: Lists Users and changes roles.
         feature_service: Reads and changes each Feature's switch.
+        tier_service: Reads and changes the Tier for everyone and per User.
         platform_settings_service: Reads and changes platform settings.
         helpline_service: Manages Helplines and the international fallback.
         safeguard: Lists Safeguard Events.
@@ -1409,10 +1486,12 @@ def build_admin_api_router(
         Returns:
             The Users, newest sign-up first.
         """
+        overviews = admin_user_service.list_users()
+        tiers = tier_service.tiers_for([overview.user.id for overview in overviews])
         return AdminUserListResponse(
             users=[
-                to_admin_user_response(overview)
-                for overview in admin_user_service.list_users()
+                to_admin_user_response(overview, tiers[overview.user.id])
+                for overview in overviews
             ]
         )
 
@@ -1481,6 +1560,70 @@ def build_admin_api_router(
             user_id, feature, request.switch, admin
         )
         return to_user_feature_response(feature_status)
+
+    @router.get("/users/{user_id}/tier")
+    def get_user_tier(user_id: UUID) -> UserTierResponse:
+        """Return which Tier one User has, and the choice made for them.
+
+        Args:
+            user_id: The User.
+
+        Returns:
+            Their Tier.
+
+        Raises:
+            CoreError: 404 if there is no such User.
+        """
+        return to_user_tier_response(tier_service.status_for(user_id))
+
+    @router.put("/users/{user_id}/tier")
+    def set_user_tier(
+        admin: Annotated[User, Depends(current_admin)],
+        user_id: UUID,
+        request: UserTierRequest,
+    ) -> UserTierResponse:
+        """Set one User's own Tier, or "default" to drop it.
+
+        Args:
+            admin: The Admin making the change.
+            user_id: The User.
+            request: Their own Tier, or "default".
+
+        Returns:
+            Their Tier after the change.
+
+        Raises:
+            CoreError: 404 if there is no such User.
+        """
+        own = None if request.choice == "default" else Tier(request.choice)
+        return to_user_tier_response(tier_service.set_for_user(user_id, own, admin))
+
+    @router.get("/tiers/everyone")
+    def get_everyone_tier() -> EveryoneTierResponse:
+        """Return the Tier for everyone.
+
+        Returns:
+            It with its last change.
+        """
+        return to_everyone_tier_response(tier_service.for_everyone())
+
+    @router.put("/tiers/everyone")
+    def set_everyone_tier(
+        admin: Annotated[User, Depends(current_admin)],
+        request: EveryoneTierRequest,
+    ) -> EveryoneTierResponse:
+        """Set the Tier for everyone.
+
+        Args:
+            admin: The Admin making the change.
+            request: The new Tier.
+
+        Returns:
+            The Tier for everyone after the change.
+        """
+        return to_everyone_tier_response(
+            tier_service.set_for_everyone(request.tier, admin)
+        )
 
     @router.get("/features")
     def list_features() -> FeaturesResponse:

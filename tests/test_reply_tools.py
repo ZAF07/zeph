@@ -30,6 +30,7 @@ from companion.core.models import (
     PersonalSticker,
     PlatformSettings,
     SharedPhoto,
+    Tier,
     TraceKind,
     User,
     UserFeatureSwitch,
@@ -107,6 +108,7 @@ def snapshot_for(user: User, *working: Feature) -> UserSnapshot:
         features=statuses,
         settings=PlatformSettings(yaml.safe_load(SEED_FILE.read_text())),
         trace=ModelCallTrace(id=uuid4(), kind=TraceKind.MESSAGE),
+        tier=Tier.UNDERSTAND,
     )
 
 

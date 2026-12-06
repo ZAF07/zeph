@@ -30,6 +30,7 @@ from companion.core.models import (
     FeatureSwitch,
     ModelCallTrace,
     PlatformSettings,
+    Tier,
     TraceKind,
     User,
     UserSnapshot,
@@ -123,6 +124,7 @@ def facts(
         features=tuple(feature_statuses(user, everyone, [])),
         settings=PlatformSettings({}),
         trace=ModelCallTrace(id=uuid4(), kind=TraceKind.MESSAGE),
+        tier=Tier.UNDERSTAND,
     )
     defaults: dict[str, Any] = {
         "telegram_chat_id": CHAT_ID,

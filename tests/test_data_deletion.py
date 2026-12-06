@@ -47,6 +47,7 @@ TABLES_KEPT_BY_DELETE_MY_DATA = (
     "daily_usage",
     "safeguard_events",
     "user_feature_switches",
+    "user_tiers",
 )
 
 

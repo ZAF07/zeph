@@ -2847,6 +2847,79 @@ class FeatureStatus:
     changed_at: datetime | None
 
 
+class Tier(StrEnum):
+    """How far Zeph goes with a User: Understand, Reflect or Act.
+
+    Each Tier is named after a stage and includes the stages below it. The
+    members are listed lowest first.
+    """
+
+    UNDERSTAND = "understand"
+    REFLECT = "reflect"
+    ACT = "act"
+
+    def includes(self, stage: "Tier") -> bool:
+        """Say whether this Tier includes a stage.
+
+        Every Reflect and Act behaviour asks this one question.
+
+        Args:
+            stage: The stage, e.g. `Tier.REFLECT`.
+
+        Returns:
+            True if the stage is this Tier or one below it.
+        """
+        order = list(Tier)
+        return order.index(stage) <= order.index(self)
+
+
+@dataclass(frozen=True)
+class EveryoneTier:
+    """The Tier for everyone and its last change.
+
+    Attributes:
+        tier: The Tier every User without their own has.
+        changed_by_email: The email of the Admin who last changed it; None if
+            it still has its starting value.
+        changed_at: When it was last changed; None if it never was.
+    """
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+@dataclass(frozen=True)
+class OwnTier:
+    """A Tier an Admin set for one User, overriding everyone's.
+
+    Attributes:
+        tier: The User's own Tier.
+        changed_by_email: The email of the Admin who set it; None if that
+            Admin's account is gone.
+        changed_at: When it was set.
+    """
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime
+
+
+@dataclass(frozen=True)
+class UserTierStatus:
+    """Which Tier a User has, and whether it is their own or everyone's.
+
+    Attributes:
+        tier: The Tier they have.
+        own: The Tier an Admin set for them; None when they follow everyone's.
+        everyone: The Tier for everyone.
+    """
+
+    tier: Tier
+    own: OwnTier | None
+    everyone: Tier
+
+
 @dataclass(frozen=True)
 class Setting[T]:
     """A platform setting's key and how to read its stored value.
@@ -3205,6 +3278,8 @@ class UserSnapshot:
         settings: The platform settings, read once for the reply or tick.
         trace: The Model Call Log trace this reply's or tick's model calls
             for the User are grouped under.
+        tier: The User's Tier: their own if an Admin set one, otherwise
+            everyone's.
     """
 
     user: User
@@ -3213,6 +3288,7 @@ class UserSnapshot:
     features: tuple[FeatureStatus, ...]
     settings: PlatformSettings
     trace: ModelCallTrace
+    tier: Tier
 
     def works(self, feature: Feature) -> bool:
         """Say whether a Feature works for the User.

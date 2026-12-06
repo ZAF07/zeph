@@ -1,6 +1,6 @@
 # 05 — Tiers, knowledge gating by Tier, Plan pages, Pricing Copy
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: 01
 

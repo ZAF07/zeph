@@ -12,6 +12,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.ports import Clock, Repositories
+from companion.core.tiers import everyone_tier_or_starting, tier_status
 from companion.core.timing import local_now, users_today
 
 
@@ -75,12 +76,13 @@ class UserSnapshotLoader:
         settings: PlatformSettings,
         trace_kind: TraceKind,
     ) -> list[UserSnapshot]:
-        """Read many Users' snapshots in three queries.
+        """Read many Users' snapshots in five queries.
 
-        The switches for everyone are read once and every User's own
-        switches in one more query. The platform settings are read by the
-        caller, once for the whole reply or tick, and shared by every snapshot.
-        Each snapshot starts its own Model Call Log trace.
+        The switches and Tier for everyone are read once, and every User's
+        own switches and own Tier in one more query each. The platform
+        settings are read by the caller, once for the whole reply or tick,
+        and shared by every snapshot. Each snapshot starts its own Model Call
+        Log trace.
 
         Args:
             user_ids: The Users.
@@ -97,9 +99,12 @@ class UserSnapshotLoader:
         everyone_switches = switches_for_everyone(
             self._repositories.feature_switches.list_for_everyone()
         )
-        switches_by_user = self._repositories.feature_switches.list_for_users(
-            [user.id for user in found]
-        )
+        found_ids = [user.id for user in found]
+        switches_by_user = self._repositories.feature_switches.list_for_users(found_ids)
+        everyone_tier = everyone_tier_or_starting(
+            self._repositories.tiers.get_for_everyone()
+        ).tier
+        own_tiers = self._repositories.tiers.list_for_users(found_ids)
         now = self._clock.now()
         return [
             UserSnapshot(
@@ -113,6 +118,7 @@ class UserSnapshotLoader:
                 ),
                 settings=settings,
                 trace=start_trace(trace_kind),
+                tier=tier_status(everyone_tier, own_tiers.get(user.id)).tier,
             )
             for user in found
         ]

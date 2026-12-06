@@ -36,6 +36,7 @@ from companion.core.models import (
     PersonalSticker,
     PreferenceChanges,
     SharedPhoto,
+    Tier,
     User,
     UserRole,
 )
@@ -66,6 +67,7 @@ class MeResponse(BaseModel):
     onboarding_completed_at: datetime | None
     role: UserRole
     changed_in_chat: dict[ChatSetting, datetime]
+    tier: Tier
 
 
 DEFAULT_CHECK_INS = CheckInSettings()
@@ -587,6 +589,7 @@ def to_me_response(me: Me) -> MeResponse:
         onboarding_completed_at=user.onboarding_completed_at,
         role=user.role,
         changed_in_chat=user.settings_changed_in_chat,
+        tier=me.tier,
     )
 
 

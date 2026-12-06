@@ -7,6 +7,7 @@ from companion.core.models import (
     Feature,
     KnowledgeEntry,
     KnowledgeLookup,
+    Tier,
     UserSnapshot,
 )
 from companion.core.platform_settings import (
@@ -51,18 +52,28 @@ def fuse_rankings(
     return [entries[version_id] for version_id in best_first[: max(limit, 0)]]
 
 
-def format_knowledge_entry(entry: KnowledgeEntry) -> str:
-    """Write one knowledge entry as the reply reads it.
+def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) -> str:
+    """Write one knowledge entry for a prompt, with only the fields allowed.
 
-    It names the knowledge version, so the Model Call Log shows which one a
-    reply used.
+    This is the only place knowledge fields are gated by Tier. Every Tier
+    gets the base fields (definition, explanation, mechanism, limitations,
+    claims and sources). The Reflect fields (`origins`,
+    `reflection_questions`, `misreadings`) are added when both the User's
+    Tier and the step include Reflect; the Act fields (`steps`, `dose`,
+    `signs_its_working`, `obstacles`) when both include Act. `not_when` is
+    always added: safety is never held back. It names the knowledge version,
+    so the Model Call Log shows which one a prompt used.
 
     Args:
         entry: The published knowledge version.
+        tier: The User's Tier.
+        step_reads: The deepest stage whose fields the step reads, e.g.
+            `Tier.ACT` for everyday replies, `Tier.UNDERSTAND` for a step that
+            reads only the base fields.
 
     Returns:
-        Its name, type, version, definition, explanation, mechanism,
-        limitations, claims and sources, one per line.
+        Its name, type and version, then each allowed field that is filled,
+        one per line or list.
     """
     framework = f", {entry.framework}" if entry.framework else ""
     lines = [
@@ -84,15 +95,90 @@ def format_knowledge_entry(entry: KnowledgeEntry) -> str:
         )
     if entry.sources:
         lines.append(f"Sources: {'; '.join(entry.sources)}")
+    if tier.includes(Tier.REFLECT) and step_reads.includes(Tier.REFLECT):
+        lines.extend(describe_reflect_fields(entry))
+    if tier.includes(Tier.ACT) and step_reads.includes(Tier.ACT):
+        lines.extend(describe_act_fields(entry))
+    if entry.not_when:
+        lines.append("Not right when:")
+        lines.extend(f"- {note.situation}: {note.why}" for note in entry.not_when)
     return "\n".join(lines)
 
 
-def format_knowledge(entries: Sequence[KnowledgeEntry], intro: str) -> str:
+def describe_reflect_fields(entry: KnowledgeEntry) -> list[str]:
+    """Write an entry's Reflect fields: origins, reflection questions, misreadings.
+
+    Args:
+        entry: The published knowledge version.
+
+    Returns:
+        The lines for the fields that are filled; none if none are.
+    """
+    lines: list[str] = []
+    if entry.origins:
+        lines.append("Origins:")
+        lines.extend(
+            f"- {origin.route}: {origin.looked_like}" for origin in entry.origins
+        )
+    if entry.reflection_questions:
+        lines.append("Reflection questions:")
+        lines.extend(
+            f"- {question.question} (about {question.about})"
+            for question in entry.reflection_questions
+        )
+    if entry.misreadings:
+        lines.append("Misreadings:")
+        lines.extend(
+            f"- {misreading.misreading} What it says instead: {misreading.correction}"
+            for misreading in entry.misreadings
+        )
+    return lines
+
+
+def describe_act_fields(entry: KnowledgeEntry) -> list[str]:
+    """Write an entry's Act fields: steps, dose, signs it's working, obstacles.
+
+    Args:
+        entry: The published knowledge version.
+
+    Returns:
+        The lines for the fields that are filled; none if none are.
+    """
+    lines: list[str] = []
+    if entry.steps:
+        lines.append("Steps:")
+        lines.extend(
+            f"{number}. {step.do} ({step.how_long}). Notice: {step.notice}"
+            for number, step in enumerate(entry.steps, start=1)
+        )
+    if entry.dose is not None:
+        lines.append(
+            f"Dose: {entry.dose.how_long}, {entry.dose.how_often}; try it for "
+            f"{entry.dose.try_for}"
+        )
+    if entry.signs_its_working:
+        lines.append("Signs it's working:")
+        lines.extend(f"- {sign}" for sign in entry.signs_its_working)
+    if entry.obstacles:
+        lines.append("Obstacles:")
+        lines.extend(
+            f"- {obstacle.obstacle}: {obstacle.feels_like} Way through: "
+            f"{obstacle.way_through}"
+            for obstacle in entry.obstacles
+        )
+    return lines
+
+
+def format_knowledge(entries: Sequence[KnowledgeEntry], intro: str, tier: Tier) -> str:
     """Write the Knowledge part of the reply instructions.
+
+    Everyday replies read every stage's fields, so the User's Tier alone
+    decides which reach the reply.
 
     Args:
         entries: The chosen, still published knowledge entries.
         intro: The Admin-set line that tells the model how to use them.
+        tier: The User's Tier.
 
     Returns:
         The Knowledge section, or "" if there is nothing to give.
@@ -100,7 +186,12 @@ def format_knowledge(entries: Sequence[KnowledgeEntry], intro: str) -> str:
     if not entries:
         return ""
     return (
-        intro + "\n\n" + "\n\n".join(format_knowledge_entry(entry) for entry in entries)
+        intro
+        + "\n\n"
+        + "\n\n".join(
+            format_knowledge_entry(entry, tier, step_reads=Tier.ACT)
+            for entry in entries
+        )
     )
 
 
@@ -187,4 +278,6 @@ class KnowledgeRetrieval:
         entries = self._repositories.knowledge_base.published(
             [chosen.version_id for chosen in lookup.entries]
         )
-        return format_knowledge(entries, snapshot.settings.get(REPLY_KNOWLEDGE_INTRO))
+        return format_knowledge(
+            entries, snapshot.settings.get(REPLY_KNOWLEDGE_INTRO), snapshot.tier
+        )

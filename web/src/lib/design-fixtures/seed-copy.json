@@ -341,147 +341,147 @@
       },
       {
         "key": "pricing.free.name",
-        "name": "Free plan: name",
+        "name": "Understand plan: name",
         "max_length": 16,
-        "text": "Free"
+        "text": "Understand"
       },
       {
         "key": "pricing.free.blurb",
-        "name": "Free plan: line under the name",
+        "name": "Understand plan: line under the name",
         "max_length": 60,
-        "text": "Start your journey with Zeph."
+        "text": "Get to know yourself."
       },
       {
         "key": "pricing.free.price",
-        "name": "Free plan: price",
+        "name": "Understand plan: price",
         "max_length": 8,
         "text": "S$0"
       },
       {
         "key": "pricing.free.feature_1",
-        "name": "Free plan: first thing it includes",
+        "name": "Understand plan: first thing it includes",
         "max_length": 45,
-        "text": "Thoughtful conversations"
+        "text": "Natural conversations that remember you"
       },
       {
         "key": "pricing.free.feature_2",
-        "name": "Free plan: second thing it includes",
+        "name": "Understand plan: second thing it includes",
         "max_length": 45,
-        "text": "Basic daily check-ins"
+        "text": "Patterns Zeph notices"
       },
       {
         "key": "pricing.free.feature_3",
-        "name": "Free plan: third thing it includes",
+        "name": "Understand plan: third thing it includes",
         "max_length": 45,
-        "text": "Core reflection prompts"
+        "text": "Possible reasons why, explored together"
       },
       {
         "key": "pricing.free.button",
-        "name": "Free plan: button",
+        "name": "Understand plan: button",
         "max_length": 20,
         "text": "Get Started"
       },
       {
         "key": "pricing.plus.name",
-        "name": "Plus plan: name",
+        "name": "Reflect plan: name",
         "max_length": 16,
-        "text": "Plus"
+        "text": "Reflect"
       },
       {
         "key": "pricing.plus.badge",
-        "name": "Plus plan: badge",
+        "name": "Reflect plan: badge",
         "max_length": 16,
         "text": "Most Popular"
       },
       {
         "key": "pricing.plus.blurb",
-        "name": "Plus plan: line under the name",
+        "name": "Reflect plan: line under the name",
         "max_length": 60,
-        "text": "A proactive companion for real progress."
+        "text": "See what it means for your life."
       },
       {
         "key": "pricing.plus.price",
-        "name": "Plus plan: price",
+        "name": "Reflect plan: price",
         "max_length": 8,
         "text": "S$12"
       },
       {
         "key": "pricing.plus.feature_1",
-        "name": "Plus plan: first thing it includes",
+        "name": "Reflect plan: first thing it includes",
         "max_length": 45,
-        "text": "Everything in Free"
+        "text": "Everything in Understand"
       },
       {
         "key": "pricing.plus.feature_2",
-        "name": "Plus plan: second thing it includes",
+        "name": "Reflect plan: second thing it includes",
         "max_length": 45,
-        "text": "Proactive check-ins throughout the day"
+        "text": "Dig into where it comes from"
       },
       {
         "key": "pricing.plus.feature_3",
-        "name": "Plus plan: third thing it includes",
+        "name": "Reflect plan: third thing it includes",
         "max_length": 45,
-        "text": "Goal and habit support"
+        "text": "Reflections in your own words"
       },
       {
         "key": "pricing.plus.feature_4",
-        "name": "Plus plan: fourth thing it includes",
+        "name": "Reflect plan: fourth thing it includes",
         "max_length": 45,
-        "text": "Longer memory and context"
+        "text": "Links across your patterns"
       },
       {
         "key": "pricing.plus.button",
-        "name": "Plus plan: button",
+        "name": "Reflect plan: button",
         "max_length": 20,
-        "text": "Start Plus"
+        "text": "Start Reflect"
       },
       {
         "key": "pricing.pro.name",
-        "name": "Pro plan: name",
+        "name": "Act plan: name",
         "max_length": 16,
-        "text": "Pro"
+        "text": "Act"
       },
       {
         "key": "pricing.pro.blurb",
-        "name": "Pro plan: line under the name",
+        "name": "Act plan: line under the name",
         "max_length": 60,
-        "text": "A more personalized and ongoing partnership."
+        "text": "Make the change you want."
       },
       {
         "key": "pricing.pro.price",
-        "name": "Pro plan: price",
+        "name": "Act plan: price",
         "max_length": 8,
         "text": "S$19"
       },
       {
         "key": "pricing.pro.feature_1",
-        "name": "Pro plan: first thing it includes",
+        "name": "Act plan: first thing it includes",
         "max_length": 45,
-        "text": "Everything in Plus"
+        "text": "Everything in Reflect"
       },
       {
         "key": "pricing.pro.feature_2",
-        "name": "Pro plan: second thing it includes",
+        "name": "Act plan: second thing it includes",
         "max_length": 45,
-        "text": "Deeper long-term insights"
+        "text": "Practices picked for you"
       },
       {
         "key": "pricing.pro.feature_3",
-        "name": "Pro plan: third thing it includes",
+        "name": "Act plan: third thing it includes",
         "max_length": 45,
-        "text": "Custom routines and focus areas"
+        "text": "Plans and follow-ups at times you choose"
       },
       {
         "key": "pricing.pro.feature_4",
-        "name": "Pro plan: fourth thing it includes",
+        "name": "Act plan: fourth thing it includes",
         "max_length": 45,
-        "text": "Early access to new features"
+        "text": "Reviews of what's working"
       },
       {
         "key": "pricing.pro.button",
-        "name": "Pro plan: button",
+        "name": "Act plan: button",
         "max_length": 20,
-        "text": "Start Pro"
+        "text": "Start Act"
       }
     ]
   },
