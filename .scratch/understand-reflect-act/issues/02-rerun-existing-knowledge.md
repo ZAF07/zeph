@@ -285,3 +285,5 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `savouring` fixes done → critic round 2. `view-from-above` written (6 steps, targets trying-to-control hedged), lint PASS → critic at next free slot. `shades-of-grey` → fact-check.
 - `savouring` critic round 2 PASS → owner review. `urge-surfing` fixes done → critic round 2.
 - Owner approved and `./kp approve`d `savouring` (v2, no targets). Practices done: 14/21.
+- `urge-surfing` critic round 2 PASS → owner review. Started social-comparison + personalisation gap search.
+- Owner approved and `./kp approve`d `urge-surfing` (v2, targets experiential-avoidance hedged). Practices done: 15/21.
