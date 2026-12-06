@@ -201,3 +201,9 @@ Why:
 
 - Completed: 2026-12-06
 - Commit: d100893f (branch `ura-01-typed-knowledge`, merged to main; work commits 93eb14e5..d100893f)
+- Commit messages:
+  - `93eb14e5` Understand, Reflect, Act issue 01: typed knowledge (per-type fields, links, type-filtered search, Formulation filter, type rules in replies, pipeline lint and loader)
+  - `6d93e679` Understand, Reflect, Act issue 01: pipeline agent instructions and docs for the per-type fields and links
+  - `9a81e16d` Understand, Reflect, Act issue 01: review fixes (links checked before loading, approved files retype items, lint matches item-craft, Eval reads the new entry header)
+  - `92301537` Understand, Reflect, Act issue 01: kp items (slugs and link gaps); agents point to item-craft for minimums
+  - `d100893f` Understand, Reflect, Act issue 01: evidence, criteria ticked, issue archived
