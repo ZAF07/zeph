@@ -260,3 +260,6 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `negative-visualisation` lint PASS after retry → owner review. `gratitude-practice` critic round 2 PASS → owner review.
 - `closeness-conversation` critic round 1 REVISE (example questions in steps 4–5; FC-011 wording; FC-012 phrase; 'each question you take on') → writer. Started `view-from-above` research.
 - Owner approved and `./kp approve`d `examining-impressions` (v2), `negative-visualisation` (v2), `gratitude-practice` (v2, no targets). Practices done: 12/19.
+- `closeness-conversation` round-1 fixes done (example questions — 5 of 6 recalled from memory, critic asked to verify against Aron's list) → critic round 2.
+- `closeness-conversation` critic round 2 PASS (all 6 example questions verified against the Greater Good copy of Aron's list); I applied the optional step-4 how_long tweak, lint PASS → owner review. Started `values-clarification` research (full build).
+- Owner approved and `./kp approve`d `closeness-conversation` ("Opening up a little at a time", v1, new; targets avoidant-attachment hedged). avoidant-attachment gap closed. Practices done: 13/19.

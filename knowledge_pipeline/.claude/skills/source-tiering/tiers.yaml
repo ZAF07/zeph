@@ -216,6 +216,11 @@ domains:
     - norma.ncirl.ie # National College of Ireland repository: student theses (unpublished = T4) and staff papers; tier the item it holds
     - labs.psych.ucsb.edu # UC Santa Barbara psychology lab pages: author copies of published papers (e.g. Feeney & Collins 2001, JPSP); tier the item it holds
     - escholarship.org # University of California open-access repository: author copies and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
+    - openaccess.city.ac.uk # City Research Online (City, University of London repository): author copies; tier the deposited item (a journal article = its journal's tier)
+    - depts.washington.edu # University of Washington department pages (e.g. the Addictive Behaviors Research Center's MBRP reprints): tier the item it holds
+    - attalus.org # private site hosting public-domain translations of classical texts (e.g. Keyes's 1928 Loeb Cicero); tier the edition it holds
+    - openresearch-repository.anu.edu.au # ANU Open Research repository: author copies and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
+    - rascl.studentorg.berkeley.edu # Berkeley RASCL lab (Ayduk) pages: copies of the lab's published papers; tier the item it holds
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
