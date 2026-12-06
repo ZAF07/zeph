@@ -68,7 +68,7 @@
     ],
     "origins": [
       {
-        "route": "Recalled emotional hurt or neglect in childhood",
+        "route": "Recalled hard times in childhood",
         "looked_like": "Looking back, some people remember a childhood where they often felt emotionally hurt, put down or overlooked, and in surveys, mostly of people living with pain, those who recall this tended to report more catastrophising.",
         "fact_check_id": "FC-018"
       }
@@ -1640,6 +1640,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T03:39:04.134928+00:00"
+    "approved_at": "2026-12-06T03:40:39.637602+00:00"
   }
 }
