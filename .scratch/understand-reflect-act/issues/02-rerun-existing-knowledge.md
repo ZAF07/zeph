@@ -306,3 +306,8 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `decentering` research done (32 claims; lab effects strong but short-lived; chatbot trial null; "I'm having the thought that…" raised believability in one test). rumination keep, catastrophising and emotional-reasoning keep hedged, intolerance-of-uncertainty drop. → fact-check.
 - `values-clarification` critic round 2 PASS → owner review.
 - Owner approved and `./kp approve`d `values-clarification` (v2 over the seed; targets experiential-avoidance, people-pleasing hedged, bad-faith hedged). people-pleasing and bad-faith now have a practice. Practices done: 18/22.
+- `shades-of-grey` critic round 1 REVISE (7 text fixes: full evidence sentence, FC-013 caveat, no whole-person rating, step 3 label, myth wording, plain words, drop 'both/and' alias) → writer.
+- `tuning-your-feed` research done (Mikami 2025 read in full: tutorial = 3 modules over 6 weeks, mute/unfollow + active engagement; comparing on social media fell, tutorial d=0.31; self-rating vs others unchanged; one unreplicated trial). social-comparison keep hedged (emerging). → fact-check.
+- `shades-of-grey` round-1 fixes done (alias 'both/and thinking' removed — it names the DBT spin-off) → critic round 2.
+- `shades-of-grey` critic round 2 PASS → owner review.
+- Owner approved and `./kp approve`d `shades-of-grey` ("Seeing the shades of grey", v1, new; targets all-or-nothing-thinking and perfectionism, both hedged). all-or-nothing gap closed. Practices done: 19/22.
