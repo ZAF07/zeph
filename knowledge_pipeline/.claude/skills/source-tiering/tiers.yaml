@@ -47,6 +47,7 @@ domains:
     - accesstoinsight.org
     - journals.vu.lt # Vilnius University Press open journals (e.g. Problemos, a peer-reviewed philosophy journal)
     - rrh.org.au # Rural and Remote Health: peer-reviewed, MEDLINE-indexed journal
+    - ijpsy.com # International Journal of Psychology and Psychological Therapy: peer-reviewed journal
   "2":
     - plato.stanford.edu
     - iep.utm.edu
@@ -111,6 +112,8 @@ domains:
     - newleftreview.org # New Left Review: editor-run political and cultural journal, not peer-reviewed; essays are an interested reading
     - adamsmithworks.org # Adam Smith Works: Liberty Fund's site promoting Smith; commentary essays, not peer-reviewed
     - minerva.mic.ul.ie # Minerva: An Internet Journal of Philosophy (ISSN 1393-614X); closed open-access journal, review policy not stated on its site
+    - hbr.org # Harvard Business Review: magazine for managers; researchers popularising their own work and trade books, not peer-reviewed; detail only
+    - casaa.unm.edu # UNM Center on Alcohol, Substance use and Addictions: the card-sort developers' own research centre (instruments, admin scripts)
   "5":
     - wikipedia.org
     - britannica.com
@@ -133,6 +136,7 @@ domains:
     - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
     - ethicalpolitics.org # Andy Blunden's personal site: unreviewed commentaries on philosophers; leads only
     - philosophybreak.com # one writer's popular philosophy site and newsletter; leads and myths only
+    - autisminternetmodules.org # training-module site hosting reproduced worksheets from a commercial toolkit; trace to the original measure
   CONTAINER:
     - doi.org
     - archive.org
@@ -177,6 +181,8 @@ domains:
     - eprints.whiterose.ac.uk # White Rose Research Online (Leeds, Sheffield, York repository): author copies; tier the deposited item (a journal article = its journal's tier)
     - ucalgary.scholaris.ca # University of Calgary repository (PRISM): author copies and theses; tier the deposited item (a journal article = its journal's tier)
     - eprints.bbk.ac.uk # Birkbeck repository (BIROn): author copies; tier the deposited item (a journal article = its journal's tier)
+    - eprints.staffs.ac.uk # Staffordshire University repository (STORE): author copies; tier the deposited item (a journal article = its journal's tier)
+    - em-consulte.com # Elsevier Masson portal: abstract pages of Elsevier journal articles; tier the article (a journal article = its journal's tier)
     - digitalcommons.usf.edu # University of South Florida repository: abstracts and author copies; tier the deposited item (a journal article = its journal's tier)
     - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
     - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
@@ -221,6 +227,9 @@ domains:
     - attalus.org # private site hosting public-domain translations of classical texts (e.g. Keyes's 1928 Loeb Cicero); tier the edition it holds
     - openresearch-repository.anu.edu.au # ANU Open Research repository: author copies and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
     - rascl.studentorg.berkeley.edu # Berkeley RASCL lab (Ayduk) pages: copies of the lab's published papers; tier the item it holds
+    - curate.curtin.edu.au # Curtin University repository (figshare, formerly espace.curtin.edu.au): theses and author copies; tier the item (an unpublished PhD thesis = T4; a journal article = its journal's tier)
+    - padesky.com # Christine Padesky's own training-business site: hosts publisher-permitted reprints of her journal papers; tier the reprinted item (a journal article = its journal's tier); her own course pages are T4
+    - flourish.pitt.edu # University of Pittsburgh student wellbeing pages: handouts, incl. scanned excerpts of trade self-help books; tier the item (a trade book excerpt = T4)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:

@@ -14,7 +14,7 @@
   },
   "version": {
     "definition": "Savouring means noticing, enjoying and stretching out good experiences on purpose, by looking forward to them, staying with them while they happen, or looking back on them. Its opposite is \"dampening\": thoughts and actions that cut a good feeling short, like \"this won't last\" or \"I don't deserve this\".",
-    "explanation": "Something good happens, a compliment, a nice evening, a small win, and some people let it land while others brush past it, hide it or start picking holes in it. Savouring is a set of small things people can do to give the good moment more room: telling someone about it, letting themselves feel proud, paying attention to the senses, building a memory of it, or thinking back on it later. People may dampen good feelings because they feel they haven't earned it, or because their family or culture keeps joy quiet. Zeph could explore what the person does with good news, what goes through their mind when something goes well, and whether they would like to try staying with a good moment a little longer, as an offer, never a duty.",
+    "explanation": "Something good happens, a compliment, a nice evening, a small win, and some people let it land while others brush past it, hide it or start picking holes in it. Savouring is a set of small things people can do to give the good moment more room: telling someone about it, letting themselves feel proud, paying attention to the senses, building a memory of it, or thinking back on it later. People may dampen good feelings because they feel they haven't earned it, because they half-believe joy invites bad luck, or because their family, culture or faith keeps joy quiet. Zeph could explore what the person does with good news, what goes through their mind when something goes well, and whether they would like to try staying with a good moment a little longer, as an offer, never a duty.",
     "mechanism": "It may work partly against the way people get used to good things until they stop feeling special: in two small studies, briefly giving something up or seeing a good time as ending soon went with enjoying it more. In one diary study, good events lifted mood partly through savouring them, and savouring mattered most on days when good things were few. These are links from small or student studies, and how much savouring helps is still debated.",
     "components": [
       {
@@ -45,13 +45,14 @@
       "Only when the person has room for it: offer it lightly, as one thing that may help a bit, not as a fix."
     ],
     "limitations": [
-      "How much savouring helps is debated: one 2026 review of trials found a moderate benefit that looked smaller against other activities than against doing nothing, while a 2019 re-check found positive-psychology exercises give only small effects. Trials also differ on what changes, so Zeph must never promise it will make someone feel good.",
+      "How much savouring helps is debated: one 2026 review of trials found a moderate benefit that looked smaller against other activities than against doing nothing, while a 2019 re-check found positive-psychology exercises give only small effects. One trial lowered low mood without raising good feelings, and online versions have shown less clear results. Zeph must never promise it will make someone feel good.",
       "Correction to a common belief: savouring is not just \"living in the moment\". It also includes looking forward to good things and looking back on them, and reminiscing exercises have shown benefits in a small study.",
-      "Not the right move when someone is in acute distress, grief or crisis: turning to \"the good bits\" can feel dismissive. Pushing hard to feel happy may also backfire (in one lab study, women led to value happiness felt less good after a happy film), so it should never feel like a duty.",
-      "Toning down joy can be a cultural or family norm (for example, beliefs that good and bad times turn into each other), not a personal flaw. Zeph should not assume dampening is a problem, or stereotype someone by culture or gender.",
-      "Often confused with mindfulness, which is usually described as open attention to whatever is there; savouring focuses on good experiences, tries to boost them, and can look back or ahead.",
-      "Overlaps with gratitude practice (counting blessings is one way to savour) and with telling others good news (\"capitalisation\"), which is linked to better days especially when the listener responds with real enthusiasm. Savouring is the wider idea.",
-      "Not positive thinking: savouring works with good things that really happened and does not ask anyone to ignore their problems. Links between savouring less and low mood are survey correlations, mostly in students; low mood may cause less savouring, and none of this is a diagnosis."
+      "Most of the evidence comes from short trials and questionnaires with students in Western countries. It has hardly been tested with people in mental-health treatment, harms have not been studied, and nothing is known about long-term use.",
+      "Toning down joy can be a cultural, family or faith value (for example, a belief that good and bad times turn into each other), or a belief that being happy brings bad luck, not a personal flaw. Zeph should not assume dampening is a problem to fix, or stereotype someone by culture or gender.",
+      "Often confused with mindfulness, which is usually described as open attention to whatever is there; savouring focuses on good experiences, tries to boost them, and can look back or ahead. One early Buddhist text teaches, as the tradition's view, to know a pleasant feeling without holding on to it, which points the other way. That is a contrast, not support.",
+      "A parallel, not evidence: on Epicurus's view, remembering good times could be set against present pain. This is his view, not a finding; he did not teach savouring.",
+      "Overlaps with gratitude practice (counting blessings is one way to savour) and with telling others good news, which is linked to better days especially when the listener responds with real enthusiasm. Savouring is the wider idea; this item leaves counting blessings to gratitude practice.",
+      "Not positive thinking: savouring works with good things that are real or could really happen and does not ask anyone to ignore their problems. Links between savouring less and low mood are survey correlations, mostly in students; low mood may cause less savouring, and none of this is a diagnosis."
     ],
     "aliases": [
       "savoring",
@@ -60,7 +61,135 @@
       "making good moments last",
       "enjoying the good moments"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "When something good happens, even something small like a hot drink, sun on your face or a kind message, pause and tell yourself \"this is a good moment\".",
+        "how_long": "a few seconds",
+        "notice": "The pull to rush on to the next thing or check your phone before the moment has landed."
+      },
+      {
+        "do": "Slow down and take it in through your senses: what you can see, hear, taste, smell or feel. A walk outside can be a good time to try this.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Small details you would usually miss, and whether you get absorbed in the moment for a little while."
+      },
+      {
+        "do": "Let the feeling show if you want to, with a smile, a laugh or saying \"this is nice\" out loud.",
+        "how_long": "a few seconds",
+        "notice": "Whether you usually hide good feelings, and how it feels to let this one show."
+      },
+      {
+        "do": "Take a \"mental photo\": tell yourself what you want to remember about this moment, so you can come back to it later.",
+        "how_long": "about 30 seconds",
+        "notice": "One or two details worth keeping, such as a sound, a face, a smell or a few words."
+      },
+      {
+        "do": "If you like, tell someone about it later the same day, in person or by message, ideally someone who will be glad for you.",
+        "how_long": "a few minutes",
+        "notice": "How it feels to share it, and how they respond; sharing is optional, and you can do the other steps without it."
+      },
+      {
+        "do": "On some days, look back instead: close your eyes and picture a good moment from today, or a happy memory, in as much detail as you can, as if you were there again. You don't need photos.",
+        "how_long": "about 10 minutes",
+        "notice": "The sights, sounds and feelings coming back, and any \"it was nothing\" or \"it won't last\" thought that cuts it short."
+      },
+      {
+        "do": "Or look ahead: picture, as clearly as you can, a few good things, small or big, that could really happen tomorrow. This version rests on one small study.",
+        "how_long": "about 5 minutes",
+        "notice": "Any \"don't get your hopes up\" thought, and whether you can let the picture stay anyway."
+      }
+    ],
+    "dose": {
+      "how_long": "a few minutes for a good moment as it happens, or about 10 minutes for a memory",
+      "how_often": "once a day, or whenever something good happens; trials used, for example, daily practice, or 10 minutes twice a day for a week",
+      "try_for": "about 1 to 2 weeks before judging it; most trials lasted about 1 to 4 weeks (median 14 days) and longer ones did not show bigger effects; no study has compared doses, so no best dose is known",
+      "fact_check_id": "FC-025"
+    },
+    "signs_its_working": [
+      "They mention small good moments from their day without being asked, like a nice coffee or a funny message.",
+      "They say they caught an \"it won't last\" thought and enjoyed the moment anyway.",
+      "They say they feel less need to brace for something bad after a good day.",
+      "They say they shared some good news with a friend or partner instead of keeping it quiet.",
+      "They say they feel happy a little more of the time, or that low days feel a bit less low, even if good feelings have not risen much.",
+      "They say they bounce back a little faster after a bad day, though only one small, unrandomised study hints at this."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "\"It won't last\" thinking",
+        "feels_like": "Right in the good moment a voice says it will end soon or that something bad is coming.",
+        "way_through": "Notice the thought as a habit of cutting joy short, then go back to one detail of the moment; it still counts even though it ends."
+      },
+      {
+        "obstacle": "Feeling guilty or undeserving",
+        "feels_like": "Enjoying something feels selfish or unearned, or like it might invite bad luck.",
+        "way_through": "Start with very small pleasures and short moments; these beliefs are common, and it is fine to enjoy something while other things are hard."
+      },
+      {
+        "obstacle": "Mind somewhere else",
+        "feels_like": "They are at the good event but thinking about work, worries or their phone the whole time.",
+        "way_through": "Come back gently to one sense, like taste or sound, for a few breaths; drifting off is normal and not a failure."
+      },
+      {
+        "obstacle": "Only seeing what could be better",
+        "feels_like": "After a success they can only list what went wrong or could have gone better.",
+        "way_through": "Notice the \"could have been better\" thought, then name one thing that did go well and stay with it for a moment."
+      },
+      {
+        "obstacle": "It feels forced",
+        "feels_like": "Trying to feel good on cue makes the moment feel fake, or leaves them disappointed in themselves.",
+        "way_through": "Drop the goal of feeling happy and just notice what is there; skip it on days it feels like a chore."
+      },
+      {
+        "obstacle": "\"Nothing good happened\"",
+        "feels_like": "On a bad day they cannot think of anything worth savouring at all.",
+        "way_through": "Pick the smallest thing, like a warm shower, or switch to a happy memory; in one diary study savouring mattered most on days with few good things."
+      },
+      {
+        "obstacle": "Sharing feels like bragging",
+        "feels_like": "They keep good news to themselves so they don't seem to be showing off.",
+        "way_through": "Tell one person who will be glad for them, or skip sharing; you can do the other steps without it."
+      },
+      {
+        "obstacle": "Dropping off after a few days",
+        "feels_like": "They do it for a couple of days, then forget about it and feel they have failed.",
+        "way_through": "Tie it to something daily, like a meal or the walk home, and judge it only after about one to two weeks."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They mention thoughts of suicide or self-harm, or say they are in a crisis right now.",
+        "why": "Savouring has hardly been tested with people in mental-health treatment and is not a treatment; this is not a moment for an exercise, so follow Zeph's safety path and point them to support.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "They are in fresh grief or deep distress and mostly want to be heard.",
+        "why": "A nudge towards the good moments may not suit and could feel dismissive or add pressure; listen first. If they bring up good memories themselves, let them stay with them.",
+        "fact_check_id": "FC-035"
+      },
+      {
+        "situation": "They say nothing has felt good for weeks.",
+        "why": "An exercise may feel empty and could add blame (\"I can't even do this\"); suggest talking to a doctor or therapist, with savouring at most a small extra. Never say it won't work.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "They say \"I should be happier\" or feel guilty for not enjoying things.",
+        "why": "Pushing savouring could add to that pressure and backfire; acknowledge the hard feelings first and leave it as an option, never a duty.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "They describe toning down joy as part of their family, culture or faith, such as \"we don't celebrate too loudly\".",
+        "why": "It may not suit them; treat it as a value, not a problem to fix, and offer only quiet, private forms if they want them.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "They want savouring to treat their depression or anxiety on its own.",
+        "why": "Its benefit is modest and still debated, and it has hardly been tested in treatment; suggest talking to a professional, with savouring as a small extra if they want it.",
+        "fact_check_id": "FC-017"
+      }
+    ]
+  },
+  "links": {
+    "targets": []
   },
   "sources": [
     {
@@ -269,6 +398,367 @@
       "metadata": {
         "journal": "PLOS ONE"
       }
+    },
+    {
+      "key": "feldman-2008",
+      "title": "Responses to positive affect: A self-report measure of rumination and dampening",
+      "authors": [
+        "Greg C. Feldman",
+        "Jutta Joormann",
+        "Sheri L. Johnson"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-006-9083-0",
+      "url": "https://doi.org/10.1007/s10608-006-9083-0",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "bryant-2005",
+      "title": "Using the past to enhance the present: Boosting happiness through positive reminiscence",
+      "authors": [
+        "Fred B. Bryant",
+        "Colette M. Smart",
+        "Scott P. King"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-005-3889-4",
+      "url": "https://doi.org/10.1007/s10902-005-3889-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "gable-2004",
+      "title": "What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events",
+      "authors": [
+        "Shelly L. Gable",
+        "Harry T. Reis",
+        "Emily A. Impett",
+        "Evan R. Asher"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.87.2.228",
+      "url": "https://doi.org/10.1037/0022-3514.87.2.228",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "miyamoto-ma-2011",
+      "title": "Dampening or savoring positive emotions: A dialectical cultural script guides emotion regulation",
+      "authors": [
+        "Yuri Miyamoto",
+        "Xiaoming Ma"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0025135",
+      "url": "https://doi.org/10.1037/a0025135",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "mauss-2011",
+      "title": "Can seeking happiness make people unhappy? Paradoxical effects of valuing happiness",
+      "authors": [
+        "Iris B. Mauss",
+        "Maya Tamir",
+        "Craig L. Anderson",
+        "Nicole S. Savino"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022010",
+      "url": "https://doi.org/10.1037/a0022010",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "quoidbach-2009",
+      "title": "Back to the future: The effect of daily practice of mental time travel into the future on happiness and anxiety",
+      "authors": [
+        "Jordi Quoidbach",
+        "Alex M. Wood",
+        "Michel Hansenne"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1080/17439760902992365",
+      "url": "https://doi.org/10.1080/17439760902992365",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "smith-hanni-2019",
+      "title": "Effects of a savoring intervention on resilience and well-being of older adults",
+      "authors": [
+        "Jennifer L. Smith",
+        "Agnieszka A. Hanni"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0733464817693375",
+      "url": "https://doi.org/10.1177/0733464817693375",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Gerontology",
+        "year_note": "Published online 2017; the 2019 year is the print issue (volume 38, issue 1)."
+      }
+    },
+    {
+      "key": "lafreniere-newman-2023",
+      "title": "Reducing contrast avoidance in GAD by savoring positive emotions: Outcome and mediation in a randomized controlled trial",
+      "authors": [
+        "Lucas S. LaFreniere",
+        "Michelle G. Newman"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2022.102659",
+      "url": "https://doi.org/10.1016/j.janxdis.2022.102659",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "sato-2018",
+      "title": "Savoring mediates the effect of nature on positive affect",
+      "authors": [
+        "Izuru Sato",
+        "Paul E. Jose",
+        "Tamlin S. Conner"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.5502/ijw.v8i1.621",
+      "url": "https://doi.org/10.5502/ijw.v8i1.621",
+      "publisher": "International Journal of Wellbeing",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Wellbeing"
+      }
+    },
+    {
+      "key": "joshanloo-weijers-2014",
+      "title": "Aversion to happiness across cultures: A review of where and why people are averse to happiness",
+      "authors": [
+        "Mohsen Joshanloo",
+        "Dan Weijers"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1007/s10902-013-9489-9",
+      "url": "https://doi.org/10.1007/s10902-013-9489-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "gilbert-2012",
+      "title": "Fears of compassion and happiness in relation to alexithymia, mindfulness, and self-criticism",
+      "authors": [
+        "P. Gilbert",
+        "K. McEwan",
+        "L. Gibbons",
+        "S. Chotai",
+        "J. Duarte",
+        "M. Matos"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1111/j.2044-8341.2011.02046.x",
+      "url": "https://doi.org/10.1111/j.2044-8341.2011.02046.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Psychotherapy: Theory, Research and Practice"
+      }
+    },
+    {
+      "key": "bastian-2012",
+      "title": "Feeling bad about being sad: The role of social expectancies in amplifying negative mood",
+      "authors": [
+        "Brock Bastian",
+        "Peter Kuppens",
+        "Matthew J. Hornsey",
+        "Joonha Park",
+        "Peter Koval",
+        "Yukiko Uchida"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0024755",
+      "url": "https://doi.org/10.1037/a0024755",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "bonanno-keltner-1997",
+      "title": "Facial expressions of emotion and the course of conjugal bereavement",
+      "authors": [
+        "George A. Bonanno",
+        "Dacher Keltner"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843X.106.1.126",
+      "url": "https://doi.org/10.1037/0021-843X.106.1.126",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "bylsma-2011",
+      "title": "Emotional reactivity to daily events in major and minor depression",
+      "authors": [
+        "Lauren M. Bylsma",
+        "April Taylor-Clift",
+        "Jonathan Rottenberg"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021662",
+      "url": "https://doi.org/10.1037/a0021662",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "dunn-2012",
+      "title": "Helping depressed clients reconnect to positive emotion experience: Current insights and future directions",
+      "authors": [
+        "Barnaby D. Dunn"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1002/cpp.1799",
+      "url": "https://doi.org/10.1002/cpp.1799",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy"
+      }
+    },
+    {
+      "key": "diogenes-laertius-10-hicks-1925",
+      "title": "Lives of the Eminent Philosophers, Book X (Epicurus)",
+      "authors": [
+        "Diogenes Laertius",
+        "Robert Drew Hicks (translator)"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_X",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. D. Hicks",
+        "edition": "Loeb Classical Library, volume 2"
+      }
+    },
+    {
+      "key": "okeefe-iep-epicurus",
+      "title": "Epicurus (341-271 B.C.E.)",
+      "authors": [
+        "Tim O'Keefe"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/epicur/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year given is the year it was read."
+      }
+    },
+    {
+      "key": "ati-mn-10",
+      "title": "Satipatthana Sutta: Frames of Reference (MN 10), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/mn/mn.010.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 30 November 2013"
+      }
+    },
+    {
+      "key": "analayo-2013-mindfulness",
+      "title": "Mindfulness in Early Buddhism",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/mindfulnessinearlybuddhism.pdf",
+      "publisher": "Centre for Buddhist Studies, Sri Lanka",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Buddhist Studies",
+        "volume": "XI",
+        "read_as": "off-print hosted by the Numata Center, Hamburg"
+      }
     }
   ],
   "claims": [
@@ -373,6 +863,40 @@
       ]
     },
     {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Researchers name several ways to savour: sharing the good thing with others, showing the feeling (smiling, laughing), letting yourself feel proud, building a memory of it, focusing on the senses, getting absorbed in the moment, and thinking back on it or looking forward to it.",
+      "scope": "Questionnaire research in separate labs, mostly with students.",
+      "limitations": [
+        "A menu of options, not a recipe: that each way works on its own is not established.",
+        "Counting blessings is also on the list; this item leaves it to gratitude practice."
+      ],
+      "evidence": [
+        {
+          "source": "jose-2012",
+          "stance": "supports",
+          "source_locator": "Introduction; Table 1",
+          "evidence_summary": "Lists Bryant and Veroff's strategies, including sharing with others, showing the feeling, self-congratulation, memory building and sharpening the senses, and the item about getting absorbed in the moment.",
+          "source_excerpt": "I thought only about the present – got absorbed in the moment"
+        },
+        {
+          "source": "quoidbach-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Names showing the feeling, being present, telling others and thinking back or ahead to good events as savouring strategies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gable-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Studies telling others about good events as its own process.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-005",
       "type": "mechanism",
       "epistemic_status": "emerging",
@@ -427,6 +951,80 @@
       ]
     },
     {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one survey of 282 Belgian university students and staff, being present and thinking back or ahead to good events went with more good feelings, while distraction, fault-finding and gloomy thoughts about the event went with fewer.",
+      "scope": "One survey; mostly women and university staff.",
+      "limitations": [
+        "Links, not causes.",
+        "The life-satisfaction part used only 82 people."
+      ],
+      "evidence": [
+        {
+          "source": "quoidbach-2010",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Being present and positive mental time travel went with positive feelings; distraction, fault finding and negative mental time travel went with fewer; a wider mix of strategies went with more happiness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A 2026 review of 20 randomised trials (4,805 people) found savouring exercises had a moderate overall benefit on mood, but the true size could be anywhere from small to fairly large and the effect looked smaller against other activities than against doing nothing.",
+      "scope": "Adults in randomised trials, many small and with students.",
+      "limitations": [
+        "One recent review; many of its trials are small.",
+        "Always read with FC-017: how big the benefit is remains debated."
+      ],
+      "evidence": [
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled g = 0.51 [0.26, 0.77] across 20 trials; the effect looked larger against passive than active controls.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hurley-kwon-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One trial of the kind the review includes, with benefit on low-mood scores.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bryant-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One trial of the kind the review includes, with benefit on time spent feeling happy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a one-week student experiment, reminiscing about happy memories for 10 minutes twice a day raised the share of time people felt happy, compared with thinking about current concerns; picturing memories in the mind worked better than looking at keepsakes.",
+      "scope": "One small student study.",
+      "limitations": [
+        "Abstract only; sample size not checked in the paper.",
+        "One week; from the lab that developed the idea."
+      ],
+      "evidence": [
+        {
+          "source": "bryant-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both reminiscing groups gained more in the share of time they felt happy than controls; mental pictures did better than keepsakes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-010",
       "type": "limitation",
       "epistemic_status": "emerging",
@@ -450,6 +1048,145 @@
           "source_locator": "Abstract",
           "evidence_summary": "One outcome group in the meta-analysis (negative emotional states) had an interval crossing zero, showing results vary by outcome.",
           "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In five studies of students, people with low self-esteem were more likely to dampen good feelings after a success, and dampening went with worse mood the next day.",
+      "scope": "University students; self-report.",
+      "limitations": [
+        "A link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low self-esteem went with more dampening, and dampening with worse mood the day after a success.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The questionnaire's dampening scale related to self-esteem in students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In surveys, people who savour less (especially in the moment) or dampen more tend to report more low mood.",
+      "scope": "Mostly student surveys at one point in time.",
+      "limitations": [
+        "Direction unknown: low mood may lead to less savouring.",
+        "Low-mood scores are questionnaire scores, not a diagnosis."
+      ],
+      "evidence": [
+        {
+          "source": "kahrilas-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 1,618 students, savouring the moment helped explain links between general mood tendencies and low-mood scores.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dampening related to low-mood scores in students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "quoidbach-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Gloomy thinking about good events linked to lower self-esteem and more low mood, citing earlier work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Culture shapes savouring. In four studies, East Asian students tried less to hold on to good feelings than Western students, partly from a belief that good and bad times turn into each other. Toning down joy can be a cultural norm, not a personal flaw.",
+      "scope": "Student samples in East Asia, North America and Korea.",
+      "limitations": [
+        "Do not stereotype a person by culture or gender.",
+        "This is about habits, not whether the exercises work."
+      ],
+      "evidence": [
+        {
+          "source": "miyamoto-ma-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Easterners did less to hold on to good feelings than Westerners, explained by beliefs that good feelings turn into their opposite.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kim-bryant-2017",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "In Korean students, holding traditional values more went with more dampening; men dampened more than women.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Pushing hard to feel happy can backfire. In one lab study, women led to value happiness felt less good after a happy film, through disappointment in their own feelings. Savouring treated as a duty might do the same, though that has not been tested.",
+      "scope": "Women in two lab studies.",
+      "limitations": [
+        "Applying it to savouring is an inference, not a finding about savouring."
+      ],
+      "evidence": [
+        {
+          "source": "mauss-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Being led to value happiness led to less good feeling after a happy film, through disappointment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most savouring evidence comes from self-report questionnaires, mostly from students in Western countries, and many trials are small.",
+      "scope": "The savouring research field as read for this item.",
+      "limitations": [
+        "A judgement drawn from the studies read, not a formal review of samples."
+      ],
+      "evidence": [
+        {
+          "source": "jose-2012",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes a convenience sample, likely skewed to people doing well, and that results are not causal.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kahrilas-2020",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "College sample, mostly white women, self-report and cross-sectional.",
+          "source_excerpt": null
+        },
+        {
+          "source": "white-2019",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Many studies of positive-psychology exercises used small samples.",
+          "source_excerpt": "many of the primary studies used a small sample size"
         }
       ]
     },
@@ -479,10 +1216,473 @@
           "source_excerpt": "small but significant (approximately r = .10)"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Often mistaken for: savouring just means \"living in the moment\". In research it also includes looking forward to good things and looking back on them, and reminiscing exercises have shown benefits.",
+      "scope": "Research on savouring's three time directions.",
+      "limitations": [
+        "The reminiscing benefit rests on one small study."
+      ],
+      "evidence": [
+        {
+          "source": "kim-bryant-2017",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Savouring beliefs cover three time directions.",
+          "source_excerpt": "three temporal orientations"
+        },
+        {
+          "source": "quoidbach-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Remembering or anticipating good events sits alongside being present.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bryant-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reminiscing raised the share of time people felt happy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Telling others about good news is linked to more good feelings that day, beyond the good event itself, and the benefit is larger when the listener responds with real enthusiasm.",
+      "scope": "Diary and relationship studies of adults and couples.",
+      "limitations": [
+        "A link, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "gable-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sharing good events went with more good feelings and well-being; enthusiastic responses added to the benefit.",
+          "source_excerpt": null
+        },
+        {
+          "source": "quoidbach-2010",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Telling others went with more life satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "Savouring differs from mindfulness: it focuses on good experiences, tries to boost them, and can look back or ahead, whereas mindfulness is usually described as open attention to whatever is present.",
+      "scope": "A light contrast between two ideas.",
+      "limitations": [
+        "The mindfulness side is a common description, not tested here."
+      ],
+      "evidence": [
+        {
+          "source": "kim-bryant-2017",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Savouring targets good experiences across three time directions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Counting blessings (feeling grateful for the good thing) is one way to savour, so gratitude practice and savouring overlap; savouring is the wider idea, also covering pride, the senses, sharing and memory.",
+      "scope": "The savouring strategy list.",
+      "limitations": [
+        "One source names counting blessings as a savouring strategy."
+      ],
+      "evidence": [
+        {
+          "source": "jose-2012",
+          "stance": "supports",
+          "source_locator": "Introduction; Table 1",
+          "evidence_summary": "Lists counting blessings among the savouring strategies.",
+          "source_excerpt": "I felt grateful for the pleasant event(s)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "No study has compared doses, so no best dose is known. Trials used, for example, 10 minutes twice a day for a week, or daily practice for two weeks; most lasted about 1 to 4 weeks (median 14 days), and longer ones did not show bigger effects.",
+      "scope": "Adults in short trials, mostly students and older adults.",
+      "limitations": [
+        "Length was only compared across very different trials; no trial gave people different doses.",
+        "Almost nothing is known about long-term use."
+      ],
+      "evidence": [
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Results; Limitations; Table 1",
+          "evidence_summary": "Median trial length 14 days (middle half 7 to 28); length did not predict effect size.",
+          "source_excerpt": "The median intervention duration was 14 days (IQR: 7–28 days)"
+        },
+        {
+          "source": "bryant-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reminiscing for 10 minutes twice a day for a week.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hurley-kwon-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A savour-the-moment programme over two weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "quoidbach-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Daily imagining of good future events; happiness rose after two weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "smith-hanni-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A one-week programme for adults aged 60 and over.",
+          "source_excerpt": "a 1-week savoring intervention"
+        },
+        {
+          "source": "lafreniere-newman-2023",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A seven-day phone programme with eight prompts a day.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "How savouring is delivered may matter, but evidence is thin. In the 2026 review, in-person or pen-and-paper versions had a clear effect, online computer versions a small one that could be zero (four studies), and phone apps an uncertain one.",
+      "scope": "Randomised trials grouped by format; few studies in each group.",
+      "limitations": [
+        "Overall, format did not make a statistically clear difference.",
+        "Never say online savouring does not work."
+      ],
+      "evidence": [
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Results (format moderator)",
+          "evidence_summary": "Individual g = 0.65; online computer-based g = 0.18 with a range crossing zero; smartphone g = 0.52 with a very wide range.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one two-week student study, imagining good things that could happen in the near future, every day, raised happiness compared with imagining bad or neutral events; it did not change anxiety.",
+      "scope": "One small student study.",
+      "limitations": [
+        "Abstract only; sample size not checked.",
+        "The exact number of events to picture is not confirmed from the paper."
+      ],
+      "evidence": [
+        {
+          "source": "quoidbach-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only the group picturing good future events grew happier after two weeks; anxiety did not change.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a one-week savouring programme with 111 adults aged 60 and over, only those who did it closely reported more resilience, lower low-mood scores and more happiness over the next months. It was a pilot without random assignment.",
+      "scope": "Older adults in one pilot study.",
+      "limitations": [
+        "People who kept at it may differ from those who did not.",
+        "Never say savouring builds resilience."
+      ],
+      "evidence": [
+        {
+          "source": "smith-hanni-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gains over time were reported only by people who did the programme closely.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Excluded studies",
+          "evidence_summary": "Lists this study among excluded non-randomised trials.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a seven-day phone programme for 85 students who worry a lot, daily prompts to savour the moment, recent good memories and planned enjoyable activities reduced bracing for the worst after feeling good; the gap with the control group was only marginal.",
+      "scope": "One short trial; mostly white women students who worry a lot.",
+      "limitations": [
+        "Measured only right after the week.",
+        "The programme also included counting blessings."
+      ],
+      "evidence": [
+        {
+          "source": "lafreniere-newman-2023",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Bracing for a letdown fell in the savouring group, not in controls; the group difference was marginal; the drop went with a rise in savouring.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a week of daily 20-minute walks (60 students), walking in nature rather than in town went with more savouring, which explained the extra good mood; being absorbed and telling others mattered most. Savouring was measured, not taught.",
+      "scope": "One small student study.",
+      "limitations": [
+        "Savouring was self-reported in a nightly diary.",
+        "Not a trial of any savouring walk exercise."
+      ],
+      "evidence": [
+        {
+          "source": "sato-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Daily savouring explained the effect of nature walks on good mood; absorption and sharing were key parts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Some people fear or avoid happiness, believing it brings bad things, makes you a worse person, or that showing or chasing it is bad. In one questionnaire study, fear of happiness went strongly with self-criticism and low mood.",
+      "scope": "A cross-cultural review and one questionnaire study.",
+      "limitations": [
+        "A link, not a cause.",
+        "Fear of happiness is not a diagnosis."
+      ],
+      "evidence": [
+        {
+          "source": "joshanloo-weijers-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Some people across cultures are averse to happiness for several reasons.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gilbert-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of happiness was strongly linked to self-criticism and low mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "miyamoto-ma-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cultural beliefs shape efforts to hold on to good feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Savouring has hardly been tested with people in mental-health treatment, and harms have not been studied. Trials were all adults, mostly students and older adults; the 2026 review did not compare healthy and clinical groups or report on harms.",
+      "scope": "Savouring trials as reviewed in 2026.",
+      "limitations": [
+        "Absence of evidence: say it has not been tested, never that it is unsafe."
+      ],
+      "evidence": [
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Discussion; Table 1",
+          "evidence_summary": "All samples were adults; healthy and clinical groups were not compared; no section on harms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lafreniere-newman-2023",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A check-in call asked about harm, but no harm results were reported.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "When people feel others expect them not to be sad, they feel sad more often, partly because they judge themselves for it. Suggesting savouring to someone who is struggling could add that pressure; this is an inference, not a test of savouring.",
+      "scope": "Four studies in Australia and Japan.",
+      "limitations": [
+        "Applying it to savouring is an inference from neighbouring research."
+      ],
+      "evidence": [
+        {
+          "source": "bastian-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thinking others expect you not to feel sad went with more sadness and lower well-being, through judging yourself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mauss-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Valuing happiness led to less good feeling, through disappointment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In grief, good feelings are not wrong: in a study of people who had lost a spouse, genuine smiling and laughing while talking about the loss went with less grief later. These were natural expressions, not an exercise.",
+      "scope": "One small study of bereaved spouses.",
+      "limitations": [
+        "A link, not a cause.",
+        "It does not support suggesting savouring in grief."
+      ],
+      "evidence": [
+        {
+          "source": "bonanno-keltner-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Facial expressions of positive emotion six months after the loss predicted less grief over the next two years.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Low mood does not always blunt good moments. In one daily-life study, people going through a period of depression felt a bigger drop in bad mood after good events than others. So \"savouring won't work when you're low\" is not a rule.",
+      "scope": "One study of about 100 adults.",
+      "limitations": [
+        "A drop in bad mood is not the same as more enjoyment.",
+        "Never apply the study's labels to the person."
+      ],
+      "evidence": [
+        {
+          "source": "bylsma-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Groups in a depressive period showed greater drops in negative mood after good events.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Losing the ability to enjoy things over a long stretch is a core part of depression; current treatments only partly help with it, and researchers argue it needs focused professional work. A self-help savouring exercise is not shown to be enough on its own.",
+      "scope": "A narrative review plus the gap in clinical savouring trials.",
+      "limitations": [
+        "Supports \"get support\", not \"savouring is wrong here\"."
+      ],
+      "evidence": [
+        {
+          "source": "dunn-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loss of pleasure is a core part of depression; existing treatments are only partly effective; therapy may gain from focusing on positive feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chen-2026",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Healthy and clinical groups were not compared.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A parallel, not evidence: on the last day of his life, in great pain, Epicurus wrote that he set against it \"gladness of mind at the remembrance of our past conversations\". On a scholarly reading, his view was that mental pleasures reach into the past and future.",
+      "scope": "Epicurus's view, as reported by Diogenes Laertius and read by a modern scholar.",
+      "limitations": [
+        "A view, not a finding; Epicurus did not teach savouring."
+      ],
+      "evidence": [
+        {
+          "source": "diogenes-laertius-10-hicks-1925",
+          "stance": "supports",
+          "source_locator": "Book X, §22",
+          "evidence_summary": "Epicurus's letter on his last day sets gladness at remembering past conversations against his pain.",
+          "source_excerpt": "over against them all I set gladness of mind at the remembrance of our past conversations"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Pleasure",
+          "evidence_summary": "On Epicurus's view, mental pleasures cover the past and the future.",
+          "source_excerpt": "fond memories of past pleasure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A contrast, as the tradition's view: one early Buddhist text asks people to know a pleasant feeling as pleasant and watch it arise and pass, not clinging to anything. That points a different way from savouring, which tries to strengthen and stretch good feelings.",
+      "scope": "The early Buddhist teaching on feelings, as read by a scholar.",
+      "limitations": [
+        "A view, not a finding; never present Buddhist mindfulness as savouring."
+      ],
+      "evidence": [
+        {
+          "source": "ati-mn-10",
+          "stance": "supports",
+          "source_locator": "Section B (feelings)",
+          "evidence_summary": "Knowing a pleasant feeling as pleasant, watching feelings arise and pass, not clinging.",
+          "source_excerpt": "When feeling a pleasant feeling, he discerns, 'I am feeling a pleasant feeling'"
+        },
+        {
+          "source": "analayo-2013-mindfulness",
+          "stance": "supports",
+          "source_locator": "Contemplation of feelings",
+          "evidence_summary": "Describes the feelings practice as mainly bare awareness.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T07:22:27.078721+00:00"
   }
 }
