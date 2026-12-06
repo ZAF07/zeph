@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from datetime import date, datetime, time
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import (
@@ -19,6 +19,7 @@ from companion.core.check_in_schedule import CheckInScheduleService
 from companion.core.check_ins import CheckInService, LoggedCheckIn
 from companion.core.features import FeatureService, feature_details
 from companion.core.helplines import HelplineService
+from companion.core.life_map import LIFE_AREA_CHECKLISTS, LifeMapService
 from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
@@ -32,6 +33,7 @@ from companion.core.models import (
     CheckInScheduleEntry,
     CheckInStatus,
     CuriosityTreatment,
+    EveryoneTier,
     Feature,
     FeatureReason,
     FeatureStatus,
@@ -40,10 +42,13 @@ from companion.core.models import (
     Helpline,
     HelplineDetails,
     HoldBackReason,
+    JourneyStatus,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
     LibrarySticker,
+    LifeArea,
+    LifeAreaDetails,
     MemoryCategory,
     MemoryCategoryDetails,
     ModelCall,
@@ -62,12 +67,14 @@ from companion.core.models import (
     RiskType,
     SafeguardEventOverview,
     StoredSetting,
+    Tier,
     TraceKind,
     UnderstandingShape,
     User,
     UserFeatureSwitch,
     UserOverview,
     UserRole,
+    UserTierStatus,
 )
 from companion.core.moves import MoveService
 from companion.core.needs import NeedService
@@ -79,6 +86,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.safeguard import Safeguard
 from companion.core.stickers import StickerLibraryService
+from companion.core.tiers import TierService
 from companion.core.usage import UsageLimiter
 
 
@@ -99,6 +107,11 @@ class AdminUserResponse(BaseModel):
     observation_count: int
     pattern_count: int
     formulation_counts: dict[FormulationStatus, int]
+    journey_counts: dict[JourneyStatus, int]
+    journey_steps_reached: int
+    reflection_count: int
+    change_plan_count: int
+    tier: Tier
 
 
 class HeldBackResponse(BaseModel):
@@ -265,6 +278,39 @@ class UserFeatureSwitchRequest(BaseModel):
     """Whether a Feature should be default, on or off for one User."""
 
     switch: UserFeatureSwitch
+
+
+class EveryoneTierResponse(BaseModel):
+    """The Tier for everyone and its last change."""
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+class EveryoneTierRequest(BaseModel):
+    """The new Tier for everyone."""
+
+    tier: Tier
+
+
+class UserTierResponse(BaseModel):
+    """Which Tier one User has, and the choice an Admin made for them.
+
+    `choice` is "default" while they follow everyone's Tier.
+    """
+
+    tier: Tier
+    choice: Literal["default"] | Tier
+    everyone: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+class UserTierRequest(BaseModel):
+    """One User's own Tier, or "default" to follow everyone's."""
+
+    choice: Literal["default"] | Tier
 
 
 class ExtraPromptResponse(BaseModel):
@@ -733,6 +779,45 @@ class MemoryCategoryRequest(BaseModel):
             description=self.description,
             always_include=self.always_include,
         )
+
+
+class LifeAreaRequest(BaseModel):
+    """A life area's new name and description."""
+
+    name: str
+    description: str
+
+
+class LifeAreaResponse(BaseModel):
+    """A life area as Admins see it: its wording and its fixed checklist."""
+
+    area: LifeArea
+    name: str
+    description: str
+    checklist: list[str]
+
+
+class LifeAreasResponse(BaseModel):
+    """Every life area, in the fixed order."""
+
+    areas: list[LifeAreaResponse]
+
+
+def to_life_area_response(details: LifeAreaDetails) -> LifeAreaResponse:
+    """Turn a life area's wording into its admin API shape.
+
+    Args:
+        details: The life area's wording.
+
+    Returns:
+        The response, with the area's checklist.
+    """
+    return LifeAreaResponse(
+        area=details.area,
+        name=details.name,
+        description=details.description,
+        checklist=list(LIFE_AREA_CHECKLISTS[details.area]),
+    )
 
 
 class StickerResponse(BaseModel):
@@ -1205,6 +1290,41 @@ def to_limit_response(key: str) -> LimitResponse:
     return LimitResponse(key=key, label=setting.label, hint=setting.hint)
 
 
+def to_everyone_tier_response(everyone: EveryoneTier) -> EveryoneTierResponse:
+    """Describe the Tier for everyone for the admin area.
+
+    Args:
+        everyone: The Tier for everyone with its last change.
+
+    Returns:
+        The response body.
+    """
+    return EveryoneTierResponse(
+        tier=everyone.tier,
+        changed_by_email=everyone.changed_by_email,
+        changed_at=everyone.changed_at,
+    )
+
+
+def to_user_tier_response(tier_status: UserTierStatus) -> UserTierResponse:
+    """Describe one User's Tier for the admin area.
+
+    Args:
+        tier_status: Which Tier they have, and whether it is their own.
+
+    Returns:
+        The response body.
+    """
+    own = tier_status.own
+    return UserTierResponse(
+        tier=tier_status.tier,
+        choice=own.tier if own is not None else "default",
+        everyone=tier_status.everyone,
+        changed_by_email=own.changed_by_email if own is not None else None,
+        changed_at=own.changed_at if own is not None else None,
+    )
+
+
 def to_feature_response(switch: FeatureSwitch) -> FeatureResponse:
     """Describe a Feature's switch for everyone for the admin area.
 
@@ -1245,11 +1365,12 @@ def to_user_feature_response(status: FeatureStatus) -> UserFeatureResponse:
     )
 
 
-def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
+def to_admin_user_response(overview: UserOverview, tier: Tier) -> AdminUserResponse:
     """Describe a User for the admin area.
 
     Args:
         overview: The User and their activity counts.
+        tier: The User's Tier.
 
     Returns:
         The response body.
@@ -1272,6 +1393,13 @@ def to_admin_user_response(overview: UserOverview) -> AdminUserResponse:
             status: overview.formulation_counts.get(status, 0)
             for status in FormulationStatus
         },
+        journey_counts={
+            status: overview.journey_counts.get(status, 0) for status in JourneyStatus
+        },
+        journey_steps_reached=overview.journey_steps_reached,
+        reflection_count=overview.reflection_count,
+        change_plan_count=overview.change_plan_count,
+        tier=tier,
     )
 
 
@@ -1315,10 +1443,12 @@ def build_admin_api_router(
     current_admin: Callable[..., User],
     admin_user_service: AdminUserService,
     feature_service: FeatureService,
+    tier_service: TierService,
     platform_settings_service: PlatformSettingsService,
     helpline_service: HelplineService,
     safeguard: Safeguard,
     memory_category_service: MemoryCategoryService,
+    life_map_service: LifeMapService,
     sticker_library: StickerLibraryService,
     personal_sticker_service: PersonalStickerService,
     check_in_kind_service: CheckInKindService,
@@ -1338,10 +1468,12 @@ def build_admin_api_router(
         current_admin: The dependency that lets only Admins through.
         admin_user_service: Lists Users and changes roles.
         feature_service: Reads and changes each Feature's switch.
+        tier_service: Reads and changes the Tier for everyone and per User.
         platform_settings_service: Reads and changes platform settings.
         helpline_service: Manages Helplines and the international fallback.
         safeguard: Lists Safeguard Events.
         memory_category_service: Manages Memory Categories.
+        life_map_service: Reads and changes the life areas' wording.
         sticker_library: Manages the Sticker Library.
         personal_sticker_service: Counts each User's Personal Stickers.
         check_in_kind_service: Manages Check-in Kinds.
@@ -1365,10 +1497,12 @@ def build_admin_api_router(
         Returns:
             The Users, newest sign-up first.
         """
+        overviews = admin_user_service.list_users()
+        tiers = tier_service.tiers_for([overview.user.id for overview in overviews])
         return AdminUserListResponse(
             users=[
-                to_admin_user_response(overview)
-                for overview in admin_user_service.list_users()
+                to_admin_user_response(overview, tiers[overview.user.id])
+                for overview in overviews
             ]
         )
 
@@ -1437,6 +1571,70 @@ def build_admin_api_router(
             user_id, feature, request.switch, admin
         )
         return to_user_feature_response(feature_status)
+
+    @router.get("/users/{user_id}/tier")
+    def get_user_tier(user_id: UUID) -> UserTierResponse:
+        """Return which Tier one User has, and the choice made for them.
+
+        Args:
+            user_id: The User.
+
+        Returns:
+            Their Tier.
+
+        Raises:
+            CoreError: 404 if there is no such User.
+        """
+        return to_user_tier_response(tier_service.status_for(user_id))
+
+    @router.put("/users/{user_id}/tier")
+    def set_user_tier(
+        admin: Annotated[User, Depends(current_admin)],
+        user_id: UUID,
+        request: UserTierRequest,
+    ) -> UserTierResponse:
+        """Set one User's own Tier, or "default" to drop it.
+
+        Args:
+            admin: The Admin making the change.
+            user_id: The User.
+            request: Their own Tier, or "default".
+
+        Returns:
+            Their Tier after the change.
+
+        Raises:
+            CoreError: 404 if there is no such User.
+        """
+        own = None if request.choice == "default" else Tier(request.choice)
+        return to_user_tier_response(tier_service.set_for_user(user_id, own, admin))
+
+    @router.get("/tiers/everyone")
+    def get_everyone_tier() -> EveryoneTierResponse:
+        """Return the Tier for everyone.
+
+        Returns:
+            It with its last change.
+        """
+        return to_everyone_tier_response(tier_service.for_everyone())
+
+    @router.put("/tiers/everyone")
+    def set_everyone_tier(
+        admin: Annotated[User, Depends(current_admin)],
+        request: EveryoneTierRequest,
+    ) -> EveryoneTierResponse:
+        """Set the Tier for everyone.
+
+        Args:
+            admin: The Admin making the change.
+            request: The new Tier.
+
+        Returns:
+            The Tier for everyone after the change.
+        """
+        return to_everyone_tier_response(
+            tier_service.set_for_everyone(request.tier, admin)
+        )
 
     @router.get("/features")
     def list_features() -> FeaturesResponse:
@@ -1694,6 +1892,38 @@ def build_admin_api_router(
                 )
                 for overview in memory_category_service.list_overviews()
             ]
+        )
+
+    @router.get("/life-areas")
+    def list_life_areas() -> LifeAreasResponse:
+        """List every life area with its wording and checklist.
+
+        Returns:
+            The life areas, in the fixed order.
+        """
+        return LifeAreasResponse(
+            areas=[
+                to_life_area_response(details)
+                for details in life_map_service.list_areas()
+            ]
+        )
+
+    @router.put("/life-areas/{area}")
+    def update_life_area(area: LifeArea, request: LifeAreaRequest) -> LifeAreaResponse:
+        """Change a life area's name and description.
+
+        Args:
+            area: The life area to change.
+            request: Its new name and description.
+
+        Returns:
+            The saved life area.
+
+        Raises:
+            CoreError: 422 if the name or description is blank or too long.
+        """
+        return to_life_area_response(
+            life_map_service.update_area(area, request.name, request.description)
         )
 
     @router.post("/memory-categories", status_code=status.HTTP_201_CREATED)

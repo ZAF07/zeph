@@ -50,6 +50,18 @@ class PatternNotFoundError(MemoryNotFoundError):
     shown_message = "Pattern not found"
 
 
+class ReflectionNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Reflection with that ID."""
+
+    shown_message = "Reflection not found"
+
+
+class ChangePlanNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Change Plan with that ID."""
+
+    shown_message = "Change Plan not found"
+
+
 class MoveOutcomeNotFoundError(MemoryNotFoundError):
     """Raised when a User has no Move Outcome with that ID."""
 
@@ -66,7 +78,10 @@ class UserMemoryService:
     """Lets a User see and delete their User Memory, and seeds it at onboarding.
 
     Deleting a Memory Item, Life Thread, Move Outcome or Day Summary asks
-    for the User Portrait to be written again without it.
+    for the User Portrait to be written again without it. Deleting a Memory
+    Item or Life Thread also deletes the Life Map's summary of each life
+    area it is tagged with, since that summary may repeat it; the area is
+    written again the next time a Conversation touches it.
     """
 
     def __init__(
@@ -116,17 +131,30 @@ class UserMemoryService:
         Raises:
             MemoryNotFoundError: If the User has no such Memory Item.
         """
-        if not self._repositories.user_memory.delete_item(user_id, item_id):
-            raise MemoryNotFoundError
+        with self._repositories.transaction() as transaction:
+            in_transaction = transaction.repositories
+            areas = [
+                area
+                for item in in_transaction.user_memory.list_items(user_id)
+                if item.id == item_id
+                for area in item.life_areas
+            ]
+            if not in_transaction.user_memory.delete_item(user_id, item_id):
+                raise MemoryNotFoundError
+            in_transaction.life_map.delete_areas(user_id, areas)
         self._rewrite_portrait(user_id)
 
     def delete_all_items(self, user_id: UUID) -> None:
         """Delete every one of a User's Memory Items; Summaries stay.
 
+        Their Life Map goes too, since it is written from the Memory Items.
+
         Args:
             user_id: The User's ID.
         """
-        self._repositories.user_memory.delete_all_items(user_id)
+        with self._repositories.transaction() as transaction:
+            transaction.repositories.user_memory.delete_all_items(user_id)
+            transaction.repositories.life_map.delete_for_user(user_id)
         self._rewrite_portrait(user_id)
 
     def list_summaries(self, user_id: UUID) -> list[DaySummary]:
@@ -178,8 +206,17 @@ class UserMemoryService:
         Raises:
             LifeThreadNotFoundError: If the User has no such Life Thread.
         """
-        if not self._repositories.life_threads.delete(user_id, thread_id):
-            raise LifeThreadNotFoundError
+        with self._repositories.transaction() as transaction:
+            in_transaction = transaction.repositories
+            areas = [
+                area
+                for thread in in_transaction.life_threads.list_for_user(user_id)
+                if thread.id == thread_id
+                for area in thread.life_areas
+            ]
+            if not in_transaction.life_threads.delete(user_id, thread_id):
+                raise LifeThreadNotFoundError
+            in_transaction.life_map.delete_areas(user_id, areas)
         self._rewrite_portrait(user_id)
 
     def list_patterns(self, user_id: UUID) -> list[Pattern]:
@@ -213,6 +250,32 @@ class UserMemoryService:
         """
         if not self._repositories.patterns.delete(user_id, pattern_id):
             raise PatternNotFoundError
+
+    def delete_reflection(self, user_id: UUID, reflection_id: UUID) -> None:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Raises:
+            ReflectionNotFoundError: If the User has no such Reflection.
+        """
+        if not self._repositories.reflections.delete(user_id, reflection_id):
+            raise ReflectionNotFoundError
+
+    def delete_change_plan(self, user_id: UUID, change_plan_id: UUID) -> None:
+        """Delete one of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+            change_plan_id: The Change Plan's ID.
+
+        Raises:
+            ChangePlanNotFoundError: If the User has no such Change Plan.
+        """
+        if not self._repositories.change_plans.delete(user_id, change_plan_id):
+            raise ChangePlanNotFoundError
 
     def list_move_outcomes(self, user_id: UUID) -> list[MoveOutcome]:
         """List a User's Move Outcomes, newest made first.

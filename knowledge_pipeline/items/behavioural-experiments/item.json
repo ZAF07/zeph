@@ -1,0 +1,2061 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "behavioural-experiments",
+    "name": "Behavioural experiments",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A small, planned test in real life of a feared prediction (\"if I speak up, they'll laugh\"), to find out whether it comes true or to learn something new. The aim is to answer that one question, not to sit in the fear until it fades, and it is a lived test, not weighing the thought on paper or in your head.",
+    "explanation": "From the inside, a fear often feels like a fact: \"if I say no, my boss will be furious\", \"if I don't sit down, I'll faint\". An experiment turns the fear into one clear prediction and sets up a small, safe way to see what actually happens, often trying it once without a safety behaviour (a small thing people do to feel safe, like rehearsing every sentence or gripping a chair). On one researcher's view, a lived test may help most when someone \"knows it's irrational but still feels it's true\", because they see a result rather than argue with the thought; this has little data behind it. Zeph could explore what exactly the person expects to happen, how sure they are, what they usually do to get through, and what small test would tell them something whichever way it goes. It comes from cognitive therapy, where a therapist usually helps plan it; doing it alone is much less tested.",
+    "mechanism": "How it works is not settled, and the main accounts are views. On the cognitive model's view, fears last partly because safety behaviours stop people learning that their prediction was wrong: when the disaster doesn't happen, they credit the safety behaviour, not the situation. On the inhibitory-learning view, change comes from the gap between what someone expected and what actually happened, which is why a specific prediction and tests in different places and with different people are thought to matter. Bennett-Levy, drawing on Teasdale's theory, proposed that a lived test reaches \"gut-level\" belief as well as \"head-level\" belief; trainee therapists rated experiments as more powerful than written thought records, but this is a view with little data. One study saw signs of both broken expectations and fear simply fading, so no single account is proven. As a parallel, not his own framing, Seneca advised living a few days on the plainest food and asking \"Is this the condition that I feared?\"; on his view the point was training and a calm that does not depend on luck, not testing one prediction.",
+    "components": [
+      {
+        "name": "A clear prediction",
+        "description": "The fear written as one outcome that could be checked, with how strongly it is believed, from 0 to 100."
+      },
+      {
+        "name": "A small real-life test",
+        "description": "Doing something differently, often without one safety behaviour, or finding out by watching others or asking a few people what they really think."
+      },
+      {
+        "name": "Watching what happens",
+        "description": "Keeping attention on what actually happens around you, such as faces, words and what people do, rather than on how you feel inside."
+      },
+      {
+        "name": "Review and next test",
+        "description": "Comparing the result with the prediction, re-rating the belief, checking for explaining it away, and planning the next test somewhere different."
+      }
+    ],
+    "indicators": [
+      "states a confident prediction about something they haven't tried (\"if I say no to my boss, I'll be fired\")",
+      "says they only get through something thanks to a small crutch (\"I can only go if I sit by the door\", \"I rehearse every sentence first\")",
+      "says \"I know it's irrational, but I still feel it's true\" about a fear",
+      "has argued themselves out of a fear many times, on paper or in their head, but it keeps coming back",
+      "is sure what others think of them without having checked (\"everyone noticed my hands shaking\")",
+      "keeps avoiding a place or task because they expect a disaster (\"I'll faint\", \"something terrible will happen\")"
+    ],
+    "applicability": [
+      "When someone states a feared prediction as a fact, keeps avoiding the situation, and a small, safe test is possible this week.",
+      "When they rely on a small habit to feel safe (sitting by the door, rehearsing every line) and wonder whether they really need it. Trying one go without one habit is a way to find out; whether all of them must be dropped is debated, and in small studies of people in therapy, dropping them during a test went with a larger fall in belief.",
+      "When they are sure what others think of them: a finding-out test, such as asking a few trusted people or looking at how they actually came across, checks the assumption. No study has measured whether this changes the habit of guessing others' thoughts itself.",
+      "When they expect a disaster (\"I'll faint\", \"it will all go wrong\"): in studies of people in therapy for panic or constant worry, belief in the feared disaster fell after tests. Whether it eases the sense of \"I couldn't cope\" has not been measured.",
+      "When reasoning hasn't shifted a fear (\"I know it's silly, but...\"), as one more route to try alongside thinking it through, never as a better one."
+    ],
+    "limitations": [
+      "Nearly all the evidence comes from therapist-led cognitive therapy for people treated for anxiety, panic or trauma, and much of it from one Oxford and London research group, so most findings are not independent. The steps here are adapted from guides written for therapists; doing experiments alone is a different setting from the one tested, and self-guided evidence is thin.",
+      "Correction to a common belief: \"doing always beats talking\". Whether experiments add anything beyond plain exposure or talk-based work is unsettled. Some studies find an advantage, but the best recent trial found no significant difference from talk-based methods, only a trend, and a review could not reach a firm conclusion. Zeph should not present experiments as better than thinking things through.",
+      "Correction to a common belief: \"facing a fear means staying until the anxiety goes away\". In an experiment the aim is to find out whether the prediction comes true, so guides say to stay only long enough to answer the question.",
+      "Correction to a common belief: \"if the feared thing happens, the experiment failed\". Any result is information, such as how bad it really was and how they coped, and the next test is adjusted. Zeph should never treat a test that goes badly as proof of anything about the person.",
+      "Correction to a common belief: \"you have to drop every safety behaviour at once or it won't work\". Whether safety behaviours must be dropped at all is contested: some researchers argue careful use early on can help, and a review of 20 studies found no clear effect either way. Dropping one at a time is a reasonable way to test.",
+      "Often confused with exposure (facing a feared situation again and again until the fear fades). Both involve facing a fear; experiments differ mainly in aim, testing one stated belief and stopping once it is answered, and many studies cannot fully separate the two.",
+      "Not the same as behavioural activation, which schedules rewarding or meaningful activity to lift low mood. Its aim is more activity and reward, not testing a belief, though its tasks are sometimes called experiments.",
+      "Not the same as weighing a thought on paper or in your head (a thought record, or the Stoic habit of examining an impression). An experiment is a lived test; in the one direct comparison both helped. Seneca's exercise of living plainly for a few days is a parallel only: on his view it trains character, not one prediction.",
+      "Studies measured belief in feared disasters, social anxiety and self-image, mostly in people in therapy. None measured the habit of guessing others' thoughts, or the sense of \"I couldn't cope\", before and after, so Zeph should not promise a test will change either.",
+      "A stated fear may be right. Some fears are well founded, and a real danger is not something to test; that is an inference from what experiments are for, not a tested rule. A match with this item is a guess about what might help, never a fact about the person."
+    ],
+    "aliases": [
+      "behavioral experiments",
+      "behavioural experiment",
+      "behavioral experiment",
+      "testing a prediction",
+      "testing your fears",
+      "try it and see"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Write the fear down as one clear prediction, such as \"if I speak up in the meeting, people will laugh\", and rate from 0 to 100 how strongly you believe it.",
+        "how_long": "about 2 minutes",
+        "notice": "The exact outcome you dread, not just the feeling, and how sure of it you are right now."
+      },
+      {
+        "do": "Decide what would count as the prediction coming true, including by when and how bad, and write down one other way things might go.",
+        "how_long": "about 3 minutes",
+        "notice": "Whether the prediction is clear enough that you could tell afterwards if it really happened."
+      },
+      {
+        "do": "List the small things you usually do there to feel safe, if there are any, such as rehearsing every line or avoiding eye contact, and pick just one to try without.",
+        "how_long": "about 2 minutes",
+        "notice": "Which one feels hardest to give up. This test drops only one; you don't need to drop them all. If there is none, skip this step."
+      },
+      {
+        "do": "Choose a small, safe test with a time and a place, planned so you learn something whatever happens. If the fear is about what others think, asking two or three trusted people, or watching what others do in the same spot, counts as a test too.",
+        "how_long": "about 5 minutes",
+        "notice": "Whether the test is small enough that you would really do it this week."
+      },
+      {
+        "do": "Do the test, keeping your attention on what actually happens around you, like people's faces, words and actions, rather than on how you feel inside.",
+        "how_long": "only as long as it takes to answer the question; in studies, about 15 to 30 minutes",
+        "notice": "What people actually say and do, and whether the outcome you predicted happens."
+      },
+      {
+        "do": "Straight afterwards, write what happened next to your prediction, rate your belief from 0 to 100 again, and catch any \"yes, but\" thoughts.",
+        "how_long": "about 5 minutes",
+        "notice": "Any pull to explain a good result away, like \"I was just lucky\" or \"they were only being polite\"."
+      },
+      {
+        "do": "Plan the next test in a different place or with different people, or make it smaller or clearer if the result was hard to read.",
+        "how_long": "about 2 minutes",
+        "notice": "What you would still need to see before you believed the new view."
+      }
+    ],
+    "dose": {
+      "how_long": "the test itself only as long as it takes to answer the question (studies used single tests of about 15 to 30 minutes), plus roughly 20 minutes to plan and review, which is an estimate",
+      "how_often": "one test at a time; in one therapist-supported online programme, people averaged about 1 to 2 experiments a week, varying widely",
+      "try_for": "belief was checked within days of each test, and that programme ran 14 weeks; no self-help dose has been tested, so judge each test on its own",
+      "fact_check_id": "FC-022"
+    },
+    "signs_its_working": [
+      "They rate the feared prediction as less believable after a test than they did before it.",
+      "They say it went better than they expected, like \"nobody seemed to notice my hands shaking\".",
+      "They manage a situation without one of their usual crutches, such as not rehearsing every sentence.",
+      "They are slower to write off a good result as luck or as people just being polite."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Dread before starting",
+        "feels_like": "The test feels too big, so they keep putting it off until next week, then the week after.",
+        "way_through": "Make the test smaller and do it sooner; a test that is too big is a common block, not a personal failing."
+      },
+      {
+        "obstacle": "Explaining the result away",
+        "feels_like": "It went fine, but they tell themselves \"I was just lucky\" or \"they were only being polite\", and the fear stays.",
+        "way_through": "Write down what the good result means and give it its due weight, then repeat the test somewhere new to see if it holds."
+      },
+      {
+        "obstacle": "A hidden safety behaviour",
+        "feels_like": "The test went fine, but they quietly gripped the chair or kept their eyes down, so it doesn't feel like proof.",
+        "way_through": "Name that habit before the next test and try that one go without it, still dropping just one at a time."
+      },
+      {
+        "obstacle": "A vague prediction",
+        "feels_like": "Afterwards they can't tell whether the fear came true, because the prediction was too fuzzy to check.",
+        "way_through": "Rewrite it as something you could see or hear, with how much and by when, before the next test."
+      },
+      {
+        "obstacle": "The feared thing partly happens",
+        "feels_like": "Someone did frown or they did stumble, and it feels like the test failed and proved the fear right.",
+        "way_through": "Look at how bad it really was and how they coped, and use that to plan the next test; no test is a win or a loss."
+      },
+      {
+        "obstacle": "Panic, flashbacks or feeling unreal",
+        "feels_like": "During the test they are flooded with panic, old memories push in, or things start to feel unreal.",
+        "way_through": "Stop the test, bring attention back to the here and now and how it differs from then, and don't push on alone; this may be one to try with a professional."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They are in crisis, or talk about wanting to harm themselves or end their life.",
+        "why": "This is not a moment for a practice: trials left out people at immediate risk, so use here is untested and may not suit; Zeph follows its safety path instead.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "situation": "The test would involve real physical risk, an injury or a health condition, like going without needed medicine.",
+        "why": "Guides advise checking with a doctor first, so it may not suit until they have; Zeph suggests they ask their doctor before testing.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "situation": "The test would mean drinking more alcohol or taking more drugs to see what happens.",
+        "why": "A clinical guide warns this can be unsafe, so a test like this may not suit; test by cutting down instead, and if they seem dependent, Zeph suggests professional support first.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "Planning or doing the test brings up trauma memories, flashbacks or a sense of feeling unreal.",
+        "why": "A guide says this blocks learning, and in therapy the test is paused while the person is helped to ground themselves; it may not suit alone, so Zeph suggests a professional.",
+        "fact_check_id": "FC-031"
+      },
+      {
+        "situation": "They are sure that other people are out to harm them, and want to test it.",
+        "why": "In the one study of such beliefs, clinicians set up and ran every test; self-guided use is untested, so it may not suit, and Zeph suggests a professional.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "situation": "The danger they describe sounds real, such as an aggressive partner or an unsafe place.",
+        "why": "Experiments are for fears that may not be well founded, and no guide supports testing a real danger; this is an inference, not a tested rule, so it may not suit, and Zeph helps them think about staying safe instead.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "Their mood is very low, and they sound flat and hopeless about most things in their life.",
+        "why": "It may not suit as a first step: people treated for low mood often didn't update after good results, and no study tested whether a bad result makes things worse. Zeph keeps any test tiny and no-lose, or picks another practice.",
+        "fact_check_id": "FC-035"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "key": "murray-el-leithy-2020",
+      "title": "Behavioural Experiments in Cognitive Therapy for Posttraumatic Stress Disorder: Why, When, and How?",
+      "authors": [
+        "Hannah Murray",
+        "Sharif El-Leithy"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1159/000511921",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611432",
+      "publisher": "S. Karger AG",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Verhaltenstherapie",
+        "note": "Online 2020; issue 31(1), 2021. Full text read via PMC."
+      }
+    },
+    {
+      "key": "warnock-parkes-2025",
+      "title": "Driving cognitive change: a guide to behavioural experiments in cognitive therapy for anxiety disorders and PTSD",
+      "authors": [
+        "Emma Warnock-Parkes",
+        "Graham R. Thew",
+        "Hannah Murray",
+        "Nick Grey",
+        "Jennifer Wild",
+        "Alice Kerr",
+        "Alisha Smith",
+        "Richard Stott",
+        "Anke Ehlers",
+        "David M. Clark"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2025.2518427",
+      "url": "https://doi.org/10.1080/16506073.2025.2518427",
+      "publisher": "Informa UK Limited",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "wilson-2026",
+      "title": "Behavioural experiments for intolerance of uncertainty: A brief intervention delivered via videoconference for adults with generalised anxiety disorder",
+      "authors": [
+        "Emily J. Wilson",
+        "Maree J. Abbott",
+        "Alice R. Norton",
+        "Jessica Riley",
+        "David Berle"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2026.103112",
+      "url": "https://doi.org/10.1016/j.janxdis.2026.103112",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "ewen-wilhelm-2026",
+      "title": "Promoting flexibility in expectations: A randomized-controlled online-intervention study for mild psychopathological symptoms",
+      "authors": [
+        "Anne-Catherine I. Ewen",
+        "Marcel Wilhelm"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.32872/cpe.15079",
+      "url": "https://doi.org/10.32872/cpe.15079",
+      "publisher": "Leibniz Institute for Psychology (ZPID)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology in Europe",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "rouf-2004",
+      "title": "Devising effective behavioural experiments",
+      "authors": [
+        "Khadj Rouf",
+        "Melanie Fennell",
+        "David Westbrook",
+        "Myra Cooper",
+        "James Bennett-Levy"
+      ],
+      "publication_year": 2004,
+      "type": "book_chapter",
+      "doi": "10.1093/med:psych/9780198529163.003.0002",
+      "url": "https://doi.org/10.1093/med:psych/9780198529163.003.0002",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Oxford Guide to Behavioural Experiments in Cognitive Therapy",
+        "note": "Abstract and section headings only; a handbook chapter for therapists.",
+        "author_note": "Crossref prints Bennett-Levy with an en dash ('Bennett–Levy'); the author's name is spelled with a hyphen."
+      }
+    },
+    {
+      "key": "craske-2014",
+      "title": "Maximizing exposure therapy: An inhibitory learning approach",
+      "authors": [
+        "Michelle G. Craske",
+        "Michael Treanor",
+        "Christopher C. Conway",
+        "Tomislav Zbozinek",
+        "Bram Vervliet"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1016/j.brat.2014.04.006",
+      "url": "https://doi.org/10.1016/j.brat.2014.04.006",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "salkovskis-1999",
+      "title": "An experimental investigation of the role of safety-seeking behaviours in the maintenance of panic disorder with agoraphobia",
+      "authors": [
+        "Paul M. Salkovskis",
+        "David M. Clark",
+        "Ann Hackmann",
+        "Adrian Wells",
+        "Michael G. Gelder"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(98)00153-3",
+      "url": "https://doi.org/10.1016/S0005-7967(98)00153-3",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "wells-1995",
+      "title": "Social phobia: The role of in-situation safety behaviors in maintaining anxiety and negative beliefs",
+      "authors": [
+        "Adrian Wells",
+        "David M. Clark",
+        "Paul Salkovskis",
+        "John Ludgate",
+        "Ann Hackmann",
+        "Michael Gelder"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7894(05)80088-7",
+      "url": "https://doi.org/10.1016/S0005-7894(05)80088-7",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "note": "Abstract read via the Oxford repository record."
+      }
+    },
+    {
+      "key": "mcmanus-2008",
+      "title": "Why social anxiety persists: An experimental investigation of the role of safety behaviours as a maintaining factor",
+      "authors": [
+        "Freda McManus",
+        "Catarina Sacadura",
+        "David M. Clark"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2006.12.002",
+      "url": "https://doi.org/10.1016/j.jbtep.2006.12.002",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "blakey-abramowitz-2016",
+      "title": "The effects of safety behaviors during exposure therapy for anxiety: Critical analysis from an inhibitory learning perspective",
+      "authors": [
+        "Shannon M. Blakey",
+        "Jonathan S. Abramowitz"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2016.07.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.07.002",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "bennett-levy-2003",
+      "title": "Mechanisms of change in cognitive therapy: The case of automatic thought records and behavioural experiments",
+      "authors": [
+        "James Bennett-Levy"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1017/S1352465803003035",
+      "url": "https://doi.org/10.1017/S1352465803003035",
+      "publisher": "Cambridge University Press (CUP)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "seneca-letter-18-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 18: On festivals and fasting",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_18",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "irvine-2008",
+      "title": "Self-Denial",
+      "authors": [
+        "William B. Irvine"
+      ],
+      "publication_year": 2008,
+      "type": "book_chapter",
+      "doi": "10.1093/oso/9780195374612.003.0008",
+      "url": "https://doi.org/10.1093/oso/9780195374612.003.0008",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "A Guide to the Good Life: The Ancient Art of Stoic Joy",
+        "note": "Chapter 7; abstract only. A book for general readers by a philosopher."
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "freeman-2016",
+      "title": "Virtual reality in the treatment of persecutory delusions: Randomised controlled experimental study testing how to reduce delusional conviction",
+      "authors": [
+        "Daniel Freeman",
+        "Jonathan Bradley",
+        "Angus Antley",
+        "Emilie Bourke",
+        "Natalie DeWeever",
+        "Nicole Evans",
+        "Emma Černis",
+        "Bryony Sheaves",
+        "Felicity Waite",
+        "Graham Dunn",
+        "Mel Slater",
+        "David M. Clark"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1192/bjp.bp.115.176438",
+      "url": "https://doi.org/10.1192/bjp.bp.115.176438",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "mcmanus-2012",
+      "title": "Examining the effects of thought records and behavioral experiments in instigating belief change",
+      "authors": [
+        "F. McManus",
+        "K. Van Doorn",
+        "J. Yiend"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2011.07.003",
+      "url": "https://doi.org/10.1016/j.jbtep.2011.07.003",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "mcmillan-lee-2010",
+      "title": "A systematic review of behavioral experiments vs. exposure alone in the treatment of anxiety disorders: A case of exposure while wearing the emperor's new clothes?",
+      "authors": [
+        "Dean McMillan",
+        "Rachel Lee"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2010.01.003",
+      "url": "https://doi.org/10.1016/j.cpr.2010.01.003",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "ougrin-2011",
+      "title": "Efficacy of exposure versus cognitive therapy in anxiety disorders: systematic review and meta-analysis",
+      "authors": [
+        "Dennis Ougrin"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1186/1471-244X-11-200",
+      "url": "https://doi.org/10.1186/1471-244X-11-200",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Psychiatry"
+      }
+    },
+    {
+      "key": "yilmaz-2025",
+      "title": "Behavioral experiments vs. verbal interventions in cognitive therapy for social anxiety disorder: A randomized controlled trial",
+      "authors": [
+        "Cem Yilmaz",
+        "Arwin Nemani",
+        "Jan Schittenhelm",
+        "David M. Clark",
+        "Graham Thew",
+        "Ulrich Stangier"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2025.104825",
+      "url": "https://doi.org/10.1016/j.brat.2025.104825",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "clark-2022",
+      "title": "More than doubling the clinical benefit of each hour of therapist time: a randomised controlled trial of internet cognitive therapy for social anxiety disorder",
+      "authors": [
+        "David M. Clark",
+        "Jennifer Wild",
+        "Emma Warnock-Parkes",
+        "Richard Stott",
+        "Nick Grey",
+        "Graham Thew",
+        "Anke Ehlers"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1017/S0033291722002008",
+      "url": "https://doi.org/10.1017/S0033291722002008",
+      "publisher": "Cambridge University Press (CUP)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine",
+        "note": "Online 2022; issue 53(11), 2023. Full text read via PMC (PMC10476054)."
+      }
+    },
+    {
+      "key": "schuller-2026",
+      "title": "Conducting behavioural experiments using an app-based self-help program for social anxiety disorder (SMASH): Outcomes of a quasi-experimental pre-post pilot trial",
+      "authors": [
+        "Johanna S. Schüller",
+        "Jacob Kujat",
+        "Jan M. Schittenhelm",
+        "Ronja von Rechenberg",
+        "Antonia Čerič",
+        "Jürgen Hoyer",
+        "Ulrich Stangier"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.32872/cpe.15687",
+      "url": "https://doi.org/10.32872/cpe.15687",
+      "publisher": "Leibniz Institute for Psychology (ZPID)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology in Europe",
+        "note": "Uncontrolled pilot funded by the app maker (Mindable Health GmbH)."
+      }
+    },
+    {
+      "key": "warnock-parkes-2017",
+      "title": "Seeing Is Believing: Using Video Feedback in Cognitive Therapy for Social Anxiety Disorder",
+      "authors": [
+        "Emma Warnock-Parkes",
+        "Jennifer Wild",
+        "Richard Stott",
+        "Nick Grey",
+        "Anke Ehlers",
+        "David M. Clark"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1016/j.cbpra.2016.03.007",
+      "url": "https://doi.org/10.1016/j.cbpra.2016.03.007",
+      "publisher": "Elsevier BV",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive and Behavioral Practice"
+      }
+    },
+    {
+      "key": "kube-2018",
+      "title": "Why dysfunctional expectations in depression persist – Results from two experimental studies investigating cognitive immunization",
+      "authors": [
+        "Tobias Kube",
+        "Winfried Rief",
+        "Mario Gollwitzer",
+        "Thomas Gärtner",
+        "Julia Anna Glombiewski"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1017/S0033291718002106",
+      "url": "https://doi.org/10.1017/S0033291718002106",
+      "publisher": "Cambridge University Press (CUP)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine",
+        "note": "Online 2018; issue 49(9), 2019."
+      }
+    },
+    {
+      "key": "kube-2019",
+      "title": "How to modify persisting negative expectations in major depression? An experimental study comparing three strategies to inhibit cognitive immunization against novel positive experiences",
+      "authors": [
+        "Tobias Kube",
+        "Julia Anna Glombiewski",
+        "Jeremias Gall",
+        "Leslie Touissant",
+        "Thomas Gärtner",
+        "Winfried Rief"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2019.03.027",
+      "url": "https://doi.org/10.1016/j.jad.2019.03.027",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "rachman-2008",
+      "title": "Safety behaviour: A reconsideration",
+      "authors": [
+        "S. Rachman",
+        "Adam S. Radomsky",
+        "Roz Shafran"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1016/j.brat.2007.11.008",
+      "url": "https://doi.org/10.1016/j.brat.2007.11.008",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "meulders-2016",
+      "title": "The use of safety-seeking behavior in exposure-based treatments for fear and anxiety: Benefit or burden? A meta-analytic review",
+      "authors": [
+        "Ann Meulders",
+        "Tom Van Daele",
+        "Stéphanie Volders",
+        "Johan W.S. Vlaeyen"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2016.02.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.02.002",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "furukawa-2018",
+      "title": "Behavioral activation: Is it the expectation or achievement, of mastery or pleasure that contributes to improvement in depression?",
+      "authors": [
+        "Toshi A. Furukawa",
+        "Hissei Imai",
+        "Masaru Horikoshi",
+        "Shinji Shimodera",
+        "Takahiro Hiroe",
+        "Tadashi Funayama",
+        "Tatsuo Akechi"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2018.05.067",
+      "url": "https://doi.org/10.1016/j.jad.2018.05.067",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders",
+        "note": "Crossref also lists the FLATT Investigators as a group author."
+      }
+    },
+    {
+      "key": "endhoven-2026",
+      "title": "Does future-oriented imagery rescripting increase willingness to carry out a social anxiety-related behavioral experiment? An extended replication",
+      "authors": [
+        "Bart Endhoven",
+        "Elze Landkroon",
+        "Saar T. Planjer",
+        "Katharina Meyerbröker",
+        "Elske Salemink",
+        "Iris M. Engelhard"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2026.102124",
+      "url": "https://doi.org/10.1016/j.jbtep.2026.102124",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "dimidjian-2011",
+      "title": "The Origins and Current Status of Behavioral Activation Treatments for Depression",
+      "authors": [
+        "Sona Dimidjian",
+        "Manuel Barrera",
+        "Christopher Martell",
+        "Ricardo F. Muñoz",
+        "Peter M. Lewinsohn"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1146/annurev-clinpsy-032210-104535",
+      "url": "https://doi.org/10.1146/annurev-clinpsy-032210-104535",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Clinical Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "A behavioural experiment is a planned activity, done in real life, that tests whether a feared belief or prediction is true, or finds out something new.",
+      "scope": "How the term is used in cognitive therapy by groups in the UK, Germany and Australia.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The Oxford Guide's own definition was not opened; the wording rests on papers that use the term the same way."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes experiments as experiential tasks whose main goal is learning something new, testing a belief or prediction.",
+          "source_excerpt": "aim to test a belief or prediction and to discover something new"
+        },
+        {
+          "source": "warnock-parkes-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes experiments as exercises in cognitive therapy that test people's own emotionally linked beliefs.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Participants used behavioural experiments to test negative beliefs about uncertainty.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent group used experiments to test people's personal expectations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Guides describe two broad kinds: testing a prediction by doing something differently (often without a safety behaviour, a small thing done to feel safe), and finding out, such as watching others, looking things up or asking a few people what they think.",
+      "scope": "Guides from the Oxford cognitive therapy tradition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The typology comes from one tradition; not \"exactly two kinds\"."
+      ],
+      "evidence": [
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Section headings name hypothesis-testing and discovery experiments, active and observational experiments, including surveys.",
+          "source_excerpt": null
+        },
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Types of experiments",
+          "evidence_summary": "Describes testing a feared situation without safety-seeking behaviours, and surveys to gather information about a belief.",
+          "source_excerpt": "Surveys are a particularly useful tool to gather further information about a belief"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The aim is to learn whether the prediction comes true, not to wait in the situation until anxiety falls; guides advise staying only long enough to answer the question.",
+      "scope": "Clinical guidance for therapists, backed by exposure research from an independent group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A guide for therapy, not a rule tested for self-guided use."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "How to carry out experiments",
+          "evidence_summary": "No need to stay until distress drops; stay only long enough to answer the question.",
+          "source_excerpt": "remain in it only long enough to 'prove the point' or 'answer the question'"
+        },
+        {
+          "source": "craske-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sets the inhibitory-learning approach apart from waiting for fear to fade, with breaking expectations first among its strategies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "definition",
+      "statement": "Unlike weighing a thought on paper or in your head, an experiment is a lived test; in the one direct comparison, both routes helped and the experiment changed belief a little sooner.",
+      "scope": "One single-session study in adults without a diagnosis, plus one study of trainee therapists.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never read this as experiments beating thinking things through."
+      ],
+      "evidence": [
+        {
+          "source": "mcmanus-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both thought records and experiments beat a control; change after the experiment came sooner.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bennett-levy-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thought records work through reasoning; experiments are lived experience.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "definition",
+      "statement": "Therapist guides describe a cycle: write the fear as one clear prediction and rate it; agree what would count; plan a small test; do it, watching what happens; then compare, re-rate, check for explaining away, and plan the next test somewhere new.",
+      "scope": "Guides written for therapists; turning them into self-guided steps is an untested adaptation.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only one guide was read in full; the steps in this item are adapted from these guides, not tested as self-help.",
+        "Times for planning and reviewing are estimates, not from a study."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Planning and reviewing experiments",
+          "evidence_summary": "Beliefs are rated, predictions made concrete, what counts is agreed, belief re-rated, explaining away checked, and tests repeated in new situations.",
+          "source_excerpt": "we need to make sure predictions are concrete"
+        },
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Headings cover predictions, other views, unhelpful behaviour, time and place, preparing for problems, meaning, and following up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "craske-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent support for breaking expectations and testing across several settings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On the cognitive model's view, fears last partly because safety behaviours stop people learning their prediction was wrong: when the disaster doesn't happen, they credit the safety behaviour.",
+      "scope": "A theory with experimental support in small groups of people in therapy for panic or social fears.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Some researchers argue safety behaviours do not always block learning (see the contested limitation).",
+        "Most support comes from one research group."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Tests the idea that safety-seeking behaviours keep anxiety going by blocking disconfirming experience; results fit the idea.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Safety behaviours are meant to avert feared disasters but also stop fears from being disproved.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mcmanus-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Results support the role of safety behaviours in the cognitive model of social fears.",
+          "source_excerpt": null
+        },
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review links safety behaviours to how anxiety keeps going, while calling the findings limited and mixed.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Bennett-Levy proposed, drawing on Teasdale's theory, that experiments change \"gut-level\" as well as \"head-level\" belief because they are lived; trainee therapists who tried both rated experiments as more powerful than thought records.",
+      "scope": "One researcher's view, with self-ratings from trainee therapists practising on themselves.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A view with a little data; the theory has not been tested directly."
+      ],
+      "evidence": [
+        {
+          "source": "bennett-levy-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trainees saw experiments as more powerful and compelling than thought records, explained with Teasdale and Barnard's model.",
+          "source_excerpt": "more powerful and compelling"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "On the inhibitory-learning view, change comes from the gap between what someone expected and what actually happened, so a prediction should be specific and tests should vary across places and people.",
+      "scope": "A model from fear and exposure research, applied to experiments by analogy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study found signs of both broken expectations and fear simply fading during experiments, so no single account is settled."
+      ],
+      "evidence": [
+        {
+          "source": "craske-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists breaking expectations, variety and testing in several settings among the strategies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Planning and reviewing experiments",
+          "evidence_summary": "Predictions should be concrete, and tests repeated in different situations.",
+          "source_excerpt": "Experiments may need to be repeated in different situations to broaden their impact"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Seneca advised setting aside a few days to live on the plainest food and rough clothing and asking, \"Is this the condition that I feared?\", to find a feared hardship bearable. Calling it an experiment is a modern parallel.",
+      "scope": "One philosopher's advice in a letter, never tested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Seneca's own aim was training and peace of mind that does not depend on fortune, not testing one prediction."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-18-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 18, sections 5 to 9",
+          "evidence_summary": "Advises days of the plainest fare and asking whether this is the condition feared.",
+          "source_excerpt": "Is this the condition that I feared?"
+        },
+        {
+          "source": "irvine-2008",
+          "stance": "supports",
+          "source_locator": "Chapter 7, abstract",
+          "evidence_summary": "Reads Seneca as advising that we should now and then practise poverty.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "qualifies",
+          "source_locator": "General entry",
+          "evidence_summary": "Reads Seneca's philosophy as a practice of training oneself; does not discuss this letter.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In a small panic study, people who dropped their safety behaviours during one 15-minute exposure had larger falls in catastrophic beliefs and anxiety two days later than those who kept them; a social anxiety case series of 8 found the same.",
+      "scope": "Small groups of people in therapy for panic or social fears; the same research group ran both studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small samples, and not independent of each other."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After a brief 15-minute exposure, those who stopped safety-seeking had a larger fall in catastrophic beliefs and anxiety at retest within two days.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 8 people, exposure while cutting safety behaviours beat exposure alone on anxiety and belief in the feared catastrophe.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In one experiment, socially anxious people who used safety behaviours and focused on themselves did worse in several ways than when they dropped them and paid attention outward.",
+      "scope": "One study by the Oxford group in people with strong social fears.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The abstract does not name the ways or give effect sizes."
+      ],
+      "evidence": [
+        {
+          "source": "mcmanus-2008",
+          "stance": "supports",
+          "source_locator": "Abstract, study two",
+          "evidence_summary": "Safety behaviours and self-focused attention were unhelpful in a number of ways.",
+          "source_excerpt": "unhelpful in a number of ways"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In one study of 30 people in treatment who strongly believed others meant them harm, 30 minutes in virtual-reality social scenes testing threat predictions while dropping safety behaviours cut belief strength more than exposure alone.",
+      "scope": "One small, clinician-run study, measured straight after.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Says nothing about self-guided use."
+      ],
+      "evidence": [
+        {
+          "source": "freeman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "30 patients, 30 minutes in graded virtual-reality social scenes; belief fell more than with exposure alone.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "In 91 adults without a diagnosis, one session of a behavioural experiment and one of a thought record both beat a control; the experiment changed the target belief sooner, and the change spread to beliefs about other people.",
+      "scope": "One study in a non-clinical sample; the authors call the advantage small.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Single session; Oxford group."
+      ],
+      "evidence": [
+        {
+          "source": "mcmanus-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A small advantage for the experiment: belief changed earlier and spread to beliefs about others.",
+          "source_excerpt": "a small advantage of the BE over the TR"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Whether experiments add anything beyond plain exposure or talk-based work is unsettled: some studies find an advantage, others find no clear difference.",
+      "scope": "Reviews and trials in people treated for anxiety.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Short exposure times, allegiance effects and small trials limit the comparison."
+      ],
+      "evidence": [
+        {
+          "source": "mcmillan-lee-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "14 studies: some evidence experiments beat exposure alone, but short exposures and allegiance effects prevent firm conclusions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ougrin-2011",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cognitive therapy beat exposure for social fears, with no difference for other anxiety problems.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yilmaz-2025",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "No significant difference between experiments and talk-based methods after treatment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "In a trial of 60 people treated for social anxiety, cognitive therapy with experiments did not differ significantly from cognitive therapy with talk-based methods after treatment, though a trend and a medium effect favoured experiments.",
+      "scope": "One small trial; Clark is a co-author.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The main result is not significant."
+      ],
+      "evidence": [
+        {
+          "source": "yilmaz-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "30 per group; no significant differences after treatment, with a trend favouring experiments.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "A therapist-supported online cognitive therapy for social anxiety, in which people logged about 22 experiments over 14 weeks, did as well as face-to-face therapy on the main outcome, using about 6.5 hours of therapist time.",
+      "scope": "102 people treated for social anxiety, with remote therapist support; the developers ran the trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not unguided self-help.",
+        "Numbers of experiments varied widely from person to person."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Abstract and results",
+          "evidence_summary": "The online version did not differ from face-to-face therapy on the main outcome; about 21.7 experiments were completed on average.",
+          "source_excerpt": "recorded 21.7 (s.d. = 18.6) completed behavioural experiments"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "In 128 adults with mild low mood or anxiety, four weeks of online experiments testing personal expectations reduced explaining away of new evidence compared with no intervention, but did not change symptoms of low mood.",
+      "scope": "One online study in a mild, non-treatment sample.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The difference was shown against no intervention only, at follow-up."
+      ],
+      "evidence": [
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Less explaining away than the no-intervention group at follow-up; no effect on low mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In 47 people in cognitive therapy for social anxiety, 98% said they came across better than they had predicted after watching a video of themselves talking to someone, and social anxiety fell in the following week.",
+      "scope": "A case series inside therapy, compared with the same people's control periods; Oxford group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No separate control group."
+      ],
+      "evidence": [
+        {
+          "source": "warnock-parkes-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Nearly all came across more favourably than predicted; falls in anxiety were larger than after control periods.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "finding",
+      "statement": "In lab studies, adults with clinical-level low mood did not update their expectations after better-than-expected feedback, while healthy adults did; reappraising the good result away seemed to be part of why.",
+      "scope": "Two lab studies with a performance task, not real-life experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never read as blame: this describes a pattern, not a choice."
+      ],
+      "evidence": [
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Healthy people changed their expectations after good feedback; people with a depression diagnosis did not.",
+          "source_excerpt": "healthy individuals changed their expectations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "In one study of people in hospital treatment for low mood, being told why a good result mattered helped them update their expectations most.",
+      "scope": "One proof-of-concept study of 113 inpatients.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The authors say it needs replication."
+      ],
+      "evidence": [
+        {
+          "source": "kube-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The largest changes were in the group given information about the good result; findings need replication.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "Studies used single tests of about 15 to 30 minutes, with belief checked within days; a therapist-supported online programme averaged about 1 to 2 experiments a week over 14 weeks, and an app pilot ran 12 weeks. No self-help dose is tested.",
+      "scope": "What clinician-run studies and programmes for people in treatment used, not a tested dose.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Always read with the limitation that no self-help dose has been tested."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One 15-minute exposure; retest within two days.",
+          "source_excerpt": null
+        },
+        {
+          "source": "freeman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "30 minutes of testing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "About 21.7 completed experiments over 14 weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schuller-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An unguided app used over 12 weeks, with no control group.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "finding",
+      "statement": "What studies measured as change, and so what a person might notice: believing the feared prediction less after a test, finding it went better than expected, managing without a usual safety behaviour, and writing off good results as luck less.",
+      "scope": "Study measures, mostly in people in therapy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study asked people what everyday changes they noticed."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Belief in catastrophe fell after dropping safety behaviours.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mcmanus-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Target belief changed after one session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "warnock-parkes-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "98% came across better than predicted.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Less explaining away of new evidence.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-050",
+      "type": "finding",
+      "statement": "Experiments often target catastrophic predictions (\"I'll faint\", \"something terrible will happen\"); in clinical panic and worry studies, belief in the feared catastrophe or worry fell after tests. Effects on \"I couldn't cope\" are unmeasured.",
+      "scope": "People in treatment for panic or constant worry.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The sense of not being able to cope has not been measured directly."
+      ],
+      "evidence": [
+        {
+          "source": "salkovskis-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A greater fall in catastrophic beliefs.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wells-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Less belief in the feared catastrophe.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Experiments testing beliefs about uncertainty beat a wait-list on worry.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-051",
+      "type": "finding",
+      "statement": "Finding-out experiments test assumptions about what others think, such as asking a few people in a short survey, or watching a video of yourself to see how you came across; no study measures the mind-reading habit itself.",
+      "scope": "Mostly Oxford-group work in therapy for social fears.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Studies measure social anxiety and self-image, not guessing others' thoughts."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Types of experiments",
+          "evidence_summary": "Surveys gather more information about a belief.",
+          "source_excerpt": null
+        },
+        {
+          "source": "warnock-parkes-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "98% came across better than predicted after video feedback.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "No trial has tested how often or how long to do behavioural experiments on your own; the self-help evidence is a therapist-supported programme, an uncontrolled app pilot and one online study.",
+      "scope": "All self-guided and supported formats found.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence finding, based on searches."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Therapist-supported, about 6.45 hours of therapist time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schuller-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unguided but uncontrolled pilot.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four-week online programme; no effect on low mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Nearly all the evidence comes from therapist-led cognitive therapy for people treated for anxiety, much of it from one research group; self-guided evidence is thin.",
+      "scope": "The literature gathered for this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Samples are almost all from the UK, Germany, Australia or the US."
+      ],
+      "evidence": [
+        {
+          "source": "mcmillan-lee-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review limited to anxiety problems; flags allegiance effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Therapist-supported programme.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schuller-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uncontrolled pilot funded by the app maker.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mild sample; no symptom effect.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Whether safety behaviours must always be dropped is contested: some researchers argue careful use early on can help, and a meta-analysis of 20 studies found no clear effect either way on self-reported fear.",
+      "scope": "Studies of exposure-based treatment for fear and anxiety.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Small, mixed studies on both sides."
+      ],
+      "evidence": [
+        {
+          "source": "rachman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Careful use of safety behaviour, especially early on, can help and does not always block learning.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meulders-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "20 studies; no compelling evidence for either removing or adding safety behaviours.",
+          "source_excerpt": null
+        },
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Findings are limited, mixed and controversial.",
+          "source_excerpt": null
+        },
+        {
+          "source": "salkovskis-1999",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "The other side: dropping safety behaviours helped.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "People can explain away a good result (\"I was just lucky\", \"they were only being polite\"), which can stop a test from changing the belief.",
+      "scope": "Described in therapy guides; lab evidence comes from people treated for low mood.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Reviewing experiments",
+          "evidence_summary": "Warns of explaining evidence away as an exception, and advises checking for it after the experiment.",
+          "source_excerpt": "'I was lucky that time'"
+        },
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Explaining good results away was linked to expectations not updating.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "A feared prediction can partly or fully come true; guides advise planning \"no-lose\" experiments where any result teaches something, and not treating a test as a win or a loss.",
+      "scope": "Clinical guidance, not tested.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Planning experiments",
+          "evidence_summary": "Experiments are no-lose chances to gather information, not a win or a loss.",
+          "source_excerpt": "should not be viewed as 'win' or 'lose,' but as an opportunity to learn more"
+        },
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Headings on no-lose experiments, partial change and predictions that come true.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "A clinical guide warns against experiments that increase alcohol or drug use; tests are done by cutting down instead, and people who are dependent may need other help first.",
+      "scope": "Expert guidance in a trauma therapy paper.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Guidance, not a tested harm."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Special considerations",
+          "evidence_summary": "Increasing substance use on purpose can be unsafe; experiments test cutting down instead.",
+          "source_excerpt": "it can be unsafe to use experiments which involve increasing their use intentionally"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "For tests involving physical risk, an injury or a health condition, guides advise checking with a doctor first.",
+      "scope": "Brief guidance from therapy guides.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Guidance, not a tested harm."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Special considerations",
+          "evidence_summary": "For physical injuries, medical professionals can be consulted about the need for caution.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "A pitfall heading on physical health issues.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "If strong panic, flashbacks or feeling unreal come up during a test, a guide says this blocks learning; in therapy the test is paused and the person is helped to ground themselves in the present (\"then versus now\").",
+      "scope": "One guide written for therapists treating trauma.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Describes support in therapy, not self-guided use; not a tested harm."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Special considerations",
+          "evidence_summary": "Intense emotion, feeling unreal or memory intrusions prevent learning; the therapist helps ground the person.",
+          "source_excerpt": "will prevent meaningful learning"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Trials left out people at immediate risk of suicide, with current dependence on alcohol or drugs, or with a history of losing touch with reality, so self-guided use in these situations is untested.",
+      "scope": "Exclusion criteria from one major trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Exclusions, not evidence of harm."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Methods, exclusion criteria",
+          "evidence_summary": "Exclusions included immediate suicide risk, current substance dependency and current or past psychosis.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "In the one study testing experiments with strong beliefs that others mean harm, clinicians set up and ran the tests; self-guided use for such beliefs is untested.",
+      "scope": "One small clinician-run study.",
+      "epistemic_status": "emerging",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "freeman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clinician-run virtual-reality sessions with 30 patients.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Experiments are built to test fears that may not be well founded; no guide supports testing a real danger. In one guide example, when a fight broke out nearby, the therapist and client moved to safety and watched.",
+      "scope": "An inference from what experiments are for.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source directly names real danger as a reason not to test.",
+        "In the guide's example the person had not been in danger; it shows stepping back to safety, not a real danger being found."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Case example (park)",
+          "evidence_summary": "Experiments test negative beliefs; when a fight broke out, they retreated to a cafe and watched.",
+          "source_excerpt": "Mo and his therapist retreated to a café near the park and observed what happened next"
+        },
+        {
+          "source": "freeman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames the target as unfounded threat beliefs.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "When mood is very low, a test may not suit as a first step: people treated for low mood tended not to update after good results, and an online experiment programme did not change low mood. No study tested if a bad result harms.",
+      "scope": "An inference from lab and mild-sample studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The risk itself is untested; never word it as blame."
+      ],
+      "evidence": [
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No expectation update after better-than-expected results in people with a depression diagnosis.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ewen-wilhelm-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No effect on low mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unexpected gains in mastery during activity tasks were not related to improvement.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "Getting started is a common block: tests can feel too big, and in one study a brief imagery exercise did not make people more willing to carry out a planned experiment.",
+      "scope": "Guides name blocks without rates; the imagery study was non-clinical.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Guides say experiments are often neglected in therapy or left to the client for homework; that is about therapists, not a rate of people skipping them."
+      ],
+      "evidence": [
+        {
+          "source": "warnock-parkes-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes common blocks and barriers people and therapists come across.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Pitfall headings on aiming too high or too low.",
+          "source_excerpt": null
+        },
+        {
+          "source": "endhoven-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Imagery rescripting did not raise willingness to do the experiment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Guides name common pitfalls: quietly keeping a safety behaviour during the test, predictions too vague to check, \"yes, but\" responses to a good result, and assuming one test is enough.",
+      "scope": "Clinical experience from two Oxford teams, not data.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Headings: safety behaviours strike again, predictions that are hard to test, yes but, assuming once is enough.",
+          "source_excerpt": null
+        },
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Planning experiments",
+          "evidence_summary": "Predictions must be concrete, with an agreed time frame and severity, and tests repeated.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Experiments overlap with exposure: both involve facing a feared situation. They differ mainly in aim (testing a stated belief vs fear fading with repetition), and many studies cannot fully separate the two.",
+      "scope": "Guides, reviews and trials in anxiety treatment.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Newer exposure theory also centres on expectations."
+      ],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "How to carry out experiments",
+          "evidence_summary": "No ladder of steps or waiting for distress to drop; stay only long enough to answer the question.",
+          "source_excerpt": null
+        },
+        {
+          "source": "craske-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Inhibitory learning is set apart from both fear fading and belief-disproving approaches.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mcmillan-lee-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Short exposures limit the comparison.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both broken expectations and fear fading occurred during experiments.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Behavioural activation is different: it schedules rewarding or meaningful activity to lift low mood, aiming for more activity and reward rather than testing a belief, though its tasks are sometimes called experiments.",
+      "scope": "Reviews and trials of activity scheduling for low mood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The boundary blurs in practice."
+      ],
+      "evidence": [
+        {
+          "source": "dimidjian-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Origins and status of behavioural activation for low mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Behavioural activation tasks that the trial also called behavioural experiments.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "Myth: \"Facing a fear means staying in it until the anxiety goes away.\" In an experiment the aim is to find out whether the prediction comes true, so guides say to stay only long enough to answer the question.",
+      "scope": "Clinical guidance plus exposure theory.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "How to carry out experiments",
+          "evidence_summary": "No need to remain until distress drops.",
+          "source_excerpt": null
+        },
+        {
+          "source": "craske-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Moves away from waiting for fear to fade, toward breaking expectations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "Myth: \"If the feared thing happens, the experiment failed.\" Any result is information (how bad was it, how did I cope), and the next test is adjusted.",
+      "scope": "Clinical guidance.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Planning experiments",
+          "evidence_summary": "No-lose experiments, not a win or a loss.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rouf-2004",
+          "stance": "supports",
+          "source_locator": "Table of contents",
+          "evidence_summary": "Headings on predictions that come true and partial change.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "Myth: \"You have to drop every safety behaviour at once or it won't work.\" Whether they must be dropped is contested; dropping one at a time is a reasonable way to test, and a meta-analysis found no clear effect either way.",
+      "scope": "Reviews of safety behaviours in exposure-based treatment.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The evidence on dropping is itself mixed."
+      ],
+      "evidence": [
+        {
+          "source": "rachman-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Careful use early on can help.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meulders-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No significant effect either way.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "Myth: \"Doing always beats talking.\" The best dismantling trial found no significant difference from talk-based methods, only a trend, and a review of experiments vs exposure could not reach a firm conclusion.",
+      "scope": "Few, small trials.",
+      "epistemic_status": "contested",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "yilmaz-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No significant difference after treatment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mcmillan-lee-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No firm conclusions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mcmanus-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both routes helped.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-052",
+      "type": "limitation",
+      "statement": "Seneca's exercise differs from a behavioural experiment in aim: it trains character and independence from fortune rather than testing one prediction, and unlike examining an impression, it is lived rather than done in the mind.",
+      "scope": "An interpretation resting on the primary text and one scholarly book.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Interpretive."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-18-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 18, sections 5 to 9",
+          "evidence_summary": "The aim is to train before hardship comes, so peace of mind does not depend on fortune.",
+          "source_excerpt": "train him before it comes"
+        },
+        {
+          "source": "irvine-2008",
+          "stance": "supports",
+          "source_locator": "Chapter 7, abstract",
+          "evidence_summary": "Reads the practice as an extension of negative visualisation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-054",
+      "type": "limitation",
+      "statement": "Experiments with fears of being harmed or fears linked to trauma, and all the clinical trials here, were done with a therapist's support, so doing them alone is a different setting from the one tested.",
+      "scope": "Study settings.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "murray-el-leithy-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Experiments in trauma therapy, done with the therapist in session or as homework.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-2022",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Remote therapist support throughout.",
+          "source_excerpt": null
+        },
+        {
+          "source": "freeman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clinician-run.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "links": {
+    "targets": [
+      "safety-behaviours",
+      "catastrophising",
+      "mind-reading"
+    ]
+  },
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T06:42:25.554487+00:00"
+  }
+}

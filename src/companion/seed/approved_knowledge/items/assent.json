@@ -1,0 +1,1694 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "assent",
+    "name": "Assent: going along with a first impression",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On the Stoic view, assent is agreeing that a first impression (how something first strikes the mind) is true. The impression arrives by itself; agreeing with it is a further step that, on this view, is up to us, and it is what turns an impression into a belief or an urge to act. As a lens it asks \"what am I agreeing to here?\"; unlike the practice examining-impressions, a step-by-step check done in the moment, it is a way of noticing, in reflection, what someone has already gone along with and where that led.",
+    "explanation": "From the inside there seems to be no gap: \"she ignored me\", \"I'm useless\", \"this is a disaster\" feel like plain facts, not opinions. The Stoics held that a gap is there. Seneca separated the first, involuntary jolt at an apparent wrong, which he said is no fault, from the mind then approving it, and Chrysippus, as Cicero reports, compared the mind to a cylinder that is pushed but rolls by its own nature: the impression gives the push, but on this view the agreeing is ours. This does not mean believing whatever you like; Epictetus said no one can agree that it is night when it is plainly day, so the work is slowing down to look again. Zeph could explore what the person has agreed to, what they actually saw or heard before a meaning was added, how it might look once the first rush has passed, and what agreeing led them to do.",
+    "mechanism": "This is the Stoics' view of how it works, not a tested finding. On the Stoic view, the first jolt (turning pale, a flash of hurt) comes without choice, and the emotion or belief proper only follows once the mind agrees with the impression; agreeing is also what moves a person to act. Epictetus taught that each time someone goes along with a strong emotional impression the habit grows and comes quicker, and that asking it to \"wait for me a little\" loosens it. Seneca advised waiting before believing an impression of a wrong, because \"time reveals the truth\". No study tests this lens itself.",
+    "components": [
+      {
+        "name": "The impression",
+        "description": "How something first strikes the mind, which on the Stoic view arrives without our choosing it."
+      },
+      {
+        "name": "The first jolt",
+        "description": "The quick involuntary reaction, like turning pale or a flash of hurt, which Seneca called no fault and not yet the emotion."
+      },
+      {
+        "name": "Agreeing",
+        "description": "Accepting the impression as true, the step the Stoics held is up to us."
+      },
+      {
+        "name": "Where agreeing leads",
+        "description": "On the Stoic view, agreeing turns an impression into a belief or an urge to act."
+      },
+      {
+        "name": "Looking again",
+        "description": "Slowing down before agreeing, without forcing a belief the facts do not support."
+      }
+    ],
+    "indicators": [
+      "says \"I just know it's true\" because of how strongly they feel it, like \"I feel stupid, so I must be stupid\"",
+      "reports a reaction as plain fact (\"she ignored me\", \"he insulted me\", \"this is a disaster\") with no gap between what happened and what it means",
+      "reads a slight into small cues: a short reply, a cool greeting, a face turned away, not being invited",
+      "runs ahead to what a feared thing will mean before checking whether it is likely to happen at all",
+      "says afterwards \"in the moment it felt completely true, now I'm not so sure\"",
+      "notices the same reaction keeps coming quicker and feeling more certain each time, and asks why they keep believing it"
+    ],
+    "applicability": [
+      "When someone treats a strong feeling or first reading as proof (\"I feel it, so it's true\") and is calm enough to reflect on it.",
+      "When someone has already reacted to a first impression of a slight, a threat or a failure and wants to make sense of what they went along with.",
+      "When someone fears a future harm and has not yet asked how sure the signs of it are; on Seneca's view we give way to opinion quickly instead of testing whether there is sure evidence of a coming harm.",
+      "When someone shows interest in Stoic ideas or asks why a feeling can seem so certain in the moment and less so later.",
+      "Only as one way of seeing that the person can take or leave, never as a reply to a danger, a harm or a loss they describe."
+    ],
+    "limitations": [
+      "This is a Stoic view, not a tested finding. No study tests the assent lens itself, and the few studies of Stoic training are small, mostly uncontrolled, or test whole programmes. Zeph offers it as a way of seeing, never as something shown to help.",
+      "Cognitive behavioural therapy (CBT), a common talking therapy, does not prove this idea works (a common myth says Stoicism was the first therapy, so CBT's evidence covers it). Founders of cognitive therapies named Epictetus as a forerunner, but that is history; CBT's evidence is not evidence for Stoic assent.",
+      "Not \"you can choose your feelings\" (a common pop-Stoic myth). On the Stoic view the first jolt cannot be removed by choice; only the agreeing is up to us, and even that cannot be bent to believe what plainly looks false.",
+      "Not feeling nothing or bottling it up (a common myth from everyday small-s \"stoic\"). The Stoics held first jolts are involuntary and blameless, Epictetus did not want people \"unfeeling like a statue\", and Seneca allowed tears for a lost friend, though he also condemned his own heavy weeping.",
+      "Not \"it's all in your head, so it isn't real\" (a common myth). Marcus Aurelius keeps the fact (\"I see that my child is sick. I do see\") and questions only what is added (\"that he is in danger, I do not see\"). Honestly, though, the Stoics did hold that things outside our choices are not good or bad in themselves.",
+      "A first impression can be right. On the Stoic view some impressions are accurate and agreeing with them is right, and in psychology a feeling caused by the thing itself can carry real information. The lens is for checking, not for doubting every impression.",
+      "It rests on demanding Stoic views that not everyone accepts: that emotions are judgements, and that health, property and reputation are not truly good or bad. Pascal, for one, thought it arrogant to suppose people can perfect themselves by their own efforts.",
+      "Not the same as examining-impressions, the practice built on this idea: that is a step-by-step check done in the moment (pause, call it an impression, ask whether it is up to you, decide), while this lens is for reflecting on what was agreed to and where it led. Nor is it mindful decentering, which steps back from a thought without judging it; one way to see the difference is that, on the Stoic view, assent steps back and then judges.",
+      "Psychologists still argue whether people can understand an idea without first believing it. Gilbert's experiments suggested that \"unbelieving\" takes effort, especially when tired or rushed; Hasson and colleagues later found belief can sometimes be held back. So Zeph never says pausing before agreeing is easy, or that it is impossible.",
+      "A match is a guess about the moment, not a fact about the person, and some anger, fear or grief is a fitting response to what really happened."
+    ],
+    "aliases": [
+      "Stoic assent",
+      "synkatathesis",
+      "withholding assent",
+      "going along with an impression",
+      "impressions and assent"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What exactly are you agreeing to when you go along with this feeling?",
+        "about": "The gap between how something first strikes you and accepting it as true."
+      },
+      {
+        "question": "What did you actually see or hear, before your mind added what it means?",
+        "about": "Separating the bare report of what happened from the verdict added to it."
+      },
+      {
+        "question": "Which part of this reaction came by itself, and which part are you adding now?",
+        "about": "On the Stoic view, the involuntary first jolt, which is no fault, versus the agreeing that follows it."
+      },
+      {
+        "question": "What else could that silence, look or message mean?",
+        "about": "Seneca's warning that anger is often built from suspicion about a look or a greeting, so the first reading is worth checking."
+      },
+      {
+        "question": "What sure sign is there that the thing you fear will really happen?",
+        "about": "Seneca's view that we give way to opinion quickly instead of testing whether there is sure evidence of a coming harm."
+      },
+      {
+        "question": "What does agreeing with this lead you to do next?",
+        "about": "On the Stoic view, agreeing is what turns an impression into an urge to act."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "It means my feelings are wrong and I shouldn't have them.",
+        "correction": "On the Stoic view the first jolt is involuntary and no fault; the idea is only about what you then agree is true."
+      },
+      {
+        "misreading": "So I can just decide to believe something different.",
+        "correction": "Epictetus said no one can agree to what plainly looks false; the point is to slow down and look again, not to force a belief."
+      },
+      {
+        "misreading": "Every first impression is a trick, so I should doubt all of them.",
+        "correction": "The Stoics held some impressions are accurate and that agreeing with them is right; the aim is checking, not doubting everything."
+      },
+      {
+        "misreading": "Being stoic means toughing it out alone and not talking about it.",
+        "correction": "That is everyday small-s stoicism, which is linked to people seeking help less; Stoic assent is about what you accept as true, not about hiding feelings."
+      },
+      {
+        "misreading": "If it's just an impression, then what happened to me wasn't real.",
+        "correction": "Marcus Aurelius keeps the facts (\"my child is sick\") and questions only the meaning added on top of them."
+      },
+      {
+        "misreading": "Science has shown this works, because CBT came from it.",
+        "correction": "CBT's founders (cognitive behavioural therapy, a common talking therapy) named Epictetus as a forerunner, but no study tests this Stoic idea itself."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone describes a real danger or warning sign: a threat, a worrying change in their health, or someone acting unsafely.",
+        "why": "The first impression may well be right, and on the Stoic view accurate impressions should be agreed with. Back their sense of danger and turn to their safety; leave the lens aside.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "situation": "Someone describes being hurt, controlled or lied to, especially if others tell them they are overreacting.",
+        "why": "Calling their sense of being wronged \"only an impression\" could echo gaslighting, abuse that makes people doubt their own reality. Back what they have lived, never label the other person, and point to support if they may be unsafe.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "situation": "Someone is in crisis, very low, or talks about suicide or not wanting to live.",
+        "why": "A reflection lens is not a crisis tool; reflective exercises are often kept from people in crisis. Follow Zeph's safety steps and offer no philosophy.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "Someone describes flashbacks, or painful memories of something frightening flooding back.",
+        "why": "These are not impressions to argue with in a chat, and reflective exercises are often kept from people with lasting stress reactions after trauma. Stay with them and suggest professional support.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "Someone has just lost a person or something big and is in fresh grief or shock.",
+        "why": "Strong feeling fits what happened, and a way of seeing offered now can sound like \"don't feel this\"; bereaved people often find advice unhelpful and being heard helpful. Listen, and let the idea wait.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "Someone already toughs things out alone, says little about how they feel, or avoids getting help.",
+        "why": "The lens can be heard as more of the same, and everyday toughing-it-out is linked to people seeking help less. Encourage talking and getting help first.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "Someone wants to use the idea to stop feeling, or to push a feeling down.",
+        "why": "Habitually pushing feelings down is linked to more bad feeling and worse relationships, and the lens leaves the first jolt alone. Say so gently, and let the feeling be there.",
+        "fact_check_id": "FC-021"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "emotional-reasoning",
+      "catastrophising",
+      "mind-reading"
+    ]
+  },
+  "sources": [
+    {
+      "key": "epictetus-discourses-1-28",
+      "title": "Discourses 1.28: That we ought not to be angry with men (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=1:chapter=28",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-1-1",
+      "title": "Discourses 1.1: Of the things which are in our power, and not in our power (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=1:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-encheiridion-1",
+      "title": "Encheiridion 1 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-18",
+      "title": "Discourses 2.18: How we should struggle against appearances (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=18",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "cicero-de-fato-latin",
+      "title": "De Fato (Latin text)",
+      "authors": [
+        "Cicero"
+      ],
+      "publication_year": 2000,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.thelatinlibrary.com/cicero/fato.shtml",
+      "publisher": "The Latin Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "The Latin Library transcription of the standard Latin text",
+        "author_note": "Cicero wrote in 44 BCE; the year is that of the online transcription."
+      }
+    },
+    {
+      "key": "seneca-de-ira-2-latin",
+      "title": "De Ira, Book 2 (Latin text)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 2000,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.thelatinlibrary.com/sen/sen.ira2.shtml",
+      "publisher": "The Latin Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "The Latin Library transcription of the standard Latin text",
+        "author_note": "Seneca wrote in the 40s CE; the year is that of the online transcription."
+      }
+    },
+    {
+      "key": "seneca-on-anger",
+      "title": "On Anger (De Ira), Book 2 (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/64576",
+      "publisher": "George Bell & Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart",
+        "read_via": "Project Gutenberg; key phrases checked against the Latin"
+      }
+    },
+    {
+      "key": "seneca-de-ira-2",
+      "title": "On Anger (De Ira), Book II (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_II",
+      "publisher": "Wikisource",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart"
+      }
+    },
+    {
+      "key": "gellius-attic-nights-19-1",
+      "title": "Attic Nights 19.1 (tr. John C. Rolfe)",
+      "authors": [
+        "Aulus Gellius"
+      ],
+      "publication_year": 1927,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2007.01.0072:book=19:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "John C. Rolfe",
+        "note": "Reports a passage from a lost book of Epictetus's Discourses (fragment 9). Read in English with the Greek terms shown; the Latin was not checked."
+      }
+    },
+    {
+      "key": "seneca-letter-13-latin",
+      "title": "Epistulae Morales ad Lucilium, Book 2, Letter 13 (Latin text)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 2000,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.thelatinlibrary.com/sen/seneca.ep2.shtml",
+      "publisher": "The Latin Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "The Latin Library transcription of the standard Latin text",
+        "author_note": "Seneca wrote around 64-65 CE; the year is that of the online transcription."
+      }
+    },
+    {
+      "key": "seneca-letter-13-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 13: On groundless fears",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1",
+        "note": "Gummere renders 'opinione' as 'imagination'; this item uses 'opinion'."
+      }
+    },
+    {
+      "key": "seneca-letter-63-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 63: On grief for lost friends",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_63",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "marcus-meditations-8",
+      "title": "Meditations, Book 8 (tr. George Long)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1862,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Antoninus/meditations.8.eight.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long",
+        "note": "The page has no section numbers; 8.49 is the standard number."
+      }
+    },
+    {
+      "key": "diogenes-laertius-7",
+      "title": "Lives of Eminent Philosophers, Book 7 (tr. R. D. Hicks)",
+      "authors": [
+        "Diogenes Laertius"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=7:chapter=1",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. D. Hicks"
+      }
+    },
+    {
+      "key": "durand-sep-stoicism",
+      "title": "Stoicism",
+      "authors": [
+        "Marion Durand",
+        "Simon Shogry",
+        "Dirk Baltzly"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007-10-17",
+        "entry_updated": "2024-02-13"
+      }
+    },
+    {
+      "key": "rubarth-iep-stoic-mind",
+      "title": "Stoic Philosophy of Mind",
+      "authors": [
+        "Scott Rubarth"
+      ],
+      "publication_year": 2005,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/stoicmind/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "author_note": "Author name from the entry's Author Information section; the entry shows no date, so the year is approximate."
+      }
+    },
+    {
+      "key": "shogry-2021",
+      "title": "Psychological disease and action-guiding impressions in early Stoicism",
+      "authors": [
+        "Simon Shogry"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1080/09608788.2021.1911784",
+      "url": "https://doi.org/10.1080/09608788.2021.1911784",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal for the History of Philosophy",
+        "volume": "29",
+        "pages": "784-805"
+      }
+    },
+    {
+      "key": "brouwer-2020",
+      "title": "Del por qué los seres humanos se vuelven malos. La doctrina del estoicismo temprano sobre la doble perversión",
+      "authors": [
+        "René Brouwer"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.20318/fons.2020.5055",
+      "url": "https://doi.org/10.20318/fons.2020.5055",
+      "publisher": "Universidad Carlos III de Madrid",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "ΠΗΓΗ/FONS",
+        "volume": "5",
+        "pages": "61-82",
+        "english_title": "Why human beings become bad: The early Stoic doctrine of double perversion",
+        "note": "Article is in English; Crossref lists the Spanish title."
+      }
+    },
+    {
+      "key": "hoellen-laux-1988",
+      "title": "[Ancient mental healing and cognitive behavior therapy in comparison]",
+      "authors": [
+        "B. Hoellen",
+        "J. Laux"
+      ],
+      "publication_year": 1988,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3073604/",
+      "publisher": "Hogrefe",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Zeitschrift für Klinische Psychologie, Psychopathologie und Psychotherapie",
+        "pmid": "3073604",
+        "language": "German; English abstract read",
+        "author_note": "PubMed gives only initials."
+      }
+    },
+    {
+      "key": "bernstein-2015",
+      "title": "Decentering and Related Constructs",
+      "authors": [
+        "Amit Bernstein",
+        "Yuval Hadash",
+        "Yael Lichtash",
+        "Galia Tanay",
+        "Kathrine Shepherd",
+        "David M. Fresco"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691615594577",
+      "url": "https://doi.org/10.1177/1745691615594577",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science",
+        "volume": "10",
+        "issue": "5",
+        "pages": "599-617"
+      }
+    },
+    {
+      "key": "gilbert-1991",
+      "title": "How mental systems believe.",
+      "authors": [
+        "Daniel T. Gilbert"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.46.2.107",
+      "url": "https://doi.org/10.1037/0003-066X.46.2.107",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist",
+        "volume": "46",
+        "issue": "2",
+        "pages": "107-119"
+      }
+    },
+    {
+      "key": "gilbert-1993",
+      "title": "You can't not believe everything you read.",
+      "authors": [
+        "Daniel T. Gilbert",
+        "Romin W. Tafarodi",
+        "Patrick S. Malone"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.65.2.221",
+      "url": "https://doi.org/10.1037/0022-3514.65.2.221",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "65",
+        "issue": "2",
+        "pages": "221-233"
+      }
+    },
+    {
+      "key": "hasson-2005",
+      "title": "Believe It or Not",
+      "authors": [
+        "Uri Hasson",
+        "Joseph P. Simmons",
+        "Alexander Todorov"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1111/j.0956-7976.2005.01576.x",
+      "url": "https://doi.org/10.1111/j.0956-7976.2005.01576.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "volume": "16",
+        "issue": "7",
+        "pages": "566-571",
+        "full_title": "Believe It or Not: On the Possibility of Suspending Belief"
+      }
+    },
+    {
+      "key": "boostani-2025-review",
+      "title": "Application of Stoic Philosophy Teachings in Nursing and Allied Health: A Scoping Review",
+      "authors": [
+        "Amirhossein Boostani",
+        "Seyed Amirhossein Vahhabzadeh Mousavi",
+        "Khalil Momeni",
+        "Morteza Arab-Zozani"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1177/23779608251408240",
+      "url": "https://doi.org/10.1177/23779608251408240",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "SAGE Open Nursing"
+      }
+    },
+    {
+      "key": "boostani-2026-rct",
+      "title": "The Effectiveness of a Stoicism-Based Educational Package on Psychological Distress and Self-Efficacy in Patients Under Hemodialysis: A Randomized Controlled Trial",
+      "authors": [
+        "Amirhossein Boostani",
+        "Amirmohamad Momeni",
+        "Mohammad-Ali Cheraghi",
+        "Fatemeh Salmani",
+        "Mozhgan Moshtagh"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1002/hsr2.73336",
+      "url": "https://doi.org/10.1002/hsr2.73336",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health Science Reports"
+      }
+    },
+    {
+      "key": "schwarz-2012",
+      "title": "Feelings-as-information theory",
+      "authors": [
+        "Norbert Schwarz"
+      ],
+      "publication_year": 2012,
+      "type": "book_chapter",
+      "doi": "10.4135/9781446249215.n15",
+      "url": "https://doi.org/10.4135/9781446249215.n15",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Theories of Social Psychology: Volume 1",
+        "pages": "289-308",
+        "read_via": "author's 2010 preprint"
+      }
+    },
+    {
+      "key": "clore-huntsinger-2007",
+      "title": "How emotions inform judgment and regulate thought",
+      "authors": [
+        "Gerald L. Clore",
+        "Jeffrey R. Huntsinger"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1016/j.tics.2007.08.005",
+      "url": "https://doi.org/10.1016/j.tics.2007.08.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Cognitive Sciences"
+      }
+    },
+    {
+      "key": "sweet-2019",
+      "title": "The Sociology of Gaslighting",
+      "authors": [
+        "Paige L. Sweet"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0003122419874843",
+      "url": "https://doi.org/10.1177/0003122419874843",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Sociological Review",
+        "volume": "84",
+        "issue": "5",
+        "pages": "851-875",
+        "read_at": "Abstract only (Crossref)"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "volume": "71",
+        "pages": "101-114",
+        "read_at": "Full text (Europe PMC, PMC6575147)"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "volume": "12",
+        "issue": "5",
+        "article": "e0176239"
+      }
+    },
+    {
+      "key": "lehman-1986",
+      "title": "Social support for the bereaved: Recipients' and providers' perspectives on what is helpful.",
+      "authors": [
+        "Darrin R. Lehman",
+        "John H. Ellard",
+        "Camille B. Wortman"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.54.4.438",
+      "url": "https://doi.org/10.1037/0022-006X.54.4.438",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "volume": "54",
+        "issue": "4",
+        "pages": "438-446"
+      }
+    },
+    {
+      "key": "pathak-2017",
+      "title": "Stoic beliefs and health: development and preliminary validation of the Pathak-Wieten Stoicism Ideology Scale",
+      "authors": [
+        "Elizabeth B. Pathak",
+        "Sarah E. Wieten",
+        "Christopher W. Wheldon"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1136/bmjopen-2016-015137",
+      "url": "https://doi.org/10.1136/bmjopen-2016-015137",
+      "publisher": "BMJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMJ Open",
+        "volume": "7",
+        "issue": "11",
+        "article": "e015137"
+      }
+    },
+    {
+      "key": "kaukiainen-kolves-2020",
+      "title": "Too tough to ask for help? Stoicism and attitudes to mental health professionals in rural Australia",
+      "authors": [
+        "Amy Kaukiainen",
+        "Kairi Kõlves"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.22605/rrh5399",
+      "url": "https://doi.org/10.22605/RRH5399",
+      "publisher": "Rural and Remote Health",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Rural and Remote Health"
+      }
+    },
+    {
+      "key": "gross-john-2003",
+      "title": "Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being",
+      "authors": [
+        "James J. Gross",
+        "Oliver P. John"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.2.348",
+      "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "On the Stoic view, an impression is how something first appears to the mind, and assent is accepting it as true. Receiving an impression is not up to us; giving or withholding assent is, and only a reasoning mind can do it.",
+      "scope": "What the ancient Stoics held, as read in primary texts and two independent scholarly reference works.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Well attested as what the Stoics taught; the step to everyday life is a lens, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-28",
+          "stance": "supports",
+          "source_locator": "Discourses 1.28",
+          "evidence_summary": "Epictetus says the cause of assenting to anything is that it appears true.",
+          "source_excerpt": "WHAT is the cause of assenting to any thing? The fact that it appears to be true."
+        },
+        {
+          "source": "cicero-de-fato-latin",
+          "stance": "supports",
+          "source_locator": "De Fato 43",
+          "evidence_summary": "The impression stamps its likeness on the mind, but our assent is in our power.",
+          "source_excerpt": "sed adsensio nostra erit in potestate"
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 2.9",
+          "evidence_summary": "Assent is found only in the rational soul and is up to us in a way receiving an impression is not.",
+          "source_excerpt": "Assent is a faculty found only in the rational soul"
+        },
+        {
+          "source": "rubarth-iep-stoic-mind",
+          "stance": "supports",
+          "source_locator": "Section 3b",
+          "evidence_summary": "Assent is the mind accepting an impression as true; the wise person avoids opinions by withholding it.",
+          "source_excerpt": "Assent occurs when the mind accepts a phantasia as true"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Epictetus held that the right use of appearances is the one thing fully in our power, and listed opinion, impulse, desire and aversion as up to us, while body, property and reputation are not.",
+      "scope": "Epictetus's teaching, in George Long's 1890 translation, with a scholarly reading.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Long's wording is old; the gloss that how things first strike us is not up to us comes from the scholarly reading, not this passage."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "The right use of appearances is the only thing placed in our power.",
+          "source_excerpt": "the only thing which the gods have placed in our power, the right use of appearances"
+        },
+        {
+          "source": "epictetus-encheiridion-1",
+          "stance": "supports",
+          "source_locator": "Encheiridion 1",
+          "evidence_summary": "Lists opinion, impulse, desire and aversion as in our power, and body, property and reputation as not.",
+          "source_excerpt": "In our power are opinion, movement towards a thing, desire, aversion"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.1 and 5",
+          "evidence_summary": "Humans examine the content of their impressions; Epictetus urges slowing down to reflect before assent.",
+          "source_excerpt": "slowing down one's thought processes to allow for reflection prior to assent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Assent is not believing whatever you choose. Epictetus says no one can agree to what plainly appears false (\"persuade yourself, if you can, that it is now night\"); the work is slowing down to look again before agreeing.",
+      "scope": "Epictetus's teaching, one primary passage with one scholarly reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one primary passage and one scholarly reading of it."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-28",
+          "stance": "supports",
+          "source_locator": "Discourses 1.28",
+          "evidence_summary": "It is not possible to assent to what appears not to be true; you cannot persuade yourself it is night.",
+          "source_excerpt": "It is not possible then to assent to that which appears not to be true"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.1 and 5",
+          "evidence_summary": "Notes our inability to accept as true what we clearly see to be false, and the advice to slow down before assent.",
+          "source_excerpt": "our inability to accept as true what we clearly see to be false"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "statement": "On the Stoic view, assent is what turns an impression into a commitment: agreeing that something is so leads to a belief or, when the impression is about what to do, to an urge to act.",
+      "scope": "The Stoic theory of action, as summarised in two scholarly reference works.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A scholarly summary of the doctrine; the primary texts behind it were not opened."
+      ],
+      "evidence": [
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 2.9",
+          "evidence_summary": "Assent is necessary and sufficient for a rational impulse, the event responsible for action.",
+          "source_excerpt": "assent is necessary and sufficient for any rational impulse to be created"
+        },
+        {
+          "source": "rubarth-iep-stoic-mind",
+          "stance": "supports",
+          "source_locator": "Section 3b",
+          "evidence_summary": "Some impressions, once assented to, produce an impulse to act.",
+          "source_excerpt": "a sort of call to action"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "One way to see the difference: mindful decentering steps back to see a thought as a passing event, without judging whether it is true. On the Stoic view, assent goes a step further: after stepping back, one judges the impression and agrees or refuses.",
+      "scope": "A comparison drawn from separate accounts of decentering and of Stoic assent.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source compares the two directly; the contrast is a synthesis."
+      ],
+      "evidence": [
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Abstract and model",
+          "evidence_summary": "Describes decentering as meta-awareness, stepping back from inner experience and reacting less to thought content.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Epictetus asks for reflection before assent, which then accepts or refuses.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rubarth-iep-stoic-mind",
+          "stance": "supports",
+          "source_locator": "Section 3b",
+          "evidence_summary": "The faculty of assent, with reason, can accept, reject or withhold judgement.",
+          "source_excerpt": "accept, reject, or withhold judgement"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Chrysippus, as Cicero reports, compared the mind to a cylinder: whoever pushes a cylinder starts it moving but does not give it its power to roll; so an impression stamps its likeness on the mind, but \"our assent will be in our power\".",
+      "scope": "Chrysippus's view, known second-hand through Cicero.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Comes from a debate about fate and responsibility, not therapy; an image, not evidence that pausing is easy."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-de-fato-latin",
+          "stance": "supports",
+          "source_locator": "De Fato 42-43",
+          "evidence_summary": "The one who pushed the cylinder gave it a start of motion, not its power to roll; our assent will be in our power.",
+          "source_excerpt": "qui protrusit cylindrum, dedit ei principium motionis, volubilitatem autem non dedit"
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 2.8",
+          "evidence_summary": "Explains Chrysippus's cylinder image.",
+          "source_excerpt": "just as the person who pushed the cylinder gave it its beginning of motion but not its capacity for rolling"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Seneca separated the first, involuntary jolt at an apparent wrong, which is not yet anger and is no fault, from anger itself: the mind not only receiving that impression but approving it. He advised waiting before believing it, because \"time reveals the truth\".",
+      "scope": "Seneca's account of anger in On Anger, Book 2, with scholarly readings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Seneca describes agreeing with emotional impressions; taking a feeling as evidence today is close to this, not the same."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-2-latin",
+          "stance": "supports",
+          "source_locator": "On Anger 2.3.5, 2.4.1 and 2.22.2",
+          "evidence_summary": "The first stirring caused by an impression of wrong is no more anger than the impression itself; anger comes when the mind approves it. Time should always be given.",
+          "source_excerpt": "Dandum semper est tempus: ueritatem dies aperit"
+        },
+        {
+          "source": "seneca-on-anger",
+          "stance": "supports",
+          "source_locator": "Book 2, chapters 3-4 and 22",
+          "evidence_summary": "Stewart's translation of the same passages.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Involuntary proto-emotions differ from full emotions, which involve assent and so are voluntary.",
+          "source_excerpt": "full-blown emotions, which involve assent and thus are voluntary"
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Pre-emotions are reactions that occur without assent.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Epictetus, as Aulus Gellius reports, said even a wise person may turn pale for a moment at a sudden danger but does not agree with the frightening impression, while the foolish person agrees and \"confirms\" it as rightly feared.",
+      "scope": "Epictetus's view at second hand, from a lost book reported by Gellius.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Read in Rolfe's English with the Greek terms shown; the Latin was not checked."
+      ],
+      "evidence": [
+        {
+          "source": "gellius-attic-nights-19-1",
+          "stance": "supports",
+          "source_locator": "Attic Nights 19.1",
+          "evidence_summary": "The wise man is briefly affected in colour and expression but does not assent; the foolish man approves the frightening impression and confirms it.",
+          "source_excerpt": "does not assent"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Cites fragment 9: the wise may tremble or grow pale at sudden danger.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "On the Stoic view, each time a person goes along with a strong emotional first impression, the tendency grows and comes quicker; pausing (\"wait for me a little\") loosens it. A view, not a finding.",
+      "scope": "Ancient Stoic accounts of how character forms, with scholarly readings; no study tests them.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A philosophical account, never a cause or a finding about a person."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Every habit is kept up and increased by matching actions; Epictetus asks appearances to wait a little.",
+          "source_excerpt": "Appearances, wait for me a little"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Emotional tendencies can be changed through repeated practice in responding better.",
+          "source_excerpt": null
+        },
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "p. 63",
+          "evidence_summary": "On the early Stoic view, mistaken judgements can settle into a lasting disposition.",
+          "source_excerpt": "can become integrated as a permanent disposition"
+        },
+        {
+          "source": "shogry-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reads Stoic mental diseases as dispositions for assent that also shape which impressions arise.",
+          "source_excerpt": "dispositions for assent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "On Seneca's view, more things frighten us than crush us, and we suffer more often from opinion than from fact; \"we give way to opinion quickly\" instead of testing whether there is sure evidence of the coming harm.",
+      "scope": "Seneca's view in Letter 13; the scholarly readings confirm the Stoic theory of fear, not this letter itself.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A philosopher's account, not a finding; Seneca says he writes here in a milder style than strict Stoicism."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-13-latin",
+          "stance": "supports",
+          "source_locator": "Letter 13.4, 13.8 and 13.10",
+          "evidence_summary": "We suffer more often from opinion than fact; first see whether there is sure evidence of the coming harm; we give way to opinion quickly.",
+          "source_excerpt": "saepius opinione quam re laboramus"
+        },
+        {
+          "source": "seneca-letter-13-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 13",
+          "evidence_summary": "Gummere's English translation of the same letter.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.3",
+          "evidence_summary": "On Seneca's account, fear is at a presumed bad in the future.",
+          "source_excerpt": null
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "On the Stoic view, passions are opinions or judgements.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "On Seneca's view, anger is often built from suspicion: we read the worst into someone's face or smile, a cool greeting or a conversation cut short, and grow angry at people who did nothing. He advised believing only what is plain to see and reading people kindly.",
+      "scope": "Seneca's view in On Anger 2.22-2.24; no published scholarly reading of 2.24 itself was found.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Seneca's frame is anger at a supposed wrong, which is close to, not the same as, assuming others think badly of you."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-2-latin",
+          "stance": "supports",
+          "source_locator": "On Anger 2.22.4 and 2.24.1-2",
+          "evidence_summary": "We are moved by suspicions, read the worst into others' faces and smiles, and grow angry at the innocent; suspicion should be removed and things read kindly.",
+          "source_excerpt": "simplicitate opus est et benigna rerum aestimatione"
+        },
+        {
+          "source": "seneca-de-ira-2",
+          "stance": "supports",
+          "source_locator": "Book II, chapter 24",
+          "evidence_summary": "Stewart's translation: what we want is straightforwardness and a kindly reading of things.",
+          "source_excerpt": "what we want is straightforwardness, and a kindly interpretation of things"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.3",
+          "evidence_summary": "In Seneca's account, anger is assent to an impression whose first judgement is like \"He wronged me\".",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Psychologists still debate whether people can understand an idea without first believing it. Gilbert argued, with experiments, that understanding comes with initial belief and \"unbelieving\" takes effort; Hasson and colleagues later found that belief can sometimes be suspended.",
+      "scope": "Lab tasks with written statements, mostly students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The two Gilbert papers are one research programme; the question is open.",
+        "A parallel only, never evidence that pausing before agreeing is easy or impossible."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues that accepting an idea is part of understanding it, and rejecting comes later and with more effort.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gilbert-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three experiments: load and time pressure made people believe false information and use it in decisions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hasson-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two experiments cast doubt on the earlier evidence; belief in understood statements may sometimes be suspended.",
+          "source_excerpt": "it may be possible to suspend belief in comprehended propositions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Founders of cognitive therapies (Ellis, Beck) named Epictetus as a forerunner. This is a historical lineage, not evidence that the Stoic idea of assent works.",
+      "scope": "History of cognitive therapies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Beck and Ellis were not read first-hand; rests on a 1988 review abstract."
+      ],
+      "evidence": [
+        {
+          "source": "hoellen-laux-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Epictetus is often named as the main philosophical father of CBT; Beck and Ellis drew on the ancient philosophers.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "No study tests the assent lens itself. Direct evidence on Stoic training is thin: uncontrolled before-and-after studies, a scoping review finding few intervention studies, and small trials of multi-part programmes in one clinical group.",
+      "scope": "Published studies of Stoic teaching up to 2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study tests it\" comes from searches and a scoping review, not a systematic review."
+      ],
+      "evidence": [
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Of 28 Stoic studies in nursing and allied health, most were theoretical and few tested an intervention.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2026-rct",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "A trial of an 8-week multi-part Stoic programme in 50 hemodialysis patients.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "The Stoic account rests on demanding views that not everyone accepts: that emotions are judgements, and that things outside our choices (health, property, reputation) are not truly good or bad. Pascal, for one, thought it arrogant to suppose people can perfect themselves by their own efforts.",
+      "scope": "The Stoic theory of emotion and value, and one named critic.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shown by one named critic in the sources read; not a claim that most people reject it."
+      ],
+      "evidence": [
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "On the Stoic view each passion is an opinion or judgement.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.4 and 6",
+          "evidence_summary": "Externals cannot in themselves be good or bad; Pascal judged Epictetus's view arrogant.",
+          "source_excerpt": "sheer arrogance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "A first impression can be right. On the Stoic view some impressions are accurate and agreeing with them is right; in psychology, a feeling caused by the thing itself can carry real information. The lens is for checking, not for doubting every impression.",
+      "scope": "The Stoic theory of knowledge, and one psychology theory of feelings as information.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The Stoic half is about knowledge in general, not danger; the psychology half rests on one theory's distinction."
+      ],
+      "evidence": [
+        {
+          "source": "diogenes-laertius-7",
+          "stance": "supports",
+          "source_locator": "7.46 and 7.54",
+          "evidence_summary": "The apprehending impression comes from a real object, agrees with it, and is the standard of truth.",
+          "source_excerpt": null
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 3.7",
+          "evidence_summary": "The cognitive impression is stamped exactly as things are.",
+          "source_excerpt": "stamped and impressed exactly in accordance with what is"
+        },
+        {
+          "source": "rubarth-iep-stoic-mind",
+          "stance": "supports",
+          "source_locator": "Section 3b",
+          "evidence_summary": "A clear, accurate impression compels assent.",
+          "source_excerpt": "The kataleptic presentation compels assent by its very clarity"
+        },
+        {
+          "source": "schwarz-2012",
+          "stance": "supports",
+          "source_locator": "Integral and incidental feelings",
+          "evidence_summary": "Feelings caused by the thing being judged give valid information.",
+          "source_excerpt": "integral feelings provide valid information and attending to this information is highly adaptive"
+        },
+        {
+          "source": "clore-huntsinger-2007",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "What matters is the information a feeling carries.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Telling someone that their sense of being wronged, controlled or lied to is \"only an impression\" could echo gaslighting, which one sociologist defines as psychological abuse \"aimed at making victims seem or feel 'crazy'\", studied through domestic violence.",
+      "scope": "A caution drawn from research on gaslighting; no source reports the lens being used this way.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "An applied caution, not a research finding; never a reason to label anyone a gaslighter or abuser."
+      ],
+      "evidence": [
+        {
+          "source": "sweet-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines gaslighting as psychological abuse aimed at making victims seem or feel crazy, studied through domestic violence.",
+          "source_excerpt": "aimed at making victims seem or feel 'crazy'"
+        },
+        {
+          "source": "marcus-meditations-8",
+          "stance": "supports",
+          "source_locator": "Meditations 8.49",
+          "evidence_summary": "Marcus keeps the fact and questions only the verdict added to it.",
+          "source_excerpt": "I see that my child is sick. I do see"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Reflective, close-attention exercises are often kept from people in crisis. Recommended exclusion lists for mindfulness programmes generally include suicidal thinking, post-traumatic stress (PTSD), severe low mood and recent personal crisis; the review says the lists must be \"viewed flexibly\".",
+      "scope": "Mindfulness programmes, a neighbouring field; not a study of a Stoic lens.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Exclusion lists are expert agreement, not tests of harm from a reflective question."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "Lists usual exclusions, including suicidality, PTSD, severe depression and recent personal crisis, and urges flexibility.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Meditation teachers named psychiatric and trauma history as risk factors for hard experiences.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Fresh grief is not the moment for assent talk. Seneca allowed tears for a lost friend, though he condemned his own heavy weeping, and the strict Stoic view can sound harsh. Bereaved people in one study found advice unhelpful and the chance to express feelings helpful.",
+      "scope": "Seneca's letters, the strict Stoic view, and one 1986 study of bereaved spouses and parents.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No source shows that Stoic ideas harm grieving people; the study is one sample, looking back, about support in general."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-63-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 63.1 and 63.14",
+          "evidence_summary": "We may weep but not wail; Seneca admits weeping excessively for a friend and now condemns it.",
+          "source_excerpt": "We may weep, but we must not wail"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "On the strict view, grief arises from the mistaken belief that happiness lies outside oneself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lehman-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Bereaved people most often named chances to express feelings as helpful and advice as unhelpful.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "Recent bereavement is on recommended exclusion lists for mindfulness programmes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Everyday small-s \"stoicism\" (being unmoved by strong feeling, saying little, relying on yourself) is linked to delays in seeking help and lower intentions to seek mental health help. That is not Stoic assent, but the lens can be heard that way.",
+      "scope": "Cross-sectional surveys of adults in the United States and Australia.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Linked to, not caused by; small-s stoicism is a different idea from the philosophy, and one study measured intentions, not actual delays."
+      ],
+      "evidence": [
+        {
+          "source": "pathak-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names the domains of everyday stoicism and notes it has been linked to delays in seeking help.",
+          "source_excerpt": "imperviousness to strong emotions, indifference to death, taciturnity and self-sufficiency"
+        },
+        {
+          "source": "kaukiainen-kolves-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 471 Australian adults, stoicism predicted lower intentions to seek mental health help, partly through attitudes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "The lens is not pushing feelings down. On Seneca's view the first jolt is involuntary and no fault; in psychology, people who habitually suppress feelings report more negative emotion and worse relationships, and in lab studies trying to suppress the feeling itself did not reduce it.",
+      "scope": "Self-report studies of adults and a meta-analysis of short lab tasks, plus Seneca's view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational self-report and short lab tasks; holding back the outward show of a feeling did have a small effect in the lab."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who habitually suppress report more negative emotion, worse relationships and lower well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Suppressing the experience of an emotion did not reduce it in lab studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seneca-de-ira-2-latin",
+          "stance": "supports",
+          "source_locator": "On Anger 2.3.5 and 2.4.1",
+          "evidence_summary": "The first movement is not anger and is not voluntary.",
+          "source_excerpt": "primus motus non uoluntarius"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Myth: \"If it's only an impression, it's all in your head and not real.\" Correction: Marcus keeps the fact (\"I see that my child is sick. I do see\") and questions only what is added (\"that he is in danger, I do not see\").",
+      "scope": "A common misreading of Stoic ideas, corrected from Marcus Aurelius.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The Stoics did hold that externals are not good or bad in themselves, so the correction must not overcorrect."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-8",
+          "stance": "supports",
+          "source_locator": "Meditations 8.49",
+          "evidence_summary": "Say nothing more than the first appearances report; the child's illness is seen, the danger is not.",
+          "source_excerpt": "Say nothing more to thyself than what the first appearances report"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "qualifies",
+          "source_locator": "Section 4.4",
+          "evidence_summary": "On the Stoic view externals cannot in themselves be good or bad, the honest caveat.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Myth: \"Being Stoic means not feeling anything, or bottling it up.\" Correction: the Stoics held first jolts are involuntary and blameless, Epictetus did not want people \"unfeeling like a statue\", and Seneca allowed tears.",
+      "scope": "A common misreading that comes from everyday small-s \"stoic\".",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Stoic freedom from passion is still demanding; the correction must not swing to \"the Stoics were all for emotions\"."
+      ],
+      "evidence": [
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Epictetus rejects being unfeeling like a statue; the wise may tremble or grow pale.",
+          "source_excerpt": "unfeeling like a statue"
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Pre-emotions occur without assent.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seneca-letter-63-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 63.1",
+          "evidence_summary": "Seneca allows weeping for a lost friend.",
+          "source_excerpt": "We may weep, but we must not wail"
+        },
+        {
+          "source": "pathak-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the everyday ideology of stoicism the myth comes from.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Myth: \"You can choose your feelings.\" Correction: on the Stoic view the first movement cannot be removed by choice; only the agreeing is up to us, and even that cannot be bent to believe what plainly looks false.",
+      "scope": "A pop-Stoic slogan, corrected from Seneca and Epictetus.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The slogan has no single traceable source."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-2-latin",
+          "stance": "supports",
+          "source_locator": "On Anger 2.4.1",
+          "evidence_summary": "The first movement is not voluntary.",
+          "source_excerpt": "primus motus non uoluntarius"
+        },
+        {
+          "source": "epictetus-discourses-1-28",
+          "stance": "supports",
+          "source_locator": "Discourses 1.28",
+          "evidence_summary": "No one can assent to what appears not to be true.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Proto-emotions are involuntary.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Myth: \"Stoicism was the first psychotherapy, so CBT's evidence proves the Stoic idea works.\" Correction: CBT's founders named Epictetus as a forerunner, but CBT's evidence is not evidence for Stoic assent, and direct Stoic evidence is thin.",
+      "scope": "A common claim in popular writing about Stoicism and therapy.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "That Stoicism was an early therapy is a historical opinion some scholars hold; the myth is the step from lineage to proof."
+      ],
+      "evidence": [
+        {
+          "source": "hoellen-laux-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Epictetus is acknowledged as a philosophical father of CBT, a lineage only.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Few intervention studies of Stoic teaching exist.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T04:36:55.806832+00:00"
+  }
+}

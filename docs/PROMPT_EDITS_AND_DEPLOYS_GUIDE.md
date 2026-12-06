@@ -394,3 +394,74 @@ Without them nothing breaks: Zeph just keeps its old emoji habits.
    ```
 
 Without it nothing breaks: the reaction tool is still offered (its own description says when to use it) and a reply of just one friendly emoji is still sent as a reaction; Zeph just reacts less often.
+
+### 0139: the Life Map (6 Dec 2026)
+
+0139 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
+
+If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
+
+1. `memory_processing_prompt`: after "Most Conversations change nothing or only one or two items.", add the paragraph that starts "Tag each item you add or update with the life areas it is about", and add `"areas": ["<life area key>"]` to the `add` and `update` operations in the JSON shape. Copy both from the seed file.
+2. `life_thread_keeping_prompt`: after "…or for something that keeps showing up across their stories.", add the paragraph that starts "Tag each Thread you start or update with the life areas it is about", and add `"areas": ["<life area key>"]` to both Threads in the JSON shape.
+3. `reply_plan_prompt`: replace the paragraph that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." with the seed's paragraph that starts "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know." It also lets Zeph ask one at a calm, natural pause, not only when you open the topic.
+
+Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Reply Plan when a Life Map Curiosity may be asked.
+
+### 0141: every Curiosity has a purpose (6 Dec 2026)
+
+0141 changes `curiosity_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 04). Each reloads only if you never edited it. Prod is at 0137 (checked 6 Dec 2026, read-only): its `curiosity_keeping_prompt` equals the seed 0141 replaces, and its `reply_plan_prompt` equals the seed 0139 replaces, so 0139 removes it first and the new seed loads. Both reload and there is nothing to merge by hand.
+
+If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
+
+1. `curiosity_keeping_prompt`: in the opening list of what it is given, after "the learning aims Zeph held in this Conversation (each with a number),", add "the life areas with what Zeph is still missing about each, the Journeys (possible reasons Zeph is exploring with them, each with a number),". Right before the bullet that starts "Every new Curiosity has an aim", add the seed's bullet that starts "Every new Curiosity has a purpose, a goal and a target". In the learning aims bullet, add "held for the Life Map or a Journey" to the first sub-bullet and "one held for natural chat" to the last. Replace the JSON shape with the seed's (it adds `area`, `purpose`, `journey` and `missing_point`).
+2. `reply_plan_prompt`: in the `learning_aim` section, after the `changed_because` line, add the seed's `purpose`, `area` and `formulation` lines; add `"purpose": "natural_chat", "area": null, "formulation": null` to `learning_aim` in the JSON shape, and the seed's three types to the `learning_aim` line under it.
+
+Without them, new Curiosities from the keeping step mostly have no life area, and Learning Aims have no purpose, so code doesn't save them (it logs "A new … Curiosity was not saved"). Life Map, Share and Explore Curiosities that code writes are not affected.
+
+### 0145: Journey Follow-ups, and agreed times are kept (6 Dec 2026)
+
+0145 changes `journey_judging_prompt` and `reply_plan_prompt` (understand-reflect-act issue 08). Each reloads only if you never edited it. The new `journey_follow_up_prompt` loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` (hash `e5d5eab1…`) is the seed text 0139 replaces, so 0139 removes it and the new seed loads whole, with the 0139, 0141, 0144 and 0145 changes. Prod has no `journey_judging_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. `journey_judging_prompt`: replace the `"time"` bullet with the seed's, which says "time" is for an invitation or a step ("not tonight, Thursday 7pm?" is "time", even when Zeph asks a question after) and also for moving a time agreed before ("make it Friday instead").
+2. `reply_plan_prompt`: in the `journey_step` section, after "…pick the one that fits what they are talking about.", add the seed's sentences that start "One exception to the openings". If your prompt has no `journey_step` section (it is older than 0144), copy the whole section from the seed, and `"journey_step": null` and its line under the JSON shape.
+
+Without them, a User who answers "not now, Thursday 7pm" to a Journey step (not an invitation) can have that time judged "not reached" and lost, so no Follow-up is sent. Times agreed to a stage invitation still work.
+
+### 0146: Reflections, and an avoided Origins step (6 Dec 2026)
+
+0146 changes `journey_judging_prompt` (understand-reflect-act issue 07). It reloads only if you never edited it. It also adds the `reflections` table, `knowledge_claims.fact_check_id` and the setting "Origins closeness bar" (`journey_origins_closeness_percent`, 60), which loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only) and has no `journey_judging_prompt` stored yet, so it loads from the seed with the 0145 and 0146 changes. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. After the `"not_reached"` bullet, add the seed's `"avoided"` bullet and the two sentences after it that start `"no" is only for the whole Journey`.
+2. Replace the "When unsure between two" sentence with the seed's (it adds `"avoided" over "not_reached" at Origins`).
+3. Before "Answer with JSON only", add the seed's paragraph that starts `The "What I see now" step is reached only when`.
+4. In the JSON shape, add `| "avoided"` to the answers.
+
+Without them, an Origins step the User steers away from is judged "brushed off" (code still skips it), and a "What I see now" the User only agreed to may be judged reached; code keeps a Reflection only in their own words, word for word.
+
+### 0147: An Act Tier User asks for help directly (6 Dec 2026)
+
+0147 changes `reply_plan_prompt` and `journey_follow_up_prompt` (understand-reflect-act issue 10). Each reloads only if you never edited it. The new `formulation_at_once_prompt` loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` is the seed text 0139 replaces, so the new seed loads whole, with this change too. Prod has no `journey_follow_up_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. `reply_plan_prompt`: after the `journey_step` section's last paragraph (the one that starts "When a stage invitation (a Curiosity) is offered"), add the seed's whole `### act_ask` section. Add `"act_ask": null,` after `"journey_step": null,` in the JSON shape, and the seed's `act_ask` line after the `journey_step` line under it.
+2. `journey_follow_up_prompt`: in "You are given…", after "the possible reason about themselves they recognised", add "(none when the step is to start looking at why they do something they asked help with)"; in the second bullet, after "tied to the possible reason", add "(or to what they asked help with)".
+
+Without them, an Act Tier User's ask for help is answered as today: no Formulation made at once, no Understand Journey, no Act Journey. A Follow-up for an Understand step may talk about a "possible reason they recognised" that doesn't exist yet.
+
+### 0148: Change Plans, and the Act steps judged (6 Dec 2026)
+
+0148 changes `journey_judging_prompt` (understand-reflect-act issue 09). It reloads only if you never edited it. It also adds the `change_plans` table and the setting "Days until an Act Review" (`journey_review_after_days`, 14), which loads from the seed.
+
+Prod is at 0137 (checked again 6 Dec 2026, read-only) and has no `journey_judging_prompt` stored yet, so it loads from the seed with the 0145, 0146 and 0148 changes. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. In the first paragraph, replace "first Zeph invites them to look at what it means for their life, then takes it one step at a time" with the seed's sentences naming the two stages, Reflect and Act.
+2. Before the sentence that starts `"no" is only for the whole Journey`, add the seed's bullet that starts `At an Act Review only`, with its four answers.
+3. Before "Answer with JSON only", add the seed's paragraph that starts `The Act steps:`, with its four bullets.
+4. In the JSON shape, add the four Review answers, and the `"practice"` and `"plan"` fields.
+
+Without them, a Review is never judged (it stays open), a practice chosen or a plan agreed isn't kept (the step stays where it was), and the Follow-up times aren't scheduled.

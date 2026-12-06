@@ -10,6 +10,9 @@ TEMPLATES = PIPELINE_DIR / "templates"
 EXAMPLE_ITEM: dict[str, Any] = json.loads(
     (TEMPLATES / "item.example.json").read_text("utf-8")
 )
+TYPE_FIELDS: dict[str, Any] = json.loads(
+    (TEMPLATES / "type-fields.example.json").read_text("utf-8")
+)
 EXAMPLE_LEDGER = (TEMPLATES / "fact-check.example.md").read_text("utf-8")
 TIER_MAP = TierMap.from_file(TIERS_FILE)
 
@@ -17,6 +20,34 @@ TIER_MAP = TierMap.from_file(TIERS_FILE)
 def example_item() -> dict[str, Any]:
     """A fresh copy of the template item, safe to change."""
     return copy.deepcopy(EXAMPLE_ITEM)
+
+
+def typed_item(item_type: str, slug: str, name: str) -> dict[str, Any]:
+    """The template item turned into a concept or practice, safe to change.
+
+    It keeps the template's claims, drops the mechanism's `origins` and
+    takes the type's fields and links from `type-fields.example.json`.
+    """
+    item = example_item()
+    block = copy.deepcopy(TYPE_FIELDS[item_type])
+    item["item"] = {"slug": slug, "name": name, "type": item_type}
+    del item["version"]["origins"]
+    item["version"].update(block["version"])
+    item["links"] = block["links"]
+    return item
+
+
+def concept_item() -> dict[str, Any]:
+    """A concept that pairs with the template's mechanism."""
+    return typed_item("concept", "dichotomy-of-control-example", "Dichotomy of control")
+
+
+def practice_item() -> dict[str, Any]:
+    """A practice that targets the template's mechanism."""
+    return typed_item("practice", "body-scan-example", "Body scan")
+
+
+EXAMPLE_TYPES = {"catastrophising-example": "mechanism"}
 
 
 def write_item_folder(

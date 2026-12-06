@@ -15,7 +15,7 @@
   "version": {
     "definition": "A short, three-step mindfulness practice from Mindfulness-Based Cognitive Therapy (MBCT): about a minute noticing what is here now (thoughts, feelings, body sensations), about a minute gathering attention onto the feel of the breath, then about a minute widening attention to the whole body. Unlike slow- or deep-breathing exercises, it follows the breath as it is, and its aim is to notice what is there rather than mainly to calm down.",
     "explanation": "It is a pause of about three minutes, often taught as an hourglass: attention starts wide, narrows to the breath, then widens again. It is meant as a mini-meditation for daily life, a way to step out of 'automatic pilot' in a real moment rather than a long sit. People can do it at set times or when something stressful happens, and you don't need to change your breathing, just follow it. Afterwards a person can choose what to do next: look at their thoughts as passing events rather than facts, take one small deliberate step, or simply carry on with wider awareness. Zeph could explore what the person notices when they stop for a moment, whether they want to feel it or get rid of it, and whether a short pause fits their day better than a longer practice.",
-    "mechanism": "The idea behind it, from MBCT, is that stopping to notice thoughts, feelings and body sensations helps people relate to thoughts as passing events instead of facts (called 'decentering'), which may loosen automatic reactions. This has some support from studies of whole 8-week courses but has not been tested for the breathing space alone.",
+    "mechanism": "The idea behind it, from Mindfulness-Based Cognitive Therapy (MBCT, an 8-week group course), is that stopping to notice thoughts, feelings and body sensations helps people relate to thoughts as passing events instead of facts (called 'decentering'), which may loosen automatic reactions. This has some support from studies of whole 8-week courses but has not been tested for the breathing space alone.",
     "components": [
       {
         "name": "Becoming aware",
@@ -42,14 +42,16 @@
     "applicability": [
       "When a person describes a stressful moment coming up or just past and wants a short, simple pause they can do in daily life.",
       "When they say they've been on autopilot, or notice tension in their body, and seem open to noticing what's there rather than fixing it at once.",
-      "When they have tried meditation but found long sessions hard to keep up, and want something brief to try."
+      "When they have tried meditation but found long sessions hard to keep up, and want something brief to try.",
+      "When the same thoughts keep looping and they want a moment to step back: it may help step back from a loop for a moment, though no study has tested the breathing space itself on this, and in daily-life studies of short mindful pauses the effect was gone later in the day."
     ],
     "limitations": [
-      "Often mistaken for a relaxation or calming technique. In MBCT the point is to notice what is here, including discomfort, rather than to calm down; calm may or may not follow. If someone only wants a feeling to stop right now, offer it with that framing or consider another tool.",
+      "Often mistaken for a relaxation or calming technique. In Mindfulness-Based Cognitive Therapy (MBCT), an 8-week group course, the point is to notice what is here, including discomfort, rather than to calm down; calm may or may not follow. If someone only wants a feeling to stop right now, offer it with that framing or consider another tool.",
       "Often assumed: 'MBCT's trial results show the breathing space works.' In fact the trials tested the whole 8-week course; the breathing space has not been shown to work on its own, and the one trial of an adapted version found no added benefit. Zeph should never suggest it treats or prevents any condition.",
-      "Often assumed: 'three minutes a day is enough to get the benefits.' In MBCT it sits alongside daily longer practice, and brief mindfulness on its own shows small effects that may be inflated. It is a small, useful pause, not a shortcut, and how often people practise is only loosely linked to how they fare.",
+      "Often assumed: 'three minutes a day is enough to get the benefits.' In MBCT it sits alongside daily longer practice, and brief mindfulness on its own shows small effects that may be inflated. It is a small, useful pause, not a shortcut, and how often people practise is only loosely linked to how they fare, so Zeph never says 'the more the better'.",
       "Not the same as slow or deep breathing exercises, which change the breath on purpose to calm the body; the breathing space follows the breath as it is.",
-      "Turning attention inward can be hard or upsetting for some people, and harm from mindfulness practice is little studied. Offer it as optional and easy to stop, and don't use it in place of acting on a real problem that needs action now."
+      "Not a way to stop looping thoughts. Short mindful pauses in daily life helped people feel a little calmer and dwell on themselves less straight afterwards, compared with being told to dwell, but the effect faded within the day, and no study tests the breathing space itself. Some people use it to settle the body while carrying on worrying.",
+      "Turning attention inward can be hard or upsetting for some people. In one careful study of an 8-week course with long daily practice, unpleasant effects were common but mostly brief, and lasted in a few people; those figures are not rates for a 3-minute pause. Offer it as optional and easy to stop, and don't use it in place of acting on a real problem that needs action now."
     ],
     "aliases": [
       "three-minute breathing space",
@@ -57,7 +59,138 @@
       "breathing space",
       "acknowledge, gather, expand"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Stop what you are doing and sit or stand in an upright, steady way. Close your eyes only if that feels comfortable.",
+        "how_long": "a few seconds",
+        "notice": "That you have stepped out of rushing along on autopilot for a moment."
+      },
+      {
+        "do": "Ask yourself 'what is my experience right now?' and notice the thoughts going through your mind, your feelings, and any sensations in your body.",
+        "how_long": "about 1 minute",
+        "notice": "Whatever is there, including things you don't want, without trying to change or fix any of it."
+      },
+      {
+        "do": "Bring all your attention to the physical feel of breathing, in your belly or wherever it is clearest, following each breath in and out. If the breath feels uncomfortable, rest your attention on your feet on the floor, your hands, or where you touch the seat instead.",
+        "how_long": "about 1 minute",
+        "notice": "The breath as it is; you don't need to slow it down or make it deeper."
+      },
+      {
+        "do": "Each time your mind wanders off, notice where it went and gently bring your attention back to the breath or the body spot you chose.",
+        "how_long": "each time it happens",
+        "notice": "That wandering is expected, and coming back is part of the practice, not a failure."
+      },
+      {
+        "do": "Let your attention widen from the breath to your whole body: your posture, your face, your body sitting or standing here.",
+        "how_long": "about 1 minute",
+        "notice": "Any tight or uncomfortable spot, letting it be there rather than pushing it away."
+      },
+      {
+        "do": "Carry this wider awareness into whatever comes next: go back to what you were doing, or choose one small step on purpose.",
+        "how_long": "a few seconds",
+        "notice": "What you actually want to do now, rather than what autopilot was about to do."
+      }
+    ],
+    "dose": {
+      "how_long": "about 3 minutes, roughly a minute for each of the three middle steps",
+      "how_often": "the 8-week Mindfulness-Based Cognitive Therapy (MBCT) course asked for 3 minutes, up to three times a day at set times, plus when something stressful happens; no dose of the breathing space on its own has been tested",
+      "try_for": "the course ran it over about five weeks (weeks 3 to 7); nothing tests how long to try it before judging",
+      "fact_check_id": "FC-025"
+    },
+    "signs_its_working": [
+      "They say they paused for a moment in a tense situation before reacting, instead of going straight into it.",
+      "They say they used it to regain their composure when a hard feeling, such as anxiety, came up.",
+      "They describe noticing a worry as a thought going round, and stepping back from it a little.",
+      "They say they felt a little calmer straight afterwards, though calm is not the aim and may not come or last.",
+      "They keep doing it on their own in daily life, even after longer meditations have dropped away.",
+      "They mention catching tension in their jaw or shoulders earlier in the day, which is something the course aims for, not a tested result.",
+      "They say that after pausing they chose a next step on purpose, which the course aims for rather than something studies have shown."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Forgetting to do it",
+        "feels_like": "The day rushes past on autopilot and they only remember the pause at bedtime.",
+        "way_through": "Decide in advance when to do it and tie it to something done anyway, like a morning drink or arriving at work, or set a reminder."
+      },
+      {
+        "obstacle": "No time",
+        "feels_like": "They feel too busy to stop at all, even for a few minutes.",
+        "way_through": "It takes about three minutes and can be done at a desk or standing in a queue; finding time is one of the common difficulties, not a personal failing."
+      },
+      {
+        "obstacle": "Waiting to feel calm",
+        "feels_like": "They judge it, or themselves, a failure because the feeling is still there afterwards.",
+        "way_through": "Remember the aim is to notice and make room for what is there; calm may come or may not, and a feeling that stays does not mean they did it wrong."
+      },
+      {
+        "obstacle": "Mind keeps wandering",
+        "feels_like": "They spend most of the minute somewhere else and feel they are bad at it.",
+        "way_through": "Wandering is expected; each time they notice and come back to the breath is part of the practice, not a failure."
+      },
+      {
+        "obstacle": "First step feels vague",
+        "feels_like": "They can't tell what they are feeling, and the first minute feels empty or confusing.",
+        "way_through": "Start with the breath and widen to the whole body afterwards; some beginners found that order easier."
+      },
+      {
+        "obstacle": "Breath focus feels uncomfortable",
+        "feels_like": "Paying attention to the breath makes it feel tight or makes them more on edge.",
+        "way_through": "Open the eyes and rest attention on the feet on the floor, the hands or the seat instead, and stop if it gets too much."
+      },
+      {
+        "obstacle": "Fading without support",
+        "feels_like": "It slips away after the first few days, with no one else doing it with them.",
+        "way_through": "A reminder, a fixed time of day, or doing it alongside a friend or group can help keep it going."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They mention thoughts of suicide, self-harm or being in danger right now.",
+        "why": "This is not a moment for a practice; studies screened out people at current risk. Zeph follows its safety path instead.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "Turning attention inward brings flashbacks, panic, or feeling numb, detached or unreal.",
+        "why": "Breath focus may not suit them right now; Zeph suggests stopping, opening the eyes and switching to the feet or hands. If it is severe, Zeph follows its safety path.",
+        "fact_check_id": "FC-041"
+      },
+      {
+        "situation": "They describe hearing voices, losing touch with what is real, or heavy drinking or drug use.",
+        "why": "People in these situations were left out of the studies, so it may not suit; Zeph checks in on how they are first and points to support rather than offering a practice.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They are in a fresh crisis, such as a recent death, a break-up or a sudden upheaval.",
+        "why": "It may not suit right now, though it is meant for hard moments; Zeph asks how they are first and offers it only gently, never pushing it.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They want it only as a quick way to calm down or make a feeling go away.",
+        "why": "It is about noticing what is there, and calm may not come; Zeph says so plainly, or considers a tool meant for calming instead.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "situation": "A real problem needs action now, like a safety issue or a deadline within the hour.",
+        "why": "In the view of the creators of Mindfulness-Based Cognitive Therapy (MBCT) the pause opens a choice and doesn't replace acting; Zeph helps them act first, or uses the pause only to settle enough to choose a step.",
+        "fact_check_id": "FC-042"
+      },
+      {
+        "situation": "They have felt low most days for weeks and want this pause instead of getting help.",
+        "why": "The evidence is for an 8-week course with trained teachers, not this pause alone; Zeph suggests talking to a professional, with the pause only alongside that.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "They want to do it many times an hour, or turn it into hours a day.",
+        "why": "More is not shown to help, and in one course study more everyday practice went with more unwanted effects; Zeph suggests a few planned pauses, which is what the course asked.",
+        "fact_check_id": "FC-036"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "rumination"
+    ]
   },
   "sources": [
     {
@@ -142,8 +275,8 @@
       ],
       "publication_year": 2002,
       "type": "journal_article",
-      "doi": "10.1037/0022-006x.70.2.275",
-      "url": "https://doi.org/10.1037/0022-006x.70.2.275",
+      "doi": "10.1037/0022-006X.70.2.275",
+      "url": "https://doi.org/10.1037/0022-006X.70.2.275",
       "publisher": "American Psychological Association",
       "access_level": "paywalled",
       "publication_status": "published",
@@ -301,6 +434,309 @@
       "metadata": {
         "journal": "Journal of Affective Disorders"
       }
+    },
+    {
+      "key": "amutio-kareaga-2017",
+      "title": "Improving Communication between Physicians and Their Patients through Mindfulness and Compassion-Based Strategies: A Narrative Review",
+      "authors": [
+        "Alberto Amutio-Kareaga",
+        "Javier García-Campayo",
+        "Luis Delgado",
+        "Daniel Hermosilla",
+        "Cristina Martínez-Taboada"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.3390/jcm6030033",
+      "url": "https://doi.org/10.3390/jcm6030033",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Medicine"
+      }
+    },
+    {
+      "key": "finucane-2006",
+      "title": "An exploratory mixed methods study of the acceptability and effectiveness of mindfulness-based cognitive therapy for patients with active depression and anxiety in primary care",
+      "authors": [
+        "Andy Finucane",
+        "Stewart W. Mercer"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1186/1471-244X-6-14",
+      "url": "https://doi.org/10.1186/1471-244X-6-14",
+      "publisher": "BioMed Central",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Psychiatry",
+        "pmc": "PMC1456957"
+      }
+    },
+    {
+      "key": "birtwell-2019",
+      "title": "An Exploration of Formal and Informal Mindfulness Practice and Associations with Wellbeing",
+      "authors": [
+        "Kelly Birtwell",
+        "Kate Williams",
+        "Harm van Marwijk",
+        "Christopher J. Armitage",
+        "David Sheffield"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-018-0951-y",
+      "url": "https://doi.org/10.1007/s12671-018-0951-y",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "pmc": "PMC6320743"
+      }
+    },
+    {
+      "key": "huffziger-2013",
+      "title": "Induced ruminative and mindful attention in everyday life: An experimental ambulatory assessment study",
+      "authors": [
+        "Silke Huffziger",
+        "Ulrich Ebner-Priemer",
+        "Christina Eisenbach",
+        "Susanne Koudela",
+        "Iris Reinhard",
+        "Vera Zamoscik",
+        "Peter Kirsch",
+        "Christine Kuehner"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2013.01.007",
+      "url": "https://doi.org/10.1016/j.jbtep.2013.01.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "kuehner-2023",
+      "title": "Effects of Rumination and Mindful Self-Focus Inductions During Daily Life in Patients With Remitted Depression: An Experimental Ambulatory Assessment Study",
+      "authors": [
+        "Christine Kuehner",
+        "Isabelle F. Schricker",
+        "Sibel Nayman",
+        "Iris Reinhard",
+        "Vera Zamoscik",
+        "Peter Kirsch",
+        "Silke Huffziger"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2023.04.002",
+      "url": "https://doi.org/10.1016/j.beth.2023.04.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "perestelo-perez-2017",
+      "title": "Mindfulness-based interventions for the treatment of depressive rumination: Systematic review and meta-analysis",
+      "authors": [
+        "Lilisbeth Perestelo-Perez",
+        "Jorge Barraca",
+        "Wenceslao Peñate",
+        "Amado Rivero-Santana",
+        "Yolanda Alvarez-Perez"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.ijchp.2017.07.004",
+      "url": "https://doi.org/10.1016/j.ijchp.2017.07.004",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Clinical and Health Psychology"
+      }
+    },
+    {
+      "key": "feldman-2010",
+      "title": "Differential effects of mindful breathing, progressive muscle relaxation, and loving-kindness meditation on decentering and negative reactions to repetitive thoughts",
+      "authors": [
+        "Greg Feldman",
+        "Jeff Greeson",
+        "Joanna Senville"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2010.06.006",
+      "url": "https://doi.org/10.1016/j.brat.2010.06.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "britton-2021",
+      "title": "Defining and Measuring Meditation-Related Adverse Effects in Mindfulness-Based Programs",
+      "authors": [
+        "Willoughby B. Britton",
+        "Jared R. Lindahl",
+        "David J. Cooper",
+        "Nicholas K. Canby",
+        "Roman Palitsky"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/2167702621996340",
+      "url": "https://doi.org/10.1177/2167702621996340",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science",
+        "pmc": "PMC8845498"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "pmc": "PMC6575147"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica"
+      }
+    },
+    {
+      "key": "mcdermott-2025",
+      "title": "Find your rhythm and regulate: Breath-synced vibration feedback during breath-focused mindfulness reduces respiration variability in trauma-exposed adults",
+      "authors": [
+        "Timothy J. McDermott",
+        "Greg J. Siegle",
+        "Alfonsina Guelfo",
+        "Kayla Huynh",
+        "Maya C. Karkare",
+        "Rebecca Krawczak",
+        "Amanda Johnston",
+        "Aziz Elbasheir",
+        "Travis M. Fulton",
+        "Jacob Semerod",
+        "Divya Jagadeesh",
+        "Emma C. Lathan",
+        "Robert T. Krafty",
+        "Negar Fani"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2025.103008",
+      "url": "https://doi.org/10.1016/j.janxdis.2025.103008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "lloyd-2018",
+      "title": "The Utility of Home-Practice in Mindfulness-Based Group Interventions: A Systematic Review",
+      "authors": [
+        "Annette Lloyd",
+        "Ross White",
+        "Catrin Eames",
+        "Rebecca Crane"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1007/s12671-017-0813-z",
+      "url": "https://doi.org/10.1007/s12671-017-0813-z",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "zaccaro-2018",
+      "title": "How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing",
+      "authors": [
+        "Andrea Zaccaro",
+        "Andrea Piarulli",
+        "Marco Laurino",
+        "Erika Garbella",
+        "Danilo Menicucci",
+        "Bruno Neri",
+        "Angelo Gemignani"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.3389/fnhum.2018.00353",
+      "url": "https://doi.org/10.3389/fnhum.2018.00353",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Human Neuroscience"
+      }
+    },
+    {
+      "key": "nct07911020",
+      "title": "The effect of three-minute breathing space meditation on stress, anxiety, and depression among postgraduate students in UPM: A randomized controlled trial",
+      "authors": [
+        "Universiti Putra Malaysia"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://clinicaltrials.gov/study/NCT07911020",
+      "publisher": "ClinicalTrials.gov",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "registry_id": "NCT07911020",
+        "note": "Registry entry, not yet recruiting, no results."
+      }
     }
   ],
   "claims": [
@@ -331,10 +767,43 @@
       ]
     },
     {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "It is a short mini-meditation meant to help people step out of automatic pilot in daily life, carrying what longer meditations teach into real moments.",
+      "scope": "The practice's purpose as designed in MBCT.",
+      "limitations": [
+        "Describes what it is meant to do, not that it does it."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Calls the breathing space a mini-meditation that can help people come into the present moment.",
+          "source_excerpt": "The breathing space is a mini-meditation that can help advance into the present moment"
+        },
+        {
+          "source": "bondolfi-2010",
+          "stance": "supports",
+          "source_locator": "Method, description of MBCT",
+          "evidence_summary": "Describes it as a short meditation that brings formal practice into daily life.",
+          "source_excerpt": "a short meditation exercise allowing to bring formal practice into daily life"
+        },
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "Describes step 1 as stepping back from automatic behaviour, condensing the course's skills.",
+          "source_excerpt": "stepping back from automaticity"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-004",
       "type": "definition",
       "epistemic_status": "well_established",
-      "statement": "MBCT teaches two ways to use it: at set times each day (up to three times a day), and in response to a stressful moment or noticing tension in the body.",
+      "statement": "Mindfulness-Based Cognitive Therapy (MBCT) teaches two ways to use it: at set times each day (up to three times a day), and in response to a stressful moment or noticing tension in the body.",
       "scope": "How the MBCT course schedules the practice.",
       "limitations": [
         "Says nothing about which way of using it helps more."
@@ -360,7 +829,7 @@
       "fact_check_id": "FC-005",
       "type": "definition",
       "epistemic_status": "supported",
-      "statement": "In the MBCT approach the aim is to notice and allow whatever is there, including discomfort, rather than to make feelings go away or to relax. Calm may come or it may not.",
+      "statement": "In the Mindfulness-Based Cognitive Therapy (MBCT) approach the aim is to notice and allow whatever is there, including discomfort, rather than to make feelings go away or to relax. Calm may come or it may not.",
       "scope": "The stance of MBCT as a whole; no source says this in so many words about the breathing space alone.",
       "limitations": [
         "The clearest 'not about relaxing' wording comes from MBCT's body-scan instructions, not the breathing-space ones.",
@@ -384,10 +853,126 @@
       ]
     },
     {
+      "fact_check_id": "FC-020",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "It differs from slow or deep breathing exercises: those change the breath on purpose to calm the body, while the breathing space follows the breath as it is and uses it as an anchor for attention. You don't need to change your breathing.",
+      "scope": "How the practice is described; slow-breathing studies are separate and small.",
+      "limitations": [
+        "No source states 'don't change the breath' as a rule; the instructions simply follow the breath."
+      ],
+      "evidence": [
+        {
+          "source": "zaccaro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Slow-breathing techniques rely on deliberately slowing the breath and are linked to relaxation.",
+          "source_excerpt": "voluntary slowing down of breath frequency"
+        },
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "Step 2 uses the breath as a way of settling attention in one body spot.",
+          "source_excerpt": "the breath as a vehicle for establishing awareness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "It starts by stopping and sitting or standing upright (eyes closed if comfortable), asking 'what is my experience right now?' in thoughts, feelings and body sensations, and acknowledging what is there even if unwanted. It ends by carrying this awareness into what comes next.",
+      "scope": "Teaching scripts adapted from the MBCT creators, not tested instructions.",
+      "limitations": [
+        "Some scripts add letting go of tension on each out-breath; that relaxing touch is not needed and is left out here."
+      ],
+      "evidence": [
+        {
+          "source": "amutio-kareaga-2017",
+          "stance": "supports",
+          "source_locator": "Table 4 (breathing space script, adapted from Williams et al.)",
+          "evidence_summary": "Script opens with an upright posture and the question about present experience, and closes by bringing this awareness into the rest of the day.",
+          "source_excerpt": "What is my experience right now?"
+        },
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "Step 1 is becoming aware of thoughts, emotions and body sensations with acceptance and careful interest.",
+          "source_excerpt": "with acceptance and careful interest"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In the gathering step the mind will wander. Noticing that it has wandered and gently bringing attention back to the anchor is part of the practice, not a failure.",
+      "scope": "How the step is taught in MBCT-based courses.",
+      "limitations": [
+        "Wandering is expected; it is not a measured sign that the practice is working."
+      ],
+      "evidence": [
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "Step 2 narrows awareness onto one body anchor and steadies attention there; the aim of training is bringing a wandering attention back again and again.",
+          "source_excerpt": "grounding, or stabilizing attention there"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "The anchor is usually the breath, but it can be another steady body sensation, such as the feet on the floor, contact with the seat, or the hands, depending on what a person needs.",
+      "scope": "Descriptions by MBCT teachers and researchers; no study compares anchors.",
+      "limitations": [
+        "Sounds are used by some courses only alongside a body anchor."
+      ],
+      "evidence": [
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "Says the anchor may vary with a person's needs and can be the floor or seat contact, the feet, the hands or the lower belly.",
+          "source_excerpt": "the feet, the hands, or the lower abdomen"
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on teacher guidance",
+          "evidence_summary": "Teachers suggest ways to adapt practices when difficulties feel overwhelming.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In Mindfulness-Based Cognitive Therapy (MBCT) the breathing space is a first step, not the whole answer: afterwards a person can look at thoughts as events rather than facts, take a small deliberate action, or simply carry on with wider awareness.",
+      "scope": "How MBCT teaches the practice.",
+      "limitations": [
+        "Use the broad shape, pause first then choose, not exact course wording."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "In MBCT people come into present-moment awareness and then apply relevant coping strategies.",
+          "source_excerpt": "and then applying relevant coping strategies"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-007",
       "type": "mechanism",
       "epistemic_status": "emerging",
-      "statement": "The idea behind MBCT is that it helps by changing how people relate to thoughts, seeing them as passing events rather than facts, not what they think. Studies of whole courses give some support; no one has tested this for the breathing space alone.",
+      "statement": "The idea behind Mindfulness-Based Cognitive Therapy (MBCT) is that it helps by changing how people relate to thoughts, seeing them as passing events rather than facts, not what they think. Studies of whole courses give some support; no one has tested this for the breathing space alone.",
       "scope": "Whole 8-week MBCT or MBSR courses, mostly self-report measures.",
       "limitations": [
         "The study designs cannot show cause, and none isolates the breathing space."
@@ -413,6 +998,181 @@
           "source_locator": "Abstract",
           "evidence_summary": "Finds evidence for several mediators of MBCT and MBSR but says methodological shortcomings prevent firm conclusions.",
           "source_excerpt": "preclude robust conclusions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "No dose of the breathing space alone has been tested. In one Mindfulness-Based Cognitive Therapy (MBCT) trial, home practice was set six days in seven; in weeks 3 to 7 people logged 3-minute breathing spaces (up to three a day), plus extra ones when stressed from week 4.",
+      "scope": "What one MBCT course asked of adults in remission; not a dose shown to work.",
+      "limitations": [
+        "The trial cannot say what the breathing spaces added, and unscheduled practice did not predict how people fared."
+      ],
+      "evidence": [
+        {
+          "source": "crane-2014",
+          "stance": "supports",
+          "source_locator": "Method, home practice (PMC4271738)",
+          "evidence_summary": "All MBCT participants were asked to practise six days in seven, logging scheduled 3-minute breathing spaces in weeks 3 to 7 and extra ones started by stress in weeks 4 to 7.",
+          "source_excerpt": "a maximum of three recorded each day from weeks 3–7"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Nobody has yet tested how much of the breathing space to do on its own. The only registered trial of the 3-minute practice alone had not started recruiting in December 2026, and the one finished trial used an adapted 5-minute version inside therapy.",
+      "scope": "The state of research as of December 2026.",
+      "limitations": [
+        "Absence of evidence rests on searches; a registry entry only shows a trial is planned."
+      ],
+      "evidence": [
+        {
+          "source": "nct07911020",
+          "stance": "supports",
+          "source_locator": "Registry record (status and intervention)",
+          "evidence_summary": "Lists a trial of 3 minutes, four days a week for 8 weeks, not yet recruiting, with no results.",
+          "source_excerpt": "three minutes, four days per week for 8 weeks"
+        },
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Used a 5-minute adapted version at the start of each therapy session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lloyd-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Guidance on how long to practise at home varied across studies.",
+          "source_excerpt": "the guidance on the length of home-practice was variable across studies"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one small study of people in primary care after a Mindfulness-Based Cognitive Therapy (MBCT) course, most still used the breathing space three months later, to regain composure when hard feelings came up, especially anxiety; two used it to notice worries, welcome them and step back.",
+      "scope": "11 people interviewed after one course; self-report and the authors' reading of it.",
+      "limitations": [
+        "What some people describe, not an expected result."
+      ],
+      "evidence": [
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results, qualitative findings (PMC1456957)",
+          "evidence_summary": "Most continued with the breathing space and found it a way to regain composure in the face of difficult emotions.",
+          "source_excerpt": "an effective method for regaining composure in the face of difficult emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In two daily-life experiments from one lab, short mindful-attention prompts led to calmer mood and less dwelling on oneself straight afterwards than prompts to ruminate, in young adults and in people recovered from depression. The effects did not last through the day.",
+      "scope": "Two studies from one research group; prompts were mindful self-focus, not the breathing space.",
+      "limitations": [
+        "Compared with being told to ruminate, not with doing nothing; immediate effects only."
+      ],
+      "evidence": [
+        {
+          "source": "huffziger-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 50 young adults, 3-minute mindful-attention prompts raised calmness compared with rumination prompts; longer-term effects were missing.",
+          "source_excerpt": "induced mindful attention specifically enhanced calmness"
+        },
+        {
+          "source": "kuehner-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 64 adults over 4 days, mindful and rumination prompts had different immediate effects on mood and thinking; no effects later in the day.",
+          "source_excerpt": "Longer-term effects of the inductions over the day were lacking"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "The full Mindfulness-Based Cognitive Therapy (MBCT) course lowered rumination moderately compared with usual care in people with depression, but not compared with other active treatments. Less rumination is one of the better-supported routes by which mindfulness courses seem to help.",
+      "scope": "Whole courses in clinical groups; says nothing about the breathing space alone.",
+      "limitations": [
+        "Only three studies compared active treatments; mediation designs cannot show cause."
+      ],
+      "evidence": [
+        {
+          "source": "perestelo-perez-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found a moderate drop in ruminative thoughts after mindfulness courses, with no difference against active treatments.",
+          "source_excerpt": "a significant and moderate reduction of ruminative thoughts"
+        },
+        {
+          "source": "gu-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found moderate, consistent evidence for rumination and worry as routes by which MBCT and MBSR work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one experiment, 15 minutes of mindful breathing led to more stepping back from thoughts, and less upset about repetitive thoughts, than muscle relaxation or loving-kindness meditation.",
+      "scope": "One session with 190 female undergraduates; a 15-minute exercise, not the breathing space.",
+      "limitations": [
+        "Shows mindful breathing and relaxation seem different; not evidence about the breathing space."
+      ],
+      "evidence": [
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindful breathing gave more decentering and a weaker link between repetitive thought and negative reactions than relaxation or loving-kindness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People tend to keep doing it: after Mindfulness-Based Cognitive Therapy (MBCT) courses the breathing space was kept up more than longer meditations, and in a survey of mindfulness practisers it was one of the most used practices.",
+      "scope": "Small clinical samples and a self-selected online survey; self-report.",
+      "limitations": [
+        "Says people keep it up, not that keeping it up helps."
+      ],
+      "evidence": [
+        {
+          "source": "bondolfi-2010",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Weekly breathing-space use stayed at 60% at 7 to 12 months while body-scan use fell to 11.5%.",
+          "source_excerpt": null
+        },
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Most participants continued to use the three-minute breathing space three months on.",
+          "source_excerpt": "the majority continued to use the three-minute breathing space"
+        },
+        {
+          "source": "birtwell-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Of 198 formal practisers, 112 did the breathing space regularly.",
+          "source_excerpt": null
         }
       ]
     },
@@ -462,6 +1222,51 @@
       ]
     },
     {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "How often people practise is only loosely and inconsistently linked to how they fare, and the breathing-space data are all self-reported.",
+      "scope": "Small, mostly clinical samples with self-reported practice.",
+      "limitations": [
+        "Zeph never says the more you do it, the better."
+      ],
+      "evidence": [
+        {
+          "source": "bondolfi-2010",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Breathing-space practice did not differ between those who relapsed and those who did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crane-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Formal practice predicted lower relapse; informal practice, including unscheduled breathing spaces, did not.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "There is no settled right amount of home practice: in a review of 14 mindfulness-course studies, guidance varied widely, only 7 tested practice against outcomes, and 4 of those found a link.",
+      "scope": "Whole-course home practice, self-reported; not breathing spaces alone.",
+      "limitations": [
+        "A narrative review."
+      ],
+      "evidence": [
+        {
+          "source": "lloyd-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only seven studies examined home practice against outcomes, and four found it predicted improvement.",
+          "source_excerpt": "of which four found that home-practice predicted improvements"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-014",
       "type": "limitation",
       "epistemic_status": "supported",
@@ -493,10 +1298,386 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Often mistaken for a relaxation or calming technique. In Mindfulness-Based Cognitive Therapy (MBCT) the point is to notice what is here, including discomfort, rather than to calm down; calm may or may not follow.",
+      "scope": "The MBCT stance; popular adaptations often frame it as calming.",
+      "limitations": [
+        "The clearest 'not about relaxing' wording is from MBCT's body-scan instructions."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Mindfulness observes experience as it is, while muscle relaxation aims at relaxation; they were separate trial arms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindful breathing and relaxation had different effects on stepping back from thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Often assumed: the trial results of Mindfulness-Based Cognitive Therapy (MBCT) show the breathing space works. In fact the trials tested the whole 8-week course; the breathing space has not been shown to work on its own.",
+      "scope": "MBCT trials and the one trial of an adapted breathing space.",
+      "limitations": [
+        "Zeph never suggests it treats or prevents any condition."
+      ],
+      "evidence": [
+        {
+          "source": "kuyken-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled trials tested the full manualised MBCT course.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "An adapted breathing space alone added no measurable benefit.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Often assumed: three minutes a day is enough to get the benefits. In Mindfulness-Based Cognitive Therapy (MBCT) it sits alongside daily longer practice, and brief mindfulness on its own shows small effects that may be inflated.",
+      "scope": "MBCT home practice and brief mindfulness trials in general.",
+      "limitations": [
+        "Shows the claim is unsupported, not that three minutes does nothing."
+      ],
+      "evidence": [
+        {
+          "source": "crane-2014",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "MBCT participants were asked to practise six days in seven, with a 40-minute recording plus breathing spaces.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schumer-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Brief mindfulness training had a small effect that shrank to near zero after allowing for missing studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "It can be used in a way that misses its point: in one small study some people used it only to calm the body's anxiety while carrying on worrying, rather than to notice and step back from the worry.",
+      "scope": "A qualitative observation from one study of 13 people.",
+      "limitations": [
+        "The 'missed point' reading is the authors' interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results, qualitative findings",
+          "evidence_summary": "Some participants kept worrying and used the breathing space to cope with the body's anxiety.",
+          "source_excerpt": "this is a rather subtle process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "When designing an adapted version for therapy, people with little mindfulness experience found it easier to start with the breath and then widen to the whole body, so the opening wide step was dropped.",
+      "scope": "Design feedback from 20 patient-therapist pairs and 5 experts.",
+      "limitations": [
+        "The standard practice keeps the first step; the adapted version added no measurable benefit."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method, development of the intervention",
+          "evidence_summary": "Feedback said a narrow-then-wide structure was easier for people with little mindfulness experience.",
+          "source_excerpt": "this structure was easier for participants with little mindfulness experience"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Common difficulties with home mindfulness practice include remembering to do it, motivation, finding time and worrying about getting it right. Reminders, cues around them, a set routine and support from others helped people keep going.",
+      "scope": "Mindfulness practice in general, from a self-selected survey and small qualitative studies.",
+      "limitations": [
+        "Finding time is one of the common difficulties, not shown to be the most common."
+      ],
+      "evidence": [
+        {
+          "source": "birtwell-2019",
+          "stance": "supports",
+          "source_locator": "Discussion; Results",
+          "evidence_summary": "Lists remembering, motivation, finding time and getting it right as difficulties; apps, reminders and cues helped people remember and form a routine.",
+          "source_excerpt": "remembering to practice, motivation, finding time, concerns about 'getting it right,'"
+        },
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Finding time and lack of group support were obstacles to ongoing practice.",
+          "source_excerpt": "Finding the time to practice and lack of group support were highlighted as obstacles"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Some people come expecting a quick fix or a set feeling, and judge it, or themselves, when that doesn't come; in one small study a woman who hoped the course would cure her was disappointed.",
+      "scope": "One participant's account and a survey's comments, about mindfulness courses in general.",
+      "limitations": [
+        "Not a finding that expectations reduce benefit."
+      ],
+      "evidence": [
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results, qualitative findings",
+          "evidence_summary": "One participant had hoped to be cured at once and was disappointed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "birtwell-2019",
+          "stance": "supports",
+          "source_locator": "Results, qualitative comments",
+          "evidence_summary": "Worries about getting it right implied a sense of something to achieve.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "In one study of 96 people after an 8-week course like Mindfulness-Based Cognitive Therapy (MBCT), with long daily practice, unpleasant effects were common but mostly brief; lasting ones in a few went with over-arousal and feeling numb or unreal. Rates hold for that sample only.",
+      "scope": "One screened, self-selected course sample doing 45 minutes of daily practice.",
+      "limitations": [
+        "Never a rate for a 3-minute pause or for anyone trying it."
+      ],
+      "evidence": [
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Results (PMC8845498)",
+          "evidence_summary": "Most reported at least one unpleasant effect, usually lasting under an hour; lasting bad effects were linked to signs of over-arousal and dissociation.",
+          "source_excerpt": "associated with signs of dysregulated arousal"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In that study, more frequent everyday mindfulness practice after the course went with more effects that got in the way of daily life. This is a weak link in one sample, and the practice counted was not breathing spaces in particular.",
+      "scope": "One screened course sample; a weak correlation.",
+      "limitations": [
+        "It could run the other way; never say practising more causes harm."
+      ],
+      "evidence": [
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Frequency of informal practice after the course correlated weakly with the number of negative-impact effects.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Studies of the breathing space and Mindfulness-Based Cognitive Therapy (MBCT) left out people who hear voices or lose touch with reality, have extreme mood swings, or drink or use drugs heavily; advised lists add recent loss or crisis. These are for 8-week courses, applied flexibly.",
+      "scope": "Who was excluded from studies; no evidence either way for these groups.",
+      "limitations": [
+        "Shows who was not studied, not that the practice harms them."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people with conditions involving losing touch with reality, a major medical illness or current suicidal risk.",
+          "source_excerpt": null
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people with several lifetime conditions, current severe low mood or suicidal thoughts, and current substance misuse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crane-2014",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people with some lifetime conditions and current alcohol or substance abuse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on participant selection",
+          "evidence_summary": "Lists usual exclusions including substance dependence and recent bereavement, divorce or crisis, and says they must be viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "When someone talks of suicide, self-harm or being in danger now, a practice is not the response: trials of the breathing space and Mindfulness-Based Cognitive Therapy (MBCT) screened out current suicide risk, and mindfulness programmes respond to it by referral, not practice.",
+      "scope": "Research exclusions and programme safety protocols.",
+      "limitations": [
+        "Shows what researchers did, not a tested effect of the practice in a crisis."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people at current suicidal risk.",
+          "source_excerpt": null
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people with active suicidal thoughts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on safety protocols",
+          "evidence_summary": "Programmes have protocols for imminent harm, such as referral to a physician.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Mindfulness teachers remind people not to push past their limits of safety or tolerance, to adapt a practice that feels overwhelming, and to feel invited rather than pressured to do it.",
+      "scope": "Expert guidance on mindfulness programmes.",
+      "limitations": [
+        "Guidance, not tested advice."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on teacher guidance",
+          "evidence_summary": "Teachers remind participants not to push beyond limits and suggest ways to adapt practices.",
+          "source_excerpt": "not to push beyond limits of safety or tolerance"
+        },
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on the 3-minute breathing space",
+          "evidence_summary": "The anchor may change with care for past traumas, agitation or high stress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Meditation can sometimes bring unwanted effects, such as anxiety, low mood, old traumatic memories coming back or feeling unreal, including in people with no earlier mental health problems.",
+      "scope": "Mostly longer meditation, not a 3-minute pause; harms are unevenly reported.",
+      "limitations": [
+        "Says these happen; gives no rate."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adverse events can occur in people with no previous mental health problems; anxiety and low mood were most common.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        },
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "One man had a flashback of an accident during his first body scan.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "People who often feel detached or unreal may find breath-focused attention hard to engage with; in one Mindfulness-Based Cognitive Therapy (MBCT) study, lasting bad effects went with signs of over-arousal and of feeling numb or unreal.",
+      "scope": "A background statement in one trial report and one course sample's association.",
+      "limitations": [
+        "Not a tested result about the breathing space."
+      ],
+      "evidence": [
+        {
+          "source": "mcdermott-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States as background that trauma-exposed adults who feel detached have difficulty engaging in breath-focused mindfulness.",
+          "source_excerpt": null
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Lasting bad effects could be predicted by signs of dysregulated arousal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "In the Mindfulness-Based Cognitive Therapy (MBCT) creators' view, the breathing space opens a choice rather than replacing action: afterwards a person may take a small, considered step; it is not meant as a way to put off dealing with a real problem.",
+      "scope": "The creators' view of how the practice is meant to be used; untested.",
+      "limitations": [
+        "A view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "In MBCT one comes into present-moment awareness and then applies relevant coping strategies.",
+          "source_excerpt": "and then applying relevant coping strategies"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T06:14:15.245897+00:00"
   }
 }

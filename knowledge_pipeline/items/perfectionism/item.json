@@ -1,0 +1,1289 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "perfectionism",
+    "name": "Perfectionism",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Perfectionism is a lasting pattern of demanding perfection, usually of yourself, with two sides: strivings (setting very high standards and striving to be flawless) and concerns (worry about mistakes, doubting what you did, feeling others demand perfection of you, and harsh self-criticism when you fall short). It is more than high standards: one clinical definition puts the core in self-worth resting on meeting them, even when that does harm.",
+    "explanation": "From the inside, nothing quite counts as good enough: a mistake can feel like proof of failure, and a success can feel like it only just escaped one. Some people feel the demand comes from themselves; others feel that the people around them expect perfection, or they are hard on others who fall short. Studies link the self-critical side most clearly with burnout and putting things off, while whether the high-standards side is healthy on its own is still debated. Zeph could explore whose standards these are, what the person fears would happen if something were just good enough, how they speak to themselves after a slip, and how much their sense of worth rides on how things turn out.",
+    "mechanism": "One clinical model, not tested as a whole, suggests a loop: missing a standard brings harsh self-criticism, and meeting it leads the person to decide it was too easy, so the bar goes up and never feels reached. On Horney's view, meeting every standard can feel like the way to stay beyond blame, which is the short-term pull. Alongside this, the self-critical side goes with burnout, putting things off, distress and low mood, though the studies show links, not causes.",
+    "components": [
+      {
+        "name": "Very high personal standards",
+        "description": "Setting very high standards for yourself and striving to be perfect (perfectionistic strivings)."
+      },
+      {
+        "name": "Worry about mistakes and doubts",
+        "description": "Worrying a lot about making mistakes and doubting whether what you did was right."
+      },
+      {
+        "name": "Harsh self-criticism",
+        "description": "Judging yourself harshly when you fall short of a standard."
+      },
+      {
+        "name": "Feeling others demand perfection",
+        "description": "Believing that other people expect you to be perfect (socially prescribed perfectionism)."
+      },
+      {
+        "name": "Demanding perfection of others",
+        "description": "Expecting other people to be perfect and being hard on them when they are not (other-oriented perfectionism)."
+      }
+    ],
+    "indicators": [
+      "redoes work that is already good enough, or keeps polishing it past the deadline even though it costs them sleep or time",
+      "says \"I'm a failure\" or \"I'm useless\" after one mistake or a mark that wasn't the top one",
+      "hits a goal, then says it doesn't count or was too easy, and straight away sets a higher one",
+      "says \"people expect me to be perfect\" or \"the better I do, the more they expect\" about work or family",
+      "puts off starting a task because it might not come out well enough",
+      "works long hours and feels worn out, but says they can't ease off because the work isn't good enough yet"
+    ],
+    "applicability": [
+      "When someone describes redoing, checking or polishing work that is already fine, or says nothing they do is ever good enough.",
+      "When one mistake or a less-than-top result brings harsh words about themselves, or a success is quickly waved away and the bar raised.",
+      "When they say others at work, at home or in their studies expect them to be perfect, or they are often frustrated that partners or colleagues don't meet their standards.",
+      "When they are worn out but can't ease off, or keep putting a task off because the result might not be good enough."
+    ],
+    "limitations": [
+      "High standards alone are not this pattern. The high-standards side goes mostly with conscientiousness (being careful and hard-working), and whether it is healthy on its own is debated: some studies find it fine when worry about mistakes and others' judgement is low, others find it still predicts later low mood, and results depend on the questionnaire. Zeph should not call someone's high standards a problem, or a strength.",
+      "Myth: perfectionism is just having high standards, a strength (\"my weakness is that I'm a perfectionist\"). Its overall link with how well people do their jobs is unclear, and its self-critical side goes with burnout and distress.",
+      "Myth: perfectionists don't procrastinate, or perfectionism causes procrastination. The self-critical side goes with more putting things off and the high-standards side with less; neither is shown to cause it.",
+      "Myth: perfectionism means being neat and tidy. Research centres on standards, mistakes and self-judgement; in one main questionnaire, being organised was only loosely related to the rest.",
+      "It is linked with low mood, anxiety and distress, but whether it comes first is debated: some long-term studies find small forward links, and a 2025 reanalysis argues these may be a side effect of how the numbers were analysed. Zeph never says it causes depression. It is a personality pattern, not a diagnosis, and Zeph never suggests one.",
+      "Where it comes from is only partly known. The routes in origins explain the self-critical, others-demand-it side, not high standards in general. The studies are short-term, mostly rest on young people's own view of their parents, show links rather than causes, and children may also shape how their parents treat them. Zeph offers a route only as a possibility to explore, never as anyone's fault.",
+      "Upbringing is not the whole story: twin studies find genes account for a moderate share of the differences between people. Some evidence on parents' expectations also measures them with parts of a perfectionism questionnaire, so that link may partly be one perfectionism measure matching another.",
+      "Horney's account in origins is a view from her clinical work, not a tested finding, and she herself said no single feature of childhood explains it.",
+      "Often confused with impostor feelings (feeling like a fraud despite success). The two are strongly linked through the self-critical side, but perfectionism is about the standards someone holds, while impostor feelings are about believing success wasn't earned.",
+      "Not the same as all-or-nothing thinking, which is seeing a single moment as total success or total failure; perfectionism is a lasting pattern of standards and self-judgement. Zeph should treat them as separate ideas.",
+      "Most research uses one-time questionnaires with Western, mostly student samples, so it shows links, not causes, and may not fit every culture. In moral and political philosophy, \"perfectionism\" means something else (theories of what makes a life go well), not this pattern.",
+      "Someone who works long hours or checks their work carefully may simply have a demanding job or a real deadline. A match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "being a perfectionist",
+      "perfectionist tendencies",
+      "clinical perfectionism",
+      "self-critical perfectionism",
+      "evaluative-concerns perfectionism",
+      "perfectionistic"
+    ],
+    "content": {},
+    "origins": [
+      {
+        "route": "Feeling a great deal was expected at home",
+        "looked_like": "Growing up, they may have felt their parents expected a very great deal of them, for example that only top marks would really do. One study that followed teenagers linked this felt pressure to later feeling that other people demand perfection, not to high standards in general.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "route": "Pressure-based control at home",
+        "looked_like": "Home could feel like a place where approval seemed to depend on doing as hoped, where guilt came up when they didn't, or where a parent often stepped in and took over. This is linked to later becoming a harsher critic of yourself, not to high standards in general.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "route": "On Horney's view, fitting others' expectations",
+        "looked_like": "On Horney's view, a child who felt they had to fit their parents' expectations, with little room for their own wishes or judgement, can come to treat meeting every standard as the way to stay beyond blame. This is her clinical theory, not a tested finding, and it speaks to the self-critical side.",
+        "fact_check_id": "FC-020"
+      }
+    ]
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "stoeber-otto-2006",
+      "title": "Positive Conceptions of Perfectionism: Approaches, Evidence, Challenges",
+      "authors": [
+        "Joachim Stoeber",
+        "Kathleen Otto"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1207/s15327957pspr1004_2",
+      "url": "https://doi.org/10.1207/s15327957pspr1004_2",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "smith-2019",
+      "title": "Perfectionism and the Five-Factor Model of Personality: A Meta-Analytic Review",
+      "authors": [
+        "Martin M. Smith",
+        "Simon B. Sherry",
+        "Vanja Vidovic",
+        "Donald H. Saklofske",
+        "Joachim Stoeber",
+        "Aryn Benoit"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868318814973",
+      "url": "https://doi.org/10.1177/1088868318814973",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "limburg-2017",
+      "title": "The Relationship Between Perfectionism and Psychopathology: A Meta-Analysis",
+      "authors": [
+        "Karina Limburg",
+        "Hunna J. Watson",
+        "Martin S. Hagger",
+        "Sarah J. Egan"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1002/jclp.22435",
+      "url": "https://doi.org/10.1002/jclp.22435",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "hewitt-flett-1991",
+      "title": "Perfectionism in the self and social contexts: Conceptualization, assessment, and association with psychopathology",
+      "authors": [
+        "Paul L. Hewitt",
+        "Gordon L. Flett"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.60.3.456",
+      "url": "https://doi.org/10.1037/0022-3514.60.3.456",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "curran-hill-2019",
+      "title": "Perfectionism is increasing over time: A meta-analysis of birth cohort differences from 1989 to 2016",
+      "authors": [
+        "Thomas Curran",
+        "Andrew P. Hill"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000138",
+      "url": "https://doi.org/10.1037/bul0000138",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: a cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/S0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "hewitt-2003",
+      "title": "Perfectionism Is Multidimensional: a reply to Shafran, Cooper and Fairburn (2002)",
+      "authors": [
+        "P. L. Hewitt",
+        "G. L. Flett",
+        "A. Besser",
+        "S. B. Sherry",
+        "B. McGee"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(03)00021-4",
+      "url": "https://doi.org/10.1016/S0005-7967(03)00021-4",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "hill-curran-2016",
+      "title": "Multidimensional Perfectionism and Burnout: A Meta-Analysis",
+      "authors": [
+        "Andrew P. Hill",
+        "Thomas Curran"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868315596286",
+      "url": "https://doi.org/10.1177/1088868315596286",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "sirois-2017",
+      "title": "A Meta-Analytic and Conceptual Update on the Associations between Procrastination and Multidimensional Perfectionism",
+      "authors": [
+        "Fuschia M. Sirois",
+        "Danielle S. Molnar",
+        "Jameson K. Hirsch"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1002/per.2098",
+      "url": "https://doi.org/10.1002/per.2098",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Personality"
+      }
+    },
+    {
+      "key": "smith-2016",
+      "title": "Are Perfectionism Dimensions Vulnerability Factors for Depressive Symptoms after Controlling for Neuroticism? A Meta-analysis of 10 Longitudinal Studies",
+      "authors": [
+        "Martin M. Smith",
+        "Simon B. Sherry",
+        "Katerina Rnic",
+        "Donald H. Saklofske",
+        "Murray Enns",
+        "Tara Gralnick"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1002/per.2053",
+      "url": "https://doi.org/10.1002/per.2053",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Personality"
+      }
+    },
+    {
+      "key": "smith-2021",
+      "title": "Is perfectionism a vulnerability factor for depressive symptoms, a complication of depressive symptoms, or both? A meta-analytic test of 67 longitudinal studies",
+      "authors": [
+        "Martin M. Smith",
+        "Simon B. Sherry",
+        "Cassondra Ray",
+        "Paul L. Hewitt",
+        "Gordon L. Flett"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2021.101982",
+      "url": "https://doi.org/10.1016/j.cpr.2021.101982",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "sorjonen-melin-2025",
+      "title": "Questionable prospective effect of perfectionism on depression: reanalysis of a meta-analytic cross-lagged panel analysis",
+      "authors": [
+        "Kimmo Sorjonen",
+        "Bo Melin"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2025.1378482",
+      "url": "https://doi.org/10.3389/fpsyg.2025.1378482",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "gaudreau-2019",
+      "title": "On the Distinction Between Personal Standards Perfectionism and Excellencism: A Theory Elaboration and Research Agenda",
+      "authors": [
+        "Patrick Gaudreau"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1177/1745691618797940",
+      "url": "https://doi.org/10.1177/1745691618797940",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "hill-gotwals-2025",
+      "title": "A meta-analysis of multidimensional perfectionism and impostor phenomenon",
+      "authors": [
+        "Andrew P. Hill",
+        "John K. Gotwals"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jrp.2025.104639",
+      "url": "https://doi.org/10.1016/j.jrp.2025.104639",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "ayearst-2012",
+      "title": "Where is multidimensional perfectionism in DSM-5? A question posed to the DSM-5 personality and personality disorders work group",
+      "authors": [
+        "Lindsay E. Ayearst",
+        "Gordon L. Flett",
+        "Paul L. Hewitt"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1037/a0026354",
+      "url": "https://doi.org/10.1037/a0026354",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality Disorders: Theory, Research, and Treatment"
+      }
+    },
+    {
+      "key": "curran-hill-2022",
+      "title": "Young people's perceptions of their parents' expectations and criticism are increasing over time: Implications for perfectionism",
+      "authors": [
+        "Thomas Curran",
+        "Andrew P. Hill"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000347",
+      "url": "https://doi.org/10.1037/bul0000347",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "accessed_copy": "Accepted manuscript on ray.yorksj.ac.uk, read in full"
+      }
+    },
+    {
+      "key": "maloney-2014",
+      "title": "An Etiological Model of Perfectionism",
+      "authors": [
+        "Gayle K. Maloney",
+        "Sarah J. Egan",
+        "Robert T. Kane",
+        "Clare S. Rees"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0094757",
+      "url": "https://doi.org/10.1371/journal.pone.0094757",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "damian-2013",
+      "title": "On the development of perfectionism in adolescence: Perceived parental expectations predict longitudinal increases in socially prescribed perfectionism",
+      "authors": [
+        "Lavinia E. Damian",
+        "Joachim Stoeber",
+        "Oana Negru",
+        "Adriana Băban"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2013.05.021",
+      "url": "https://doi.org/10.1016/j.paid.2013.05.021",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences",
+        "accessed_copy": "Accepted manuscript on kar.kent.ac.uk, read in full"
+      }
+    },
+    {
+      "key": "soenens-2008",
+      "title": "Maladaptive perfectionism as an intervening variable between psychological control and adolescent depressive symptoms: A three-wave longitudinal study",
+      "authors": [
+        "Bart Soenens",
+        "Koen Luyckx",
+        "Maarten Vansteenkiste",
+        "Patrick Luyten",
+        "Bart Duriez",
+        "Luc Goossens"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0893-3200.22.3.465",
+      "url": "https://doi.org/10.1037/0893-3200.22.3.465",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology"
+      }
+    },
+    {
+      "key": "hong-2017",
+      "title": "Developmental Trajectories of Maladaptive Perfectionism in Middle Childhood",
+      "authors": [
+        "Ryan Y. Hong",
+        "Stephanie S. M. Lee",
+        "Ren Ying Chng",
+        "Yuqi Zhou",
+        "Fen-Fang Tsai",
+        "Seok Hui Tan"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12249",
+      "url": "https://doi.org/10.1111/jopy.12249",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "iranzo-tatay-2015",
+      "title": "Genetic and environmental contributions to perfectionism and its common factors",
+      "authors": [
+        "Carmen Iranzo-Tatay",
+        "Natalia Gimeno-Clemente",
+        "Maria Barberá-Fons",
+        "M. Ángeles Rodriguez-Campayo",
+        "Luis Rojo-Bofill",
+        "Lorenzo Livianos-Aldana",
+        "Luis Beato-Fernandez",
+        "Francisco Vaz-Leal",
+        "Luis Rojo-Moreno"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.psychres.2015.11.020",
+      "url": "https://doi.org/10.1016/j.psychres.2015.11.020",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychiatry Research"
+      }
+    },
+    {
+      "key": "tozzi-2004",
+      "title": "The Structure of Perfectionism: A Twin Study",
+      "authors": [
+        "Federica Tozzi",
+        "Steven H. Aggen",
+        "Benjamin M. Neale",
+        "Charles B. Anderson",
+        "Suzanne E. Mazzeo",
+        "Michael C. Neale",
+        "Cynthia M. Bulik"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1023/B:BEGE.0000038486.47219.76",
+      "url": "https://doi.org/10.1023/B:BEGE.0000038486.47219.76",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Genetics"
+      }
+    },
+    {
+      "key": "moser-2012",
+      "title": "Etiologic relationships between anxiety and dimensions of maladaptive perfectionism in young adult female twins",
+      "authors": [
+        "Jason S. Moser",
+        "Jennifer D. Slane",
+        "S. Alexandra Burt",
+        "Kelly L. Klump"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1002/da.20890",
+      "url": "https://doi.org/10.1002/da.20890",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Depression and Anxiety",
+        "author_note": "Crossref splits S. Alexandra Burt's name as given name 'S.' and family name 'Alexandra Burt'; her family name is Burt."
+      }
+    },
+    {
+      "key": "horney-1939",
+      "title": "New Ways in Psychoanalysis",
+      "authors": [
+        "Karen Horney"
+      ],
+      "publication_year": 1939,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/in.ernet.dli.2015.187526",
+      "publisher": "W. W. Norton",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "archive.org scan of the 1939 W. W. Norton first edition; chapter XIII read in full text"
+      }
+    },
+    {
+      "key": "paris-1997",
+      "title": "Horney's mature theory",
+      "authors": [
+        "Bernard J. Paris"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": "10.18574/nyu/9780814767917.003.0005",
+      "url": "https://doi.org/10.18574/nyu/9780814767917.003.0005",
+      "publisher": "New York University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature",
+        "chapter": "2",
+        "accessed_copy": "https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/",
+        "year_note": "Published in print by NYU Press in 1997; Crossref gives 2020, the year the chapter went online."
+      }
+    },
+    {
+      "key": "harari-2018",
+      "title": "Is perfect good? A meta-analysis of perfectionism in the workplace",
+      "authors": [
+        "Dana Harari",
+        "Brian W. Swider",
+        "Laurens Bujold Steed",
+        "Amy P. Breidenthal"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1037/apl0000324",
+      "url": "https://doi.org/10.1037/apl0000324",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Psychology"
+      }
+    },
+    {
+      "key": "stober-1998",
+      "title": "The Frost Multidimensional Perfectionism Scale revisited: More perfect with four (instead of six) dimensions",
+      "authors": [
+        "Joachim Stöber"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1016/S0191-8869(97)00207-9",
+      "url": "https://doi.org/10.1016/S0191-8869(97)00207-9",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "frost-1990",
+      "title": "The dimensions of perfectionism",
+      "authors": [
+        "Randy O. Frost",
+        "Patricia Marten",
+        "Cathleen Lahart",
+        "Robin Rosenblate"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1007/BF01172967",
+      "url": "https://doi.org/10.1007/BF01172967",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "wall-sep",
+      "title": "Perfectionism in Moral and Political Philosophy",
+      "authors": [
+        "Steven Wall"
+      ],
+      "publication_year": 2017,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/perfectionism-moral/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": "2007",
+        "revised": "2017"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Researchers see perfectionism as having several parts in two broad sides: strivings (setting very high standards and striving to be perfect) and concerns (worry about mistakes, doubts, feeling others demand perfection, and harsh self-criticism when falling short).",
+      "scope": "Research on adults and teenagers, mostly with questionnaires.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Which questionnaire parts belong on which side varies a little between measures."
+      ],
+      "evidence": [
+        {
+          "source": "stoeber-otto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the dimensional approach that separates perfectionistic strivings from perfectionistic concerns.",
+          "source_excerpt": "2 dimensions of perfectionism (perfectionistic strivings and perfectionistic concerns)"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists the parts that make up each side: concerns (socially prescribed perfectionism, concern over mistakes, doubts, discrepancy) and strivings (self-oriented perfectionism, personal standards, high standards).",
+          "source_excerpt": "socially prescribed perfectionism, concern over mistakes, doubts about actions, and discrepancy"
+        },
+        {
+          "source": "limburg-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uses the same two main sides of perfectionism.",
+          "source_excerpt": "2 main dimensions of perfectionism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Hewitt and Flett split perfectionism by who the demand runs between: demanding perfection of yourself, demanding it of other people, and believing other people demand it of you.",
+      "scope": "Adults and students; one of the two main ways perfectionism is measured.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Frost's questionnaire is the other main way of measuring it, and splits it differently."
+      ],
+      "evidence": [
+        {
+          "source": "hewitt-flett-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes three types: self-oriented, other-oriented and socially prescribed perfectionism.",
+          "source_excerpt": "three dimensions of perfectionism"
+        },
+        {
+          "source": "curran-hill-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A separate lab describes the three types as being more demanding of yourself, of others, and perceiving that others are more demanding of you.",
+          "source_excerpt": "perceive that others are more demanding of them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "One clinical definition (Shafran, Cooper and Fairburn) puts the core in self-worth resting too much on chasing and meeting demanding standards you set yourself, in at least one area that matters to you, even when it does harm.",
+      "scope": "Clinical settings; one group's definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Hewitt and colleagues replied that this definition is too narrow because it leaves out the side that involves other people."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines clinical perfectionism as self-evaluation depending too much on pursuing self-imposed demanding standards despite harm.",
+          "source_excerpt": "the overdependence of self-evaluation on the determined pursuit (and achievement) of self-imposed personally demanding standards"
+        },
+        {
+          "source": "hewitt-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Replies that the definition focuses mainly on self-oriented perfectionism and argues for keeping the interpersonal sides.",
+          "source_excerpt": "primarily on self-oriented perfectionism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "One clinical model suggests perfectionism keeps itself going: missing a standard brings self-criticism, and meeting it leads the person to decide the standard was too easy, so it gets raised.",
+      "scope": "Clinical perfectionism; a model drawn from clinical work.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Proposed from case work and not tested as a whole in the sources checked."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes self-criticism after missing standards, and standards being judged too easy and raised after meeting them.",
+          "source_excerpt": "the standards are re-evaluated as being insufficiently demanding"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "Across 43 studies, perfectionistic concerns were linked with burnout by a medium-to-large amount, while strivings had small negative or no links. At work, the concerns side looked worse and the strivings side less helpful.",
+      "scope": "Adults and students at work, school and sport; 43 studies, about 9,800 people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Mostly one-time questionnaire studies, so these are links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "hill-curran-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports medium-to-large links of concerns with burnout and small negative or no links for strivings, and calls for longitudinal studies.",
+          "source_excerpt": "medium-to-large and medium positive relationships with overall burnout"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Perfectionistic concerns go with more procrastination, and perfectionistic strivings with less, each across about 40 samples.",
+      "scope": "About 10,000 people across many samples, mostly students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These studies show links, not causes, and the concerns link depended on which questionnaire was used."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports r = .23 for concerns (43 samples) and r = -.22 for strivings (38 samples).",
+          "source_excerpt": "For perfectionistic concerns, but not perfectionistic strivings, the effects depended on the perfectionism measure used"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "Across 284 studies, both sides of perfectionism were linked with low mood, anxiety, obsessive-compulsive and eating problems, self-harm, suicidal thoughts and general distress.",
+      "scope": "Clinical and non-clinical samples across 284 studies.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "These are links, not causes, and this source does not say which side is linked more strongly."
+      ],
+      "evidence": [
+        {
+          "source": "limburg-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds both sides linked with many kinds of mental health problems across 284 studies.",
+          "source_excerpt": "both dimensions are associated with various forms of psychopathology"
+        },
+        {
+          "source": "smith-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds all seven perfectionism parts had small links with later depressive symptoms.",
+          "source_excerpt": "small positive relationships with follow"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Whether perfectionism comes before low mood is debated. Long-term studies find small forward links, with self-critical concerns and low mood feeding each other; a 2025 reanalysis of the same data argues the forward effect may be a side effect of how the numbers were analysed.",
+      "scope": "Long-term studies of students and adults, pooled in meta-analyses.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Zeph should say only that perfectionism is linked with low mood and the direction is debated."
+      ],
+      "evidence": [
+        {
+          "source": "smith-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ten longitudinal studies: all seven parts predicted later depressive symptoms beyond earlier depression and neuroticism.",
+          "source_excerpt": "beyond baseline depression and neuroticism"
+        },
+        {
+          "source": "smith-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "67 longitudinal studies: concerns and depressive symptoms feed each other; strivings predicted later symptoms but not the reverse.",
+          "source_excerpt": "reciprocal"
+        },
+        {
+          "source": "sorjonen-melin-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reanalysis of the same data found contradictory effects and argues the forward effect may be spurious.",
+          "source_excerpt": "may have been spurious"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Perfectionistic concerns go mainly with neuroticism (a general tendency to feel worry and other negative emotions), and perfectionistic strivings mainly with conscientiousness (being careful, organised and hard-working).",
+      "scope": "Pooled questionnaire studies of adults and students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These studies show links, not causes, and results varied with the questionnaire part used."
+      ],
+      "evidence": [
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concerns linked with neuroticism (about .50) and strivings with conscientiousness (about .44).",
+          "source_excerpt": "characterized by conscientiousness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Whether striving for perfection is healthy is debated. Some find it fine when worry about mistakes and others' judgement is low; others find strivings still predict later low mood and that results depend on the questionnaire; one theorist proposes that aiming for excellence may give the same gains.",
+      "scope": "Questionnaire and long-term studies, mostly of students; one theory paper.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The two sides of the debate use different measures and designs; Gaudreau's excellence proposal is theory, not data."
+      ],
+      "evidence": [
+        {
+          "source": "stoeber-otto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues strivings are positive if people are not overly concerned about mistakes and others' judgement.",
+          "source_excerpt": "self-oriented perfectionistic strivings are positive"
+        },
+        {
+          "source": "smith-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds strivings predicted later depressive symptoms.",
+          "source_excerpt": "conferring vulnerability"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds whether strivings look healthy depends on the questionnaire used.",
+          "source_excerpt": "hinges on instrumentation"
+        },
+        {
+          "source": "gaudreau-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes comparing perfectionism with aiming for excellence, and promoting excellence if perfection adds nothing.",
+          "source_excerpt": "excellence rather than perfection should be promoted"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Impostor feelings are strongly linked with perfectionistic concerns and only weakly with strivings; the authors read the overlap as mainly a need to appear perfect to others.",
+      "scope": "25 studies, about 12,000 people, mostly students and working adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These studies show links, not causes; the 'appear perfect' reading is the authors' interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "hill-gotwals-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Preregistered meta-analysis: strivings r = .15, concerns r = .61 with impostor feelings.",
+          "source_excerpt": "appears to relate mainly to a need to appear perfect to others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Perfectionism is a personality pattern, not a diagnosis. It is wider than the perfectionism listed under one personality disorder, and its parts link with many kinds of personality difficulty.",
+      "scope": "Research on adults' personality.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A position paper by the group that built one of the main models."
+      ],
+      "evidence": [
+        {
+          "source": "ayearst-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the parts of perfectionism are linked with personality difficulties of all kinds, not one diagnosis.",
+          "source_excerpt": "differentially associated with personality pathology of all kinds"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Most perfectionism research uses one-time questionnaires with Western, mostly student samples, so it shows links, not causes, and may not fit every culture.",
+      "scope": "The research field as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "curran-hill-2022",
+          "stance": "supports",
+          "source_locator": "Limitations section (accepted manuscript)",
+          "evidence_summary": "Names the many cross-sectional studies, English-only reports and a focus on college students.",
+          "source_excerpt": "The prevalence of cross-sectional studies"
+        },
+        {
+          "source": "maloney-2014",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Says its cross-sectional model cannot prove cause and effect.",
+          "source_excerpt": "cannot prove cause-and-effect relationships"
+        },
+        {
+          "source": "curran-hill-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sample of 41,641 American, Canadian and British college students, about 71% female.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "In one study of 381 Romanian teenagers, those who saw their parents as expecting a great deal of them felt more, 7 to 9 months later, that others demand perfection of them. Seeing parents as critical was not followed by a rise.",
+      "scope": "Teenagers aged 15 to 19 in Romania, over 7 to 9 months; same-time studies in other countries agree on the link.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One long-term study, using the teenagers' own view of their parents, measured with part of a perfectionism questionnaire.",
+        "Neither expectations nor criticism were followed by a rise in demanding perfection of yourself."
+      ],
+      "evidence": [
+        {
+          "source": "damian-2013",
+          "stance": "supports",
+          "source_locator": "Results and Discussion (accepted manuscript)",
+          "evidence_summary": "Perceived parental expectations predicted a later rise in socially prescribed perfectionism; criticism did not, and neither predicted self-oriented change.",
+          "source_excerpt": "Perceived parental expectations predict longitudinal increases in socially prescribed perfectionism"
+        },
+        {
+          "source": "curran-hill-2022",
+          "stance": "supports",
+          "source_locator": "Study 1 (accepted manuscript)",
+          "evidence_summary": "21 mostly same-time studies link perceived parental expectations most with feeling others demand perfection.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maloney-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Adults seeking treatment who recalled high parental expectations reported more perfectionism; cross-sectional.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "Growing up with pressure-based control at home (guilt, approval withdrawn, a parent often taking over) is linked to later self-critical perfectionism: in Belgium at 15, a year later; in Singapore, in children followed from 7 to 11.",
+      "scope": "Teenagers in Belgium and children in Singapore, over one to four years.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links, not proof of cause; children also shape how parents act."
+      ],
+      "evidence": [
+        {
+          "source": "soenens-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parental psychological control at 15 predicted more maladaptive perfectionism a year later, by parent and teen reports.",
+          "source_excerpt": "predicted increased levels of maladaptive perfectionism 1 year later"
+        },
+        {
+          "source": "hong-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 302 Singaporean children followed from 7 to 11, parental intrusiveness predicted high or rising self-critical perfectionism, using parent, child and observer data.",
+          "source_excerpt": "Parental intrusiveness and negative parenting predicted high and/or increasing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Upbringing is not the whole story: twin studies find genes account for a moderate share of the differences between people in perfectionism.",
+      "scope": "Twin samples of teenagers and young women in Spain and the US.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How much genes matter describes differences in a group, not one person."
+      ],
+      "evidence": [
+        {
+          "source": "iranzo-tatay-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "258 Spanish teenage twin pairs: genetic influences on perfectionism were moderate.",
+          "source_excerpt": "genetic influences on perfectionism are moderate during adolescence"
+        },
+        {
+          "source": "tozzi-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "1,022 US female twins: identical twins were more alike than non-identical twins on all three perfectionism parts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "moser-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "292 young adult female twins: concern over mistakes and doubts were moderately heritable.",
+          "source_excerpt": "moderately heritable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "finding",
+      "statement": "On Karen Horney's view (1939), perfectionism can grow out of a childhood in which a person felt they had to fit their parents' expectations, with little room for their own wishes; meeting every standard then becomes a way to stay beyond blame.",
+      "scope": "A theory from her therapy work with patients (psychoanalysis); closest to the self-critical side.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Clinical theory, never tested.",
+        "Horney herself says no single feature of childhood explains it."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1939",
+          "stance": "supports",
+          "source_locator": "Chapter XIII, pp. 207, 218-220",
+          "evidence_summary": "Describes perfectionists ruled by 'shoulds', a self stunted by having to conform to parents' expectations, and overconformity as a way to be beyond reproach.",
+          "source_excerpt": "he puts himself beyond reproach and attack"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2",
+          "evidence_summary": "Reads Horney as tracing rigid standards to a particular childhood, in which conforming put people beyond reproach.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "How perfectionism develops is only partly known: studies are short-term, mostly use young people's own view of their parents, show links not causes, explain the self-critical side far better than high standards, and children may shape how parents treat them.",
+      "scope": "The few long-term and recall studies on how perfectionism develops.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "curran-hill-2022",
+          "stance": "supports",
+          "source_locator": "Limitations section (accepted manuscript)",
+          "evidence_summary": "Says causality may run from child to parent and that the measures are perceptions of parenting.",
+          "source_excerpt": "it may be in reverse"
+        },
+        {
+          "source": "damian-2013",
+          "stance": "supports",
+          "source_locator": "Discussion (accepted manuscript)",
+          "evidence_summary": "No effect on self-oriented perfectionism; perceptions only; 7 to 9 months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hong-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Child temperament also predicted how perfectionism developed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoeber-otto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says what leads to the positive forms of perfectionism is still an open question.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Some studies measure parents' expectations with parts of a perfectionism questionnaire, so part of the link may be one perfectionism measure matching another.",
+      "scope": "Studies using Frost's parent subscales.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How much this inflates the link is not known."
+      ],
+      "evidence": [
+        {
+          "source": "curran-hill-2022",
+          "stance": "supports",
+          "source_locator": "Limitations section (accepted manuscript)",
+          "evidence_summary": "Says using subscales of one perfectionism measure as correlates of another may have inflated effects.",
+          "source_excerpt": "this may have inflated effects"
+        },
+        {
+          "source": "damian-2013",
+          "stance": "supports",
+          "source_locator": "Method (accepted manuscript)",
+          "evidence_summary": "Measured parental expectations and criticism with items from the Frost perfectionism scale.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stober-1998",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Lists Parental Expectations and Parental Criticism among the Frost scale's six subscales.",
+          "source_excerpt": "provides six subscales"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Perfectionism is not simply high standards and a strength: its overall link with job performance is unclear, and its self-critical side goes with burnout and distress.",
+      "scope": "Workplace and burnout meta-analyses of adults.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "harari-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds an unclear overall link between perfectionism and job performance.",
+          "source_excerpt": "an equivocal overall relationship with job performance"
+        },
+        {
+          "source": "hill-curran-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds medium-to-large links of perfectionistic concerns with burnout.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoeber-otto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Traces the idea of 'normal perfectionism' to Hamachek (1978).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "It is a myth that perfectionists don't procrastinate, and also that perfectionism causes it: the self-critical side goes with more procrastination and the high-standards side with less.",
+      "scope": "Pooled samples, mostly students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These studies show links, not causes, so cause is not shown either way."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An earlier meta-analysis treating perfectionism as one thing found no link; splitting it found opposite links for the two sides.",
+          "source_excerpt": "perfectionism was unrelated to procrastination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Perfectionism is not the same as being neat and tidy: research measures centre on standards, mistakes and self-judgement, and in Frost's scale organisation was only loosely related to the rest and left out of the total.",
+      "scope": "The main perfectionism questionnaires.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "stober-1998",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Reports that organisation was only loosely related to the other Frost subscales and left out of the total score.",
+          "source_excerpt": "Organization was found to be only loosely related to the other scales"
+        },
+        {
+          "source": "frost-1990",
+          "stance": "supports",
+          "source_locator": "Scale description",
+          "evidence_summary": "The source of the Frost scale and its subscales.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "In moral and political philosophy, 'perfectionism' means something else: theories that base ethics or politics on an account of what makes a human life go well. It is not this pattern.",
+      "scope": "Use of the word in philosophy.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "wall-sep",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes perfectionism in philosophy as theories based on an objective account of the good life.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:39:03.037910+00:00"
+  }
+}

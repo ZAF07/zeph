@@ -1,5 +1,6 @@
 import json
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime
 from typing import Any
@@ -7,6 +8,15 @@ from uuid import UUID, uuid4
 
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
+from companion.core.journey_judging import JourneyJudge
+from companion.core.journeys import JourneyInviter
+from companion.core.life_map import (
+    LifeMapKeeper,
+    describe_life_areas_to_tag,
+    list_life_areas,
+    read_life_areas,
+    touched_life_areas,
+)
 from companion.core.life_threads import LifeThreadKeeper
 from companion.core.memory_retrieval import format_time
 from companion.core.model_call_log import start_trace
@@ -18,6 +28,8 @@ from companion.core.models import (
     ConversationMessage,
     DaySummary,
     Feature,
+    LifeArea,
+    LifeAreaDetails,
     LifeThread,
     MemoryCategory,
     MemoryChanges,
@@ -52,6 +64,7 @@ from companion.core.user_snapshot import UserSnapshotLoader
 logger = logging.getLogger(__name__)
 
 NO_CHANGES = MemoryChanges(added=[], updated=[], removed_ids=[])
+MEMORY_ITEMS_TO_TAG = "Memory Item you add or update"
 
 
 @dataclass(frozen=True)
@@ -187,7 +200,10 @@ def plan_memory_changes(
 
     An operation is skipped when it names an unknown item, an archived or
     unknown category, has no content, repeats a fact already remembered, or
-    touches an item another operation already changed.
+    touches an item another operation already changed. Each added or
+    updated item takes the life areas the operation names; an update that
+    names none keeps the item's areas. The areas of a removed item, and
+    those an update moves an item out of, are given as forgotten.
 
     Args:
         operations: The operations, as the model wrote them.
@@ -199,6 +215,7 @@ def plan_memory_changes(
     added: list[MemoryItem] = []
     updated: list[MemoryItem] = []
     removed_ids: list[UUID] = []
+    forgotten_life_areas: set[LifeArea] = set()
     touched_numbers: set[int] = set()
     known_contents = {item.content.lower() for item in context.items_by_number.values()}
     for operation in operations:
@@ -224,6 +241,7 @@ def plan_memory_changes(
                     source_conversation_id=context.conversation_id,
                     created_at=context.now,
                     updated_at=context.now,
+                    life_areas=read_life_areas(operation.get("areas")) or (),
                 )
             )
             continue
@@ -235,6 +253,8 @@ def plan_memory_changes(
             continue
         if action == "update" and content is not None:
             touched_numbers.add(number)
+            life_areas = read_life_areas(operation.get("areas")) or existing.life_areas
+            forgotten_life_areas.update(set(existing.life_areas) - set(life_areas))
             updated.append(
                 MemoryItem(
                     id=existing.id,
@@ -245,12 +265,21 @@ def plan_memory_changes(
                     source_conversation_id=context.conversation_id,
                     created_at=existing.created_at,
                     updated_at=context.now,
+                    life_areas=life_areas,
                 )
             )
         elif action == "remove":
             touched_numbers.add(number)
             removed_ids.append(existing.id)
-    return MemoryChanges(added=added, updated=updated, removed_ids=removed_ids)
+            forgotten_life_areas.update(existing.life_areas)
+    return MemoryChanges(
+        added=added,
+        updated=updated,
+        removed_ids=removed_ids,
+        forgotten_life_areas=tuple(
+            area for area in LifeArea if area in forgotten_life_areas
+        ),
+    )
 
 
 def list_sent_photos(messages: list[ConversationMessage]) -> list[SentPhoto]:
@@ -375,6 +404,7 @@ def describe_conversation(
     moods: str,
     earlier_today: str,
     time_zone: str | None,
+    life_areas: Sequence[LifeAreaDetails],
 ) -> str:
     """Write what the post-conversation processing model is given.
 
@@ -390,11 +420,13 @@ def describe_conversation(
             `describe_earlier_conversations`.
         time_zone: The User's IANA time zone, for when a Replied-to Text was
             sent.
+        life_areas: Every life area's wording, to tag Memory Items with.
 
     Returns:
-        The Memory Categories new items may go in, what is already
-        remembered, the photos the User sent, how they seemed through the
-        day, the day's earlier Conversations and the one that just ended.
+        The Memory Categories new items may go in, the life areas to tag
+        them with, what is already remembered, the photos the User sent,
+        how they seemed through the day, the day's earlier Conversations
+        and the one that just ended.
     """
     category_names = {category.id: category.name for category in categories}
     category_lines = "\n".join(
@@ -412,6 +444,7 @@ def describe_conversation(
     )
     return (
         f"Memory Categories:\n{category_lines}\n\n"
+        f"{describe_life_areas_to_tag(life_areas, MEMORY_ITEMS_TO_TAG)}\n\n"
         f"What is remembered now:\n{item_lines or 'Nothing yet.'}\n\n"
         f"Photos the person sent:\n{photo_lines or 'None.'}\n\n"
         f"How Zeph read their mood at each message today:\n"
@@ -457,7 +490,7 @@ class DayMemoryWriter:
         snapshot: UserSnapshot,
         conversation: Conversation,
         messages: list[ConversationMessage],
-    ) -> None:
+    ) -> MemoryChanges:
         """Write the Day Summary, Memory Item changes and Shared Photos; mark processed.
 
         No photo is kept when Photo Viewing doesn't work for the User. An
@@ -468,6 +501,10 @@ class DayMemoryWriter:
             snapshot: The User whose Conversation it was.
             conversation: The ended Conversation.
             messages: Its messages, oldest first.
+
+        Returns:
+            The changes saved to the User's Memory Items and Shared Photos;
+            none when the answer was unreadable.
         """
         user_memory = self._repositories.user_memory
         categories = self._repositories.memory_categories.list_all()
@@ -490,6 +527,7 @@ class DayMemoryWriter:
                 moods,
                 earlier_today,
                 snapshot.user.time_zone,
+                list_life_areas(self._repositories),
             ),
         )
         if answer is None:
@@ -497,8 +535,8 @@ class DayMemoryWriter:
             user_memory.save_processed_conversation(
                 conversation.id, self._clock.now(), None, NO_CHANGES
             )
-            return
-        self._save_memory(
+            return NO_CHANGES
+        return self._save_memory(
             snapshot,
             conversation,
             day,
@@ -566,7 +604,7 @@ class DayMemoryWriter:
         categories: list[MemoryCategory],
         items_by_number: dict[int, MemoryItem],
         photos_by_number: dict[int, SentPhoto],
-    ) -> None:
+    ) -> MemoryChanges:
         """Save the Day Summary, Memory Item changes and Shared Photos; mark processed.
 
         Args:
@@ -577,6 +615,9 @@ class DayMemoryWriter:
             categories: Every Memory Category, archived ones included.
             items_by_number: The User's Memory Items, by the number shown.
             photos_by_number: The photos it was shown, by number.
+
+        Returns:
+            The changes saved.
         """
         user_id = snapshot.user.id
         now = self._clock.now()
@@ -612,6 +653,7 @@ class DayMemoryWriter:
         self._repositories.user_memory.save_processed_conversation(
             conversation.id, now, summary, changes, self._embed(summary)
         )
+        return changes
 
     def _embed(self, summary: DaySummary) -> list[float] | None:
         """Embed a Day Summary, logging a failure instead of raising.
@@ -665,7 +707,8 @@ class PostConversationProcessor:
     all of that day's messages; everything else is learned from the
     Conversation that ended only, so nothing is learned twice. It changes
     their Memory Items, keeps the photos that matter to them as Shared
-    Photos, updates their Life Threads, writes their Observations, links
+    Photos, updates their Life Threads, writes their Life Map for the
+    life areas the Conversation touched, writes their Observations, links
     them to their Patterns and writes Formulations on why each Pattern
     happens, keeps their Curiosities and Move Outcomes and then rewrites
     their User Portrait. Each Day Summary records
@@ -681,10 +724,13 @@ class PostConversationProcessor:
         chat_model: UsageRecordingChatModel,
         personal_sticker_keeper: PersonalStickerKeeper,
         life_thread_keeper: LifeThreadKeeper,
+        life_map_keeper: LifeMapKeeper,
         observation_keeper: ObservationKeeper,
         pattern_keeper: PatternKeeper,
         formulation_keeper: FormulationKeeper,
         curiosity_keeper: CuriosityKeeper,
+        journey_judge: JourneyJudge,
+        journey_inviter: JourneyInviter,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
         embedder: Embedder,
@@ -702,6 +748,8 @@ class PostConversationProcessor:
             personal_sticker_keeper: Keeps the stickers the User sent whose
                 meaning was clear.
             life_thread_keeper: Starts and adds to the User's Life Threads.
+            life_map_keeper: Writes what Zeph knows and is missing in each
+                life area the Conversation touched.
             observation_keeper: Writes the meaningful things the User said
                 about themselves, in their exact words.
             pattern_keeper: Links new Observations to the User's Patterns
@@ -710,6 +758,9 @@ class PostConversationProcessor:
                 and sets each one's status.
             curiosity_keeper: Writes, updates and closes the User's
                 Curiosities.
+            journey_judge: Judges how the User answered the Journeys raised
+                in the Conversation and applies it.
+            journey_inviter: Writes the stage invitation due for the User.
             move_outcome_keeper: Keeps what was learned about each Move made.
             portrait_writer: Rewrites the User's Portrait.
             embedder: Embeds each Summary, so it can be found by meaning.
@@ -719,10 +770,13 @@ class PostConversationProcessor:
         self._user_snapshots = user_snapshots
         self._personal_sticker_keeper = personal_sticker_keeper
         self._life_thread_keeper = life_thread_keeper
+        self._life_map_keeper = life_map_keeper
         self._observation_keeper = observation_keeper
         self._pattern_keeper = pattern_keeper
         self._formulation_keeper = formulation_keeper
         self._curiosity_keeper = curiosity_keeper
+        self._journey_judge = journey_judge
+        self._journey_inviter = journey_inviter
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
         self._clock = clock
@@ -740,7 +794,11 @@ class PostConversationProcessor:
         and the photos to keep as Shared Photos; an unreadable answer is asked
         again once, and if it is still unreadable nothing is saved, so a bad
         answer is never retried forever. Once the Conversation is marked
-        processed, its Life Threads are kept, then its Observations are
+        processed, its Life Threads are kept, then the Life Map is written
+        for the life areas its Memory Items and Life Threads are tagged
+        with (no model call when there are none), starting again from
+        nothing for an area a Memory Item was removed from, then its
+        Observations are
         written and linked to the User's Patterns and their Formulations are
         written and updated (with no new Observations neither the Pattern
         model nor the Formulation model is called), then its Curiosities are
@@ -768,12 +826,23 @@ class PostConversationProcessor:
                 conversation.id, self._clock.now(), None, NO_CHANGES
             )
             return
-        self._day_memory_writer.write(snapshot, conversation, messages)
-        self._keep_life_threads(snapshot, conversation.id, messages)
+        memory_changes = self._day_memory_writer.write(snapshot, conversation, messages)
+        threads = self._keep_life_threads(snapshot, conversation.id, messages)
+        self._keep_life_map(
+            snapshot,
+            messages,
+            touched_life_areas(
+                [*memory_changes.added, *memory_changes.updated],
+                threads,
+                memory_changes.forgotten_life_areas,
+            ),
+            memory_changes.forgotten_life_areas,
+        )
         if self.learn_observations_and_patterns(snapshot, messages):
             self._keep_formulations(snapshot)
         if snapshot.works(Feature.CURIOSITIES):
             self._keep_curiosities(snapshot, conversation.id, messages)
+        self._keep_journeys(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
         self._write_portrait(snapshot)
 
@@ -819,6 +888,26 @@ class PostConversationProcessor:
         except Exception:
             logger.exception("Could not keep Life Threads")
             return []
+
+    def _keep_life_map(
+        self,
+        snapshot: UserSnapshot,
+        messages: list[ConversationMessage],
+        touched: Sequence[LifeArea],
+        forgotten: Sequence[LifeArea],
+    ) -> None:
+        """Write the User's Life Map, logging a failure instead of raising.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            messages: Its messages, oldest first.
+            touched: The life areas the Conversation touched.
+            forgotten: Those of them a Memory Item was removed from.
+        """
+        try:
+            self._life_map_keeper.keep_from(snapshot, messages, touched, forgotten)
+        except Exception:
+            logger.exception("Could not write the Life Map")
 
     def _keep_observations(
         self, snapshot: UserSnapshot, messages: list[ConversationMessage]
@@ -891,6 +980,34 @@ class PostConversationProcessor:
             self._curiosity_keeper.keep_from(snapshot, conversation_id, messages)
         except Exception:
             logger.exception("Could not keep Curiosities")
+
+    def _keep_journeys(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        messages: list[ConversationMessage],
+    ) -> None:
+        """Judge the Journeys raised, then write any invitation due.
+
+        A failure in either is logged, not raised. The invitation is a
+        Curiosity, so none is written while Curiosities don't work for the
+        User.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            conversation_id: The ended Conversation.
+            messages: Its messages, oldest first.
+        """
+        try:
+            self._journey_judge.judge(snapshot, conversation_id, messages)
+        except Exception:
+            logger.exception("Could not judge Journeys")
+        if not snapshot.works(Feature.CURIOSITIES):
+            return
+        try:
+            self._journey_inviter.invite(snapshot)
+        except Exception:
+            logger.exception("Could not write a Journey invitation")
 
     def _keep_move_outcomes(
         self,

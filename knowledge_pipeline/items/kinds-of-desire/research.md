@@ -85,3 +85,75 @@ S20 | T1 | Ryan, R. M. & Deci, E. L. (2000). Self-determination theory and the f
 - **"Natural but not necessary" is the fuzzy middle.** IEP and Bailey disagree slightly in emphasis on whether these are fine to pursue or to be treated with caution (PD 30 says some intense ones are also due to illusory opinion; Bailey thinks Epicurus means romantic love there). The item should not present the line between the three kinds as sharp.
 - **Look-alikes not sourced:** Stoic and Buddhist views of desire, and the modern word "epicure", rest on my general knowledge only. Need T1/T2 sources or drop them.
 - **Not checked for culture:** Grouzet (S9) used undergraduates in 15 cultures; Bradshaw (S7) claims "universal" costs, but samples are mostly WEIRD and student-heavy.
+
+## Re-run (2026-12-06, issue 02)
+
+Light re-run for the concept fields (`reflection_questions`, `misreadings`, `not_when`) and the `pairs_with` link. Everything above stays as it was. New claims continue from R-14; new sources continue from S20. Where an entry rests on an existing ledger claim, its FC id is given so the fact-checker can reuse it.
+
+### New candidate claims
+R-15 [limitation] The sort does not tell someone short of money for rent, food or bills to want less: Epicurus counts what removes the pain of want as natural and necessary, and studies link low income to low life evaluation and low everyday well-being. — sources: S1 (LM 127; PD 21), S11, S13 (see FC-015)
+R-16 [limitation] When buying feels out of control (urges felt as irresistible, frequent buying, debt or distress), a review describes this as compulsive buying, tied to serious money and mental-health problems; group CBT looks most promising. A reflection lens is not a treatment. — sources: S21, S22
+R-17 [limitation] Epicurus did not teach needing no one. In his view, of all that wisdom provides for a happy life "by far the most important is the acquisition of friends", and nothing gives more security than friendship (PD 27-28). — sources: S1 (PD 27, 28), S3 (section 6)
+R-18 [mechanism] On Lucretius's view (an Epicurean poet), greed and "the blind lust of honours" are fed by fear of death, and envy torments people when they see another man "gazed upon" and honoured while they feel stuck in obscurity. — sources: S23 (DRN 3.59-77), S24, S25
+R-19 [mechanism] Epicurus advises against envy: "We must envy no one: for the good do not deserve envy and the bad, the more they prosper, the more they injure themselves" (Vatican Saying 53). — sources: S2 (VS 53)
+R-20 [limitation] A strong craving does not make a desire natural or necessary. Epicurus says some desires pursued "vehemently" are still due to illusory opinion (PD 30), and that false opinion, not the stomach, makes appetite seem limitless (VS 59). — sources: S1 (PD 30), S2 (VS 59), S26 (see FC-005, FC-010)
+
+### Reflection questions (raw)
+One per part of the idea. The writer picks 4-6 and words them in plain English; each opens with what, how, where, when, which or who.
+- What do you actually need to be free of pain in your body and calm in your mind, and how much of that do you already have? — the natural and necessary desires, and the idea that they are few and easy to meet — R-01, R-03, FC-003; PD 21
+- Which pleasures do you enjoy that you could go without and not feel real pain? — the natural but not necessary desires: fine to enjoy, not needed — R-02, R-08, FC-002, FC-008
+- Which of your wants seemed to move further away each time you reached the last goal? — the mark of an empty desire: it has no natural limit — R-04, FC-004; PD 15, VS 68
+- What would happen to you if you got this, and what would happen if you didn't? — Epicurus's own weighing question for each desire — R-07, FC-007; VS 71
+- What are you telling yourself about this thing that makes it feel like a need? — empty desires rest on false belief, not on the body — R-05, FC-005; VS 59
+- What are you hoping having more money, status or recognition would make you safe from? — the reading that empty desires are a bid for security they cannot give — R-06, FC-006; PD 7, VS 81
+- Who would be with you if you had less, and how much does that count for? — Epicurus's view that friends, not wealth or fame, are the surest security — R-17; PD 27-28
+- When you picture "enough", whose life are you measuring it against? — wants set by comparison and rank have no fixed point (link to social-comparison) — R-12, R-18, FC-017
+
+### Misreadings (raw)
+Each is a reading people really hold, with where it comes from.
+- "Epicurean means living for food, wine and luxury." — Epicurus says his pleasure is not "the pleasures of the prodigal" but freedom from pain in the body and trouble in the mind; he was famously content with little. Origin: ancient opponents' slanders (SEP) and the modern word "epicure". — FC-009; S1 (LM 131), S3, S4
+- "It means you should kill every desire and live like a monk." — He says meet necessary desires, and natural ones "if they bring no harm"; those who need luxury least enjoy it most. Origin: overcorrecting the first misreading. — FC-008; S2 (VS 21), S1 (LM 130), S4
+- "Wanting money, status or recognition makes you shallow." — Wanting respect looks like a basic human motive, and Epicurus himself said seeking standing for safety was a natural good if it really brought safety. The target is limitless, belief-driven chasing. — FC-018; S15, S1 (PD 7)
+- "If I crave it strongly, it must be natural, so I need it." — In Epicurus's view, desires pursued vehemently can still come from illusory opinion; false belief, not the body, makes appetite seem unlimited. — R-20; S1 (PD 30), S2 (VS 59)
+- "Necessary only means what you need to stay alive." — Necessary desires, in his account, are those needed for happiness, for the body's ease, or for life itself, so it is wider than survival. — FC-003; S1 (LM 127), S3
+- "So the ideal is to need nothing and no one, and to cut yourself off." — Epicurus held friendship to be the greatest thing wisdom provides for a happy life and the best security (PD 27-28). Origin: his advice to keep out of politics and live quietly (SEP section 1, 5) read as a call to be alone. — R-17; S1, S3
+- "There are three neat boxes, and anyone can sort your wants for you." — The edges are fuzzy: scholars say which desires fall into which class is unclear, so the sort is a question a person asks themselves. — FC-010; S1 (PD 30), Robitzsch (2022, in fact-check)
+- "Science proves money can't buy happiness, so Epicurus was right." — The $75,000 plateau was overstated; for most people everyday happiness keeps rising with income, and none of this research tests Epicurus's sort. — FC-016, FC-014; S12, S13
+
+### Not when (raw)
+- The person is short of money for rent, food, bills or other basics. — Those are natural and necessary wants, and low income goes with lower well-being; suggesting they want less would be unkind and wrong. Zeph helps with the worry itself instead. — R-15 (limitation)
+- The person describes buying they cannot stop: urges that feel irresistible, buying again and again, hiding purchases, or growing debt and distress. — This may be compulsive buying, which is linked to serious money and mental-health problems and has tested help (group CBT); Zeph does not offer a philosophy lens as the fix and gently suggests talking to a professional. — R-16 (limitation)
+- The person wants fair pay, respect or recognition they have earned, or is being treated unfairly. — Wanting respect is a normal human motive, and even Epicurus allowed seeking standing for safety; calling it "empty" would dismiss a fair wish. — FC-018 (limitation)
+- The person already feels guilty about any treat or small pleasure and wants to cut back harder. — Epicurus allowed harmless natural pleasures; using the sort here could feed self-denial, so Zeph corrects the strict reading or leaves the idea aside. — FC-008 (limitation)
+- The person wants proof that this way of thinking works, or wants it as a treatment. — No study tests the sort or shows that using it helps; offer it as one way of seeing, not advice. — FC-014 (limitation)
+
+### Link support (pairs_with)
+- **social-comparison (mechanism): KEEP.** Why the concept helps someone reflect on it:
+  - Text: on Lucretius's view, envy torments people when they see another "gazed upon" and honoured while they feel stuck in obscurity, and fear feeds the "blind lust of honours" (R-18; S23, S24, S25). Epicurus tells his followers to "envy no one" (R-19; S2 VS 53). Both name the upward look as a driver of wanting more.
+  - Text: empty desires have no natural limit (FC-004). A want set by where you rank among others has no fixed point either, since there is always someone higher.
+  - Research: in UK panel data, life satisfaction tracks where income ranks among others (FC-017, S14; contested on whether absolute income still matters).
+  - So the sort gives a person a question to bring to a comparison: "is this want mine and limited, or set by someone else's life?" The social-comparison item names upward comparison of pay, homes and success among its signs, which matches the empty-desire signs above.
+  - Caveat: neither Epicurus nor Lucretius uses the term "social comparison"; joining them is my reading, supported by the texts and by S14. Lucretius links envy mainly to fear of death, not to comparison as a measuring process.
+- No other candidates were in the brief. (perfectionism and people-pleasing were not proposed and not researched.)
+
+### Spin-off candidates
+- **practice — Weighing a desire.** Before acting on a want, ask "what will happen to me if I get it, and what if I don't?", then weigh the gain against the cost (VS 71; LM 129-130). Source: S2 (VS 71), S1, S3. Would target: social-comparison. Note: overlaps with `values-clarification`; no trial exists, so it would be a philosophy practice with no dose evidence.
+- **concept — "Death is nothing to us."** Epicurus's view that death is not bad for the one who dies (LM 124-127; PD 2), with Lucretius's view that fear of death feeds greed, ambition and envy (DRN 3.59-77). Source: S1, S3, S23, S25. Would pair with: social-comparison; perhaps catastrophising and intolerance-of-uncertainty (by the idea only, not researched).
+- **concept — Friends as the surest security.** Epicurus's view that friendship, not wealth or fame, gives the safety people seek (PD 27-28; VS 23). Source: S1, S3. Would pair with: social-comparison, people-pleasing (by the idea only). Note: close to `three-kinds-of-friendship` (Aristotle), so may be redundant.
+
+### New sources
+S21 | T1 | Müller, A., Mitchell, J. E. & de Zwaan, M. (2015). Compulsive buying. The American Journal on Addictions, 24(2), 132-137. DOI: 10.1111/ajad.12111 | https://doi.org/10.1111/ajad.12111 (abstract read via PubMed efetch and Crossref, PMID 25864601: defined by preoccupation and urges "experienced as irresistible and senseless"; "serious psychological, social, occupational, and financial problems"; prevalence 6-7% in surveys; "group cognitive behavioral therapy has been shown to be effective")
+S22 | CONTAINER (doi.org with unknown prefix 10.1556; holds a peer-reviewed journal paper, so T1) | Hague, B., Hall, J. & Kellett, S. (2016). Treatments for compulsive buying: A systematic review of the quality, effectiveness and progression of the outcome evidence. Journal of Behavioral Addictions, 5(3), 379-394. DOI: 10.1556/2006.5.2016.064 | https://doi.org/10.1556/2006.5.2016.064 (Crossref abstract: 29 studies, only 5 of high quality; "Group psychotherapy currently appears the most promising treatment option"; evidence undermined by poor study quality and publication-bias risk)
+S23 | CONTAINER (classics.mit.edu, holds a published translation, so T1 for the text) | Lucretius; Leonard, W. E. (trans.) (1916). Of the Nature of Things, Book III, proem (about lines 3.59-77 of the Latin). DOI: none | https://classics.mit.edu/Carus/nature_things.3.iii.html (line numbers in this e-text are not marked; matched to the Latin via S24)
+S24 | T2 (dcc.dickinson.edu, added to tiers.yaml in this run) | Hansen, W. (ed.). Lucretius, De Rerum Natura 3.41-93, notes. Dickinson College Commentaries. DOI: none | https://dcc.dickinson.edu/es/node/27779 (notes: fear of death "nourishes" greed and desire for honour, line 64; "macerat invidia", envy tortures, line 75; line 77 a life in obscurity)
+S25 | T2 | Shearin, W. H. (2009). Review of D. Konstan, A Life Worthy of the Gods: The Materialist Psychology of Epicurus (Parmenides, 2008). Bryn Mawr Classical Review 2009.10.39. DOI: none | https://bmcr.brynmawr.edu/?p=26936 (reports Konstan's reading that irrational fear "leads to irrational desire (e.g. greed and ambition)", citing Lucretius 3.64; Konstan's book itself NOT read)
+S26 | T1 (already in fact-check as FC-010 support) | Robitzsch, J. M. (2022; online 2021). A Functional Reading of the Epicurean Classification of Desires. Apeiron 55(2): 193-217. DOI: 10.1515/apeiron-2020-0048 | https://doi.org/10.1515/apeiron-2020-0048 (reused, not newly read)
+
+### Flags for the fact-checker (re-run)
+- **R-16 is a clinical point brought in from outside the Epicurean texts.** It rests on one review (S21) and one systematic review (S22); S22 says the treatment evidence is weak (5 of 29 studies high quality). Word the not_when as "may be" and "talk to a professional", never a diagnosis.
+- **R-18 rests on a translation and a review.** Leonard's 1916 e-text has no line numbers; I matched lines via the Dickinson Latin notes. Konstan's reading is known to me only through the BMCR review (S25), not the book. The envy passage is tied by Lucretius to fear of death, so using it for social comparison is my reading.
+- **R-19 (VS 53):** I saw Bailey's wording on a secondary hosting site, not on the archive.org page image of S2. Check it against Bailey (1926) before use. VS numbering differs between editions.
+- **The guilt-about-pleasure not_when (FC-008)** is a reading of the text, not a tested safety finding. I wanted a not_when for people restricting food (LM 130-131 praises plain fare and bread and water, which could be misused), but found no source linking Epicurean or "want less" ideas to eating problems. Not included; the writer should not add it without a source.
+- **Link to social-comparison** is supported by text plus one contested line of research (FC-017). Keep the link framed as "a question to bring to a comparison", not "Epicurus explains comparison".
+- **Misreading sources:** the "monk" and "need no one" misreadings are my own reports of common readings; I found no survey showing how widely they are held. The "epicure" origin of the luxury misreading still has no T1/T2 source (see the earlier flag).
+- Edited a shared file: added `dcc.dickinson.edu` (T2) to `.claude/skills/source-tiering/tiers.yaml`.

@@ -16,6 +16,7 @@ from companion.adapters.http.errors import add_core_error_handlers
 from companion.adapters.http.eval_api import build_eval_api_router
 from companion.adapters.http.eval_case_api import build_eval_case_api_router
 from companion.adapters.telegram.webhook import build_telegram_webhook_router
+from companion.core.act_ask import DirectAsk
 from companion.core.admin_users import AdminUserService
 from companion.core.chat_settings import SettingsTools
 from companion.core.check_in_kinds import CheckInKindService
@@ -44,7 +45,11 @@ from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
+from companion.core.journey_follow_ups import JourneyFollowUps
+from companion.core.journey_judging import JourneyJudge
+from companion.core.journeys import JourneyInviter, JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
+from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
 from companion.core.me import MeService
 from companion.core.memory_categories import MemoryCategoryService
@@ -89,6 +94,7 @@ from companion.core.scheduled_work import ScheduledWork
 from companion.core.sticker_adding import StickerAdding
 from companion.core.stickers import StickerLibraryService, StickerTools
 from companion.core.telegram_connection import TelegramConnectionService
+from companion.core.tiers import TierService
 from companion.core.typing_keeper import TypingKeeper
 from companion.core.understanding import UnderstandingService
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
@@ -175,10 +181,12 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     feature_service = FeatureService(
         dependencies.repositories, dependencies.clock, dependencies.dashboard_url
     )
+    tier_service = TierService(dependencies.repositories, dependencies.clock)
     user_memory_service = UserMemoryService(
         dependencies.repositories,
         dependencies.clock,
     )
+    life_map_service = LifeMapService(dependencies.repositories)
     usage_limiter = UsageLimiter(dependencies.repositories, dependencies.clock)
     model_call_log = ModelCallLog(
         dependencies.repositories,
@@ -272,6 +280,17 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             clock=dependencies.clock,
         ),
         model_call_log=model_call_log,
+        journey_steering=JourneySteering(
+            repositories=dependencies.repositories,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        direct_ask=DirectAsk(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
         move_outcome_finder=MoveOutcomeFinder(
             repositories=dependencies.repositories, embedder=dependencies.embedder
         ),
@@ -378,6 +397,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
+        life_map_keeper=LifeMapKeeper(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
         observation_keeper=ObservationKeeper(
             repositories=dependencies.repositories,
             chat_model=chat_model,
@@ -397,6 +421,16 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
             model_call_log=model_call_log,
+        ),
+        journey_judge=JourneyJudge(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
+        journey_inviter=JourneyInviter(
+            repositories=dependencies.repositories,
+            clock=dependencies.clock,
         ),
         move_outcome_keeper=MoveOutcomeKeeper(
             repositories=dependencies.repositories,
@@ -429,6 +463,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         ),
         user_data=user_data_service,
         clock=dependencies.clock,
+        journey_follow_ups=JourneyFollowUps(
+            repositories=dependencies.repositories,
+            user_snapshots=user_snapshots,
+            chat_model=chat_model,
+            chat_channel=typing_keeper,
+            clock=dependencies.clock,
+        ),
     )
 
     @asynccontextmanager
@@ -475,6 +516,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             current_user=current_user,
             user_service=user_service,
             user_memory_service=user_memory_service,
+            life_map_service=life_map_service,
             check_in_service=check_in_service,
             telegram_connection_service=telegram_connection_service,
             user_data_service=user_data_service,
@@ -482,8 +524,9 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 repositories=dependencies.repositories,
                 check_in_service=check_in_service,
                 features=feature_service,
+                tiers=tier_service,
             ),
-            me_service=MeService(features=feature_service),
+            me_service=MeService(features=feature_service, tiers=tier_service),
             photo_service=photo_service,
             personal_sticker_service=personal_sticker_service,
             platform_settings_service=platform_settings_service,
@@ -495,9 +538,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             current_admin=current_admin,
             admin_user_service=AdminUserService(dependencies.repositories),
             feature_service=feature_service,
+            tier_service=tier_service,
             platform_settings_service=platform_settings_service,
             helpline_service=helpline_service,
             safeguard=safeguard,
+            life_map_service=life_map_service,
             memory_category_service=MemoryCategoryService(
                 dependencies.repositories, dependencies.clock
             ),

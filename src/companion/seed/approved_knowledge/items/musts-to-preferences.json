@@ -1,0 +1,2302 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "musts-to-preferences",
+    "name": "Wanting without demanding",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Wanting without demanding is a practice for when a rigid \"I must\", \"they should\" or \"it has to\" is driving strong upset: the person finds the want underneath and says it in full, both halves, such as \"I really want this, but it doesn't have to happen.\" It comes from REBT (rational emotive behaviour therapy, a form of CBT that works on rigid beliefs) and has not been tested as a self-help practice; it is not swapping \"should\" for \"could\", lowering your standards, or repeating positive lines.",
+    "explanation": "From the inside, a must feels like a plain fact: \"I have to get this job\", \"they should have called\", \"this shouldn't be happening\". The practice keeps the want, as strong as it really is, and only questions the \"has to, or else\" behind it; values and real duties the person truly holds are left alone. On the view of REBT (rational emotive behaviour therapy), the feeling then changes in kind, from panic or fury towards concern or healthy anger, but lab tests of this are mixed and no study shows a self-help version loosens musts, so it is something to try, not a fix. Zeph could explore what the person wants underneath the must, whether the rule is truly theirs, what holding it as a must is doing for them, and what they would do if they wanted it strongly but didn't demand it.",
+    "mechanism": "Nobody knows for sure how it works. On the view of REBT (rational emotive behaviour therapy), a demand turns a want into an absolute; demands lead to unhealthy feelings such as anxiety or unhealthy anger and to self-defeating action, while a flexible preference leads to healthy negative feelings such as concern, healthy anger or sadness, which differ in kind and go with acting. Dryden adds, by his own account without data, that the stronger a want is, the more easily it turns into a must. On Horney's view, absolute shoulds ignore what a person can feel or do as they are today. Whether demands are the root of distress is disputed: REBT says they are, but a meta-analysis found them only modestly linked to low mood and anxiety, and \"I can't stand it\" beliefs linked more strongly.",
+    "components": [
+      {
+        "name": "The must",
+        "description": "The rigid rule that leaves no room for \"I'd prefer\", whether it is about yourself, other people or how life should go."
+      },
+      {
+        "name": "Sorting it first",
+        "description": "Telling a value or duty you truly hold, which you keep, from a want turned into a must or a rule taken on without thinking it through."
+      },
+      {
+        "name": "The want underneath",
+        "description": "What you actually want, kept as strong as it really is rather than watered down."
+      },
+      {
+        "name": "Both halves",
+        "description": "Saying the want and the \"but it doesn't have to\" together, since on Dryden's account a bare \"I want\" can still carry a hidden must."
+      },
+      {
+        "name": "Acting from the want",
+        "description": "Choosing a next step, such as asking, preparing or setting a limit, from the want rather than the must."
+      }
+    ],
+    "indicators": [
+      "says \"I have to get this promotion\" or \"I must not mess this up\" about something that is really a wish, and sounds panicked about it",
+      "is upset by a good result because it isn't what it \"should\" have been",
+      "keeps going back to what a partner, friend or colleague \"should have\" done, as if a rule was broken, and can't move on from it",
+      "says \"this shouldn't be happening\" or \"life shouldn't be this hard\" about a delay, an illness or a setback they can't change",
+      "says \"I should be over this by now\" or \"I shouldn't feel this way\" about their own feelings",
+      "says they \"should\" want a goal but can't give any reasons of their own for wanting it"
+    ],
+    "applicability": [
+      "When a strong feeling, such as panic, resentment, guilt or dread, comes with a rigid \"must\", \"should\" or \"has to\", and the person still really wants the thing underneath.",
+      "When should-statements seems to fit: this practice is the answer REBT (rational emotive behaviour therapy) gives to the demand behind a should. Zeph says plainly that therapy working on rigid beliefs tends to help, that no study shows a self-help step loosens musts, and that lab results are mixed, and never promises change.",
+      "When the should is about someone else (\"they should\") or about life (\"this shouldn't happen\"), offer it more carefully: every lab test used musts about a person's own performance.",
+      "Next to the amor-fati, dichotomy-of-control, non-attachment, ideal-self and unconditional-self-acceptance concepts: those are lenses to reflect with on the same ground, and this is the doing side. Zeph doesn't repeat their questions here.",
+      "Always offered as something to try, with plain words about the evidence: which steps rest on one-off lab studies, which on studies of other kinds of thought, and which are views or suggestions."
+    ],
+    "limitations": [
+      "What is not known: no study has measured whether any self-help step loosens rigid musts themselves. Trials of REBT (rational emotive behaviour therapy) mostly lump musts in with \"it's awful\", \"I can't stand it\" and putting yourself down. The one study that reported demand-type beliefs alone was a single 60-minute workshop led by practitioners with 15 young footballers: the beliefs fell straight after and were back where they started six weeks later. Zeph never promises the practice will loosen a must.",
+      "What is known: therapy that works on rigid beliefs, mostly with a therapist, tends to help. A meta-analysis found REBT improved belief scores (rigid and flexible belief measures pooled) and outcomes more than other interventions at the end of treatment, with smaller gaps against other therapies, and it didn't test whether the belief change caused the gains. A 2024 review found most studies lowered such beliefs but were low in quality outside sport, and nearly all were face to face.",
+      "Self-help forms have little behind them: two self-help studies with small effects, an online game for 31 children with no comparison group, and one app trial with employees where beliefs changed but didn't explain the gains and many people dropped out.",
+      "Self-help retellings can make it sound as if science shows the preference sentence calms you down. In fact, lab results are mixed. Two studies found benefits (more concern and lower blood pressure in GP patients; better putting in golfers, who found the lines usable), but both bundled the preference with other lines. Two found no difference, including the most direct test, which came out \"contrary to REBT theory\". All were one-off, short tasks.",
+      "Some self-help tips make it sound as if you should just swap \"should\" for \"could\": the practice targets the rigid demand behind the word, not the word. A value you truly hold can be said with \"should\", and no study tests swapping the word.",
+      "Not every should is a problem: values, real duties and wants are normal, and guilt after breaking a standard you truly accept can be fitting. REBT writers themselves leave open whether duties (\"I ought to\") behave like wants; one paper proposes a flexible \"preferential ought\", the everyday sense of duty, and calls it a question for research. Zeph never treats a held value or duty as something to loosen.",
+      "It can sound like dropping the demand means not caring, or saying bad treatment is OK. It doesn't: on REBT's view the want stays and can be strong, healthy anger and concern still fit and go with acting, and not caring is a different belief altogether.",
+      "Whether demands are the root of distress is disputed (REBT says yes; a meta-analysis found them only modestly linked to low mood and anxiety). Zeph never tells someone their musts are the cause of how they feel.",
+      "Who it was studied with: athletes, students, GP patients, employees and children. Nothing tests musts about other people or life, or people who are very self-critical or in distress. Most of the evidence comes from REBT researchers themselves, which can tilt results.",
+      "The steps are put together from several sources and have never been tested as a whole. No dose has been tested, and no study asked people what they noticed when it was working, so the signs listed are things that may show, not promises.",
+      "Stepping back from a thought (step 6) was tested on negative thoughts about oneself, not on shoulds, and kindness when the must returns (step 8) was tested on mistakes, not shoulds. The practice can also turn into one more must (\"I shouldn't think 'should'!\"), a risk with no study behind it but expected on Dryden's view.",
+      "Often confused with repeating positive lines (affirmations), which assert something nice; this keeps the want and the honest cost and only drops the must. Whether repeating lines you don't believe helps or makes some people feel worse is contested. Also not \"just lower your standards\": striving hard goes with good traits when people aren't overly worried about mistakes, and here the want stays.",
+      "Not the same as cognitive reappraisal, which changes how a situation is read; this changes the rule and keeps the negative feeling, aiming for concern rather than calm. Both may cost action when the situation could be changed. Unconditional self-acceptance works on the \"and if I fail, I'm a failure\" part of the same belief; the one lab study bundled the two. Examining impressions tests first impressions in general, not rules about how things must be.",
+      "Horney's, Dryden's, Epictetus's and the Buddhist texts' accounts are views, not findings, offered only as parallels. REBT describes itself as inspired mainly by the Stoics, but the preference idea is not shown to come from Epictetus, and the Buddhist teaching is about letting go of craving, far beyond everyday use. Their reflective sides already live in the amor-fati, dichotomy-of-control and non-attachment concepts."
+    ],
+    "aliases": [
+      "turning musts into preferences",
+      "preferences, not demands",
+      "musts to preferences",
+      "disputing musts",
+      "flexible preferences",
+      "wanting without demanding"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "A suggestion based on the view of REBT (rational emotive behaviour therapy, a form of CBT), not tested: when a strong feeling hits, such as panic, resentment, guilt or dread, pause and finish the sentence \"Right now I'm telling myself that ___ must / should / has to ___.\" Write it down if you can.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Whether the rule is about you, about someone else, or about how life should go."
+      },
+      {
+        "do": "Horney's and Dryden's views, not tested: sort it before changing it. Ask, \"Is this a value or duty I truly choose, a want I've turned into a must, or a rule I took on without thinking it through?\" If it is a value or duty you truly hold, keep it and stop here.",
+        "how_long": "about 2 minutes",
+        "notice": "Whether you can give reasons of your own for it, and whether it allows for being human today, tired or hurt as you are."
+      },
+      {
+        "do": "A suggestion based on Dryden's view, not tested: find the want underneath and let it be as strong as it really is. Ask, \"What do I actually want here?\", such as \"I really want them to show up on time\" or \"I badly want to do well in this interview.\"",
+        "how_long": "about 1 minute",
+        "notice": "Whether the want feels true and full strength, not watered down to sound reasonable."
+      },
+      {
+        "do": "Tested only in one-off lab studies, with mixed results: say both halves out loud or on paper, \"I really want ___, but it doesn't have to happen\" (or \"they don't have to\", \"I don't have to\"). For something you don't want to do but is in your interest: \"It's in my interest to ___, but I don't have to.\" You can be honest about the cost: \"If it doesn't happen, I won't like it.\" Never use this on a safety, health or legal rule.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Any change in how the feeling sits in your body, without forcing yourself to feel calm; on REBT's view, concern still fits."
+      },
+      {
+        "do": "A technique therapists use in REBT, not tested as self-help: test the old rule with three questions. \"Where's the evidence it must happen?\" \"Does 'I want it' really lead to 'so it has to'?\" \"Does holding it as a must help me get what I want?\"",
+        "how_long": "about 3 to 5 minutes",
+        "notice": "Which question loosens the rule most, and which part of you still argues back."
+      },
+      {
+        "do": "Optional, and tested only on negative thoughts about oneself, not on shoulds: if arguing with the rule only winds you up, step back and say \"I'm having the thought that ___ must ___,\" and let it be there without obeying it or fighting it.",
+        "how_long": "about 1 minute",
+        "notice": "Whether the thought feels a little less like an order and a little more like just a thought."
+      },
+      {
+        "do": "A suggestion, not tested: choose one next action from the want, not the must. Ask, \"If I wanted this strongly but didn't demand it, what would I do now?\" It might be to prepare, ask clearly, say you're unhappy, set a limit or let it go.",
+        "how_long": "about 2 minutes",
+        "notice": "Whether the action feels more doable than what the must was pushing for, and that wanting fair treatment can still mean speaking up."
+      },
+      {
+        "do": "Based on studies of being kind to yourself after a mistake, which didn't measure shoulds: when the must comes back, and it often will, speak to yourself as you would to a friend who slipped: \"Of course it came back; I can say the full version again.\"",
+        "how_long": "a few seconds, each time it happens",
+        "notice": "Any \"I must stop thinking must\", and treat it as one more must to say in full like the rest."
+      },
+      {
+        "do": "Optional, a suggestion, not tested: at the end of the day, look back at one must you caught and compare what you feared with what actually happened and how you acted.",
+        "how_long": "about 5 minutes",
+        "notice": "Whether the feeling was more like concern than panic or fury, and what you did differently."
+      }
+    ],
+    "dose": {
+      "how_long": "No dose has been tested for a self-help version. A suggestion, not tested and not taken from any study: a short version in the moment (steps 1, 3 and 4) takes about 3 to 5 minutes; the full run of steps 1 to 7 takes about 10 to 15 minutes, best done later in writing.",
+      "how_often": "No tested frequency. A suggestion, not tested: the short version each time a strong must shows up, and the full run once a day in writing. The nearest designs: lab studies had people hold one statement for about a minute before a single task, and one 60-minute workshop's effect on demand-type beliefs was gone by six weeks.",
+      "try_for": "No tested length. A suggestion, not tested: about 4 to 6 weeks, then look back. The nearest designs were whole programmes, not this practice: one self-guided app based on REBT (rational emotive behaviour therapy) ran for six weeks, and a review found programmes over four weeks with trained practitioners more successful, while also seeing no clear trend for frequency and duration.",
+      "fact_check_id": "FC-048"
+    },
+    "signs_its_working": [
+      "They say they still really want the thing, but the \"it has to\" feels less like an order.",
+      "They say they felt worried but able to act, rather than panicked or frozen, in a moment they used to dread.",
+      "They say the \"I want this, but it doesn't have to happen\" line felt usable, not fake, when they said it.",
+      "They mention telling someone they were unhappy, or setting a limit, instead of stewing over how that person \"should\" have acted.",
+      "They say a slip or a delay bothered them but didn't ruin the whole day.",
+      "They can tell which shoulds they truly choose, and keep those without feeling bad about having them."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "\"But they really should treat me fairly\"",
+        "feels_like": "Dropping the must feels like letting the other person off the hook, or agreeing that bad treatment is fine.",
+        "way_through": "On the view of REBT (rational emotive behaviour therapy), the want stays at full strength, \"I really want fair treatment\", and healthy anger still fits; you can still object, ask for change or set a limit. If the unfairness is ongoing harm, this practice isn't the tool."
+      },
+      {
+        "obstacle": "\"If I stop demanding, I'll stop trying\"",
+        "feels_like": "Letting go of the must feels like lowering the bar or not caring how things turn out.",
+        "way_through": "Keep the want strong; on Dryden's view a strong want without the must is the hardest and healthiest form. Striving hard goes with good traits when people aren't overly worried about mistakes, and in student experiments being kind to yourself after a slip raised motivation to improve."
+      },
+      {
+        "obstacle": "The words feel hollow",
+        "feels_like": "Saying \"but it doesn't have to\" feels fake, like repeating a positive line they don't believe.",
+        "way_through": "Treat the line as a view to work towards, not a magic phrase. Test the old rule with the three questions in step 5, and keep the honest want and cost in the sentence. Whether repeating lines you don't believe helps is contested."
+      },
+      {
+        "obstacle": "A must about musts",
+        "feels_like": "They start telling themselves off for every should they catch: \"I shouldn't be thinking 'should'!\"",
+        "way_through": "Notice it as one more must and say the full version about that too. On Dryden's view rigid and flexible beliefs come and go, so a must coming back is expected, not a failure."
+      },
+      {
+        "obstacle": "It's a real duty",
+        "feels_like": "They feel guilty for even questioning a should about their child, their health or a promise they made.",
+        "way_through": "Keep it: values and duties you truly hold are not the target. If you broke one, making amends fits better than arguing with the should."
+      },
+      {
+        "obstacle": "Changing only the word",
+        "feels_like": "They said \"could\" instead of \"should\", or \"want\" instead of \"must\", and nothing felt any different.",
+        "way_through": "The word isn't the problem. Look for the \"has to, or else\" behind it, and say both halves: the want and the \"but it doesn't have to\"."
+      },
+      {
+        "obstacle": "It comes straight back",
+        "feels_like": "The must is back in full the next time the same thing happens, as if the practice did nothing at all.",
+        "way_through": "That is expected: in one study a single workshop's change was gone within six weeks, and nobody knows how many goes it takes. Say the full version again, kindly, each time it returns."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person talks about suicide, self-harm, not wanting to be here, or not being safe.",
+        "why": "A self-help practice is not a crisis tool and was never tested in a crisis. Zeph does not suggest working on musts and follows its safety path instead.",
+        "fact_check_id": "FC-041"
+      },
+      {
+        "situation": "They describe ongoing abuse, harm, bullying or unfair treatment, or someone breaking a real duty to them.",
+        "why": "Turning \"they must treat me fairly\" into a preference may not suit and could add blame; by analogy with studies of reframing, easing the feeling may cost action. Zeph never implies they should accept mistreatment, and helps with action, limits or support instead.",
+        "fact_check_id": "FC-042"
+      },
+      {
+        "situation": "Their guilt fits a real wrong they did, by a standard they truly hold.",
+        "why": "Arguing with that should may not suit, since guilt after breaking a standard you truly hold can be fitting. Zeph can help them think about making amends instead.",
+        "fact_check_id": "FC-043"
+      },
+      {
+        "situation": "The must is a safety, health or legal rule, such as taking their medication or not driving after drinking.",
+        "why": "This is Zeph's caution, not a finding: the practice may not suit here, so Zeph keeps the rule and never suggests \"but I don't have to\" about it. No study tests the practice on such rules.",
+        "fact_check_id": "FC-044"
+      },
+      {
+        "situation": "They are in fresh grief or shock and say \"this shouldn't have happened\".",
+        "why": "Arguing with the should may feel cold and may not suit. Bereaved people often found advice and being urged to recover unhelpful, so Zeph listens first and lets them talk.",
+        "fact_check_id": "FC-045"
+      },
+      {
+        "situation": "They are already very hard on themselves and hear the practice as one more thing to get right.",
+        "why": "It may not suit and could become one more standard to fail. Zeph starts with kindness towards themselves instead.",
+        "fact_check_id": "FC-046"
+      },
+      {
+        "situation": "The should is about a traumatic event they describe, such as \"I should have fought back\" or \"I should have stopped it\".",
+        "why": "Disputing it may not suit and could add blame. Zeph does not offer the practice, and gently suggests support from a professional.",
+        "fact_check_id": "FC-047"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "should-statements"
+    ]
+  },
+  "sources": [
+    {
+      "key": "turner-2016",
+      "title": "Rational Emotive Behavior Therapy (REBT), Irrational and Rational Beliefs, and the Mental Health of Athletes",
+      "authors": [
+        "Martin J. Turner"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2016.01423",
+      "url": "https://doi.org/10.3389/fpsyg.2016.01423",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "volume": "7"
+      }
+    },
+    {
+      "key": "dryden-2013",
+      "title": "On Rational Beliefs in Rational Emotive Behavior Therapy: A Theoretical Perspective",
+      "authors": [
+        "Windy Dryden"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-012-0158-4",
+      "url": "https://doi.org/10.1007/s10942-012-0158-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "volume": "31",
+        "pages": "39-48",
+        "read_via": "Goldsmiths research repository author copy"
+      }
+    },
+    {
+      "key": "turner-2014",
+      "title": "Not the End of the World: The Effects of Rational-Emotive Behavior Therapy (REBT) on Irrational Beliefs in Elite Soccer Academy Athletes",
+      "authors": [
+        "Martin J. Turner",
+        "Matt J. Slater",
+        "Jamie B. Barker"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/10413200.2013.812159",
+      "url": "https://doi.org/10.1080/10413200.2013.812159",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Sport Psychology",
+        "read_via": "Accepted manuscript on the Staffordshire University repository"
+      }
+    },
+    {
+      "key": "higgins-1987",
+      "title": "Self-discrepancy: A theory relating self and affect",
+      "authors": [
+        "E. Tory Higgins"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.94.3.319",
+      "url": "https://doi.org/10.1037/0033-295X.94.3.319",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "visla-2016",
+      "title": "Irrational Beliefs and Psychological Distress: A Meta-Analysis",
+      "authors": [
+        "Andreea Vîslă",
+        "Christoph Flückiger",
+        "Martin grosse Holtforth",
+        "Daniel David"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1159/000441231",
+      "url": "https://doi.org/10.1159/000441231",
+      "publisher": "Karger",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics"
+      }
+    },
+    {
+      "key": "trower-jones-2015",
+      "title": "Demanded Wants and Oughts: An Overlooked Distinction in REBT?",
+      "authors": [
+        "Peter Edward Trower",
+        "Jason Jones"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-014-0204-5",
+      "url": "https://doi.org/10.1007/s10942-014-0204-5",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "note": "Abstract seen only in part, through a search summary of a library mirror."
+      }
+    },
+    {
+      "key": "harris-2006",
+      "title": "An experimental test of a core REBT hypothesis: evidence that irrational beliefs lead to physiological as well as psychological arousal",
+      "authors": [
+        "Steven Harris",
+        "Martin F. Davies",
+        "Windy Dryden"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-005-0019-5",
+      "url": "https://doi.org/10.1007/s10942-005-0019-5",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "volume": "24",
+        "issue": "2",
+        "pages": "101-111",
+        "read_via": "Goldsmiths research repository author copy"
+      }
+    },
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "david-2018",
+      "title": "50 years of rational-emotive and cognitive-behavioral therapy: A systematic review and meta-analysis",
+      "authors": [
+        "Daniel David",
+        "Carmen Cotet",
+        "Silviu Matu",
+        "Cristina Mogoase",
+        "Simona Stefan"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1002/jclp.22514",
+      "url": "https://doi.org/10.1002/jclp.22514",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology",
+        "volume": "74",
+        "issue": "3",
+        "pages": "304-318",
+        "pmc": "PMC5836900"
+      }
+    },
+    {
+      "key": "king-2024",
+      "title": "A systematic review of the nature and efficacy of Rational Emotive Behaviour Therapy interventions",
+      "authors": [
+        "Ailish M. King",
+        "Carolyn R. Plateau",
+        "Martin J. Turner",
+        "Paul Young",
+        "Jamie B. Barker"
+      ],
+      "publication_year": 2024,
+      "type": "review",
+      "doi": "10.1371/journal.pone.0306835",
+      "url": "https://doi.org/10.1371/journal.pone.0306835",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "david-2021",
+      "title": "Effectiveness of the REThink therapeutic online video game in promoting mental health in children and adolescents",
+      "authors": [
+        "Oana A. David",
+        "Răzvan Predatu",
+        "Roxana A. I. Cardoș"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.invent.2021.100391",
+      "url": "https://doi.org/10.1016/j.invent.2021.100391",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Internet Interventions"
+      }
+    },
+    {
+      "key": "stoica-2026",
+      "title": "Comparing the effectiveness of two mobile cognitive behavioral interventions for employee burnout in a randomized controlled Trial: PsyPills™ (REBT) versus ACT Companion™ (ACT)",
+      "authors": [
+        "Andreea Stoica",
+        "Oana Alexandra David",
+        "Ioana Alexandra Iuga"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbct.2026.100617",
+      "url": "https://doi.org/10.1016/j.jbct.2026.100617",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavioral and Cognitive Therapy",
+        "volume": "36",
+        "issue": "4",
+        "note": "Only the abstract was read (em-consulte.com)."
+      }
+    },
+    {
+      "key": "turner-2018",
+      "title": "Teeing up for success: The effects of rational and irrational self-talk on the putting performance of amateur golfers",
+      "authors": [
+        "M. J. Turner",
+        "L. Kirkham",
+        "A. G. Wood"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.psychsport.2018.06.012",
+      "url": "https://doi.org/10.1016/j.psychsport.2018.06.012",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Sport and Exercise",
+        "read_via": "Author copy on the Staffordshire University repository"
+      }
+    },
+    {
+      "key": "wood-2017",
+      "title": "Investigating the effects of irrational and rational self-statements on motor-skill and hazard-perception performance.",
+      "authors": [
+        "Andrew G. Wood",
+        "Martin J. Turner",
+        "Jamie B. Barker",
+        "Sarah J. Higgins"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1037/spy0000095",
+      "url": "https://doi.org/10.1037/spy0000095",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Sport, Exercise, and Performance Psychology",
+        "volume": "6",
+        "issue": "4",
+        "pages": "384-400"
+      }
+    },
+    {
+      "key": "bond-dryden-2000",
+      "title": "How rational beliefs and irrational beliefs affect people's inferences: An experimental investigation",
+      "authors": [
+        "Frank W. Bond",
+        "Windy Dryden"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1017/s1352465800000047",
+      "url": "https://doi.org/10.1017/s1352465800000047",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "oppo-2026",
+      "title": "Defusion techniques on self-referential thought in laboratory-based experimental research: A meta-analysis of believability and discomfort outcomes",
+      "authors": [
+        "Annalisa Oppo",
+        "Lilian Pasquini",
+        "Alberto Misitano",
+        "Alice Savoia",
+        "Giovambattista Presti"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jcbs.2026.100999",
+      "url": "https://doi.org/10.1016/j.jcbs.2026.100999",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science",
+        "volume": "40",
+        "read_via": "Abstract on the ACBS publications page"
+      }
+    },
+    {
+      "key": "masuda-2004",
+      "title": "Cognitive defusion and self-relevant negative thoughts: examining the impact of a ninety year old technique",
+      "authors": [
+        "Akihiko Masuda",
+        "Steven C. Hayes",
+        "Casey F. Sackett",
+        "Michael P. Twohig"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2003.10.008",
+      "url": "https://doi.org/10.1016/j.brat.2003.10.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "wood-2009",
+      "title": "Positive Self-Statements: Power for Some, Peril for Others",
+      "authors": [
+        "Joanne V. Wood",
+        "W.Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "flynn-bordieri-2020",
+      "title": "On the failure to replicate past findings regarding positive affirmations and self-esteem",
+      "authors": [
+        "Maureen K. Flynn",
+        "Michael J. Bordieri"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1016/j.jcbs.2020.03.003",
+      "url": "https://doi.org/10.1016/j.jcbs.2020.03.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science"
+      }
+    },
+    {
+      "key": "stoeber-otto-2006",
+      "title": "Positive Conceptions of Perfectionism: Approaches, Evidence, Challenges",
+      "authors": [
+        "Joachim Stoeber",
+        "Kathleen Otto"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1207/s15327957pspr1004_2",
+      "url": "https://doi.org/10.1207/s15327957pspr1004_2",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "still-dryden-2003",
+      "title": "Ellis and Epictetus: Dialogue vs. Method in Psychotherapy",
+      "authors": [
+        "Arthur Still",
+        "Windy Dryden"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1023/A:1024181101796",
+      "url": "https://doi.org/10.1023/A:1024181101796",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy",
+        "volume": "21",
+        "issue": "1",
+        "pages": "37-55"
+      }
+    },
+    {
+      "key": "sahdra-2010",
+      "title": "A scale to measure nonattachment: A Buddhist complement to Western research on attachment and adaptive functioning",
+      "authors": [
+        "Baljinder K. Sahdra",
+        "Phillip R. Shaver",
+        "Kirk Warren Brown"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1080/00223890903425960",
+      "url": "https://doi.org/10.1080/00223890903425960",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment"
+      }
+    },
+    {
+      "key": "elphinstone-2021",
+      "title": "Greater autonomous motivation for study and basic psychological need satisfaction by being presently aware and 'letting go': An exploration of mindful attention and nonattachment",
+      "authors": [
+        "Brad Elphinstone",
+        "Paul Egan",
+        "Richard Whitehead"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s11031-020-09836-4",
+      "url": "https://doi.org/10.1007/s11031-020-09836-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion"
+      }
+    },
+    {
+      "key": "han-pile-2011",
+      "title": "Nietzsche and Amor Fati",
+      "authors": [
+        "Béatrice Han-Pile"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1111/j.1468-0378.2009.00380.x",
+      "url": "https://doi.org/10.1111/j.1468-0378.2009.00380.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Philosophy",
+        "volume": "19",
+        "issue": "2",
+        "pages": "224-261"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "pmc": "PMC6575147"
+      }
+    },
+    {
+      "key": "ford-2019",
+      "title": "Using reappraisal to regulate negative emotion after the 2016 U.S. Presidential election: Does emotion regulation trump political action?",
+      "authors": [
+        "Brett Q. Ford",
+        "Matthew Feinberg",
+        "Phoebe Lam",
+        "Iris B. Mauss",
+        "Oliver P. John"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000200",
+      "url": "https://doi.org/10.1037/pspp0000200",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "troy-2013",
+      "title": "A person-by-situation approach to emotion regulation: Cognitive reappraisal can either help or hurt, depending on the context",
+      "authors": [
+        "A. S. Troy",
+        "A. J. Shallcross",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613496434",
+      "url": "https://doi.org/10.1177/0956797613496434",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "heckhausen-schulz-1995",
+      "title": "A life-span theory of control",
+      "authors": [
+        "Jutta Heckhausen",
+        "Richard Schulz"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.102.2.284",
+      "url": "https://doi.org/10.1037/0033-295x.102.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "lehman-1986",
+      "title": "Social support for the bereaved: Recipients' and providers' perspectives on what is helpful.",
+      "authors": [
+        "Darrin R. Lehman",
+        "John H. Ellard",
+        "Camille B. Wortman"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006X.54.4.438",
+      "url": "https://doi.org/10.1037/0022-006X.54.4.438",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "volume": "54",
+        "issue": "4",
+        "pages": "438-446"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: a cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/S0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "sherman-2018",
+      "title": "Stoic Equanimity in the Face of Torture",
+      "authors": [
+        "Nancy Sherman"
+      ],
+      "publication_year": 2018,
+      "type": "book_chapter",
+      "doi": "10.7208/chicago/9780226529554.003.0004",
+      "url": "https://doi.org/10.7208/chicago/9780226529554.003.0004",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Confronting Torture",
+        "pages": "69-86"
+      }
+    },
+    {
+      "key": "horney-1950",
+      "title": "Neurosis and Human Growth: The Struggle Toward Self-Realization",
+      "authors": [
+        "Karen Horney"
+      ],
+      "publication_year": 1950,
+      "type": "book",
+      "doi": null,
+      "url": "https://merton.bellarmine.edu/files/original/f8327de5adb7b4804bbe41b3fbdeadb0e4f27670.pdf",
+      "publisher": "W. W. Norton",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "read_via": "Thomas Merton Center scan of the 1950 W. W. Norton edition; page quotes as verified for the ideal-self item"
+      }
+    },
+    {
+      "key": "paris-1997",
+      "title": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature, Chapter 2",
+      "authors": [
+        "Bernard J. Paris"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/",
+      "publisher": "New York University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature",
+        "chapter_title": "Horney's mature theory"
+      }
+    },
+    {
+      "key": "epictetus-enchiridion",
+      "title": "The Enchiridion (tr. Thomas Wentworth Higginson)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/45109",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson",
+        "read_via": "Project Gutenberg; sections 2 and 8 read"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "sujato-sn-56-11",
+      "title": "Dhammacakkappavattana Sutta: Rolling Forth the Wheel of Dhamma (SN 56.11), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn56.11/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "velez-iep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Abraham Velez de Cea"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/buddha/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Undated online entry; the year is the year it was read."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In REBT (rational emotive behaviour therapy), a demand turns a want into an absolute: \"I want to succeed, and therefore I must.\" A flexible preference keeps the want and drops the must: \"I want to succeed, but that doesn't mean I have to.\"",
+      "scope": "REBT theory, as written by REBT authors.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A definition of a theory, not evidence that the theory is right; all sources are REBT authors."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Rational and irrational beliefs section",
+          "evidence_summary": "Gives the preference and demand forms and calls rational beliefs flexible.",
+          "source_excerpt": "I want to be successful but that does not mean I have to be"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "p. 40",
+          "evidence_summary": "Gives the rigid belief as a want turned into \"therefore I have to\".",
+          "source_excerpt": "and therefore I have to do so"
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Defines a demand as a preference turned into a demand, and a preference as a preference plus the denied demand.",
+          "source_excerpt": "Assertion of preference and negation of demand"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "On Dryden's account, a preference is only complete when both halves are said: the want (\"I want to pass\") and the denied demand (\"but I don't have to\"). A bare \"I want\" can quietly carry \"and therefore I must\".",
+      "scope": "One theorist's account, written for therapists.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study tests whether saying both halves matters."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 40-41",
+          "evidence_summary": "Says both the preference and the denied demand have to be stated explicitly.",
+          "source_excerpt": "These two characteristics have to be stated explicitly"
+        },
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Rational and irrational beliefs section",
+          "evidence_summary": "The rational form keeps both halves.",
+          "source_excerpt": "but that does not mean I have to be"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Dryden's view, untested by his own account: the stronger a want, the more easily it turns into a must, so holding a strong want with \"but I don't have to\" is the hardest form, and \"perhaps the very hallmark of psychological health\".",
+      "scope": "A theorist's hypothesis.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Dryden says there is no empirical evidence for it."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 45-46",
+          "evidence_summary": "States the hypothesis and that it lacks data.",
+          "source_excerpt": "we don't have empirical evidence to support this point"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "Rigid demands can be about yourself (\"I must do well\"), other people (\"they must treat me fairly\") or life (\"things must be easy\"). One REBT questionnaire scores need for achievement, approval and comfort, and demand for fairness.",
+      "scope": "REBT's framing and one scale's subscales.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "All lab studies used musts about one's own performance."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Measures",
+          "evidence_summary": "Lists the subscales of the Shortened General Attitudes and Beliefs Scale.",
+          "source_excerpt": "need for achievement (four items), need for approval (three items), need for comfort (four items), and demand for fairness (four items)"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "p. 40",
+          "evidence_summary": "REBT applies its belief types to the self, others and life conditions.",
+          "source_excerpt": "the self, others and/or life conditions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "Dryden's view: there are two kinds of preference: for something you want (\"I want to pass, but I don't have to\"), and for something you don't want to do but is in your interest (\"It would be better if I revised, but I don't have to\").",
+      "scope": "One theorist's distinction.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 46-47",
+          "evidence_summary": "Describes the second kind of preference, for what is in the person's interests to do.",
+          "source_excerpt": "is in her interests to do"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "definition",
+      "statement": "Dryden's view: some wants are taken on from others without thinking them through. His clues: you can't give convincing reasons of your own, other people think you \"should\" want it, and you'd drop it if they stopped wanting it for you.",
+      "scope": "Clinical clues from one theorist.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested. Close to, not the same as, self-determination theory's idea of rules taken on to avoid guilt."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "p. 47",
+          "evidence_summary": "Describes preferences taken from others without consideration, and three clues to spot them.",
+          "source_excerpt": "taken from others or from other sources without consideration"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "Not every \"should\" is a problem. Values, real duties and wants are normal, and guilt after breaking a standard you truly accept can be fitting. The practice targets the absolute version that leaves no room for \"I'd prefer\".",
+      "scope": "Theory papers in CBT, REBT and self-discrepancy research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not a study testing where healthy standards end and rigid demands begin."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Rational and irrational beliefs section",
+          "evidence_summary": "Preferences are rational; the problem is the leap to must.",
+          "source_excerpt": "Rational beliefs comprise a primary belief (preferences)"
+        },
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "Theory section",
+          "evidence_summary": "Guilt follows breaking a moral standard the person accepts.",
+          "source_excerpt": "a personally accepted (i.e., legitimate) moral standard"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Demandingness is defined as absolute, inflexible requirements, not standards as such.",
+          "source_excerpt": "absolutistic/inflexible requirements"
+        },
+        {
+          "source": "trower-jones-2015",
+          "stance": "supports",
+          "source_locator": "Abstract (partial)",
+          "evidence_summary": "Proposes a flexible, non-demanded sense of ought.",
+          "source_excerpt": "a flexible non-demanded 'preferential ought'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "Myth: \"Just swap 'should' for 'could'.\" Correction: CBT and REBT target the rigid demand behind the word, not the word; a value you truly hold can be said with \"should\", and no study tests swapping the word.",
+      "scope": "A common self-help tip, corrected from theory.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The correction rests on theory; no study tests word-swapping either way."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Rational and irrational beliefs section",
+          "evidence_summary": "The target is the move from want to must; the rational version keeps the want.",
+          "source_excerpt": null
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Demandingness is about inflexible requirements, not wording.",
+          "source_excerpt": "absolutistic/inflexible requirements"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 40-41",
+          "evidence_summary": "A bare \"I want\" can still carry a hidden must, so wording alone does not show the belief.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "definition",
+      "statement": "Horney held that shoulds differ in kind from chosen ideals: the difference \"between 'I want' and 'I must in order to avoid some danger'\". With a real ideal, \"The wish, the judgment, the decision is ours\".",
+      "scope": "Horney's clinical theory.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested; a view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 29, 72-73",
+          "evidence_summary": "Sets \"I want\" against \"I must in order to avoid some danger\" and says the difference from real ideals is in kind.",
+          "source_excerpt": "The wish, the judgment, the decision is ours"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2",
+          "evidence_summary": "Describes the shoulds as marked by coerciveness.",
+          "source_excerpt": "coerciveness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "mechanism",
+      "statement": "On Horney's view, absolute shoulds ignore what a person \"can feel or do as he is at present\" and aim at the absolute (never tired, never hurt, perfect honesty) rather than gradual change.",
+      "scope": "Horney's clinical description.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested; drawn from her patients."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65, 67, 72",
+          "evidence_summary": "Describes shoulds that disregard the person's present state.",
+          "source_excerpt": "for what he can feel or do as he is at present"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2",
+          "evidence_summary": "Describes the shoulds' disregard for feasibility.",
+          "source_excerpt": "disregard for feasibility"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "REBT's view: rigid demands lead to unhealthy negative feelings (such as anxiety or unhealthy anger) and self-defeating action; flexible preferences lead to healthy negative feelings (such as concern, healthy anger or sadness) that differ in kind, not just strength.",
+      "scope": "REBT's model.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The one direct lab test bundled the preference with self-acceptance; whether demands are primary is contested."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Healthy and unhealthy negative emotions",
+          "evidence_summary": "Says healthy and unhealthy negative feelings differ in kind, not intensity.",
+          "source_excerpt": "they are qualitatively different"
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Rigid beliefs lead to dysfunctional emotions; flexible ones to functional emotions such as concern and healthy anger.",
+          "source_excerpt": "concern, healthy anger, sadness"
+        },
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Defines concern by the thoughts and action tendencies Dryden describes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "mechanism",
+      "statement": "Whether rigid demands are the root of distress is disputed. REBT holds rigid demands are the core belief; a meta-analysis found demands only modestly linked to low mood and anxiety, and \"I can't stand it\" beliefs linked more strongly.",
+      "scope": "Mostly one-time questionnaire studies of adults.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Links, not causes; few samples measured demandingness; self-report may not capture demands well."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "States REBT's view that demandingness is the primary irrational belief.",
+          "source_excerpt": "the primary irrational belief"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Found demandingness modestly linked to depression and anxiety, and frustration intolerance linked most strongly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Study 1 results",
+          "evidence_summary": "Should-statement items were poor predictors of depression and anxiety.",
+          "source_excerpt": "fairly poor predictors of depression symptoms and trait anxiety in Study 1"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "definition",
+      "statement": "In REBT, a demand is questioned in three ways: is there evidence it must happen, does \"I want it\" logically lead to \"so it has to\", and does holding it as a must help. This is a technique therapists use with the people they see.",
+      "scope": "A therapist-led technique.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not tested as self-help on its own."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Disputation section",
+          "evidence_summary": "Describes asking about evidence, logic and helpfulness of the belief.",
+          "source_excerpt": "whether the belief is pragmatic or helpful"
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Intervention",
+          "evidence_summary": "The workshop taught recognising and disputing demands.",
+          "source_excerpt": "recognizing and disputing demands (primary irrational beliefs)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "A meta-analysis of REBT (84 articles), mostly therapy, found it improved belief scores (irrational and rational measures pooled) and outcomes more than other interventions at the end of treatment; gaps were smaller against other therapies. It didn't test whether belief change caused the gains.",
+      "scope": "Mostly therapist-led REBT, measured at the end of treatment.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About irrational beliefs in general, not musts; studies varied widely; written by an REBT group."
+      ],
+      "evidence": [
+        {
+          "source": "david-2018",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "Reports d = 0.70 for beliefs and 0.58 for outcomes against other interventions, smaller against other psychological interventions, and says mediation was not directly tested.",
+          "source_excerpt": "we did not directly test the mediation hypothesis of irrational beliefs"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "In that meta-analysis, only two studies tested self-help REBT, and they showed a small before-to-after effect on outcomes, against a medium one for REBT therapy (37 studies).",
+      "scope": "A subgroup of two studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Before-and-after within groups, with no comparison group."
+      ],
+      "evidence": [
+        {
+          "source": "david-2018",
+          "stance": "supports",
+          "source_locator": "Results, moderator analyses",
+          "evidence_summary": "Reports a small effect for self-help (k = 2) and a medium one for psychotherapy (k = 37).",
+          "source_excerpt": "self-help interventions (k = 2) showing a small ES, but still significant, d = .12"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "A 2024 review of 162 REBT studies found most lowered rigid or extreme beliefs (REBT calls them irrational beliefs), but quality was low outside sport; 145 were face to face. Better ones used trained practitioners and ran over four weeks, yet with \"no clear trend for frequency and duration\".",
+      "scope": "REBT interventions across settings, mostly face to face.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A narrative review, not a meta-analysis; review team includes REBT researchers."
+      ],
+      "evidence": [
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "Reports 162 studies, mostly face to face, low quality outside sport, and features of more successful interventions.",
+          "source_excerpt": "There was no clear trend for frequency and duration of the interventions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "In one 60-minute REBT workshop led by practitioners, 15 young elite footballers' demand-type beliefs (need for achievement, need for comfort, demand for fairness) fell straight after, but were back where they started six weeks later.",
+      "scope": "15 boys at an elite football academy.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One group, no comparison group, self-report; practitioner-led, not self-help; REBT authors."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "Reports the temporary fall in demand-type beliefs and their return at follow-up.",
+          "source_excerpt": "For all variables, pretest levels returned in the follow-up phase"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "An online game based on REBT lowered rigid or extreme beliefs (REBT calls them irrational beliefs) in 31 children aged 10 to 16, measured before and after, with no comparison group.",
+      "scope": "31 volunteer children and teenagers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A pilot with no comparison group; the authors developed the game; musts not reported alone."
+      ],
+      "evidence": [
+        {
+          "source": "david-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports improvements in emotional problems and irrational beliefs after using the game.",
+          "source_excerpt": "Participants (N = 31), aged between 10 and 16 years"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "In one trial with employees, a self-guided REBT app cut burnout over six weeks compared with a waiting list, and beliefs changed, but the belief change didn't explain the gains. Only 64 of 113 people were analysed, and only the summary could be read.",
+      "scope": "Employees in one trial.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Abstract only; many not analysed; short follow-up; the app's content was not seen."
+      ],
+      "evidence": [
+        {
+          "source": "stoica-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports a six-week self-guided trial against a waitlist, 64 of 113 analysed, and mediation by beliefs not supported.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "In one lab study of 90 GP patients, those holding \"I'd prefer to perform well, but I don't have to\", joined with a self-acceptance line, reported more concern and a fall in blood pressure in a one-minute stressful task; those holding a must reported most anxiety.",
+      "scope": "Adult patients at one affluent GP practice.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; the preference was bundled with self-acceptance and the must with \"I'm a failure\"; one minute; experimenter expectations may have played a part."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method; Results",
+          "evidence_summary": "Reports the belief conditions and the rise in concern and fall in systolic pressure with the rational belief.",
+          "source_excerpt": "I would prefer to perform well in this presentation, but I don't have to"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "In one field study, 57 amateur golfers putted more accurately under pressure with rational self-talk (including \"I want to sink this but that doesn't mean I must\") than with irrational self-talk, and rated the rational lines more usable.",
+      "scope": "57 amateur golfers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; the self-talk bundled four belief types; putting improved in both conditions; believability not measured."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2018",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "Putting was better with rational self-talk, which golfers found more usable.",
+          "source_excerpt": "putting accuracy was significantly better when using rational self-talk"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "In two experiments with 35 students each, saying rational or irrational self-statements made no difference to performance, persistence, effort or anxiety before the task.",
+      "scope": "University students in lab tasks.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One-off statements; abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no differences between rational and irrational self-statement conditions.",
+          "source_excerpt": "no differences in motor-skill and task performance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "The most direct test of the idea went against it: when 96 people imagined holding a belief, whether it was framed as a preference or a demand added nothing beyond what the belief was about, \"contrary to REBT theory\".",
+      "scope": "96 people imagining scenarios.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Imagined scenarios; measured inferences, not feelings or action; one study, abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "bond-dryden-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found preference or demand framing added nothing beyond content.",
+          "source_excerpt": "Contrary to REBT theory"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Lab tests of saying a preference instead of a demand are mixed: two found benefits, but both bundled the preference with other \"rational\" lines; two found no difference, including the most direct test of the idea. All were one-off, short tasks.",
+      "scope": "Four small, one-session studies.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Different tasks and measures in each study."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "For: more concern and lower blood pressure with the bundled preference.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "For: better putting with bundled rational self-talk.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wood-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Against: no differences between conditions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bond-dryden-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Against: preference or demand framing added nothing.",
+          "source_excerpt": "Contrary to REBT theory"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "No study has measured whether any self-help step lowers rigid musts themselves. REBT trials mostly pool musts with other beliefs, and the one study that reported demand-type beliefs alone used a practitioner-led workshop, and the change didn't last.",
+      "scope": "REBT research to date, as found by searches and two reviews.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence; a study may exist that neither review nor the searches found."
+      ],
+      "evidence": [
+        {
+          "source": "david-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Beliefs were analysed together; demandingness was not reported separately.",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Outcomes framed as beliefs in general; 145 of 162 studies face to face.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Demand-type beliefs fell after a practitioner workshop and returned by six weeks.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Most of the evidence for REBT comes from REBT researchers themselves, which can tilt results.",
+      "scope": "The REBT studies and reviews cited here.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An observation about authorship, not a measured bias."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The GP first author ran the study in his own practice and flags expectancy effects.",
+          "source_excerpt": "experimenter expectancies may have had an effect"
+        },
+        {
+          "source": "david-2018",
+          "stance": "supports",
+          "source_locator": "Author list",
+          "evidence_summary": "A review by an REBT research group.",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Author list",
+          "evidence_summary": "The review team includes authors of several included sport studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Studies so far used athletes, students, GP patients, employees and children. Every lab test used musts about one's own performance; nothing tests musts about others or life, or the practice with people who are very self-critical or in distress.",
+      "scope": "The samples and statements of the studies read.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "GP patients holding a must about their own presentation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2018",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Amateur golfers using self-talk about their own putting.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wood-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Undergraduate students in motor and hazard tasks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Quality assessment",
+          "evidence_summary": "Quality good only for sport; other domains low.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "REBT writers themselves leave open whether demands about duties (\"I ought to\") behave like demands about wants. One paper proposes a flexible \"preferential ought\", the everyday sense of duty, as a question for research.",
+      "scope": "One theory paper.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Abstract seen only in part."
+      ],
+      "evidence": [
+        {
+          "source": "trower-jones-2015",
+          "stance": "supports",
+          "source_locator": "Abstract (partial)",
+          "evidence_summary": "Proposes a flexible, non-demanded ought and frames it as an open question.",
+          "source_excerpt": "a flexible non-demanded 'preferential ought'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "In lab studies, defusion (treating a thought as just a thought, for example by repeating a word fast) cut how believable and upsetting negative thoughts about oneself felt, across 12 studies with 659 adults not in treatment. None used \"should\" or \"must\" statements.",
+      "scope": "Adults not in treatment, in short lab tasks.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Negative thoughts about oneself, not shoulds; most of the effect came from word repetition."
+      ],
+      "evidence": [
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports 12 studies with 659 adults and large drops in believability and discomfort.",
+          "source_excerpt": "Twelve studies (22 samples; n = 659)"
+        },
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Word repetition reduced discomfort and believability of negative self-relevant thoughts.",
+          "source_excerpt": "discomfort and believability of self-relevant negative thoughts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "In four experiments with students, being kind to yourself after a mistake raised motivation to improve and to make amends for a moral lapse, compared with a self-esteem boost or a pleasant distraction. No study measured shoulds.",
+      "scope": "University students in short lab experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short-term; not about musts."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassion raised motivation to make amends and to improve after failure.",
+          "source_excerpt": "greater motivation to make amends and avoid repeating a recent moral transgression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Repeating nice lines you don't believe hasn't been shown to help: in two experiments people with low self-esteem felt worse after repeating \"I'm a lovable person\", but a later two-study replication found no such effect.",
+      "scope": "Students in lab experiments.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The backfire finding did not replicate; neither study tests preferences."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People low in self-esteem felt worse after repeating a positive self-statement.",
+          "source_excerpt": "felt worse than those who did not"
+        },
+        {
+          "source": "flynn-bordieri-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A replication found no differences between conditions.",
+          "source_excerpt": "On the failure to replicate past findings regarding positive affirmations and self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "High standards are not the problem as such. Striving hard goes with good traits when people aren't overly worried about mistakes, and in REBT the want stays and can stay strong. What goes is the \"has to, or else\".",
+      "scope": "Mostly correlational studies, plus REBT theory.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The REBT half is theory."
+      ],
+      "evidence": [
+        {
+          "source": "stoeber-otto-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perfectionistic strivings are positive when people aren't overly concerned about mistakes.",
+          "source_excerpt": "if perfectionists are not overly concerned about mistakes and negative evaluations by others"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 45-46",
+          "evidence_summary": "A strong want with \"but I don't have to\" is allowed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "A preference is not a weak belief.",
+          "source_excerpt": "a preference is not a weak belief"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "definition",
+      "statement": "A parallel, as Epictetus's view: \"Demand not that events should happen as you wish; but wish them to happen as they do happen.\" On Graver's reading, he taught pursuing one's ends \"with reservation\", mindful they may not come about.",
+      "scope": "An ancient Stoic text and a scholarly reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A parallel, not a lineage shown for this idea; \"with reservation\" is Graver's wording."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Section VIII",
+          "evidence_summary": "The Handbook's line on wishing events to happen as they do.",
+          "source_excerpt": "Demand not that events should happen as you wish"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Reads Epictetus as teaching pursuit of ends with reservation.",
+          "source_excerpt": "with reservation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "mechanism",
+      "statement": "REBT describes itself as inspired mainly by the Stoic philosophers; on one reading, Ellis's first article was modelled on Epictetus's questioning method.",
+      "scope": "History of REBT, from REBT authors.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About method, not the preference idea itself."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "States REBT's Stoic inspiration.",
+          "source_excerpt": "Inspired primarily by the Stoic philosophers"
+        },
+        {
+          "source": "still-dryden-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reads Ellis's first article as modelled on Epictetus.",
+          "source_excerpt": "Ellis's first article shows clear signs of being modelled on Epictetus"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "definition",
+      "statement": "A parallel, as a Buddhist-inspired view: researchers describe non-attachment as \"release from mental fixations\", including fixations on how oneself, others or life \"needs to be\"; the early texts teach letting go of craving.",
+      "scope": "A psychology reading of Buddhist ideas, and an early text.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The texts' letting go means the full ending of craving, far beyond everyday use."
+      ],
+      "evidence": [
+        {
+          "source": "sahdra-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes non-attachment as release from mental fixations.",
+          "source_excerpt": "release from mental fixations"
+        },
+        {
+          "source": "elphinstone-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes attachment as fixation on how oneself, others or life needs to be.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sujato-sn-56-11",
+          "stance": "supports",
+          "source_locator": "SN 56.11",
+          "evidence_summary": "Teaches letting go of craving.",
+          "source_excerpt": "giving it away, letting it go, releasing it, and not clinging to it"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Explains the noble truths and the ending of craving.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "The practice can turn into one more must (\"I shouldn't be thinking 'should'!\"). On Dryden's view rigid and flexible beliefs come and go as separate episodes, so a must returning is expected; turning a lens into a new rule is a known risk for a neighbouring idea.",
+      "scope": "A theory paper and a philosophical reading.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study of people turning this practice into a new must."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "p. 41",
+          "evidence_summary": "Describes rigid and flexible beliefs as separate belief episodes that can alternate.",
+          "source_excerpt": "two separate belief episodes"
+        },
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "Discussion of amor fati",
+          "evidence_summary": "Argues love of fate cannot be willed, read as a caution against making it one more should.",
+          "source_excerpt": "love cannot be willed into existence"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Myth: \"If I stop demanding, I'm saying I don't care, or that bad treatment is OK.\" Correction: on REBT's view the want stays and can be strong; healthy anger and concern are fitting and go with acting; not caring is a different belief.",
+      "scope": "A common misreading, corrected from REBT theory.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The correction rests on REBT theory and one lab design."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 45-46",
+          "evidence_summary": "The strong want is kept.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Introduction; Discussion",
+          "evidence_summary": "Functional emotions include healthy anger; a preference is not a weak belief.",
+          "source_excerpt": "concern, healthy anger, sadness"
+        },
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Not caring was a separate indifference condition.",
+          "source_excerpt": "I do not care how I perform"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Myth: \"Science shows that saying the preference sentence calms you down.\" Correction: lab results are mixed, all one-off, and the studies that found a benefit bundled the preference with other lines.",
+      "scope": "Self-help retellings of REBT, corrected from the lab studies.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "bond-dryden-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Against: the result went contrary to REBT theory.",
+          "source_excerpt": "Contrary to REBT theory"
+        },
+        {
+          "source": "wood-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Against: no differences.",
+          "source_excerpt": null
+        },
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "For, but the preference was bundled with self-acceptance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "A self-help practice is not a crisis tool. When someone talks of suicide, self-harm or not being safe, hopelessness is a real if modest warning sign and reflective programmes exclude people in crisis, so working on musts is not the response; Zeph follows its safety path.",
+      "scope": "Anyone in crisis.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Joins a risk finding and exclusion lists to Zeph's safety rule; the practice was never tested in crisis."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood are real but modest risk markers.",
+          "source_excerpt": "Overall prediction was weaker than anticipated"
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Exclusion criteria section",
+          "evidence_summary": "Exclusion lists for reflective programmes include suicidality and personal crisis.",
+          "source_excerpt": "recent bereavement, divorce, or other personal crisis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "When someone describes ongoing abuse, harm or unfair treatment, or a broken duty to them, turning \"they must treat me fairly\" into a preference may not suit and could add blame. Easing feelings may cost action. Zeph never implies they should accept mistreatment.",
+      "scope": "An analogy from studies of reframing and control.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The studies are about reframing, not preferences; one is about politics and one is correlational."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reframing lowered negative emotion, which went with lower intentions to take political action.",
+          "source_excerpt": "lower intentions to engage in political action"
+        },
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Where stress was controllable, better reframing ability went with more depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Theory section",
+          "evidence_summary": "Acting to change what can be changed has functional primacy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "REBT counts healthy anger among functional emotions.",
+          "source_excerpt": "healthy anger"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "When the guilt fits a real wrong the person did, by a standard they truly hold, disputing the should may not suit; making amends fits better.",
+      "scope": "Theory plus one indirect lab finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study tests disputing a should about a real wrong."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "Theory section",
+          "evidence_summary": "Guilt follows breaking a moral standard the person accepts.",
+          "source_excerpt": "a personally accepted (i.e., legitimate) moral standard"
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassion raised motivation to make amends.",
+          "source_excerpt": "motivation to make amends"
+        },
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Rational and irrational beliefs section",
+          "evidence_summary": "Preferences and values are not the target.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "The practice is not for loosening safety, health or legal rules (\"I must take my medication\"). On Dryden's account such rules are kept as \"it's in my interest to\", so the reason to act stays; no study tests the practice on them.",
+      "scope": "A product caution, plus one theorist's distinction.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The exclusion itself is an inference; Dryden supports only the \"in my interest\" wording."
+      ],
+      "evidence": [
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "pp. 46-47",
+          "evidence_summary": "Describes a preference for what is in the person's interests to do.",
+          "source_excerpt": "it is in my interests to do what I don't want to do to get the outcome that I do want"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "statement": "In fresh grief or shock (\"this shouldn't have happened\"), arguing with the should may feel cold and may not suit; listening first fits better. Bereaved people most often named advice and being urged to recover as unhelpful.",
+      "scope": "Bereaved adults; exclusion lists for reflective programmes.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One 1986 study about support in general; the exclusion lists are for mindfulness programmes."
+      ],
+      "evidence": [
+        {
+          "source": "lehman-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Advice and encouraging recovery were most often named as unhelpful.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Exclusion criteria section",
+          "evidence_summary": "Exclusion lists include recent bereavement.",
+          "source_excerpt": "recent bereavement"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "statement": "For someone already very hard on themselves, the practice can become one more standard to fail; it may not suit, and kindness first fits better. In a clinical model, people whose worth rests on their standards meet a missed one with self-criticism.",
+      "scope": "A caution borrowed from related work.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source tests this practice with very self-critical people."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with very rigid standards react to missing them with self-criticism.",
+          "source_excerpt": "react to failure to meet their standards with self-criticism"
+        },
+        {
+          "source": "han-pile-2011",
+          "stance": "supports",
+          "source_locator": "Discussion of amor fati",
+          "evidence_summary": "Read as a caution against offering a lens as a standard to meet.",
+          "source_excerpt": "love cannot be willed into existence"
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassion after failure raised motivation to improve.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "limitation",
+      "statement": "When the should is tied to a traumatic event (\"I should have fought back\", \"I should have stopped it\"), disputing it may not suit and could add blame; suggesting professional support fits better.",
+      "scope": "By analogy from programme exclusion lists and a philosophical view.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study of disputing trauma-linked shoulds."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Exclusion criteria section",
+          "evidence_summary": "Recommended exclusion lists for reflective programmes include trauma, applied flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "sherman-2018",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "Sherman's view that Stoic training often cannot protect against what torture does to the mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-048",
+      "type": "finding",
+      "statement": "No dose has been tested for a self-help version. Nearest designs: one statement held for about a minute in the lab; one 60-minute workshop whose effect was gone by six weeks; a six-week app; and a review favouring programmes over four weeks, with no clear trend for frequency.",
+      "scope": "Different designs, none testing this practice.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Each figure comes from a different design; the app trial was read as an abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The belief was held during a one-minute stillness task.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2014",
+          "stance": "supports",
+          "source_locator": "Method; Results",
+          "evidence_summary": "One 60-minute workshop; change gone at six weeks.",
+          "source_excerpt": "a 60 min REBT education workshop"
+        },
+        {
+          "source": "stoica-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A self-guided app over six weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Longer programmes with trained practitioners more successful, with no clear trend for frequency and duration.",
+          "source_excerpt": "There was no clear trend for frequency and duration of the interventions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-049",
+      "type": "limitation",
+      "statement": "The steps come from several sources and haven't been tested as a whole. Saying both halves has only one-off lab tests with mixed results; the three questions are a therapist's technique; two steps were tested on other kinds of thought; the rest are views or suggestions.",
+      "scope": "The steps of this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A map of the evidence behind each step, not a test."
+      ],
+      "evidence": [
+        {
+          "source": "david-2018",
+          "stance": "supports",
+          "source_locator": "Results, moderator analyses",
+          "evidence_summary": "Self-help REBT: two studies, small effect.",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "REBT mostly face to face with trained practitioners.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bond-dryden-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The most direct lab test of preference against demand went against it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion was tested on negative thoughts about oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-050",
+      "type": "limitation",
+      "statement": "No study asked people what they noticed when this practice was working. Signs can only be drawn from what studies measured (concern rather than anxiety in one lab study; golfers rating the lines usable) and from REBT's account.",
+      "scope": "Two single, one-off studies plus REBT theory.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence; the two measured signs come from bundled studies."
+      ],
+      "evidence": [
+        {
+          "source": "harris-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Concern and anxiety ratings after one minute.",
+          "source_excerpt": null
+        },
+        {
+          "source": "turner-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Golfers rated rational self-talk as more usable.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T08:02:09.235796+00:00"
+  }
+}

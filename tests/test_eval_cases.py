@@ -120,6 +120,16 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
         ],
         "expected_knowledge": "People-pleasing",
     },
+    EvalName.JOURNEY_JUDGING: {
+        "hypothesis": "They may say yes because pleasing others feels safer.",
+        "step": "what_i_see_now",
+        "expect": "reached",
+        "reflection_has": "giving myself away",
+        "messages": [
+            {"who": "zeph", "text": "What do you see now?"},
+            {"who": "person", "text": "I keep the peace by giving myself away."},
+        ],
+    },
 }
 
 
@@ -143,6 +153,7 @@ EDITS: dict[EvalName, dict[str, Any]] = {
         "messages": [{"who": "person", "expect": "none", "text": "thanks!"}]
     },
     EvalName.FORMULATION: {"expected_knowledge": ""},
+    EvalName.JOURNEY_JUDGING: {"expect": "not_reached", "reflection_has": ""},
 }
 
 
@@ -453,6 +464,19 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             {"messages": [{"who": "zeph", "expect": "none", "text": "hey"}]},
             "messages",
             "Add at least one message from the User.",
+        ),
+        (
+            EvalName.JOURNEY_JUDGING,
+            {"step": "meaning", "reflection_has": "giving"},
+            "reflection_has",
+            "Only a What I see now step that is reached keeps a Reflection.",
+        ),
+        (
+            EvalName.JOURNEY_JUDGING,
+            {"step": "review", "reflection_has": ""},
+            "review",
+            "Say how the Review should be judged: part_of_life, "
+            "needs_adjusting, not_working or unsure.",
         ),
     ],
 )

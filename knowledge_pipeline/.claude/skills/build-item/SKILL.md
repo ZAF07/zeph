@@ -43,6 +43,8 @@ Delegate each agent stage with the Agent tool, giving the exact folder `items/<s
 - the indicators
 - the limitations
 - the claims, each with its epistemic status and sources
+- every per-type field of the item's type, in full (item-craft, "Per-type fields")
+- the links: each linked slug with one line on why it fits
 - the tier spread
 - any WARNs from the audit or lint
 
@@ -52,6 +54,7 @@ Tell the owner they can **edit `items/<slug>/item.json` directly** rather than d
 
 **Stage 7: approve.** Run `./kp approve <slug> ...`. It:
 - lints again (nothing is approved if any item fails)
+- checks every item it links is approved already or in the same command; if it stops on this, approve the linked items together with it
 - records the approval (`approved_by: owner`, the time) in `item.json`
 - copies it to `../src/companion/seed/approved_knowledge/items/<slug>.json`, the app's seed data
 - publishes it in the local database, with the same loader the backend runs on every start (frameworks synced, old version retired first)

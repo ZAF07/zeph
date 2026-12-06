@@ -12,6 +12,7 @@ from companion.adapters.postgres.approved_knowledge import (
     known_versions,
     remove_version,
     version_search_text,
+    write_links,
 )
 from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
@@ -20,6 +21,10 @@ from companion.adapters.postgres.knowledge_base_seed import (
 from companion.core.ports import Embedder
 
 EMBEDDING_WIDTH = 384
+
+
+class ItemTypeChangedError(ValueError):
+    """Raised when a draft's type differs from its item's type in the database."""
 
 
 def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadOutcome:
@@ -39,6 +44,10 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
 
     Returns:
         What was done.
+
+    Raises:
+        ItemTypeChangedError: If the file gives the item another type than
+            the database holds; only an approval retypes an item.
     """
     slug = item["item"]["slug"]
     fingerprint = file_hash(item)
@@ -46,6 +55,15 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
     with engine.begin() as connection:
         framework_id = find_or_add_framework(connection, item["framework"])
         item_id = find_or_add_item(connection, item["item"], framework_id)
+        stored_type = connection.execute(
+            text("SELECT type FROM knowledge_items WHERE id = :id"), {"id": item_id}
+        ).scalar_one()
+        if stored_type != item["item"]["type"]:
+            raise ItemTypeChangedError(
+                f"'{slug}' is a {stored_type} in the database and a "
+                f"{item['item']['type']} in its file. A draft can't change an "
+                "item's type; approve the item to retype it."
+            )
         versions = known_versions(connection, item_id)
         for known in versions:
             if known.file_hash == fingerprint:
@@ -71,6 +89,25 @@ def load_item(engine: Engine, item: dict[str, Any], embedder: Embedder) -> LoadO
         source_ids = add_sources(connection, item["sources"])
         add_claims(connection, item["claims"], version_id, source_ids, "unreviewed")
     return LoadOutcome(slug, action, number)
+
+
+def load_links(engine: Engine, items: list[dict[str, Any]]) -> None:
+    """Write the links of items already loaded, so they can link each other.
+
+    Links are between items, not versions, so a draft's links replace its
+    item's links at once (local database only).
+
+    Args:
+        engine: The local database.
+        items: The parsed item JSONs, each loaded with `load_item`.
+
+    Raises:
+        KnowledgeLinkError: If a link names an item that isn't in the
+            database, or joins types it can't. No link is written then.
+    """
+    with engine.begin() as connection:
+        for item in items:
+            write_links(connection, item)
 
 
 FINAL_CHECKS = {
@@ -104,6 +141,7 @@ COUNTED_TABLES = (
     "frameworks",
     "knowledge_items",
     "knowledge_versions",
+    "knowledge_links",
     "knowledge_claims",
     "claim_evidence",
     "sources",

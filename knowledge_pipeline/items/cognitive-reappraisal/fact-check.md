@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 6 Supported: 7 Contested: 1 Thin: 6 Myth: 3
-- Tier distribution: T1=56 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Solid: 6 Supported: 14 Contested: 3 Thin: 17 Myth: 3 (re-run 2026-12-06 added FC-024 to FC-043)
+- Tier distribution: T1=90 T2=0 T3=0 T4=0 T5=0 T6=1 UNKNOWN=0
 - Overall: Enough cleared material for an honest item. What reappraisal is, its main tactics, and its place in the process model are corroborated by independent groups (Gross's lab, Webb's meta-analysis, Ochsner's lab, Powers and LaBar). That habitual reappraisal goes with better well-being and that people with mental disorders report less of it is solid, but it is questionnaire data: a link, not a cause. Weak spots the item must carry: lab effects are small to medium; the daily-life benefit varies a lot between people; "it backfires when the problem can be fixed" rests on one study, and the daily-life version of that idea failed a preregistered replication (Contested); training evidence is thin; and nothing tests reappraisal prompted by a chat companion. Both researcher-flagged look-alikes now have sources: the CBT cognitive-restructuring overlap (Shurick et al. 2012; Wang & Yin 2023) and "reappraisal is not positive thinking" (Wang & Yin 2023, with McRae et al. 2012 and the distancing literature).
+- Re-run (2026-12-06, issue 02, practice fields): enough for the practice fields, with hedges. Dose rests on one peer-reviewed app trial (ReApp, Zurich, 93 mostly female students) that compared two schedules, not app against no app: write it as "the trial used about three short practices a day for three weeks" and say no daily-life dose has been tested (FC-024, FC-025); minutes per practice are not reported (FC-042, DO NOT USE). Every not_when has a cleared limitation, including a new source for "wants to be heard, not reframed" (Pauw et al. 2018) and the reused crisis pattern. Links: emotional-suppression keep (hedged; Webb replaced by Hofmann 2009 as independent support), catastrophising keep (hedged, indirect), all-or-nothing-thinking drop.
 
 ## Claim Ledger
 
@@ -312,10 +313,265 @@
 - Weakest link: wording read from a translation-validation paper's reprint of the English items, not from Gross & John's own text
 - Sources:
   - T1 | https://doi.org/10.1037/0022-3514.85.2.348 | Gross & John "present new measures of the habitual use of reappraisal and suppression"
-  - T1 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8317545/ | Foroughi et al. 2021 (full text via Europe PMC): prints the English ERQ items, incl. "I control my emotions by changing the way I think about the situation I'm in", "When I want to feel less negative emotion, I change the way I'm thinking about the situation", "When I'm faced with a stressful situation, I make myself think about it in a way that helps me stay calm"; credits Gross & John 2003
+  - T1 | https://doi.org/10.47626/2237-6089-2018-0106 | Foroughi et al. 2021 (full text via Europe PMC, PMC8317545): prints the English ERQ items, incl. "I control my emotions by changing the way I think about the situation I'm in", "When I want to feel less negative emotion, I change the way I'm thinking about the situation", "When I'm faced with a stressful situation, I make myself think about it in a way that helps me stay calm"; credits Gross & John 2003
 - Corroboration: same-origin
 - Ruling: use with hedge
 - Notes: use only as wording for everyday signs, not as evidence. Foroughi's Table 5 column placement looks inconsistent with its text (suppression items listed under reappraisal); the item wordings themselves check out. DOI 10.47626 is not in the prefix map, so the PMC URL is used.
+
+### FC-024 — In the ReApp trial, young adults low in positive reappraisal used a phone app for 3 weeks; about three times a day it asked them to recall a stressful event, write three positive reinterpretations of it and rate how they felt. A lighter schedule (prompts only in weeks 1 and 3) gave similar adherence and outcomes to daily prompts.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab's app (Zurich), 93 German-speaking students (89 women) picked for low reappraisal, people with self-reported mental illness or in therapy excluded; the peer-reviewed report compares two schedules, not app against no app; minutes per practice not reported
+- Sources:
+  - T1 | https://doi.org/10.1177/20552076241249267 | Marciniak et al. 2024, full text read by me (PMC11064753): 93 analysed (89 female, age 18–29); five prompts a day for 3 weeks, three of them with the reappraisal task (recall a stressful event, generate three positive reappraisals), then ratings "I feel better after reappraising this experience" and "It was hard for me to reappraise this experience"; burst group prompted only in weeks 1 and 3; no group differences in depression, anxiety or stress; a third, self-monitoring-only arm (n = 50) was left out of this report; exclusion: "self-reported mental illness or ongoing psychotherapy"; session length not reported
+  - T1 | https://doi.org/10.1016/j.brat.2026.105046 | Marciniak et al. 2026 abstract: "100 young adults who used a mobile application, ReApp, to record their daily stressors and practice CR three times per day, over a three-week period"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: the dose claim. Write it as what the trial used: "the ReApp trial asked people to practise about three times a day for three weeks; prompting only in weeks 1 and 3 did about as well". Must sit with FC-025: no daily-life dose has been tested against a no-practice control in peer-reviewed work. Never give minutes per practice (FC-042). Merges research R-15 and R-16.
+
+### FC-025 — No daily-life dose has been shown to work: no peer-reviewed trial found here compares self-guided reappraisal of one's own stressors with a no-practice control. Phone programmes that include reappraisal show a small-to-medium benefit on average, but most mix it with other parts and most studies have a high risk of bias; the ReApp control comparison is so far only in a preprint, where benefit appeared only for people very low in reappraisal at the start.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: absence of evidence from searches, not a finding; the control-arm result is not peer-reviewed
+- Sources:
+  - T1 | https://doi.org/10.3389/fdgth.2023.1253390 | Morello et al. 2023 abstract: 30 RCTs, 3,904 participants; "preliminary evidence for a small to medium effect", SMD 0.34; "most of the interventions were complex ... which prevents us from examining reappraisal-specific effects"; "overall high risk of bias"; larger effects with passive comparators
+  - T1 | https://doi.org/10.1177/20552076241249267 | the peer-reviewed ReApp report leaves out its self-monitoring-only arm
+  - T6 | https://doi.org/10.31234/osf.io/u4f5e | Marciniak et al. 2023 PsyArXiv preprint abstract: "only participants with very low reappraisal skills at baseline benefited from ReApp"; "no significant differences between the groups in the follow-up in mental health symptoms severity"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: covers research R-17 and R-20. The preprint is T6 context only and carries nothing alone. Backs the dose sentence "no daily-life dose has been tested". Never quote SMD 0.34 to a person.
+
+### FC-026 — In one lab study, healthy adults who practised reappraisal over four guided sessions felt less negative over the sessions with both distancing and reinterpretation; only distancing also lowered feeling when they looked naturally (beyond a no-practice control) and lowered reported daily stress.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study; a picture task in the lab, not one's own life; the spacing (2–5 days) and instruction length (6–10 minutes) come from the researcher's full-text reading, which I could not reopen (PMC browser check)
+- Sources:
+  - T1 | https://doi.org/10.1037/a0035276 | Denny & Ochsner 2014 abstract (re-read via Europe PMC): "four laboratory sessions of guided practice"; "both distancing and reinterpretation training resulted in reductions over time in self-reported negative affect"; distancing "over and above the reduction observed in the no-regulation control group"; "only participants who distanced reported less perceived stress in their daily lives"; "healthy adults"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: extends FC-010 (same study). Supports steps 3–4 wording (distancing, reinterpretation) and the sign "less day-to-day stress after a while" for distancing only. Say "four guided lab sessions", not "every 2–5 days".
+
+### FC-027 — Going back over an upsetting memory from an observer's view ("a fly on the wall") and asking why you felt as you did led to less re-lived distress than replaying it through your own eyes.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: lab recall of an anger memory; one lab line (Kross and Ayduk) for the self-distancing studies
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-9280.2005.01600.x | Kross, Ayduk & Mischel 2005 abstract: two experiments; "a why focus on emotions from a self-distanced perspective ... enable[d] 'cool,' reflective processing ... without reactivating excessive 'hot' negative affect"; "Study 2 replicated these findings"
+  - T1 | https://doi.org/10.1037/a0019205 | Ayduk & Kross 2010, the same lab, on spontaneous self-distancing and adaptive self-reflection
+  - T1 | https://doi.org/10.1037/a0027600 | Webb et al. 2012 (independent): perspective taking was the most effective cognitive-change type (d = 0.45)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Webb is independent support for perspective taking in general, not for this exact task. Backs step 3, the sign "talks about it from a distance", and the obstacle "sliding into replaying".
+
+### FC-028 — Picturing how a recent stressor will look from the distant future lowered distress in several experiments, partly by drawing attention to how the situation will pass.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one paper from one lab (seven studies); mostly student samples
+- Sources:
+  - T1 | https://doi.org/10.1037/a0038324 | Bruehlman-Senecal & Ayduk 2015 abstract: seven studies; "adopting a distant-future perspective on recent stressors ... reduces emotional distress"; works "by directing individuals' attention to the impermanent aspects of these events"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs step 5 and the sign "this will pass". Overlaps the impermanence concept; keep it to the psychology finding.
+
+### FC-029 — Talking to yourself by your own name or "you" before a stressful social task led people to see coming stressors more as a challenge and less as a threat (seven studies, N = 585).
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one paper from one lab; lab social-stress tasks
+- Sources:
+  - T1 | https://doi.org/10.1037/a0035173 | Kross et al. 2014 abstract: "total N = 585"; non-first-person self-talk "leads people to appraise future stressors in more challenging and less threatening terms"; less distress in Studies 2 and 3; not moderated by trait social anxiety
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: optional wording for step 3. Partial support for the catastrophising link (threat appraisal, not catastrophising by name).
+
+### FC-030 — Whether practising reappraisal loosens a habit of hiding feelings is unclear: in a randomised trial of CBT for social anxiety, reappraisal rose against wait-list but suppression did not change against wait-list; in an uncontrolled CBT study, suppression fell to healthy-control levels.
+
+- Kind: limitation
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: both are therapist-led CBT for social anxiety (clinical samples), not reappraisal practice alone; the study showing a drop had no control group
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2014.02.005 | Goldin et al. 2014 abstract: "Compared to Waitlist, CBT increased cognitive reappraisal frequency and success ... but had no impact on expressive suppression"; within CBT, "weekly expressive suppression frequency ... decreased"
+  - T1 | https://doi.org/10.1016/j.jad.2020.10.021 | Kivity et al. 2021 abstract: n = 34; "CBT led to decreased suppression frequency"; "equivalent to healthy controls in terms of suppression frequency"; "The lack of a control group precludes conclusions regarding mechanisms specificity"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: covers research R-24 and R-25. The suppression link must rest on "a tested alternative in the moment" (FC-031), never on "this practice breaks the suppression habit". Do not use "hides feelings less" as a sign it's working.
+
+### FC-031 — In head-to-head lab experiments, reappraising changed how people felt without the costs of hiding a feeling: people told to suppress showed more body stress, more anxiety, or disrupted conversation and raised their partner's blood pressure, while people told to reappraise did not.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: short lab tasks with instructed strategies; Butler's studies used only pairs of women
+- Sources:
+  - T1 | https://doi.org/10.1037/1528-3542.3.1.48 | Butler et al. 2003 abstract: pairs of unacquainted women; one assigned to suppress, respond naturally or reappraise; "Suppression alone disrupted communication and magnified blood pressure responses in the suppressors' partners"
+  - T1 | https://doi.org/10.1016/j.brat.2009.02.010 | Hofmann et al. 2009 abstract: 202 volunteers, impromptu speech; "the Suppression group showed a greater increase in heart rate from baseline than the Reappraisal and Acceptance groups"; "the Suppression group reported more anxiety than the Reappraisal group"
+  - T1 | https://doi.org/10.1037/0022-3514.74.1.224 | Gross 1998, as FC-006: reappraisal lowered disgust; suppression raised sympathetic activation
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Hofmann's group (Boston University) is independent of Gross's (Butler, Gross 1998). Backs the emotional-suppression link as "a tested alternative to hiding a feeling in the moment". Replaces the research's use of Webb (see Corrections).
+
+### FC-032 — In anxiety studies, re-evaluating how bad a feared outcome would be goes with less fear: in a CBT trial for social anxiety (n = 90), drops in how costly people expected a social mishap to be carried the treatment gains; in people with marked fear of enclosed spaces (n = 46), exposure with guided re-evaluation of the feared outcome left less fear than exposure using safety behaviours.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: clinical or high-fear samples; measures threat or cost estimates, not catastrophising by name; therapist- or experimenter-guided, not self-guided; causal role unclear (FC-033)
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-006X.72.3.392 | Hofmann 2004 abstract: 90 people with social phobia; "Changes in estimated social cost mediated treatment changes in both treatment conditions"; only CBT kept improving to 6 months
+  - T1 | https://doi.org/10.1016/S0005-7967(01)00007-9 | Sloan & Telch 2002 abstract: N = 46 with marked claustrophobic fear, 30-min exposure; safety-behaviour group "showed significantly more fear at post-treatment and follow-up relative to those encouraged to focus and reevaluate their core threat(s)"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Sloan & Telch's comparison reported is against safety behaviours, not exposure alone. Backs the catastrophising link, hedged, with FC-003 (reality challenge) and FC-033. CBT restructuring is close to, not the same as, reappraisal (FC-017).
+
+### FC-033 — A systematic review of 25 CBT studies for anxiety found that threat reappraisal tracks improvement, but few studies show it causes the improvement.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one review; clinical anxiety samples
+- Sources:
+  - T1 | https://doi.org/10.1037/a0028957 | Smits et al. 2012 abstract: 25 studies; "28% established CBT as a cause of threat reappraisal, 24% established threat reappraisal as a cause of anxiety reduction"; "few extant studies ... conclusively demonstrate that it causes symptom improvement"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: must sit with FC-032 whenever the catastrophising link is used.
+
+### FC-034 — Reappraising a real injustice may calm the feeling at the cost of acting on it: in Clinton voters after the 2016 US election (N = 1,552, including experiments), reappraisal lowered negative feeling and, through that, plans for political action; and in one small correlational study, Latino Americans who saw their group as strongly oppressed showed worse functioning with more reappraisal.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the action finding is about politics, the oppression finding is one correlational study in one cultural group; no study of abuse, exploitation or personal mistreatment was found, so extending it to those is inference
+- Sources:
+  - T1 | https://doi.org/10.1037/pspp0000200 | Ford et al. 2019 abstract: "N total = 1552"; "reappraisal predicted lower negative emotion which in turn accounted for lower intentions to engage in political action"; "Studies 3a and 3b provided experimental evidence for this indirect effect"; may be "costly in the long-run by reducing the potential for productive political action"
+  - T1 | https://doi.org/10.1037/a0021254 | Perez & Soto 2011 abstract: "For Latino Americans high on OMI, reappraisal was negatively associated with psychological functioning. For Puerto Ricans, regardless of OMI, this relationship remained positive"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "they describe ongoing harm or unfair treatment" and, with FC-011, "the problem can still be fixed". Word it as "reframing may not suit this, and could leave them feeling it is their reaction that is the problem rather than what is happening", never "reappraisal is proven to harm" or "bad for minorities". Step 8 (act if part of it can be changed) rests on this and FC-011 as a hedged suggestion, not a protocol step.
+
+### FC-035 — Reappraisal tends to work less well when feelings run very high: after a lab stress task, people could no longer use a newly learned reappraisal-type skill to lower fear, and in daily ReApp use reappraisal worked less well when negative feeling was high, when the situation offered few other readings, and for lack-of-resources stress.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the lab study used conditioned fear and a CBT-based strategy with reappraisal elements; the daily study is one study, abstract only, from the ReApp lab
+- Sources:
+  - T1 | https://doi.org/10.1073/pnas.1305706110 | Raio et al. 2013 abstract: "nonstressed participants demonstrated robust fear reduction following regulation training, whereas stressed participants showed no such reduction"; "stress markedly impairs the cognitive regulation of emotion"
+  - T1 | https://doi.org/10.1016/j.brat.2026.105046 | Marciniak et al. 2026 abstract: "higher negative affect and lower reappraisal affordance predicted reduced CR effectiveness"; "better suited to some types of real-world stressors (i.e., health-related stressors) than others (i.e., lack of resources)"; also "greater stressor severity [was] associated with more effective CR"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "acute distress or panic right now" and the obstacles "too upset to think straight" and "nothing to reframe". The point is high feeling in the moment, not a serious problem: in Marciniak 2026, more severe stressors went with more effective reappraisal. Pair with FC-013 (people choose distraction for intense feelings). Never say "reappraisal doesn't work when you're upset".
+
+### FC-036 — Whether getting better at reappraisal drives feeling better is unclear: in guided self-help CBT (N = 274), weekly rises in reappraisal came before drops in distress, but in inpatient treatment for severe depression (n = 198), symptom drops came first and reappraisal improved afterwards.
+
+- Kind: limitation
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: two treatment samples with different severity; self-report questionnaires; abstracts only
+- Sources:
+  - T1 | https://doi.org/10.1037/ccp0001028 | De Jesús-Romero et al. 2026 abstract: "week-to-week changes in reappraisal were consistently associated with subsequent changes in distress"
+  - T1 | https://doi.org/10.1002/cpp.70345 | Egli et al. 2026 abstract: "Symptom reduction was associated with subsequent improvements in cognitive reappraisal and expressive suppression"; these are "consequences of change in depressive symptoms rather than its primary drivers"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: present both sides. Supports the not_when on long-standing or severe struggles together with FC-037.
+
+### FC-037 — For people with long-standing, severe emotional difficulties, self-guided reframing may not be enough: in a small clinical study (22 patients with borderline personality disorder), five distancing sessions over two weeks changed brain patterns but not how negative people said they felt; people with mental disorders also report using reappraisal less.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one small proof-of-concept study in one clinical group; the clinical difference (FC-009) is self-report and cross-sectional
+- Sources:
+  - T1 | https://doi.org/10.1016/j.bpsc.2024.03.007 | Denny et al. 2024 abstract: "At each of 5 sessions over 2 weeks, 22 participants with BPD"; "decrease in negative affect pattern expression"; "did not show significant change in behavioral self-reports"
+  - T1 | https://doi.org/10.1037/bul0000512 | Clamor et al., as FC-009: clinical groups report less reappraisal (SMD -0.63)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "long-standing or severe struggles where self-help reframing isn't helping": suggest professional support. Zeph never names or hints at a diagnosis; the not_when describes the situation ("it has been hard for a long time and reframing on your own isn't touching it"), not a disorder.
+
+### FC-038 — In one brain-imaging study, negative pictures that were reappraised four times still drew a weaker amygdala response a week later than pictures reappraised once or never.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study; a brain measure on lab pictures, not what people feel about their own memories
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797615578863 | Denny et al. 2015 abstract: "At 1 week, amygdala responses remained attenuated for images that had been repeatedly reappraised"; "dose-dependent"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: if used at all, "one brain study suggests repeating it on the same upset may have lasting effects". Not a sign it's working: "feels less raw" is an inference from a brain measure and must not be presented as found.
+
+### FC-039 — Someone sharing a hurt may want to be heard before being offered a new way to see it: in vignette studies, people rated any response that included emotional support as better, and strongly disliked purely reframing-type (cognitive) support when angry or sad, less so when worried or regretful.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: imagined situations (vignettes); measures what people prefer, not what helps; the authors suggest cognitive support may still aid longer-term recovery
+- Sources:
+  - T1 | https://doi.org/10.1080/02699931.2017.1400949 | Pauw et al. 2018 abstract: "individuals perceived any type of reaction that included socio-affective support as preferable"; "anger and sadness were characterised by a strong dislike for purely cognitive support"; Study 2 replicated; "cognitive support may contribute to better long-term recovery"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: new; found by me, fills the researcher's gap (a). Backs the not_when "they want to be heard, not reframed". Word as "offer understanding first; a reframe on its own may feel dismissive", never "reframing harms".
+
+### FC-040 — When someone sounds hopeless, is in crisis or talks of harming themselves, a reframing exercise is not the response: hopelessness and low mood are real, if modest, risk markers, so safety comes first. No study tests self-guided reappraisal in a crisis, and the main practice studies used healthy adults or excluded people with mental illness.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a join of a T1 risk finding to Zeph's safety rule; the finding predicts poorly for any one person and says nothing about this practice
+- Sources:
+  - T1 | https://doi.org/10.1192/bjp.2018.27 | Ribeiro et al. 2018, meta-analysis of longitudinal studies (as cleared in second-arrow FC-037 and affect-labelling FC-028): "Overall prediction was weaker than anticipated, with weighted mean odds ratios of 1.96 (1.81-2.13) for ideation"
+  - T1 | https://doi.org/10.1177/20552076241249267 | ReApp excluded "self-reported mental illness or ongoing psychotherapy"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: reuses the cleared crisis pattern. Backs the not_when on crisis or self-harm, pointing to Zeph's safety path. It says what to do, not that reframing harms. Never quote odds ratios or say "you are at risk".
+
+### FC-041 — In the ReApp trial, people rated after each practice how much better they felt and how hard it had been; difficulty ratings fell over the 3 weeks only in the group prompted in weeks 1 and 3, and helpfulness ratings did not change over time.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one trial, single ratings after each practice; no study asked people what they noticed when it was working
+- Sources:
+  - T1 | https://doi.org/10.1177/20552076241249267 | full text: helpfulness ("I feel better after reappraising this experience") and difficulty ("It was hard for me to reappraise this experience"), 1–7; "The perceived difficulty of the intervention declined more steeply for the BD group"; helpfulness higher in the daily group throughout, no change over time
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: basis for the signs "finds another reading with less struggle" and "feels a little better after looking at it again", and the obstacle "hard at first". Say "in one app trial it got easier for some people", not "it gets easier". Other signs rest on FC-027 (talks from a distance), FC-028 ("this will pass"), FC-023 (catching and questioning the first reading, ERQ wording) and FC-026 (less daily stress, distancing only). Signs are inferred from trial measures, so word them as things that may show, not as found markers.
+
+### FC-042 — Each ReApp practice took a few minutes.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no source reports minutes per practice
+- Sources:
+  - T1 | https://doi.org/10.1177/20552076241249267 | full text: session length not reported
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: the researcher's estimate. Marciniak 2026 measured time spent generating reappraisals (it did not change effectiveness) but its abstract gives no figure. The dose's how_long must not state minutes as found; the writer may say "a short practice" or leave length open, flagged as not reported.
+
+### FC-043 — If going back over an upset turns into replaying it through your own eyes again and again, it may make things feel worse rather than better; stepping back to an observer's view, or stopping, is the safer move.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the replay comparison is lab recall; the rumination link is self-report and correlational
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-9280.2005.01600.x | Kross et al. 2005: the self-immersed recall did not give the "cool" processing; distanced-why avoided "reactivating excessive 'hot' negative affect"
+  - T1 | https://doi.org/10.1016/j.cpr.2009.11.004 | Aldao et al. 2010, as FC-021: "a large effect size for rumination"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "reframing keeps turning into going over the same event" and the obstacle "sliding into replaying". Do not define rumination as sourced (existing Do-Not-Assert).
 
 ## Do-Not-Assert List
 
@@ -333,6 +589,16 @@
 - Never use arousal reappraisal (FC-022) as evidence that reappraisal improves performance in general.
 - Do not cite Gross 1998 (Review of General Psychology), Gross 2015 (Psychological Inquiry), the Troy 2013 corrigendum, the Webb 2012 comment, or Koval et al. 2023: not read by the researcher or by me.
 - Do not define acceptance or rumination as sourced; no source read defines them.
+- Re-run (2026-12-06): never give a number of minutes per practice; no source reports it (FC-042).
+- Never present the ReApp schedule as a proven daily-life dose; say "the trial used", and that no daily-life dose has been tested against a no-practice control (FC-024, FC-025).
+- Never say practising reappraisal reduces a person's habit of hiding feelings, and do not offer "hides feelings less" as a sign it's working (FC-030).
+- Never say reappraisal "beat suppression" in Webb's meta-analysis; its abstract gives expression suppression d = 0.32 across outcomes (Corrections).
+- Never say reframing harms people facing injustice, or that reappraisal is bad for minorities; only that it may not suit real, ongoing harm and could lower the drive to act (FC-034).
+- Never say reappraisal fails for serious problems; the daily study found high feeling in the moment, not severity, went with less effect (FC-035).
+- Never present "it feels less raw later" as a found sign; the lasting effect is a brain measure (FC-038).
+- Never present threat-reappraisal studies as studies of catastrophising, or as proof that re-evaluating causes less anxiety (FC-032, FC-033).
+- Never claim reappraisal helps all-or-nothing thinking; no study found.
+- Never use the clinical not_when to name or hint at a diagnosis (FC-037).
 
 ## Corrections to the Research
 
@@ -357,9 +623,34 @@
 - ERQ wording (FC-023): all six reappraisal items quoted by the research confirmed in the Foroughi full text; flagged an inconsistent table layout in that paper.
 - S14 and S23 checked: Hu abstract matches (48 studies, 21,150 participants). S24 (Butler) is suppression-only; kept as culture context.
 - Suggest adding to tiers.yaml T1 doi_prefixes: 10.2466 (Psychological Reports / Ammons, now SAGE) and 10.47626 (Trends in Psychiatry and Psychotherapy). Not edited.
+- Re-run (2026-12-06, issue 02). R-15 and R-16 merged into FC-024 (dose). Checked by me in the S26 full text: three of five daily prompts carried the reappraisal task; "about half of prompts" adherence is right only for automated prompts in the daily group (49 of 105); counting self-started entries, completion was about 81% (daily) and 104% (burst) of planned. The easing of difficulty was in the burst group only (FC-041); the research's obstacle line "in the app trial it got easier" must say "for some people".
+- R-17 (preprint, T6) cannot carry a claim alone; folded into FC-025 with Morello (R-20) and the peer-reviewed report's missing control arm. No peer-reviewed primary report of ReApp against its control arm found (searched 2026-12-06).
+- "A few minutes" per practice: unsourced; ruled DO NOT USE (FC-042).
+- R-18/R-19 (FC-026): abstract re-checked; spacing and instruction minutes are the researcher's full-text reading, which I could not reopen; the item should say "four guided lab sessions".
+- Suppression link: the research says Webb (S3) "found cognitive change beat expression-suppression for changing feeling". Its abstract does not say that: expression suppression was "effective (d(+) = 0.32)" across experiential, behavioural and physiological outcomes combined, close to cognitive change (0.36). Webb removed as support for the link; replaced by Hofmann et al. 2009 (10.1016/j.brat.2009.02.010, independent of Gross), in FC-031. Butler 2003 used only pairs of women; added to Scope.
+- R-24/R-25 (FC-030): ruled Contested (RCT no change vs wait-list; uncontrolled drop).
+- R-27/R-28 (FC-032): verified; Sloan & Telch's reported contrast is against safety behaviours, not exposure alone. R-29 (FC-033): verified.
+- R-30/R-31 (FC-034): verified; merged; Thin because the extension to personal harm is inference.
+- R-32/R-33 (FC-035): verified and merged. Added from the Marciniak 2026 abstract: greater stressor severity went with more effective reappraisal, so the limit is high feeling in the moment, not a serious problem.
+- R-34 (FC-036): verified, Contested. R-35 (FC-037): verified; joined to FC-009. R-36 (FC-038): verified; brain measure only.
+- R-21/R-22/R-23 (FC-027/FC-028/FC-029): verified; Webb's perspective-taking result added as independent support for distancing.
+- Not_when gap (a), "wants to be heard, not reframed": now sourced by Pauw et al. 2018 (FC-039, found by me). Gap (b), crisis: FC-040 reuses the cleared Ribeiro pattern plus ReApp's exclusion of people with mental illness.
+- Replaying not_when: added limitation FC-043 (Kross 2005 with Aldao), since FC-021 is a finding and a not_when needs a limitation.
+- Obstacle "it feels fake": FC-018's source (Wang & Yin) says reappraisal can be ineffective if it feels unreal, so this obstacle is sourced (hedged), not only synthesis. Obstacle "only remembering afterwards" stays the researcher's reading; the way through (practise on a recalled event at set times) is what ReApp did (FC-024).
+- Brief's wording "the Troy 2013 replication failed": still wrong; the failed replication was of Haines 2016 (FC-011, unchanged).
 
 ## Green-Light
 
 - use: FC-001, FC-003
-- use with hedge: FC-002, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-015, FC-016, FC-017, FC-021, FC-022, FC-023
+- use with hedge: FC-002, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-015, FC-016, FC-017, FC-021, FC-022, FC-023, FC-024, FC-025, FC-026, FC-027, FC-028, FC-029, FC-030, FC-031, FC-032, FC-033, FC-034, FC-035, FC-036, FC-037, FC-038, FC-039, FC-040, FC-041, FC-043
 - limitation only: FC-018, FC-019, FC-020
+
+Type needs (practice, re-run 2026-12-06): definitions FC-001, FC-002, FC-003. Dose: FC-024 (Thin, use with hedge), worded as what the ReApp phone-app trial used: a short practice (recall a stressful event, write three new readings), about three times a day, for three weeks; prompting only in weeks 1 and 3 did about as well. The item must say it comes from one app trial in mostly female students and, with FC-025, that no daily-life dose has been tested against a no-practice control. how_long is not reported: give no minutes. Steps rest on FC-024 (recall, three readings, rate before and after), FC-026 and FC-003 (distancing, reinterpretation, reality check), FC-027 (observer view), FC-028 (future view), FC-029 (optional self-talk), FC-018 (an accurate reading, not a happier one); the step "if part of it can be changed, decide one thing to do" is synthesis, worded as a hedged suggestion on FC-011 and FC-034. Signs: FC-041, FC-027, FC-028, FC-023, FC-026 (distancing only), worded as things that may show. Obstacles: too upset, FC-035 with FC-013; feels fake, FC-018; sliding into replaying, FC-043 with FC-027; hard at first, FC-041; nothing to reframe, FC-035; only remembering afterwards, the researcher's reading, with the way through resting on FC-024. Limitations backing each not_when entry: ongoing harm or unfair treatment, FC-034; the problem can still be fixed, FC-011 (Contested, both sides); acute distress or panic, FC-035; long-standing or severe struggles where self-help isn't helping, FC-037 (with FC-036); reframing turning into replaying, FC-043; wants to be heard, not reframed, FC-039; crisis or talk of self-harm, FC-040, pointing to Zeph's safety path. All harms worded "may not suit" or "could add blame", never "proven to harm".
+
+Links (targets): `emotional-suppression` KEEP, hedged: FC-031 (independent head-to-head lab evidence), with FC-002 and FC-006; worded as a tested alternative to hiding a feeling in the moment; whether practice loosens the habit is Contested (FC-030). `catastrophising` KEEP, hedged: FC-003 (reality challenge), FC-032, FC-029, FC-028, always with FC-033 and FC-017; the studies measure threat or cost estimates in anxiety samples, not catastrophising by name. `all-or-nothing-thinking` DROP: no study found.
+
+## Spin-off candidates
+
+- Practice: self-distancing ("fly on the wall"). Replay a hard moment from an observer's view, or talk to yourself by name, and ask what you understand now. Source: Kross, Ayduk & Mischel 2005 (10.1111/j.1467-9280.2005.01600.x), Kross et al. 2014 (10.1037/a0035173); Supported, one lab. Would link `rumination`, `catastrophising` and this item. Check against existing `decentering` and `view-from-above` before proposing; may be covered as step 3 here.
+- Practice: temporal distancing ("how will this look in a year?"). Source: Bruehlman-Senecal & Ayduk 2015 (10.1037/a0038324); Supported, one paper. Would link `rumination`, `catastrophising`, `impermanence`. Likely better kept as step 5 here than as its own item.
+- Lens: listeners' support (feel heard first, then reframe). Source: Pauw et al. 2018 (10.1080/02699931.2017.1400949), Thin, vignettes. Would link this item and `emotional-suppression`; mostly relevant to how Zeph responds, so likely not an item.

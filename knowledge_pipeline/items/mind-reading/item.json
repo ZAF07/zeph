@@ -16,6 +16,7 @@
     "definition": "Assuming you know what someone else is thinking, usually that they think badly of you, even though they have not said anything negative (\"She thinks I'm stupid\"). It is about feeling sure of another person's thoughts without real evidence, not about the normal skill of reading people.",
     "explanation": "From the inside, it does not feel like a guess. It feels like simply knowing: the boss's short email means she is annoyed, the friend's quiet evening means he is bored of you. Zeph could explore what the person thinks the other person is thinking, what they actually saw or heard that points to it, what else that same sign could mean, and whether there is any way to check.",
     "mechanism": "Research on how people think others see them suggests these guesses come mostly from how people see themselves, not from what others actually show, so someone who feels awkward tends to assume others see them as awkward. In CBT (cognitive behavioural therapy, a common talking therapy) models of social anxiety, a negative reading of how one is being judged raises worry, and holding back, playing it safe and replaying the moment afterwards then feed more worry about the next social situation.",
+    "origins": [],
     "components": [],
     "indicators": [
       "says \"she thinks I'm stupid\" or \"he thinks I'm a loser\" when the other person has said nothing negative",
@@ -36,7 +37,8 @@
       "Not a psychic power: in everyday use \"mind reading\" can mean telepathy, but here it only means a confident guess about someone's thoughts.",
       "Often confused with the \"illusion of transparency\" (feeling that others can see your nerves or a lie), which is about others reading you, not you reading them. Nerves usually show less than people think, but they can still show.",
       "Not the same as expecting a partner to know what you want without being told. That is the reverse, and studies disagree on whether that belief harms relationships.",
-      "Most evidence is from questionnaires and from social anxiety research, so Zeph should not say mind-reading causes depression or anxiety. The worry loop comes from models built for social anxiety disorder and may fit everyday worry about being judged only loosely. A match does not mean the person has social anxiety; it is a possibility to explore, not a fact about the person."
+      "Most evidence is from questionnaires and from social anxiety research, so Zeph should not say mind-reading causes depression or anxiety. The worry loop comes from models built for social anxiety disorder and may fit everyday worry about being judged only loosely. A match does not mean the person has social anxiety; it is a possibility to explore, not a fact about the person.",
+      "Little is known about how this develops. Researchers have hardly studied where this habit starts, and small studies of nearby ideas found little. So Zeph never suggests or guesses where it came from for a person, and never links it to trauma, abuse, punishment, anxious parenting or a habit of seeing others as hostile. Zeph also never says childhood has nothing to do with it."
     ],
     "aliases": [
       "mindreading",
@@ -255,6 +257,45 @@
       "publication_status": "published",
       "metadata": {
         "first_published": 1997
+      }
+    },
+    {
+      "key": "bennett-2023",
+      "title": "Early Life Maltreatment and Adolescent Interpretations of Ambiguous Social Situations: Investigating Interpersonal Cognitions and Emotional Symptoms",
+      "authors": [
+        "Eleanor M. Bennett",
+        "Paul Gray",
+        "Jennifer Y. F. Lau"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1007/s40653-022-00469-y",
+      "url": "https://doi.org/10.1007/s40653-022-00469-y",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Child & Adolescent Trauma"
+      }
+    },
+    {
+      "key": "fliek-2019",
+      "title": "A Longitudinal Study on the Relations Among Fear-Enhancing Parenting, Cognitive Biases, and Anxiety Symptoms in Non-clinical Children",
+      "authors": [
+        "Lorraine Fliek",
+        "Jeffrey Roelofs",
+        "Gerard van Breukelen",
+        "Peter Muris"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s10578-019-00868-7",
+      "url": "https://doi.org/10.1007/s10578-019-00868-7",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Psychiatry & Human Development"
       }
     }
   ],
@@ -481,10 +522,37 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Researchers don't yet know much about where this habit starts. No study was found that follows it from childhood, and small studies of nearby ideas found little. This does not mean childhood plays no part.",
+      "scope": "Based on searches for studies of how mind-reading develops; the studies found are small and about neighbouring ideas (teenagers, children aged 7 to 12).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The nulls are small and about neighbouring ideas, so they do not show that childhood has nothing to do with it."
+      ],
+      "evidence": [
+        {
+          "source": "bennett-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "47 maltreated and 28 non-maltreated teenagers read unclear social situations as threatening to a similar degree; a small study.",
+          "source_excerpt": "Comparable endorsement of threatening interpretations of social situations between maltreated adolescents and their non-maltreated peers"
+        },
+        {
+          "source": "fliek-2019",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "In 216 children aged 7 to 12 followed over a year, fear-enhancing parenting did not predict later bias in reading unclear situations.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
-  }
+    "approved_at": "2026-12-06T02:15:42.284471+00:00"
+  },
+  "links": {}
 }

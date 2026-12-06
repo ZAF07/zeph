@@ -131,6 +131,23 @@ const settings: AdminSettings = {
     "Sorry, my thoughts got tangled.",
     "Oops, could you send that again?",
   ]),
+  journeys_active_at_once: seeded(2),
+  journey_asks_per_week: seeded(3),
+  journey_pause_after_no_days: seeded(30),
+  journey_follow_up_check_in_window_hours: seeded(24),
+  journey_origins_closeness_percent: seeded(60),
+  invitation_lines_start_reflect: seeded([
+    "Want to look at what this means for you? Now, or another day?",
+    "Fancy exploring where it shows up for you?",
+  ]),
+  invitation_lines_follow_up_time: seeded(["When would suit you?"]),
+  invitation_lines_start_act: seeded(["Want to try something about this?"]),
+  invitation_lines_act_no_formulation: seeded([
+    "I could suggest some practices now.",
+  ]),
+  invitation_lines_act_open_formulations: seeded([
+    "I have a few theories of my own.",
+  ]),
   photo_album_max_photos: seeded(5),
   personal_stickers_limit: seeded(30),
   sticker_adding_quiet_gap_minutes: seeded(5),
@@ -402,6 +419,69 @@ describe("PlatformSettingsForm", () => {
       curiosities_waiting_limit: 20,
       curiosity_check_ins_per_week: 3,
     });
+  });
+
+  it("shows and saves the Journey limits and invitation lines in their section", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const journeys = screen.getByRole("region", { name: "Journeys" });
+    const active = screen.getByLabelText("Most active Journeys at once");
+    const perWeek = screen.getByLabelText("Journey asks per week");
+    const pause = screen.getByLabelText(
+      "Days a Journey pauses after a first no",
+    );
+    const followUpWindow = screen.getByLabelText(
+      "Hours a Check-in waits after a Follow-up",
+    );
+    const startReflect = screen.getByLabelText(
+      /Invitation lines: start Reflect/,
+    );
+    for (const field of [
+      active,
+      perWeek,
+      pause,
+      followUpWindow,
+      startReflect,
+    ]) {
+      expect(journeys).toContainElement(field);
+    }
+    expect(active).toHaveValue(2);
+    expect(perWeek).toHaveValue(3);
+    expect(pause).toHaveValue(30);
+    expect(followUpWindow).toHaveValue(24);
+    expect(startReflect).toHaveValue(
+      "Want to look at what this means for you? Now, or another day?\nFancy exploring where it shows up for you?",
+    );
+    expect(
+      screen.getByLabelText(/Invitation lines: pick a Follow-up time/),
+    ).toHaveValue("When would suit you?");
+
+    await user.clear(perWeek);
+    await user.type(perWeek, "5");
+    await user.type(startReflect, "{Enter}Shall we look at it together?");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_asks_per_week: 5,
+      invitation_lines_start_reflect: [
+        "Want to look at what this means for you? Now, or another day?",
+        "Fancy exploring where it shows up for you?",
+        "Shall we look at it together?",
+      ],
+    });
+  });
+
+  it("won't save an empty invitation lines list", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+
+    await user.clear(screen.getByLabelText(/Invitation lines: start Act/));
+
+    expect(
+      screen.getByRole("button", { name: "Save settings" }),
+    ).toBeDisabled();
   });
 
   it("shows and saves the Curiosities per reply and holding one back, with hints", async () => {
@@ -926,7 +1006,7 @@ describe("PlatformSettingsForm", () => {
     expect(memory).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByLabelText("Conversation quiet gap")).toBeVisible();
     expect(screen.getByText("groups", { exact: false })).toHaveTextContent(
-      "10 groups",
+      "11 groups",
     );
 
     await user.click(memory);

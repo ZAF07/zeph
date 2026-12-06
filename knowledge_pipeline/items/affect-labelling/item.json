@@ -28,13 +28,16 @@
       "When a person is describing a hard moment in detail but hasn't said what they feel, and a light \"what word fits that?\" might help them notice it.",
       "When they are about to face something they fear, as one small thing to try: in two small trials, naming fear while facing it went with a calmer body, even though the fear felt the same.",
       "When someone is caught up in a strong feeling right now, as a light offer (\"is there a word for what's hitting you?\"), never as a way to calm down: studies disagree on whether naming eases a feeling, and if it seems to make things worse, let it go.",
-      "When the person says they expect naming a feeling will only make it worse: Zeph can say lots of people expect that, and that it may be true for them, without pushing."
+      "When the person says they expect naming a feeling will only make it worse: Zeph can say lots of people expect that, and that it may be true for them, without pushing.",
+      "When someone treats a strong feeling as proof (\"I feel like a failure, so I must be one\"): naming it as a feeling may make it easier to see that it isn't proof. Two older studies only hint at this; it is not well tested."
     ],
     "limitations": [
       "Whether naming a feeling changes how you feel is contested. Some small studies found a slight drop in upset; others, including a 2026 replication, found no benefit and sometimes slightly worse feelings. Zeph must never promise it will make someone feel better or calm down.",
       "Correction to a common belief: it's sometimes said you can \"name it to tame it\". The research is more mixed than that: effects are small and inconsistent, show mainly in body measures, and naming can get in the way of rethinking a situation.",
       "Correction to a common belief: naming a feeling does not \"switch off the amygdala\" or \"the fear centre\". Brain activity was somewhat lower on average in small groups, and the amygdala is not just a fear centre.",
       "Naming a feeling just before trying to see the situation differently, or just before accepting it, made those strategies work less well in two labs. Zeph should not put \"name it\" straight before a reframe, and should not interrupt someone who is already reframing to ask them to name the feeling.",
+      "Naming a mild feeling may make it slightly worse, not better: one study found this for mildly upsetting pictures, and another found unpleasant feelings rose after typed naming. Zeph should save it for strong moments and never suggest naming every small feeling.",
+      "The how-to and the dose come from two small lab trials where people named their fear while facing a spider or giving speeches. No published trial has tested naming your own feelings as a daily practice, so Zeph must not present any daily routine as proven.",
       "Most studies had people pick a word for a picture or face, not name their own feelings about their own life. One small study suggests naming your own reaction may not work the same way. Applying it to a real problem in a chat goes beyond the evidence.",
       "It may dull pleasant feelings too (one small study), so it is not something to suggest during a happy moment.",
       "Often confused with venting or going over a feeling again and again (rumination). In one experiment, venting anger while thinking about the person who caused it left people angrier, and rumination is linked to depression. Naming is brief, so it should not be stretched into \"talk it all out\".",
@@ -51,7 +54,115 @@
       "naming your feelings",
       "name it to tame it"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Notice that a strong feeling is here, or that you are about to face something you dread, like a hard talk or phone call.",
+        "how_long": "a few seconds",
+        "notice": "How strong the feeling is. If it is only mild, you can leave it alone, because naming a small feeling may make it a little worse."
+      },
+      {
+        "do": "Finish the sentence \"I feel ___\" with one plain word, such as anxious, afraid, angry, sad or hurt.",
+        "how_long": "about 10 seconds",
+        "notice": "Which word fits best, not which one you think you should feel. If no word comes, pick the closest one from that short list."
+      },
+      {
+        "do": "If you like, add what you are afraid will happen, for example \"I feel nervous that they will laugh at me.\"",
+        "how_long": "about 10 seconds",
+        "notice": "The fear put into plain words, without arguing with it, explaining it or trying to fix it."
+      },
+      {
+        "do": "Only if you are facing something you dread: stay with it a little while after naming it, instead of leaving straight away. This is not needed for naming itself.",
+        "how_long": "about 30 seconds to 1 minute, only when facing something you dread",
+        "notice": "What happens in your body, like your heart or your breathing, and whether you can stay a bit longer."
+      },
+      {
+        "do": "If the feeling comes back or the situation goes on, name it again, with a different word or sentence if one fits better.",
+        "how_long": "each time the feeling comes back",
+        "notice": "Whether the feeling has shifted, for example from \"scared\" to \"tense\", without trying to make it shift."
+      },
+      {
+        "do": "Stop after the sentence. Don't go over the whole story or vent, and don't straight away try to see the situation differently.",
+        "how_long": "a moment",
+        "notice": "Any pull to keep talking about it or to fix it, and let that pull pass for now."
+      }
+    ],
+    "dose": {
+      "how_long": "about 15 minutes a session, in the lab trials",
+      "how_often": "two days in a row, naming the feeling before or during each of about 10 short goes at facing the feared thing (up to a minute each)",
+      "try_for": "the trials checked about a week later; no dose for naming feelings in daily life has been tested",
+      "fact_check_id": "FC-021"
+    },
+    "signs_its_working": [
+      "Some people notice they can stay in a situation they dread a little longer, or step a little closer, before wanting to leave.",
+      "They notice their body settling a little, like a slower heart or less sweating, even though the fear is still there.",
+      "They say putting a word to a strong moment took a little of the edge off, though not everyone finds this.",
+      "They may start to say \"I feel like a failure\" and treat it as a feeling to look at, not as proof."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Expecting it to make things worse",
+        "feels_like": "They hold back because putting it into words feels like it will make the feeling bigger.",
+        "way_through": "Try it once, briefly, in a strong moment and see what happens for them; for some people the worry turns out right, and that is fine."
+      },
+      {
+        "obstacle": "No word comes",
+        "feels_like": "They only feel \"bad\", blank or \"weird\" and can't find anything more exact.",
+        "way_through": "Pick the closest word from a short list, like anxious, angry, sad or \"something else\"; a rough word is fine, as in the trials."
+      },
+      {
+        "obstacle": "Sliding into the story",
+        "feels_like": "Naming turns into going over who said what, again and again, and they feel more stirred up.",
+        "way_through": "Keep it to one sentence, then stop; going over it is a different thing that can leave people feeling worse."
+      },
+      {
+        "obstacle": "Feeling worse after a small feeling",
+        "feels_like": "They named a small irritation and now feel more irritated than before they started.",
+        "way_through": "Save naming for strong moments; small feelings can simply be left alone to pass."
+      },
+      {
+        "obstacle": "Saying the same word on autopilot",
+        "feels_like": "Saying \"anxious\" every single time starts to feel empty and stops meaning anything.",
+        "way_through": "Change the sentence a little each time, as one trial asked people to, and check whether the feeling has shifted."
+      },
+      {
+        "obstacle": "Feeling silly saying it out loud",
+        "feels_like": "Saying \"I feel scared\" out loud feels awkward or embarrassing, even when alone.",
+        "way_through": "Say it silently in your head or type it instead; nobody has tested whether aloud, typed or silent works best."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The feeling they describe is mild or low-key, like a small irritation or a passing worry.",
+        "why": "Naming a mild feeling may make it slightly worse rather than better. Zeph lets it be, or saves naming for a strong moment.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "situation": "They are already trying to see the situation differently, or are about to try to accept the feeling.",
+        "why": "Naming just before either one made it work less well in two labs. Zeph lets the reframing or accepting run and does not add a naming step first.",
+        "fact_check_id": "FC-008"
+      },
+      {
+        "situation": "They are enjoying a happy moment and want to hold on to the good feeling.",
+        "why": "In one small study naming also dulled pleasant feelings. Zeph lets them enjoy the moment instead of asking them to label it.",
+        "fact_check_id": "FC-009"
+      },
+      {
+        "situation": "Naming brings up trauma memories, flashbacks, or panic that keeps growing during the chat.",
+        "why": "For trauma, naming has only been tried in a small research program with a staff member present, never as self-help. Zeph stops the exercise, helps them steady themselves in the here and now, and suggests talking to a professional.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "Naming turns into replaying or venting the same anger or hurt over and over.",
+        "why": "Going over it again and again is linked to feeling worse, and venting anger left people angrier in one experiment. Zeph gently stops the naming and suggests a break or something else.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "Someone is in crisis, sounds hopeless, or talks about harming themselves.",
+        "why": "Naming a feeling is not crisis support, and no study has tested it in a crisis. Safety comes first: Zeph sets the practice aside and follows its safety path.",
+        "fact_check_id": "FC-028"
+      }
+    ]
   },
   "sources": [
     {
@@ -247,6 +358,125 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "levy-gigi-2022",
+      "title": "Affect labeling: The role of timing and intensity",
+      "authors": [
+        "Einat Levy-Gigi",
+        "Simone Shamay-Tsoory"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0279303",
+      "url": "https://doi.org/10.1371/journal.pone.0279303",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "burklund-2024",
+      "title": "Affect labeling: a promising new neuroscience-based approach to treating combat-related PTSD in veterans",
+      "authors": [
+        "Lisa J. Burklund",
+        "Carolyn D. Davies",
+        "Andrea Niles",
+        "Jared B. Torre",
+        "Lily Brown",
+        "Meghan Vinograd",
+        "Matthew D. Lieberman",
+        "Michelle G. Craske"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2024.1270424",
+      "url": "https://doi.org/10.3389/fpsyg.2024.1270424",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "keltner-1993",
+      "title": "The influence of attributions on the relevance of negative feelings to personal satisfaction",
+      "authors": [
+        "Dacher Keltner",
+        "Kenneth D. Locke",
+        "Paul C. Audrain"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1177/0146167293191003",
+      "url": "https://doi.org/10.1177/0146167293191003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "author_note": "Crossref misspells two names as \"Dacher Kehner\" and \"Paul C. Aurain\"; the article and the research's citation give Dacher Keltner and Paul C. Audrain."
+      }
+    },
+    {
+      "key": "yip-cote-2013",
+      "title": "The emotionally intelligent decision maker: Emotion-understanding ability reduces the effect of incidental anxiety on risk taking",
+      "authors": [
+        "Jeremy A. Yip",
+        "Stéphane Côté"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797612450031",
+      "url": "https://doi.org/10.1177/0956797612450031",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "karolinska-nct04826874",
+      "title": "Affect Labeling - Experimental Evaluation and Behavioral Intervention",
+      "authors": [
+        "Karolinska Institutet"
+      ],
+      "publication_year": 2021,
+      "type": "website",
+      "doi": null,
+      "url": "https://clinicaltrials.gov/study/NCT04826874",
+      "publisher": "U.S. National Library of Medicine",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "ClinicalTrials.gov",
+        "registry_id": "NCT04826874",
+        "note": "Trial registry entry by the investigators; completed 2024-03-01, no results posted."
       }
     }
   ],
@@ -543,10 +773,305 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In one lab's studies, people expected naming their feelings to make them feel worse, and kept expecting it even right after naming had made them feel slightly better.",
+      "scope": "Small groups of US undergraduates (15 to 23 per study) in one lab, labelling pictures.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A 2026 replication found naming did raise unpleasant feelings from baseline, so the worry may be right for some people. Use only to say the worry is common, never to call it wrong."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Prediction studies, Results",
+          "evidence_summary": "Participants still predicted labelling would raise distress after it had lowered it.",
+          "source_excerpt": "participants still predicted that affect labeling would increase distress in the future"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "The only tested way to use it is from two small lab exposure trials: people named their feeling, and what they feared, during 10 short exposures, about 15 minutes a session on two days in a row, checked a week on. Body arousal (skin sweating) fell more than with exposure alone; felt fear did not.",
+      "scope": "Mostly female students screened for spider or public-speaking fear, in staff-run lab sessions; not naming feelings in daily life.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Two small trials from one lab, with body measures only.",
+        "This is the dose for naming while facing a feared thing, not a tested dose for naming feelings in everyday life."
+      ],
+      "evidence": [
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "10 exposure trials of 38 seconds on each of two days, 60 seconds apart, with a posttest one week later; lower skin conductance at one week, no difference in self-reported fear.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "Following the same timing, 10 one-minute speeches over two days with a one-week follow-up; no effect on self-report.",
+          "source_excerpt": "Following the procedure timing used by Kircanski et al. (2012), participants completed 10 1-min speech trials"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "In the two trials, naming was brief and set: people said one sentence with a word for the feared thing and one or two words for their feeling, varied each time, or picked a word to finish \"I feel ___\" and a feared outcome before each speech.",
+      "scope": "Staff-run lab protocols with spider-fearful and speech-anxious volunteers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The speech trial used a pick-list, not freely found words.",
+        "People were not asked to explore or explain the feeling."
+      ],
+      "evidence": [
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A tone after 8 seconds prompted a sentence with a negative word for the spider and one or two words for the feeling; people were told to vary their sentences; exposure went on 30 seconds more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "\"I feel ___\" was shown with three emotion words or \"other\", then \"The audience will ___\" with feared outcomes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "In both exposure trials, people who used more fear or anxiety words had bigger drops in body arousal (skin sweating), and in the spider trial the naming group came slightly closer to the spider a week later than a distraction group.",
+      "scope": "Two small trials from one lab with fear-screened volunteers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Word use was not assigned, so this is a link, not a cause.",
+        "The approach result was marginal and against one comparison group only. It does not mean using more words works better."
+      ],
+      "evidence": [
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "More anxiety and fear words went with a larger skin-conductance drop to one week; approach gain was marginally larger than for distraction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Those who used more labels during exposure showed a greater reduction in body arousal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Naming a mild feeling may make it slightly worse, not better. One study found distress rose when people named their feeling about mildly upsetting pictures, and a two-study replication found unpleasant feelings rose from baseline after typed naming.",
+      "scope": "Lab and online picture tasks with adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The mild-versus-strong split comes from one study; the replication did not split by how strong the feeling was."
+      ],
+      "evidence": [
+        {
+          "source": "levy-gigi-2022",
+          "stance": "supports",
+          "source_locator": "Experiment 2, Results",
+          "evidence_summary": "Labelling increased distress for low-intensity pictures and lowered it for high-intensity ones.",
+          "source_excerpt": "it should be used with caution in low-intensity conditions"
+        },
+        {
+          "source": "ariely-2026",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Naming alone raised unpleasant feelings compared with each person's baseline.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nook-2021",
+          "stance": "supports",
+          "source_locator": "Study 2",
+          "evidence_summary": "One comparison trended toward feeling worse after naming.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Naming may dull pleasant feelings too: in one small study, labelling pleasant pictures lowered how much pleasure people said they felt.",
+      "scope": "One study of 22 female undergraduates.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small study; the authors say it may not hold for men. Use only as a reason not to suggest naming during a happy moment."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2011",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "Pleasure was lower when labelling than when watching.",
+          "source_excerpt": "affect labeling tends to dampen affective responses in general"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "For trauma, naming feelings has only been tried in a small research pilot: 20 veterans did six computer sessions with a research staff member present, under strict entry rules and with no control group; 7 dropped out. It has not been tested as self-help for trauma memories.",
+      "scope": "One open pilot with US veterans.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never say naming feelings helps or treats trauma; the pilot cannot show that."
+      ],
+      "evidence": [
+        {
+          "source": "burklund-2024",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "Open-label pilot in a private room with a research staff member present; people with suicidality, psychosis or recent therapy excluded; 13 of 20 completed; no control group.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, naming the feeling is not the response: hopelessness and low mood are real, if modest, risk markers, so safety comes first. No study tests naming feelings in a crisis.",
+      "scope": "A risk finding joined to Zeph's safety rule; no study tests this practice in a crisis.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never quote odds or tell someone they are \"at risk\"; the finding predicts poorly for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood predicted later suicidal thoughts and acts, though more weakly than expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "burklund-2024",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Suicidality was a reason to exclude people from the one clinical pilot.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "Two older studies hint that working out what a feeling is and where it came from may keep it from spilling into unrelated judgments, such as how satisfied people say they are with life or how much risk they take.",
+      "scope": "Two lab studies with adults, read as abstracts only.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study combined naming with finding causes; the other was about knowing the cause, not naming the feeling.",
+        "Never say naming a feeling stops someone treating feelings as facts."
+      ],
+      "evidence": [
+        {
+          "source": "keltner-1993",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 4",
+          "evidence_summary": "After a lab mood induction, satisfaction ratings were higher when people were led to state specific causes and labels for their feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yip-cote-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unrelated anxiety cut risk taking in people lower in emotion understanding; telling them its source removed this effect.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "In the trials, the words were said in a set sentence or picked from a short list, not found freely, and nobody has tested whether saying the word aloud, typing it or thinking it works best.",
+      "scope": "The lab and online studies of naming.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The point about mode rests on searches finding no test."
+      ],
+      "evidence": [
+        {
+          "source": "niles-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Labels were picked from three words or \"other\" on a screen.",
+          "source_excerpt": null
+        },
+        {
+          "source": "levy-gigi-2022",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Two-label forced choice; the authors note people did not come up with their own labels.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The sentence was spoken aloud.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ariely-2026",
+          "stance": "supports",
+          "source_locator": "Method and Discussion",
+          "evidence_summary": "Labels were typed online; the authors suggest the mode may matter, untested.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "No published trial has tested naming your own feelings as a daily practice over weeks. A trial of a two-week online course (94 people) finished in 2024 but has no published results.",
+      "scope": "The published research and one trial registry entry, as of late 2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A claim of absence rests on searches; the registry entry carries no finding."
+      ],
+      "evidence": [
+        {
+          "source": "kircanski-2012",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The authors call for a larger clinical sample over a longer time.",
+          "source_excerpt": "larger clinical sample over a longer time period"
+        },
+        {
+          "source": "karolinska-nct04826874",
+          "stance": "supports",
+          "source_locator": "Registry record",
+          "evidence_summary": "Completed March 2024, 94 enrolled, two-week online course versus wait-list, no results posted.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T05:34:24.463933+00:00"
+  },
+  "links": {
+    "targets": [
+      "emotional-reasoning"
+    ]
   }
 }

@@ -1,8 +1,10 @@
 from datetime import UTC, datetime
 from typing import Any
 
+import pytest
 from sqlalchemy import Engine, func, select, text
 
+from companion.adapters.postgres.approved_knowledge import KnowledgeLinkError
 from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
 from companion.adapters.postgres.tables import (
     claim_evidence,
@@ -12,10 +14,19 @@ from companion.adapters.postgres.tables import (
     knowledge_versions,
     sources,
 )
-from knowledge_pipeline.scripts.knowledge_writer import final_checks, load_item
+from knowledge_pipeline.scripts.knowledge_writer import (
+    ItemTypeChangedError,
+    final_checks,
+    load_item,
+    load_links,
+)
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import FakeClock, FakeEmbedder
-from tests.knowledge_pipeline.helpers import example_item
+from tests.knowledge_pipeline.helpers import (
+    concept_item,
+    example_item,
+    practice_item,
+)
 
 
 def versions_of(engine: Engine, slug: str) -> list[tuple[int, str, str | None]]:
@@ -55,7 +66,7 @@ def test_an_item_loads_as_an_unreviewed_draft(
         statuses = connection.execute(select(claim_evidence.c.review_status)).scalars()
         assert width == 384
         assert set(statuses) == {"unreviewed"}
-    assert count(engine, knowledge_claims) == 2
+    assert count(engine, knowledge_claims) == 3
     assert count(engine, sources) == 2
 
 
@@ -68,8 +79,8 @@ def test_loading_the_same_file_again_adds_nothing(
 
     assert outcome.action == "unchanged"
     assert count(engine, knowledge_versions) == 1
-    assert count(engine, knowledge_claims) == 2
-    assert count(engine, claim_evidence) == 3
+    assert count(engine, knowledge_claims) == 3
+    assert count(engine, claim_evidence) == 4
     assert count(engine, sources) == 2
 
 
@@ -84,7 +95,7 @@ def test_a_changed_file_replaces_its_own_earlier_draft(
 
     assert (outcome.action, outcome.version) == ("replaced", 1)
     assert count(engine, knowledge_versions) == 1
-    assert count(engine, knowledge_claims) == 2
+    assert count(engine, knowledge_claims) == 3
 
 
 def test_a_seeded_item_gets_a_new_draft_and_its_published_version_is_untouched(
@@ -117,3 +128,75 @@ def test_the_final_checks_report_counts(engine: Engine, embedder: FakeEmbedder) 
     assert passed
     assert "      knowledge_items: 1" in report
     assert "      versions by status: draft 1" in report
+
+
+def test_draft_items_load_with_their_fields_and_links(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    items = [practice_item(), concept_item(), example_item()]
+    for item in items:
+        load_item(engine, item, embedder)
+
+    load_links(engine, items)
+
+    with engine.connect() as connection:
+        links = connection.execute(
+            text(
+                "SELECT linking.slug, link.kind::text, linked.slug "
+                "FROM knowledge_links link "
+                "JOIN knowledge_items linking ON linking.id = link.from_item_id "
+                "JOIN knowledge_items linked ON linked.id = link.to_item_id "
+                "ORDER BY linking.slug"
+            )
+        ).all()
+        dose, steps = connection.execute(
+            text(
+                "SELECT dose, jsonb_array_length(steps) FROM knowledge_versions "
+                "WHERE steps IS NOT NULL"
+            )
+        ).one()
+        questions = connection.execute(
+            text(
+                "SELECT jsonb_array_length(reflection_questions) "
+                "FROM knowledge_versions WHERE reflection_questions IS NOT NULL"
+            )
+        ).scalar_one()
+    assert [tuple(link) for link in links] == [
+        ("body-scan-example", "targets", "catastrophising-example"),
+        ("dichotomy-of-control-example", "pairs_with", "catastrophising-example"),
+    ]
+    assert dose == practice_item()["version"]["dose"]
+    assert (steps, questions) == (3, 4)
+    passed, report = final_checks(engine)
+    assert passed, report
+    assert "      knowledge_links: 2" in report
+
+
+def test_a_draft_linking_an_item_not_loaded_writes_no_link(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    load_item(engine, practice_item(), embedder)
+
+    with pytest.raises(KnowledgeLinkError) as refused:
+        load_links(engine, [practice_item()])
+
+    assert "'catastrophising-example' (targets), which doesn't exist" in str(
+        refused.value
+    )
+    assert count(engine, knowledge_items) == 1
+
+
+def test_a_draft_cannot_change_its_items_type(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    load_item(engine, example_item(), embedder)
+    as_practice = practice_item()
+    as_practice["item"]["slug"] = "catastrophising-example"
+
+    with pytest.raises(ItemTypeChangedError) as refused:
+        load_item(engine, as_practice, embedder)
+
+    assert "is a mechanism in the database and a practice in its file" in str(
+        refused.value
+    )
+    assert versions_of(engine, "catastrophising-example") == [(1, "draft", None)]

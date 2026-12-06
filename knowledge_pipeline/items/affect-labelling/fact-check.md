@@ -4,6 +4,8 @@
 
 - Solid: 1 Supported: 7 Contested: 2 Thin: 6 Myth: 2
 - Tier distribution: T1=42 T2=0 T3=0 T4=1 T5=0 T6=1 UNKNOWN=0
+- Re-run (2026-12-06, issue 02), FC-021 to FC-032: Supported 5, Thin 7 (two DO NOT USE: FC-027 the PTSD pilot's benefit, FC-029 the moderator). Totals now: Solid 1, Supported 12, Contested 2, Thin 13, Myth 2. New source lines: T1=22, T4=1; totals T1=64 T2=0 T3=0 T4=2 T5=0 T6=1 UNKNOWN=0.
+- Re-run overall: the practice fields can be built, but only honestly as "naming a strong feeling, especially when facing something you dread", with the dose stated as what two small lab exposure trials used (FC-021, Thin), not as a proven daily dose. No trial tests naming your own feelings in daily life (FC-032). The new independent result (FC-024, FC-025) adds a safety point: naming a mild feeling may make it worse. Links: `emotional-reasoning` KEEP, hedged (FC-030); `emotional-suppression` DROP; `avoidant-attachment` DROP.
 - Overall: Just enough for an honest item, but **not** the item the brief describes. The brief says naming a feeling "can soften it" and calls it "a simple thing to try". The honest verdict is that **whether naming a feeling changes how you feel is contested** (FC-004). The positive self-report results come from small student picture tasks, mostly one UCLA group. They were small: about 0.2 to 0.4 points on a 0–8 scale. Two independent groups found no benefit from naming alone. One of them, a 2026 two-study replication I read in full, found that people felt *worse* than at baseline after naming. Two exposure trials (same lab) found lower body arousal a week later but **no less self-reported fear** (FC-005). Two independent labs found that naming a feeling just before reframing or accepting it made the reframing work **less** well (FC-008). That matters for a companion whose other tools include reframing. The item can stand only as a contested practice: "some people find that putting a word to it takes a little of the edge off, the research is mixed, and it does not reliably make the feeling go away". It may never be pitched as a reliable calming technique.
 
 ## Claim Ledger
@@ -272,6 +274,161 @@
 - Ruling: use with hedge
 - Notes: verified, so the research's from-memory description now holds, with one correction: the study measured how often people regulated, not how well. Linked, not caused. Use only to explain the granularity look-alike, never as evidence that naming one feeling once helps.
 
+### FC-021 — The only tested way to use it comes from two small UCLA exposure trials: the protocol had people name their feeling (and what they feared would happen) before or during each of 10 short exposures (38-second trials facing a tarantula, or 1-minute speeches), about 15 minutes a session, on two days in a row, with a check one week later. Body arousal fell more than with exposure alone; felt fear did not. No trial has tested a dose for naming your own feelings in daily life.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: two small trials from one lab, mostly female students screened for fear, staff-run exposure; the dose belongs to "naming while facing a feared thing", not to naming alone in everyday life, and only body measures improved
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797612443830 | methods read in full (PMC4721564): 10 exposure trials of 38 s on Day 1 and again on Day 2, 60 s between trials (about 16 minutes a session); 1-week posttest on Day 9; labelling group's skin conductance lower at 1 week; self-reported fear did not differ
+  - T1 | https://doi.org/10.1016/j.brat.2015.03.004 | methods read in full (eScholarship PDF): "Following the procedure timing used by Kircanski et al. (2012), participants completed 10 1-min speech trials", 30 s between speeches, over two days, follow-up at 1 week; "No effect was found for self-report measures"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: settles doubt 1. This is the dose claim, and it can stand only worded as what the protocol used: "in the trials, people named it each time during short practice sessions on two days in a row, and were checked a week later". Never "do this daily" or "it works after a week". `try_for` must be framed as "the trials checked after about a week", and the item must say this comes from lab exposure trials, not from a test of naming in daily life (FC-032). The Niles PTSD pilot cannot carry the dose (FC-027).
+
+### FC-022 — In the two exposure protocols, naming was brief and structured: in the spider trial, a tone after 8 seconds prompted people to say one sentence with a word for the spider and one or two words for their feeling ("I feel anxious the disgusting tarantula will jump on me"), varied each trial, and exposure went on for 30 seconds after; in the speech trial, people picked a word to finish "I feel ___" (three negative words or "other") and a feared outcome to finish "The audience will ___" before each speech.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: staff-run lab protocols; the speech trial used a pick-list, not freely found words
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797612443830 | methods read: tone after the first 8 s, exposure continued 30 s more; sentence with a negative word for the spider and one or two for the emotional response; "instructed to vary their sentences"
+  - T1 | https://doi.org/10.1016/j.brat.2015.03.004 | methods read: "“I feel _______” was presented followed by three possible emotion words or “other.”" (one anger, one sadness, one anxiety); then "The audience will _________" with feared outcomes such as "laugh at me" and "think I'm stupid"
+- Corroboration: same-origin
+- Ruling: use
+- Notes: grounds the steps (settles doubt 2). Steps 2, 3 and 5 rest here. Step 4 ("stay with it 30 seconds to a minute") rests on exposure timing, not on a test of naming alone, so the writer must present it only as "if you are facing something you dread, stay with it a little after naming it", never as a required part of naming. The protocols were described with set sentences; the item must not imply people were asked to explore or explain the feeling.
+
+### FC-023 — In both exposure trials, people who used more fear or anxiety words had larger drops in body arousal, and in the spider trial the labelling group came marginally closer to the spider a week later than the distraction group.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: correlational within small trials (word use was not assigned); the approach result was marginal (p = .054) and against one comparison group only
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797612443830 | results read: more anxiety and fear words went with greater skin-conductance drop to 1 week (r = −.288, p = .019); approach gain immediate-to-1-week, labelling 1.46 vs distraction 0.50 steps, p = .054
+  - T1 | https://doi.org/10.1016/j.brat.2015.03.004 | abstract read: those "who used more labels during exposure, showed greater reduction in physiological activation"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs the sign "can stay a little longer, or step a little closer, before wanting to leave", worded as something some people notice, never as a promised result. Does not back "more words means it works better" as advice.
+
+### FC-024 — In an independent lab (Israel, 63 and 79 adults), choosing a word for your feeling lowered distress for very upsetting pictures but raised it for mildly upsetting ones; naming during, just after or 10 seconds after the picture made no difference.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one paper; picture task; a two-word forced choice; psychiatrically healthy adults; the low-intensity rise is one comparison (t(78) = −2.6, p = .011) with no raw means reported
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0279303 | full text read (PMC9799301): Exp 1, labelling lowered distress vs baseline, F(1,60) = 13.20, timing no effect; Exp 2, high intensity reduced (t(78) = 2.4, p = .018), low intensity increased (t(78) = −2.6, p = .011); authors: "it should be used with caution in low-intensity conditions"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: verified (settles doubt 4, first half). The timing result means "name it a little later" is not ruled out, but it was only 10 seconds. This is an independent positive result for strong feelings, so it adds a little weight to the FOR side of FC-004 without settling it.
+
+### FC-025 — Naming a mild feeling may make it slightly worse, not better. One study found distress rose when people named their feeling about mildly upsetting pictures, and a two-study replication found unpleasant feelings rose from baseline after typed naming.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: picture tasks; the mild-versus-strong split is one study; Ariely et al. did not split by intensity
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0279303 | low-intensity pictures: labelling increased distress vs baseline (t(78) = −2.6, p = .011)
+  - T1 | https://doi.org/10.1007/s42761-026-00362-z | naming alone raised unpleasant affect from baseline in two studies (d = .77, .51)
+  - T1 | https://doi.org/10.1007/s42761-021-00036-y | one comparison trended toward worse after naming (d = −0.33, p = .08)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "the feeling is mild or low-key" and step 1's "notice how strong it is". Word as "may", never "will". R-21 checked and holds.
+
+### FC-026 — For trauma, affect labelling has only been tried in a small research pilot: 20 veterans with PTSD did six computer sessions with a research staff member present, under strict entry rules (people with suicidality, psychosis or recent therapy were excluded), with no control group; 7 of 20 dropped out. It has not been tested as a self-help step for trauma memories.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim of absence (no self-help test) rests on searches plus the authors' own call for controlled trials
+- Sources:
+  - T1 | https://doi.org/10.3389/fpsyg.2024.1270424 | full text read (PMC11192197): open-label pilot; delivered "in a private room with a research staff member present" (basic clinical training; the authors call supervision minimal); exclusions included suicidality, psychosis, bipolar disorder, moderate-to-severe TBI or substance use, psychotherapy in the prior 3 months; 13 of 20 completed; no randomised PTSD control, so labelling's own contribution "remains unknown"
+- Corroboration: none
+- Ruling: use
+- Notes: settles doubt 4, second half. R-22's source is S25 and it holds, with one correction: "supervised" overstates it. Say "run in a research setting with a staff member present". Backs the not_when "naming brings up trauma memories, flashbacks or panic that keeps growing": stop, and suggest talking to a professional.
+
+### FC-027 — In an uncontrolled pilot, PTSD symptoms fell in veterans after six labelling-training sessions over about 3 weeks.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: no control group, clinical sample, same UCLA group, picture and face labelling (not naming one's own feelings); completers-only CAPS-5 change not significant (p = .079); only about 25% of trials were trauma-related
+- Sources:
+  - T1 | https://doi.org/10.3389/fpsyg.2024.1270424 | full text read: six 1-hour sessions, 40 min training each, about twice a week for 3 weeks; ITT CAPS-5 p = .048 (d = 0.61); completers CAPS-5 p = .079; no adverse events reported
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: cannot carry the dose: it is a different act (computer picture labelling), a clinical sample, and uncontrolled, so it cannot show that labelling rather than looking at trauma pictures, time or attention caused the change. Never present it as "naming feelings helps PTSD". Its safety facts are kept in FC-026.
+
+### FC-028 — When someone sounds hopeless, is in crisis or talks of harming themselves, naming the feeling is not the response: hopelessness and low mood are real, if modest, risk markers for later suicidal thoughts and acts, so safety comes first. No study tests affect labelling in a crisis, and the one clinical pilot excluded people with suicidality.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a join of a T1 risk finding to Zeph's safety rule; the finding predicts poorly for any one person and says nothing about this practice
+- Sources:
+  - T1 | https://doi.org/10.1192/bjp.2018.27 | Ribeiro et al. 2018, meta-analysis of longitudinal studies (as cleared in the second-arrow ledger, FC-037): "Overall prediction was weaker than anticipated, with weighted mean odds ratios of 1.96 (1.81-2.13) for ideation"
+  - T1 | https://doi.org/10.3389/fpsyg.2024.1270424 | full text read: suicidality was an exclusion criterion
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: reused from second-arrow FC-037, as the caller suggested, plus the pilot's exclusion. Backs a crisis not_when pointing to Zeph's safety path. It says what to do, not that naming harms. Never quote odds ratios or say "you are at risk".
+
+### FC-029 — In the speech trial, people who got less relief from labelling in a baseline lab task gained more body-arousal benefit from exposure plus labelling than from exposure alone.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one moderation analysis in one trial; physiological outcomes only; the "emotion regulation" measure is a lab picture-task score, not a measure of everyday difficulty
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2015.03.004 | abstract and method read: "greater emotion regulation deficits at baseline predicted more benefit in physiological arousal"; the measure was distress reduction on the Affect Labeling Task
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: R-23 corrected: the moderator was a lab-task score, not general "trouble handling emotions". Too thin to tell anyone this suits them more.
+
+### FC-030 — Two older studies suggest that working out what a feeling is and where it came from can keep it from spilling into unrelated judgments: putting labels and causes to a lab-induced mood changed how it fed into life-satisfaction ratings, and being told the source of unrelated anxiety removed its effect on risk choices in people less skilled at understanding emotions.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: both read as abstracts only; neither tests affect labelling as the main literature does; Keltner combined labels with causes, and Yip & Côté is about knowing the cause, not naming the feeling
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167293191003 | abstract read (Crossref): Study 4, "Satisfaction was elevated after a laboratory mood induction only when subjects were led to focus on their moods in ways characteristic of emotional states (by articulating specific causes and labels for their feelings)"
+  - T1 | https://doi.org/10.1177/0956797612450031 | abstract read (Crossref): incidental anxiety cut risk taking more in people lower in emotion understanding; this "was eliminated when we informed participants about the source of their anxiety"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: settles doubt 3: keep the `emotional-reasoning` link, hedged. Two labs, different tasks, both about attribution as much as naming. R-24 corrected: the abstract does not say the mood was sad or that it "lowered life-satisfaction less"; it says satisfaction was higher after a mood induction when people articulated causes and labels. Fair wording only: "naming a feeling as a feeling, and asking where it came from, may make it easier to see that it isn't proof". Never "naming stops emotional reasoning".
+
+### FC-031 — In the trials, the words were said in a set sentence or picked from a short list, not found freely, and nobody has tested whether saying the word aloud, typing it or thinking it works best.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim of absence on mode rests on searches
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2015.03.004 | labels picked from three words or "other" on a screen
+  - T1 | https://doi.org/10.1371/journal.pone.0279303 | two-label forced choice; authors name as a limitation that participants "did not generate their own labels"
+  - T1 | https://doi.org/10.1177/0956797612443830 | sentence spoken aloud
+  - T1 | https://doi.org/10.1007/s42761-026-00362-z | labels typed online; authors suggest mode may matter, untested
+- Corroboration: independent
+- Ruling: use
+- Notes: backs the obstacle fix "pick the closest word from a short list" (as the trials did) and lets the writer offer saying it silently or typing it, without claiming any is better.
+
+### FC-032 — No published trial has tested naming your own feelings as a daily practice over weeks. A randomised wait-list trial of a two-week online affect-labelling course (Karolinska, 94 people) finished in March 2024 but has no published results.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim of absence rests on searches; the registry is the investigators' own entry
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797612443830 | authors call for a "larger clinical sample over a longer time period"
+  - T4 | https://clinicaltrials.gov/study/NCT04826874 | registry read (interest: the investigators' own registration): completed 2024-03-01, enrolment 94, two-week internet-based course vs two-week wait-list, no results posted
+- Corroboration: none
+- Ruling: use
+- Notes: the registry only notes that a trial exists and is unpublished (doubt 5); it carries no finding. R-27 corrected: the registry fields read describe a two-week online psychoeducational course; "daily naming exercises" was not confirmed. Use to keep the dose honest (FC-021).
+
 ## Do-Not-Assert List
 
 - FC-004, FC-014: never say naming a feeling will make someone feel better, calm them down or "tame" the feeling. The effect on felt emotion is contested.
@@ -284,6 +441,15 @@
 - FC-012: do not say the 2026 Chen study "showed labelling doesn't work". It measured task interference, not feelings.
 - Do not claim speaking a label aloud works better than typing it. This was suggested, not tested.
 - Do not claim that writing at length about feelings (expressive writing) is the same practice or carries the same evidence.
+
+- FC-021, FC-032: never present the dose as proven for daily life, as "do this every day", or as "it works after a week". Say what the trials used.
+- FC-027: never say naming feelings helps or treats PTSD or trauma.
+- FC-022: never present "stay with it 30 to 60 seconds" as a required part of naming. It applies only when facing something feared.
+- FC-005, FC-023: a "body settles" sign must keep "even though the fear is still there". Never "you'll feel less afraid".
+- FC-025: never suggest naming every small feeling or a mild irritation.
+- FC-030: never say naming a feeling stops emotional reasoning. Say it may make it easier to see a feeling as a feeling.
+- FC-029: do not say the practice suits people who struggle with emotions more.
+- Do not link this item to `emotional-suppression` or `avoidant-attachment`: no research supports either link.
 
 ## Corrections to the Research
 
@@ -300,9 +466,37 @@
 - Everyday sign "feels a strong wave right now": the support is that effects were larger for the most intense pictures in 3 of 4 Lieberman 2011 studies (verified). It is still a picture task, and naming did not reliably help felt emotion elsewhere, so the sign needs the FC-004 hedge.
 - Expressive writing (S15) was not checked beyond the research's abstract reading. It is not carried as a claim.
 - Independent support the research missed: Constantinou et al. 2014 (KU Leuven) is an independent positive self-report result for labelling vs viewing. It also gives the strongest evidence that the emotion word may not matter. Both points are now in FC-004 and FC-007.
+- Re-run (2026-12-06, issue 02) R-candidates:
+- R-15: verified from Kircanski 2012 methods (PMC). Kept as FC-022 and FC-021. A session was about 16 minutes counting the 60 s gaps; exposure itself was about 6 minutes a day.
+- R-16: verified from the Niles 2015 PDF (pages extracted). Kept as FC-022 and FC-021. Speeches had 30 s gaps, so about 15 minutes a session.
+- R-17: kept as FC-021 (the protocol) and FC-032 (no daily-life trial).
+- R-18: verified (PMC11192197). DO NOT USE as a finding or dose (FC-027). Its safety facts go to FC-026.
+- R-19: verified. Kept as FC-023, Thin. The approach gain was against distraction only (p = .054).
+- R-20: verified (PMC9799301). Kept as FC-024, Thin, independent.
+- R-21: verified. Kept as FC-025 with Nook 2021 added as a third source.
+- R-22: source is S25, verified. Kept as FC-026, but "supervised" is too strong: a research staff member with basic clinical training was present, and the authors call supervision minimal.
+- R-23: corrected. The moderator was a lab-task score (relief from labelling pictures), not general trouble handling emotions. FC-029, DO NOT USE.
+- R-24: corrected. The Crossref abstract does not say the mood was sad or that it lowered satisfaction less; it says satisfaction was higher after a mood induction when people articulated causes and labels. Kept, hedged, in FC-030.
+- R-25: verified from the Crossref abstract. Kept in FC-030.
+- R-26: kept as FC-031 with Kircanski added (spoken sentence).
+- R-27: the registry confirms completed (March 2024), 94 people, two-week online course vs wait-list, no results. "Daily naming exercises" not confirmed from the fields read. Kept only as a limitation, FC-032.
+- Steps: step 4 is only for facing something feared (FC-022 Notes). Steps 2, 3 and 5 rest on FC-022; step 1 on FC-025; step 6 on FC-008 and FC-013.
+- Signs: no study asked people what they noticed. Usable, hedged: staying a little longer or stepping closer (FC-023); body settling while the fear is still there (FC-005); some people find it takes a little of the edge off a strong moment (FC-004); treating "I feel like a failure" as a feeling, not proof (FC-030). The two granularity signs (finding words faster, more exact words) rest on FC-019 and FC-020, which describe a look-alike skill measured over days, not an outcome of this practice; use only as "may", or leave out.
+- Obstacles: "no word comes" rests on FC-022 and FC-031; "sliding into the story" on FC-013; "worse after a small feeling" on FC-025; "expecting it to make things worse" on FC-018 with FC-025 (never call the worry wrong). "Autopilot word" has only the trial's instruction to vary sentences (FC-022) and "feeling silly aloud" has no source; the writer may keep them as practical tips, not as findings.
+- Links: `emotional-reasoning` KEEP, hedged (FC-030). `emotional-suppression` DROP: my own search found no study comparing or linking labelling with expressive suppression; that item is about hiding outward signs, which naming does not address. `avoidant-attachment` DROP: no study of labelling in people high in attachment avoidance; the alexithymia chain is two separate links.
+- Lead, unchecked: a search summary mentions an earlier study in which labelling helped later regulation in healthy people but not in people with borderline personality disorder. Not opened; it does not change FC-008, but a future full re-check should look at it.
 
 ## Green-Light
 
-- use: FC-001, FC-003, FC-007, FC-008, FC-011, FC-013, FC-019
-- use with hedge: FC-002, FC-004, FC-005, FC-006, FC-018, FC-020
+- use: FC-001, FC-003, FC-007, FC-008, FC-011, FC-013, FC-019, FC-022, FC-026, FC-031, FC-032
+- use with hedge: FC-002, FC-004, FC-005, FC-006, FC-018, FC-020, FC-021, FC-023, FC-024, FC-025, FC-028, FC-030
 - limitation only: FC-009, FC-010, FC-012, FC-014, FC-015
+
+Type needs (practice, re-run 2026-12-06): definitions FC-001, FC-002. Dose: FC-021 (Thin, use with hedge), worded as what the two exposure trials used: naming each time during short practice sessions of about 15 minutes, on two days in a row, checked about a week later; the item must say it comes from lab exposure trials and that no daily-life dose has been tested (FC-032). Steps rest on FC-022, with FC-025, FC-008 and FC-013. Limitations backing each not_when entry: the feeling is mild, FC-025 (with FC-024); already reframing or about to accept the feeling, FC-008; enjoying a happy moment, FC-009; trauma memories, flashbacks or growing panic, FC-026; sliding into replaying or venting, FC-013; in crisis or talking of self-harm, FC-028, pointing to Zeph's safety path.
+
+Links (targets): `emotional-reasoning` KEEP, hedged: FC-030 (with FC-007). `emotional-suppression` DROP. `avoidant-attachment` DROP.
+
+## Spin-off candidates
+
+- Practice: "What is this feeling about?" Before acting on a strong feeling, ask where it came from; if it comes from something unrelated, it may matter less for this choice. Source: Yip & Côté 2013 (10.1177/0956797612450031) and Keltner et al. 1993 (10.1177/0146167293191003), abstracts only, Thin. Would link `emotional-reasoning` and this item.
+- Practice: growing your feeling words (emotion differentiation). Source: Barrett et al. 2001 (10.1080/02699930143000239) and Kashdan et al. 2015 (10.1177/0963721414550708). Evidence is correlational diary work; whether it can be trained is unchecked. Would link this item and possibly `rumination`; check before proposing.

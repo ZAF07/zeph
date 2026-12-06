@@ -36,7 +36,8 @@
       "A common belief is that venting (\"letting it all out\") gets anger out of your system, so the cure is to let rip. In one experiment, people who hit a punching bag while thinking about the person who angered them felt angrier and were more aggressive than people who did nothing. The alternative to hiding feelings is not exploding but other ways of handling them, such as sharing them or seeing the situation differently. Zeph should never present venting as the healthy fix.",
       "A common belief is that holding back feelings is always unhealthy. The costs depend on culture and context: the evidence on culture is split, and one study found that being able both to hide and to show feelings when needed went with less distress later. Hiding a feeling in a job interview or at a funeral can be the right call. Zeph should not swing to saying it is fine either, and should never tell someone their culture makes it fine for them.",
       "Often confused with cognitive reappraisal (changing how you see a situation so the feeling itself changes, a separate item), with thought suppression (trying not to think about something, where the thought tends to come back), with experiential avoidance (a wider habit of escaping unwanted feelings, thoughts, memories and body sensations), and with surface acting at work (putting on or hiding feelings to meet a job's rules, which also involves faking feelings). Someone who looks calm may simply not be upset, or may have reappraised; suppression means the feeling is there but hidden.",
-      "Never link hiding feelings to cancer, heart disease, early death or any illness, and never say bottled-up feelings build pressure and explode. Group averages (men report more suppression than women; people from some minority or East Asian backgrounds report more) must never be used to guess about one person. A match is a possibility to explore, not a fact about them."
+      "Never link hiding feelings to cancer, heart disease, early death or any illness, and never say bottled-up feelings build pressure and explode. Group averages (men report more suppression than women; people from some minority or East Asian backgrounds report more) must never be used to guess about one person. A match is a possibility to explore, not a fact about them.",
+      "Where it came from is a possibility to explore, never a cause. The evidence is about teenagers and their own reports; parent and teen shape each other, so a teen's low mood or way of handling feelings can change the parenting too. Zeph should never blame a parent, say it began in early childhood, or suggest it comes from trauma, abuse or a person's culture."
     ],
     "aliases": [
       "expressive suppression",
@@ -46,7 +47,19 @@
       "keeping a poker face",
       "holding it in"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Little room for their own feelings and choices",
+        "looked_like": "In the teen years they may often have felt that a parent made their choices for them or didn't take their feelings seriously, or steered them with guilt, coldness or shame; parent and teen can shape each other, and hiding feelings can have grown alongside that.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "route": "Feeling less able to turn to a parent",
+        "looked_like": "As a teenager they may have felt less and less that they could go to a parent when upset, often while already feeling low, so hiding how they felt can have become the usual way to get through.",
+        "fact_check_id": "FC-028"
+      }
+    ]
   },
   "sources": [
     {
@@ -369,6 +382,114 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "brenning-2015",
+      "title": "Perceived Maternal Autonomy Support and Early Adolescent Emotion Regulation: A Longitudinal Study",
+      "authors": [
+        "Katrijn Brenning",
+        "Bart Soenens",
+        "Stijn Van Petegem",
+        "Maarten Vansteenkiste"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1111/sode.12107",
+      "url": "https://doi.org/10.1111/sode.12107",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Development"
+      }
+    },
+    {
+      "key": "wang-2025",
+      "title": "How Do Adolescents' Perceptions of Parenting and Their Behavior Shape Each Other? The Bidirectional Relationship Between Perceived Parenting Styles, Emotion Regulation, and Prosocial Behavior",
+      "authors": [
+        "Kunyan Wang",
+        "Yinghang Huang",
+        "Ziqing Ye",
+        "Xuan Wang",
+        "Xiangkui Zhang"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-025-02191-y",
+      "url": "https://doi.org/10.1007/s10964-025-02191-y",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence"
+      }
+    },
+    {
+      "key": "chen-2025",
+      "title": "The Longitudinal Mediating Effect of Emotion Regulation Strategies on the Reciprocal Relationship Between Parental Psychological Control and Problematic Internet Use: A Three-Wave Cross-Lagged Panel Analysis",
+      "authors": [
+        "Yuran Chen",
+        "Brian J. Hall",
+        "Mei-Ki Chan",
+        "Qiwen Wang",
+        "Jingwen Li",
+        "Chun Chen"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1002/jad.70007",
+      "url": "https://doi.org/10.1002/jad.70007",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "larsen-2012",
+      "title": "Social Coping by Masking? Parental Support and Peer Victimization as Mediators of the Relationship Between Depressive Symptoms and Expressive Suppression in Adolescents",
+      "authors": [
+        "Junilla K. Larsen",
+        "Ad A. Vermulst",
+        "Rob Eisinga",
+        "Tammy English",
+        "James J. Gross",
+        "Elin Hofman",
+        "Ron H. J. Scholte",
+        "Rutger C. M. E. Engels"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-012-9782-7",
+      "url": "https://doi.org/10.1007/s10964-012-9782-7",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence"
+      }
+    },
+    {
+      "key": "van-lissa-2019",
+      "title": "The role of fathers' versus mothers' parenting in emotion-regulation development from mid-late adolescence: Disentangling between-family differences from within-family effects",
+      "authors": [
+        "Caspar J. Van Lissa",
+        "Renske Keizer",
+        "Pol A. C. Van Lier",
+        "Wim H. J. Meeus",
+        "Susan Branje"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/dev0000612",
+      "url": "https://doi.org/10.1037/dev0000612",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
       }
     }
   ],
@@ -730,10 +851,106 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "In teenagers followed for one to two years, those who felt a parent pressured them through guilt, withdrawn affection or shame, or rarely respected their own choices and feelings, tended to hide their feelings more later. The link can run both ways.",
+      "scope": "Teenagers aged about 12 to 16 in Belgium and China, followed for one to two years; the teen's own report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "All self-report, starting at age 12 or later and lasting at most two years; nothing follows young children into adulthood.",
+        "One study measured hiding sadness only; two were read as abstracts, so their suppression measure is unchecked.",
+        "A link, not proof that the parent caused it."
+      ],
+      "evidence": [
+        {
+          "source": "brenning-2015",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "In 311 Belgian 12-year-olds, felt maternal support for their own choices predicted less hiding of sadness a year later; the reverse path was not significant.",
+          "source_excerpt": "perceived maternal autonomy support predicted ... decreases in suppressive regulation"
+        },
+        {
+          "source": "wang-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 719 Chinese students over three yearly waves, psychological control predicted more expressive suppression within the same person.",
+          "source_excerpt": "Parental psychological control predicted decreased prosocial behavior through increased expressive suppression"
+        },
+        {
+          "source": "chen-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 1,692 Chinese boarding-school students over three waves, psychological control and expressive suppression predicted each other.",
+          "source_excerpt": "a reciprocal association between PPC and expressive suppression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "In one study of about 2,000 Dutch teenagers, feeling less supported by their parents went with more hiding of feelings a year later. Often the teen's low mood came first and support dropped after.",
+      "scope": "Dutch teenagers, mean age about 14, followed for two years; one study, the teen's own report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study with small effects; the link showed in only one of the two yearly steps.",
+        "It does not apply to girls or boys in particular."
+      ],
+      "evidence": [
+        {
+          "source": "larsen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Drops in felt parental support predicted later increases in expressive suppression; depressive symptoms came before the drop in support.",
+          "source_excerpt": "some evidence for a unidirectional relationship from parental support to increases in suppression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Parenting and a teenager's ways of handling feelings shape each other. In long-term studies the teen's effect on the parent was as common as the parent's effect on the teen, or more so, and most measures were the teen's own report.",
+      "scope": "Teenagers in long-term studies in the Netherlands, Belgium and China.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study measured handling feelings in general, not hiding them in particular."
+      ],
+      "evidence": [
+        {
+          "source": "van-lissa-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over four years from age 15, the teen's effects on parenting outnumbered parenting's effects on the teen.",
+          "source_excerpt": "Child effects outnumbered parent effects"
+        },
+        {
+          "source": "chen-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Psychological control and suppression predicted each other.",
+          "source_excerpt": "a reciprocal association between PPC and expressive suppression"
+        },
+        {
+          "source": "larsen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Teen depressive symptoms came before drops in felt parental support.",
+          "source_excerpt": "Depressive symptoms preceded decreases in perceived parental support"
+        },
+        {
+          "source": "brenning-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Trouble handling emotions predicted later drops in felt autonomy support.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
+  "links": {},
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

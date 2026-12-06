@@ -1,19 +1,35 @@
-# Critique: safety-behaviours — round 2
+# Critique: safety-behaviours — round 2 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
-## Checklist
-1. No overclaiming: PASS — the short-term gain now reads "feels helpful and seems to prevent the feared outcome" (`mechanism`) and "People usually see them as helpful and use them to try to feel less afraid" (`explanation`). FC-001 and FC-011 support this, and it no longer conflicts with Gray et al. The unsupported "feed the worry" step is gone; the likeability point is now limited to "short lab conversations". The mechanism routes are still hedged ("researchers think", "may"), and FC-017 is still written as contested.
-2. Claims match the ledger: PASS — the 12 claims are unchanged in meaning. Types and epistemic statuses match the ledger exactly. Evidence uses only sources the ledger lists for each claim, each with at least one `supports`. The reworded FC-017 (272 characters) still says the same as the ledger, no stronger.
-3. Indicators: PASS — 8 everyday, grounded signs (FC-003, FC-004, FC-006, FC-008), none using jargon or naming the item. Indicator 3 now gives its purpose ("so they don't draw attention to themselves"), which sets it apart from shyness, cultural habit or neurodivergence. Together with the crediting signs (1 and 6) and the "never gets easier" sign (8), the set tells this item apart from avoidance and from ordinary preparation.
-4. No diagnosis: PASS — limitation 6 says using these habits is not a sign of an anxiety problem. Condition names appear only to describe research samples.
-5. Plain English: PASS — "meta-analysis" is now explained in the same sentence in `limitations[1]` and in FC-017's statement and limitation, and "exposure" is explained in FC-017. No banned words.
-6. Limitations: PASS — six limitations. They name the look-alikes (avoidance, ordinary coping) and correct the "must stop them all at once" belief and the "any comfort habit is harmful" drift. They also warn against promising relief from dropping habits and against saying others dislike the person.
-7. Kindness: PASS — the habits are framed as sensible ways to get through; the aim is to understand them, not to remove them.
-8. Operational: PASS — clear triggers in `applicability`, three questions for Zeph to explore in `explanation`, and clear "don't assume" guidance in `limitations`. Narrower than the CBT framework.
-9. Fit for Zeph: PASS — the crediting sign ("it only went fine because I prepared") and the "it never gets easier" sign give Zeph a gentle, well-hedged "maybe this is why".
+(`./kp lint safety-behaviours`: PASS. `./kp tier --audit safety-behaviours`: PASS, 24 claims, 21 usable, 22 green-lit; the same 4 same-origin WARNs on FC-002, FC-007, FC-015, FC-016, none used in a new way.)
 
-Claim count (12, above the 4–7 aim): still justified, as in round 1. FC-003 and FC-004 ground most of the indicators, and FC-005 grounds the line between this item and avoidance. Trimming FC-020 remains optional.
+Round 1 asked for one fix: `version.mechanism` said the holding-back kinds "make someone seem more distant", which FC-013 didn't measure. It now reads "make someone seem more anxious and less likeable to the other person, at least in short lab conversations", which is FC-013's finding with its scope kept. Compared with round 1's text, nothing else in the item changed.
+
+## Checklist
+1. No overclaiming: PASS — the round-1 phrase now matches FC-013 ("more anxious and less likeable") and keeps the "short lab conversations" scope. The crediting loop is still hedged ("Researchers think", "tested directly only rarely", FC-006). The signal route still says "may" (FC-007). The contested point (FC-017) is written as contested. The origins limitation says "little is known", not "there is no research" (FC-022).
+2. Claims match the ledger: PASS — all 13 claims (FC-001, 003–008, 013, 017, 019–022) are green-lit. Their kind and status are copied from the ledger, and each cites only that claim's ledger sources, with at least one `supports`. None is stronger than its ledger statement. The claims are unchanged since round 1.
+3. Indicators: PASS — 8 indicators, each something a person says or does, in everyday words. Each is grounded in FC-003/FC-004, FC-006 (the "because I prepared" credit) or FC-017/FC-020 (the "never gets easier" dread). None names the item or uses jargon. Doing the act while staying ("at a party", "sit near the exit") tells it apart from avoidance.
+4. No diagnosis: PASS — no clinical labels. A limitation says outright that using these habits is not a sign of an anxiety problem.
+5. Plain English: PASS — "meta-analysis" is explained where it is used. No banned words.
+6. Limitations: PASS — 7 limitations. The look-alikes (ordinary coping, avoidance) are named. The belief that all safety behaviours must be stopped is corrected (FC-017). The required "Little is known about how this develops" limitation is there.
+7. Kindness: PASS — the explanation treats the habits as sensible from the inside, and says the aim is "to understand the habit with them, not to tell them to drop it". No blame of parents or upbringing.
+8. Operational: PASS — `applicability` gives three situations Zeph can spot. `explanation` gives three things to explore. `limitations` say what not to assume: purpose decides it, no promises, never "others dislike you", no guessing where it came from. The item is narrower than the CBT framework and doesn't repeat it.
+9. Fit for Zeph (mechanism): PASS — Zeph can offer one gentle "maybe the preparing is getting the credit, so the fear never gets tested" and check it against what the person says.
+10. Right type: PASS — it is a causal "why" (what keeps the fear going), so `mechanism` is right.
+11. origins: PASS — `origins: []`, and the fact-check really cleared no route. FC-023 and FC-024 are DO NOT USE, and none of the philosophy candidates (R-17 to R-19) meets the bar. The limitation opens with "Little is known about how this develops", tells Zeph never to suggest or guess where the habits came from, and rests on green-lit limitation FC-022.
+12. reflection_questions: n/a — mechanism.
+13. misreadings: n/a — mechanism.
+14. steps: n/a — mechanism.
+15. dose: n/a — mechanism.
+16. signs_its_working: n/a — mechanism.
+17. obstacles: n/a — mechanism.
+18. not_when: n/a — mechanism.
+19. Links: PASS — a mechanism has `"links": {}`. The research lists "Link candidates: none".
+20. No field of another type: PASS — the only type field is `origins`. `content` is `{}`. Nothing was moved anywhere else.
 
 ## Failures to fix
 None.
+
+## Note (not a failure, carried from round 1)
+- The fact-check ledger still has no line ruling on the philosophy candidates R-17 to R-20. The item isn't affected. If wanted, the fact-checker could add a short line under "Corrections to the Research" ruling R-17 to R-19 DO NOT USE as origins.

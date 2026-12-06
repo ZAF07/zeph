@@ -1,0 +1,102 @@
+{
+  "concept": {
+    "version": {
+      "reflection_questions": [
+        {
+          "question": "What part of this situation is actually yours to decide?",
+          "about": "Sorting what is up to you from what is not."
+        },
+        {
+          "question": "What have you been trying to control here that was never yours to control?",
+          "about": "Noticing effort spent on things outside your control."
+        },
+        {
+          "question": "How would you say it went, if you judged yourself only on what you did?",
+          "about": "Judging yourself by your own actions, not the outcome."
+        },
+        {
+          "question": "What would you do differently tomorrow if the outcome was not yours to carry?",
+          "about": "Putting effort where it can change something."
+        }
+      ],
+      "misreadings": [
+        {
+          "misreading": "It means you should stop caring how things turn out.",
+          "correction": "You can still want a good outcome and work for it; the idea is only about what you judge yourself on."
+        },
+        {
+          "misreading": "It means nothing outside you can be changed, so why try.",
+          "correction": "Your own actions are yours to control, and they often change things; the idea asks you to act, then let go of the result."
+        }
+      ],
+      "not_when": [
+        {
+          "situation": "The person is being harmed or treated unfairly by someone else.",
+          "why": "Telling them to accept what is not theirs to control can sound like telling them to put up with it; help them look at what they can do first.",
+          "fact_check_id": "FC-003"
+        }
+      ]
+    },
+    "links": {
+      "pairs_with": [
+        "catastrophising-example"
+      ]
+    }
+  },
+  "practice": {
+    "version": {
+      "steps": [
+        {
+          "do": "Sit or lie down somewhere you won't be disturbed and close your eyes.",
+          "how_long": "about 1 minute",
+          "notice": "Where your body touches the chair or the floor."
+        },
+        {
+          "do": "Move your attention slowly from your toes up to the top of your head, one part at a time.",
+          "how_long": "about 8 minutes",
+          "notice": "Any warmth, tightness or tingling in each part, without trying to change it."
+        },
+        {
+          "do": "When your mind wanders, bring it back to the body part you were on.",
+          "how_long": "each time it happens",
+          "notice": "That wandering is normal, and that coming back is the practice."
+        }
+      ],
+      "dose": {
+        "how_long": "10 minutes",
+        "how_often": "once a day",
+        "try_for": "2 weeks",
+        "fact_check_id": "FC-004"
+      },
+      "signs_its_working": [
+        "They notice tension in their body earlier in the day than before.",
+        "They say they fall asleep more easily on days they did it.",
+        "They can stay with an uncomfortable feeling a little longer before reacting."
+      ],
+      "obstacles": [
+        {
+          "obstacle": "Falling asleep",
+          "feels_like": "They drift off halfway through and wake up feeling they did it wrong.",
+          "way_through": "Try it sitting up, or earlier in the day; dozing off is common and not a failure."
+        },
+        {
+          "obstacle": "Restlessness",
+          "feels_like": "Lying still makes them itchy and impatient, and they want to stop.",
+          "way_through": "Shorten it to 3 minutes and treat the restlessness as one more thing to notice."
+        }
+      ],
+      "not_when": [
+        {
+          "situation": "Paying attention to the body brings up panic or memories of trauma.",
+          "why": "Close attention to the body can make this worse; stop, and suggest they talk to a professional before trying again.",
+          "fact_check_id": "FC-003"
+        }
+      ]
+    },
+    "links": {
+      "targets": [
+        "catastrophising-example"
+      ]
+    }
+  }
+}

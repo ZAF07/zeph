@@ -8,10 +8,12 @@ import { secondaryButton } from "@/components/button-styles";
 import { SavedNote } from "@/components/SavedNote";
 import { SaveFailedNote } from "@/components/SaveFailedNote";
 import { UserFeatureSwitches } from "@/components/UserFeatureSwitches";
+import { UserTierChoice } from "@/components/UserTierChoice";
 import {
   ApiError,
   type AdminUser,
   type FormulationStatus,
+  type JourneyStatus,
   type UserRole,
 } from "@/lib/api-client";
 import { formatDay } from "@/lib/dates";
@@ -28,12 +30,18 @@ const formulationStatuses: { id: FormulationStatus; label: string }[] = [
   { id: "set_aside", label: "set aside" },
 ];
 
+const journeyStatuses: { id: JourneyStatus; label: string }[] = [
+  { id: "active", label: "active" },
+  { id: "paused", label: "paused" },
+  { id: "ended", label: "ended" },
+];
+
 const sectionHeading =
   "mt-[18px] mb-1 text-[13px] font-medium tracking-[1.5px] text-soft uppercase";
 
 /**
  * The Users page's side panel for one User: their role and a button to
- * make or remove an Admin, their Features switches, what Zeph holds about
+ * make or remove an Admin, their Tier, their Features switches, what Zeph holds about
  * them (counts only, with Formulations counted per status, and whether
  * their Portrait is written) and a link to
  * their Check-ins. Its heading takes focus when it opens.
@@ -89,6 +97,15 @@ export function UserManagePanel({ user }: { user: AdminUser }) {
       label: `Formulations, ${status.label}`,
       value: String(user.formulation_counts[status.id]),
     })),
+    ...journeyStatuses.map((status) => ({
+      label: `Journeys, ${status.label}`,
+      value: String(user.journey_counts[status.id]),
+    })),
+    {
+      label: "Journey steps reached",
+      value: String(user.journey_steps_reached),
+    },
+    { label: "Reflections", value: String(user.reflection_count) },
     { label: "Move outcomes", value: String(user.move_outcome_count) },
     { label: "Portrait", value: user.has_portrait ? "Written" : "Not written" },
   ];
@@ -138,6 +155,11 @@ export function UserManagePanel({ user }: { user: AdminUser }) {
             )}
           </div>
         ) : null}
+
+        <h3 className={sectionHeading}>
+          <label htmlFor="user-tier">Tier</label>
+        </h3>
+        <UserTierChoice user={user} />
 
         <h3 className={sectionHeading}>Features for this user</h3>
         <UserFeatureSwitches user={user} />

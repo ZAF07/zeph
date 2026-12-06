@@ -284,6 +284,9 @@ LIFE_THREAD_BRUSHED_OFF_WAIT = Setting("life_thread_brushed_off_wait_days", read
 LIFE_THREAD_KEEPING_MODEL = Setting("life_thread_keeping_model", read_text)
 LIFE_THREAD_KEEPING_THINKING = Setting("life_thread_keeping_thinking", read_on_off)
 LIFE_THREAD_KEEPING_PROMPT = Setting("life_thread_keeping_prompt", read_text)
+LIFE_MAP_MODEL = Setting("life_map_model", read_text)
+LIFE_MAP_THINKING = Setting("life_map_thinking", read_on_off)
+LIFE_MAP_PROMPT = Setting("life_map_prompt", read_text)
 OBSERVATION_MODEL = Setting("observation_model", read_text)
 OBSERVATION_THINKING = Setting("observation_thinking", read_on_off)
 OBSERVATION_PROMPT = Setting("observation_prompt", read_text)
@@ -294,6 +297,9 @@ PATTERN_FADE = Setting("pattern_fade_days", read_days)
 FORMULATION_MODEL = Setting("formulation_model", read_text)
 FORMULATION_THINKING = Setting("formulation_thinking", read_on_off)
 FORMULATION_PROMPT = Setting("formulation_prompt", read_text)
+FORMULATION_AT_ONCE_MODEL = Setting("formulation_at_once_model", read_text)
+FORMULATION_AT_ONCE_THINKING = Setting("formulation_at_once_thinking", read_on_off)
+FORMULATION_AT_ONCE_PROMPT = Setting("formulation_at_once_prompt", read_text)
 FORMULATION_CALLS_PER_CONVERSATION_END = Setting(
     "formulation_calls_per_conversation_end", read_whole_number
 )
@@ -334,6 +340,35 @@ CURIOSITY_CHECK_INS_PER_WEEK = Setting(
 CURIOSITY_KEEPING_MODEL = Setting("curiosity_keeping_model", read_text)
 CURIOSITY_KEEPING_THINKING = Setting("curiosity_keeping_thinking", read_on_off)
 CURIOSITY_KEEPING_PROMPT = Setting("curiosity_keeping_prompt", read_text)
+JOURNEY_JUDGING_MODEL = Setting("journey_judging_model", read_text)
+JOURNEY_JUDGING_THINKING = Setting("journey_judging_thinking", read_on_off)
+JOURNEY_JUDGING_PROMPT = Setting("journey_judging_prompt", read_text)
+JOURNEY_FOLLOW_UP_MODEL = Setting("journey_follow_up_model", read_text)
+JOURNEY_FOLLOW_UP_THINKING = Setting("journey_follow_up_thinking", read_on_off)
+JOURNEY_FOLLOW_UP_PROMPT = Setting("journey_follow_up_prompt", read_text)
+JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW = Setting(
+    "journey_follow_up_check_in_window_hours", read_hours
+)
+JOURNEYS_ACTIVE_AT_ONCE = Setting("journeys_active_at_once", read_whole_number)
+JOURNEY_ASKS_PER_WEEK = Setting("journey_asks_per_week", read_whole_number)
+JOURNEY_PAUSE_AFTER_NO = Setting("journey_pause_after_no_days", read_days)
+JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
+    "journey_origins_closeness_percent", read_whole_number
+)
+JOURNEY_REVIEW_AFTER = Setting("journey_review_after_days", read_days)
+INVITATION_LINES_ACT_NO_FORMULATION = Setting(
+    "invitation_lines_act_no_formulation", read_text_list
+)
+INVITATION_LINES_ACT_OPEN_FORMULATIONS = Setting(
+    "invitation_lines_act_open_formulations", read_text_list
+)
+INVITATION_LINES_START_REFLECT = Setting(
+    "invitation_lines_start_reflect", read_text_list
+)
+INVITATION_LINES_START_ACT = Setting("invitation_lines_start_act", read_text_list)
+INVITATION_LINES_FOLLOW_UP_TIME = Setting(
+    "invitation_lines_follow_up_time", read_text_list
+)
 MOVE_OUTCOME_KEEPING_MODEL = Setting("move_outcome_keeping_model", read_text)
 MOVE_OUTCOME_KEEPING_THINKING = Setting("move_outcome_keeping_thinking", read_on_off)
 MOVE_OUTCOME_KEEPING_PROMPT = Setting("move_outcome_keeping_prompt", read_text)
@@ -957,6 +992,28 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        LIFE_MAP_PROMPT.key,
+        "Life Map prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Life Map step how to write what Zeph knows and is missing "
+            "in each life area the Conversation touched. Runs when a Conversation "
+            "ends, after Life Thread keeping."
+        ),
+    ),
+    EditableSetting(
+        LIFE_MAP_MODEL.key,
+        "Life Map model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        LIFE_MAP_THINKING.key,
+        "Life Map thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         OBSERVATION_PROMPT.key,
         "Observation prompt",
         SettingKind.TEXT,
@@ -1024,6 +1081,30 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        FORMULATION_AT_ONCE_PROMPT.key,
+        "Formulation made at once prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the step that writes a possible reason at once, when an Act "
+            "Tier User asks for help and wants to look at why now, how to write "
+            "it from their own words, grounded in one of the construct or "
+            "mechanism entries it is shown. Runs in the reply, before Zeph "
+            "answers."
+        ),
+    ),
+    EditableSetting(
+        FORMULATION_AT_ONCE_MODEL.key,
+        "Formulation made at once model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        FORMULATION_AT_ONCE_THINKING.key,
+        "Formulation made at once thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         PORTRAIT_PROMPT.key,
         "User Portrait prompt",
         SettingKind.TEXT,
@@ -1066,6 +1147,176 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         "Curiosity keeping thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_PROMPT.key,
+        "Journey judging prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells Journey judging how the User answered a stage invitation (now, "
+            "a time, not now, no) and whether each Journey step raised was "
+            "reached, brushed off or refused. Runs when a Conversation ends in "
+            "which a Journey was raised, after Curiosity keeping."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_MODEL.key,
+        "Journey judging model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_THINKING.key,
+        "Journey judging thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_PROMPT.key,
+        "Journey Follow-up prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Journey Follow-up call how to write the message Zeph sends "
+            "at the exact time a User agreed to come back to a Journey step. It "
+            "is given the step, its goal, the time agreed and the possible reason."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_MODEL.key,
+        "Journey Follow-up model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_THINKING.key,
+        "Journey Follow-up thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW.key,
+        "Hours a Check-in waits after a Follow-up",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=168,
+        hint=(
+            "A regular Check-in due within this many hours after a Journey "
+            "Follow-up is skipped, so the User isn't messaged twice; 0 never "
+            "skips. The skip shows in the Check-in Log."
+        ),
+    ),
+    EditableSetting(
+        JOURNEYS_ACTIVE_AT_ONCE.key,
+        "Most active Journeys at once",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "How many Journeys a User can have started and active at one time. No "
+            "new stage invitation is written while they are full."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_ASKS_PER_WEEK.key,
+        "Journey asks per week",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=50,
+        hint=(
+            "How many times in 7 days Zeph may raise a Journey on its own (a stage "
+            "invitation or a step). Steps the User raises and Follow-ups they "
+            "agreed to don't count."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_PAUSE_AFTER_NO.key,
+        "Days a Journey pauses after a first no",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=365,
+        hint=(
+            "After a User first says they don't want to go on, the Journey rests "
+            "this many days, then Zeph asks once more, gently. A second no ends "
+            "and deletes it."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_ORIGINS_CLOSENESS_PERCENT.key,
+        "Origins closeness bar",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=100,
+        hint=(
+            "How close in meaning one of an idea’s routes (how it tends to start) "
+            "must be to one of the User’s Life Threads for the Origins step to "
+            "offer it. Below the bar, Zeph asks openly, with no route."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_REVIEW_AFTER.key,
+        "Days until an Act Review",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=180,
+        hint=(
+            "How many days after a User agrees their Change Plan Zeph follows up "
+            "to review it: is the practice becoming part of their life, does it "
+            "need adjusting, or is it not working?"
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_START_REFLECT.key,
+        "Invitation lines: start Reflect",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, of how Zeph invites a User to look at what a "
+            "recognised possible reason means for their life. Zeph words it in its "
+            "own voice, in their spirit."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_FOLLOW_UP_TIME.key,
+        "Invitation lines: pick a Follow-up time",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples of how Zeph asks when to come back to it, after a User says "
+            "not now. One per line."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_START_ACT.key,
+        "Invitation lines: start Act",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples of how Zeph invites a User to act on what they now see, "
+            "after a Reflection, one per line. Zeph words it in its own voice, in "
+            "their spirit."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_ACT_NO_FORMULATION.key,
+        "Invitation lines: Act ask, no possible reason yet",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, for an Act User asking for help on something "
+            "Zeph has no possible reason for yet: practices now, or explore why "
+            "first. Not used yet."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_ACT_OPEN_FORMULATIONS.key,
+        "Invitation lines: Act ask, possible reasons still open",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, for an Act User asking for help when Zeph has "
+            "theories not settled yet: hear them, or get practices now. Not used "
+            "yet."
+        ),
     ),
     EditableSetting(
         MOVE_OUTCOME_KEEPING_PROMPT.key,
@@ -1862,6 +2113,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=LIFE_THREAD_KEEPING_THINKING.key,
     ),
     CoreService(
+        name="Life Map",
+        runs_when="After quiet gap",
+        description=(
+            "Writes, for each life area the Conversation touched, what Zeph "
+            "knows and which points a close friend would know are still "
+            "missing. The areas come from the tags on the Memory Items and "
+            "Life Threads the Conversation changed; with none touched it "
+            "makes no call."
+        ),
+        prompt_key=LIFE_MAP_PROMPT.key,
+        model_key=LIFE_MAP_MODEL.key,
+        thinking_key=LIFE_MAP_THINKING.key,
+    ),
+    CoreService(
         name="Observations",
         runs_when="After quiet gap",
         description=(
@@ -1902,6 +2167,22 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=FORMULATION_THINKING.key,
     ),
     CoreService(
+        name="Formulation made at once",
+        runs_when=(
+            "In the reply, when an Act Tier User asks for help and wants to look "
+            "at why now"
+        ),
+        description=(
+            "Writes a possible reason at once from what the User just said, "
+            "grounded in one construct or mechanism entry it is shown, or says "
+            "none fits. Code keeps their words as an Observation, refuses a link "
+            "to an entry it didn’t show, and tells the reply to share it."
+        ),
+        prompt_key=FORMULATION_AT_ONCE_PROMPT.key,
+        model_key=FORMULATION_AT_ONCE_MODEL.key,
+        thinking_key=FORMULATION_AT_ONCE_THINKING.key,
+    ),
+    CoreService(
         name="Curiosity keeping",
         runs_when="After quiet gap, while Curiosities work",
         description=(
@@ -1913,6 +2194,34 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=CURIOSITY_KEEPING_PROMPT.key,
         model_key=CURIOSITY_KEEPING_MODEL.key,
         thinking_key=CURIOSITY_KEEPING_THINKING.key,
+    ),
+    CoreService(
+        name="Journey judging",
+        runs_when="After quiet gap",
+        description=(
+            "For each Journey raised in the Conversation, judges how the User "
+            "answered its stage invitation (now, a time, not now, no) and whether "
+            "the step raised was reached, brushed off or refused. Code then "
+            "starts, schedules, pauses or deletes the Journey. With no Journey "
+            "raised it makes no call."
+        ),
+        prompt_key=JOURNEY_JUDGING_PROMPT.key,
+        model_key=JOURNEY_JUDGING_MODEL.key,
+        thinking_key=JOURNEY_JUDGING_THINKING.key,
+    ),
+    CoreService(
+        name="Journey Follow-up",
+        runs_when="At the time agreed",
+        description=(
+            "When the day and time a User agreed to come back to a Journey step "
+            "comes, writes the message Zeph sends, from the step, its goal and "
+            "what was agreed. Not a Check-in: it ignores Quiet Hours and Check-in "
+            "limits, waits during a Check-in Pause, and mid-Conversation is woven "
+            "into the reply instead."
+        ),
+        prompt_key=JOURNEY_FOLLOW_UP_PROMPT.key,
+        model_key=JOURNEY_FOLLOW_UP_MODEL.key,
+        thinking_key=JOURNEY_FOLLOW_UP_THINKING.key,
     ),
     CoreService(
         name="Move Outcome keeping",

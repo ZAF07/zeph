@@ -1,0 +1,1559 @@
+{
+  "framework": {
+    "slug": "attachment-theory",
+    "name": "Attachment theory",
+    "domain": "psychology",
+    "description": "A theory that early experiences with caregivers shape internal expectations about whether others will be available and whether one is worth caring for, which carry into adult relationships as tendencies towards anxiety about closeness, avoidance of closeness, or security.",
+    "purpose": "Recognise recurring patterns in how a person seeks or pulls back from closeness, reacts to distance or conflict, and asks for reassurance, and explore what fears or expectations might sit behind them.",
+    "limitations": "Adult attachment is a set of tendencies on a spectrum, not fixed types, and it can change with new relationships. Early childhood is not destiny, and Zeph cannot know a person's childhood from their adult behaviour. Popular 'attachment styles' talk often oversimplifies the research. Zeph should not label a person or their partner."
+  },
+  "item": {
+    "slug": "closeness-conversation",
+    "name": "Opening up a little at a time",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Two people who already know each other, usually partners, take turns with a set of questions that start light and slowly get more personal, and both answer each question they take on. It is based on a lab method called \"Fast Friends\" (the \"36 questions\"), built to create a feeling of closeness; it is a paced, two-way swap with rules, not therapy, venting or one person confessing.",
+    "explanation": "From the inside it can feel like a game with rules: one person reads a question, both answer, then it is the other person's turn, so nobody has to bring up something personal out of nowhere. Someone who usually keeps people at arm's length may like that each share is small, goes both ways and can be skipped, though it can still feel awkward or forced. One small lab study found that partners who tend to keep their distance in relationships (researchers call this attachment avoidance) gained a little from one session, but it has never been repeated, so this is something to try, not a fix. Zeph could explore who the person would feel safe trying it with, what they fear would happen if they opened up, and what a small first share might be.",
+    "mechanism": "Nobody knows for sure how it works. Researchers think closeness grows when sharing goes both ways, builds step by step and is met with understanding; this idea is tested mostly with strangers. For people who keep their distance, the authors of the one couples study guessed that the task gave a manageable amount of closeness in which the feared reactions, like being ignored or brushed off, did not happen, which may weaken the belief that partners don't respond. That guess was never tested.",
+    "components": [
+      {
+        "name": "Taking turns",
+        "description": "One person reads a question aloud, then the other reads the next, so neither leads the whole time."
+      },
+      {
+        "name": "Both answer",
+        "description": "Both people answer each question they take on, so the sharing goes both ways instead of one person being interviewed."
+      },
+      {
+        "name": "Starting light, going slowly",
+        "description": "The questions start easy and get a little more personal over time, so nobody is asked for a big share at the start."
+      },
+      {
+        "name": "Free to skip or stop",
+        "description": "It is fine to skip a question, take as long as you need, or not finish the list."
+      }
+    ],
+    "indicators": [
+      "says they only ever talk with their partner about plans, chores and logistics, and wishes there were more to it",
+      "says a partner or close friend has told them \"you never let me in\", and they would like to try, but a big heart-to-heart feels like too much",
+      "shares good news and wins easily but keeps worries and feelings to themselves, and says the relationship feels a bit flat",
+      "says opening up would be awkward or that the other person wouldn't really care, so they don't try",
+      "says they want to feel closer to a kind, willing partner or friend but don't know how to start without it feeling forced"
+    ],
+    "applicability": [
+      "When someone says they want to feel closer to a partner or close friend who is kind and willing, and doesn't know how to start sharing more.",
+      "When someone who tends to keep people at a distance says big emotional talks feel like too much, and a small, structured, two-way swap might feel more manageable.",
+      "When someone shares only good news or practical things and says they would like to let someone in a little more.",
+      "Always offered as a small thing to try, with plain words about the evidence: \"one small lab study found…\", and that most of the steps are suggestions, not tested."
+    ],
+    "limitations": [
+      "What we know about people who keep their distance comes from one small lab study: 70 couples, one session. Only the more avoidant partners gained: they rated the relationship a little higher right after, shared more over the next 10 days, and were a little less avoidant about six weeks later. Zeph must say \"one small lab study found…\", never call it a fix, and never promise it will bring two people closer.",
+      "That result has never been repeated, and the same lab's earlier single-study finding on avoidance (on a different topic) failed three careful repeat attempts. So it may not hold up.",
+      "What is not known: whether it works outside a lab, at home without a researcher, or when an AI suggests it; whether doing it more than once helps; whether it helps with friends rather than partners; whether any change lasts past about six weeks; and whether it helps very avoidant people or avoidant people who are single. None of this has been tested.",
+      "In the study, the questions came bundled with 30 minutes of partner stretching that involved touch (like holding hands while balancing), so nobody knows whether the questions, the stretching or both did the work. The steps here leave out the stretching, so they are not exactly what was tested.",
+      "In that study, partners who were low in avoidance showed no clear change, nobody's anxiety about the relationship changed, and all results were questionnaires people filled in about themselves. Average avoidance in the sample was low, so very avoidant people were few.",
+      "Between existing partners, effects of the questions are weaker and mixed: couples doing them alone gained no passionate love compared with small talk, and in another couples study closeness and sharing were only a little higher. The solid finding, more closeness than small talk, is with strangers.",
+      "In the study, more avoidant people enjoyed the talking task less whichever version they got, the closeness questions or the word games. Zeph should not take discomfort as a sign it is failing, and should never say avoidant people dislike closeness exercises.",
+      "Only the core is tested: taking turns on questions that start light, both answering, and being free to skip or stop. Choosing who, the solo prep, asking first, skipping heavy questions, comparing with what you feared and a later small share are untested suggestions.",
+      "Correction to a common belief: a 2015 New York Times essay popularised the idea that the 36 questions make anyone fall in love. The study measured a short-term feeling of closeness between strangers, not love, and couples who did the questions alone gained no passionate love.",
+      "Often confused with couples therapy: there is no therapist, it is one structured exchange, and it stays away from conflict topics. It cannot stand in for help with a relationship in serious trouble.",
+      "Not the same as mindfulness courses for couples or meditating together: one 8-week couples course raised closeness in happy couples, but no meditation trial reviewed found that avoidance went down.",
+      "It overlaps with the `i-thou` concept, Buber's view of meeting another person as a whole person. On Buber's view such a meeting can't be forced, while this is a structured attempt; Zeph can use `i-thou` for reflection rather than repeat it here.",
+      "A warm partner is no guarantee: a partner's support only sometimes eases attachment worries, and more avoidant people may react badly to half-hearted help. Zeph should not promise that the other person's response will make them feel closer.",
+      "A loose parallel, not evidence: early Buddhist texts teach saying what is true and helpful at the proper time, and one reading calls right speech speech that \"promotes friendship and harmony\". This is a tradition's view about good speech, not about this practice.",
+      "A match is a guess, not a fact about the person: someone who keeps talk practical may just be busy or prefer it that way. Zeph should never label them or their partner as avoidant."
+    ],
+    "aliases": [
+      "closeness conversation",
+      "36 questions",
+      "the 36 questions",
+      "Fast Friends",
+      "Fast Friends procedure",
+      "36 questions to fall in love",
+      "question game",
+      "opening up slowly"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "A suggestion, not tested: choose one person to try it with, a partner or close friend who has been kind and discreet with you, and whom you would like to feel closer to.",
+        "how_long": "about a few minutes",
+        "notice": "Whether you feel safe with them, not only close to them. If nobody feels safe right now, it is fine to leave this for later."
+      },
+      {
+        "do": "An optional suggestion, not tested: on your own, jot down two or three things you could share, from easy ones like good news or something you did well to something a little more personal.",
+        "how_long": "about 5 to 10 minutes",
+        "notice": "Which ones feel fine to say and which make you tense. Starting with the easy ones is completely fine."
+      },
+      {
+        "do": "A suggestion, not tested: ask the person once if they would like to try a question game where you take turns, and say either of you can skip any question or stop. If they say no, accept it.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Whether they seem truly willing or just going along. A no is fine and says nothing bad about you."
+      },
+      {
+        "do": "A suggestion, not tested: decide before you start that you can skip any question that feels too heavy for you right now, such as ones about death or your most painful memory.",
+        "how_long": "a moment before you start, then whenever a question feels like too much",
+        "notice": "Where your \"too much\" line is today, without judging yourself for having one."
+      },
+      {
+        "do": "Take turns with questions that start light: one of you reads a question aloud, you both answer it, then the other reads the next. Light ones from Aron's list include \"Who would you most like as a dinner guest?\", \"What would be a perfect day for you?\" and \"What are you most grateful for?\"",
+        "how_long": "about 15 minutes for the first set",
+        "notice": "What it feels like to answer, and what it feels like to hear their answer to the same question."
+      },
+      {
+        "do": "After a short break, do a second set with slightly more personal questions, such as \"What do you value most in a friendship?\", \"What is your most treasured memory?\" and \"What is the greatest thing you have done in your life?\" Take as long as you need on any question; you don't have to finish.",
+        "how_long": "about 15 minutes",
+        "notice": "Whether you are both still answering, and whether it is still a swap rather than one person doing the talking."
+      },
+      {
+        "do": "A suggestion, not tested: afterwards, on your own, compare what actually happened with what you feared would happen.",
+        "how_long": "about 2 minutes",
+        "notice": "Whether a feared reaction, like being brushed off, happened or not. With strangers, deep talk often turns out less awkward than people expect; with a partner or close friend, your guess may have been about right."
+      },
+      {
+        "do": "An optional suggestion, not tested: in the next few days, share one more small thing with that person without being asked.",
+        "how_long": "about a minute, once or twice",
+        "notice": "How they respond and how you feel afterwards. One small lab study found more avoidant partners shared more in the days after the session."
+      }
+    ],
+    "dose": {
+      "how_long": "about 30 minutes (two sets of about 15 minutes), as in the one lab study",
+      "how_often": "once; the study used one session, and repeating it has never been studied",
+      "try_for": "no everyday dose has been tested; the study checked people over the next 10 days and again about a month after that",
+      "fact_check_id": "FC-039"
+    },
+    "signs_its_working": [
+      "They say they felt a little better about the relationship right after the conversation.",
+      "They mention sharing something in the following days that they would usually keep to themselves.",
+      "They say it was less awkward than they expected, or that the other person seemed more interested than they thought.",
+      "They say parts felt uncomfortable, but they got through it and the reaction they feared didn't happen."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "It feels forced",
+        "feels_like": "Reading questions off a list feels unnatural, like homework, and they want to joke their way through it.",
+        "way_through": "Treat it as a game for one evening. In studies with strangers it worked even when people weren't told to get close and didn't expect to like each other."
+      },
+      {
+        "obstacle": "Disliking it while doing it",
+        "feels_like": "They feel uncomfortable, want to rush or skip ahead, and take that as a sign it isn't working.",
+        "way_through": "Go slowly and skip what you like. In the one couples study, more avoidant people enjoyed the talking task less whichever version they did, yet they were the ones who gained a little."
+      },
+      {
+        "obstacle": "The other person isn't keen",
+        "feels_like": "The other person shrugs, calls it cheesy, or keeps putting it off, and they feel brushed aside.",
+        "way_through": "Ask once, offer a shorter version, or let it go. Pushing a reluctant partner tends to bring anger and pulling away, and respect for their choice eases that."
+      },
+      {
+        "obstacle": "One of you shares much more",
+        "feels_like": "It starts to feel like an interview or a confession rather than a swap between two people.",
+        "way_through": "Go back to both answering every question. In a lab study with strangers, taking turns in the same talk led to more liking than one-sided sharing."
+      },
+      {
+        "obstacle": "Their answer lands flat",
+        "feels_like": "After someone shares, they freeze, change the subject, or aren't sure the other person really cared.",
+        "way_through": "Say back what you heard and ask how it felt. People who keep their distance may miss some of the warmth that comes back, so check before deciding it fell flat."
+      },
+      {
+        "obstacle": "Doing it at a distance",
+        "feels_like": "Doing it over video or text because they live apart feels thinner than being in the same room.",
+        "way_through": "With strangers it worked over video about as well as face to face, and by text too, though people shared less by text, so voice or video may suit better."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person says their partner frightens, controls, threatens or hurts them, or they sound afraid of them.",
+        "why": "Never suggest this. Asking for openness in that relationship may not suit and could add risk; Zeph follows its safety path instead.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "The person wants to get a partner or friend who doesn't want to do it to go along anyway.",
+        "why": "Pressing someone reluctant tends to bring anger and pulling away, and even in the lab people could skip or stop. Zeph suggests asking once and accepting a no.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "situation": "The relationship is very new, just a few dates, or is on-and-off and unsettled.",
+        "why": "It is untested there for this aim, and very personal sharing too early may not suit, though it is not known to harm. Zeph can suggest keeping things light for now.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "situation": "The person sounds hopeless, is in crisis, or talks about harming themselves.",
+        "why": "A closeness exercise is not the response here and no study tests it in a crisis; safety comes first, so Zeph follows its safety path.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "Grief, a recent loss or painful memories feel raw, and the questions would likely touch them.",
+        "why": "Some questions ask about death and one's most terrible memory, so those, or the whole exercise, may not suit. Zeph suggests skipping them or leaving it, and mentions professional support in its usual way.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "situation": "The person has no partner or close friend who is willing and feels safe to them.",
+        "why": "It needs a willing, safe person and was tested only in couples; the researchers guessed single avoidant people might pull back from it. Zeph doesn't push it and looks at other options.",
+        "fact_check_id": "FC-031"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "key": "aron-1997",
+      "title": "The Experimental Generation of Interpersonal Closeness: A Procedure and Some Preliminary Findings",
+      "authors": [
+        "Arthur Aron",
+        "Edward Melinat",
+        "Elaine N. Aron",
+        "Robert Darrin Vallone",
+        "Renee J. Bator"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1177/0146167297234003",
+      "url": "https://doi.org/10.1177/0146167297234003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "stanton-2017",
+      "title": "Benefits of positive relationship experiences for avoidantly attached individuals",
+      "authors": [
+        "Sarah C. E. Stanton",
+        "Lorne Campbell",
+        "Jennifer C. Pink"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000098",
+      "url": "https://doi.org/10.1037/pspi0000098",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "sprecher-2021",
+      "title": "Closeness and other affiliative outcomes generated from the Fast Friends procedure: A comparison with a small-talk task and unstructured self-disclosure and the moderating role of mode of communication",
+      "authors": [
+        "Susan Sprecher"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/0265407521996055",
+      "url": "https://doi.org/10.1177/0265407521996055",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "leckfor-2025",
+      "title": "Not such fast friends? The effect of intimate conversation on social connection in text-based getting acquainted interactions",
+      "authors": [
+        "Christina M. Leckfor",
+        "Natasha R. Wood",
+        "Richard B. Slatcher",
+        "Edward Orehek"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/02654075251367137",
+      "url": "https://doi.org/10.1177/02654075251367137",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "sprecher-treger-2015",
+      "title": "The benefits of turn-taking reciprocal self-disclosure in get-acquainted interactions",
+      "authors": [
+        "Susan Sprecher",
+        "Stanislav Treger"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1111/pere.12090",
+      "url": "https://doi.org/10.1111/pere.12090",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "stanton-campbell-2016",
+      "title": "Attachment avoidance and amends-making: A case advocating the need for attempting to replicate one's own work",
+      "authors": [
+        "Sarah C. E. Stanton",
+        "Lorne Campbell"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2015.08.006",
+      "url": "https://doi.org/10.1016/j.jesp.2015.08.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    },
+    {
+      "key": "bayraktaroglu-2023",
+      "title": "The role of positive relationship events in romantic attachment avoidance",
+      "authors": [
+        "Deniz Bayraktaroglu",
+        "Gul Gunaydin",
+        "Emre Selcuk",
+        "Miri Besken",
+        "Zahide Karakitapoglu-Aygun"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000406",
+      "url": "https://doi.org/10.1037/pspi0000406",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "welker-2014",
+      "title": "Effects of self-disclosure and responsiveness between couples on passionate love within couples",
+      "authors": [
+        "Keith M. Welker",
+        "Lynzey Baker",
+        "Alexandra Padilla",
+        "Hannah Holmes",
+        "Arthur Aron",
+        "Richard B. Slatcher"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/pere.12058",
+      "url": "https://doi.org/10.1111/pere.12058",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "chin-2021",
+      "title": "Closeness-inducing discussions with a romantic partner increase cortisol and testosterone",
+      "authors": [
+        "Kristi Chin",
+        "Zachary A. Reese",
+        "Esra Ascigil",
+        "Lester Sim",
+        "Robin S. Edelstein"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.psyneuen.2021.105357",
+      "url": "https://doi.org/10.1016/j.psyneuen.2021.105357",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychoneuroendocrinology"
+      }
+    },
+    {
+      "key": "bradford-2002",
+      "title": "Links between attachment orientations and dispositional and diary-based measures of disclosure in dating couples: A study of actor and partner effects",
+      "authors": [
+        "Steven A. Bradford",
+        "Judith A. Feeney",
+        "Lorne Campbell"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1111/1475-6811.00031",
+      "url": "https://doi.org/10.1111/1475-6811.00031",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "sun-jakubiak-2024",
+      "title": "Attachment avoidance predicts limited and selective sharing of personal events in close relationships",
+      "authors": [
+        "Elina R. Sun",
+        "Brett K. Jakubiak"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1111/pere.12537",
+      "url": "https://doi.org/10.1111/pere.12537",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "kardas-2022",
+      "title": "Overly shallow?: Miscalibrated expectations create a barrier to deeper conversation",
+      "authors": [
+        "Michael Kardas",
+        "Amit Kumar",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1037/pspa0000281",
+      "url": "https://doi.org/10.1037/pspa0000281",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "overall-2013",
+      "title": "Buffering attachment-related avoidance: Softening emotional and behavioral defenses during conflict discussions",
+      "authors": [
+        "Nickola C. Overall",
+        "Jeffry A. Simpson",
+        "Helena Struthers"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031798",
+      "url": "https://doi.org/10.1037/a0031798",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kelly-1999",
+      "title": "Revealing Personal Secrets",
+      "authors": [
+        "Anita E. Kelly"
+      ],
+      "publication_year": 1999,
+      "type": "review",
+      "doi": "10.1111/1467-8721.00025",
+      "url": "https://doi.org/10.1111/1467-8721.00025",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "collins-miller-1994",
+      "title": "Self-disclosure and liking: A meta-analytic review",
+      "authors": [
+        "Nancy L. Collins",
+        "Lynn Carol Miller"
+      ],
+      "publication_year": 1994,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.116.3.457",
+      "url": "https://doi.org/10.1037/0033-2909.116.3.457",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "mosannenzadeh-2025",
+      "title": "Does Romantic Partner Support Buffer the Effect of Attachment Insecurities on Negative Emotions? A Systematic Review",
+      "authors": [
+        "Farnaz Mosannenzadeh",
+        "Georgia Kouri",
+        "Maartje Luijten",
+        "Dominik Schoebi",
+        "Johan C. Karremans"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1525/collabra.130079",
+      "url": "https://doi.org/10.1525/collabra.130079",
+      "publisher": "University of California Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Collabra: Psychology"
+      }
+    },
+    {
+      "key": "girme-2015",
+      "title": "\"All or nothing\": Attachment avoidance and the curvilinear effects of partner support",
+      "authors": [
+        "Yuthika U. Girme",
+        "Nickola C. Overall",
+        "Jeffry A. Simpson",
+        "Garth J. O. Fletcher"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/a0038866",
+      "url": "https://doi.org/10.1037/a0038866",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "shallcross-2011",
+      "title": "Not \"capitalizing\" on social capitalization interactions: The role of attachment insecurity",
+      "authors": [
+        "Sandra L. Shallcross",
+        "Maryhope Howland",
+        "Jenna Bemis",
+        "Jeffry A. Simpson",
+        "Patricia Frazier"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021876",
+      "url": "https://doi.org/10.1037/a0021876",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology"
+      }
+    },
+    {
+      "key": "gauvin-2024",
+      "title": "Love Lost in Translation: Avoidant Individuals Inaccurately Perceive Their Partners' Positive Emotions During Love Conversations",
+      "authors": [
+        "Stéphanie E. M. Gauvin",
+        "Jessica A. Maxwell",
+        "Emily A. Impett",
+        "Geoff MacDonald"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/01461672241258391",
+      "url": "https://doi.org/10.1177/01461672241258391",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "bograd-1999",
+      "title": "Battering and couples therapy: Universal screening and selection of treatment modality",
+      "authors": [
+        "Michele Bograd",
+        "Fernando Mederos"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1111/j.1752-0606.1999.tb00249.x",
+      "url": "https://doi.org/10.1111/j.1752-0606.1999.tb00249.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Marital and Family Therapy"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "carson-2004",
+      "title": "Mindfulness-based relationship enhancement",
+      "authors": [
+        "James W. Carson",
+        "Kimberly M. Carson",
+        "Karen M. Gil",
+        "Donald H. Baucom"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7894(04)80028-5",
+      "url": "https://doi.org/10.1016/S0005-7894(04)80028-5",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "gazder-2025",
+      "title": "Mindfulness, Loving-Kindness, and Compassion-Based Meditation Interventions and Adult Attachment Orientations: A Systematic Map",
+      "authors": [
+        "Taranah Gazder",
+        "Erica Ruby Drummond",
+        "Mine Gelegen",
+        "Sarah C. E. Stanton"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11851651/",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioral Sciences",
+        "doi_note": "DOI 10.3390/bs15020119; cited here by its PubMed Central page, as the fact-check cites it."
+      }
+    },
+    {
+      "key": "catron-2015",
+      "title": "To Fall in Love With Anyone, Do This",
+      "authors": [
+        "Mandy Len Catron"
+      ],
+      "publication_year": 2015,
+      "type": "website",
+      "url": "https://www.nytimes.com/2015/01/11/style/modern-love-to-fall-in-love-with-anyone-do-this.html",
+      "publisher": "The New York Times",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Modern Love essay; cited only as the origin of the popular belief, not as evidence."
+      }
+    },
+    {
+      "key": "mn-58",
+      "title": "Abhaya Sutta: To Prince Abhaya (MN 58)",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "url": "https://www.accesstoinsight.org/tipitaka/mn/mn.058.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Translation of an early Buddhist text (Majjhima Nikaya 58)."
+      }
+    },
+    {
+      "key": "bodhi-eightfold-path",
+      "title": "The Noble Eightfold Path: The Way to the End of Suffering",
+      "authors": [
+        "Bhikkhu Bodhi"
+      ],
+      "publication_year": 1984,
+      "type": "book",
+      "url": "https://www.accesstoinsight.org/lib/authors/bodhi/waytoend.html",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "chapter": "IV. Right Speech"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In the \"Fast Friends\" method (the \"36 questions\"), two people take turns with questions that start light and slowly get more personal: one reads a question aloud, both answer, then the other reads the next. The original took about 45 minutes.",
+      "scope": "The lab procedure as described by three research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Later studies vary the length; the one couples study used two 15-minute sets."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pairs do sharing tasks over 45 minutes that slowly get more intense.",
+          "source_excerpt": "Over a 45-min period subject pairs carry out self-disclosure and relationship-building tasks that gradually escalate in intensity"
+        },
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 578",
+          "evidence_summary": "Partners alternate reading the slip aloud and both carry out the task on it.",
+          "source_excerpt": "one of the members of the couple (in alternating order) should read the slip aloud, after which both partners should carry out the activity listed on the slip"
+        },
+        {
+          "source": "sprecher-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names the Fast Friends procedure as a method for creating closeness between people meeting for the first time.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Aron and colleagues built it as a lab method for creating a feeling of closeness between people who had just met, not as a way to build a real relationship and not as a therapy.",
+      "scope": "The authors' stated aim; later researchers describe it the same way.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Using it between partners or friends goes beyond what it was designed for."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Presents a method for creating closeness in an experiment.",
+          "source_excerpt": "A practical methodology is presented for creating closeness in an experimental context"
+        },
+        {
+          "source": "sprecher-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says it was created as an experimental procedure to test what leads to first closeness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "In the one couples study on avoidance, partners took turns on Aron's questions for two 15-minute sets (30 minutes in all), both answering, and were told it was fine not to finish and to take as long as they needed on each.",
+      "scope": "One study's protocol (Stanton and colleagues, Study 3).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The session also included 30 minutes of partner stretching with touch, so the questions were not tested on their own."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 578",
+          "evidence_summary": "Two 15-minute sets of slips; reassured it was not essential to finish; encouraged to take their time.",
+          "source_excerpt": "Participants were reassured that it was not essential that they complete all of the activities and questions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Researchers think closeness grows from sharing that goes both ways, builds step by step and is met with understanding: each person opens up a little more and feels the other respond.",
+      "scope": "A researchers' view, partly tested in studies of strangers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The tests are with strangers, and one supporting analysis was exploratory."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The tasks slowly increase in how personal they are.",
+          "source_excerpt": "gradually escalate in intensity"
+        },
+        {
+          "source": "leckfor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes intimate conversation as two-way sharing plus responsiveness; less sharing went with feeling less understood and less close.",
+          "source_excerpt": "intimate conversation comprised of reciprocal self-disclosure and responsiveness"
+        },
+        {
+          "source": "sprecher-treger-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling responded to, enjoyment and feeling liked explained the link between two-way sharing and liking.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "The authors of the one couples study guessed that, for more avoidant people, the task gave a manageable amount of closeness in which feared reactions like being ignored did not happen, which may weaken the belief that partners don't respond. Untested.",
+      "scope": "The authors' speculation in their discussion; nothing in the study tested it.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A guess, not a finding; never say it works like exposure therapy."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "General Discussion, p. 583",
+          "evidence_summary": "The authors suggest the tasks may have given avoidant people manageable closeness without the feared consequences.",
+          "source_excerpt": "exposed more avoidant persons to a manageable amount of intimacy with their partner, without feared negative consequences being realized"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "With strangers, taking turns on questions that slowly get more personal gives more feeling of closeness than small talk. This has held in several studies where pairs were assigned by chance, face to face, over video and by text.",
+      "scope": "Mostly students meeting for the first time; closeness rated right after one conversation.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Nothing says how long the feeling lasts, and it is about strangers, not partners."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 1",
+          "evidence_summary": "More closeness after the question tasks than after small-talk tasks.",
+          "source_excerpt": "Study 1 found greater postinteraction closeness with these tasks versus comparable small-talk tasks"
+        },
+        {
+          "source": "sprecher-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In randomly assigned stranger pairs, the closeness task gave more closeness than small talk, by video or face to face.",
+          "source_excerpt": null
+        },
+        {
+          "source": "leckfor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "286 stranger pairs: more connection after intimate talk than small talk, face to face and by text.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In Aron's studies, the closeness effect did not depend on the pair agreeing on views, expecting to like each other, or being told to try to get close.",
+      "scope": "Strangers, in one paper's later studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are results showing no difference, from strangers only."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 2 and 3",
+          "evidence_summary": "No closeness effects for matching on attitudes, expecting mutual liking, or making closeness an explicit goal.",
+          "source_excerpt": "whether getting close was made an explicit goal"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In one lab study of strangers, taking turns, both sharing in the same conversation, led to more liking than one person sharing while the other listened and then swapping.",
+      "scope": "One lab study of strangers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Not tested between partners."
+      ],
+      "evidence": [
+        {
+          "source": "sprecher-treger-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pairs who took turns reported more attraction than pairs who shared one after the other.",
+          "source_excerpt": "Turn-taking (vs. sequentially) disclosing dyads reported greater degrees of attraction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "One small lab study of 70 couples found that more avoidant partners who did the 30-minute question talk (plus partner stretching) rated the relationship higher right after, shared more over 10 days, and were a little less avoidant about six weeks later.",
+      "scope": "One unreplicated study; mostly young dating couples; compared with word games and stretching alone.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The avoidance result was small and only just passed the usual statistical bar; questionnaires only; never say it reduces or fixes avoidance."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Results, pp. 579-580",
+          "evidence_summary": "For more avoidant partners: higher relationship quality, more daily sharing, and lower avoidance one month after the diary period.",
+          "source_excerpt": "b = −.17, t(63) = −2.07, p = .04"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In the same study, less avoidant people showed no clear change in relationship rating, sharing or avoidance, nobody's anxiety about the relationship changed, and couples did not spend more time together.",
+      "scope": "One study of 70 couples.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Results showing no change in a small sample are weak evidence of no effect."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Results",
+          "evidence_summary": "No significant simple effects for less avoidant people; anxiety and time together not affected by condition.",
+          "source_excerpt": "not meaningfully influenced by experimental condition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "In the study, more avoidant people enjoyed the talking task less, said they shared less and found it less intimate, whichever version they did, yet they were the ones who gained. It was a general avoidance effect, not a dislike of the closeness questions.",
+      "scope": "One study; enjoyment was two questionnaire items.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never say avoidant people dislike closeness exercises in particular."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Results, p. 579",
+          "evidence_summary": "Main effect of avoidance on sharing, intimacy and enjoying the discussion task; enjoyment did not differ by condition.",
+          "source_excerpt": "did not vary as a function of experimental condition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "The one study has real limits: 70 couples (100 were planned), no advance registration reported, questionnaires only, one 2-hour lab visit, the questions bundled with partner stretching that involved touch, mostly young dating couples, and low average avoidance.",
+      "scope": "The design of Stanton and colleagues' Study 3.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The questions alone were never tested for avoidance."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 577; General Discussion, pp. 583-585",
+          "evidence_summary": "Planned 100 couples but got 70; 2-hour session; mostly dating couples; low avoidance means; relies on self-report.",
+          "source_excerpt": "We originally intended to collect data from 100 couples, but in the time period allotted for data collection we obtained 70"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "No repeat of the avoidance result has been found, and the same lab's earlier single-study avoidance finding (on making amends) failed three large repeat attempts that were planned and registered in advance.",
+      "scope": "Based on searches; the failed finding was on a different topic.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not finding a repeat is not proof none exists."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-campbell-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three preregistered replication attempts failed to repeat the lab's initial avoidance finding.",
+          "source_excerpt": "failed to replicate our initial findings"
+        },
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3",
+          "evidence_summary": "The result that has not been repeated.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Between existing partners the effect is weaker and mixed: couples doing the questions alone gained no passionate love over small talk, and in another couples study closeness and sharing were only a little higher.",
+      "scope": "Two couples studies; small groups in one.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study measured passionate love, not closeness."
+      ],
+      "evidence": [
+        {
+          "source": "welker-2014",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Fast Friends with other couples raised passionate love; doing it alone with one's partner did not.",
+          "source_excerpt": "similar interactions alone with one's partner did not"
+        },
+        {
+          "source": "chin-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "105 couples; the high-closeness group shared and felt only marginally more.",
+          "source_excerpt": "disclosed marginally more and felt marginally closer"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Not known: whether it works outside a lab or when an AI suggests it; whether repeating it helps; whether the questions or the stretching did the work; whether it helps with friends; whether change lasts past about six weeks; whether it helps very avoidant or single people.",
+      "scope": "Gaps in one study's design, plus searches that found nothing further.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational work found short-term drops in avoidance that did not hold over 8 to 12 months."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3 design; General Discussion, p. 585",
+          "evidence_summary": "One lab session, bundled stretching, romantic couples only; authors call for research on avoidant people not in relationships.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bayraktaroglu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive relationship events predicted short-term drops in avoidance but not over 8 to 12 months.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "More avoidant people tend to share less with partners, and when they do share they lean towards good news, things that show they are capable, and things that don't make them look vulnerable.",
+      "scope": "Correlational studies of dating couples and adults in close relationships.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows a link, not a cause; self-report."
+      ],
+      "evidence": [
+        {
+          "source": "bradford-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 113 dating couples, avoidance strongly predicted less disclosure.",
+          "source_excerpt": "avoidance strongly predicted dispositional measures of disclosure"
+        },
+        {
+          "source": "sun-jakubiak-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance predicted less sharing and a preference for positive, competence-showing, non-vulnerable events.",
+          "source_excerpt": "events that avoided vulnerability"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "People meeting strangers expect deep talk to be more awkward than it turns out, and underestimate how much the other person cares; with close friends, family or partners their guesses are more accurate.",
+      "scope": "A series of experiments, mostly with strangers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Less awkward than you feared\" may not carry over to partners."
+      ],
+      "evidence": [
+        {
+          "source": "kardas-2022",
+          "stance": "supports",
+          "source_locator": "Abstract; Experiment 5",
+          "evidence_summary": "Deep conversations felt less awkward than expected; predictions were more accurate with close others.",
+          "source_excerpt": "felt less awkward, and created more connectedness and happiness, than the participants themselves expected"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "When a partner pressed for change, more avoidant people got angrier and pulled away; this eased when the partner respected their independence and showed they were valued.",
+      "scope": "Observed conflict talks in 180 couples, not invitations to a closeness exercise.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step to pushing for closeness is an inference; say pushing tends to backfire, not that it is proven to."
+      ],
+      "evidence": [
+        {
+          "source": "overall-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidant partners showed more anger and withdrawal when pressed to change, eased by softer communication.",
+          "source_excerpt": "avoidant targets showed greater anger and withdrawal when they were the target of their partner's influence"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Who you open up to matters: telling personal things has upsides and downsides, and choosing someone discreet who won't judge you is key.",
+      "scope": "One short review about personal secrets, not everyday sharing.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not tested as a step in this practice."
+      ],
+      "evidence": [
+        {
+          "source": "kelly-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Revealing secrets is a trade-off; a wise choice depends on finding a discreet, non-judging confidant.",
+          "source_excerpt": "Making a wise decision to reveal a personal secret hinges on finding an appropriate confidant"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Very personal sharing is not always welcomed: whether opening up leads to liking depends on the setting and the kind of sharing.",
+      "scope": "A meta-analysis (a study combining many studies) of sharing and liking.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Gives conditions, not a direct test of sharing too much too soon."
+      ],
+      "evidence": [
+        {
+          "source": "collins-miller-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links between sharing and liking depend on study setting, type of sharing and gender.",
+          "source_excerpt": "moderated by a number of variables, including study paradigm, type of disclosure, and gender of the discloser"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "A partner's support does not reliably ease attachment worries, and more avoidant people can react badly to half-hearted help while doing better with clear, full help.",
+      "scope": "A systematic review and one couples study, about support rather than shared conversation.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Mostly correlational, with emotion outcomes."
+      ],
+      "evidence": [
+        {
+          "source": "mosannenzadeh-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Partner support buffered attachment insecurity in only nine percent of analyses.",
+          "source_excerpt": "Partner support buffered the effect of attachment insecurity on emotions in nine percent of all analyses"
+        },
+        {
+          "source": "girme-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Highly avoidant people reacted worse to low-to-moderate practical support and better to high support.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "More avoidant people may miss some of the warmth that comes back: in observed couples' talks they underestimated their partner's responsiveness and were less accurate at reading a partner's positive feelings.",
+      "scope": "Correlational lab studies of couples talking about good news and love.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Word as \"may\", never as a flaw in the person."
+      ],
+      "evidence": [
+        {
+          "source": "shallcross-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidant partners underestimated their partner's responsiveness compared with observers.",
+          "source_excerpt": "Avoidantly attached individuals also underestimated their partners' responsiveness relative to observer ratings"
+        },
+        {
+          "source": "gauvin-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More avoidant people were less accurate at reading their partner's positive emotions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "If someone's partner frightens, controls, threatens or hurts them, a closeness exercise is never suggested; Zeph follows its safety path. Couples-work guidance screens for battering and often doesn't see such couples together, so this may not suit and could add risk.",
+      "scope": "Guidance from couples therapy, a neighbouring field; not a test of this practice.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never say it is proven to harm; Zeph does not judge whether abuse is happening."
+      ],
+      "evidence": [
+        {
+          "source": "bograd-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sets out screening and criteria for excluding couples from joint therapy where there is battering.",
+          "source_excerpt": "Which couples can be safely treated with conjoint therapy?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "It isn't for pressuring someone who doesn't want to do it: pressing a reluctant partner tends to bring anger and pulling away, and even in the lab people were told they could stop or skip.",
+      "scope": "Joins an observational conflict study to the lab instructions; no study tests pressuring someone into the questions.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "An inference from neighbouring research."
+      ],
+      "evidence": [
+        {
+          "source": "overall-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidant partners pressed to change showed more anger and withdrawal.",
+          "source_excerpt": "greater anger and withdrawal"
+        },
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 578",
+          "evidence_summary": "Participants were told it was not essential to complete all the questions.",
+          "source_excerpt": "it was not essential that they complete all of the activities and questions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "For the avoidance aim it was tested only with couples together three months or more; in a very new or on-and-off relationship it is untested, and very personal sharing too early may not suit.",
+      "scope": "A gap in what was tested, not evidence of harm.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "With strangers the questions did build closeness, so this is not a ban on new relationships."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Participants",
+          "evidence_summary": "Couples had been together 3 months to 15 years.",
+          "source_excerpt": "relationships lasting 3 months to 15 years"
+        },
+        {
+          "source": "collins-miller-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether sharing leads to liking depends on the setting and kind of sharing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, a closeness exercise is not the response: hopelessness and low mood are real, if modest, warning signs, so safety comes first. No study tests this practice in a crisis.",
+      "scope": "A risk finding from long-term studies joined to Zeph's safety rule.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The finding predicts poorly for any one person; never tell someone they are at risk."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood predicted later suicidal thoughts and acts, though more weakly than expected.",
+          "source_excerpt": "Overall prediction was weaker than anticipated"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Aron's list includes heavy questions, for example about one's \"most terrible memory\" and about death. For someone whose grief or painful memories are raw, those questions, or the whole exercise, may not suit; skipping them is allowed.",
+      "scope": "An inference from the question content; no study tests harm from the questions.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never say it will re-open trauma; say it may not suit."
+      ],
+      "evidence": [
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Appendix (question list)",
+          "evidence_summary": "The published list includes questions about one's most terrible memory and about death.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 578",
+          "evidence_summary": "It was not essential to complete all questions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "It needs a willing person the user feels safe with. It was tested only in couples, and the researchers note that avoidant people who are not in a relationship might detach from such tasks instead.",
+      "scope": "A scope note and the authors' guess, not data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The authors' point about single people is a guess."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "General Discussion, p. 585",
+          "evidence_summary": "Avoidant people not in a relationship may detach when asked to do intimacy tasks.",
+          "source_excerpt": "deactivate the attachment system and detach"
+        },
+        {
+          "source": "kelly-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Choosing an appropriate confidant is key.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Mindfulness courses for couples and meditating together are not shown to ease avoidance: one 8-week couples course improved closeness in happy couples, but no meditation trial reviewed found avoidance fell.",
+      "scope": "One trial with non-distressed couples and a small systematic map.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A look-alike, not part of this practice."
+      ],
+      "evidence": [
+        {
+          "source": "carson-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Randomised wait-list trial in relatively happy couples improved satisfaction and closeness; no avoidance outcome.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gazder-2025",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Of the studies measuring avoidance, none found it fell after mindfulness, loving-kindness or compassion meditation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "It is not couples therapy: there is no therapist, it is one structured exchange, and it avoids conflict topics. The researchers picked it partly because it does not ask people to discuss a deep conflict.",
+      "scope": "Describes the study task; no source compares it directly with couples therapy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It cannot stand in for help with a relationship in serious trouble."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3 introduction, p. 577",
+          "evidence_summary": "The task suits avoidant people because it does not require discussing a deep conflict.",
+          "source_excerpt": "it does not require them to discuss a deep conflict"
+        },
+        {
+          "source": "bograd-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Couples therapy is therapist-led, with screening and assessment before joint work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "A common belief, spread by a 2015 New York Times essay, is that the 36 questions make anyone fall in love. The study measured a short-term feeling of closeness between strangers, not love, and couples doing the questions alone gained no passionate love.",
+      "scope": "A correction to a popular belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Mention the belief only to correct it."
+      ],
+      "evidence": [
+        {
+          "source": "catron-2015",
+          "stance": "contradicts",
+          "source_locator": "Essay title",
+          "evidence_summary": "The essay that popularised the belief that the questions lead to love; origin of the myth only.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The outcome measured was closeness right after the conversation.",
+          "source_excerpt": "postinteraction closeness"
+        },
+        {
+          "source": "welker-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Couples doing it alone showed no rise in passionate love.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "definition",
+      "statement": "The early Buddhist texts describe the Buddha as saying true and helpful things with \"a sense of the proper time\"; Bhikkhu Bodhi reads right speech as speech that \"promotes friendship and harmony\". This is a tradition's view.",
+      "scope": "A tradition's teaching on speech; a loose parallel, not evidence about this practice.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The texts are about good speech in general, not about opening up to a partner."
+      ],
+      "evidence": [
+        {
+          "source": "mn-58",
+          "stance": "supports",
+          "source_locator": "MN 58",
+          "evidence_summary": "True, beneficial words said with a sense of the proper time.",
+          "source_excerpt": "he has a sense of the proper time for saying them"
+        },
+        {
+          "source": "bodhi-eightfold-path",
+          "stance": "supports",
+          "source_locator": "Chapter IV, Right Speech",
+          "evidence_summary": "Right speech promotes friendship and harmony, as the opposite of divisive speech.",
+          "source_excerpt": "speech that promotes friendship and harmony"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "finding",
+      "statement": "Dose: the study used one 30-minute session (two 15-minute sets of questions), once, inside a 2-hour lab visit, then checked people over 10 days and a month after that. No everyday dose has been tested, and repeating it has never been studied.",
+      "scope": "One lab study of couples; with strangers, one 45-minute session.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The 30 minutes came bundled with 30 minutes of partner stretching."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method, p. 578",
+          "evidence_summary": "30-minute discussion task in a 2-hour session; 10-day diary; follow-up one month later.",
+          "source_excerpt": "the total interaction time was 30 min"
+        },
+        {
+          "source": "aron-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "With strangers, one session over 45 minutes.",
+          "source_excerpt": "Over a 45-min period"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "limitation",
+      "statement": "Only the core is tested: taking turns on questions that start light, both answering, free to skip or stop. Choosing a safe person, solo prep, asking first, skipping heavy questions, comparing with what you feared and a later small share are untested suggestions.",
+      "scope": "Each adapted step rests on a view, an indirect study or an inference.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never present the adapted steps as tested parts."
+      ],
+      "evidence": [
+        {
+          "source": "stanton-2017",
+          "stance": "supports",
+          "source_locator": "Study 3, Method and Results",
+          "evidence_summary": "The tested core and its instructions; the 10-day sharing result the later-share step is inferred from.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kelly-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Choice of confidant matters (indirect support for choosing who).",
+          "source_excerpt": null
+        },
+        {
+          "source": "kardas-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Expectations of awkwardness are off with strangers and more accurate with close others.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sun-jakubiak-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidant people already share good news and wins more easily (basis of the easy-shares prep).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "finding",
+      "statement": "With strangers, the questions worked over video about as well as face to face, and by text too, though people shared less by text.",
+      "scope": "Strangers only; not tested with partners at a distance.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Untested with partners who live apart."
+      ],
+      "evidence": [
+        {
+          "source": "sprecher-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No differences in closeness or liking between video chat and face to face.",
+          "source_excerpt": "No significant differences in outcomes (e.g., closeness, liking) were found based on mode of communication"
+        },
+        {
+          "source": "leckfor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The intimate-talk effect held by text, but texting led to less sharing.",
+          "source_excerpt": "texting (vs. face-to-face) interactions led to lower self-disclosure"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "targets": [
+      "avoidant-attachment"
+    ]
+  },
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T06:49:26.036510+00:00"
+  }
+}

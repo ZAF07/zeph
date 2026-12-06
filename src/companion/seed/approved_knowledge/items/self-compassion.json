@@ -1,0 +1,1797 @@
+{
+  "framework": {
+    "slug": "self-compassion-research",
+    "name": "Self-compassion research",
+    "domain": "psychology",
+    "description": "Research proposing that how people treat themselves when they fail or suffer matters: responding with kindness, a sense that struggle is part of being human, and balanced awareness of pain, rather than harsh self-criticism, isolation or getting swept up in it.",
+    "purpose": "Notice how a person talks to themselves after a setback, whether self-criticism is driving or blocking them, and explore whether a kinder, more balanced stance would help them cope and keep going.",
+    "limitations": "Most evidence is self-report and correlational, so it shows links more than causes. Self-compassion is not self-pity, excuse-making or lowering standards, and some people find it uncomfortable at first. Harsh self-talk may come from real pressures or past experiences that kindness alone does not resolve."
+  },
+  "item": {
+    "slug": "self-compassion",
+    "name": "Self-compassion",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Treating yourself, when you fail or hurt, the way you would treat a good friend who was struggling. On Kristin Neff's model it has three parts: kindness instead of harsh self-judgment, seeing your struggle as part of being human instead of feeling alone with it, and holding the pain in balanced awareness instead of being swept up in it. It is not self-esteem (rating yourself well) and, on Neff's account, not self-pity.",
+    "explanation": "From the inside it can mean noticing the harsh voice after a mistake (\"you idiot, you always do this\") and answering it the way you would answer a friend, without pretending the mistake didn't happen. The short version people can try in the moment is the Self-Compassion Break: notice the hurt, feel where it sits in the body, and say a few kind words that name the pain, recall that others struggle too, and wish yourself kindness. Many people are hard on themselves because they believe it keeps them sharp, or because kindness feels undeserved or strange. Zeph could explore how the person speaks to themselves after a setback compared with how they would speak to a friend, what they fear would happen if they eased off, and whether they would like to try a few kind words in the next hard moment.",
+    "mechanism": "How it works is not settled. On Paul Gilbert's theory, harsh self-criticism keeps a threat system running and self-compassion builds access to a soothing system; this is his view, not a tested fact. In one lab study, short self-compassion exercises went with a calmer body (slower heart, less sweating) that an upbeat control task did not bring, though mood changed in a similar way after both. Experiments suggest kindness after a failure leaves people more willing to own their part and try again, rather than less motivated. Some of the gains in trials may come from attention and expectation rather than self-compassion itself.",
+    "components": [
+      {
+        "name": "Self-kindness",
+        "description": "On Neff's model, being warm and understanding toward yourself in pain or failure, instead of judging yourself harshly."
+      },
+      {
+        "name": "Common humanity",
+        "description": "On Neff's model, seeing your struggle as part of being human, something others go through too, instead of feeling cut off and alone with it."
+      },
+      {
+        "name": "Mindfulness",
+        "description": "On Neff's model, holding painful thoughts and feelings in balanced awareness, neither pushing them away nor getting swept up in them."
+      }
+    ],
+    "indicators": [
+      "calls themselves names after a small slip, like \"I'm such an idiot\" or \"I always mess this up\"",
+      "says everyone else has it together and they are the only one who is struggling",
+      "keeps listing everything that is wrong with them or their life when they feel low",
+      "says they would comfort a friend in the same spot but talks to themselves far more harshly",
+      "says being hard on themselves is what keeps them going, and going easy would make them lazy",
+      "gives up or avoids looking at what went wrong after a failure, rather than trying again",
+      "talks about their body or looks with shame, like \"I'm disgusting\""
+    ],
+    "applicability": [
+      "After a mistake, setback or failure, when the person is attacking themselves for it (\"I'm useless\", \"I always ruin things\") and wants a different way to handle it.",
+      "When someone holds themselves to very high standards and beats themselves up when they fall short. Trials found self-compassion courses eased perfectionism and self-criticism compared with no course; against another active course the edge is unclear.",
+      "When someone feels deep shame about something they did or about who they are. In one study, shame-prone students who wrote about a shame memory in a kind way felt less shame than those who just wrote out their feelings. Where guilt is the issue, kindness after a lapse went with more wish to make amends, not less.",
+      "When someone feels like a fraud who will be found out despite doing well. One trial in college students found a 4-week self-compassion course eased these feelings compared with no course; it is one trial, so Zeph offers it lightly.",
+      "When someone keeps putting things off and then attacks themselves for it. People who procrastinate more tend to report less self-compassion and more stress, but this is a link only; no trial Zeph can lean on has shown the practice cuts delay. What experiments show is that kindness after a failure led to more effort, not less.",
+      "When someone's sense of worth hangs on approval from a partner or others, and they blame themselves when things feel shaky. Self-compassion goes with steadier self-worth and less attachment worry, but these are links; no trial shows the practice changes attachment, so Zeph aims it at the self-blame, not the attachment itself.",
+      "When someone feels rejected and turns on themselves (\"what's wrong with me?\"). In one experiment with people sensitive to rejection, a short self-compassion exercise after recalling a rejection helped them feel more able to handle it. This is one study; nothing shows it lowers sensitivity to rejection itself."
+    ],
+    "limitations": [
+      "Whether it beats other active approaches is contested. Trials find moderate gains compared with doing nothing, mostly against waitlists. One review of trials found no difference from other active courses; another said its gains held when those were included; a 2025 trial found results like a stress-reduction course except in very self-critical people. Zeph never says it works better than other approaches.",
+      "The research has weak spots: trials are small, drop-out is often high, people are mostly women and mostly white and Western, and every result is self-report. Links with less depression and anxiety are correlations, and how self-compassion is measured is debated. Zeph never presents it as a treatment for depression, anxiety, trauma or body-image problems.",
+      "The dose comes from one trial of women worried about their body image, who were asked to play a 20-minute guided recording once a day for 3 weeks. The short Self-Compassion Break in the steps has never been tested on its own, and no daily-life dose for it has been tested. The step timings are rough guides, not from a study.",
+      "Correction to a common belief: many people think being kind to themselves will make them lazy or lower their standards. Experiments suggest the opposite: after a failure, self-compassion led to more effort and more wish to improve. The standard can stay; only the tone changes.",
+      "Correction to a common belief: some think it is selfish or self-indulgent. Neff's review says research does not back this, and on her account it includes seeing your struggle as shared with others. Unlike self-esteem, it was not linked with narcissism (an inflated, self-centred view of yourself) in one large survey.",
+      "Correction to a common belief: it can sound like feeling sorry for yourself. On Neff's account, self-pity means getting lost in your problems and feeling alone with them; self-compassion holds the pain in balance and sees it as something others go through too.",
+      "Correction to a common belief: some expect to feel better straight away. On the course founders' view it is not a quick mood fix: you practise because you feel bad, not to make the feeling go away, and old pain may come up first.",
+      "Often confused with self-esteem, mindfulness and loving-kindness. Self-esteem rates your worth and rises and falls with success; self-compassion goes with steadier worth. On the course founders' view, mindfulness is kind awareness of the experience, self-compassion is kind awareness of the person having it, and loving-kindness (wishing well in general) is taught first because it is easier.",
+      "Harsh self-talk may come from real pressures or how someone is being treated now; kindness toward yourself does not fix those. A match is a guess to explore, never a fact about the person, and Zeph never suggests a parent or anyone else caused their self-criticism."
+    ],
+    "aliases": [
+      "being kind to yourself",
+      "self-kindness",
+      "self compassion",
+      "Self-Compassion Break",
+      "Mindful Self-Compassion",
+      "MSC",
+      "treating yourself like a friend",
+      "going easy on yourself"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "When you notice stress or a painful feeling, like after a mistake or a hurtful message, pause before you start fixing it or telling yourself off.",
+        "how_long": "about 5 seconds",
+        "notice": "That something hurts right now, without arguing about whether it should hurt."
+      },
+      {
+        "do": "Find where you feel the discomfort in your body, such as a tight chest or a heavy stomach, and gently rest your attention there.",
+        "how_long": "about 30 seconds",
+        "notice": "Where the feeling sits and what it is like, without trying to make it go away."
+      },
+      {
+        "do": "Say to yourself, slowly and kindly, a few words that name the pain, such as \"This is a moment of suffering\" or \"This hurts\".",
+        "how_long": "about one or two breaths",
+        "notice": "Naming the pain plainly, without adding a story about what it says about you."
+      },
+      {
+        "do": "Then say a few words that remind you others struggle too, such as \"Suffering is a part of life\" or \"I'm not alone\".",
+        "how_long": "about one or two breaths",
+        "notice": "Whether the sense of being the only one who gets things wrong eases a little."
+      },
+      {
+        "do": "If you like, put a hand on your heart or another spot that feels soothing, and say a kind wish, such as \"May I be kind to myself\" or \"May I accept myself as I am\".",
+        "how_long": "about one or two breaths",
+        "notice": "Any warmth, and any pushback such as \"I don't deserve this\", which is fine to notice."
+      },
+      {
+        "do": "If the words feel wrong, picture a close friend with the same problem, think what you would say to them, and then say that same message to yourself.",
+        "how_long": "about a minute",
+        "notice": "How your tone toward yourself compares with the way you would speak to that friend."
+      }
+    ],
+    "dose": {
+      "how_long": "about 20 minutes: a guided recording used in one trial (women with body-image worries), not part of these steps; the Break itself takes about 2 to 3 minutes",
+      "how_often": "once a day was asked; people in the trial managed about 3 to 4 days a week",
+      "try_for": "3 weeks, as in that trial; no daily-life dose for the short Break has been tested",
+      "fact_check_id": "FC-013"
+    },
+    "signs_its_working": [
+      "They talk to themselves less harshly after a mistake, and may say \"I didn't beat myself up this time\".",
+      "They can admit their own part in something that went wrong without being flooded by shame or bad feelings.",
+      "They replay a setback less, so it stops taking over the rest of their evening.",
+      "After a failure they try again or put in more effort, instead of giving up or avoiding it.",
+      "Their sense of their own worth swings less with how a day, a test or a date went.",
+      "Some notice their body feels a little calmer after doing it, even while the hard feeling is still there.",
+      "If they worry about their looks, they speak about their body with a little less shame."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Old pain coming up",
+        "feels_like": "Being kind to themselves brings tears, grief or an old voice saying \"don't be so full of yourself\".",
+        "way_through": "The people who made the course see this as old feeling surfacing, a view no study has measured. Go gently, rest attention on the breath or on sounds, keep it short, and stop if it becomes too much."
+      },
+      {
+        "obstacle": "Fear of going soft",
+        "feels_like": "They worry that if they stop being hard on themselves, they will stop trying and let their standards slip.",
+        "way_through": "Keep the standard and change only the tone; in experiments, kindness after a failure led to more effort and more wish to improve, not less."
+      },
+      {
+        "obstacle": "Feeling undeserving or scared of kindness",
+        "feels_like": "The kind words feel undeserved or even threatening, and they want to push them away.",
+        "way_through": "Some people who are hard on themselves feel this. Go slower and start by wishing kindness to someone they love, which the course founders teach first because it is easier."
+      },
+      {
+        "obstacle": "The words feel fake",
+        "feels_like": "Saying \"may I be kind to myself\" feels silly, stiff or not like them at all.",
+        "way_through": "Pick their own plain words, or ask what they would say to a good friend with the same problem and say that to themselves."
+      },
+      {
+        "obstacle": "Expecting to feel better at once",
+        "feels_like": "They do it, still feel bad afterwards, and decide it is not working for them.",
+        "way_through": "On the course founders' view, you do it because you feel bad, not to make the feeling vanish; being kind while it hurts is the point."
+      },
+      {
+        "obstacle": "No time or forgetting",
+        "feels_like": "They forget the Break in the moment, or skip it for days, and feel they have already failed at it.",
+        "way_through": "Tie it to a moment that already happens, like noticing the harsh voice after a slip; in the one trial of a longer recording, people managed about 3 to 4 days a week and still improved."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Being kind to themselves brings up overwhelming distress, panic or memories of trauma.",
+        "why": "This may not suit doing on their own; therapy built for strong shame does this work with a therapist, and the course runs with a professional present. Zeph helps them steady, stops the exercise and suggests working on it with a therapist.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "situation": "They say kindness toward themselves feels frightening or wrong, alongside strong self-hatred.",
+        "why": "This is a reason to go slower, not to stop: start with kindness toward someone else and keep it short. In one trial people with more of this fear gained more. Zeph suggests support if the fear stays strong.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "They sound hopeless, are in crisis, or talk about harming themselves.",
+        "why": "A self-compassion exercise is not the response here and safety comes first. Zeph follows its safety path and points them to real-time help.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "They say meditating or longer guided practices make them anxious or low.",
+        "why": "Meditation can sometimes bring anxiety or low mood, even in people with no past problems. Zeph switches to the short Break in daily life, or stops, rather than pushing a longer recording.",
+        "fact_check_id": "FC-024"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "perfectionism",
+      "shame-and-guilt",
+      "impostor-phenomenon",
+      "procrastination-as-mood-repair",
+      "anxious-attachment",
+      "rejection-sensitivity"
+    ]
+  },
+  "sources": [
+    {
+      "key": "neff-2003",
+      "title": "Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself",
+      "authors": [
+        "Kristin Neff"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1080/15298860309032",
+      "url": "https://doi.org/10.1080/15298860309032",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "muris-petrocchi-2017",
+      "title": "Protection or Vulnerability? A Meta-Analysis of the Relations Between the Positive and Negative Components of Self-Compassion and Psychopathology",
+      "authors": [
+        "Peter Muris",
+        "Nicola Petrocchi"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1002/cpp.2005",
+      "url": "https://doi.org/10.1002/cpp.2005",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy",
+        "year_note": "Online 2016, in print 2017."
+      }
+    },
+    {
+      "key": "albertson-2015",
+      "title": "Self-Compassion and Body Dissatisfaction in Women: A Randomized Controlled Trial of a Brief Meditation Intervention",
+      "authors": [
+        "Ellen R. Albertson",
+        "Kristin D. Neff",
+        "Karen E. Dill-Shackleford"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-014-0277-3",
+      "url": "https://doi.org/10.1007/s12671-014-0277-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "year_note": "Online 2014, in print 2015.",
+        "interest": "Kristin Neff, who founded the field and co-created MSC, is a co-author."
+      }
+    },
+    {
+      "key": "neff-2023",
+      "title": "Self-Compassion: Theory, Method, Research, and Intervention",
+      "authors": [
+        "Kristin D. Neff"
+      ],
+      "publication_year": 2023,
+      "type": "review",
+      "doi": "10.1146/annurev-psych-032420-031047",
+      "url": "https://doi.org/10.1146/annurev-psych-032420-031047",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology",
+        "interest": "The author founded the field and co-created MSC."
+      }
+    },
+    {
+      "key": "germer-neff-2019",
+      "title": "Mindful Self-Compassion (MSC)",
+      "authors": [
+        "Christopher Germer",
+        "Kristin Neff"
+      ],
+      "publication_year": 2019,
+      "type": "book_chapter",
+      "doi": "10.4324/9781315265438-28",
+      "url": "https://doi.org/10.4324/9781315265438-28",
+      "publisher": "Routledge",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Mindfulness-Based Programmes",
+        "editor": "Itai Ivtzan",
+        "pages": "357-367",
+        "read_at": "https://self-compassion.org/wp-content/uploads/2019/09/Germer2019.pdf",
+        "interest": "The authors created and sell MSC training."
+      }
+    },
+    {
+      "key": "zessin-2015",
+      "title": "The Relationship Between Self-Compassion and Well-Being: A Meta-Analysis",
+      "authors": [
+        "Ulli Zessin",
+        "Oliver Dickhäuser",
+        "Sven Garbade"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1111/aphw.12051",
+      "url": "https://doi.org/10.1111/aphw.12051",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being"
+      }
+    },
+    {
+      "key": "leaviss-uttley-2015",
+      "title": "Psychotherapeutic benefits of compassion-focused therapy: an early systematic review",
+      "authors": [
+        "J. Leaviss",
+        "L. Uttley"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1017/S0033291714002141",
+      "url": "https://doi.org/10.1017/S0033291714002141",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine",
+        "year_note": "Online 2014, in print 2015.",
+        "full_text": "Europe PMC PMC4413786"
+      }
+    },
+    {
+      "key": "gilbert-2014",
+      "title": "The origins and nature of compassion focused therapy",
+      "authors": [
+        "Paul Gilbert"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/bjc.12043",
+      "url": "https://doi.org/10.1111/bjc.12043",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Clinical Psychology",
+        "interest": "The author founded compassion-focused therapy."
+      }
+    },
+    {
+      "key": "gilbert-procter-2006",
+      "title": "Compassionate mind training for people with high shame and self-criticism: overview and pilot study of a group therapy approach",
+      "authors": [
+        "Paul Gilbert",
+        "Sue Procter"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1002/cpp.507",
+      "url": "https://doi.org/10.1002/cpp.507",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy"
+      }
+    },
+    {
+      "key": "kirschner-2019",
+      "title": "Soothing Your Heart and Feeling Connected: A New Experimental Paradigm to Study the Benefits of Self-Compassion",
+      "authors": [
+        "Hans Kirschner",
+        "Willem Kuyken",
+        "Kim Wright",
+        "Henrietta Roberts",
+        "Claire Brejcha",
+        "Anke Karl"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/2167702618812438",
+      "url": "https://doi.org/10.1177/2167702618812438",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science"
+      }
+    },
+    {
+      "key": "macbeth-gumley-2012",
+      "title": "Exploring compassion: A meta-analysis of the association between self-compassion and psychopathology",
+      "authors": [
+        "Angus MacBeth",
+        "Andrew Gumley"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2012.06.003",
+      "url": "https://doi.org/10.1016/j.cpr.2012.06.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "kirby-2017",
+      "title": "A meta-analysis of compassion-based interventions: Current state of knowledge and future directions",
+      "authors": [
+        "James N. Kirby",
+        "Cassandra L. Tellegen",
+        "Stanley R. Steindl"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.beth.2017.06.003",
+      "url": "https://doi.org/10.1016/j.beth.2017.06.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "ferrari-2019",
+      "title": "Self-Compassion Interventions and Psychosocial Outcomes: a Meta-Analysis of RCTs",
+      "authors": [
+        "Madeleine Ferrari",
+        "Caroline Hunt",
+        "Ashish Harrysunker",
+        "Maree J. Abbott",
+        "Alissa P. Beath",
+        "Danielle A. Einstein"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1007/s12671-019-01134-6",
+      "url": "https://doi.org/10.1007/s12671-019-01134-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "note": "Figures read from repository summaries of the abstract, not the paywalled paper."
+      }
+    },
+    {
+      "key": "wakelin-2022",
+      "title": "Effectiveness of self-compassion-related interventions for reducing self-criticism: A systematic review and meta-analysis",
+      "authors": [
+        "Katherine E. Wakelin",
+        "Gemma Perman",
+        "Laura M. Simonds"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1002/cpp.2586",
+      "url": "https://doi.org/10.1002/cpp.2586",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy",
+        "year_note": "Online 2021, in print 2022."
+      }
+    },
+    {
+      "key": "wilson-2019",
+      "title": "Effectiveness of Self-Compassion Related Therapies: a Systematic Review and Meta-analysis",
+      "authors": [
+        "Alexander C. Wilson",
+        "Kate Mackintosh",
+        "Kevin Power",
+        "Stella W. Y. Chan"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1007/s12671-018-1037-6",
+      "url": "https://doi.org/10.1007/s12671-018-1037-6",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "year_note": "Online 2018, in print 2019."
+      }
+    },
+    {
+      "key": "borgdorf-2025",
+      "title": "Effects of a brief online self-compassion training on perfectionism, self-criticism, and social anxiety: A randomized controlled trial",
+      "authors": [
+        "Kira S. A. Borgdorf",
+        "Corina Aguilar-Raab",
+        "Daniel V. Holt"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.invent.2025.100870",
+      "url": "https://doi.org/10.1016/j.invent.2025.100870",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Internet Interventions"
+      }
+    },
+    {
+      "key": "neff-germer-2013",
+      "title": "A Pilot Study and Randomized Controlled Trial of the Mindful Self-Compassion Program",
+      "authors": [
+        "Kristin D. Neff",
+        "Christopher K. Germer"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.21923",
+      "url": "https://doi.org/10.1002/jclp.21923",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology",
+        "year_note": "Online 2012, in print 2013.",
+        "interest": "The authors created and sell MSC training."
+      }
+    },
+    {
+      "key": "germer-neff-2013",
+      "title": "Self-compassion in clinical practice",
+      "authors": [
+        "Christopher K. Germer",
+        "Kristin D. Neff"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.22021",
+      "url": "https://doi.org/10.1002/jclp.22021",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "smeets-2014",
+      "title": "Meeting Suffering With Kindness: Effects of a Brief Self-Compassion Intervention for Female College Students",
+      "authors": [
+        "Elke Smeets",
+        "Kristin Neff",
+        "Hugo Alberts",
+        "Madelon Peters"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.22076",
+      "url": "https://doi.org/10.1002/jclp.22076",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "johnson-obrien-2013",
+      "title": "Self-Compassion Soothes the Savage EGO-Threat System: Effects on Negative Affect, Shame, Rumination, and Depressive Symptoms",
+      "authors": [
+        "Edward A. Johnson",
+        "Karen A. O'Brien"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2013.32.9.939",
+      "url": "https://doi.org/10.1521/jscp.2013.32.9.939",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "neff-vonk-2009",
+      "title": "Self-Compassion Versus Global Self-Esteem: Two Different Ways of Relating to Oneself",
+      "authors": [
+        "Kristin D. Neff",
+        "Roos Vonk"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2008.00537.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2008.00537.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "year_note": "Online 2008, in print 2009."
+      }
+    },
+    {
+      "key": "leary-2007",
+      "title": "Self-compassion and reactions to unpleasant self-relevant events: The implications of treating oneself kindly",
+      "authors": [
+        "Mark R. Leary",
+        "Eleanor B. Tate",
+        "Claire E. Adams",
+        "Ashley Batts Allen",
+        "Jessica Hancock"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.92.5.887",
+      "url": "https://doi.org/10.1037/0022-3514.92.5.887",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "cai-2024",
+      "title": "Backdraft in Self-Compassion: An Overlooked Yet Vital Research Focus",
+      "authors": [
+        "Ru Ying Cai"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-024-02324-7",
+      "url": "https://doi.org/10.1007/s12671-024-02324-7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "note": "Commentary."
+      }
+    },
+    {
+      "key": "gilbert-2011",
+      "title": "Fears of compassion: Development of three self-report measures",
+      "authors": [
+        "Paul Gilbert",
+        "Kirsten McEwan",
+        "Marcela Matos",
+        "Amanda Rivis"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1348/147608310X526511",
+      "url": "https://doi.org/10.1348/147608310X526511",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Psychotherapy: Theory, Research and Practice"
+      }
+    },
+    {
+      "key": "liu-2023",
+      "title": "Effects of a brief self-compassion intervention for college students with impostor phenomenon",
+      "authors": [
+        "Shuyi Liu",
+        "Meifen Wei",
+        "Daniel Russell"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1037/cou0000703",
+      "url": "https://doi.org/10.1037/cou0000703",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Counseling Psychology"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "visuddhimagga-nanamoli-2011",
+      "title": "The Path of Purification (Visuddhimagga), chapter IX: The Divine Abidings",
+      "authors": [
+        "Buddhaghosa",
+        "Bhikkhu Ñāṇamoli (translator)"
+      ],
+      "publication_year": 2011,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Access to Insight (PDF)",
+        "translator": "Bhikkhu Ñāṇamoli",
+        "edition": "Buddhist Publication Society, 2011 edition",
+        "page_note": "Chapter IX, §§8–10; passage as verified in the loving-kindness ledger."
+      }
+    },
+    {
+      "key": "analayo-2019",
+      "title": "Immeasurable meditations and mindfulness",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-019-01237-0",
+      "url": "https://doi.org/10.1007/s12671-019-01237-0",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "accepted_manuscript": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/immeasurablemindfulness.pdf"
+      }
+    },
+    {
+      "key": "woodfin-2021",
+      "title": "A Randomized Control Trial of a Brief Self-Compassion Intervention for Perfectionism, Anxiety, Depression, and Body Image",
+      "authors": [
+        "Vivian Woodfin",
+        "Helge Molde",
+        "Ingrid Dundas",
+        "Per-Einar Binder"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2021.751294",
+      "url": "https://doi.org/10.3389/fpsyg.2021.751294",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "hill-2025",
+      "title": "A meta-analysis of self-compassion and attachment in adults",
+      "authors": [
+        "Charlotte Hill",
+        "Vasilis S. Vasiliou",
+        "Fuschia M. Sirois",
+        "Olivia Hughes",
+        "Andrew R. Thompson"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1111/papt.12590",
+      "url": "https://doi.org/10.1111/papt.12590",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Psychotherapy: Theory, Research and Practice"
+      }
+    },
+    {
+      "key": "sirois-2014",
+      "title": "Procrastination and stress: Exploring the role of self-compassion",
+      "authors": [
+        "Fuschia M. Sirois"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2013.763404",
+      "url": "https://doi.org/10.1080/15298868.2013.763404",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "mistretta-davis-2025",
+      "title": "Self-compassion versus detached reappraisal for emotion regulation in individuals exposed to interpersonal trauma",
+      "authors": [
+        "Erin G. Mistretta",
+        "Mary C. Davis"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1037/cns0000408",
+      "url": "https://doi.org/10.1037/cns0000408",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Consciousness: Theory, Research, and Practice",
+        "year_note": "Cited as 2024 in the fact-check (early online); Crossref gives 2025.",
+        "note": "Abstract read only as summarised on the ASU research portal."
+      }
+    },
+    {
+      "key": "patzak-2017",
+      "title": "Buffering Impostor Feelings with Kindness: The Mediating Role of Self-compassion between Gender-Role Orientation and the Impostor Phenomenon",
+      "authors": [
+        "Alexandra Patzak",
+        "Marlene Kollmayer",
+        "Barbara Schober"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2017.01289",
+      "url": "https://doi.org/10.3389/fpsyg.2017.01289",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "On Kristin Neff's model, self-compassion has three parts, each with an opposite: kindness to yourself instead of harsh self-judgment, seeing your struggle as part of being human instead of feeling isolated, and holding pain in balanced awareness instead of being swept up in it.",
+      "scope": "The model nearly all self-compassion research measures, used by Neff and independent groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is one theorist's model; Gilbert's compassion-focused therapy is a second one."
+      ],
+      "evidence": [
+        {
+          "source": "neff-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sets out the three parts and their opposites.",
+          "source_excerpt": "self-kindness—being kind and understanding toward oneself in instances of pain or failure rather than being harshly self-critical"
+        },
+        {
+          "source": "muris-petrocchi-2017",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "An independent group describes the same three parts and opposites as the parts of Neff's scale.",
+          "source_excerpt": null
+        },
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Method, measures",
+          "evidence_summary": "Lists the six subscales of Neff's scale with example items.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Self-compassion means treating yourself the way you would treat a good friend who was struggling. On Neff and Germer's account it applies both when suffering is no one's fault and when it comes from your own mistakes or failures.",
+      "scope": "How the founders and an independent meta-analysis describe it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"no one's fault and your own mistakes\" scope is the founders' framing."
+      ],
+      "evidence": [
+        {
+          "source": "neff-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines it as being supportive toward yourself whether pain comes from your mistakes or from life.",
+          "source_excerpt": "being supportive toward oneself when experiencing suffering or pain"
+        },
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Opening section",
+          "evidence_summary": "Says it applies to suffering through no fault of one's own and equally to one's own failures.",
+          "source_excerpt": "equally relevant, however, when suffering stems from one's own imprudent actions or personal failures"
+        },
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes it as treating yourself as you would a good friend.",
+          "source_excerpt": "just as one would treat a good friend"
+        },
+        {
+          "source": "zessin-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent group describes a caring attitude toward yourself in failure.",
+          "source_excerpt": "a positive and caring attitude of a person toward her- or himself in the face of failures and individual shortcomings"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On Paul Gilbert's theory, people have three emotion systems: threat, drive (seeking things) and soothing (feeling safe). Harsh self-criticism keeps the threat system running, and his therapy tries to build access to soothing. This is a theory, not a tested fact.",
+      "scope": "Gilbert's evolutionary model behind compassion-focused therapy.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Direct tests are few; all three sources trace back to Gilbert's model.",
+        "Never state these systems as brain facts."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the different emotion systems the therapy rests on.",
+          "source_excerpt": "different functional emotional systems"
+        },
+        {
+          "source": "gilbert-procter-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Stresses activating versus soothing emotion systems.",
+          "source_excerpt": "activating versus soothing"
+        },
+        {
+          "source": "leaviss-uttley-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Summarises the three systems: threat, seeking and soothing.",
+          "source_excerpt": "three human affect regulation systems: threat protection, seeking and acquiring, and soothing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In one lab study of 135 people, two short self-compassion exercises lowered heart rate and sweating and raised heart-rate variability, a calmer body pattern not seen after an upbeat control task, though mood changed in a similar way after both.",
+      "scope": "Adults in one lab session.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, one session, not replicated.",
+        "Does not show it switches on a soothing system."
+      ],
+      "evidence": [
+        {
+          "source": "kirschner-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calmer body measures were unique to the self-compassion exercises; self-reported gains followed both conditions.",
+          "source_excerpt": "reduced arousal (reduced heart rate and skin conductance) and increased parasympathetic activation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In correlational meta-analyses, people higher in self-compassion report less depression, anxiety and stress (r = -0.54, 20 samples) and more well-being (r = .47, 79 samples). These are links, not causes.",
+      "scope": "Mostly adult questionnaire studies, all using Neff's scale.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Part of the link may come from the scale's negative items overlapping with distress."
+      ],
+      "evidence": [
+        {
+          "source": "macbeth-gumley-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "20 samples, all using Neff's scale; large negative link with distress.",
+          "source_excerpt": "r=-0.54"
+        },
+        {
+          "source": "zessin-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "79 samples, 16,416 people; positive link with well-being.",
+          "source_excerpt": "r = .47"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "Meta-analyses of randomised trials find moderate gains from self-compassion training compared with control groups, mostly waitlists: in self-compassion, self-criticism, depression and anxiety.",
+      "scope": "Small trials, mostly women, mostly compared with waitlists.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Kirby's review covers compassion training broadly.",
+        "Publication bias may be present.",
+        "Always read with the contested comparison against active courses."
+      ],
+      "evidence": [
+        {
+          "source": "kirby-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "21 trials; moderate gains in self-compassion, depression and anxiety.",
+          "source_excerpt": "self-compassion (d = 0.70"
+        },
+        {
+          "source": "ferrari-2019",
+          "stance": "supports",
+          "source_locator": "Abstract (repository summary)",
+          "evidence_summary": "27 trials; moderate gains in self-compassion, self-criticism, depression and anxiety.",
+          "source_excerpt": "publication bias may be present"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Across 19 randomised trials (1,350 people), self-compassion courses cut self-criticism by a medium amount. The cuts were bigger in longer programmes and when compared with no treatment rather than an active alternative.",
+      "scope": "Adults in trials of moderate quality.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "High variation between studies."
+      ],
+      "evidence": [
+        {
+          "source": "wakelin-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Medium reduction in self-criticism; larger with longer programmes and passive controls.",
+          "source_excerpt": "greater reductions in self-criticism when self-compassion-related interventions were longer and compared with passive controls rather than active"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Whether self-compassion training beats other active courses is contested. One meta-analysis of 22 trials found no difference from active controls; a 2025 trial found results like a stress course except in very self-critical people; another meta-analysis says gains held with active controls.",
+      "scope": "Trials of adults, mostly women.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The reviews pool different therapies and controls, so they can disagree.",
+        "Some gains may come from attention and expectation."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Against active controls, change did not differ on any outcome.",
+          "source_excerpt": "change scores were not significantly different"
+        },
+        {
+          "source": "borgdorf-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects very like a stress-reduction course, except in highly self-critical people.",
+          "source_excerpt": "intervention-specific effects were pronounced and enduring for participants with high initial levels of self-criticism"
+        },
+        {
+          "source": "kirby-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says results held when active controls were included.",
+          "source_excerpt": "These results remained when including active control comparisons"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Most self-compassion trials are small, many compare against a waitlist, drop-out is often high, people are mostly women and mostly white and Western, and every outcome is self-report, so benefits may be overstated.",
+      "scope": "The self-compassion trial research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A summary across reviews and trials, not one review stating all of it."
+      ],
+      "evidence": [
+        {
+          "source": "kirby-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Relies mostly on small samples.",
+          "source_excerpt": "relies predominantly on small sample sizes"
+        },
+        {
+          "source": "wakelin-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Moderate quality studies; calls for active controls and diverse samples.",
+          "source_excerpt": "moderate quality studies"
+        },
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Method and results",
+          "evidence_summary": "About half dropped out; 95% white; waitlist control.",
+          "source_excerpt": "roughly half of participants dropping out"
+        },
+        {
+          "source": "neff-germer-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Groups 78% and 82% female, waitlist control.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "How self-compassion is measured is debated. On Neff's scale, the negative items (self-judgment, isolation, being swept up) link to mental health problems more strongly than the kind items, so part of the link may just be less self-criticism. Neff disputes this.",
+      "scope": "Research using Neff's Self-Compassion Scale.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A dispute between one critic group and the scale's author; Neff's side read only from her abstract."
+      ],
+      "evidence": [
+        {
+          "source": "muris-petrocchi-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Negative items linked more strongly with mental health problems.",
+          "source_excerpt": "the negative indicators were significantly stronger linked to mental health problems than the positive indicators"
+        },
+        {
+          "source": "neff-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Neff discusses this as a mistaken reading.",
+          "source_excerpt": "the differential effects fallacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In one trial, 228 women with body-image worries were asked to play a 20-minute guided recording once a day for 3 weeks; they managed about 3 to 4 days a week. Against a waitlist, self-compassion rose a lot and body shame fell moderately.",
+      "scope": "Mostly white women from English-speaking countries worried about their body image.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One waitlist trial; about half dropped out and only completers were analysed.",
+        "Neff is a co-author.",
+        "How often people listened did not predict gains in self-compassion."
+      ],
+      "evidence": [
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Method and results",
+          "evidence_summary": "Each week a 20-minute recording, asked once a day; mean 3.6 days a week; gains vs waitlist.",
+          "source_excerpt": "Please try to listen to it once per day for the next week"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "definition",
+      "statement": "The Mindful Self-Compassion (MSC) course is 8 weekly group sessions of about 2.5 to 2.75 hours plus a half-day silent retreat, teaching meditations and short daily-life practices such as soothing touch. The founders encourage at least 30 minutes of home practice a day.",
+      "scope": "The MSC course as its founders describe it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Described by the course's founders; the home-practice figure varies between their papers.",
+        "A group course is not a dose Zeph can give."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "8-week course with informal practices for daily life.",
+          "source_excerpt": "informal practices for use in daily life (e.g., soothing touch, self-compassionate letter writing)"
+        },
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Course structure",
+          "evidence_summary": "8 sessions plus a silent retreat; at least 30 minutes a day of home practice encouraged.",
+          "source_excerpt": "At least 30 minutes per day of home practice is encouraged"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "A 3-week course of three group sessions teaching short self-compassion practices (no formal meditation) did better than a time-management course on self-compassion, optimism and less rumination (going over things) in 52 female students, but not on worry or mood.",
+      "scope": "Female university students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small trial; Neff is a co-author."
+      ],
+      "evidence": [
+        {
+          "source": "smeets-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Greater gains than an active control, including less rumination; no difference for worry and mood.",
+          "source_excerpt": "significantly greater decreases in rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Shame-prone students who wrote about a shame memory in a self-compassionate way, three times in a week, felt less shame than students who just wrote out their feelings. Two weeks later only that group showed less proneness to shame and fewer depressive symptoms.",
+      "scope": "Shame-prone university students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, two-week follow-up, self-report.",
+        "The writing exercise is a different practice from the steps here."
+      ],
+      "evidence": [
+        {
+          "source": "johnson-obrien-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassionate writing beat expressive writing on shame and later depressive symptoms.",
+          "source_excerpt": "reductions in shame-proneness (d = .53), and depressive symptoms (d = .49)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "Being kind to yourself after a failure did not sap motivation. In four experiments, people prompted to be self-compassionate studied longer after failing a test, wanted more to make amends after a lapse, and were more motivated to improve.",
+      "scope": "Mostly university students in short lab experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One paper; short-term outcomes."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More motivation to make amends, more study time after failure, more wish to change a weakness.",
+          "source_excerpt": "spent more time studying for a difficult test following an initial failure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "Compared with self-esteem, self-compassion goes with steadier self-worth that depends less on how things turn out, and with less social comparison and less dwelling on yourself. Self-esteem, but not self-compassion, went with narcissism (an inflated, self-centred view of yourself).",
+      "scope": "One large survey of 2,187 adults in the Netherlands.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links, not causes; Neff is first author."
+      ],
+      "evidence": [
+        {
+          "source": "neff-vonk-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Steadier, less outcome-dependent self-worth; not linked with narcissism.",
+          "source_excerpt": "self-compassion predicted more stable feelings of self-worth than self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "finding",
+      "statement": "In one experiment, people led to take a self-compassionate view could admit their own part in a bad event without being flooded by bad feelings. In other studies, people higher in self-compassion felt less bad imagining social upsets.",
+      "scope": "University students in a series of studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only one study applied self-compassion; the others measured existing levels."
+      ],
+      "evidence": [
+        {
+          "source": "leary-2007",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 2, 3 and 5",
+          "evidence_summary": "Study 5 induced self-compassion; Studies 2 and 3 measured it.",
+          "source_excerpt": "self-compassion leads people to acknowledge their role in negative events without feeling overwhelmed with negative emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "The MSC founders describe \"backdraft\": when people start being kind to themselves, old pain such as grief, shame or old critical voices can come up at first. On their view this is old feeling surfacing. No study has measured it.",
+      "scope": "The founders' account from teaching their course.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A clinical view from the founders of a paid course; no clear definition yet.",
+        "Never give a rate or call it part of healing as fact."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Backdraft section",
+          "evidence_summary": "Says grief or shame are likely to come up and are not created by self-compassion.",
+          "source_excerpt": "Those feelings are not created by self-compassion"
+        },
+        {
+          "source": "cai-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says studies of backdraft are lacking and a clear definition is needed.",
+          "source_excerpt": "empirical studies specifically examining backdraft experiences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Some people, especially those very hard on themselves, find self-compassion difficult and even frightening; this fear goes with self-criticism and distress. Fear does not mean it cannot help: in one trial people higher in this fear gained more.",
+      "scope": "One survey of students and therapists, and one trial of college students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Cross-sectional survey; the trial result is from one study.",
+        "Linked, not caused."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People high in self-criticism can find self-compassion difficult and fear it.",
+          "source_excerpt": "can find self-compassion and receiving compassion difficult and can be fearful of it"
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with more fear of self-compassion gained more from the course.",
+          "source_excerpt": "higher levels of fear of self-compassion reported a greater decline"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The MSC founders call their course mainly skill-building for the general public, not focused on healing old wounds as therapy is. Because kindness can bring up times a person was treated unkindly, a mental health professional leads or assists each group.",
+      "scope": "The MSC course as its founders describe it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The founders describe their own course; they call it a mix of personal development training and psychotherapy."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Safety section",
+          "evidence_summary": "Primarily resource-building for the general public; a professional co-leads or assists as a safety step.",
+          "source_excerpt": "primarily a resource-building program designed for the general public"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Meditation, which many self-compassion programmes use, can sometimes bring unwanted effects, most often anxiety or low mood, sometimes in people with no past mental health problems. This comes from meditation research in general.",
+      "scope": "Many kinds of meditation, across many studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not specific to self-compassion practice; rates vary widely and are not quoted here."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Anxiety and depression were the most common unwanted effects, sometimes in people with no past problems.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Compassion-focused therapy was built for people with strong shame and self-criticism, often with long-standing problems or traumatic backgrounds, who find warmth toward themselves hard or frightening. For them it is done with a therapist.",
+      "scope": "People in therapy for strong shame and self-criticism.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The pilot was small and uncontrolled; few large trials exist.",
+        "Does not show self-compassion harms anyone."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-procter-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Developed for people with high shame and self-criticism, especially from traumatic backgrounds.",
+          "source_excerpt": "who find self-warmth and self-acceptance difficult and/or frightening"
+        },
+        {
+          "source": "leaviss-uttley-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "CFT was developed for problems linked to high shame and self-criticism.",
+          "source_excerpt": "developed for people with mental health problems primarily linked to high shame and self-criticism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, a self-compassion exercise is not the response and safety comes first. No study tests self-compassion practice in a crisis.",
+      "scope": "Any conversation where hopelessness, crisis or self-harm comes up.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Joins a general risk finding to Zeph's safety rule; says nothing about self-compassion causing harm."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood are real, if modest, risk markers for later suicidal thoughts and acts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Safety section",
+          "evidence_summary": "The course is for the general public, with a professional present as a safety step.",
+          "source_excerpt": "as a safety precaution"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "Neff says self-compassion draws on Buddhist thought. A 5th-century Buddhist manual has loving-kindness first directed at oneself, but only as an example for wishing others well. This is a view about its roots, not a finding.",
+      "scope": "Where the idea is said to come from.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The text is about loving-kindness, not self-compassion as psychology defines it.",
+        "Never say Buddhist texts teach self-compassion or that you must love yourself first."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §§8–10",
+          "evidence_summary": "Loving-kindness first toward oneself, as an example for others.",
+          "source_excerpt": "Just as I want to be happy and dread pain"
+        },
+        {
+          "source": "analayo-2019",
+          "stance": "supports",
+          "source_locator": "Discussion of the person-by-person method",
+          "evidence_summary": "A scholar notes self-directed loving-kindness does not seem required in the early texts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Calls self-compassion a construct derived from Buddhist psychology.",
+          "source_excerpt": "a construct derived from Buddhist psychology"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "statement": "The Self-Compassion Break: when you notice stress, find where you feel it in your body, then say slowly and kindly a phrase naming the pain, one recalling others struggle too, and one of kindness. If the words feel wrong, offer yourself what you'd tell a dear friend.",
+      "scope": "A short informal practice taught in the first MSC session.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Described only by the founders; the protocol gives no timings, so step times are estimates.",
+        "A hand on the heart is optional."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "The Self-Compassion Break",
+          "evidence_summary": "The practice as printed, with alternative phrases and the dear-friend fallback.",
+          "source_excerpt": "This is a moment of suffering"
+        },
+        {
+          "source": "germer-neff-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Informal practices include soothing touch.",
+          "source_excerpt": "soothing touch"
+        },
+        {
+          "source": "albertson-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "MSC informal practices include placing hands on the heart in stress.",
+          "source_excerpt": "placing one's hands on one's heart in times of stress"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "The short Self-Compassion Break has not been tested on its own in a trial, and no daily-life dose for it has been tested. It has been studied only as one practice inside longer courses.",
+      "scope": "The published trial research found by the fact-check.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A claim of absence based on searches, not a review that says so."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Course structure",
+          "evidence_summary": "The Break is taught in Session 1 as one informal practice within MSC.",
+          "source_excerpt": "taught in Session 1"
+        },
+        {
+          "source": "smeets-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 3-week, 3-session course of informal practices, the closest test.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "Self-compassion courses have reduced perfectionism in trials compared with a waitlist or no course (89 and 227 students). But in a 2025 online trial, the drop in perfectionism was no bigger than after a stress-reduction course.",
+      "scope": "University students and online adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The positive trials used passive controls; the one active-control trial found no specific effect."
+      ],
+      "evidence": [
+        {
+          "source": "woodfin-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Brief course cut perfectionism compared with a waitlist.",
+          "source_excerpt": "reductions in maladaptive perfectionistic tendencies"
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "4-week course cut impostor feelings and perfectionism compared with no course.",
+          "source_excerpt": "significant treatment effects for reducing impostor phenomenon and maladaptive perfectionism"
+        },
+        {
+          "source": "borgdorf-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects on perfectionism were not specific compared with a stress course.",
+          "source_excerpt": "Effects of the SCT were not specific"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "In a meta-analysis of 37 studies, people higher in self-compassion reported less attachment anxiety and avoidance and more secure attachment. These are correlations; no trial shows the practice changes attachment.",
+      "scope": "Adults in questionnaire studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "All correlational; the direction could run either way."
+      ],
+      "evidence": [
+        {
+          "source": "hill-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links with secure, anxious and avoidant attachment across 37 studies.",
+          "source_excerpt": "Attachment might shape the extent to which a person is self-compassionate"
+        },
+        {
+          "source": "gilbert-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of self-compassion goes with insecure attachment.",
+          "source_excerpt": "insecure attachment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "Across four samples, people who procrastinate more report lower self-compassion and more stress, and lower self-compassion statistically accounted for part of that stress. These are correlations; no verified trial measured procrastination as an outcome.",
+      "scope": "University students and community adults.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Cross-sectional surveys; the statistical link is not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Procrastination linked with lower self-compassion and more stress in four samples.",
+          "source_excerpt": "trait procrastination was associated with lower levels of self-compassion and higher levels of stress"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "finding",
+      "statement": "In one randomised experiment with adults sensitive to rejection, a brief self-compassion exercise after recalling a past rejection raised their sense they could handle it, more than a neutral task. No study shows the practice lowers rejection sensitivity itself.",
+      "scope": "Online adults with at least moderate rejection sensitivity, many with past interpersonal trauma.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One brief experiment read as a summary; the outcome was a sense of control.",
+        "Older buffering studies measured existing self-compassion rather than applying it."
+      ],
+      "evidence": [
+        {
+          "source": "mistretta-davis-2025",
+          "stance": "supports",
+          "source_locator": "Abstract (research portal summary)",
+          "evidence_summary": "Self-compassion group showed increases in sense of control after a rejection memory.",
+          "source_excerpt": "The self-compassion group showed significant increases in controllability appraisals"
+        },
+        {
+          "source": "leary-2007",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 2",
+          "evidence_summary": "People higher in self-compassion felt less bad imagining distressing social events.",
+          "source_excerpt": "buffered people against negative self-feelings when imagining distressing social events"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "finding",
+      "statement": "Impostor feelings go with lower self-compassion (459 first-year students, one survey). In one randomised trial of 227 college students, a 4-week brief self-compassion course reduced impostor feelings compared with no course.",
+      "scope": "University students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One trial against no treatment, one university, self-report; the survey is cross-sectional."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The course reduced impostor feelings compared with no course.",
+          "source_excerpt": "significant treatment effects for reducing impostor phenomenon"
+        },
+        {
+          "source": "patzak-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Higher impostor feelings went with lower self-compassion.",
+          "source_excerpt": "Higher levels of the IP are associated with lower levels of self-compassion"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Many people believe being kind to themselves will make them lazy or lower their standards. Experiments suggest the opposite: after a failure, self-compassion led to more effort and more wish to improve.",
+      "scope": "Short-term lab experiments with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on short-term experiments; Neff's review is from the field's founder."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More study time after failure and more motivation to improve.",
+          "source_excerpt": "greater motivation to change the weakness"
+        },
+        {
+          "source": "neff-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews research that dispels the myth that it undermines motivation.",
+          "source_excerpt": "undermines motivation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Some people think self-compassion is selfish or self-indulgent. Neff's review says the research dispels this; on her account it includes seeing your struggle as shared with others.",
+      "scope": "Neff's account and review.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The correction comes from the field founder's review, abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "neff-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says research dispels myths that it is selfish or self-indulgent.",
+          "source_excerpt": "weak, selfish, self-indulgent"
+        },
+        {
+          "source": "neff-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues its connected nature should counter self-centredness.",
+          "source_excerpt": "it should also counter the tendencies towards narcissism, self-centeredness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "definition",
+      "statement": "On Neff's account, self-compassion is not self-pity. Self-pity means getting lost in your own problems and feeling alone with them; self-compassion holds the pain in balance and sees it as something others go through too.",
+      "scope": "Neff's account.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Built from the opposites in Neff's model; the full contrast was seen only in a summary."
+      ],
+      "evidence": [
+        {
+          "source": "neff-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Common humanity instead of isolation; balance instead of over-identifying.",
+          "source_excerpt": "rather than over-identifying with them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "definition",
+      "statement": "On the MSC founders' view, you practise \"not to feel better but because we feel bad\": the aim is kindness while it hurts. They also teach loving-kindness before self-compassion because it is less challenging.",
+      "scope": "The founders' teaching views.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Views from one interested source."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Course principles",
+          "evidence_summary": "The central paradox, and loving-kindness taught first.",
+          "source_excerpt": "When we suffer, we practice not to feel better but because we feel bad."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "Some people expect that if self-compassion works, they will feel better straight away. On the founders' view it is not a quick mood fix, and old pain may surface first.",
+      "scope": "The founders' view.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The correction is a view, not data."
+      ],
+      "evidence": [
+        {
+          "source": "germer-neff-2019",
+          "stance": "supports",
+          "source_locator": "Course principles and backdraft",
+          "evidence_summary": "Practise because you feel bad; difficult emotions tend to come up early.",
+          "source_excerpt": "at least in the initial phases"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T06:10:23.273157+00:00"
+  }
+}

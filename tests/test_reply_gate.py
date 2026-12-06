@@ -8,6 +8,7 @@ from companion.core.models import (
     RepliedToText,
     RiskType,
     TextToScreen,
+    Tier,
     TraceKind,
     User,
     UserSnapshot,
@@ -250,6 +251,7 @@ def build_gate(
             }
         ),
         trace=ModelCallTrace(id=uuid4(), kind=TraceKind.MESSAGE),
+        tier=Tier.UNDERSTAND,
     )
     return gate, snapshot, calls, conversations.sent
 

@@ -33,12 +33,14 @@ from companion.core.models import (
     FormulationEvidence,
     FormulationStatus,
     KnowledgeEntry,
+    KnowledgeType,
     LifeThread,
     MemoryCategory,
     MemoryItem,
     ModelStep,
     Pattern,
     PatternObservation,
+    Tier,
     UserSnapshot,
 )
 from companion.core.observations import describe_observation
@@ -57,6 +59,7 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
+FORMULATION_KNOWLEDGE_TYPES = (KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM)
 MOST_OBSERVATIONS_SHOWN = 20
 MOST_LINES_PER_LIST = 5
 CLOSEST_LIFE_THREADS = 5
@@ -776,8 +779,12 @@ def describe_formulation_call(
     stances_by_observation: Mapping[UUID, EvidenceStance],
     personal: PersonalEvidence,
     time_zone: str | None,
+    tier: Tier,
 ) -> str:
     """Write what the Formulation model is given for one call.
+
+    The knowledge entries carry only the base fields: Formulations are the
+    Understand stage.
 
     Args:
         call: The Formulation or Pattern, its Observations and the
@@ -786,6 +793,7 @@ def describe_formulation_call(
             for the Formulation being updated.
         personal: What else Zeph knows about the User.
         time_zone: The User's IANA time zone, for the days.
+        tier: The User's Tier.
 
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
@@ -802,7 +810,7 @@ def describe_formulation_call(
         "entry fits."
     )
     knowledge = "\n\n".join(
-        f"[{number}] {format_knowledge_entry(entry)}"
+        f"[{number}] {format_knowledge_entry(entry, tier, step_reads=Tier.UNDERSTAND)}"
         for number, entry in call.knowledge_by_number.items()
     )
     return (
@@ -1002,6 +1010,7 @@ class FormulationKeeper:
                 stances_by_observation,
                 self._gather_personal_evidence(user_id, remembered, embedding),
                 snapshot.user.time_zone,
+                snapshot.tier,
             ),
         )
         if answer is None:
@@ -1022,11 +1031,14 @@ class FormulationKeeper:
     ) -> list[KnowledgeEntry]:
         """Find the published knowledge entries one call may link.
 
-        Published versions are matched by meaning and by the words they
-        share with the Pattern, and the two lists are merged. Entries
+        Published constructs and mechanisms are matched by meaning and by
+        the words they share with the Pattern, and the two lists are merged:
+        a Formulation says what a person is like or why, so a concept or a
+        practice is never offered, however close it is. Entries
         another Formulation of the Pattern already links are left out, so
         an explanation is never written twice. The entry the Formulation
-        being updated links comes first, while it is still published.
+        being updated links comes first, while it is still published,
+        whatever its type (one linked before types were read is kept).
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1050,9 +1062,14 @@ class FormulationKeeper:
         found = fuse_rankings(
             [
                 knowledge_base.closest_in_meaning(
-                    embedding, min_closeness=0.0, limit=search_size
+                    embedding,
+                    min_closeness=0.0,
+                    limit=search_size,
+                    types=FORMULATION_KNOWLEDGE_TYPES,
                 ),
-                knowledge_base.matching_words(search_text, limit=search_size),
+                knowledge_base.matching_words(
+                    search_text, limit=search_size, types=FORMULATION_KNOWLEDGE_TYPES
+                ),
             ],
             search_size,
         )

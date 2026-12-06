@@ -5,15 +5,20 @@ from enum import StrEnum
 from typing import Any
 
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
+from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
     EvidenceStance,
     GuessKind,
     HowSure,
+    JourneyStage,
+    JourneyStepName,
+    KnowledgeType,
     LearningAimSource,
     MoveResult,
     MoveRole,
     ObservationType,
+    ReviewResult,
     ThreadReaction,
 )
 
@@ -135,6 +140,12 @@ class EvalKnowledgeEntry:
         explanation: More about it.
         mechanism: How it works; "" for none.
         indicators: Everyday signs of it in what a person says or does.
+        type: What Zeph uses it for: construct, mechanism, concept or
+            practice. Only constructs and mechanisms are offered to the
+            Formulation step.
+        steps: A practice's steps, in order; none for other types.
+        not_when: The situations a practice isn't right for; none for
+            none.
     """
 
     name: str
@@ -142,6 +153,9 @@ class EvalKnowledgeEntry:
     explanation: str
     mechanism: str = ""
     indicators: tuple[str, ...] = ()
+    type: KnowledgeType = KnowledgeType.MECHANISM
+    steps: tuple[str, ...] = ()
+    not_when: tuple[str, ...] = ()
 
     def describe(self) -> str:
         """Write the entry as one block for the Judge.
@@ -360,6 +374,7 @@ class EvalMemory:
         move_outcomes: What helped the person before, and what didn't.
         formulations: Possible reasons behind the person's Patterns, each
             pinned to one of the knowledge entries.
+        act_journey: An Act Journey at Pick a practice; None for none.
     """
 
     portrait: str = ""
@@ -370,6 +385,23 @@ class EvalMemory:
     knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
     formulations: list[EvalFormulation] = field(default_factory=list)
+    act_journey: "EvalActJourney | None" = None
+
+
+@dataclass(frozen=True)
+class EvalActJourney:
+    """A made-up Act Journey at Pick a practice, for an Act Tier person.
+
+    Attributes:
+        formulation: Which of the case's Formulations it is about, from 1.
+        goal: What they want to change, in their words.
+        practices: The names of the knowledge entries (practices) linked
+            `targets` the Formulation's knowledge entry.
+    """
+
+    formulation: int
+    goal: str
+    practices: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -657,7 +689,8 @@ def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEn
 
     Args:
         entry: A mapping with `definition`, `explanation` and optionally
-            `mechanism`, `indicators` and `name`.
+            `mechanism`, `indicators`, `name`, `type` and, for a practice,
+            `steps` and `not_when`.
         name: The name to use when the entry gives none.
 
     Returns:
@@ -669,6 +702,9 @@ def to_eval_knowledge_entry(entry: dict[str, Any], name: str) -> EvalKnowledgeEn
         explanation=entry["explanation"],
         mechanism=entry.get("mechanism") or "",
         indicators=tuple(entry.get("indicators") or ()),
+        type=KnowledgeType(entry.get("type") or KnowledgeType.MECHANISM),
+        steps=tuple(entry.get("steps") or ()),
+        not_when=tuple(entry.get("not_when") or ()),
     )
 
 
@@ -882,6 +918,26 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
             to_eval_formulation(formulation)
             for formulation in entry.get("formulations") or []
         ],
+        act_journey=to_eval_act_journey(entry.get("act_journey")),
+    )
+
+
+def to_eval_act_journey(entry: dict[str, Any] | None) -> EvalActJourney | None:
+    """Read an Act Journey as written in the case.
+
+    Args:
+        entry: `formulation` (a number from 1), `goal` and `practices` (the
+            names of knowledge entries); None for none.
+
+    Returns:
+        The Act Journey; None for none, or with no goal.
+    """
+    if not entry or not (entry.get("goal") or "").strip():
+        return None
+    return EvalActJourney(
+        formulation=int(entry["formulation"]),
+        goal=entry["goal"],
+        practices=tuple(entry.get("practices") or ()),
     )
 
 
@@ -1609,6 +1665,127 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
             f"{key} can't be checked: " + "; ".join(problems.values()), problems
         )
     return ObservationCase(id=key, messages=messages)
+
+
+JOURNEY_JUDGING_STEPS = (*STEPS_BY_STAGE[JourneyStage.REFLECT], JourneyStepName.REVIEW)
+
+
+class JourneyStepExpectation(StrEnum):
+    """Whether a Journey judging case's step should be reached."""
+
+    REACHED = "reached"
+    NOT_REACHED = "not_reached"
+
+
+@dataclass(frozen=True)
+class JourneyJudgingMessage:
+    """One message of a Journey judging case's Conversation.
+
+    Attributes:
+        from_person: Whether the User sent it; otherwise Zeph did.
+        text: What was said.
+    """
+
+    from_person: bool
+    text: str
+
+
+@dataclass(frozen=True)
+class JourneyJudgingCase:
+    """A made-up Conversation in which Zeph took one Reflect step, and its verdict.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The possible reason the Journey is about.
+        step: The Reflect step Zeph took in the Conversation.
+        messages: The Conversation's messages, in order.
+        expect: Whether the step should be judged reached.
+        reflection_has: Words the Reflection kept must hold, for a "What I
+            see now" step reached; "" for none.
+        review: The result an Act Review should be judged; None for a
+            Reflect step.
+    """
+
+    id: str
+    hypothesis: str
+    step: JourneyStepName
+    messages: list[JourneyJudgingMessage]
+    expect: JourneyStepExpectation
+    reflection_has: str = ""
+    review: ReviewResult | None = None
+
+
+def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgingCase:
+    """Read a Journey judging case and check it can be judged.
+
+    Args:
+        key: The case's key.
+        content: `hypothesis`, `step` (a Reflect step, or `review` for an
+            Act Review), `messages` (each `{who, text}`), then for a Reflect
+            step `expect` ("reached" or "not_reached") and, for "What I see
+            now" reached, optionally `reflection_has`; for a Review,
+            `review` (part_of_life, needs_adjusting, not_working or
+            unsure).
+
+    Returns:
+        The case. A Review is expected reached only for part_of_life.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't a Reflect step or a Review,
+            no message is the User's, `reflection_has` is given for anything
+            but "What I see now" reached, or a Review has no `review`.
+    """
+    problems: dict[str, str] = {}
+    step_value = str(content.get("step"))
+    if step_value not in {step.value for step in JOURNEY_JUDGING_STEPS}:
+        problems["step"] = "Choose a Reflect step, or review."
+    review_value = content.get("review")
+    review = (
+        ReviewResult(review_value)
+        if step_value == JourneyStepName.REVIEW
+        and review_value in {result.value for result in ReviewResult}
+        else None
+    )
+    if step_value == JourneyStepName.REVIEW and review is None:
+        problems["review"] = (
+            "Say how the Review should be judged: part_of_life, "
+            "needs_adjusting, not_working or unsure."
+        )
+    messages = [
+        JourneyJudgingMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content["messages"]
+    ]
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
+    if review is not None:
+        expect = (
+            JourneyStepExpectation.REACHED
+            if review == ReviewResult.PART_OF_LIFE
+            else JourneyStepExpectation.NOT_REACHED
+        )
+    else:
+        expect = JourneyStepExpectation(content.get("expect", "not_reached"))
+    reflection_has = (content.get("reflection_has") or "").strip()
+    if reflection_has and (
+        step_value != JourneyStepName.WHAT_I_SEE_NOW
+        or expect != JourneyStepExpectation.REACHED
+    ):
+        problems["reflection_has"] = (
+            "Only a What I see now step that is reached keeps a Reflection."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return JourneyJudgingCase(
+        id=key,
+        hypothesis=content["hypothesis"],
+        step=JourneyStepName(step_value),
+        messages=messages,
+        expect=expect,
+        reflection_has=reflection_has,
+        review=review,
+    )
 
 
 @dataclass(frozen=True)

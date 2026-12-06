@@ -94,7 +94,7 @@ def test_due_curiosities_go_last_day_today_tomorrow_guesses_then_the_rest() -> N
     plain_new = waiting("Plain, new?", 1)
     last_day_in_a_week = waiting("Last day in a week?", 8, last_day_in=7)
     guess = waiting("A guess?", 2, CuriosityAim.GUESS, guess="they like it")
-    gap_new = waiting("Gap, new?", 1, CuriosityAim.FILL_A_GAP)
+    gap_new = waiting("Gap, new?", 1, CuriosityAim.LIFE_MAP)
     gap_old = waiting("Gap, old?", 5, CuriosityAim.FILL_A_GAP)
     last_day_tomorrow = waiting("Last day tomorrow?", 3, last_day_in=1)
     last_day_today = waiting("Last day today?", 1, last_day_in=0)
@@ -125,9 +125,9 @@ def test_due_curiosities_go_last_day_today_tomorrow_guesses_then_the_rest() -> N
     ]
 
 
-def test_a_fill_a_gap_curiosity_is_never_due_for_a_check_in() -> None:
+def test_a_life_map_curiosity_is_never_due_for_a_check_in() -> None:
     plain = waiting("Plain?", 2)
-    gap = waiting("Gap?", 3, CuriosityAim.FILL_A_GAP)
+    gap = waiting("Gap?", 3, CuriosityAim.LIFE_MAP)
     snapshot = snapshot_for(USER, *CURIOSITIES_ON)
 
     for_a_reply = due_curiosities([plain, gap], snapshot)
@@ -135,6 +135,23 @@ def test_a_fill_a_gap_curiosity_is_never_due_for_a_check_in() -> None:
 
     assert [curiosity.question for curiosity in for_a_reply] == ["Plain?", "Gap?"]
     assert [curiosity.question for curiosity in for_a_check_in] == ["Plain?"]
+
+
+def test_a_journey_invitation_weighs_with_guesses_and_never_goes_to_a_check_in() -> (
+    None
+):
+    plain = waiting("Plain?", 9)
+    gap = waiting("Gap?", 9, CuriosityAim.LIFE_MAP)
+    invitation = waiting("Invite?", 1, CuriosityAim.JOURNEY_INVITATION)
+    snapshot = snapshot_for(USER, *CURIOSITIES_ON)
+
+    for_a_reply = due_curiosities([gap, plain, invitation], snapshot)
+    for_a_check_in = due_curiosities(
+        [gap, plain, invitation], snapshot, for_check_in=True
+    )
+
+    assert [c.question for c in for_a_reply] == ["Invite?", "Plain?", "Gap?"]
+    assert [c.question for c in for_a_check_in] == ["Plain?"]
 
 
 def test_each_due_curiosity_line_says_its_last_day_and_tries() -> None:

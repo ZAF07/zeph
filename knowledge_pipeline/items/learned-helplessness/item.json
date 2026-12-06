@@ -61,7 +61,24 @@
       "giving up after repeated setbacks",
       "\"what's the point\" thinking"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Effort that changed nothing",
+        "looked_like": "There may have been a stretch where trying hard often made no difference to what happened. In short lab tests this left some people trying less straight afterwards, though researchers still debate it.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "route": "Constant noise no one could stop",
+        "looked_like": "They may have grown up or gone to school under a busy flight path, with loud aircraft noise that no one could switch off. Children in places like that tended to give up sooner on hard tasks.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "route": "A low stretch in childhood",
+        "looked_like": "A stretch of feeling low as a child or at school can leave behind a gloomier way of explaining setbacks, and that way of explaining can stay even after the low mood has lifted.",
+        "fact_check_id": "FC-028"
+      }
+    ]
   },
   "sources": [
     {
@@ -228,6 +245,96 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Genetic, Social, and General Psychology Monographs"
+      }
+    },
+    {
+      "key": "cohen-1980",
+      "title": "Physiological, motivational, and cognitive effects of aircraft noise on children: Moving from the laboratory to the field.",
+      "authors": [
+        "Sheldon Cohen",
+        "Gary W. Evans",
+        "David S. Krantz",
+        "Daniel Stokols"
+      ],
+      "publication_year": 1980,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.35.3.231",
+      "url": "https://doi.org/10.1037/0003-066x.35.3.231",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist",
+        "volume": "35",
+        "issue": "3",
+        "pages": "231-243",
+        "abstract_read_at": "https://kilthub.cmu.edu (record 6617600)"
+      }
+    },
+    {
+      "key": "evans-1995",
+      "title": "Chronic Noise and Psychological Stress",
+      "authors": [
+        "Gary W. Evans",
+        "Staffan Hygge",
+        "Monika Bullinger"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.1995.tb00522.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.1995.tb00522.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "volume": "6",
+        "issue": "6",
+        "pages": "333-338"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-1992",
+      "title": "Predictors and consequences of childhood depressive symptoms: A 5-year longitudinal study.",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Joan S. Girgus",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.101.3.405",
+      "url": "https://doi.org/10.1037/0021-843x.101.3.405",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology",
+        "volume": "101",
+        "issue": "3",
+        "pages": "405-422"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-1986",
+      "title": "Learned helplessness in children: A longitudinal study of depression, achievement, and explanatory style.",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Joan S. Girgus",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.2.435",
+      "url": "https://doi.org/10.1037/0022-3514.51.2.435",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "51",
+        "issue": "2",
+        "pages": "435-442"
       }
     }
   ],
@@ -508,10 +615,106 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "Some lab studies find that people given a run of failures or noise they could not control tried less or did worse on a new task straight afterwards; other studies question this. It was shown over minutes, mostly in students.",
+      "scope": "Short lab tasks with college students, measured minutes later.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "No study shows a real-life run of uncontrollable setbacks leading to lasting giving up in people.",
+        "Animal studies do not count toward this finding."
+      ],
+      "evidence": [
+        {
+          "source": "hiroto-seligman-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Inescapable noise or insoluble problems led to worse performance on later anagram tasks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Human studies section",
+          "evidence_summary": "Students given inescapable noise or unsolvable problems later failed to escape noise or solve anagrams.",
+          "source_excerpt": "nothing worked so why try?"
+        },
+        {
+          "source": "mikulincer-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a separate lab, four unsolvable problems led to feelings of incompetence and worse performance; one led to better performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "barber-winefield-1987",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "Performance drops also happened without set-up failure, and not when the failed task was unimportant.",
+          "source_excerpt": "occurred without experimenter-induced failure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "Children at schools under a busy airport flight path, or living with constant aircraft noise, gave up sooner on hard tasks than children from matched quiet areas.",
+      "scope": "Children in Los Angeles and Munich exposed to chronic aircraft noise; group comparisons from one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A link, not proof of cause: children were not randomly assigned.",
+        "Only aircraft noise was studied; it says nothing about other kinds of disruption at home."
+      ],
+      "evidence": [
+        {
+          "source": "cohen-1980",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "142 children from noisy Los Angeles schools vs 120 from matched quiet schools; noisy-school children were more likely to give up before time ran out.",
+          "source_excerpt": "more likely to give up before the time to complete the task elapsed"
+        },
+        {
+          "source": "evans-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children chronically exposed to aircraft noise showed poor persistence on challenging tasks, plus raised stress hormones and blood pressure.",
+          "source_excerpt": "showed evidence of poor persistence on challenging tasks"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "In one 5-year study of schoolchildren, those who went through a period of low mood came out with a more pessimistic way of explaining setbacks, which stayed after the low mood lifted.",
+      "scope": "Community school sample of children, one lab, children's own reports.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One lab only; it does not show low mood causes learned helplessness.",
+        "\"Depression\" here means low-mood symptoms in a school sample, not a diagnosis."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After periods of depressive symptoms, children's explaining styles worsened and stayed pessimistic after symptoms eased; these children also showed helpless behaviour at school and with friends.",
+          "source_excerpt": "remained pessimistic even after their depression subsided"
+        },
+        {
+          "source": "nolen-hoeksema-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "168 children measured five times over a year; low mood predicted later explaining style.",
+          "source_excerpt": "Depression also predicted later explanatory styles"
+        }
+      ]
     }
   ],
+  "links": {},
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

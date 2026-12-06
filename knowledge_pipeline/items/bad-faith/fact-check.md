@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 7 Supported: 11 Contested: 0 Thin: 3 Myth: 3
-- Tier distribution: T1=27 T2=38 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes four CONTAINER lines written T1: the Mairet translation of Sartre's lecture and the Frechtman translation of Beauvoir on marxists.org, and Edwards 2021 in Sartre Studies International, whose DOI prefix 10.3167 (Berghahn) is unmapped; T2 includes Gordon's book, DOI prefix 10.5040 (Bloomsbury), unmapped)
-- Overall: Enough cleared material for an honest item, as philosophy, not as psychology. What bad faith is (Sartre's lie to oneself about being both facticity and transcendence, in two directions) is solid on the primary text as quoted by two peer-reviewed encyclopedias and a 2026 journal paper read in full. Both of Sartre's examples are now verified in sources I opened: the waiter in Barnes's wording (Phillips) and in a second translation (Wrathall and von Knobelsdorff); the woman on a date in Barnes's wording as quoted by the IEP (Kirsch), with no page number kept. The limits are strong and come first: the early Sartre's freedom was criticised as abstract (Aho; Marcuse, now read directly), Sartre later moved to freedom-in-situation (SEP; Webber), and Beauvoir held that the oppressed, enslaved or mystified are not in bad faith, while also saying that refusing an open way out is a fault. So the safe line is that outsiders often cannot tell which case a person is in, and "bad faith" can only ever be a question, never a verdict. No study tests bad faith; self-deception research and learned helplessness are look-alikes only.
+- Solid: 7 Supported: 13 Contested: 0 Thin: 7 Myth: 3
+- Tier distribution: T1=36 T2=45 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes CONTAINER lines written T1: the re-run adds marxists.org (Beauvoir) three more times and muse.jhu.edu (Saint Genet, DO NOT USE claim) once; the original written T1: the Mairet translation of Sartre's lecture and the Frechtman translation of Beauvoir on marxists.org, and Edwards 2021 in Sartre Studies International, whose DOI prefix 10.3167 (Berghahn) is unmapped; T2 includes Gordon's book, DOI prefix 10.5040 (Bloomsbury), unmapped)
+- Overall: Enough cleared material for an honest item, as philosophy, not as psychology. What bad faith is (Sartre's lie to oneself about being both facticity and transcendence, in two directions) is solid on the primary text as quoted by two peer-reviewed encyclopedias and a 2026 journal paper read in full. Both of Sartre's examples are now verified in sources I opened: the waiter in Barnes's wording (Phillips) and in a second translation (Wrathall and von Knobelsdorff); the woman on a date in Barnes's wording as quoted by the IEP (Kirsch), with no page number kept. The limits are strong and come first: the early Sartre's freedom was criticised as abstract (Aho; Marcuse, now read directly), Sartre later moved to freedom-in-situation (SEP; Webber), and Beauvoir held that the oppressed, enslaved or mystified are not in bad faith, while also saying that refusing an open way out is a fault. So the safe line is that outsiders often cannot tell which case a person is in, and "bad faith" can only ever be a question, never a verdict. No study tests bad faith; self-deception research and learned helplessness are look-alikes only. Re-run (2026-12-06, retyped to mechanism): two origin routes survive, both as philosophers' accounts held at Thin/theoretical, not as data: growing up where values were simply given (Beauvoir, FC-025) and small evasions settling into a habit (Webber reading Beauvoir, with Merleau-Ponty, FC-026). Every origin must be worded as a setting once responded to, never a cause (FC-027). The only empirical candidate (conditional regard and introjection, FC-028) is about a different construct and is not used; the Genet "label" route (FC-029) and the "raised into a narrow role" route (FC-030) are dropped.
 
 ## Claim Ledger
 
@@ -337,6 +337,89 @@
 - Ruling: use with hedge
 - Notes: useful for the item's humility: long habits are real weight, not simply a choice being hidden. The map tiers 10.1002 as T1 though this is a reference-work entry (closer to T2); written as the map says.
 
+### FC-025 — Beauvoir argued that every adult was once a child who met adults' rules, words and values as given facts, "as inevitable as the sky and the trees", in a world where the child "is allowed only to respect and obey". For the child these values really are given, so the child is not at fault; but on her account an adult can keep living as if values were ready-made rather than chosen (the "serious" attitude), and the IEP reads her as saying that because each person was once a child, this is the most common form of bad faith. She puts the turn in adolescence, when the young person "will have to choose and decide", and says some stay "nostalgic for the time when he did not know its exigencies".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a philosopher's account of development, not data; no study has tested whether growing up with rules simply given goes with later disowning of choices. "Most prevalent form of bad faith" is the IEP's paraphrase, not a sentence found in the Frechtman text
+- Sources:
+  - T1 | https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm | The Ethics of Ambiguity, Part II (Frechtman translation), read this run: the child is "cast into a universe which he has not helped to establish"; values are "given facts, as inevitable as the sky and the trees"; "The real world is that of adults where he is allowed only to respect and obey"; the serious man "chooses to live in an infantile world, but to the child the values are really given"; adolescence: "He will have to choose and decide"; "all his life he will be nostalgic for the time when he did not know its exigencies"; "it is always on the basis of what he has been that a man decides upon what he wants to be"
+  - T2 | https://iep.utm.edu/simone-de-beauvoir/ | Mussett §2.b: "the attitude of seriousness in which values are given, not chosen"; "it is because each person was once a child that the serious attitude is the most prevalent form of bad faith"
+  - T2 | https://plato.stanford.edu/entries/beauvoir/ | §5: children "experience the joys but not the anxieties of freedom"; adolescence is "the time of moral decision"; "To choose to remain a child is an act of bad faith"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "Growing up where rules were simply given" (research R-15, R-16, merged: same sources, one route). Kind `finding` is allowed because the source-tiering skill counts a scholarly translation of a primary philosophical text as T1, and the claim pairs it with two independent T2 readings, as the skill asks for philosophy claims. It is held at Thin/theoretical because it is Beauvoir's account, not an observed pattern in people. Word it as Beauvoir's view ("Beauvoir thought…") and as a setting a person may once have lived in, never as a cause (FC-027). Keep her point that the child is not at fault. marxists.org is CONTAINER holding Frechtman's published translation, written T1 as in FC-010.
+
+### FC-026 — On Webber's reading, Beauvoir held that a way of acting repeated "in thought and action" gains "its own inertia", so it can be changed only slowly; Webber argues that Sartre's bad faith needs this idea, which makes some self-deception a settled habit rather than a fresh, deliberate choice. The wider existentialist-phenomenological idea that "the acquired habits and the sedimented choices of our lives have their own inertia", without removing freedom, is also Merleau-Ponty's.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the link to bad faith rests on one philosopher (Webber), read from abstracts only; the independent Merleau-Ponty reading supports habits having inertia but does not mention bad faith; no data
+- Sources:
+  - T1 | https://doi.org/10.1093/oso/9780198735908.003.0004 | Webber 2018, ch. 4 abstract (Crossref): freedom as committing to "a project that gains its own inertia and influence over one's cognition through one's repeated affirmation of it in thought and action", so a sedimented project "can be revised or replaced only through a temporally protracted process"
+  - T1 | https://doi.org/10.1002/9781444367072.wbiee619.pub2 | Webber 2019 abstract: Sartre's theory of bad faith "requires instead Simone de Beauvoir's theory of project sedimentation, which in turn entails a nonpurposive form of self-deception"
+  - T2 | https://plato.stanford.edu/entries/merleau-ponty/ | read this run: "the acquired habits and the sedimented choices of our lives have their own inertia. This situation does not eliminate freedom but is precisely the field in which it can be achieved"
+  - T1 | https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm | Beauvoir: "it is always on the basis of what he has been that a man decides upon what he wants to be"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "A habit of letting things decide, repeated over years" (research R-20). Corroboration is independent only for "habits have inertia" (Webber v. the SEP Merleau-Ponty entry); the step to bad faith is Webber's alone (same-origin with FC-024), so say "one philosopher argues". Webber's reading of Beauvoir is itself debated (Kirkpatrick and others, Sartre Studies International 30(1), 2024; not opened, not cited). The research's S14/S15 are Webber's book and 2019 entry, already in FC-009 and FC-024. Word the route as small moments of going along that "can" settle into a habit, never as a cause, and keep its hopeful side: a habit can be changed, slowly.
+
+### FC-027 — On Sartre's own view the past does not cause what a person does now: "Past events bear no other meaning than the one given by a subject", and treating one's present as "a mere consequence of the past" is itself called a kind of self-delusion. So any origin of bad faith is a setting a person once responded to, not a cause, and "you can always make something out of what you've been made into".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Beauvoir and, on Webber's reading, the later Sartre give the past more weight (FC-026), so how much the past binds is debated within the tradition
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/sartre/ | §5, read this run: "it is impossible to determine a priori the compelling power of a past" (Sartre); "Past events bear no other meaning than the one given by a subject"; "determinist explanations that construe one's present as a mere consequence of the past proceed from a kind of self-delusion"; on Flaubert, the aim is "what he himself could make of what society has made of him"
+  - T2 | https://plato.stanford.edu/archives/fall2021/entries/sartre/ | Flynn: "you can always make something out of what you've been made into"
+  - T1 | https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm | Beauvoir: "it is always on the basis of what he has been that a man decides upon what he wants to be"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-22. Binds how every origin is worded: "can", "often", "a setting you once answered", never "this made you". It also means telling a user "your upbringing made you this way" would cut against the very idea the item explains. Use with FC-019.
+
+### FC-028 — A meta-analysis of 31 samples found parental conditional regard (giving or withdrawing affection depending on whether a child meets expectations) linked with more introjected regulation, acting from inner pressure, guilt or shame (r = .33); Assor, Roth and Deci (2004) found students' recall of conditional regard related to a sense of "internal compulsion".
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: correlational, self-report, partly adults' memories of their parents; above all, it measures introjected regulation, a self-determination theory construct, not Sartrean bad faith
+- Sources:
+  - T1 | https://doi.org/10.1002/jad.12111 | Haines and Schutte 2022, abstract (Crossref): across 31 samples, conditional regard related to introjected regulation (r = .33), stronger for conditional positive than negative regard
+  - T1 | https://doi.org/10.1111/j.0022-3506.2004.00256.x | Assor, Roth and Deci 2004 abstract (Crossref): conditional regard related to "introjected internalization (indexed by a sense of internal compulsion)"
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: research R-17, R-18 and R-23. The finding is sound in its own field, but it cannot back a bad-faith origin: no source links introjection ("I have to, or I'll feel guilty") to disowning one's freedom in Sartre's sense, and FC-016 says no study tests bad faith at all. Using it would dress a philosophical idea in data that is about something else. Assor 2004 is one of the studies inside the meta-analysis, so same-origin. Belongs in a people-pleasing or self-determination item, not here.
+
+### FC-029 — In Saint Genet Sartre tells how Genet, a foster child caught stealing and called a thief, chose to become what others named him; generalised, "being given a label and growing into it" is a route to bad faith.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the primary text was not opened; the story comes from a T4 essay; Webber's abstract confirms only that Saint Genet is the clearest statement of Sartre's sedimentation view; the general "label" route is the researcher's extension from one life
+- Sources:
+  - T1 | https://doi.org/10.1093/oso/9780198735908.003.0007 | Webber 2018, ch. 7 abstract: "the clearest expression of his new position is his biography of Genet published in 1952"; says nothing about labels
+  - T4 | https://newleftreview.org/issues/i25/articles/david-cooper-sartre-on-genet | Cooper 1964 (New Left Review, an editorial, politically committed journal): Genet "was called a thief" and could "freely choose to be what the others made him be"
+  - T1 | https://muse.jhu.edu/book/24749 | CONTAINER holding Sartre's Saint Genet (University of Minnesota Press reissue of Frechtman's translation); not opened
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-19. One biography, read second-hand through a T4 source, cannot carry a general route, and nothing T1 or T2 opened says the label story. muse.jhu.edu is CONTAINER; the book it holds is a university-press scholarly translation, written T1, but it was not opened. The writer leaves this route out.
+
+### FC-030 — Beauvoir argued that girls are raised toward passivity and that women are often complicit in their subordination, drawn by "a happiness of not being responsible for themselves"; generalised, "being raised into a narrow role with little say" is a route to bad faith.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: Beauvoir's 1949 analysis of women's oppression, of its time; turning it into a personal origin of bad faith clashes with her own line that the oppressed and mystified are not in bad faith (FC-010)
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/beauvoir/ | §7: women "usually accomplice to this self-making"; "a happiness of not being responsible for themselves"; "the only avenue of happiness open to them"; patriarchal customs "demand girls' and women's passivity"
+  - T2 | https://iep.utm.edu/simone-de-beauvoir/ | §3.a: women "forced to relinquish their claims to transcendence"; "in some ways complicitous in their own subjugation"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: research R-21. No T1 source was opened (The Second Sex was not read), so it fails the finding rule anyway. More importantly, as an origin it would invite reading oppression as bad faith, which FC-010, FC-019 and FC-022 forbid. The writer leaves this route out.
+
 ## Do-Not-Assert List
 
 - Never say or imply that a user is "in bad faith", "inauthentic" or "avoidant"; at most raise it as a question they can take or leave (FC-012).
@@ -351,6 +434,11 @@
 - Do not cite Stevenson (1983) or say what he argues; it was not opened.
 - Do not describe locus of control (Rotter 1966); no source was read.
 - Do not use the woman-on-a-date example to comment on a user's romantic or sexual choices.
+- Never word an origin as a cause ("your upbringing made you do this"); on Sartre's view that is itself a kind of self-delusion (FC-027). Origins are settings a person once responded to, offered as Beauvoir's or Webber's view.
+- Never present the origins as research findings; they are philosophers' accounts with no data behind them (FC-025, FC-026).
+- FC-028: do not cite the conditional-regard or introjection research as evidence for how bad faith develops.
+- FC-029: do not use the Genet story or a "growing into a label" route.
+- FC-030: do not use "raised into a narrow role" (or women's upbringing) as an origin of bad faith.
 
 ## Corrections to the Research
 
@@ -367,9 +455,16 @@
 - R-14: kept as Thin (FC-016); one unopened review (PhilPapers GILTAO-5) noted. Rotter (S20) had no abstract and is dropped, so locus of control is not cleared as a look-alike.
 - Added: FC-018 (role-playing and convention are not in themselves bad faith), FC-019 (facticity is real; bad faith never means suffering was chosen), FC-020 (Gordon), FC-024 (Webber on sedimentation), so the item can meet every existentialism framework limitation.
 - S22 (Gordon) now used (FC-020).
+- Re-run (2026-12-06): R-15 and R-16 merged into FC-025 (same sources, one route); quotes confirmed in the Frechtman text, IEP §2.b and SEP §5. "Most prevalent form of bad faith" is the IEP's paraphrase, attributed as such. Added Beauvoir's "to the child the values are really given", so the child is not blamed.
+- R-20 becomes FC-026, with an independent T2 reading added (SEP Merleau-Ponty on habits and sedimented choices having inertia); the bad-faith link stays Webber's alone.
+- R-22 confirmed in SEP Sartre §5 and strengthened: Sartre calls explaining the present as "a mere consequence of the past" a kind of self-delusion (FC-027).
+- R-17, R-18, R-23 merged into FC-028 and ruled DO NOT USE: the data are about introjected regulation, not bad faith, so they cannot back a bad-faith origin. The r = .33 and the 31 samples are confirmed in the Crossref abstract.
+- R-19 ruled DO NOT USE (FC-029): one biography, primary not opened, story from a T4 source, general route is the researcher's extension.
+- R-21 ruled DO NOT USE (FC-030): no T1 source, and it clashes with FC-010.
+- Ruling on the kind question: a scholarly primary text (T1) plus an independent T2 reading may carry a `finding` under the source-tiering skill, but such a claim is held at Thin/theoretical because it is a philosopher's account, not data.
 
 ## Green-Light
 
 - use: FC-001, FC-002, FC-009, FC-010, FC-015
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-011, FC-012, FC-013, FC-014, FC-016, FC-017, FC-018, FC-019, FC-020, FC-024
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-011, FC-012, FC-013, FC-014, FC-016, FC-017, FC-018, FC-019, FC-020, FC-024, FC-025, FC-026, FC-027
 - limitation only: FC-021, FC-022, FC-023

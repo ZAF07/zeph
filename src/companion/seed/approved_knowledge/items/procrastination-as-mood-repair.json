@@ -1,0 +1,1207 @@
+{
+  "framework": {
+    "slug": "emotion-regulation-research",
+    "name": "Emotion regulation research",
+    "domain": "psychology",
+    "description": "Research on how people influence which emotions they have, when, how strongly, and how they show them, through strategies such as choosing situations, shifting attention, reinterpreting events or suppressing expression, each with different short- and long-term effects.",
+    "purpose": "Identify how a person tends to handle strong feelings, what each strategy gets them in the moment and what it costs over time, and explore whether a different strategy would fit the situation better.",
+    "limitations": "No strategy is good or bad in every situation; what helps depends on the context and the goal. Much evidence comes from lab tasks and questionnaires. Culture shapes which ways of handling feelings are expected. Zeph should not assume a person 'can't regulate' their emotions or that a strong feeling is a problem."
+  },
+  "item": {
+    "slug": "procrastination-as-mood-repair",
+    "name": "Procrastination as mood repair",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Putting off something you meant to do, even though you expect the delay to leave you worse off, because that particular task brings up unpleasant feelings (such as boredom, frustration, anxiety or self-doubt) and putting it off brings quick relief. Researchers offer this as an explanation, not a proven cause; it differs from a sensible, chosen delay (waiting for information, doing something more urgent), which does not come with the sense that waiting will cost you.",
+    "explanation": "From the inside, the task can feel heavy or unpleasant to even think about, and deciding to do it later brings a small wave of relief, which often turns into dread or guilt as the deadline gets closer. People usually do mean to do the task, so this is not the same as not caring; the pull is to feel better now. Being hard on themselves about the delay may make the next start even harder, and one researcher suggests stressful periods may make it more likely. Zeph could explore which task they keep putting off, what feeling comes up when they picture starting it (boredom, confusion, fear of not being good enough), what the delay gives them in the moment, what it costs them later, and how they talk to themselves afterwards. Studies find procrastination can be reduced, so it is worth exploring rather than accepting as fixed.",
+    "mechanism": "Researchers explain it as a loop: a particular task brings up unpleasant feelings, putting it off brings quick relief, and feeling better now wins out over the longer-term goal. The cost lands later, on the \"future self\": in student studies, people who procrastinated reported less stress and illness early in term but more late in term and got lower grades, and in a Swedish student group more procrastination was linked to somewhat more low mood, anxiety and stress nine months later. Researchers suggest that feeling little connection to that future self may make the trade easier, and that being harsh on yourself about the delay may help keep the loop going. One researcher proposes that stress lowers how much task-related discomfort a person can bear, making the easy way out more tempting. The only direct experiments, from one lab, with no replication found, showed that people put into a bad mood put off practice for a test, but not when told their mood could not be changed, which hints that the delay was aimed at feeling better.",
+    "components": [
+      {
+        "name": "Unpleasant feelings tied to the task",
+        "description": "The task itself feels boring, frustrating, confusing or threatening, for example because it might show they are not good enough."
+      },
+      {
+        "name": "Quick relief from putting it off",
+        "description": "Deciding to do it later, or doing something easier instead, brings a quick lift in how they feel."
+      },
+      {
+        "name": "Cost to the future self",
+        "description": "The price of the delay comes later, as rushing, stress, guilt or a worse result for the person they will be next week."
+      }
+    ],
+    "indicators": [
+      "keeps saying \"I'll do it tomorrow\" about the same task, day after day, while knowing the delay is making things harder",
+      "tidies, scrolls or does small easy jobs before a deadline instead of the task that feels boring, confusing or might show they're not good enough",
+      "leaves a quick email, form, bill or doctor's appointment undone for days or weeks even though it would take minutes and they know waiting will cost them",
+      "says they felt a wave of relief when they decided to do it later, then dread or guilt as the deadline got closer",
+      "says they put things off much more when they are stressed or run down",
+      "is very hard on themselves about having put something off, and then avoids the same task again"
+    ],
+    "applicability": [
+      "When someone says they keep putting off a task they want or need to do, and know the delay is costing them (work, study, health, money or admin).",
+      "When they describe feeling relief at deciding to do it later, followed by dread, guilt or a last-minute rush.",
+      "When the task they avoid is one that feels boring, confusing or might show they are not good enough, while other work gets done.",
+      "When they call themselves lazy or useless for putting things off, which opens a kinder look at the feelings behind the delay."
+    ],
+    "limitations": [
+      "Not every delay is procrastination: waiting for information, illness, exhaustion, an impossible workload or a deliberate choice can look the same. Some researchers proposed a healthy \"active procrastination\" of choosing to work under pressure, but others argue it is really purposeful delay, so it is disputed. Zeph should first check whether the person expects to be worse off for the delay.",
+      "The bad feelings in this account are tied to the task, not to being someone who feels bad a lot: how unpleasant a task feels predicts procrastination strongly, while a general tendency to feel negative emotions predicts it only weakly. Zeph should not assume that someone who often feels low or anxious is a procrastinator.",
+      "Correction to a common belief, \"I work better under pressure\": research found no separate type of procrastinator who delays for the thrill of a deadline, and delay behaved like ordinary self-defeating delay. This does not test whether one person's work is ever better at the last minute, so Zeph explores how the rush really goes for them rather than telling them they are wrong.",
+      "Correction to a common belief, \"procrastinators are just lazy\": procrastination means intending to act and expecting to be worse off for the delay, and researchers treat it as a problem of self-control and of handling task-related feelings, not of not caring. Effort habits still play some part, since low conscientiousness (being less organised and dutiful) is one predictor.",
+      "The slogan that procrastination is \"an emotion problem, not a time-management problem\" goes further than the evidence: time-management habits are also linked to less procrastination, so both seem to play a part.",
+      "Often confused with perfectionism. Worry about mistakes and others' judgement goes with more procrastination, but high personal standards go with less, so Zeph should not assume perfectionists always procrastinate.",
+      "On Sarah Stroud's view, a philosopher's argument and not a finding, procrastination is not simply weakness of will (acting against your better judgement in the moment): it unfolds over time and often involves never making a clear, specific plan. Other philosophers doubt this when a very specific plan was made.",
+      "If someone describes lifelong difficulty starting and finishing tasks in every area of life, it may be more than procrastination; one small, early student study linked general procrastination to attention difficulties. Zeph never names or guesses a condition, and may gently suggest talking to a professional.",
+      "Most of the evidence comes from self-report questionnaires and university students, so it shows links more than causes, and the direct experiments on mood repair come from one lab without a replication. A match is a possibility to explore with the person, never a fact about them.",
+      "Twin studies suggest a tendency to procrastinate is partly inherited and shares some genetic influence with acting on impulse, but the size of that overlap is disputed: one US sample found a full overlap, two large Australian samples a much smaller one. This describes groups and says nothing certain about one person; Zeph never tells anyone \"it's in your genes\".",
+      "Little is known about how this develops: the evidence is twin data, one study following teenagers and a few same-time surveys about parenting, and no study follows children into adulthood. Zeph never suggests or guesses where the pattern came from beyond the routes listed, and never blames parents."
+    ],
+    "aliases": [
+      "procrastination",
+      "putting things off",
+      "avoidant procrastination",
+      "mood-repair procrastination",
+      "procrastinating to feel better"
+    ],
+    "origins": [
+      {
+        "route": "Feeling, as a teenager, that parents were over-protective",
+        "looked_like": "As a teenager they may have felt their parents were over-protective of them; in one study, teens who felt this way tended to put things off a little more, and the habit grew a little faster over the next year and a half.",
+        "fact_check_id": "FC-015"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "steel-2007",
+      "title": "The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure",
+      "authors": [
+        "Piers Steel"
+      ],
+      "publication_year": 2007,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.133.1.65",
+      "url": "https://doi.org/10.1037/0033-2909.133.1.65",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "steel-2010",
+      "title": "Arousal, avoidant and decisional procrastinators: Do they exist?",
+      "authors": [
+        "Piers Steel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2010.02.025",
+      "url": "https://doi.org/10.1016/j.paid.2010.02.025",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "klingsieck-2013",
+      "title": "Procrastination: When good things don't come to those who wait",
+      "authors": [
+        "Katrin B. Klingsieck"
+      ],
+      "publication_year": 2013,
+      "type": "review",
+      "doi": "10.1027/1016-9040/a000138",
+      "url": "https://doi.org/10.1027/1016-9040/a000138",
+      "publisher": "Hogrefe Publishing",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Psychologist"
+      }
+    },
+    {
+      "key": "chowdhury-pychyl-2018",
+      "title": "A critique of the construct validity of active procrastination",
+      "authors": [
+        "Shamarukh F. Chowdhury",
+        "Timothy A. Pychyl"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2017.08.016",
+      "url": "https://doi.org/10.1016/j.paid.2017.08.016",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "sirois-pychyl-2013",
+      "title": "Procrastination and the priority of short-term mood regulation: Consequences for future self",
+      "authors": [
+        "Fuschia Sirois",
+        "Timothy Pychyl"
+      ],
+      "publication_year": 2013,
+      "type": "review",
+      "doi": "10.1111/spc3.12011",
+      "url": "https://doi.org/10.1111/spc3.12011",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social and Personality Psychology Compass"
+      }
+    },
+    {
+      "key": "eckert-2016",
+      "title": "Overcome procrastination: Enhancing emotion regulation skills reduce procrastination",
+      "authors": [
+        "Marcus Eckert",
+        "David D. Ebert",
+        "Dirk Lehr",
+        "Bernhard Sieland",
+        "Matthias Berking"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/j.lindif.2016.10.001",
+      "url": "https://doi.org/10.1016/j.lindif.2016.10.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Learning and Individual Differences"
+      }
+    },
+    {
+      "key": "sirois-2023",
+      "title": "Procrastination and stress: A conceptual review of why context matters",
+      "authors": [
+        "Fuschia M. Sirois"
+      ],
+      "publication_year": 2023,
+      "type": "review",
+      "doi": "10.3390/ijerph20065031",
+      "url": "https://doi.org/10.3390/ijerph20065031",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Environmental Research and Public Health"
+      }
+    },
+    {
+      "key": "tice-2001",
+      "title": "Emotional distress regulation takes precedence over impulse control: If you feel bad, do it!",
+      "authors": [
+        "Dianne M. Tice",
+        "Ellen Bratslavsky",
+        "Roy F. Baumeister"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.80.1.53",
+      "url": "https://doi.org/10.1037/0022-3514.80.1.53",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "ma-song-2023",
+      "title": "Parental emotional neglect and academic procrastination: the mediating role of future self-continuity and ego depletion",
+      "authors": [
+        "Chensen Ma",
+        "Jingjing Song"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.7717/peerj.16274",
+      "url": "https://doi.org/10.7717/peerj.16274",
+      "publisher": "PeerJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PeerJ"
+      }
+    },
+    {
+      "key": "tice-baumeister-1997",
+      "title": "Longitudinal study of procrastination, performance, stress, and health: The costs and benefits of dawdling",
+      "authors": [
+        "Dianne M. Tice",
+        "Roy F. Baumeister"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.1997.tb00460.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.1997.tb00460.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "johansson-2023",
+      "title": "Associations between procrastination and subsequent health outcomes among university students in Sweden",
+      "authors": [
+        "Fred Johansson",
+        "Alexander Rozental",
+        "Klara Edlund",
+        "Pierre Côté",
+        "Tobias Sundberg",
+        "Clara Onell",
+        "Ann Rudman",
+        "Eva Skillgate"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1001/jamanetworkopen.2022.49346",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2022.49346",
+      "publisher": "American Medical Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JAMA Network Open"
+      }
+    },
+    {
+      "key": "sirois-2014",
+      "title": "Procrastination and stress: Exploring the role of self-compassion",
+      "authors": [
+        "Fuschia M. Sirois"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2013.763404",
+      "url": "https://doi.org/10.1080/15298868.2013.763404",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "wohl-2010",
+      "title": "I forgive myself, now I can study: How self-forgiveness for procrastinating can reduce future procrastination",
+      "authors": [
+        "Michael J. A. Wohl",
+        "Timothy A. Pychyl",
+        "Shannon H. Bennett"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2010.01.029",
+      "url": "https://doi.org/10.1016/j.paid.2010.01.029",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "van-eerde-klingsieck-2018",
+      "title": "Overcoming procrastination? A meta-analysis of intervention studies",
+      "authors": [
+        "Wendelien van Eerde",
+        "Katrin B. Klingsieck"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.edurev.2018.09.002",
+      "url": "https://doi.org/10.1016/j.edurev.2018.09.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Educational Research Review"
+      }
+    },
+    {
+      "key": "rozental-2015",
+      "title": "Internet-based cognitive-behavior therapy for procrastination: A randomized controlled trial",
+      "authors": [
+        "Alexander Rozental",
+        "Erik Forsell",
+        "Andreas Svensson",
+        "Gerhard Andersson",
+        "Per Carlbring"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/ccp0000023",
+      "url": "https://doi.org/10.1037/ccp0000023",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "gustavson-2014",
+      "title": "Genetic relations among procrastination, impulsivity, and goal-management ability: Implications for the evolutionary origin of procrastination",
+      "authors": [
+        "Daniel E. Gustavson",
+        "Akira Miyake",
+        "John K. Hewitt",
+        "Naomi P. Friedman"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/0956797614526260",
+      "url": "https://doi.org/10.1177/0956797614526260",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "gustavson-2015",
+      "title": "Understanding the cognitive and genetic underpinnings of procrastination: Evidence for shared genetic influences with goal management and executive function abilities",
+      "authors": [
+        "Daniel E. Gustavson",
+        "Akira Miyake",
+        "John K. Hewitt",
+        "Naomi P. Friedman"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000110",
+      "url": "https://doi.org/10.1037/xge0000110",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "loehlin-martin-2014",
+      "title": "The genetic correlation between procrastination and impulsivity",
+      "authors": [
+        "John C. Loehlin",
+        "Nicholas G. Martin"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1017/thg.2014.60",
+      "url": "https://doi.org/10.1017/thg.2014.60",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Twin Research and Human Genetics"
+      }
+    },
+    {
+      "key": "wu-2023",
+      "title": "Trajectories and influencing factors in adolescent procrastination behavior throughout the COVID-19 pandemic: a four-wave prospective longitudinal study",
+      "authors": [
+        "Yongmei Wu",
+        "Tianyi Bu",
+        "Yunjia Xie",
+        "Ping Wei",
+        "Jinxin Zhao",
+        "Lu Chen",
+        "Kexin Qiao",
+        "Yan Wang",
+        "Jiarun Yang",
+        "Xiaohui Qiu",
+        "Xiuxian Yang",
+        "Jiawei Zhou",
+        "Zhengxue Qiao",
+        "Yanjie Yang"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2023.1168463",
+      "url": "https://doi.org/10.3389/fpsyg.2023.1168463",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "ferrari-olivette-1994",
+      "title": "Parental authority and the development of female dysfunctional procrastination",
+      "authors": [
+        "Joseph R. Ferrari",
+        "Michael J. Olivette"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": "10.1006/jrpe.1994.1008",
+      "url": "https://doi.org/10.1006/jrpe.1994.1008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "stroud-2010",
+      "title": "Is procrastination weakness of will?",
+      "authors": [
+        "Sarah Stroud"
+      ],
+      "publication_year": 2010,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780195376685.003.0003",
+      "url": "https://doi.org/10.1093/acprof:oso/9780195376685.003.0003",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Thief of Time: Philosophical Essays on Procrastination",
+        "editors": "Chrisoula Andreou and Mark D. White"
+      }
+    },
+    {
+      "key": "arpaly-2010",
+      "title": "The Thief of Time: Philosophical Essays on Procrastination (review)",
+      "authors": [
+        "Nomy Arpaly"
+      ],
+      "publication_year": 2010,
+      "type": "website",
+      "doi": null,
+      "url": "https://ndpr.nd.edu/news/the-thief-of-time-philosophical-essays-on-procrastination/",
+      "publisher": "Notre Dame Philosophical Reviews, University of Notre Dame",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Notre Dame Philosophical Reviews"
+      }
+    },
+    {
+      "key": "chu-choi-2005",
+      "title": "Rethinking procrastination: Positive effects of \"active\" procrastination behavior on attitudes and performance",
+      "authors": [
+        "Angela Hsin Chun Chu",
+        "Jin Nam Choi"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.3200/socp.145.3.245-264",
+      "url": "https://doi.org/10.3200/socp.145.3.245-264",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Social Psychology"
+      }
+    },
+    {
+      "key": "simpson-pychyl-2009",
+      "title": "In search of the arousal procrastinator: Investigating the relation between procrastination, arousal-based personality traits and beliefs about procrastination motivations",
+      "authors": [
+        "W. Kyle Simpson",
+        "Timothy A. Pychyl"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2009.07.013",
+      "url": "https://doi.org/10.1016/j.paid.2009.07.013",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "zhao-2022",
+      "title": "\"Time is my own treasure\": Parental autonomy support and academic procrastination among Chinese adolescents",
+      "authors": [
+        "Weiguo Zhao",
+        "Xinning Wang",
+        "Jiazheng Li",
+        "Qingtian Li",
+        "Chen Chen"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.2147/prbm.s373033",
+      "url": "https://doi.org/10.2147/prbm.s373033",
+      "publisher": "Dove Medical Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology Research and Behavior Management"
+      }
+    },
+    {
+      "key": "sirois-molnar-hirsch-2017",
+      "title": "A meta-analytic and conceptual update on the associations between procrastination and multidimensional perfectionism",
+      "authors": [
+        "Fuschia M. Sirois",
+        "Danielle S. Molnar",
+        "Jameson K. Hirsch"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1002/per.2098",
+      "url": "https://doi.org/10.1002/per.2098",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Personality"
+      }
+    },
+    {
+      "key": "niermann-scheres-2014",
+      "title": "The relation between procrastination and symptoms of attention-deficit hyperactivity disorder (ADHD) in undergraduate students",
+      "authors": [
+        "Hannah C. M. Niermann",
+        "Anouk Scheres"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1002/mpr.1440",
+      "url": "https://doi.org/10.1002/mpr.1440",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Methods in Psychiatric Research"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In research, procrastination means choosing to delay something you intended to do even though you expect to be worse off for the delay; expecting to be worse off is what separates it from ordinary delay.",
+      "scope": "Research definition used across studies of students and adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The standard wording comes from one author (Steel); others use close variants."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2010",
+          "stance": "supports",
+          "source_locator": "Introduction and abstract",
+          "evidence_summary": "Defines procrastination as voluntarily delaying an intended course of action despite expecting to be worse off.",
+          "source_excerpt": "an irrational delay, where we put off despite being worse off"
+        },
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews procrastination as a failure of self-regulation, using the definition Steel 2010 quotes.",
+          "source_excerpt": "quintessential self-regulatory failure"
+        },
+        {
+          "source": "klingsieck-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Characterises procrastination by comparing it with functional, strategic forms of delay.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Researchers separate procrastination from strategic or purposeful delay, which is chosen for good reasons (waiting for information, a more urgent task) and does not carry the same expectation of being worse off.",
+      "scope": "Research on students and working adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Where the line falls in a given case depends on the person's own judgement."
+      ],
+      "evidence": [
+        {
+          "source": "klingsieck-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Compares procrastination with functional forms of delay, called strategic delay.",
+          "source_excerpt": "functional forms of delay (referred to as strategic delay)"
+        },
+        {
+          "source": "steel-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes procrastination as irrational delay despite being worse off.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chowdhury-pychyl-2018",
+          "stance": "supports",
+          "source_locator": "Title and paper as summarised by the researcher",
+          "evidence_summary": "Argues that so-called active procrastination is better seen as purposeful delay.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Researchers explain procrastination as mood repair: when a task brings up unpleasant feelings (such as boredom, frustration, anxiety or self-doubt), putting it off brings quick relief, so feeling better now is put ahead of the longer-term goal.",
+      "scope": "An explanatory account drawn mostly from correlational and self-report studies of students and adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It is an account, not a proven cause; the direct experimental support comes from one lab.",
+        "The listed feelings are examples, not a fixed list."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-pychyl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames procrastination around tasks seen as aversive, as short-term mood repair and emotion regulation.",
+          "source_excerpt": "the priority of short-term mood regulation"
+        },
+        {
+          "source": "eckert-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes procrastination as a response to unwanted feelings; being able to bear and change them predicts less procrastination.",
+          "source_excerpt": "a dysfunctional response to undesired affective states"
+        },
+        {
+          "source": "sirois-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes procrastination as a low-effort way of avoiding difficult task-related emotions.",
+          "source_excerpt": "a low-resource means of avoiding aversive and difficult task-related emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In lab experiments from one US lab, people put into a bad mood gave in to immediate impulses, including putting off practice for a test, but not when led to believe their mood could not be changed. This hints the delay aimed at feeling better; no replication has been found.",
+      "scope": "Three lab experiments with students, from one lab.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The bad mood was induced in general, not about the task.",
+        "One lab, no replication found; never present it as \"studies show\"."
+      ],
+      "evidence": [
+        {
+          "source": "tice-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "When participants believed their bad mood could not change, the tendency to eat snacks, seek immediate gratification and procrastinate disappeared.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In a meta-analysis of 691 correlations, the strongest and most consistent predictors of procrastination were finding the task unpleasant, a far-off reward or deadline, low confidence in one's ability, impulsiveness and low conscientiousness; neuroticism was only weakly linked.",
+      "scope": "Mostly cross-sectional self-report studies, largely of students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are predictors (things that go together), not proven causes."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Task aversiveness, task delay, self-efficacy, impulsiveness and conscientiousness were strong and consistent predictors; neuroticism only weakly linked.",
+          "source_excerpt": "strong and consistent predictors"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "The bad feelings in this account are tied to the task, not to being someone who feels bad a lot: how unpleasant a task feels predicts procrastination strongly, while a general tendency to negative emotion predicts it only weakly.",
+      "scope": "Correlations across studies, mostly of students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Within one person, mood and feelings about a task are hard to separate."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Task aversiveness was a strong predictor; neuroticism was only weakly linked.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sirois-pychyl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames the delay around tasks that are seen as aversive.",
+          "source_excerpt": "tasks that are seen as aversive"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Researchers suggest the costs of procrastinating fall mostly on the \"future self\", and that feeling little connection to that future self may make trading later cost for relief now easier.",
+      "scope": "A theoretical proposal, with one cross-sectional survey of Chinese college students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The future-self part is a proposal; the only data are a same-time correlation."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-pychyl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the consequences of procrastination are usually borne by the future self.",
+          "source_excerpt": "the consequences of procrastination are typically borne by the future self"
+        },
+        {
+          "source": "ma-song-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 609 college students, a weaker sense of connection to the future self went with more academic procrastination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Procrastination tends to bring relief now and costs later: student procrastinators had less stress and illness early in term but more late in term, and lower grades; in Swedish students, more procrastination was linked to slightly more depression, anxiety and stress 9 months on.",
+      "scope": "Observational studies of university students with self-reported outcomes.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Linked to later outcomes, not shown to cause them; the Swedish effects are small."
+      ],
+      "evidence": [
+        {
+          "source": "tice-baumeister-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Procrastinators reported lower stress and less illness early, higher stress and more illness late, and got lower grades.",
+          "source_excerpt": "received lower grades"
+        },
+        {
+          "source": "johansson-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 3,525 students followed for 9 months, more procrastination was linked to slightly more depression, anxiety and stress, after adjusting for many factors.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "Being harsh on yourself may help keep the loop going: procrastination goes with lower self-compassion and higher stress, and in one study students who forgave themselves for procrastinating before one exam procrastinated less before the next.",
+      "scope": "Undergraduates and one community adult sample; the forgiveness study is of students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The self-compassion data are same-time correlations.",
+        "The forgiveness study is one prospective self-report study, and its effect held only for students who had procrastinated a lot."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2014",
+          "stance": "supports",
+          "source_locator": "Accepted manuscript, results and discussion",
+          "evidence_summary": "Across four samples, procrastination went with lower self-compassion and higher stress, and the text summarises the self-forgiveness study.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wohl-2010",
+          "stance": "supports",
+          "source_locator": "As described in Sirois 2014",
+          "evidence_summary": "Self-forgiveness after a first midterm predicted less procrastination before the second.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Being able to bear and change unpleasant feelings was linked to less procrastination later in a study following people over time, and a randomised trial that trained these skills reduced procrastination.",
+      "scope": "One paper from one research group in Germany.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link may run both ways: procrastination also predicted a weaker ability to bear unpleasant feelings later."
+      ],
+      "evidence": [
+        {
+          "source": "eckert-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The ability to change unpleasant feelings reduced later procrastination, and training skills to bear and change them reduced procrastination.",
+          "source_excerpt": "the ability to modify aversive emotions reduced subsequent procrastination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "One researcher proposes that stressful periods raise the risk of procrastinating, because stress wears down coping resources and lowers how much task-related bad feeling a person can bear, and putting off is a low-effort way out.",
+      "scope": "A conceptual model from one author, not yet tested as a whole.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A proposal, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that stressful contexts drain coping resources and lower the threshold for bearing negative emotions.",
+          "source_excerpt": "deplete coping resources and lower the threshold for tolerating negative emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Procrastination can be reduced: a meta-analysis of 24 intervention studies found large reductions that held at follow-up, with cognitive behavioural therapy reducing it most, and an internet-based CBT trial found moderate effects.",
+      "scope": "Small intervention studies of mixed quality (about 1,170 people in total), plus one trial of 150 adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The pooled studies are small and vary in quality."
+      ],
+      "evidence": [
+        {
+          "source": "van-eerde-klingsieck-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "24 studies found a large reduction in procrastination that was stable at follow-up; CBT reduced it more strongly.",
+          "source_excerpt": "a large reduction in procrastination"
+        },
+        {
+          "source": "rozental-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Guided and unguided internet CBT reduced procrastination compared with a wait-list.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "Twin studies suggest a tendency to procrastinate is partly inherited and shares some genetic influence with acting on impulse, but how much is disputed: one US sample found a full overlap, while two large Australian samples found a real but much smaller one.",
+      "scope": "Twin samples from the US and Australia; heritability describes groups, not any one person.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Contested: the size of the overlap differs between samples.",
+        "Says nothing about any one person; never word it as \"it's in your genes\"."
+      ],
+      "evidence": [
+        {
+          "source": "gustavson-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Procrastination and impulsivity were moderately heritable (46% and 49%) and not separable at the genetic level.",
+          "source_excerpt": "moderately heritable (46% and 49%)"
+        },
+        {
+          "source": "gustavson-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Genetic influences on procrastination were shared with goal management and executive function, in the same sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "loehlin-martin-2014",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two large Australian twin samples, the genetic link was real but of modest size (about 0.3), fitting many explanations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In one study following Chinese 11 to 18 year olds through the COVID-19 pandemic, teens who felt their parents were more over-protective procrastinated a little more at the start, and their procrastination rose a little faster over the next year and a half.",
+      "scope": "One four-wave online study of Chinese teenagers during the pandemic; not nationally representative.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single study with small effects and heavy drop-out.",
+        "Over-protection is how the teens felt, measured once; it does not show parents caused anything."
+      ],
+      "evidence": [
+        {
+          "source": "wu-2023",
+          "stance": "supports",
+          "source_locator": "Results (full text)",
+          "evidence_summary": "Teen-reported parental over-protection at the first wave predicted a slightly higher starting level and a faster rise in procrastination.",
+          "source_excerpt": "the higher the level of parental over-protection, the faster the rate of procrastination development"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Little is known about how a tendency to procrastinate develops: the evidence is twin data, one study following teenagers and a few same-time parenting surveys, and no study follows children into adulthood.",
+      "scope": "The research on how procrastination develops, as of 2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence; a study may have been missed."
+      ],
+      "evidence": [
+        {
+          "source": "wu-2023",
+          "stance": "supports",
+          "source_locator": "Discussion and limitations",
+          "evidence_summary": "Describes procrastination's development in adolescence as under-studied and their own sample as limited.",
+          "source_excerpt": null
+        },
+        {
+          "source": "loehlin-martin-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The twin evidence is modest in size and fits many possible explanations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ferrari-olivette-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A same-time parenting study whose authors call for future research on parenting and procrastination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "On Sarah Stroud's view, procrastination is not simply weakness of will: weakness of will happens at a moment, while procrastination unfolds over time and often involves never making a clear plan. Other philosophers doubt this where a very specific plan was made.",
+      "scope": "A philosopher's argument, not a tested finding.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A view, not a finding; one philosopher's argument, and a reviewer is partly sceptical."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-2010",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Argues procrastination is poor management of one's agency over time, not a moment of weakness of will.",
+          "source_excerpt": "purely synchronic"
+        },
+        {
+          "source": "arpaly-2010",
+          "stance": "contradicts",
+          "source_locator": "Review, discussion of Stroud's chapter",
+          "evidence_summary": "Summarises Stroud's view and suspects it may clash with intuitions where a very specific plan was made.",
+          "source_excerpt": "might conflict with intuitions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Not every delay is procrastination: waiting for information, illness, exhaustion, an impossible workload or a deliberate choice can look the same. \"Active procrastination\", proposed as a healthy type that chooses to work under pressure, is disputed.",
+      "scope": "Mostly student samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The active procrastination dispute rests on a few papers on each side."
+      ],
+      "evidence": [
+        {
+          "source": "klingsieck-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes strategic delay as a functional form of delay, distinct from procrastination.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chu-choi-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes active procrastinators who prefer to work under pressure and decide on purpose to delay.",
+          "source_excerpt": "prefer to work under pressure"
+        },
+        {
+          "source": "chowdhury-pychyl-2018",
+          "stance": "supports",
+          "source_locator": "Title and paper",
+          "evidence_summary": "Critiques whether active procrastination is really procrastination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "A common belief is \"I work better under pressure\", as if some people delay for the thrill of a deadline. Research found no separate thrill-seeking type of procrastinator; the delay behaved like ordinary self-defeating delay.",
+      "scope": "Meta-analytic and survey evidence, mostly from students.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "It does not test whether any one person's work is better at the last minute."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2010",
+          "stance": "supports",
+          "source_locator": "Abstract and discussion",
+          "evidence_summary": "Finds no support for separate avoidant and arousal types of procrastinator.",
+          "source_excerpt": "the evidence does not support the tripartite model, particularly the avoidant and arousal distinction"
+        },
+        {
+          "source": "simpson-pychyl-2009",
+          "stance": "supports",
+          "source_locator": "As quoted in Steel 2010",
+          "evidence_summary": "Found little evidence linking arousal-seeking traits to procrastination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "A common belief is that procrastinators are just lazy. Procrastination involves intending to act and expecting to be worse off for the delay; researchers treat it as a problem of self-control and handling task-related feelings, not of not caring.",
+      "scope": "Research on students and adults.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Low conscientiousness is itself a predictor, so effort habits still play some part."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats procrastination as a self-regulatory failure, with conscientiousness as one predictor.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sirois-pychyl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames procrastination as short-term mood repair rather than lack of motivation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "steel-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines procrastination as delaying an intended course of action.",
+          "source_excerpt": "an intended course of action"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "The slogan that procrastination is \"an emotion problem, not a time-management problem\" goes further than the evidence: time-management habits are also linked to less procrastination, so both seem to play a part.",
+      "scope": "Cross-sectional evidence from Chinese secondary school students, plus a theoretical review.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The time-management evidence is a same-time correlation."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Time-management habits helped explain the link between parental support for independence and less academic procrastination.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sirois-pychyl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Puts mood regulation at the centre of procrastination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Perfectionism is linked to procrastination in two directions: worry about mistakes and others' judgement goes with more procrastination, while high personal standards go with less.",
+      "scope": "A meta-analysis of self-report studies with about 10,000 people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlations from self-report studies."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-molnar-hirsch-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perfectionistic concerns correlated with more procrastination (r = .23); perfectionistic strivings with less (r = -.22).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Lifelong difficulty starting and finishing tasks in every area of life may be more than procrastination: in one small student study, inattention was the attention-related trait linked to general procrastination. Zeph does not diagnose.",
+      "scope": "One study of 54 undergraduates.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The authors call the finding preliminary; Zeph never names a condition."
+      ],
+      "evidence": [
+        {
+          "source": "niermann-scheres-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 54 students, only inattention correlated with general procrastination after controlling for other symptom areas.",
+          "source_excerpt": "specific and preliminary"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Most of the evidence comes from self-report questionnaires and university students, so it shows links more than causes; the direct experiments on mood repair come from one lab.",
+      "scope": "The procrastination research base as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A meta-analysis of correlations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tice-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The one set of mood-repair experiments, from one lab.",
+          "source_excerpt": null
+        },
+        {
+          "source": "johansson-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An observational student cohort using self-report.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:40:40.938032+00:00"
+  }
+}

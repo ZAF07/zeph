@@ -54,6 +54,8 @@
       "How much it comes from the person versus the setting is debated. Some researchers see it partly as a response to stereotypes, being one of few, or unequal treatment; trait studies tie it closely to personality and self-esteem. Zeph should not say it is \"all in your head\" and the fix is just confidence, nor that it is all the setting's fault.",
       "Myth: \"70% of people feel like an impostor at some point.\" No study was found behind that figure. Zeph should never give a figure for how common it is or say \"most people\".",
       "Myth: only women feel it. Men feel it too; Zeph should not draw conclusions from someone's gender.",
+      "Where it comes from is not known. People who feel this often remember their parents as less warm or more controlling, and some describe a family where achievement came first, but the links are modest, rest on memories, may run through self-esteem, and no study has followed children into adulthood. Zeph should treat any family route as a possibility to explore, never say a parent caused it.",
+      "The philosophy routes are arguments, not tested findings: they draw mostly on school and work life and say nothing about childhood. Several of these philosophers hold that self-doubt can be reasonable given misleading evidence even when it is wrong, and on one view an accurate gloomy belief about one's ability is not impostor feelings at all. Zeph should offer these as some philosophers' view, never as research or the reason someone feels this, and should never call the person's doubt a thinking error or say their doubt is right.",
       "Most evidence comes from one-off surveys of students and easy-to-reach groups. A match is a possibility to explore, never a fact about the person."
     ],
     "aliases": [
@@ -65,8 +67,46 @@
       "impostor fears",
       "feeling like a fraud"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Parents remembered as less warm or more controlling",
+        "looked_like": "Looking back, people who feel this often remember their parents as less warm, or as more controlling or overprotective, while they were growing up. These are memories, which today's self-doubt can colour, and the link may run through how they came to see their own worth, so it is a possible route, never a cause or a reason to blame.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "route": "A big step up into a tougher setting",
+        "looked_like": "The doubt may have grown after moving somewhere much more demanding, such as a first year at a hard school, though for many people the feelings were already there before they started.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "route": "A family where achievement came first",
+        "looked_like": "For some people, looking back, home was a place where achievement and competition came first. The link is weak and not everyone from such a family comes to feel this way, so it is only a possibility to explore, never a cause or a reason to blame.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "route": "Seeing your own struggle but only others' finished results",
+        "looked_like": "Some philosophers argue it can start at school, university or work when you see your own struggle and effort up close but only other people's confident, finished results, so it can look as if you are the only one finding it hard.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "route": "A place that prized natural brilliance",
+        "looked_like": "On one philosopher's account, a course or workplace that treats real success as a sign of natural brilliance can deepen these feelings: there, needing to work hard can feel like proof you lack talent, and people hide their effort, which hides everyone else's struggle too.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "route": "Faint or misleading signals about your work",
+        "looked_like": "On one philosopher's account, the everyday signals about your work can mislead: feedback that was faint or hard to read, or remarks from others that you only got your place through luck or an unfair boost, can let doubts about yourself take hold.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "route": "Acting the part while still learning",
+        "looked_like": "On one philosopher's account, stepping into a new course or job means acting more capable than you yet feel while you grow into it (\"fake it till you make it\"), and people who keep noticing their own act, for example because something makes them self-conscious, are more likely to feel like frauds.",
+        "fact_check_id": "FC-031"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "clance-imes-1978",
@@ -349,6 +389,188 @@
       "metadata": {
         "journal": "Journal of Personality Assessment"
       }
+    },
+    {
+      "key": "yaffe-2023-review",
+      "title": "The Association between Familial and Parental Factors and the Impostor Phenomenon—A Systematic Review",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2023,
+      "type": "review",
+      "doi": "10.1080/01926187.2021.2019140",
+      "url": "https://doi.org/10.1080/01926187.2021.2019140",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The American Journal of Family Therapy"
+      }
+    },
+    {
+      "key": "li-hughes-thu-2014",
+      "title": "The Links Between Parenting Styles and Imposter Phenomenon",
+      "authors": [
+        "Sijia Li",
+        "Jennifer L. Hughes",
+        "Su Myat Thu"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.24839/2164-8204.jn19.2.50",
+      "url": "https://doi.org/10.24839/2164-8204.jn19.2.50",
+      "publisher": "Psi Chi, the International Honor Society in Psychology",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psi Chi Journal of Psychological Research"
+      }
+    },
+    {
+      "key": "yaffe-2021",
+      "title": "Students' recollections of parenting styles and impostor phenomenon: The mediating role of social anxiety",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2020.110598",
+      "url": "https://doi.org/10.1016/j.paid.2020.110598",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "rosenthal-2021",
+      "title": "Persistent Impostor Phenomenon Is Associated With Distress in Medical Students",
+      "authors": [
+        "Susan Rosenthal",
+        "Yvette Schlussel",
+        "Mary Bit Yaden",
+        "Jennifer DeSantis",
+        "Kathryn Trayes",
+        "Charles Pohl",
+        "Mohammadreza Hojat"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.22454/FamMed.2021.799997",
+      "url": "https://doi.org/10.22454/FamMed.2021.799997",
+      "publisher": "Society of Teachers of Family Medicine",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Family Medicine"
+      }
+    },
+    {
+      "key": "yaffe-2023-adolescents",
+      "title": "Maternal and Paternal Authoritarian Parenting and Adolescents' Impostor Feelings: The Mediating Role of Parental Psychological Control and the Moderating Role of Child's Gender",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.3390/children10020308",
+      "url": "https://doi.org/10.3390/children10020308",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Children"
+      }
+    },
+    {
+      "key": "leonhardt-2026",
+      "title": "Do They Already Feel Like Frauds? Exploring the Impostor Phenomenon in Children and Adolescents",
+      "authors": [
+        "Mona Leonhardt",
+        "Jane De Vries",
+        "Sonja Etzler",
+        "Sarah Peetz",
+        "Sonja Rohrmann"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.3390/children13010149",
+      "url": "https://doi.org/10.3390/children13010149",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Children"
+      }
+    },
+    {
+      "key": "hawley-2019",
+      "title": "I—What Is Impostor Syndrome?",
+      "authors": [
+        "Katherine Hawley"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1093/arisup/akz003",
+      "url": "https://doi.org/10.1093/arisup/akz003",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Aristotelian Society Supplementary Volume"
+      }
+    },
+    {
+      "key": "paul-2019",
+      "title": "II—What Should ‘Impostor Syndrome’ Be?",
+      "authors": [
+        "Sarah K. Paul"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1093/arisup/akz006",
+      "url": "https://doi.org/10.1093/arisup/akz006",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Aristotelian Society Supplementary Volume"
+      }
+    },
+    {
+      "key": "slank-2019",
+      "title": "Rethinking the Imposter Phenomenon",
+      "authors": [
+        "Shanna Slank"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s10677-019-09984-8",
+      "url": "https://doi.org/10.1007/s10677-019-09984-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Ethical Theory and Moral Practice"
+      }
+    },
+    {
+      "key": "levy-2024",
+      "title": "Impostor syndrome and pretense",
+      "authors": [
+        "Neil Levy"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1080/0020174X.2022.2042379",
+      "url": "https://doi.org/10.1080/0020174X.2022.2042379",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Inquiry"
+      }
     }
   ],
   "claims": [
@@ -609,10 +831,278 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "People who feel like impostors often remember their parents as less warm and more controlling or overprotective while growing up. The links are fairly consistent across countries but small to moderate, and rest on adults' memories, which today's self-doubt may colour.",
+      "scope": "Adults, mostly students, in the US, UK, Australia and Israel, rating their parents from memory in one-time surveys.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study follows children into adulthood, so the order and the cause are unknown.",
+        "The studies disagree on which parent's style matters more, so Zeph should not single out a parent."
+      ],
+      "evidence": [
+        {
+          "source": "yaffe-2023-review",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Systematic review of studies from 1991 to 2021: several studies show fairly consistent links between low parental care and over-control and a child's later impostor feelings.",
+          "source_excerpt": "7 studies showing somewhat consistent associations between parental (low) care and over-control and an offspring's impostor feelings"
+        },
+        {
+          "source": "li-hughes-thu-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 506 US students, recalled lack of parental care and parental overprotection were each linked with higher impostor scores; men were less responsive to parenting.",
+          "source_excerpt": "lack of parental care, r(444) = -.25 ... and parental overprotection, r(445) = .23 ... were linked with higher impostor scores"
+        },
+        {
+          "source": "yaffe-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 247 students, those who remembered their parents as less caring showed stronger impostor feelings, partly through social anxiety.",
+          "source_excerpt": "who perceived their parents as less caring exhibited greater impostor expressions"
+        },
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "pp. 83-86",
+          "evidence_summary": "Reviews UK and Australian studies linking recalled parental control and low care with impostor feelings, and notes the links are not strong.",
+          "source_excerpt": "correlations between family background variables and Impostorism were not strong"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "Moving into a much more demanding setting can go with impostor feelings growing: in one US medical school, the share of students with high scores rose from 29% at entry to 49% after the first year. Many already had these feelings before they started.",
+      "scope": "First-year students at a single US medical school, measured twice, with no comparison group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Only 182 of 257 entrants were measured again, so the rise may partly reflect who stayed in the study.",
+        "The cutoff for a high score has not been validated."
+      ],
+      "evidence": [
+        {
+          "source": "rosenthal-2021",
+          "stance": "supports",
+          "source_locator": "Results and Figure 3 (full text)",
+          "evidence_summary": "The share of students with high impostor scores rose over the first year of medical school; the authors note scores were already high at entry and the study was at one school.",
+          "source_excerpt": "greater at the end of the first year (spring 2017=49%) than at matriculation (fall 2016=29%"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "Some people who feel like impostors describe a family where achievement and competition came first, but the link is weak and not everyone from such a family develops these feelings.",
+      "scope": "One survey of 127 undergraduates rating their family, read through a review; a systematic review groups it with other family factors.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Students rated their family from memory, so today's self-doubt may colour it.",
+        "The two sources disagree on how strong the link is; the weaker reading is used here."
+      ],
+      "evidence": [
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "pp. 85-86",
+          "evidence_summary": "Reports a weak link between impostor fears and a family that stressed achievement and competition (127 undergraduates), and says not every child from such a family develops these feelings.",
+          "source_excerpt": "not every child from a family that has strong achievement values becomes an impostor"
+        },
+        {
+          "source": "yaffe-2023-review",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists family achievement orientation among the family factors linked with impostor feelings.",
+          "source_excerpt": "familial achievement orientation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "The family links are modest and come from one-time surveys in which people recall their parents. They may run through self-esteem: tested alongside self-esteem, parenting predicts impostor feelings less well. No study has followed children into adulthood.",
+      "scope": "The whole body of family research on impostor feelings, mostly adult recall studies plus a few studies of children.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The self-esteem point comes from a review and one one-time study of children, not from following people over time."
+      ],
+      "evidence": [
+        {
+          "source": "yaffe-2023-review",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "When tested together, parenting predicts impostor scores less well than self-esteem.",
+          "source_excerpt": "the parental variables are shown to be less predictive of impostor scores than some psychological variables such as self-esteem"
+        },
+        {
+          "source": "yaffe-2023-adolescents",
+          "stance": "supports",
+          "source_locator": "Discussion (full text)",
+          "evidence_summary": "Most studies rely on adults' memories of their parents, which may be inaccurate and cannot show what happened over time.",
+          "source_excerpt": "are at great risk of inaccuracy and must not be interpreted in longitudinal terms"
+        },
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "p. 86",
+          "evidence_summary": "Family background links with impostor feelings are not strong.",
+          "source_excerpt": "correlations between family background variables and Impostorism were not strong"
+        },
+        {
+          "source": "leonhardt-2026",
+          "stance": "supports",
+          "source_locator": "Results and Discussion (full text)",
+          "evidence_summary": "In 286 children aged 8 to 18, adding self-esteem changed what predicted impostor feelings; the authors say their one-time design limits conclusions and call for long-term studies.",
+          "source_excerpt": "Future longitudinal research is essential"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "On the view of three philosophers, impostor feelings can grow from an uneven view: you see your own struggle and effort up close, but only other people's confident, finished results, so it can look as if you are the only one finding it hard.",
+      "scope": "Philosophical arguments drawn mainly from school, university and work life; not tested with data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study has tested whether this uneven view comes before impostor feelings.",
+        "Zeph should offer it as some philosophers' view, never as a finding or a cause."
+      ],
+      "evidence": [
+        {
+          "source": "paul-2019",
+          "stance": "supports",
+          "source_locator": "p. 240",
+          "evidence_summary": "Argues that others' apparent confidence and posturing can contrast with one's own experience of struggle and justify self-doubt.",
+          "source_excerpt": "this can contrast with one's own experience of struggle"
+        },
+        {
+          "source": "slank-2019",
+          "stance": "supports",
+          "source_locator": "Chapter 1 of the author's 2019 dissertation of the same title (version read), pp. 18-19",
+          "evidence_summary": "Argues that where effort is hidden, people see their own effort clearly but are blind to others' effort.",
+          "source_excerpt": "agents' own efforts are highly salient to themselves, but where agents are blind to others' efforts"
+        },
+        {
+          "source": "levy-2024",
+          "stance": "supports",
+          "source_locator": "p. 3429",
+          "evidence_summary": "Argues people are aware of their own pretence but see only others' successful performance, which does not look like pretence.",
+          "source_excerpt": "We will be aware of our own pretense, but see only the successful performance of others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "statement": "On one philosopher's view, taken up by another, a place that treats success as a sign of natural brilliance can deepen impostor beliefs: there, needing to work hard reads as proof you lack talent, and people hide their effort, which hides others' struggle too.",
+      "scope": "A philosophical hypothesis about schools, universities and workplaces; not tested with data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study shows that such a setting comes before impostor feelings.",
+        "The second philosopher borrows the effort point from the first, so they are not independent."
+      ],
+      "evidence": [
+        {
+          "source": "slank-2019",
+          "stance": "supports",
+          "source_locator": "Chapter 1 of the author's 2019 dissertation of the same title (version read), abstract",
+          "evidence_summary": "Hypothesises that a 'culture of genius', where effort counts as evidence against talent, can promote impostor feelings.",
+          "source_excerpt": "environments that host a 'culture of genius' can alter our evidential landscape in a way that promotes the Imposter Phenomenon"
+        },
+        {
+          "source": "paul-2019",
+          "stance": "supports",
+          "source_locator": "p. 241",
+          "evidence_summary": "Argues that a background belief that success needs innate brilliance can greatly worsen impostor beliefs, since effort then looks like a lack of talent.",
+          "source_excerpt": "expending effort to succeed is evidence that one is not in fact innately talented"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "On one philosopher's view, with another arguing the same separately, impostor doubts can form when everyday evidence about your work misleads: faint or hard-to-read feedback, or remarks that you only got your place through luck or an unfair boost.",
+      "scope": "Philosophical arguments about school and work settings; not tested with data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study links such feedback or remarks to later impostor feelings; the faint-feedback part rests on one philosopher.",
+        "Zeph never suggests how someone got their place and never rules on whether their doubt is right."
+      ],
+      "evidence": [
+        {
+          "source": "hawley-2019",
+          "stance": "supports",
+          "source_locator": "Abstract and main text (author's manuscript, January 2019, version read)",
+          "evidence_summary": "Argues that hostile or unclear social settings, such as faint feedback or remarks that success came from an unfair boost, can produce mistaken impostor attitudes.",
+          "source_excerpt": "inaccurate impostor attitudes can easily be generated by working in a hostile social environment"
+        },
+        {
+          "source": "slank-2019",
+          "stance": "supports",
+          "source_locator": "Chapter 1 of the author's 2019 dissertation of the same title (version read), footnote 15",
+          "evidence_summary": "Argues separately that evidence of causes other than talent behind one's success can reasonably lower confidence in one's talent.",
+          "source_excerpt": "non-talent causes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "On one philosopher's view, learning an expert role means acting more capable than you yet feel while you grow into it (\"fake it till you make it\"); people who keep noticing their own act, for example when self-conscious, are more likely to feel like frauds.",
+      "scope": "One philosopher's account, built mainly on the example of becoming a philosopher; its predictions are untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Rests on one account whose testable predictions have not been tested."
+      ],
+      "evidence": [
+        {
+          "source": "levy-2024",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Argues impostor feelings arise partly because acting the part is needed to learn a role, and that people who find it hard to forget they are pretending are more likely to feel them.",
+          "source_excerpt": "We are often required to fake it till we make it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "The philosophy routes are arguments, not tested findings. They draw mostly on academic life, say nothing about childhood, and several hold that impostor beliefs can be reasonable given misleading evidence even when false; on one view, an accurate gloomy belief is not impostor syndrome.",
+      "scope": "The philosophical accounts of how impostor feelings form.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph never calls someone's doubt a thinking error and never tells them their doubt is right."
+      ],
+      "evidence": [
+        {
+          "source": "hawley-2019",
+          "stance": "supports",
+          "source_locator": "Abstract and section VII (author's manuscript, January 2019, version read)",
+          "evidence_summary": "Argues impostor attitudes can be reasonable even when mistaken, and that an accurate gloomy belief should not count as impostor syndrome.",
+          "source_excerpt": "in many situations an individual's impostor attitudes can be epistemically justified, even if they are factually mistaken"
+        },
+        {
+          "source": "slank-2019",
+          "stance": "supports",
+          "source_locator": "Chapter 1 of the author's 2019 dissertation of the same title (version read), abstract and footnote 19",
+          "evidence_summary": "Presents the culture-of-genius account as a hypothesis and says she cannot say exactly where such cultures are.",
+          "source_excerpt": "I hypothesize"
+        },
+        {
+          "source": "levy-2024",
+          "stance": "supports",
+          "source_locator": "Footnote 7",
+          "evidence_summary": "Says the account makes a testable prediction, which has not been tested.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+    "approved_at": "2026-12-06T03:06:33.187555+00:00"
   }
 }

@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 9 Contested: 0 Thin: 10 Myth: 3
-- Tier distribution: T1=51 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, with clear limits. The definition and the questionnaire are solid and used by independent teams. The links with low mood, anxiety and loneliness rest on a large independent meta-analysis (links, not causes). Most of the "how it works" and couple findings come from one lab (Downey and colleagues) with US students, are often found in one sex only, and have not been independently repeated: they go in only as hedged, "one lab found" claims. Nothing here tests a way to reduce rejection sensitivity. The DSM wording could not be checked on the official text and is dropped; the item must stay clear of any diagnosis, and the popular "RSD" label goes in only as a limitation.
+- Solid: 2 Supported: 11 Contested: 0 Thin: 19 Myth: 3
+- Tier distribution: T1=65 T2=8 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, with clear limits. The definition and the questionnaire are solid and used by independent teams. The links with low mood, anxiety and loneliness rest on a large independent meta-analysis (links, not causes). Most of the "how it works" and couple findings come from one lab (Downey and colleagues) with US students, are often found in one sex only, and have not been independently repeated: they go in only as hedged, "one lab found" claims. Nothing here tests a way to reduce rejection sensitivity. The DSM wording could not be checked on the official text and is dropped; the item must stay clear of any diagnosis, and the popular "RSD" label goes in only as a limitation. Re-run (2026-12-06), origins: four routes survive, each from a different team, all hedged and none causal: being liked or disliked by classmates (FC-025, one sample, rise boys only), a home with much conflict and harshness in early childhood (FC-026, one prospective high-risk sample), feeling that parents were forcefully controlling (FC-027, child's report, one sample) and recalled childhood maltreatment, especially emotional abuse (FC-028, meta-analysis, mostly recall). Bullying did not predict within-person rises (FC-029) and is not an origin; the links are small and not causal (FC-030). Philosophy back-fill (2026-12-06): **no philosophy origin route survives** (FC-031 to FC-035, all DO NOT USE). Seneca's list of suspected slights (On Anger 2.22–24) is a striking match for "readily perceives rejection", but no scholarly reading of those lines was found, and the one reading available (Graver on Epictetus 2.18) is about quickness of temper, a neighbour (irritability, hostile reading of others), not this tendency. The Honneth routes rest on a translator's summary and the researcher's own reverse step, with Honneth's text unread. The four psychology origins (FC-025 to FC-028) stand unchanged.
 
 All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Berenson et al. 2009 (PMC2771869) and Innamorati et al. 2014 (PMC4109080). Not read in full: Downey & Feldman 1996, Downey et al. 1998, the startle study, Sato et al. 2014, Ayduk et al. 2001, Downey et al. 2000, London et al. 2007 (abstracts only).
 
@@ -325,6 +325,149 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - Ruling: DO NOT USE
 - Notes: dropped for two reasons: unverified wording, and it pulls the item into diagnostic territory. The item must not mention the DSM or any diagnosis.
 
+### FC-025 — In one study of 150 US middle-schoolers measured twice, being liked by classmates came before anxious expectations of rejection easing, for boys and girls; being disliked by classmates came before such expectations rising, but only for boys.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one sample of 150 from Downey's lab, not repeated by another team; the rise after being disliked held for boys only
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1532-7795.2007.00531.x | peer nominations, two time points: being liked "predicted a reduction in anxious rejection expectations in both boys and girls"; peer rejection predicted increases "only for boys"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. The same source already sits in FC-012 (a mechanism claim); this is the finding form an origin needs. Peer liking and disliking were rated by classmates, not self-report, which is a strength. Word the origin as a possibility ("being left out by classmates can come before..."), say it was one study of young teens, and do not state the boys-only rise as a general rule.
+
+### FC-026 — In one US study that followed 227 children from a "high-risk" sample from 12 months old to eighth grade, more family conflict and harsher mothering earlier in childhood went with higher rejection sensitivity in adolescence.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, read as abstract only; how conflict and harshness were measured, the effect sizes and what "high-risk" means were not seen
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167218795486 | abstract (Crossref): N = 227 high-risk sample, prospective data from 12 months to eighth grade; family conflict and maternal harshness predicted adolescent RS; authors read it as support for social learning and attachment theories
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. Prospective, so the early family measures came years before the RS score, but it is still correlational: "came before" or "went with", never "caused". Do not add any detail beyond the abstract (no measures, no sizes, no meaning of "high-risk"). "Harsh mothering" must not become blame of a mother: word the origin as "a home with a lot of conflict and harshness" and as something that "can come before", not a parent causing it.
+
+### FC-027 — In one Australian study of 601 children aged 9 to 13 surveyed twice, 14 months apart, those who described their parents as more coercive (forcefully controlling) showed rising rejection sensitivity over time, even after allowing for being bullied by peers; feeling rejected by parents went only with higher rejection sensitivity at the same time, not with later change.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: parenting was the child's own report, so it is the child's view of the parents; one sample, two time points, read as abstract only
+- Sources:
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | abstract (PubMed 25520298): 601 early adolescents, 9-13, three Australian schools, 14-month lag; "parental coercion" predicted increasing RS and social anxiety, "even after accounting for peer victimisation"; parental rejection and psychological control linked only to Time 1 RS
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. The researcher's gloss "pressure, threats or punishment" is not in the abstract and the item wording was not seen; softened to "forcefully controlling" (the study groups coercion with "autonomy-restrictive parenting"). Do not mention threats or punishment. Say "felt their parents were forcefully controlling" (the child's view), never "coercive parents caused it". Do not use parent rejection as a route (same-time link only). Shares an author (Zimmer-Gembeck) with Kellij et al. 2024 (FC-029); the abstracts describe different-sized Australian samples (601 aged 9-13 vs 711 mean age 10.8), overlap not confirmed. This does not matter for corroboration, since FC-029 is a limitation, not support for FC-027.
+
+### FC-028 — Adults and teens who report childhood maltreatment, especially emotional abuse, tend to score somewhat higher on rejection sensitivity: across 16 studies the link was small (r = .23; emotional abuse .28, physical abuse .16); most of this rests on looking back, which can be coloured by how someone feels now.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the abstract does not say how many of the 16 studies were prospective; most are likely one-time surveys where people recall childhood, so timing and accuracy are unknown
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380231162979 | meta-analysis, 16 studies, N = 5,335, 41 effect sizes: small positive link (r = .23), stronger for emotional than physical abuse; not moderated by age, gender or community vs clinical sample; design breakdown not given in the abstract
+  - T1 | https://doi.org/10.1017/s0954579400005976 | 212 undergraduates, one-time survey: recalled childhood family violence went with higher RS
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: re-run, origins. Feldman & Downey 1994 is very likely one of the 16 studies in the meta-analysis, so the two are same-origin. Could not check how many studies were prospective (abstract silent; no full text). The meta-analysis's "risk factor" wording is causal and is not carried over. As an origin it must say "looking back, some people recall..." and state that recall can be coloured by present feelings; never "abuse causes it". Keeps FC-012's rule: Zeph never suggests a person was abused or maltreated because they seem rejection-sensitive, and only uses this route if the user has raised such experiences themselves.
+
+### FC-029 — Being bullied is not shown to raise rejection sensitivity: in two samples of young teens (233 Dutch, 711 Australian), more-bullied teens had higher rejection sensitivity overall, but within a teen, being bullied did not predict a later rise.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one paper; the authors note cycles may form at other ages or time lags, and some sensitivity analyses did show cross-lagged effects
+- Sources:
+  - T1 | https://doi.org/10.1017/S0954579423000123 | ri-CLPM in two samples (Dutch n = 233, mean age 12.7, four waves; Australian n = 711, mean age 10.8, three waves): between-person link present in both; within-person cross-lagged effects not significant "except in some sensitivity analyses"
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | parental coercion predicted rising RS after accounting for peer victimisation, i.e. bullying did not explain the family link
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: re-run. Same-origin because both papers share Zimmer-Gembeck and may share Australian data. Bullying must not be listed as an origin. Zeph can say bullied young people often score higher, but studies have not shown bullying comes first.
+
+### FC-030 — The links between earlier experiences and rejection sensitivity are small to moderate, mostly from questionnaires, and do not show cause; many people high in rejection sensitivity will not have had these experiences, and all the long-term data are from children and teens in the US and Australia.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: "many people lack these experiences" is an inference from small effect sizes, not something a study counted
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380231162979 | pooled link with maltreatment is "small" (r = .23)
+  - T1 | https://doi.org/10.1177/0146167218795486 | the one infancy-to-adolescence study is a single high-risk sample
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | parenting rated by the child; two waves; correlational
+  - T1 | https://doi.org/10.1017/S0954579423000123 | an expected route (bullying) did not hold within persons
+- Corroboration: independent
+- Ruling: use
+- Notes: re-run. The researcher's "most high-RS people lacked these experiences" is softened to "many will not have had", since no study counted this. Zeph presents origins as possibilities the user can test against their own life, never as an explanation of them. No adult longitudinal origin data were found.
+
+### FC-031 — On the Stoic view, readiness to take unclear signs as slights grows each time a person gives way to it: Epictetus says being angry "increased the habit" like "fuel upon fire", and Seneca says that scolding our own credulity makes us "slow to believe as a matter of habit"; this is a route into rejection sensitivity.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the only scholarly reading (Graver, SEP "Epictetus") is about a general disposition to anger ("quickness of temper") and bearing insults, not about reading rejection into unclear signs; joining Seneca's suspicion list to that habit account is the researcher's own step, with no scholarly reading of Seneca's suspicion passages
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=18 | Epictetus, Discourses 2.18 (Long tr.): "when you have been angry ... you have also increased the habit, and in a manner thrown fuel upon fire"; about anger and desire in general, not slights
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | Graver (2025 revision), checked this run: §4.7 dispositions "such as timorousness or quickness of temper" can be altered (2.16, 2.18); §5 "accustom oneself to bearing insults with patience (3.12.6–12)"; the entry does not mention suspicion, slights or misreading others' intentions
+  - T2 | https://doi.org/10.7208/chicago/9780226748535.001.0001 | Seneca, On Anger 2.24 (Kaster tr.): "this sort of scolding will make us slow to believe as a matter of habit"; Kaster's notes give no reading tying the suspicion passages to a lasting tendency that forms in some people
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-23 (route "Taking unclear signs as slights, again and again"). Fails where emotional-reasoning's FC-032 passed. There, four scholars read Epictetus 2.18 as emotional assent hardening, and assent to an emotional impression IS that item's habit. Here the reading speaks to irritability, a neighbour of rejection sensitivity, not to this tendency. Rejection sensitivity does include an angry form and reacting strongly (FC-001, FC-003), but its core is expecting rejection and seeing it in unclear cues, especially from people who matter. Quickness of temper is anger at anything, and Seneca's suspicion is about being wronged (hostile attribution), not about being unwanted. Seneca also writes for everyone, not about a route some people take. Two searches this run (SEP "Seneca"; a web search for scholarship on De ira 2.24) found no reading of the suspicion passages; Graver 2023 (S39) was seen as an abstract only. Never clear a weak route.
+
+### FC-032 — Seneca's examples of suspicion are slights read into unclear signs (a greeting with too little warmth, a kiss cut short, a talk broken off, no dinner invitation, an unfriendly look), and he warns that suspicion "will find proof to support it".
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: primary text only; no scholarly reading of these lines was opened, and Seneca frames them as causes of anger at being wronged, not as expecting rejection
+- Sources:
+  - T2 | https://doi.org/10.7208/chicago/9780226748535.001.0001 | Seneca, On Anger 2.22–24 (Kaster tr.): the list of slights; "Suspicion will find proof to support it; straightforwardness is wanted, and a kindly judgment"; note 198 only points to a similar list in On the Wise Man's Consistency 10.2
+  - T1 | https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart/text/on-anger | Stewart (1900) translation, CONTAINER for a public-domain scholarly translation: "Suspicion will never lack grounds: what we want is straightforwardness, and a kindly interpretation of things"
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: research R-24. Two translations of one passage are the same source. The fit to "readily perceives rejection in ambiguous cues" is striking, but the bar for philosophy claims is a primary text plus a scholarly reading that speaks to the pattern, and there is none. It is also a mechanism for anyone, not an origin. It cannot be quoted in the item as "what the Stoics said about rejection sensitivity".
+
+### FC-033 — On Seneca's view, someone who asks what was said about them and digs out hidden gossip "just upsets himself", because "interpreting certain things a certain way makes them look like injuries"; this is a route into the tendency.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one passage plus a one-line translator's note that reads it as about cultivating obliviousness, not about how the tendency to expect rejection forms
+- Sources:
+  - T2 | https://doi.org/10.7208/chicago/9780226748535.001.0001 | Seneca, On Anger 3.11 (Kaster tr.) and Kaster note 285: obliviousness to injury "associated with the more easily cultivated trait of minding one's own business[]"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-25 (route "Digging for what others said about them"). Advice on avoiding anger, for anyone, with no scholarly reading tying it to a route some people take; the looked_like (combing chats for hints) is the researcher's modern step. Not merged into FC-031, which also failed.
+
+### FC-034 — On Honneth's view, early love that is lasting and reliable gives a child basic self-confidence, the capacity to voice needs "without fear of being abandoned"; early care that did not feel steady can leave that fear in place, a route into rejection sensitivity.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: Honneth's own text was not opened; the "fear of being abandoned" wording is Anderson's summary (no quotation marks, checked this run); the reverse step (unsteady care leaves the fear) is the researcher's inference and is stated by neither Anderson nor Iser
+- Sources:
+  - T2 | https://www.phil.uu.nl/~joel/research/publications/HonnethIntro.htm | Anderson's translator's introduction (MIT Press book; phil.uu.nl CONTAINER), checked this run: "On Honneth's account", self-confidence is "the fundamental capacity to express needs and desires without fear of being abandoned as a result"; it does not say that missing reliable love produces fear of abandonment or rejection
+  - T2 | https://plato.stanford.edu/entries/recognition/ | Iser (2026 revision): unconditional care gives "the feeling of security and of being loved"; no mention of fear, abandonment or wariness; calls the claim that missing recognition inevitably leads to breakdown "much too strong"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-26 (route "Early care that did not feel steady"). Fails on three counts: primary text unread (the archive.org copy is lending-only; page quotes came only from a T6 commentary), the link to rejection is the translator's gloss, and the route itself is the researcher's reverse inference. It also sits next to parenting and the Contested "inconsistent care" route in anxious-attachment, and cannot be worded without pointing at carers. Honneth builds on Winnicott, so it is not independent of attachment theory either.
+
+### FC-035 — On Honneth's view, physical violation (maltreatment, torture, rape) undermines the basic self- and world-trust first learned through love, and this can leave a person expecting rejection.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the readings say violation destroys self- and world-trust, not that it brings fear of rejection; reaching this item needs FC-034's gloss as a second link, which itself failed
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/recognition/ | Iser §2.2, §2.4: such violation "undermines basic self- and world-trust"; it can be "forcibly destroyed from the outside, e.g., by maltreatment, torture or rape"
+  - T2 | https://www.phil.uu.nl/~joel/research/publications/HonnethIntro.htm | Anderson: physical violation can "shatter one's ability to access one's needs"
+  - T1 | https://doi.org/10.1177/0090591792020002001 | Honneth 1992, "Integrity and disrespect", Political Theory; Crossref record only, NOT opened (paywalled)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-27 (route "Being physically hurt or violated by someone"). Two-link chain, the primary text not read, and it repeats the psychology route FC-028 (recalled maltreatment), which already carries the safety rule that Zeph never raises abuse unless the user has. Adds nothing usable.
+
 ## Do-Not-Assert List
 
 - FC-024: never mention the DSM, "atypical depression" or any diagnosis in connection with rejection sensitivity.
@@ -337,6 +480,13 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - Never say "rejection sensitivity causes depression / rumination / loneliness": these are links.
 - Never present the couple, startle, hot-sauce or ingratiation findings as general rules: one lab, mostly US students, often one sex.
 - Never claim a proven way to reduce rejection sensitivity (FC-023).
+- Never word an origin as a parent causing rejection sensitivity, or blame a mother or parent (FC-026, FC-027); parenting in FC-027 is the child's report.
+- Never list bullying as a cause or origin of rejection sensitivity (FC-029).
+- Never mention "threats or punishment" as the meaning of coercive parenting (FC-027); never add measures, effect sizes or the meaning of "high-risk" for Godleski et al. 2019 (FC-026).
+- Never raise the maltreatment route (FC-028) unless the user has brought up such experiences; never use the meta-analysis's "risk factor" wording.
+- Never say most or all rejection-sensitive people had a hard childhood (FC-030).
+- Never present Seneca, Epictetus or Honneth as explaining where rejection sensitivity comes from (FC-031 to FC-035); never quote Seneca's suspicion list as "what the Stoics said about rejection sensitivity" (FC-032).
+- Never offer "care that did not feel steady" or "being violated" as a philosophical origin (FC-034, FC-035).
 - Do not say "Japan vs the US" (FC-018); do not use the A-RSQ reliability figure from the unpublished 2006 Columbia report.
 
 ## Corrections to the Research
@@ -354,10 +504,34 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - S22 (DSM-5): wording not verifiable on the official text; dropped (FC-024, DO NOT USE).
 - Startle study (R-04): sample size still unseen; ruled Thin.
 - Myth "RS is fixed for life": not ruled as a myth; the counter-evidence is one adolescent study. Folded into FC-023 as a hedge.
+- Re-run R-19: the gloss of coercion as "pressure, threats or punishment" is not in the abstract; softened to "forcefully controlling" in FC-027.
+- Re-run R-20: the abstract does not say how many of the 16 studies were prospective; FC-028 states the recall design as a caution. S10 is likely one of the 16 studies, so same-origin.
+- Re-run R-21: "did not predict later rises" holds for the main models; the abstract notes some sensitivity analyses did show cross-lagged effects (added to FC-029).
+- Re-run R-22: "most people high in RS did not have these experiences" softened to "many will not have"; no study counted it.
+- Re-run S23 and S25: share Zimmer-Gembeck; abstracts give different Australian samples (601 aged 9-13, three schools; 711 mean age 10.8); overlap unconfirmed.
 - Look-alikes "mind-reading / personalisation" had no source beyond the construct definition: not ledgered, so not for the item.
+
+- Philosophy back-fill (2026-12-06), one ruling per candidate and lead:
+  - R-23 / route 1 (Seneca On Anger 2.22–24 suspicion list + Epictetus 2.18 via Graver): DO NOT USE (FC-031). Graver reads 2.18 as quickness of temper, a neighbour (irritability); Graver's entry says nothing about slights or misreading intentions (checked); no reading of Seneca's suspicion lines was found (Graver 2023 abstract only; SEP "Seneca" silent; Smith's thesis silent). The join is the researcher's.
+  - R-24 (Seneca's suspicion list as mechanism): DO NOT USE (FC-032). Primary text only, two translations of one passage; about anger at being wronged, for anyone.
+  - R-25 / route 2 (Seneca 3.11, being inquisitive): DO NOT USE (FC-033). One passage plus one translator's note; not merged, since route 1 also failed.
+  - R-26 / route 3 (Honneth, steady early love): DO NOT USE (FC-034). "Without fear of being abandoned" is Anderson's own summary, not quoted Honneth (checked); the reverse inference is the researcher's; Honneth's text unread; points at carers.
+  - R-27 / route 4 (Honneth, physical violation): DO NOT USE (FC-035). Needs two links (the second is FC-034's failed gloss), primary unread, repeats FC-028.
+  - R-28 (limitation, "these are theories"): not ledgered. Nothing philosophical cleared, so there is nothing for it to limit.
+  - Seneca 2.21 ("He to whom nothing is ever denied will not be able to endure a rebuff"): rejected, agreed. About anger in general, blames a soft upbringing, and runs against the psychology routes.
+  - Seneca 3.9–3.10 (tired or sick mind offended by a greeting or letter): rejected, agreed. A passing state, not a route (same as Seneca 2.20 in emotional-reasoning).
+  - Aristotle, Rhetoric 2.2 (angrier at slights about qualities one doubts having): rejected, agreed. A mechanism for anyone, and not checked against a reading.
+  - Epictetus, Enchiridion 20: rejected, agreed. How to judge an insult in the moment, for anyone; no reading on how the expectation forms.
+  - Marcus Aurelius 2.1, 5.25: rejected, agreed. Same reason as Enchiridion 20.
+  - Du Bois, The Souls of Black Folk ch. 1 (double consciousness): rejected, agreed. A neighbour; race-based rejection sensitivity is a separate construct. Could be its own item.
+  - Simone Weil on affliction: rejected, agreed. SEP says nothing about expecting rejection.
+  - Hegel's recognition: rejected, agreed. About self-consciousness and recognition for everyone.
+  - AN 9.29 (Grounds for Resentment): rejected, agreed. Anticipating harm leads to resentment (a neighbour), for anyone, with no account of how it forms.
+  - Fuchs, Sartre's look, Rousseau's amour-propre, Adam Smith: rejected, agreed. No scholarly reading on anxiously expecting rejection.
+  - S26 (Kaster, 10.7208): written T2 as `./kp tier` gives (university press); research's T1 flag not adopted. S27 standardebooks CONTAINER written as T1 (public-domain scholarly translation).
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-014, FC-017
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-023
+- use: FC-001, FC-002, FC-014, FC-017, FC-030
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-023, FC-025, FC-026, FC-027, FC-028, FC-029
 - limitation only: FC-020, FC-021, FC-022

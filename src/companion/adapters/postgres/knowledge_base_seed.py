@@ -19,6 +19,7 @@ from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.ports import Clock, Embedder
 
 SEED_REVIEWER = "dev knowledge seed"
+DEFAULT_ADDED_TYPE = "mechanism"
 NOT_SLUG_CHARACTERS = re.compile(r"[^a-z0-9]+")
 
 
@@ -53,7 +54,8 @@ def version_row(
     Args:
         entry: The version: `name`, `definition`, `explanation` and
             optionally `mechanism`, `indicators`, `limitations`, `aliases`,
-            `components` and `applicability`.
+            `components`, `applicability` and, for a practice, `steps` and
+            `not_when`.
         embedding: The embedding of its search text.
         status: Whether it goes in as a draft or published.
         clock: Tells when it was reviewed.
@@ -70,6 +72,8 @@ def version_row(
         "applicability": entry.get("applicability", []),
         "limitations": list(entry.get("limitations", [])),
         "aliases": entry.get("aliases", []),
+        "steps": entry.get("steps") or None,
+        "not_when": entry.get("not_when") or None,
         "content": {},
         "search_text": search_text(entry),
         "embedding": embedding,
@@ -278,7 +282,9 @@ def add_knowledge_version(
     Args:
         engine: The database engine.
         entry: The version: `name`, `definition`, `explanation` and
-            optionally `mechanism`, `indicators` and `limitations`.
+            optionally `mechanism`, `indicators`, `limitations` and the
+            item's `type` (a mechanism if not given, used only when the
+            item is made).
         embedding: The embedding of its search text.
         status: Whether it goes in as a draft or published.
         clock: Tells when it was reviewed.
@@ -294,7 +300,11 @@ def add_knowledge_version(
         if item_id is None:
             item_id = connection.execute(
                 insert(knowledge_items)
-                .values(slug=slug, name=entry["name"], type="practice")
+                .values(
+                    slug=slug,
+                    name=entry["name"],
+                    type=entry.get("type", DEFAULT_ADDED_TYPE),
+                )
                 .returning(knowledge_items.c.id)
             ).scalar_one()
         latest = connection.execute(

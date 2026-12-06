@@ -1,0 +1,2956 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "decentering",
+    "name": "Decentering",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Stepping back to notice thoughts and feelings as passing events in the mind, rather than as facts that must be true or as who you are. Unlike challenging a thought (weighing whether it is true), it leaves what the thought says alone and changes how you hold it; acceptance and commitment therapy (ACT) calls the matching skill 'cognitive defusion'.",
+    "explanation": "From the inside, a thought like 'I'm useless' stops being the whole picture and becomes something the mind is saying right now. People reach for it when a harsh or sticky thought keeps grabbing them and arguing with it hasn't helped, or when a thought keeps stopping them from doing what they meant to do. It can take a few seconds (noticing the thought, naming it, or saying one word over and over) or a few minutes of watching thoughts come and go. It does not decide whether the thought is true: that stays up to the person, and some thoughts point to real problems. Zeph could explore which thought keeps hooking them, what it pulls them into doing, what they would do if the thought were there but had less pull, and whether it points to something that needs action.",
+    "mechanism": "There are two accounts, both views that are only partly tested. Mindfulness-Based Cognitive Therapy (MBCT, an 8-week group course) holds that it may help by changing how people relate to harsh thoughts, not whether they believe them. Acceptance and commitment therapy (ACT) holds that 'defusion' loosens a thought's grip on what you do, so the situation and what you care about can guide you instead. One research team proposes three parts: noticing you are thinking, not identifying with the thought, and reacting less to what it says. Decentering rises during mindfulness courses and goes with fewer problems, but whether it is the reason those courses help is not settled.",
+    "components": [
+      {
+        "name": "Noticing you are thinking",
+        "description": "Catching that a thought is happening, rather than being lost inside it; one research team names this as the first of three proposed parts."
+      },
+      {
+        "name": "Not identifying with it",
+        "description": "Seeing the thought or feeling as something passing through the mind, not as who you are ('a feeling of fear' rather than 'I am afraid')."
+      },
+      {
+        "name": "Reacting less to what it says",
+        "description": "Letting the thought be there without automatically arguing with it, obeying it or acting on it; it is still up to you to judge whether it is true."
+      }
+    ],
+    "indicators": [
+      "says a harsh thought about themselves as plain fact, like \"I'm useless\" or \"I'm a failure\"",
+      "says \"I know it's not true, but I can't shake it\" about a thought about themselves",
+      "says they get very tangled up in their thoughts, or that their thoughts cause them a lot of pain",
+      "skips the call, stays in bed or rereads an email for an hour because a thought has hold of them",
+      "keeps arguing back with the same thought or trying hard to push it out of mind, and it keeps coming back",
+      "says \"when I'm low, I see things as they really are\" and treats the low feeling as proof"
+    ],
+    "applicability": [
+      "When a harsh, sticky thought about themselves keeps hooking them (\"I'm useless\", \"I'm a bad person\") and arguing with it hasn't helped or they don't want to argue with it. This is closest to what the lab studies tested, though those were short, one-session studies.",
+      "When a thought keeps stopping them from doing what they meant to do, such as sending a message, going to an event or starting a task.",
+      "When the same thoughts keep going round: it may help them step back from the loop for a moment, though no trial has tested brief decentering on rumination (going over and over the same thoughts); the evidence is questionnaire links, one 15-minute breathing study and whole-course data.",
+      "When a 'what if' worst-case thought is loud, by the idea only (no study has tested it on worst-case thinking), and only after checking the thought is not about a real danger that needs action.",
+      "When they take a feeling as proof (\"I feel useless, so I must be\"): it may help them notice a feeling as a feeling rather than proof, by the idea only; no study has measured this.",
+      "After a breathing space or short pause, if harsh thoughts are still around and they want a next step."
+    ],
+    "limitations": [
+      "The evidence is narrow. In lab studies, one try of a defusion technique (a way of stepping back from a thought, from acceptance and commitment therapy, ACT) made a harsh thought about yourself feel much less believable and upsetting minutes later (a 2026 review, effect about 1.0 in size; word repetition did better than other techniques), but these were mostly students and adults not in treatment for mental health problems rating statements like 'I am a bad person'. The longest follow-up was one month in one small trial of about 10 people per group, and only one group kept its gains. Zeph never presents it as lasting change.",
+      "The only chat-based test found matters for Zeph: a defusion chatbot (one that guided stepping back from thoughts) used for 5 days did no better than a thought-challenging chatbot or nothing, and 72% of people dropped out. It was small, so it does not show that chat delivery fails, but Zeph offers the practice lightly, as something to try, not as a programme.",
+      "Often believed: 'Saying \"I'm having the thought that…\" makes a thought less believable.' In its one lab test it eased the sting and made the thought easier to have, but the thought felt more believable, not less. Zeph never promises a thought will feel less true.",
+      "Often believed: 'Defusion is proven better than challenging your thoughts.' This is contested: one 5-day study favoured defusion, and three others found the two about equal. Challenging a thought (see the cognitive-reappraisal item) weighs what it says; decentering leaves the content alone. Either may suit the person.",
+      "It can sound like: 'Thoughts are not facts means my thoughts are false, so I should ignore them.' The handout of Mindfulness-Based Cognitive Therapy (MBCT, an 8-week mindfulness course) says it is still up to you to decide whether a thought is true, and some thoughts are accurate. Decentering is not a way to talk someone out of a real worry.",
+      "Often believed: 'It makes the thought go away.' The aim is less grip, not fewer thoughts; the thought may keep coming. It is also not pushing a thought away or distracting yourself from it, which did worse than word repetition in early lab work.",
+      "It can sound like: 'It means not caring or not feeling.' It means noticing thoughts with gentle interest and curiosity; distance that goes as far as feeling numb or unreal may be too much, not the aim.",
+      "Not shown to be the reason mindfulness courses work. Decentering rises during Mindfulness-Based Cognitive Therapy (MBCT, an 8-week course), but across 33 trials the pooled effect through decentering and similar processes (mindful attention, acceptance) was small, and showed up only in same-time analyses, not in ones that track change over time. The MBCT findings are for a whole 8-week course with daily practice, not this practice alone.",
+      "Look-alikes, each with its own item: examining impressions (Epictetus's Stoic practice) also pauses before agreeing with a first impression but then tests it, while decentering need not judge whether it is true; the view from above changes the scale of the whole scene, not how you hold one thought; urge surfing rides one urge through its rise and fall; the breathing space is MBCT's doorway, and MBCT suggests these ways of seeing thoughts if harsh thoughts remain after it.",
+      "Early Buddhist texts offer a parallel, worded here as views, not findings: on Bhikkhu Bodhi's reading of the Satipaṭṭhāna Sutta (MN 10), the meditator knows a greedy mind as 'mind with greed' and watches it arise and vanish; on Mark Siderits's reading (Stanford Encyclopedia of Philosophy) of SN 22.59, feelings and thoughts are seen as 'This is not mine, I am not this, this is not my self'. MBCT co-founder John Teasdale reads suffering as tied to identifying with experience; that is his reading. Zeph never says MBCT or ACT come from these texts.",
+      "No study has tested decentering on worst-case thinking, taking feelings as proof or finding uncertainty hard to bear, and the lab studies used harsh statements about yourself, not 'should' or 'must' rules or worst-case predictions. Its measures are almost all self-report questionnaires. A match is a possibility to try, never a fact about the person."
+    ],
+    "aliases": [
+      "stepping back from thoughts",
+      "noticing thoughts",
+      "thoughts are not facts",
+      "cognitive defusion",
+      "defusion",
+      "metacognitive awareness",
+      "I'm having the thought that"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "When you notice a thought has hold of you (you are replaying it, arguing with it, or acting as if it is true), pause and notice that you have just noticed it.",
+        "how_long": "a few seconds",
+        "notice": "The moment of being carried off by the thought, and the moment you came back from it."
+      },
+      {
+        "do": "Say the thought to yourself with a frame in front of it, like \"I'm having the thought that I'm useless\", or name what kind of thought it is, like \"here's the harsh, critical voice again\".",
+        "how_long": "a few seconds",
+        "notice": "Any change in how heavy or upsetting it feels, if there is one, without forcing it; it may not feel any less true, and that is fine."
+      },
+      {
+        "do": "Optional, for a short label about yourself: say its main word out loud, quickly, about once a second, for about 30 seconds (\"useless, useless, useless…\"). Skip this if it feels silly or mocking.",
+        "how_long": "about 30 seconds",
+        "notice": "How upsetting the word feels at the start compared with the end."
+      },
+      {
+        "do": "Breathe normally and picture each thought as a leaf floating past on a stream. Let it go by without following it, arguing with it or obeying it, and when you get pulled in, gently come back.",
+        "how_long": "about 1 to 3 minutes",
+        "notice": "How often you get pulled in, and that coming back each time is the practice, not a failure."
+      },
+      {
+        "do": "Notice the feeling underneath the thought, such as sadness, fear, tiredness or hurt, and name it gently to yourself: \"ah, here is sadness\".",
+        "how_long": "less than a minute",
+        "notice": "The thought as one link in a chain that may have started with a feeling."
+      },
+      {
+        "do": "Optional: write the thought down on paper, word for word, as you would note down something someone else said.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "How the thought looks as words on a page, and the small pause between having it and writing it."
+      },
+      {
+        "do": "Decide what to do next. If the thought points to a real problem, take one small step on it or ask for help; if not, carry on with what matters to you, with the thought still there if it stays.",
+        "how_long": "about 1 minute",
+        "notice": "That deciding whether the thought is true, and what to do about it, is still up to you."
+      }
+    ],
+    "dose": {
+      "how_long": "about 30 seconds for the word repetition, or a few minutes for the other steps; studies used about 30 seconds of word repetition or one 15-minute mindful-breathing session, and no best length has been tested",
+      "how_often": "each time a sticky thought shows up, as the home-practice studies did with one thought of the person's own; one study sent a daily reminder, and no best number of times has been tested",
+      "try_for": "studies ran home practice for 5 days, 1 week or 2 weeks; no study has tested how long to try it before judging, and most effects were measured minutes after one go",
+      "fact_check_id": "FC-033"
+    },
+    "signs_its_working": [
+      "They say a thought upsets them less, or that they can let it be there; it may or may not feel less true.",
+      "They can have the thought and still do what they planned, like sending the message or going to the event.",
+      "A thought keeps coming back, but they say they get less upset each time it does.",
+      "They talk to themselves a little more kindly and are less harsh about their mistakes.",
+      "They notice sooner that they have been carried off by a thought and come back.",
+      "They describe a feeling as passing, like \"a wave of fear came up\", rather than \"I'm a scared person\".",
+      "They say they can separate themselves from their thoughts a bit, or see things from a wider view."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "The thought feels too true",
+        "feels_like": "Stepping back feels like pretending a real problem isn't there, or like being told the thought is wrong.",
+        "way_through": "Decentering doesn't say the thought is false; step back first, then decide whether it is true and deal with any real problem."
+      },
+      {
+        "obstacle": "Using it to make the thought go away",
+        "feels_like": "They keep checking whether the thought has gone and feel they failed when it comes back.",
+        "way_through": "The aim is less grip, not fewer thoughts; a thought that comes back is just another chance to practise."
+      },
+      {
+        "obstacle": "It feels silly or mocking",
+        "feels_like": "Repeating the word or saying it in a funny voice feels like making fun of something that really hurts.",
+        "way_through": "Use a quieter form instead, such as naming the thought, naming the feeling, writing it down or just watching it pass."
+      },
+      {
+        "obstacle": "Swept away again and again",
+        "feels_like": "They keep getting lost in the thought before they notice, and decide they are bad at this.",
+        "way_through": "Getting carried off is normal; each time they notice and come back is the practice itself, not a failure."
+      },
+      {
+        "obstacle": "Too low or overwhelmed to step back",
+        "feels_like": "The thought is everywhere and watching it from a step back feels impossible right now.",
+        "way_through": "Start smaller: a short breathing pause and asking what they can do to look after themselves now; try again when it eases."
+      },
+      {
+        "obstacle": "Judging yourself for the thoughts",
+        "feels_like": "They think \"I shouldn't be thinking this\" or \"I'm doing this wrong\" and feel worse.",
+        "way_through": "Notice that judgment as one more thought, and bring gentle interest and curiosity to it instead of a verdict."
+      },
+      {
+        "obstacle": "Forgetting in the moment",
+        "feels_like": "They only remember the practice hours later, long after the thought has done its damage.",
+        "way_through": "Set a reminder or a phone note, such as \"a thought is just a thought\", or tie it to a cue they see daily."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They mention thoughts of suicide, self-harm or being in danger right now.",
+        "why": "This is not a moment for a practice; decentering has not been tested as a crisis response, so Zeph follows its safety path instead.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "situation": "They describe hearing voices or losing touch with what is real.",
+        "why": "It may not suit: trials left these experiences out and self-help use is untested; Zeph checks how they are and points to support.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "The thought is about a real danger or a real problem, like an unsafe situation, a health warning sign or money running out.",
+        "why": "Stepping back may not suit, because the thought may be accurate; it is still up to them to decide whether it is true, so Zeph helps them deal with the problem or get help first.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Stepping back leaves them feeling numb, detached, unreal or outside themselves.",
+        "why": "It may not suit them right now; Zeph suggests stopping, grounding in the senses (feet, sounds, the room) and talking to a professional if it keeps happening.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "Watching their thoughts brings up flashbacks or intrusive memories of something traumatic.",
+        "why": "It may not suit as self-help, since this is untested; Zeph suggests stopping, grounding in the room, and support from a professional.",
+        "fact_check_id": "FC-024"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "rumination",
+      "catastrophising",
+      "emotional-reasoning"
+    ]
+  },
+  "sources": [
+    {
+      "key": "fresco-2007",
+      "title": "Initial Psychometric Properties of the Experiences Questionnaire: Validation of a Self-Report Measure of Decentering",
+      "authors": [
+        "David M. Fresco",
+        "Michael T. Moore",
+        "Manfred H. M. van Dulmen",
+        "Zindel V. Segal",
+        "S. Helen Ma",
+        "John D. Teasdale",
+        "J. Mark G. Williams"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2006.08.003",
+      "url": "https://doi.org/10.1016/j.beth.2006.08.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "read_via": "Abstract (PubMed 17697849)"
+      }
+    },
+    {
+      "key": "gillanders-2014",
+      "title": "The Development and Initial Validation of the Cognitive Fusion Questionnaire",
+      "authors": [
+        "David T. Gillanders",
+        "Helen Bolderston",
+        "Frank W. Bond",
+        "Maria Dempster",
+        "Paul E. Flaxman",
+        "Lindsey Campbell",
+        "Sian Kerr",
+        "Louise Tansey",
+        "Penelope Noel",
+        "Clive Ferenbach",
+        "Samantha Masley",
+        "Louise Roach",
+        "Joda Lloyd",
+        "Lauraine May",
+        "Susan Clarke",
+        "Bob Remington"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2013.09.001",
+      "url": "https://doi.org/10.1016/j.beth.2013.09.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "read_via": "Abstract (PubMed 24411117)"
+      }
+    },
+    {
+      "key": "britton-2019",
+      "title": "Can mindfulness be too much of a good thing? The value of a middle way",
+      "authors": [
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.copsyc.2018.12.011",
+      "url": "https://doi.org/10.1016/j.copsyc.2018.12.011",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Opinion in Psychology",
+        "pmc": "PMC6612475",
+        "read_via": "Author manuscript"
+      }
+    },
+    {
+      "key": "assaz-2018",
+      "title": "Cognitive Defusion in Acceptance and Commitment Therapy: What Are the Basic Processes of Change?",
+      "authors": [
+        "Daniel A. Assaz",
+        "Bryan Roche",
+        "Jonathan W. Kanter",
+        "Claudia K. B. Oshiro"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1007/s40732-017-0254-z",
+      "url": "https://doi.org/10.1007/s40732-017-0254-z",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Psychological Record",
+        "read_via": "Author copy on the Maynooth University repository (mural.maynoothuniversity.ie)"
+      }
+    },
+    {
+      "key": "healy-2008",
+      "title": "An Experimental Test of a Cognitive Defusion Exercise: Coping With Negative and Positive Self-Statements",
+      "authors": [
+        "Hilary-Anne Healy",
+        "Yvonne Barnes-Holmes",
+        "Dermot Barnes-Holmes",
+        "Claire Keogh",
+        "Carmen Luciano",
+        "Kelly Wilson"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1007/BF03395641",
+      "url": "https://doi.org/10.1007/BF03395641",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Psychological Record",
+        "read_via": "Full text, author copy on the Maynooth University repository"
+      }
+    },
+    {
+      "key": "masuda-2010",
+      "title": "Cognitive Defusion Versus Thought Distraction: A Clinical Rationale, Training, and Experiential Exercise in Altering Psychological Impacts of Negative Self-Referential Thoughts",
+      "authors": [
+        "Akihiko Masuda",
+        "Amanda B. Feinstein",
+        "Johanna W. Wendell",
+        "Shawn T. Sheehan"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0145445510379632",
+      "url": "https://doi.org/10.1177/0145445510379632",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Modification",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "masuda-2009",
+      "title": "A Parametric Study of Cognitive Defusion and the Believability and Discomfort of Negative Self-Relevant Thoughts",
+      "authors": [
+        "Akihiko Masuda",
+        "Steven C. Hayes",
+        "Michael P. Twohig",
+        "Claudia Drossel",
+        "Jason Lillis",
+        "Yukiko Washio"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1177/0145445508326259",
+      "url": "https://doi.org/10.1177/0145445508326259",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Modification",
+        "read_via": "Abstract (PubMed 19028961)"
+      }
+    },
+    {
+      "key": "tyndall-2017",
+      "title": "Differential Effects of Word-Repetition Rate on Cognitive Defusion of Believability and Discomfort of Negative Self-Referential Thoughts Postintervention and at One-Month Follow-Up",
+      "authors": [
+        "Ian Tyndall",
+        "Richard Papworth",
+        "Bryan Roche",
+        "Marc Bennett"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s40732-017-0227-2",
+      "url": "https://doi.org/10.1007/s40732-017-0227-2",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Psychological Record",
+        "read_via": "Accepted manuscript on the Maynooth University repository"
+      }
+    },
+    {
+      "key": "larsson-2016",
+      "title": "Using Brief Cognitive Restructuring and Cognitive Defusion Techniques to Cope With Negative Thoughts",
+      "authors": [
+        "Andreas Larsson",
+        "Nic Hooper",
+        "Lisa A. Osborne",
+        "Paul Bennett",
+        "Louise McHugh"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/0145445515621488",
+      "url": "https://doi.org/10.1177/0145445515621488",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Modification",
+        "read_via": "Abstract (PubMed 26685210)",
+        "online_first": "2015"
+      }
+    },
+    {
+      "key": "deacon-2011",
+      "title": "Cognitive Defusion Versus Cognitive Restructuring in the Treatment of Negative Self-Referential Thoughts: An Investigation of Process and Outcome",
+      "authors": [
+        "Brett J. Deacon",
+        "Tamer I. Fawzy",
+        "James J. Lickel",
+        "Kate B. Wolitzky-Taylor"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1891/0889-8391.25.3.218",
+      "url": "https://doi.org/10.1891/0889-8391.25.3.218",
+      "publisher": "Springer Publishing Company",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cognitive Psychotherapy",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "levin-2018",
+      "title": "Comparing Cognitive Defusion and Cognitive Restructuring Delivered Through a Mobile App for Individuals High in Self-Criticism",
+      "authors": [
+        "Michael E. Levin",
+        "Jack Haeger",
+        "Woolee An",
+        "Michael P. Twohig"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-018-9944-3",
+      "url": "https://doi.org/10.1007/s10608-018-9944-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "read_via": "Abstract on the Utah State University repository (digitalcommons.usu.edu)"
+      }
+    },
+    {
+      "key": "zettle-2026",
+      "title": "Managing Worrying About Worrying with Metacognitive Restructuring Versus Metacognitive Defusion",
+      "authors": [
+        "Robert D. Zettle",
+        "Huan Quan",
+        "Jonathan M. Larson"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.3390/bs16040594",
+      "url": "https://doi.org/10.3390/bs16040594",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioral Sciences",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "lavelle-2022",
+      "title": "Chatbot-Delivered Cognitive Defusion versus Cognitive Restructuring for Negative Self-Referential Thoughts: A Pilot Study",
+      "authors": [
+        "Joseph Lavelle",
+        "Neil Dunne",
+        "Hugh E. Mulcahy",
+        "Louise McHugh"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s40732-021-00478-7",
+      "url": "https://doi.org/10.1007/s40732-021-00478-7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Psychological Record",
+        "read_via": "Abstract",
+        "online_first": "2021"
+      }
+    },
+    {
+      "key": "bieling-2012",
+      "title": "Treatment-specific changes in decentering following mindfulness-based cognitive therapy versus antidepressant medication or placebo for prevention of depressive relapse",
+      "authors": [
+        "Peter J. Bieling",
+        "Lance L. Hawley",
+        "Richard T. Bloch",
+        "Kathleen M. Corcoran",
+        "Robert D. Levitan",
+        "L. Trevor Young",
+        "Glenda M. MacQueen",
+        "Zindel V. Segal"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0027483",
+      "url": "https://doi.org/10.1037/a0027483",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "read_via": "Abstract (PubMed 22409641)"
+      }
+    },
+    {
+      "key": "hoge-2015",
+      "title": "Change in Decentering Mediates Improvement in Anxiety in Mindfulness-Based Stress Reduction for Generalized Anxiety Disorder",
+      "authors": [
+        "Elizabeth A. Hoge",
+        "Eric Bui",
+        "Elizabeth Goetter",
+        "Donald J. Robinaugh",
+        "Rebecca A. Ojserkis",
+        "David M. Fresco",
+        "Naomi M. Simon"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-014-9646-4",
+      "url": "https://doi.org/10.1007/s10608-014-9646-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "read_via": "Abstract (PubMed 28316355)"
+      }
+    },
+    {
+      "key": "johannsen-2022",
+      "title": "Mediators of acceptance and mindfulness-based therapies for anxiety and depression: A systematic review and meta-analysis",
+      "authors": [
+        "Maja Johannsen",
+        "Eva Rames Nissen",
+        "Marie Lundorff",
+        "Mia Skytte O'Toole"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2022.102156",
+      "url": "https://doi.org/10.1016/j.cpr.2022.102156",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "read_via": "Abstract (PubMed 35483275)"
+      }
+    },
+    {
+      "key": "guo-2024",
+      "title": "The Correlation Between Mindfulness, Decentering, and Psychological Problems: A Structural Equation Modeling Meta-Analysis",
+      "authors": [
+        "Lin Guo"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.1007/s12671-024-02395-6",
+      "url": "https://doi.org/10.1007/s12671-024-02395-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "read_via": "Abstract",
+        "note": "Not preregistered."
+      }
+    },
+    {
+      "key": "mccracken-2014",
+      "title": "Decentering, rumination, cognitive defusion, and psychological flexibility in people with chronic pain",
+      "authors": [
+        "Lance M. McCracken",
+        "Estelle Barker",
+        "Joseph Chilcot"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1007/s10865-014-9570-9",
+      "url": "https://doi.org/10.1007/s10865-014-9570-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavioral Medicine",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "teasdale-2000",
+      "title": "Prevention of relapse/recurrence in major depression by mindfulness-based cognitive therapy",
+      "authors": [
+        "John D. Teasdale",
+        "Zindel V. Segal",
+        "J. Mark G. Williams",
+        "Valerie A. Ridgeway",
+        "Judith M. Soulsby",
+        "Mark A. Lau"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006X.68.4.615",
+      "url": "https://doi.org/10.1037/0022-006X.68.4.615",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "bodhi-2011",
+      "title": "What does mindfulness really mean? A canonical perspective",
+      "authors": [
+        "Bhikkhu Bodhi"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/14639947.2011.564813",
+      "url": "https://doi.org/10.1080/14639947.2011.564813",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Contemporary Buddhism",
+        "read_via": "Abstract"
+      }
+    },
+    {
+      "key": "donati-2021",
+      "title": "Measuring cognitive fusion through the Cognitive Fusion Questionnaire-7: Measurement invariance across non-clinical and clinical psychological samples",
+      "authors": [
+        "Maria Anna Donati",
+        "Carmen Berrocal",
+        "Olivia Bernini",
+        "Costanza Gori",
+        "Caterina Primi"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0246434",
+      "url": "https://doi.org/10.1371/journal.pone.0246434",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "pmc": "PMC7857615"
+      }
+    },
+    {
+      "key": "segal-2013-mbct-handouts",
+      "title": "Mindfulness-Based Cognitive Therapy for Depression (2nd ed.): reproducible participant handouts",
+      "authors": [
+        "Zindel V. Segal",
+        "J. Mark G. Williams",
+        "John D. Teasdale"
+      ],
+      "publication_year": 2013,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.guilford.com/add/forms/segal2-forms.pdf",
+      "publisher": "Guilford Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "edition": "2nd",
+        "read_at": "Session 6 Handouts 1, 2, 5, 7 and 8; Session 7 Handout 2 (publisher's reproducible forms PDF, read in full)",
+        "note": "Written by MBCT's founders (an interested party); used for how the course teaches the practice and for its views."
+      }
+    },
+    {
+      "key": "larsson-2012-slides",
+      "title": "A comparison of cognitive restructuring versus defusion as coping strategies for negative thoughts (conference slides)",
+      "authors": [
+        "Andreas Larsson",
+        "Nic Hooper",
+        "Lisa Osborne",
+        "Paul Bennett",
+        "Louise McHugh"
+      ],
+      "publication_year": 2012,
+      "type": "website",
+      "doi": null,
+      "url": "https://contextualscience.org/files/Cog%20Rest%20vs%20Defusion.Larsson.pdf",
+      "publisher": "Association for Contextual Behavioral Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "The study authors' own conference slides (an interested party); used only for the daily text reminder detail of the 5-day study."
+      }
+    },
+    {
+      "key": "teasdale-2002",
+      "title": "Metacognitive awareness and prevention of relapse in depression: Empirical evidence",
+      "authors": [
+        "John D. Teasdale",
+        "Richard G. Moore",
+        "Hazel Hayhurst",
+        "Marie Pope",
+        "Susan Williams",
+        "Zindel V. Segal"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006X.70.2.275",
+      "url": "https://doi.org/10.1037/0022-006X.70.2.275",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "masuda-2004",
+      "title": "Cognitive defusion and self-relevant negative thoughts: examining the impact of a ninety year old technique",
+      "authors": [
+        "Akihiko Masuda",
+        "Steven C. Hayes",
+        "Casey F. Sackett",
+        "Michael P. Twohig"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2003.10.008",
+      "url": "https://doi.org/10.1016/j.brat.2003.10.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "bernstein-2015",
+      "title": "Decentering and Related Constructs",
+      "authors": [
+        "Amit Bernstein",
+        "Yuval Hadash",
+        "Yael Lichtash",
+        "Galia Tanay",
+        "Kathrine Shepherd",
+        "David M. Fresco"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691615594577",
+      "url": "https://doi.org/10.1177/1745691615594577",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science",
+        "volume": "10",
+        "issue": "5",
+        "pages": "599-617"
+      }
+    },
+    {
+      "key": "gu-2015",
+      "title": "How do mindfulness-based cognitive therapy and mindfulness-based stress reduction improve mental health and wellbeing? A systematic review and meta-analysis of mediation studies",
+      "authors": [
+        "Jenny Gu",
+        "Clara Strauss",
+        "Rod Bond",
+        "Kate Cavanagh"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2015.01.006",
+      "url": "https://doi.org/10.1016/j.cpr.2015.01.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "hayes-2006",
+      "title": "Acceptance and Commitment Therapy: Model, processes and outcomes",
+      "authors": [
+        "Steven C. Hayes",
+        "Jason B. Luoma",
+        "Frank W. Bond",
+        "Akihiko Masuda",
+        "Jason Lillis"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1016/j.brat.2005.06.006",
+      "url": "https://doi.org/10.1016/j.brat.2005.06.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy",
+        "volume": "44",
+        "pages": "1-25"
+      }
+    },
+    {
+      "key": "oppo-2026",
+      "title": "Defusion techniques on self-referential thought in laboratory-based experimental research: A meta-analysis of believability and discomfort outcomes",
+      "authors": [
+        "Annalisa Oppo",
+        "Lilian Pasquini",
+        "Alberto Misitano",
+        "Alice Savoia",
+        "Giovambattista Presti"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jcbs.2026.100999",
+      "url": "https://doi.org/10.1016/j.jcbs.2026.100999",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science",
+        "volume": "40",
+        "read_via": "Abstract on the ACBS publications page"
+      }
+    },
+    {
+      "key": "levin-2012",
+      "title": "The Impact of Treatment Components Suggested by the Psychological Flexibility Model: A Meta-Analysis of Laboratory-Based Component Studies",
+      "authors": [
+        "Michael E. Levin",
+        "Mikaela J. Hildebrandt",
+        "Jason Lillis",
+        "Steven C. Hayes"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.beth.2012.05.003",
+      "url": "https://doi.org/10.1016/j.beth.2012.05.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "interest": "Steven C. Hayes, a founder of acceptance and commitment therapy, is a co-author."
+      }
+    },
+    {
+      "key": "lau-2006",
+      "title": "The Toronto Mindfulness Scale: Development and validation",
+      "authors": [
+        "Mark A. Lau",
+        "Scott R. Bishop",
+        "Zindel V. Segal",
+        "Tom Buis",
+        "Nicole D. Anderson",
+        "Linda Carlson",
+        "Shauna Shapiro",
+        "James Carmody",
+        "Susan Abbey",
+        "Gerald Devins"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.20326",
+      "url": "https://doi.org/10.1002/jclp.20326",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology",
+        "volume": "62",
+        "issue": "12",
+        "pages": "1445-1467"
+      }
+    },
+    {
+      "key": "van-der-velden-2015",
+      "title": "A systematic review of mechanisms of change in mindfulness-based cognitive therapy in the treatment of recurrent major depressive disorder",
+      "authors": [
+        "Anne Maj van der Velden",
+        "Willem Kuyken",
+        "Ulla Wattar",
+        "Catherine Crane",
+        "Karen Johanne Pallesen",
+        "Jesper Dahlgaard",
+        "Lone Overby Fjorback",
+        "Jacob Piet"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2015.02.001",
+      "url": "https://doi.org/10.1016/j.cpr.2015.02.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "feldman-2010",
+      "title": "Differential effects of mindful breathing, progressive muscle relaxation, and loving-kindness meditation on decentering and negative reactions to repetitive thoughts",
+      "authors": [
+        "Greg Feldman",
+        "Jeff Greeson",
+        "Joanna Senville"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2010.06.006",
+      "url": "https://doi.org/10.1016/j.brat.2010.06.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "britton-2021",
+      "title": "Defining and measuring meditation-related adverse effects in mindfulness-based programs",
+      "authors": [
+        "Willoughby B. Britton",
+        "Jared R. Lindahl",
+        "David J. Cooper",
+        "Nicholas K. Canby",
+        "Roman Palitsky"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/2167702621996340",
+      "url": "https://doi.org/10.1177/2167702621996340",
+      "publisher": "SAGE",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science",
+        "pmc": "PMC8845498"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica"
+      }
+    },
+    {
+      "key": "finucane-2006",
+      "title": "An exploratory mixed methods study of the acceptability and effectiveness of mindfulness-based cognitive therapy for patients with active depression and anxiety in primary care",
+      "authors": [
+        "Andy Finucane",
+        "Stewart W. Mercer"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1186/1471-244X-6-14",
+      "url": "https://doi.org/10.1186/1471-244X-6-14",
+      "publisher": "BioMed Central",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Psychiatry",
+        "pmc": "PMC1456957"
+      }
+    },
+    {
+      "key": "kuyken-2016",
+      "title": "Efficacy of Mindfulness-Based Cognitive Therapy in Prevention of Depressive Relapse",
+      "authors": [
+        "Willem Kuyken",
+        "Fiona C. Warren",
+        "Rod S. Taylor",
+        "Ben Whalley",
+        "Catherine Crane",
+        "Guido Bondolfi",
+        "Rachel Hayes",
+        "Marloes Huijbers",
+        "Helen Ma",
+        "Susanne Schweizer",
+        "Zindel Segal",
+        "Anne Speckens",
+        "John D. Teasdale",
+        "Kees Van Heeringen",
+        "Mark Williams",
+        "Sarah Byford",
+        "Richard Byng",
+        "Tim Dalgleish"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1001/jamapsychiatry.2016.0076",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2016.0076",
+      "publisher": "American Medical Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JAMA Psychiatry"
+      }
+    },
+    {
+      "key": "mander-2019",
+      "title": "Mindfulness and progressive muscle relaxation as standardized session‐introduction in individual therapy: A randomized controlled trial",
+      "authors": [
+        "Johannes Mander",
+        "Paul Blanck",
+        "Andreas B. Neubauer",
+        "Paula Kröger",
+        "Christoph Flückiger",
+        "Wolfgang Lutz",
+        "Sven Barnow",
+        "Hinrich Bents",
+        "Thomas Heidenreich"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.22695",
+      "url": "https://doi.org/10.1002/jclp.22695",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "pmc": "PMC6575147"
+      }
+    },
+    {
+      "key": "crane-2014",
+      "title": "The effects of amount of home meditation practice in Mindfulness Based Cognitive Therapy on hazard of relapse to depression in the Staying Well after Depression Trial",
+      "authors": [
+        "Catherine Crane",
+        "Rebecca S. Crane",
+        "Catrin Eames",
+        "Melanie J. V. Fennell",
+        "Sarah Silverton",
+        "J. Mark G. Williams",
+        "Thorsten Barnhofer"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2014.08.015",
+      "url": "https://doi.org/10.1016/j.brat.2014.08.015",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "sujato-mn-10",
+      "title": "Satipaṭṭhāna Sutta: Mindfulness Meditation (MN 10), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/mn10/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato",
+        "passage": "mn10:34.2, mn10:35.2-35.3"
+      }
+    },
+    {
+      "key": "sujato-sn-22-59",
+      "title": "Anattalakkhana Sutta: The Characteristic of Not-Self (SN 22.59), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn22.59/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato",
+        "passage": "sn22.59:7.1, sn22.59:10.1"
+      }
+    },
+    {
+      "key": "teasdale-chaskalson-2011a",
+      "title": "How does mindfulness transform suffering? I: the nature and origins of dukkha",
+      "authors": [
+        "John D. Teasdale",
+        "Michael Chaskalson (Kulananda)"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/14639947.2011.564824",
+      "url": "https://doi.org/10.1080/14639947.2011.564824",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Contemporary Buddhism",
+        "volume": "12",
+        "issue": "1",
+        "pages": "89-102"
+      }
+    },
+    {
+      "key": "siderits-sep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Mark Siderits"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2011; substantive revision 2023."
+      }
+    },
+    {
+      "key": "epictetus-discourses-3-12",
+      "title": "Discourses 3.12: About exercise (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=3:chapter=12",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "marcus-meditations-leopold",
+      "title": "M. Antoninus Imperator Ad Se Ipsum (Greek text of the Meditations)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2008.01.0641",
+      "publisher": "B. G. Teubner (Leipzig)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "editor": "J. H. Leopold",
+        "language": "Ancient Greek",
+        "host": "Perseus Digital Library, Tufts University"
+      }
+    },
+    {
+      "key": "sep-marcus-aurelius",
+      "title": "Marcus Aurelius",
+      "authors": [
+        "Rachana Kamtekar"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 2010,
+        "entry_updated": "2025-03-31"
+      }
+    },
+    {
+      "key": "hendershot-2011",
+      "title": "Relapse prevention for addictive behaviors",
+      "authors": [
+        "Christian S. Hendershot",
+        "Katie Witkiewitz",
+        "William H. George",
+        "G. Alan Marlatt"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1186/1747-597X-6-17",
+      "url": "https://doi.org/10.1186/1747-597X-6-17",
+      "publisher": "BioMed Central",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Substance Abuse Treatment, Prevention, and Policy",
+        "pmc": "PMC3163190"
+      }
+    },
+    {
+      "key": "jenkins-tapper-2014",
+      "title": "Resisting chocolate temptation using a brief mindfulness strategy",
+      "authors": [
+        "Kim T. Jenkins",
+        "Katy Tapper"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/bjhp.12050",
+      "url": "https://doi.org/10.1111/bjhp.12050",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Health Psychology",
+        "accepted_manuscript": "City Research Online"
+      }
+    },
+    {
+      "key": "deroche-2025",
+      "title": "The Mindful Way From Information to Knowledge, to Wisdom, and to Life: Perspectives on Mindfulness (-Based Cognitive Therapy) for Higher Education",
+      "authors": [
+        "Marc-Henri Deroche",
+        "Willem Kuyken",
+        "Teruhisa Uwatoko",
+        "Yuki Imoto",
+        "Ryotaro Kusumoto"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-025-02528-5",
+      "url": "https://doi.org/10.1007/s12671-025-02528-5",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "birtwell-2019",
+      "title": "An Exploration of Formal and Informal Mindfulness Practice and Associations with Wellbeing",
+      "authors": [
+        "Kelly Birtwell",
+        "Kate Williams",
+        "Harm van Marwijk",
+        "Christopher J. Armitage",
+        "David Sheffield"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-018-0951-y",
+      "url": "https://doi.org/10.1007/s12671-018-0951-y",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "pmc": "PMC6320743"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Decentering is the ability to watch your thoughts and feelings as passing events in the mind, rather than as facts that must be true or as who you are.",
+      "scope": "Defined the same way by the MBCT group, the ACT measurement team and independent researchers.",
+      "limitations": [
+        "It is measured almost only with self-report questionnaires."
+      ],
+      "evidence": [
+        {
+          "source": "fresco-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines decentering as observing thoughts and feelings as temporary events in the mind, not as true reflections of the self.",
+          "source_excerpt": "the ability to observe one's thoughts and feelings as temporary, objective events in the mind, as opposed to reflections of the self that are necessarily true"
+        },
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes metacognitive awareness as experiencing negative thoughts and feelings as mental events rather than as the self.",
+          "source_excerpt": "a cognitive set in which negative thoughts/feelings are experienced as mental events, rather than as the self"
+        },
+        {
+          "source": "gillanders-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names decentering among ideas close to ACT's defusion, which puts distance between a person and their thoughts.",
+          "source_excerpt": "psychological distance between a person and their thoughts"
+        },
+        {
+          "source": "britton-2019",
+          "stance": "supports",
+          "source_locator": "Section 'Decentering and psychological distance'",
+          "evidence_summary": "Describes decentering as stepping back from, rather than fusing with, thoughts and emotions.",
+          "source_excerpt": "the ability to 'step back' or to have psychological distance from instead of fusion with one's experience, especially one's thought and emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "In acceptance and commitment therapy (ACT), the matching skill is called 'cognitive defusion': it aims to change a thought's pull on feelings and actions, not what it says or how often it comes, putting some distance between a person and their thoughts.",
+      "scope": "Definitions from three separate ACT research teams.",
+      "limitations": [
+        "How defusion works is still debated within ACT itself."
+      ],
+      "evidence": [
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion changes what thoughts do by changing their context, not their form or frequency.",
+          "source_excerpt": "rather than the attempting to alter the form, frequency, or situational sensitivity of the thoughts themselves"
+        },
+        {
+          "source": "gillanders-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion interventions aim to unhook thoughts from actions and create distance from them.",
+          "source_excerpt": "aim to 'unhook' thoughts from actions and to create psychological distance between a person and their thoughts"
+        },
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defusion aims to lessen how much thoughts steer behaviour when that helps a person live by their values.",
+          "source_excerpt": "aims to minimize the influence of verbal relations, such as thoughts, on behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "One research team proposes that decentering, defusion (ACT's word for stepping back from thoughts) and similar ideas share three parts: noticing that you are thinking, not identifying with the thought or feeling, and reacting less to what it says.",
+      "scope": "A proposed model from one critical review.",
+      "limitations": [
+        "The three parts have not yet been measured separately."
+      ],
+      "evidence": [
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Metacognitive processes model",
+          "evidence_summary": "Proposes three linked processes behind decentering and related ideas.",
+          "source_excerpt": "three interrelated metacognitive processes: meta-awareness, disidentification from internal experience, and reduced reactivity to thought content"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Common forms: in Mindfulness-Based Cognitive Therapy (MBCT), watching thoughts come and go, noticing the feeling behind one, writing it down or naming it; in acceptance and commitment therapy (ACT), repeating a word fast, 'I'm having the thought that…', or leaves on a stream.",
+      "scope": "How the MBCT course and ACT exercises describe the practice.",
+      "limitations": [
+        "The MBCT list is a course handout used inside an 8-week course; wordings of ACT exercises vary."
+      ],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2 'Ways You Can See Your Thoughts Differently'",
+          "evidence_summary": "Lists watching thoughts, noticing the feelings behind them, seeing them as events, writing them down and naming them.",
+          "source_excerpt": "View your thought as a mental event rather than a fact"
+        },
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Defusion procedures",
+          "evidence_summary": "Describes word repetition, the having-thoughts exercise and leaves on a stream.",
+          "source_excerpt": "as leaves falling on a river (leaves on a stream)"
+        },
+        {
+          "source": "healy-2008",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Uses the prefix 'I am having the thought that' to frame a self-statement as just a thought.",
+          "source_excerpt": "I am having the thought that"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "MBCT's founders hold (a view, partly tested) that it may help by changing how people relate to negative thoughts, not whether they believe them: a thought is 'a mental event rather than a fact', but it is 'still up to you to decide whether it is true'.",
+      "scope": "The theory of Mindfulness-Based Cognitive Therapy (MBCT), an 8-week group course, tested in adults in remission from depression.",
+      "limitations": [
+        "The evidence that it works this way is correlational.",
+        "The founders are an interested party for their own theory."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests CT and MBCT may reduce relapse by changing relationships to negative thoughts rather than belief in them.",
+          "source_excerpt": "changing relationships to negative thoughts rather than by changing belief in thought content"
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2, point 3; Handout 1",
+          "evidence_summary": "The handout says to see a thought as an event while leaving it to the person to judge whether it is true.",
+          "source_excerpt": "it is still up to you to decide whether it is true and how you want to deal with it"
+        },
+        {
+          "source": "gu-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds consistent evidence that MBCT and MBSR work partly through less reactivity, with shortcomings that limit conclusions.",
+          "source_excerpt": "strong, consistent evidence for cognitive and emotional reactivity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Acceptance and commitment therapy (ACT) holds, as a theory still debated, that defusion (stepping back from thoughts) loosens their grip on what you do, so the actual situation and what you care about can guide action instead.",
+      "scope": "The account given by acceptance and commitment therapy (ACT) researchers.",
+      "limitations": [
+        "ACT's own reviewers say the literature is not mature and the basic processes are not settled."
+      ],
+      "evidence": [
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Introduction and title",
+          "evidence_summary": "Defusion aims to lessen the hold of thoughts on behaviour when that serves valued living; asks what its basic processes are.",
+          "source_excerpt": "when doing so leads to adaptive behavior and valued living"
+        },
+        {
+          "source": "hayes-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Evidence for the model is broadly supportive but not mature.",
+          "source_excerpt": "broadly supportive, but the literature is not mature and many questions have not yet been examined"
+        },
+        {
+          "source": "gillanders-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion interventions aim to unhook thoughts from actions.",
+          "source_excerpt": "aim to 'unhook' thoughts from actions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In early lab work with students, quickly repeating a one-word version of a harsh thought about yourself cut how upsetting and believable it felt more than distraction or trying to control the thought did.",
+      "scope": "Small single-case and student studies from one lab; ratings minutes later.",
+      "limitations": [
+        "Both studies come from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In eight single-case designs, defusion reduced discomfort and believability more than comparison approaches, probably not because of demand.",
+          "source_excerpt": "reduced both discomfort and believability more so than the comparison approaches"
+        },
+        {
+          "source": "masuda-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Full defusion training reduced discomfort and believability more than thought distraction.",
+          "source_excerpt": "significantly more than"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In word repetition, upset stopped falling after about 3 to 10 seconds and believability after about 20 to 30 seconds. In one small trial (32 people, about 10 per speed), only 30 seconds at about one word a second still showed gains a month later.",
+      "scope": "Students in lab-style tasks; one small follow-up trial.",
+      "limitations": [
+        "About 10 people per speed: never call it lasting change."
+      ],
+      "evidence": [
+        {
+          "source": "masuda-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discomfort effects bottomed out after 3 to 10 seconds, believability after 20 to 30 seconds.",
+          "source_excerpt": "bottomed out after 3 s to 10 s"
+        },
+        {
+          "source": "tyndall-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "32 people repeated a word for 30 seconds at three speeds; only the 1-second speed kept gains at one month.",
+          "source_excerpt": "The 1-second condition alone maintained significant reductions in both Believability and Discomfort at one-month follow up"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A 2026 review of 12 lab studies (659 adults without a mental health diagnosis) found one try of a defusion technique (a way of stepping back from a thought) made a thought about yourself feel much less believable and upsetting minutes later; word repetition did best.",
+      "scope": "Non-clinical adults, often students; one technique; ratings before and after one session.",
+      "limitations": [
+        "Large short-term effects (g about 1.0) are not lasting or everyday effects.",
+        "Risk of bias and follow-up were not seen (abstract only)."
+      ],
+      "evidence": [
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "12 studies, 22 samples, 659 non-clinical adults; believability g = 1.04, discomfort g = 1.12; word repetition 1.29 vs 0.59 and 1.38 vs 0.76.",
+          "source_excerpt": null
+        },
+        {
+          "source": "levin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 66 lab component studies, defusion components had positive effects against inactive comparisons.",
+          "source_excerpt": "significant positive effect sizes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Across 66 lab studies, defusion parts (ways of stepping back from thoughts) beat doing nothing, and parts with an exercise or picture-like story did better than an explanation alone; results were similar in distressed and everyday samples.",
+      "scope": "Lab component studies in adults.",
+      "limitations": [
+        "Lab tasks, not daily life."
+      ],
+      "evidence": [
+        {
+          "source": "levin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Experiential components did better than a rationale alone; effects did not differ between distressed and convenience samples.",
+          "source_excerpt": "larger effect sizes for component conditions that included experiential methods (e.g., metaphors, exercises) than those with a rationale alone"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Saying 'I'm having the thought that…' gave mixed results: in its one lab test (60 adults), harsh statements about yourself felt less uncomfortable and easier to have, but MORE believable, not less. A later review calls results mixed.",
+      "scope": "Non-clinical adults; statements shown on screen in one session.",
+      "limitations": [
+        "Never promise this will make a thought feel less true."
+      ],
+      "evidence": [
+        {
+          "source": "healy-2008",
+          "stance": "supports",
+          "source_locator": "Results and abstract",
+          "evidence_summary": "The defused format lowered discomfort but raised willingness and believability of negative statements.",
+          "source_excerpt": "decreased discomfort and increased willingness and believability relative to the nondefused statements"
+        },
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Section on the having-thoughts exercise",
+          "evidence_summary": "Says the exercise has been tested with mixed results.",
+          "source_excerpt": "attaining mixed results"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "epistemic_status": "contested",
+      "statement": "Against challenging thoughts (weighing the evidence), defusion (stepping back from them) is contested: one 5-day study favoured defusion, but three others (1 week, 2 weeks by app, one session on worry about worry) found the two about equal.",
+      "scope": "Four small studies with different samples, techniques and lengths.",
+      "limitations": [
+        "Neither side is shown to be better; never say defusion beats challenging thoughts."
+      ],
+      "evidence": [
+        {
+          "source": "larsson-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over 5 days defusion did better than restructuring and a control on believability, comfort and willingness.",
+          "source_excerpt": "significantly more than the control and cognitive restructuring"
+        },
+        {
+          "source": "deacon-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After a week of homework both techniques produced substantial improvements.",
+          "source_excerpt": "both cognitive techniques produced substantial improvements"
+        },
+        {
+          "source": "levin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "87 adults high in self-criticism; equal improvements from the defusion and restructuring apps over two weeks.",
+          "source_excerpt": "Equivalent improvements were found from the defusion and restructuring apps relative to the waitlist"
+        },
+        {
+          "source": "zettle-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In one session, both approaches were equally effective for worry about worry.",
+          "source_excerpt": "Both were equally effective"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In the only chat-based test found, 223 adults used a defusion chatbot (one that guided stepping back from thoughts), a thought-challenging chatbot or nothing for 5 days. No group differed on believability or upset, and 72% dropped out.",
+      "scope": "Adults in a small pilot study of chatbot delivery.",
+      "limitations": [
+        "Only 62 people finished, so it could miss a real effect; it does not show chat delivery fails.",
+        "The authors point to how acceptable and usable the chatbots were."
+      ],
+      "evidence": [
+        {
+          "source": "lavelle-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "N = 223; no significant group differences on believability or discomfort; 72% attrition; acceptability and usability may have limited effectiveness.",
+          "source_excerpt": "substantial attrition of 72% was observed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Decentering scores rise during 8-week mindfulness courses: in one trial only people given Mindfulness-Based Cognitive Therapy (MBCT) rose on decentering, and it also rose after mindfulness-based stress reduction (MBSR), another 8-week course.",
+      "scope": "Whole 8-week courses, mostly adults in remission from depression.",
+      "limitations": [
+        "This is evidence for whole courses, not for the brief practice.",
+        "In one trial the scores that predicted later outcome were other subscales, not decentering itself."
+      ],
+      "evidence": [
+        {
+          "source": "bieling-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only people receiving MBCT showed significant increases in decentering.",
+          "source_excerpt": "only patients receiving MBCT showed significant increases"
+        },
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "MBCT increased access to a metacognitive view of thoughts.",
+          "source_excerpt": "increased accessibility of metacognitive sets"
+        },
+        {
+          "source": "lau-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Toronto Mindfulness Scale decentering scores rose after 8-week MBSR.",
+          "source_excerpt": "increased following treatment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one small trial of 38 people with clinical anxiety, a rise in decentering statistically explained part of the effect of an 8-week mindfulness course on anxiety.",
+      "scope": "38 adults in a clinical anxiety sample; a whole 8-week course.",
+      "limitations": [
+        "Same-time mediation in one small study; it does not show cause."
+      ],
+      "evidence": [
+        {
+          "source": "hoge-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found a significant indirect effect of MBSR on anxiety through increases in decentering.",
+          "source_excerpt": "a significant indirect effect through increases in decentering"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "Whether decentering is why mindfulness and acceptance therapies help is not settled: across 33 trials the pooled effect through it and similar processes was small, showed up only in same-time analyses, not time-lagged ones.",
+      "scope": "Trials of acceptance and mindfulness-based therapies.",
+      "limitations": [
+        "Few time-lagged studies exist."
+      ],
+      "evidence": [
+        {
+          "source": "johannsen-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled mediating effect r = 0.145; time-lag analyses not significant; no specific mediator established.",
+          "source_excerpt": "studies using causal time-lag analyses did not yield statistically significant mediating effects"
+        },
+        {
+          "source": "van-der-velden-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for more rigorous designs to show causal specificity.",
+          "source_excerpt": "there is a need for more rigorous designs that can assess greater levels of causal specificity"
+        },
+        {
+          "source": "gu-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Methodological shortcomings prevent firm conclusions about mediation.",
+          "source_excerpt": "preclude robust conclusions regarding mediation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In pooled questionnaire data (57 studies, 18,515 people), higher decentering went with fewer psychological problems and carried a small part of the link between mindfulness and those problems. These are same-time links, not causes.",
+      "scope": "Mostly survey and baseline data.",
+      "limitations": [
+        "Not preregistered; correlations only."
+      ],
+      "evidence": [
+        {
+          "source": "guo-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "57 studies, 18,515 participants; decentering on problems beta = -0.24; indirect beta = -0.10.",
+          "source_excerpt": "This study is not preregistered"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one experiment with 190 female students, 15 minutes of mindful breathing led to more decentering than muscle relaxation or loving-kindness meditation, and repetitive thoughts went with less upset afterwards.",
+      "scope": "Female students; one session; self-report straight after.",
+      "limitations": [
+        "One study; no follow-up."
+      ],
+      "evidence": [
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindful breathing gave greater decentering; the link between repetitive thought and negative reactions was weaker in that group.",
+          "source_excerpt": "participants in the MB condition reported greater decentering"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Lower decentering scores go with more low mood, more brooding and more avoiding of inner experience, in students and in people recovering from depression; in people seeking pain treatment, decentering and rumination each linked to daily functioning.",
+      "scope": "Questionnaire studies of students, people in remission and people seeking pain treatment.",
+      "limitations": [
+        "Same-time links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "fresco-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Decentering related negatively to depression symptoms, depressive rumination and experiential avoidance.",
+          "source_excerpt": "negative relationships with measures of depression symptoms, depressive rumination, experiential avoidance"
+        },
+        {
+          "source": "mccracken-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 352 people seeking pain treatment, decentering and rumination related to emotional and social functioning.",
+          "source_excerpt": "showed expected relations with emotional and social functioning"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "Most defusion evidence (on stepping back from thoughts) comes from one lab session with adults not in treatment, often students, using statements like 'I am a bad person' or one word like 'fat', self-rated believability and upset, and follow-ups of at most a month.",
+      "scope": "The defusion lab literature.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adult non-clinical samples, isolated techniques, before-and-after measures.",
+          "source_excerpt": null
+        },
+        {
+          "source": "healy-2008",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "60 non-clinical adults; statements such as 'I am a bad person'; single session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "deacon-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The milk exercise used a self-referential one-word thought such as 'fat'.",
+          "source_excerpt": "a self-referential, one-word thought such as 'fat'"
+        },
+        {
+          "source": "tyndall-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The longest follow-up found was one month.",
+          "source_excerpt": "at one-month follow up"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The field uses many overlapping names for stepping back from thoughts (decentering, defusion, metacognitive awareness, distancing) and measures them almost only with self-report questionnaires; lab or behaviour measures are lacking.",
+      "scope": "Research on decentering and related ideas.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Measurement section",
+          "evidence_summary": "Measurement is largely self-report; lab-based behavioural measures are lacking.",
+          "source_excerpt": "Laboratory-based behavioral measurement is lacking"
+        },
+        {
+          "source": "mccracken-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The Experiences Questionnaire's two-factor fit was poor.",
+          "source_excerpt": "was poor"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Decentering does not decide whether a thought is true; some thoughts are accurate and point to a real problem. One research team suggests, as an untested idea, that stepping back may be unhelpful when someone must react fast to a real threat.",
+      "scope": "An untested idea plus MBCT's course guidance.",
+      "limitations": [
+        "No study has tested decentering in real danger."
+      ],
+      "evidence": [
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Section 'Context and flexibility'",
+          "evidence_summary": "Suggests decentering may be unhelpful in fight-or-flight responding and that its usefulness depends on context; calls these open questions.",
+          "source_excerpt": "These are largely open empirical questions"
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2, point 3",
+          "evidence_summary": "Leaves deciding whether a thought is true to the person.",
+          "source_excerpt": "still up to you to decide whether it is true and how you want to deal with it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Stepping back may go too far for some: one researcher argues, as a hypothesis, that too much distance links to feeling detached or unreal; in a study of an 8-week mindfulness course, lasting unwanted effects went with signs of feeling numb or unreal.",
+      "scope": "A hypothesis plus meditation research; not a test of brief decentering.",
+      "limitations": [
+        "All from one research group; never say it is proven to harm."
+      ],
+      "evidence": [
+        {
+          "source": "britton-2019",
+          "stance": "supports",
+          "source_locator": "Section 'Decentering and psychological distance'; Table 1 (hypothesized)",
+          "evidence_summary": "Asks how to step back far enough but not too far; lists dissociative tendencies as a possible contra-indication.",
+          "source_excerpt": "steps back far enough but not too far"
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lasting bad effects were associated with signs of dysregulated arousal, including dissociation.",
+          "source_excerpt": "associated with signs of dysregulated arousal (hyperarousal and dissociation)"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Experiences such as feeling detached occur in meditators.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Watching the mind can sometimes bring back trauma memories, and one team suggests (untested) that decentering may work against trauma therapy that needs full contact with a memory. Self-help decentering for trauma memories is untested.",
+      "scope": "Meditation studies and an untested idea, not a test of decentering.",
+      "limitations": [
+        "Never say it harms people with trauma memories; only that it may not suit."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adverse events in meditation may occur in people with no previous mental health problems.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Re-experiencing traumatic memories was among reported meditation challenges.",
+          "source_excerpt": null
+        },
+        {
+          "source": "finucane-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "One man had a traumatic flashback during his first body scan.",
+          "source_excerpt": "One man had a traumatic flashback"
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Section 'Context and flexibility'",
+          "evidence_summary": "Suggests decentering may be unhelpful in exposure therapies.",
+          "source_excerpt": "Decentering may be paradoxically maladaptive in the context of exposure therapies"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Decentering is untested as a crisis response: the MBCT mindfulness course was built for people well enough to practise, trials screened out current suicide risk, and lab studies used adults not in treatment. With talk of suicide, self-harm or danger now, Zeph follows its safety path.",
+      "scope": "Who was and was not studied.",
+      "limitations": [
+        "Exclusions show who was not studied, not that the practice harms; the safety-path rule is Zeph's, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "MBCT trains recovered recurrently depressed people.",
+          "source_excerpt": "recovered recurrently depressed patients"
+        },
+        {
+          "source": "kuyken-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "MBCT trials were in recurrent depression in full or partial remission.",
+          "source_excerpt": "in full or partial remission"
+        },
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method, exclusion criteria",
+          "evidence_summary": "Excluded current suicidal risk.",
+          "source_excerpt": "current suicidal risk"
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Method, exclusion criteria",
+          "evidence_summary": "Excluded active suicidal ideation.",
+          "source_excerpt": "active suicidal ideation"
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on safety",
+          "evidence_summary": "Protocols respond to suicidality by referral to a physician.",
+          "source_excerpt": "referral to a physician"
+        },
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lab studies used non-clinical adults.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Mindfulness-course trials left out people who hear voices or lose touch with what is real; for them self-help decentering is untested, so Zeph checks how they are and points to support rather than offering a practice.",
+      "scope": "Exclusion criteria of MBCT and mindfulness-course trials.",
+      "limitations": [
+        "Shows who was not studied, not harm."
+      ],
+      "evidence": [
+        {
+          "source": "mander-2019",
+          "stance": "supports",
+          "source_locator": "Method, exclusion criteria",
+          "evidence_summary": "Excluded psychotic disorders.",
+          "source_excerpt": null
+        },
+        {
+          "source": "britton-2021",
+          "stance": "supports",
+          "source_locator": "Method, exclusion criteria",
+          "evidence_summary": "Excluded people with a lifetime history of psychotic disorders.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crane-2014",
+          "stance": "supports",
+          "source_locator": "Method, exclusion criteria",
+          "evidence_summary": "Excluded a history of schizophrenia and related conditions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "Exclusion lists generally include psychosis, viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Stepping back can be harder when someone is very low: people with leftover low mood found a decentered view harder to reach, and this predicted relapse. The MBCT mindfulness course's handout for overwhelming moments starts smaller: a breathing space and self-care.",
+      "scope": "A clinical sample in remission; course guidance.",
+      "limitations": [
+        "Both from the MBCT group."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Access to a metacognitive view was less in residually depressed people and predicted relapse.",
+          "source_excerpt": "predicted relapse"
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 7, Handout 2 'When Depression Is Overwhelming'",
+          "evidence_summary": "Suggests asking what you can do to look after yourself and taking a breathing space.",
+          "source_excerpt": "What can I do to look after myself to get me through this low period?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "A parallel, not a source (a view): early Buddhist texts teach knowing a greedy mind as 'mind with greed', watching it arise and vanish, and seeing feelings and thoughts as 'not mine, I am not this, this is not my self'.",
+      "scope": "Early Buddhist teaching and scholarly readings of it.",
+      "limitations": [
+        "A religious and philosophical view, not a finding.",
+        "The MBCT co-founder's reading is by an interested party.",
+        "Never say MBCT or ACT come from these texts."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-mn-10",
+          "stance": "supports",
+          "source_locator": "mn10:34.2; mn10:35.2",
+          "evidence_summary": "Teaches knowing the mind as it is and watching it originate and vanish.",
+          "source_excerpt": "understands mind with greed as 'mind with greed'"
+        },
+        {
+          "source": "sujato-sn-22-59",
+          "stance": "supports",
+          "source_locator": "sn22.59:7.1, 10.1",
+          "evidence_summary": "Applies 'This is not mine, I am not this, this is not my self' to form, feeling, perception, choices and consciousness.",
+          "source_excerpt": "This is not mine, I am not this, this is not my self"
+        },
+        {
+          "source": "bodhi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent canonical reading of the foundations of mindfulness, warning against a reductive secular reading.",
+          "source_excerpt": "a bridge between the observational function of mindfulness and the development of insight"
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Section on non-self",
+          "evidence_summary": "Reads the non-self argument at S III.66-8 and ignorance as identifying elements as 'I' and 'mine'.",
+          "source_excerpt": "the identification of certain elements as 'I' and 'mine'"
+        },
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The MBCT co-founder's reading stresses identification with experience in suffering.",
+          "source_excerpt": "The crucial involvement of self-view and identification with experience are emphasized"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The aim is not to get rid of thoughts: an MBCT mindfulness-course handout says we need not fight, struggle with or judge them, and defusion (stepping back) targets a thought's pull, not how often it comes. One study found thoughts came less often anyway; that isn't the goal.",
+      "scope": "Course guidance and lab definitions.",
+      "limitations": [
+        "The drop in how often thoughts came is from one 5-day study."
+      ],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 8 'The Train of Associations'",
+          "evidence_summary": "Says we need not fight, struggle against or judge thoughts.",
+          "source_excerpt": "We do not need to fight with thoughts, struggle against them, or judge them"
+        },
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion does not aim at the form or frequency of thoughts.",
+          "source_excerpt": "the form, frequency, or situational sensitivity of the thoughts"
+        },
+        {
+          "source": "larsson-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Negative thought frequency fell in the defusion group.",
+          "source_excerpt": "Negative thought frequency was reduced in the defusion group"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "After defusion (stepping back from thoughts): thoughts felt less upsetting and easier to have (often less believable too); a 2-week app lowered self-criticism and raised self-kindness; after 15 minutes of mindful breathing, repeated thoughts went with less upset.",
+      "scope": "Short studies, self-report, mostly non-clinical adults.",
+      "limitations": [
+        "'Feels less true' is not guaranteed, given the mixed results for some exercises."
+      ],
+      "evidence": [
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Believability and discomfort fell after one technique.",
+          "source_excerpt": null
+        },
+        {
+          "source": "larsson-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lower believability, more comfort and willingness to have the thought.",
+          "source_excerpt": "lowered believability, increased comfort and willingness to have the target thought"
+        },
+        {
+          "source": "levin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Improvements in self-criticism, distress, decentering and self-compassion compared with a waitlist.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repetitive thought was less linked to negative reactions after mindful breathing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "No study found tests decentering on catastrophising, emotional reasoning or intolerance of uncertainty; for rumination there are questionnaire links, a one-session breathing study and whole-course evidence, not a trial of brief decentering.",
+      "scope": "The searches behind this item.",
+      "limitations": [
+        "Absence of evidence from searches, not proof of no effect."
+      ],
+      "evidence": [
+        {
+          "source": "fresco-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The link with rumination is correlational.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A single 15-minute session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gu-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination as a mediator of whole MBCT and MBSR courses.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Future directions",
+          "evidence_summary": "Calls for experimental work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The defusion lab studies (on stepping back from thoughts) used harsh statements about yourself and single words, not 'should' or 'must' rules and not worst-case predictions; using it on those thoughts rests on the idea only.",
+      "scope": "Inferred from the materials the studies report.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "healy-2008",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Ten negative and ten positive self-statements.",
+          "source_excerpt": null
+        },
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-relevant negative thoughts as single words.",
+          "source_excerpt": "self-relevant negative thoughts"
+        },
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Studies targeted self-referential thought.",
+          "source_excerpt": "self-referential thought"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "No best dose has been tested. Studies used about 30 seconds of word repetition, one 15-minute mindful-breathing session, or home use with your own thought for 5 days, 1 week or 2 weeks; one 5-day study sent a daily reminder.",
+      "scope": "The protocols of lab and home-practice studies.",
+      "limitations": [
+        "These are protocols, not dose comparisons.",
+        "The daily reminder detail comes from the study authors' conference slides."
+      ],
+      "evidence": [
+        {
+          "source": "masuda-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects levelled off within 30 seconds of repetition.",
+          "source_excerpt": "after 20 s to 30 s"
+        },
+        {
+          "source": "tyndall-2017",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "30 seconds at one word per 0.5, 1 or 2 seconds.",
+          "source_excerpt": "repeated a self-chosen negative self-evaluative word for 30 seconds"
+        },
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One 15-minute session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "larsson-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Practice over a 5-day period.",
+          "source_excerpt": "Over a 5-day period"
+        },
+        {
+          "source": "deacon-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Homework for 1 week.",
+          "source_excerpt": "homework for 1 week"
+        },
+        {
+          "source": "levin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two weeks of app use.",
+          "source_excerpt": "two-week period"
+        },
+        {
+          "source": "larsson-2012-slides",
+          "stance": "supports",
+          "source_locator": "Method slides",
+          "evidence_summary": "A daily text reminder and daily thought logs.",
+          "source_excerpt": "remember that a thought is just a thought"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "No study compared doses. The full Mindfulness-Based Cognitive Therapy (MBCT) course is 8 weekly classes with at least 40 minutes of daily home practice in week 6; the decentering rise seen in MBCT is for the whole course, not this practice alone.",
+      "scope": "MBCT course guidance and course trials.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 5 'Home Practice'",
+          "evidence_summary": "Asks for at least 40 minutes of practice a day.",
+          "source_excerpt": "for a minimum of 40 minutes a day"
+        },
+        {
+          "source": "bieling-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Decentering rose over the whole course.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Single isolated techniques, before and after only.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Look-alike: challenging a thought (cognitive reappraisal) changes what it says by weighing evidence; decentering leaves the content alone and changes how you hold it. In tests the two often work about equally well, but seem to work in different ways.",
+      "scope": "Small head-to-head studies.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "deacon-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Restructuring challenges whether thoughts are true; defusion changes their function; clear differences in process.",
+          "source_excerpt": "Clear differences in treatment process"
+        },
+        {
+          "source": "levin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Decentering and self-compassion tracked outcome only in the defusion app group.",
+          "source_excerpt": null
+        },
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Changing relationships to thoughts rather than belief in their content.",
+          "source_excerpt": "changing relationships to negative thoughts rather than by changing belief in thought content"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In one team's model, mindfulness in general mainly supplies the noticing; naming a feeling ('a feeling of fear' rather than 'I am afraid') is one decentering move, but decentering covers thoughts too.",
+      "scope": "One research team's conceptual model.",
+      "limitations": [
+        "A model, not a tested result."
+      ],
+      "evidence": [
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Metacognitive processes model",
+          "evidence_summary": "Mindfulness is characterised only by meta-awareness; contrasts 'I am afraid' with 'a feeling of fear'.",
+          "source_excerpt": "mindfulness is characterized only by meta-awareness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Look-alike: the Stoic practice of examining impressions also pauses before agreeing with a first impression, but then tests it and agrees or refuses; decentering does not require judging whether the thought is true.",
+      "scope": "Epictetus's teaching and MBCT course guidance; the contrast is a synthesis.",
+      "limitations": [
+        "The Stoic part is Epictetus's teaching, a view."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-12",
+          "stance": "supports",
+          "source_locator": "Discourses 3.12",
+          "evidence_summary": "We ought not to accept an appearance without examination.",
+          "source_excerpt": "we ought not to accept an appearance without examination"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on impressions and assent",
+          "evidence_summary": "Examining impressions works through the faculty of assent.",
+          "source_excerpt": null
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2, point 3",
+          "evidence_summary": "Leaves judging truth to the person.",
+          "source_excerpt": "still up to you to decide whether it is true"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Look-alike: the view from above changes the scale of the whole scene (from high above, over long time); decentering changes how you relate to one thought, not the scale.",
+      "scope": "Marcus Aurelius's practice and a scholarly reading; the contrast is a synthesis.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 12.24, 9.30, 7.48",
+          "evidence_summary": "Passages on looking down from above at human affairs.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-marcus-aurelius",
+          "stance": "supports",
+          "source_locator": "Section on the view from above",
+          "evidence_summary": "Describes putting each thing back into its cosmic context.",
+          "source_excerpt": "the reintegration of each thing into its cosmic context"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Look-alike: urge surfing rides one urge like a wave through its rise and fall; decentering is about thoughts and feelings in general. In one chocolate study, seeing craving thoughts as just thoughts cut eating more than an acceptance strategy did.",
+      "scope": "One small chocolate-craving study.",
+      "limitations": [
+        "Never say defusion beats urge surfing in general."
+      ],
+      "evidence": [
+        {
+          "source": "hendershot-2011",
+          "stance": "supports",
+          "source_locator": "Section on urge surfing",
+          "evidence_summary": "Urges are seen as like an ocean wave that rises, crests and falls.",
+          "source_excerpt": "as analogous to an ocean wave that rises, crests, and diminishes"
+        },
+        {
+          "source": "jenkins-tapper-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The defusion group ate less chocolate; acceptance did not.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Look-alike: the 3-minute breathing space from Mindfulness-Based Cognitive Therapy (MBCT, an 8-week course) is a doorway; if harsh thoughts are still there afterwards, MBCT suggests using its ways of seeing thoughts differently.",
+      "scope": "MBCT course guidance.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 5",
+          "evidence_summary": "Suggests using Handout 2 if negative thoughts are still around after the breathing space.",
+          "source_excerpt": "If negative thoughts are still around after the breathing space"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Defusion has many forms; if a playful one (singing, a silly voice) feels wrong or mocking, quieter ones exist: naming the thought or feeling, writing it down, or simply watching it come and go.",
+      "scope": "Descriptions of the practice's forms.",
+      "limitations": [
+        "No study has looked at people finding the playful forms silly or mocking."
+      ],
+      "evidence": [
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Defusion procedures",
+          "evidence_summary": "Lists many procedures, including silly voices.",
+          "source_excerpt": null
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2",
+          "evidence_summary": "Watching, naming and writing thoughts down.",
+          "source_excerpt": "Write your thoughts down on paper"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Getting carried off by a thought again and again is normal; each time you notice and come back is the practice.",
+      "scope": "Course guidance and general mindfulness training.",
+      "limitations": [
+        "Describes the practice's aim, not a measured result."
+      ],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 8",
+          "evidence_summary": "Describes suddenly being lost in a thought.",
+          "source_excerpt": "all of a sudden—whoosh! We are gone, lost in a thought"
+        },
+        {
+          "source": "deroche-2025",
+          "stance": "supports",
+          "source_locator": "Section on attention training",
+          "evidence_summary": "Bringing back wandering attention over and over is the aim of mindfulness training.",
+          "source_excerpt": "voluntarily bringing back a wandering attention, over and over again"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Forgetting in the moment is a common difficulty with home mindfulness practice; reminders and cues in the surroundings helped people remember.",
+      "scope": "Mindfulness home practice in general.",
+      "limitations": [
+        "Not studied for decentering itself."
+      ],
+      "evidence": [
+        {
+          "source": "birtwell-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Remembering to practise was a common difficulty; technology and cues helped.",
+          "source_excerpt": "cues in the environment helped participants to remember"
+        },
+        {
+          "source": "larsson-2012-slides",
+          "stance": "supports",
+          "source_locator": "Method slides",
+          "evidence_summary": "The 5-day study sent a text reminder.",
+          "source_excerpt": "a thought is just a thought"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that defusion (stepping back from a thought) makes the thought go away. The aim is less grip, not fewer thoughts; the thought may keep coming.",
+      "scope": "Corrects a belief from self-help write-ups.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "masuda-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defusion is not aimed at how often thoughts come.",
+          "source_excerpt": null
+        },
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 8",
+          "evidence_summary": "We need not fight with thoughts.",
+          "source_excerpt": "We do not need to fight with thoughts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that 'thoughts are not facts' means your thoughts are false. The handout of MBCT (an 8-week mindfulness course) says a thought is an event, but it is 'still up to you to decide whether it is true'; some thoughts are accurate.",
+      "scope": "Corrects a reading of the MBCT slogan taken alone.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2, point 3",
+          "evidence_summary": "Leaves deciding truth to the person.",
+          "source_excerpt": "still up to you to decide whether it is true"
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Section 'Context and flexibility'",
+          "evidence_summary": "Usefulness depends on context, including real threats.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that decentering means not caring or not feeling. It means noticing thoughts with 'gentle interest and curiosity' and reacting less automatically; distance that goes as far as numbness may be too much, not the aim.",
+      "scope": "Corrects a belief prompted by words like 'detached' and 'distance'.",
+      "limitations": [
+        "The 'too much' point is a hypothesis."
+      ],
+      "evidence": [
+        {
+          "source": "segal-2013-mbct-handouts",
+          "stance": "supports",
+          "source_locator": "Session 6, Handout 2",
+          "evidence_summary": "The keynote attitude is gentle interest and curiosity.",
+          "source_excerpt": "gentle interest and curiosity"
+        },
+        {
+          "source": "britton-2019",
+          "stance": "supports",
+          "source_locator": "Section 'Decentering and psychological distance'",
+          "evidence_summary": "Stepping back far enough but not too far.",
+          "source_excerpt": "steps back far enough but not too far"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that saying 'I'm having the thought that…' makes a thought less believable. In its one lab test it lowered discomfort but made harsh statements more believable; results are mixed.",
+      "scope": "Corrects a belief from workshops and popular books.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "healy-2008",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Discomfort fell; believability rose for negative statements in the defused format.",
+          "source_excerpt": null
+        },
+        {
+          "source": "assaz-2018",
+          "stance": "supports",
+          "source_locator": "Section on the having-thoughts exercise",
+          "evidence_summary": "Mixed results.",
+          "source_excerpt": "mixed results"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-048",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that defusion (stepping back from a thought) is proven better than challenging your thoughts. One 5-day study favoured defusion; three others found the two about equal.",
+      "scope": "Corrects a belief from therapy debates.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "deacon-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both techniques produced substantial improvements.",
+          "source_excerpt": null
+        },
+        {
+          "source": "levin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Equivalent improvements from both apps.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zettle-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both were equally effective.",
+          "source_excerpt": "Both were equally effective"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-050",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that a short exercise brings lasting change. Most effects are measured minutes after one go; the longest follow-up found was one month in 32 people, and the one chat-based trial found no effect.",
+      "scope": "Corrects a belief prompted by large lab effect sizes.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "oppo-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Before-and-after measures only.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tyndall-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One-month follow-up, 32 people.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lavelle-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No effect at 5 days.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-051",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Questionnaire wordings: 'My thoughts cause me distress or emotional pain' and 'I tend to get very entangled in my thoughts' (fusion); agreeing 'When I get low, my feelings show things in their true light' scores as low awareness; 'I can separate myself from my thoughts and feelings'.",
+      "scope": "Item wordings from validated questionnaires.",
+      "limitations": [
+        "Questionnaires measure tendencies; they do not diagnose."
+      ],
+      "evidence": [
+        {
+          "source": "donati-2021",
+          "stance": "supports",
+          "source_locator": "Measures, CFQ-7 items",
+          "evidence_summary": "Quotes the two Cognitive Fusion Questionnaire items.",
+          "source_excerpt": "I tend to get very entangled in my thoughts"
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Lists the Metacognitive Awareness Questionnaire item and Experiences Questionnaire items 'I can separate myself from my thoughts and feelings' and 'I view things from a wider perspective'.",
+          "source_excerpt": "When I get low, my feelings show things in their true light"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-053",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "Lower decentering goes with more brooding in questionnaires; 15 minutes of mindful breathing weakened the link between repetitive thought and upset in one study; less rumination is one route by which mindfulness courses seem to help. No trial has tested brief decentering on rumination.",
+      "scope": "Correlational data, one session and whole-course evidence.",
+      "limitations": [
+        "Supports only a hedged 'may help you step back from' rumination."
+      ],
+      "evidence": [
+        {
+          "source": "fresco-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Decentering related negatively to depressive rumination.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feldman-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Weaker link between repetitive thought and negative reactions after mindful breathing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gu-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Moderate and consistent evidence for rumination as a mechanism of MBCT and MBSR.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-054",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "For worst-case thinking, the nearest studies: decentering explained part of a mindfulness course's effect on anxiety in 38 people, and one session of defusion (stepping back) helped worry about worry as much as challenging it. None tested worst-case predictions; some fears are real.",
+      "scope": "Two studies, neither of which measured catastrophising.",
+      "limitations": [
+        "Always pair with the real-danger caution."
+      ],
+      "evidence": [
+        {
+          "source": "hoge-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Decentering explained part of MBSR's effect on anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zettle-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One session on a single personally relevant meta-worry.",
+          "source_excerpt": "a single, personally relevant meta-worry"
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Section 'Context and flexibility'",
+          "evidence_summary": "Caution about real threats.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-055",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "For taking feelings as proof, the fit is by the idea only: decentering treats feelings, like thoughts, as events not 'necessarily true', and agreeing that low feelings 'show things in their true light' scores as low awareness. No study measured emotional reasoning.",
+      "scope": "A conceptual fit and one questionnaire item.",
+      "limitations": [
+        "Low awareness predicted relapse in one clinical study only."
+      ],
+      "evidence": [
+        {
+          "source": "fresco-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thoughts and feelings as temporary events, not reflections of the self that are necessarily true.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bernstein-2015",
+          "stance": "supports",
+          "source_locator": "Metacognitive processes model; Table 2",
+          "evidence_summary": "'A feeling of fear' versus 'I am afraid'; the MAQ item.",
+          "source_excerpt": "a feeling of fear"
+        },
+        {
+          "source": "teasdale-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Metacognitive awareness predicted relapse.",
+          "source_excerpt": "predicted relapse"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T08:26:09.330867+00:00"
+  }
+}

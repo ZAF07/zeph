@@ -1,0 +1,527 @@
+import json
+import re
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Any
+from uuid import UUID
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import Engine, text
+
+from tests.fakes import (
+    FakeAuthVerifier,
+    FakeChatChannel,
+    FakeClock,
+    FakeEmbedder,
+    FakeScheduler,
+    ScriptedChatModel,
+    understanding_answer,
+)
+from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
+from tests.test_conversation import set_platform_setting
+from tests.test_curiosities import end_current_conversation, reply_plan_sees
+from tests.test_curiosity_pace_in_replies import send
+from tests.test_formulation_sharing import (
+    PLEASING_HYPOTHESIS,
+    publish_pleasing,
+    seed_formulation,
+    the_user_id,
+)
+
+ONLY_IF_THEY_RAISE = "Take it only if their own latest message raises this topic."
+OUTCOME = "it's always Dave, and honestly my mum too"
+THEIR_WORDS = f"hmm, {OUTCOME}. I just can't say no to them"
+
+
+@dataclass
+class World:
+    """The running app and its fakes, for one test."""
+
+    client: TestClient
+    auth_verifier: FakeAuthVerifier
+    chat_model: ScriptedChatModel
+    embedder: FakeEmbedder
+    clock: FakeClock
+    scheduler: FakeScheduler
+    seeded_settings: dict[str, Any]
+    engine: Engine
+
+
+@pytest.fixture
+def world(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    engine: Engine,
+) -> World:
+    """A User connected to Telegram, with the app's fakes."""
+    connect_telegram(client, auth_verifier, chat_channel)
+    return World(
+        client,
+        auth_verifier,
+        chat_model,
+        embedder,
+        clock,
+        scheduler,
+        seeded_settings,
+        engine,
+    )
+
+
+def give_tier(world: World, tier: str) -> None:
+    """Set the User's own Tier."""
+    with world.engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO user_tiers (user_id, tier, changed_at) "
+                "VALUES (:user_id, :tier, :now)"
+            ),
+            {
+                "user_id": the_user_id(world.engine),
+                "tier": tier,
+                "now": world.clock.now(),
+            },
+        )
+
+
+def recognised_formulation(world: World) -> UUID:
+    """Store a Formulation the User recognised, with 3 supporting Observations.
+
+    It turns Supported and relevant at the next Conversation end.
+    """
+    return seed_formulation(
+        world.engine,
+        world.clock,
+        publish_pleasing(world.engine, world.embedder),
+        status="exploring",
+        supporting=3,
+        shared_at=world.clock.now() - timedelta(days=5),
+        reacted_at=world.clock.now() - timedelta(days=4),
+        recognised_at=world.clock.now() - timedelta(days=4),
+    )
+
+
+def end_now(world: World, *judging: dict[str, Any]) -> None:
+    """End the Conversation, the Journey judging call answering with entries."""
+    if judging:
+        world.chat_model.script_journey_judging(json.dumps({"journeys": list(judging)}))
+    end_current_conversation(
+        world.chat_model, world.clock, world.scheduler, world.seeded_settings, []
+    )
+
+
+def chat_then_end(world: World, *judging: dict[str, Any]) -> None:
+    """Send one plain message, then end the Conversation."""
+    send(world.client, world.chat_model, world.clock, "hey there")
+    end_now(world, *judging)
+
+
+def rows(world: World, query: str) -> list[dict[str, Any]]:
+    """Run a query and return its rows."""
+    with world.engine.connect() as connection:
+        return [dict(row) for row in connection.execute(text(query)).mappings()]
+
+
+def invitations(world: World) -> list[dict[str, Any]]:
+    """Every stored Journey invitation Curiosity, oldest first."""
+    return rows(
+        world,
+        "SELECT * FROM curiosities WHERE aim = 'journey_invitation' ORDER BY position",
+    )
+
+
+def journey_steps(world: World) -> dict[str, dict[str, Any]]:
+    """The one Journey's steps, by step name."""
+    return {
+        row["step"]: row
+        for row in rows(world, "SELECT * FROM journey_steps ORDER BY position")
+    }
+
+
+def the_journey(world: World) -> dict[str, Any]:
+    """The one stored Journey."""
+    [journey] = rows(world, "SELECT * FROM journeys")
+    return journey
+
+
+def number_of(shown: str, words: str) -> int:
+    """Find the number a listed item has in what the Reply Plan was shown."""
+    match = re.search(r"\[(\d+)\][^\n]*" + re.escape(words), shown)
+    assert match is not None, shown
+    return int(match.group(1))
+
+
+def invited(world: World) -> None:
+    """Get a Reflect User to a waiting "start Reflect" invitation."""
+    give_tier(world, "reflect")
+    recognised_formulation(world)
+    chat_then_end(world)
+    world.clock.advance(timedelta(days=1))
+
+
+def ask_invitation(world: World, message: str = "hey") -> str:
+    """Send a message whose Reply Plan asks the stage invitation."""
+    world.clock.advance(timedelta(minutes=1))
+    shown_before = reply_plan_sees(world.client, world.chat_model, "just finished work")
+    number = number_of(shown_before, "Invite them to look at what this possible")
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        message,
+        bring_up=[{"curiosity": number, "how": "weave"}],
+    )
+    return shown_before
+
+
+def started(world: World) -> None:
+    """Get a Reflect User to a started Journey: they said yes to the invitation."""
+    invited(world)
+    ask_invitation(world)
+    end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
+    world.clock.advance(timedelta(days=1))
+
+
+def test_a_formulation_turning_supported_invites_a_reflect_user_to_start_reflect(
+    world: World,
+) -> None:
+    give_tier(world, "reflect")
+    formulation_id = recognised_formulation(world)
+
+    chat_then_end(world)
+
+    [formulation] = rows(world, "SELECT status FROM formulations")
+    assert formulation["status"] == "supported_and_relevant"
+    journey = the_journey(world)
+    assert (journey["formulation_id"], journey["stage"], journey["status"]) == (
+        formulation_id,
+        "reflect",
+        "active",
+    )
+    steps = journey_steps(world)
+    assert list(steps) == [
+        "meaning",
+        "origins",
+        "costs_and_gains",
+        "links",
+        "what_i_see_now",
+    ]
+    assert {step["status"] for step in steps.values()} == {"pending"}
+    [invitation] = invitations(world)
+    assert invitation["purpose"] == "journey"
+    assert invitation["journey_step_id"] == steps["meaning"]["id"]
+    assert invitation["state"] == "waiting"
+    assert PLEASING_HYPOTHESIS in invitation["question"]
+
+
+def test_an_understand_user_gets_no_invitation_and_no_journey(world: World) -> None:
+    recognised_formulation(world)
+
+    chat_then_end(world)
+
+    assert rows(world, "SELECT status FROM formulations")[0]["status"] == (
+        "supported_and_relevant"
+    )
+    assert invitations(world) == []
+    assert rows(world, "SELECT * FROM journeys") == []
+
+
+def test_the_invitation_is_shown_with_its_example_lines_and_never_to_the_keeper(
+    world: World,
+) -> None:
+    invited(world)
+
+    shown = ask_invitation(world)
+    end_now(world)
+
+    assert "Example lines for a start Reflect invitation" in shown
+    assert world.seeded_settings["invitation_lines_start_reflect"][0] in shown
+    assert world.seeded_settings["invitation_lines_follow_up_time"][0] in shown
+    keeper_saw = world.chat_model.curiosity_keeping_calls[-1].history[0].text
+    assert "Invite them to look at" not in keeper_saw
+    judged = world.chat_model.journey_judging_calls[-1].history[0].text
+    assert "[1] Stage invitation: start Reflect" in judged
+
+
+def test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached(
+    world: World,
+) -> None:
+    invited(world)
+    ask_invitation(world)
+
+    end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
+
+    steps = journey_steps(world)
+    assert steps["meaning"]["status"] == "in_progress"
+    assert invitations(world)[0]["state"] == "closed"
+    world.clock.advance(timedelta(days=1))
+
+    shown = send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "work was fine today, quiet",
+        journey_step={"number": 1, "raised_by_user": False},
+    )
+
+    assert "Journey next steps" in shown
+    assert "[1] Reflect, step Meaning, on the possible reason" in shown
+    assert "The knowledge it rests on:" in shown
+    [ask] = rows(world, "SELECT * FROM journey_asks")
+    assert (ask["journey_step_id"], ask["raised_by"]) == (
+        steps["meaning"]["id"],
+        "zeph",
+    )
+    [plan] = rows(world, "SELECT form FROM reply_plans ORDER BY position DESC LIMIT 1")
+    assert plan["form"]["journey_step"]["journey_step_id"] == str(
+        steps["meaning"]["id"]
+    )
+    assert plan["form"]["learning_aim"]["purpose"] == "journey"
+    assert plan["form"]["learning_aim"]["journey_step_id"] == str(
+        steps["meaning"]["id"]
+    )
+    assert "Move a Journey forward in this reply" in (
+        world.chat_model.calls[-1].instructions
+    )
+    send(world.client, world.chat_model, world.clock, THEIR_WORDS)
+
+    end_now(
+        world,
+        {"item": 1, "answer": "reached", "time": None, "outcome": OUTCOME},
+    )
+
+    meaning = journey_steps(world)["meaning"]
+    assert meaning["status"] == "reached"
+    assert meaning["outcome"] == OUTCOME
+    assert meaning["reached_at"] is not None
+    judged = world.chat_model.journey_judging_calls[-1].history[0].text
+    assert "[1] Step Meaning of Reflect" in judged
+    logged = rows(world, "SELECT step FROM model_calls WHERE step = 'journey_judging'")
+    assert len(logged) == 2
+
+
+def test_not_now_with_a_time_stores_the_time_on_the_step(world: World) -> None:
+    invited(world)
+    ask_invitation(world, "not now, maybe Thursday 7pm?")
+
+    end_now(
+        world,
+        {"item": 1, "answer": "time", "time": "2026-12-10 19:00", "outcome": None},
+    )
+
+    meaning = journey_steps(world)["meaning"]
+    assert meaning["scheduled_at"] == datetime(2026, 12, 10, 19, 0, tzinfo=UTC)
+    assert meaning["status"] == "in_progress"
+    assert invitations(world)[0]["state"] == "closed"
+
+
+def test_not_now_without_a_time_asks_again_later_and_isnt_a_brush_off(
+    world: World,
+) -> None:
+    invited(world)
+    ask_invitation(world, "not now")
+
+    end_now(world, {"item": 1, "answer": "not_now", "time": None, "outcome": None})
+
+    [invitation] = invitations(world)
+    assert invitation["state"] == "waiting"
+    assert invitation["not_before"] is not None
+    assert the_journey(world)["brush_offs"] == 0
+
+
+def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> None:
+    set_platform_setting(world.engine, "curiosity_replies_between", 1)
+    started(world)
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "hey",
+        journey_step={"number": 1, "raised_by_user": False},
+    )
+
+    end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
+
+    journey = the_journey(world)
+    assert (journey["status"], journey["no_count"]) == ("paused", 1)
+    assert journey["pause_until"] == world.clock.now() + timedelta(days=30)
+    world.clock.advance(timedelta(days=31))
+    chat_then_end(world)
+    [_, ask_again] = invitations(world)
+    assert ask_again["state"] == "waiting"
+    assert "Ask once more" in ask_again["question"]
+    world.clock.advance(timedelta(days=1))
+    ask_invitation_once_more(world)
+
+    end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
+
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert rows(world, "SELECT * FROM journey_steps") == []
+    assert invitations(world) == []
+    chat_then_end(world)
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert invitations(world) == []
+
+
+def ask_invitation_once_more(world: World) -> None:
+    """Send a message whose Reply Plan asks the invitation asked once more."""
+    world.clock.advance(timedelta(minutes=1))
+    shown = reply_plan_sees(world.client, world.chat_model, "evening")
+    number = number_of(shown, "Ask once more")
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "hmm",
+        bring_up=[{"curiosity": number, "how": "weave"}],
+    )
+
+
+def take_step(world: World, raised_by_user: bool) -> str:
+    """Send a message whose Reply Plan takes the first Journey step."""
+    return send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "hello again",
+        journey_step={"number": 1, "raised_by_user": raised_by_user},
+    )
+
+
+def test_the_weekly_cap_stops_a_fourth_zeph_raised_ask_but_not_a_user_raised_one(
+    world: World,
+) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 3)
+    started(world)
+    for _ in range(2):
+        assert ONLY_IF_THEY_RAISE not in take_step(world, raised_by_user=False)
+        end_now(world)
+        world.clock.advance(timedelta(hours=6))
+    asks_before = rows(world, "SELECT raised_by FROM journey_asks")
+    assert [ask["raised_by"] for ask in asks_before] == ["zeph", "zeph"]
+
+    shown = take_step(world, raised_by_user=False)
+    end_now(world)
+    world.clock.advance(timedelta(hours=6))
+
+    assert ONLY_IF_THEY_RAISE in shown
+    assert len(rows(world, "SELECT * FROM journey_asks")) == 2
+
+    take_step(world, raised_by_user=True)
+
+    raised = [row["raised_by"] for row in rows(world, "SELECT * FROM journey_asks")]
+    assert raised == ["zeph", "zeph", "user"]
+
+
+def test_the_invitation_counts_toward_the_weekly_cap(world: World) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 1)
+    started(world)
+
+    shown = take_step(world, raised_by_user=False)
+
+    assert ONLY_IF_THEY_RAISE in shown
+    assert rows(world, "SELECT * FROM journey_asks") == []
+
+
+def test_no_journey_step_is_shown_while_the_user_is_struggling(world: World) -> None:
+    started(world)
+    world.chat_model.script_understanding(understanding_answer(struggling=True))
+
+    shown = take_step(world, raised_by_user=False)
+
+    assert "Journey next steps" not in shown
+    assert rows(world, "SELECT * FROM journey_asks") == []
+
+
+def test_two_brush_offs_pause_the_journey_until_the_user_raises_it(
+    world: World,
+) -> None:
+    started(world)
+    for _ in range(2):
+        take_step(world, raised_by_user=False)
+        end_now(
+            world, {"item": 1, "answer": "brushed_off", "time": None, "outcome": None}
+        )
+        world.clock.advance(timedelta(days=1))
+    assert the_journey(world)["status"] == "paused"
+
+    assert ONLY_IF_THEY_RAISE in take_step(world, raised_by_user=False)
+    end_now(world)
+    world.clock.advance(timedelta(days=1))
+    take_step(world, raised_by_user=True)
+
+    journey = the_journey(world)
+    assert (journey["status"], journey["brush_offs"]) == ("active", 0)
+
+
+def test_a_downgrade_pauses_steps_above_the_tier(world: World) -> None:
+    started(world)
+    with world.engine.begin() as connection:
+        connection.execute(text("UPDATE user_tiers SET tier = 'understand'"))
+
+    shown = take_step(world, raised_by_user=False)
+
+    assert "Journey next steps" not in shown
+    assert the_journey(world)["status"] == "active"
+
+
+def test_deleting_the_formulation_deletes_its_journey_and_steps(world: World) -> None:
+    started(world)
+
+    with world.engine.begin() as connection:
+        connection.execute(text("DELETE FROM formulations"))
+
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert rows(world, "SELECT * FROM journey_steps") == []
+    assert invitations(world) == []
+
+
+def test_admins_see_journey_counts_per_status_and_steps_reached_never_content(
+    world: World,
+) -> None:
+    meaning_reached(world)
+
+    response = world.client.get(
+        "/api/admin/users", headers=owner_headers(world.client, world.auth_verifier)
+    )
+
+    user = next(row for row in response.json()["users"] if row["role"] == "user")
+    assert user["journey_counts"] == {"active": 1, "paused": 0, "ended": 0}
+    assert user["journey_steps_reached"] == 1
+    assert "Dave" not in response.text
+    assert "shows up in their life" not in response.text
+
+
+def meaning_reached(world: World, outcome: str = OUTCOME) -> None:
+    """Take the Meaning step, have the User answer it, and judge it reached."""
+    started(world)
+    take_step(world, raised_by_user=False)
+    send(world.client, world.chat_model, world.clock, THEIR_WORDS)
+    end_now(world, {"item": 1, "answer": "reached", "time": None, "outcome": outcome})
+
+
+def test_an_outcome_not_in_the_users_own_words_is_not_kept(world: World) -> None:
+    meaning_reached(world, outcome="They notice it most with their manager.")
+
+    meaning = journey_steps(world)["meaning"]
+    assert meaning["status"] == "reached"
+    assert meaning["outcome"] is None
+
+
+def test_delete_my_data_removes_the_steps_and_their_outcomes(world: World) -> None:
+    meaning_reached(world)
+    assert journey_steps(world)["meaning"]["outcome"] == OUTCOME
+
+    response = world.client.delete(
+        "/api/me/data", headers=auth_headers(world.auth_verifier, "user_maya")
+    )
+
+    assert response.status_code == 204
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert rows(world, "SELECT * FROM journey_steps") == []

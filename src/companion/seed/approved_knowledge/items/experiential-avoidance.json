@@ -1,0 +1,1236 @@
+{
+  "framework": {
+    "slug": "acceptance-and-commitment-therapy",
+    "name": "Acceptance and commitment therapy",
+    "domain": "psychology",
+    "description": "An approach proposing that much suffering comes from struggling with or avoiding painful thoughts, feelings and memories, and from getting caught up in thoughts as if they were literal truths. Avoidance gives short-term relief but narrows life away from what a person values.",
+    "purpose": "Notice where a person avoids inner experiences or is ruled by a thought, at what cost to what they care about, and explore whether making room for discomfort and acting on their values would open their life up again.",
+    "limitations": "Does not say a thought is true or false, and is not a reason to accept situations that are harmful or should be changed. Some avoidance is sensible. Its processes (such as 'psychological flexibility') are broad and hard to measure. A person's values are theirs to name; Zeph should not assume what they are."
+  },
+  "item": {
+    "slug": "experiential-avoidance",
+    "name": "Experiential avoidance",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "A rigid habit of trying not to have unwanted inner experiences (feelings, thoughts, memories, body sensations, urges): pushing them away, escaping them, or staying away from whatever brings them on, even when doing so costs the person things they care about. It is aimed at the inner experience itself, which sets it apart from simply hiding a feeling from others, and the term is kept for the costly, inflexible kind, not every attempt to feel better.",
+    "explanation": "From the inside it can feel like sensible self-protection: \"I just don't want to feel this.\" A hard feeling starts, and the person reaches for the phone, leaves the room, changes the subject or keeps busy, and for a moment it works. Over time, though, more of life gets arranged around not feeling certain things: the job not applied for, the conversation never had, the grief that never quite lands. Zeph could explore which feelings or memories the person most wants to keep away, what they do when those feelings start, what that has cost them in the things they care about, and whether there are moments when they stayed with a hard feeling and it passed.",
+    "mechanism": "On the founders' account (Hayes and colleagues), it keeps going because it works at first: escaping a feeling brings quick relief, so the habit is learned and repeated, while the costs show up later. It \"appears to work, even when it does not.\" Trying hard not to have a thought can make it come back somewhat, and days with more avoidance tend to come with more bad feeling, less enjoyment and less sense of meaning. In studies over months, more avoidance and lower mood or more stress each tend to be followed by the other, which may form a loop.",
+    "components": [
+      {
+        "name": "Staying away from situations",
+        "description": "Avoiding or leaving places, people or tasks because of the feelings they bring up."
+      },
+      {
+        "name": "Seeing distress as bad",
+        "description": "Treating painful feelings themselves as unacceptable, something that must be got rid of."
+      },
+      {
+        "name": "Putting things off",
+        "description": "Delaying a task or a talk to escape the discomfort it is expected to bring."
+      },
+      {
+        "name": "Distracting and pushing down",
+        "description": "Turning attention away from, or trying to squash, a feeling or thought as soon as it starts."
+      },
+      {
+        "name": "Losing touch with feelings",
+        "description": "Not noticing, or not being able to say, what they feel when something upsetting happens."
+      },
+      {
+        "name": "Acting despite distress (the reverse)",
+        "description": "Doing what matters even while upset; the more of this, the less avoidance."
+      }
+    ],
+    "indicators": [
+      "says \"I just don't want to feel this\" and reaches for the phone, a drink or a show whenever a hard feeling starts",
+      "leaves a party, meeting or conversation early as soon as they start to feel uneasy",
+      "turns down something they want, like a job, a date or a trip, because it might stir up anxiety or upset",
+      "changes the subject or says \"I don't go there\" when a painful memory comes up",
+      "puts off a hard email, call or talk for days or weeks because of how it will feel",
+      "says the goal is \"to never feel anxious again\" or that a good life means no painful feelings",
+      "keeps very busy, drinks or works late after a loss so the grief never really lands",
+      "says \"the more I try not to think about it, the more it's there\""
+    ],
+    "applicability": [
+      "When a person describes arranging their days around not feeling something: leaving, cancelling, staying busy or numbing whenever a certain feeling or memory shows up.",
+      "When they say they want to get rid of a feeling for good, or that they can't do something they care about until the anxiety or sadness is gone.",
+      "When they notice their life getting smaller (fewer plans, chances turned down, talks never had) and the reason is how those things would feel.",
+      "When they say pushing a thought away isn't working and it keeps coming back."
+    ],
+    "limitations": [
+      "Some avoidance is healthy. Taking a break, resting, or distracting yourself for a while can help in the moment, and no way of handling feelings is good or bad in every situation. It is a common myth that any avoidance or distraction is unhealthy. Zeph should never treat someone's rest, distraction or skipping a party when they are ill or unsafe as a problem in itself; what matters is whether it is rigid and costly.",
+      "A common belief is \"just don't think about it\": push a thought away hard enough and it will go. Trying to suppress a thought tends to bring it back somewhat (results vary between studies), and suppressing thoughts of an upsetting event does not lower the feeling. Zeph should not suggest pushing a thought away harder, and should not state the rebound as a rule either.",
+      "Accepting a feeling is often mistaken for giving up or approving of a bad situation. In the founding account, making room for feelings that can't be changed goes together with putting effort into what can be changed. Zeph must never suggest someone should accept a harmful situation.",
+      "Often confused with emotional suppression (hiding the outward signs of a feeling, such as face and voice, while still feeling it; experiential avoidance aims at not having the feeling at all and includes avoiding situations), with safety behaviours (small acts inside a feared situation to stop a feared outcome), with procrastination as mood repair (one part of this wider pattern), and with avoidant attachment (discomfort with closeness, which is about relationships, not inner experience). Some researchers propose that rumination, dwelling on distress, can work as a way of avoiding stronger feelings, but tests of that idea are mixed.",
+      "Most evidence comes from questionnaires taken at one point in time, so it shows links, not causes. The most-used questionnaire seems to measure general distress more than avoidance, so the strong links with anxiety and low mood may be overstated, and the idea overlaps heavily with worry, rumination and a general tendency to feel strong bad feelings. Zeph should never tell someone their avoidance is why they are anxious or low; a match is a possibility to explore, not a fact about them.",
+      "How this develops is not well established. The two routes listed rest on adults' memories in one-time studies and on one study of teenagers, and both may partly reflect current distress; no philosophical or contemplative account of where it comes from held up. Zeph should offer only the listed routes, as possibilities, and never suggest any other. It should raise hard early experiences only if the person brings them up first, never ask or hint about abuse, and never name a parent, carer or classmates as the cause."
+    ],
+    "aliases": [
+      "emotional avoidance",
+      "avoiding feelings",
+      "running from feelings",
+      "pushing feelings away",
+      "EA"
+    ],
+    "origins": [
+      {
+        "route": "Hard early experiences",
+        "looked_like": "Growing up may have included painful, hard experiences that left them feeling small or unsafe. Adults who look back on difficult early years like this often say they now tend to push feelings away rather than stay with them.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "route": "Being left out by classmates",
+        "looked_like": "In their early teens they may have often been ignored or left out by others at school. In one study this was followed months later by more pushing away of hard feelings, and the avoiding could in turn make being left out more likely, so the two can feed each other.",
+        "fact_check_id": "FC-016"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "hayes-1996",
+      "title": "Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment",
+      "authors": [
+        "Steven C. Hayes",
+        "Kelly G. Wilson",
+        "Elizabeth V. Gifford",
+        "Victoria M. Follette",
+        "Kirk Strosahl"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.64.6.1152",
+      "url": "https://doi.org/10.1037/0022-006x.64.6.1152",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "gamez-2011",
+      "title": "Development of a measure of experiential avoidance: The Multidimensional Experiential Avoidance Questionnaire",
+      "authors": [
+        "Wakiza Gámez",
+        "Michael Chmielewski",
+        "Roman Kotov",
+        "Camilo Ruggero",
+        "David Watson"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0023242",
+      "url": "https://doi.org/10.1037/a0023242",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "er-2024",
+      "title": "The Brief Experiential Avoidance Questionnaire: Validation of the French Version in Non-clinical Adults",
+      "authors": [
+        "Esin Er",
+        "Aurélie Wagener",
+        "Anne-Marie Étienne",
+        "Marie Vander Haegen"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.5334/pb.1256",
+      "url": "https://doi.org/10.5334/pb.1256",
+      "publisher": "Ubiquity Press, Ltd.",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychologica Belgica",
+        "author_note": "Crossref prints the first author's family name in capitals (ER); the article itself gives it as Er."
+      }
+    },
+    {
+      "key": "gamez-2014",
+      "title": "The Brief Experiential Avoidance Questionnaire: Development and initial validation",
+      "authors": [
+        "Wakiza Gámez",
+        "Michael Chmielewski",
+        "Roman Kotov",
+        "Camilo Ruggero",
+        "Nadia Suzuki",
+        "David Watson"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0034473",
+      "url": "https://doi.org/10.1037/a0034473",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "kashdan-2006",
+      "title": "Experiential avoidance as a generalized psychological vulnerability: Comparisons with coping and emotion regulation strategies",
+      "authors": [
+        "Todd B. Kashdan",
+        "Velma Barrios",
+        "John P. Forsyth",
+        "Michael F. Steger"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2005.10.003",
+      "url": "https://doi.org/10.1016/j.brat.2005.10.003",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "chawla-ostafin-2007",
+      "title": "Experiential avoidance as a functional dimensional approach to psychopathology: An empirical review",
+      "authors": [
+        "Neharika Chawla",
+        "Brian Ostafin"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1002/jclp.20400",
+      "url": "https://doi.org/10.1002/jclp.20400",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "akbari-2022",
+      "title": "Experiential avoidance in depression, anxiety, obsessive-compulsive related, and posttraumatic stress disorders: A comprehensive systematic review and meta-analysis",
+      "authors": [
+        "Mehdi Akbari",
+        "Mohammad Seydavi",
+        "Zahra S. Hosseini",
+        "Jennifer Krafft",
+        "Michael E. Levin"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jcbs.2022.03.007",
+      "url": "https://doi.org/10.1016/j.jcbs.2022.03.007",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science"
+      }
+    },
+    {
+      "key": "wolgast-2014",
+      "title": "What Does the Acceptance and Action Questionnaire (AAQ-II) Really Measure?",
+      "authors": [
+        "Martin Wolgast"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2014.07.002",
+      "url": "https://doi.org/10.1016/j.beth.2014.07.002",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "rochefort-2018",
+      "title": "Experiential Avoidance: An Examination of the Construct Validity of the AAQ-II and MEAQ",
+      "authors": [
+        "Catherine Rochefort",
+        "Austin S. Baldwin",
+        "Michael Chmielewski"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2017.08.008",
+      "url": "https://doi.org/10.1016/j.beth.2017.08.008",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "tyndall-2019",
+      "title": "The Acceptance and Action Questionnaire-II (AAQ-II) as a measure of experiential avoidance: Concerns over discriminant validity",
+      "authors": [
+        "Ian Tyndall",
+        "Daniel Waldeck",
+        "Luca Pancani",
+        "Robert Whelan",
+        "Bryan Roche",
+        "David L. Dawson"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.jcbs.2018.09.005",
+      "url": "https://doi.org/10.1016/j.jcbs.2018.09.005",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science"
+      }
+    },
+    {
+      "key": "jimenez-2026",
+      "title": "Assessing Experiential Avoidance: Further Testing of the AAQ-II and the MEAQ",
+      "authors": [
+        "Alexa Jimenez",
+        "Catherine Rochefort Modén",
+        "Michael Chmielewski"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1177/10731911261423143",
+      "url": "https://doi.org/10.1177/10731911261423143",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Assessment"
+      }
+    },
+    {
+      "key": "spinhoven-2017",
+      "title": "Experiential Avoidance and Bordering Psychological Constructs as Predictors of the Onset, Relapse and Maintenance of Anxiety Disorders: One or Many?",
+      "authors": [
+        "Philip Spinhoven",
+        "Albert M. van Hemert",
+        "Brenda W. J. H. Penninx"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-017-9856-7",
+      "url": "https://doi.org/10.1007/s10608-017-9856-7",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "machell-2015",
+      "title": "Experiential avoidance and well-being: A daily diary analysis",
+      "authors": [
+        "Kyla A. Machell",
+        "Fallon R. Goodman",
+        "Todd B. Kashdan"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2014.911143",
+      "url": "https://doi.org/10.1080/02699931.2014.911143",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "wegner-1987",
+      "title": "Paradoxical effects of thought suppression",
+      "authors": [
+        "Daniel M. Wegner",
+        "David J. Schneider",
+        "Samuel R. Carter",
+        "Teri L. White"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.53.1.5",
+      "url": "https://doi.org/10.1037/0022-3514.53.1.5",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "abramowitz-2001",
+      "title": "Paradoxical effects of thought suppression: a meta-analysis of controlled studies",
+      "authors": [
+        "Jonathan S. Abramowitz",
+        "David F. Tolin",
+        "Gordon P. Street"
+      ],
+      "publication_year": 2001,
+      "type": "meta_analysis",
+      "doi": "10.1016/s0272-7358(00)00057-x",
+      "url": "https://doi.org/10.1016/s0272-7358(00)00057-x",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "wenzlaff-wegner-2000",
+      "title": "Thought Suppression",
+      "authors": [
+        "Richard M. Wenzlaff",
+        "Daniel M. Wegner"
+      ],
+      "publication_year": 2000,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.51.1.59",
+      "url": "https://doi.org/10.1146/annurev.psych.51.1.59",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "bonanno-burton-2013",
+      "title": "Regulatory Flexibility",
+      "authors": [
+        "George A. Bonanno",
+        "Charles L. Burton"
+      ],
+      "publication_year": 2013,
+      "type": "review",
+      "doi": "10.1177/1745691613504116",
+      "url": "https://doi.org/10.1177/1745691613504116",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "gross-1998-review",
+      "title": "The Emerging Field of Emotion Regulation: An Integrative Review",
+      "authors": [
+        "James J. Gross"
+      ],
+      "publication_year": 1998,
+      "type": "review",
+      "doi": "10.1037/1089-2680.2.3.271",
+      "url": "https://doi.org/10.1037/1089-2680.2.3.271",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology"
+      }
+    },
+    {
+      "key": "amini-tehrani-2026",
+      "title": "Meta-analysis of associations between childhood emotional abuse and adulthood emotion regulation",
+      "authors": [
+        "Mohammadali Amini-Tehrani",
+        "Mahdi Mazidi",
+        "Seyran Ranjbar",
+        "Jeneva L. Ohan",
+        "Michael Weinborn",
+        "Kristin Naragon-Gainey"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2026.102778",
+      "url": "https://doi.org/10.1016/j.cpr.2026.102778",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "krause-2003",
+      "title": "Childhood emotional invalidation and adult psychological distress: the mediating role of emotional inhibition",
+      "authors": [
+        "Elizabeth D. Krause",
+        "Tamar Mendelson",
+        "Thomas R. Lynch"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1016/s0145-2134(02)00536-7",
+      "url": "https://doi.org/10.1016/s0145-2134(02)00536-7",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Abuse & Neglect"
+      }
+    },
+    {
+      "key": "williams-2012",
+      "title": "Inflexible Parents, Inflexible Kids: A 6-Year Longitudinal Study of Parenting Style and the Development of Psychological Flexibility in Adolescents",
+      "authors": [
+        "Kathryn E. Williams",
+        "Joseph Ciarrochi",
+        "Patrick C. L. Heaven"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-012-9744-0",
+      "url": "https://doi.org/10.1007/s10964-012-9744-0",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence"
+      }
+    },
+    {
+      "key": "rao-2026",
+      "title": "Longitudinal Associations Between Campus Exclusion, Experiential Avoidance and Depression Among Chinese Adolescents: Disentangling Between‐ and Within‑Person Effects",
+      "authors": [
+        "Min Rao",
+        "Qi Dai",
+        "Fan Li",
+        "Baojuan Ye"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1002/jad.70120",
+      "url": "https://doi.org/10.1002/jad.70120",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "ishizu-2017",
+      "title": "The reciprocal relations between experiential avoidance, school stressor, and psychological stress response among Japanese adolescents",
+      "authors": [
+        "Kenichiro Ishizu",
+        "Yoshiyuki Shimoda",
+        "Tomu Ohtsuki"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0188368",
+      "url": "https://doi.org/10.1371/journal.pone.0188368",
+      "publisher": "Public Library of Science (PLoS)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "moroz-dunkley-2019",
+      "title": "Self-critical perfectionism, experiential avoidance, and depressive and anxious symptoms over two years: A three-wave longitudinal study",
+      "authors": [
+        "Molly Moroz",
+        "David M. Dunkley"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2018.11.006",
+      "url": "https://doi.org/10.1016/j.brat.2018.11.006",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "gorday-2023",
+      "title": "A prospective examination of the role of psychological (in)flexibility in posttraumatic stress: A cross-lagged panel design",
+      "authors": [
+        "Julia Y. Gorday",
+        "Joseph R. Bardeen",
+        "Travis A. Rogers",
+        "Natasha Benfer"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2023.102725",
+      "url": "https://doi.org/10.1016/j.janxdis.2023.102725",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "giorgio-2010",
+      "title": "An experiential avoidance conceptualization of depressive rumination: Three tests of the model",
+      "authors": [
+        "Jeannette M. Giorgio",
+        "Jacqueline Sanflippo",
+        "Evan Kleiman",
+        "Dan Reilly",
+        "Rachel E. Bender",
+        "Clara A. Wagner",
+        "Richard T. Liu",
+        "Lauren B. Alloy"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2010.07.004",
+      "url": "https://doi.org/10.1016/j.brat.2010.07.004",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Experiential avoidance is being unwilling to stay in contact with certain inner experiences (body sensations, feelings, thoughts, memories, urges) and taking steps to change how often or how strongly they come, or to avoid the situations that bring them on.",
+      "scope": "A theoretical definition used across adult research and therapy settings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Questionnaires capture this definition only in part."
+      ],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1154",
+          "evidence_summary": "The founding definition: unwilling to remain in contact with private experiences and taking steps to alter them and the contexts that bring them on.",
+          "source_excerpt": "when a person is unwilling to remain in contact with particular private experiences"
+        },
+        {
+          "source": "kashdan-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uses the same definition and treats it as a core process in distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chawla-ostafin-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent review uses the same core definition.",
+          "source_excerpt": "involves the unwillingness to remain in contact with private experiences such as painful thoughts and emotions"
+        },
+        {
+          "source": "gamez-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes it as the tendency to avoid negative inner experiences.",
+          "source_excerpt": "the tendency to avoid negative internal experiences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The founders say not all avoidance of inner experience is unhealthy; relaxing or setting a thought aside for a while can be fine. The term is kept for avoidance that persists even when it is costly, doesn't work or narrows a person's life.",
+      "scope": "The founders' definition; later researchers use it the same way.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Where healthy ends and costly begins is a judgement, not a measured cutoff."
+      ],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1157",
+          "evidence_summary": "Not all forms of experiential avoidance are unhealthy; the problem is the rigid, costly kind.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rochefort-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines it as avoiding uncomfortable thoughts or feelings even when that has negative long-term consequences.",
+          "source_excerpt": "even when doing so has negative long-term consequences"
+        },
+        {
+          "source": "bonanno-burton-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether a way of handling feelings helps depends on the person and the situation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "It has parts that can be measured separately: staying away from situations that bring discomfort, seeing distress as bad, putting things off, distracting from or pushing down feelings, losing touch with what one feels, and (the reverse) acting well despite distress.",
+      "scope": "Adults, from one research group's questionnaire and its short form.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Other questionnaires divide it up differently."
+      ],
+      "evidence": [
+        {
+          "source": "gamez-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 62-item questionnaire with six subscales covering a broad range of avoidance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "er-2024",
+          "stance": "supports",
+          "source_locator": "Introduction; Table 2",
+          "evidence_summary": "Quotes the six subscale definitions and prints the 15 short-form items in English.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gamez-2014",
+          "stance": "supports",
+          "source_locator": "Crossref record",
+          "evidence_summary": "The 15-item short form drawn from the six-part questionnaire.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "It is broader than emotional suppression, which hides the outward signs of a feeling; experiential avoidance aims at the inner experience itself and includes avoiding situations. In lab studies, hiding expression worked, but suppressing the feeling itself did not.",
+      "scope": "Lab studies of emotion, mostly with adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The line between the two is drawn by theory, and the questionnaires overlap."
+      ],
+      "evidence": [
+        {
+          "source": "gross-1998-review",
+          "stance": "supports",
+          "source_locator": "Crossref record",
+          "evidence_summary": "Defines expressive suppression as holding back the outward signs of a feeling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppressing expression worked (d = 0.32); suppressing the experience did not (d = -0.04).",
+          "source_excerpt": null
+        },
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1154",
+          "evidence_summary": "The definition includes avoiding the situations that bring the experiences on.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On the founders' account it keeps going because it works at first: escaping a feeling brings quick relief, so the habit is learned and repeated, while the costs (more of the avoided feeling, a narrower life) show up later. It \"appears to work, even when it does not.\"",
+      "scope": "The founders' theory; its parts have separate support from lab and diary studies of adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The whole relief-then-cost loop has not been tested as one; only its parts have."
+      ],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "pp. 1155-1156",
+          "evidence_summary": "Describes it as learned and kept going by relief, and as seeming to work when it does not.",
+          "source_excerpt": "appears to work, even when it does not"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Distraction lowers bad feeling in the moment (d = 0.27): the short-term relief.",
+          "source_excerpt": null
+        },
+        {
+          "source": "machell-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Days with more avoidance had more bad feeling and less meaning: the later cost.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Trying hard not to have a thought can make it come back more. Lab studies find a small-to-moderate rebound, but results vary with the kind of thought and how it is measured.",
+      "scope": "Mostly lab studies with students and adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Lab results are mixed; it is not a rule that pushing harder always brings it back more."
+      ],
+      "evidence": [
+        {
+          "source": "abramowitz-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis finds a small-to-moderate rebound that varies with the thought and the method.",
+          "source_excerpt": "a small to moderate rebound effect of thought suppression"
+        },
+        {
+          "source": "wegner-1987",
+          "stance": "supports",
+          "source_locator": "Crossref record",
+          "evidence_summary": "The original studies of the rebound after trying not to think of something.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wenzlaff-wegner-2000",
+          "stance": "supports",
+          "source_locator": "Crossref record",
+          "evidence_summary": "Review of research on trying not to think about things.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppressing thoughts of the upsetting event did not lower the feeling (d = -0.12).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "mechanism",
+      "statement": "Some researchers propose that rumination, dwelling over and over on distress, can work as a way of avoiding stronger feelings, but a three-part test gave only partial support.",
+      "scope": "One paper with students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Questionnaires backed the link, but the lab task did not."
+      ],
+      "evidence": [
+        {
+          "source": "giorgio-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Questionnaires linked rumination with avoidance, but a listening task found no effect: partial support only.",
+          "source_excerpt": "partial support for an avoidance conceptualization of depressive rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Avoidance can narrow life: in a two-week diary study, days with more avoidance of anxiety had more bad feeling, less good feeling, less enjoyment of everyday activities and less sense of meaning.",
+      "scope": "One diary study of 89 adults, backed by a 21-day diary study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Same-day links from self-report; they don't show which came first."
+      ],
+      "evidence": [
+        {
+          "source": "machell-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "89 people reported daily for two weeks; daily avoidance went with more bad feeling, less enjoyment and less meaning.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kashdan-2006",
+          "stance": "supports",
+          "source_locator": "Study 2",
+          "evidence_summary": "Over 21 days, avoidance went with fewer good feelings and fewer positive events.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "pp. 1155-1157",
+          "evidence_summary": "The theory that avoiding discomfort means avoiding changes that matter.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "A review of 441 studies (135,347 people) found moderate-to-large links between experiential avoidance and anxiety (r = .51) and low mood (r = .56).",
+      "scope": "Mostly adults, measured once with one questionnaire.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The main questionnaire overlaps with general distress, so these sizes may be inflated.",
+        "Links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "akbari-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "441 studies, 135,347 people; anxiety r = 0.506, low mood r = 0.562.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chawla-ostafin-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An earlier review linking avoidance with many kinds of distress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Over time the link runs both ways: experiential avoidance predicts later rises in low mood, anxiety or stress, and low mood or stress also predicts later avoidance, a loop. Seen in teenagers over weeks to months and adults over months to years.",
+      "scope": "Teenagers in Japan and China; community and trauma-exposed adults in Canada, the US and the Netherlands.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-report, mostly with the questionnaire that overlaps with distress; short gaps in the teen studies."
+      ],
+      "evidence": [
+        {
+          "source": "ishizu-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "688 junior high students, three waves: avoidance predicted later stress, which predicted later avoidance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rao-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "589 teenagers, four months apart: avoidance and low mood each predicted the other.",
+          "source_excerpt": null
+        },
+        {
+          "source": "moroz-dunkley-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "173 adults over two years: avoidance predicted later rises in low mood and anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gorday-2023",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Broad inflexibility and stress symptoms after trauma fed each other; it measured more than avoidance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spinhoven-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over four years, avoidance predicted anxiety lasting, though it overlapped with similar ideas.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Adults who remember emotional abuse in childhood (such as being often humiliated, verbally attacked or threatened with being left) tend to report more avoidant ways of handling feelings. Across 39 samples the link was modest (r = .32), and every study asked adults to look back once.",
+      "scope": "Adults looking back on childhood, in one-time questionnaire studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on adults' memories; people who feel worse now may both remember more and score higher.",
+        "The figure covers avoidant ways of handling feelings in general, not experiential avoidance alone.",
+        "Zeph never suggests, guesses or asks about abuse, and uses this only if the person raises such experiences."
+      ],
+      "evidence": [
+        {
+          "source": "amini-tehrani-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "124 samples; experiential avoidance among seven strategies; avoidant strategies k = 39, r = 0.32; only cross-sectional data.",
+          "source_excerpt": null
+        },
+        {
+          "source": "krause-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "127 adults: recalled emotional invalidation in childhood went with more pushing away of thoughts and avoidant responses to stress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In one study of 589 Chinese teenagers measured three times, four months apart, being excluded or ignored by classmates was followed four months later by more experiential avoidance in the same young people; the loop also ran the other way.",
+      "scope": "One study of early teens in China.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study with short gaps; the questionnaire may partly track distress.",
+        "Part of a cycle, not a one-way cause."
+      ],
+      "evidence": [
+        {
+          "source": "rao-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Within each young person, earlier exclusion predicted later avoidance and low mood; avoidance also predicted later exclusion.",
+          "source_excerpt": "earlier campus exclusion predicted later experiential avoidance and depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "The most-used questionnaire (AAQ-II) seems to measure general distress more than avoidance itself, so many published links may overstate what is specific to experiential avoidance. Newer questionnaires separate the two better.",
+      "scope": "Studies of how the questionnaires work, mostly with adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Many researchers still use the AAQ-II; this is a strong critique, not a settled consensus."
+      ],
+      "evidence": [
+        {
+          "source": "wolgast-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "AAQ-II items sat closer to distress items than to acceptance items.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rochefort-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The AAQ-II works as a measure of general negative feeling; the newer questionnaire measures avoidance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tyndall-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "AAQ-II items tracked depression, anxiety and stress more than an avoidance scale (n = 524).",
+          "source_excerpt": null
+        },
+        {
+          "source": "jimenez-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Further tests again found the AAQ-II better described as a measure of general negative feeling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Most evidence is self-report and from one point in time, so it shows links, not causes. Experiential avoidance overlaps heavily with rumination, worry and a general tendency to feel strong bad feelings, and reviewers say it still needs sharper definition and measurement.",
+      "scope": "The research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "chawla-ostafin-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names weak definition and measurement as a basic limit of the research.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spinhoven-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance overlapped heavily with neighbouring ideas; one shared factor loaded on all.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rochefort-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The main questionnaire loads with general negative feeling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Some avoidance helps. In lab studies, distraction lowers bad feeling in the moment, and no way of handling feelings is good or bad in every situation; what matters is fitting the response to the moment.",
+      "scope": "Lab studies and reviews, mostly adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The lab effects are short-term."
+      ],
+      "evidence": [
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Distraction was an effective way to handle feelings in the moment (d = 0.27).",
+          "source_excerpt": null
+        },
+        {
+          "source": "bonanno-burton-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues against treating any strategy as always helpful or always harmful.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1157",
+          "evidence_summary": "The founders: not all avoidance is unhealthy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "How experiential avoidance develops is not well established: the strongest evidence rests on adults' memories in one-time studies, the few long-term studies are single studies with short gaps that also find the reverse direction, and no philosophical account of its origins held up.",
+      "scope": "The research on where this pattern comes from.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph offers only the listed routes and never suggests another."
+      ],
+      "evidence": [
+        {
+          "source": "amini-tehrani-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only cross-sectional correlations were included, and results varied a lot between studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rao-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One study, four-month gaps, effects running both ways.",
+          "source_excerpt": null
+        },
+        {
+          "source": "williams-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parenting and teens' flexibility affected each other in both directions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chawla-ostafin-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Often proposed as key to how problems develop, but its measurement needs refining.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "It is often believed that pushing a thought away hard enough makes it go. In fact, trying to suppress a thought tends to bring it back somewhat, and suppressing thoughts of an upsetting event does not lower the feeling.",
+      "scope": "Lab studies, mostly with students and adults.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The rebound is small to moderate and results are mixed."
+      ],
+      "evidence": [
+        {
+          "source": "abramowitz-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A small-to-moderate rebound that varied by method.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppressing thoughts of the upsetting event did not help (d = -0.12).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Accepting a feeling is often mistaken for giving up or approving of a bad situation. In the founding account, accepting what can't be changed inside goes together with putting effort into what can be changed.",
+      "scope": "The founders' account.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "One source for the correction; the misreading itself is a common framing, not a measured belief."
+      ],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1162",
+          "evidence_summary": "Pairs accepting unchangeable inner experiences with problem-solving effort where change is possible.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "It is a myth that any avoidance or distraction is unhealthy. The founders exclude harmless avoidance, and brief distraction helps in the moment; being flexible is the point.",
+      "scope": "The founders' account plus lab studies of adults.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "p. 1157",
+          "evidence_summary": "Not all forms of experiential avoidance are unhealthy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Distraction helped in the moment (d = 0.27).",
+          "source_excerpt": null
+        },
+        {
+          "source": "bonanno-burton-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No strategy is helpful or harmful in every situation.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:39:01.610231+00:00"
+  }
+}

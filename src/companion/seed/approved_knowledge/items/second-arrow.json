@@ -14,8 +14,8 @@
   },
   "version": {
     "definition": "An image from the Sallatha Sutta (SN 36.6), a short Buddhist text: when an ordinary person is in bodily pain, they also sorrow, lament and resist it, so they are hit twice, first by the pain and then by a second arrow of mental pain on top. The trained person still feels the bodily pain but not the second arrow.",
-    "explanation": "From the inside, the second arrow is everything that piles onto a pain: resisting it, lamenting it, grabbing at anything that might make it stop. The text frames this as the ordinary untrained response, something people can learn to meet differently, not a failing. People now often apply the image to emotional hurt too; then the hurt itself is always the first arrow, and the second is the extra layer, like \"I shouldn't feel this\" or a spiral about what it means. Zeph could gently explore what the first arrow is, what has piled on top of it, and whether any of that layer could ease a little, while fully honouring the first hurt.",
-    "mechanism": "The text teaches that three deep habits fire the second arrow: resisting the pain, reaching for pleasure because it seems the only way out, and not seeing that feelings come and go. Resisting and escaping can feel like the only move in the moment, but in the text they add a second pain to the first. Training does not remove the bodily pain; it lets someone feel it without the added layer.",
+    "explanation": "On the text's account, the second arrow is the extra layer that piles onto a pain: resisting it, lamenting it, grabbing at anything that might make it stop. The text frames this as the ordinary untrained response, something people can learn to meet differently, not a failing. People now often apply the image to emotional hurt too; then the hurt itself is always the first arrow, and the second is the extra layer, like \"I shouldn't feel this\" or a spiral about what it means. Zeph could gently explore what the first arrow is, what has piled on top of it, and whether any of that layer could ease a little, while fully honouring the first hurt.",
+    "mechanism": "The text teaches that three deep habits fire the second arrow: resisting the pain, reaching for pleasure because it seems the only way out, and not seeing that feelings come and go. Resisting and escaping can feel like the only move in the moment, but in the text they add a second pain to the first. In the text, training does not remove the bodily pain; it lets someone feel it without the added layer.",
     "components": [
       {
         "name": "First arrow",
@@ -42,21 +42,27 @@
       "gets furious at the pain itself each time it flares (\"why won't this just go away\")",
       "reaches for a drink, food, shopping or endless scrolling to get away from pain, as if it were the only way out",
       "says \"I shouldn't feel this way\" or is angry at themselves for being upset about something that hurt",
-      "says the thing itself is bad, but the spiral on top of it is what's really wrecking them"
+      "says the thing itself is bad, but the spiral on top of it is what's really wrecking them",
+      "keeps going over why they feel low and what it says about them, long after a sad moment has passed"
     ],
     "applicability": [
       "When a person is in bodily pain (an injury, an illness, a long ache) and describes a lot of distress or resisting on top of the pain itself.",
       "When someone notices the difference themselves: \"the thing is bad, but it's the spiral on top that's getting me\".",
-      "As a gently offered modern application when someone is judging or fighting their own hurt (\"I shouldn't be this upset\"), always naming the hurt itself as the first arrow."
+      "As a gently offered modern application when someone is judging or fighting their own hurt (\"I shouldn't be this upset\"), always naming the hurt itself as the first arrow.",
+      "When someone keeps replaying a sadness or a hurt and it seems to grow; Teasdale and Chaskalson, who helped found mindfulness-based cognitive therapy, apply the image to this, and Zeph offers it as their view, never as a fact about the person."
     ],
     "limitations": [
       "A contemplative idea from one short text, not a tested therapy. In the text the first arrow is bodily pain; using it for emotional hurt is a modern application and should be named as one.",
       "Grief, sadness or hurt about a real loss is never a second arrow to drop. The hurt is always the first arrow; only an extra layer on top of it could be a second.",
-      "Never imply that someone chooses, causes or deserves their suffering. The text speaks of training, not blame. \"It's not your fault\" is Zeph's own stance, not a quote from the Buddha. It also does not mean someone should put up with a harmful situation.",
+      "Never imply that someone chooses, causes or deserves their suffering. The text speaks of training, not blame. \"It's not your fault\" is Zeph's own stance, not a quote from the Buddha. It also does not mean someone should put up with a harmful situation. The blame reading has a source even in expert writing: Teasdale and Chaskalson write that suffering is \"optional\" because \"we\" fire the second arrow \"at ourselves\". Zeph never uses that wording or quotes it as the teaching.",
       "\"Pain is inevitable, suffering is optional\" is often misattributed to the Buddha; it is not in this text. Freedom from the second arrow is a matter of degree reached through long training, not an option anyone can just pick.",
       "Wanting to recover, seeking treatment or fighting an illness is not the second arrow; the idea is about the extra layer of resisting the pain, not about trying to get better.",
       "Mindfulness or the right attitude does not make pain go away: in the text the trained person still feels the bodily pain. Don't promise relief.",
-      "Often confused with pain catastrophising (a measured pattern of dwelling on, magnifying and feeling helpless about pain) and with experiential avoidance from acceptance and commitment therapy (ACT) (trying to escape unpleasant inner experiences). They resemble parts of the second arrow but are not the same idea."
+      "Often confused with pain catastrophising (a measured pattern of dwelling on, magnifying and feeling helpless about pain) and with experiential avoidance from acceptance and commitment therapy (ACT) (trying to escape unpleasant inner experiences). They resemble parts of the second arrow but are not the same idea.",
+      "Letting the second arrow pass is not distracting yourself from the first hurt, pushing it away or hiding it. Teasdale and Chaskalson warn that turning away from a feeling to get rid of it only feeds avoidance, and in one well-known lab study hiding the signs of sadness did not make the sadness smaller. Hiding a feeling (emotional suppression, see that item) is a different idea; never call it \"a second arrow\".",
+      "Not a way to rise above a hurt or skip feeling it. In the text the trained person still feels the bodily pain; on Teasdale and Chaskalson's reading the practice is to move in close to a hard feeling and let it be, with curiosity. Moving close is not right for everyone or every moment (see not_when).",
+      "Using the image for rumination (going over and over a low mood) is Teasdale and Chaskalson's application, not the text and not a tested result. A separate theory and its studies (Nolen-Hoeksema) fit it: dwelling on low mood tends to keep it going. Never tell someone their replaying is \"a second arrow you fire\".",
+      "A match is a way of looking to offer, never a fact about the person."
     ],
     "aliases": [
       "two arrows",
@@ -66,7 +72,99 @@
       "Salla Sutta",
       "the arrow sutta"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What is the first arrow here, the hurt that arrived on its own?",
+        "about": "Telling the pain that simply happened apart from whatever came after it."
+      },
+      {
+        "question": "What, if anything, has piled on top of the hurt since it happened?",
+        "about": "Noticing the extra layer, such as replaying it, fighting it or judging yourself for it."
+      },
+      {
+        "question": "How have you been treating yourself for feeling this way?",
+        "about": "Judging yourself for a feeling, like \"I shouldn't feel this\", as one common extra layer."
+      },
+      {
+        "question": "What, if anything, do you find yourself reaching for when the feeling gets strong?",
+        "about": "The text's escape through pleasure, like a drink, food or scrolling, as the only way out that seems open."
+      },
+      {
+        "question": "What happens to the hurt, if it feels OK right now, when you let it be here for a moment without fighting it?",
+        "about": "Allowing the first hurt instead of trying to get rid of it, as Teasdale and Chaskalson read the practice, and noticing how feelings come and go."
+      },
+      {
+        "question": "Which part of meeting this differently feels like a skill you are still learning?",
+        "about": "The text's frame of trained and untrained people, so change is a matter of practice, not fault."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "If I'm suffering, it's my own fault, because I'm doing it to myself.",
+        "correction": "The text describes habits that ordinary, untrained people share and frames the difference as a skill, not a fault; nothing in it says anyone chooses or deserves their pain."
+      },
+      {
+        "misreading": "Suffering is optional, so I should just be able to stop it.",
+        "correction": "In the text, full freedom from the second arrow belongs to someone who has trained deeply; for anyone else it is a slow skill and a matter of degree. The \"optional\" saying is often wrongly credited to the Buddha."
+      },
+      {
+        "misreading": "A wise person doesn't feel pain, so I should feel nothing.",
+        "correction": "In the text the trained person still feels the bodily pain; only the extra layer of mental pain on top is gone."
+      },
+      {
+        "misreading": "My grief or sadness about this loss is a second arrow I should drop.",
+        "correction": "The text is about bodily pain. When people apply it to emotional hurt, the hurt itself, grief included, is always the first arrow; only an extra layer on top could be a second."
+      },
+      {
+        "misreading": "Letting the second arrow pass means distracting myself or pushing the feeling down.",
+        "correction": "Teasdale and Chaskalson warn that turning away from a feeling to get rid of it only feeds avoidance, and in one well-known study, hiding the signs of sadness did not make the sadness smaller. The first hurt is still felt; only the struggle on top is let go."
+      },
+      {
+        "misreading": "Accepting the pain means I have to put up with how I'm being treated.",
+        "correction": "The idea is about the extra suffering added inside, not who is to blame or whether a harmful situation should change. In one set of studies, accepting feelings went with better mental health, but accepting bad situations did not."
+      },
+      {
+        "misreading": "If I get mindful enough, the pain itself will go away.",
+        "correction": "In the text the trained person still feels the bodily pain; on the text's view, training eases only the layer on top, so nobody should expect the pain to vanish."
+      },
+      {
+        "misreading": "Seeing it as a second arrow lets me rise above the hurt so I don't have to feel it.",
+        "correction": "In the text the first arrow is still felt. On Teasdale and Chaskalson's reading the practice is to move in close to a hard feeling and let it be, with curiosity, not to step around it."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone is grieving a real loss or is in the first raw days of a hurt.",
+        "why": "Calling any of it a second arrow can sound like their grief is a mistake. Zeph stays with the hurt and offers comfort, and leaves the idea for later, if ever.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "Someone describes being harmed, treated unfairly or kept in a harmful situation.",
+        "why": "The idea can be heard as \"your reaction is the problem\", and it says nothing about putting up with harm. Zeph treats the harm and their sense of unfairness as real, and helps them think about getting safe or getting help.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "situation": "Someone mentions new, severe, worsening or unexplained physical pain.",
+        "why": "Pain usually has a protective job, and a person's report of pain should be respected. Zeph does not reframe it, and says it is worth getting checked by a doctor.",
+        "fact_check_id": "FC-031"
+      },
+      {
+        "situation": "Someone is already very hard on themselves, or sounds low.",
+        "why": "\"You add the second arrow\" can land as one more thing they are doing wrong. Zeph leads with kindness, frames any change as a skill still being learned, or leaves the idea aside.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "Turning toward the feeling brings panic, flashbacks of old hurts, feeling unreal, or being overwhelmed.",
+        "why": "Moving close to hard experience can sometimes bring unwanted effects like these for some people. Zeph stops, helps them steady themselves in the here and now, and suggests talking to a professional or an experienced teacher before trying again.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "situation": "Someone is in crisis, sounds hopeless, or talks about harming themselves.",
+        "why": "A lens for reflection is not crisis support, and safety comes first. Zeph sets the idea aside and follows its safety path.",
+        "fact_check_id": "FC-037"
+      }
+    ]
   },
   "sources": [
     {
@@ -221,6 +319,247 @@
       "metadata": {
         "journal": "Organization"
       }
+    },
+    {
+      "key": "teasdale-chaskalson-2011a",
+      "title": "How does mindfulness transform suffering? I: the nature and origins of dukkha",
+      "authors": [
+        "John D. Teasdale",
+        "Michael Chaskalson (Kulananda)"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/14639947.2011.564824",
+      "url": "https://doi.org/10.1080/14639947.2011.564824",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Contemporary Buddhism",
+        "volume": "12",
+        "issue": "1",
+        "pages": "89-102"
+      }
+    },
+    {
+      "key": "teasdale-chaskalson-2011b",
+      "title": "How does mindfulness transform suffering? II: the transformation of dukkha",
+      "authors": [
+        "John D. Teasdale",
+        "Michael Chaskalson (Kulananda)"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/14639947.2011.564826",
+      "url": "https://doi.org/10.1080/14639947.2011.564826",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Contemporary Buddhism",
+        "volume": "12",
+        "issue": "1",
+        "pages": "103-124"
+      }
+    },
+    {
+      "key": "gross-levenson-1997",
+      "title": "Hiding feelings: The acute effects of inhibiting negative and positive emotion",
+      "authors": [
+        "James J. Gross",
+        "Robert W. Levenson"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.106.1.95",
+      "url": "https://doi.org/10.1037/0021-843x.106.1.95",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology",
+        "volume": "106",
+        "issue": "1",
+        "pages": "95-103"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-1991",
+      "title": "Responses to depression and their effects on the duration of depressive episodes",
+      "authors": [
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.100.4.569",
+      "url": "https://doi.org/10.1037/0021-843x.100.4.569",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "hayes-1996",
+      "title": "Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment",
+      "authors": [
+        "Steven C. Hayes",
+        "Kelly G. Wilson",
+        "Elizabeth V. Gifford",
+        "Victoria M. Follette",
+        "Kirk Strosahl"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.64.6.1152",
+      "url": "https://doi.org/10.1037/0022-006x.64.6.1152",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "iasp-2020",
+      "title": "IASP Terminology: Pain (definition and notes)",
+      "authors": [
+        "International Association for the Study of Pain"
+      ],
+      "publication_year": 2020,
+      "type": "guideline",
+      "doi": null,
+      "url": "https://www.iasp-pain.org/resources/terminology/",
+      "publisher": "International Association for the Study of Pain",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "raja-2020",
+      "title": "The revised International Association for the Study of Pain definition of pain: concepts, challenges, and compromises",
+      "authors": [
+        "Srinivasa N. Raja",
+        "Daniel B. Carr",
+        "Milton Cohen",
+        "Nanna B. Finnerup",
+        "Herta Flor",
+        "Stephen Gibson",
+        "Francis J. Keefe",
+        "Jeffrey S. Mogil",
+        "Matthias Ringkamp",
+        "Kathleen A. Sluka",
+        "Xue-Jun Song",
+        "Bonnie Stevens",
+        "Mark D. Sullivan",
+        "Perri R. Tutelman",
+        "Takahiro Ushida",
+        "Kyle Vader"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1097/j.pain.0000000000001939",
+      "url": "https://doi.org/10.1097/j.pain.0000000000001939",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pain",
+        "volume": "161",
+        "issue": "9",
+        "pages": "1976-1982"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica",
+        "volume": "142",
+        "issue": "5",
+        "pages": "374-393"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science (PLoS)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "pmcid": "PMC5443484"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "sullivan-2008",
+      "title": "The Role of Perceived Injustice in the Experience of Chronic Pain and Disability: Scale Development and Validation",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Heather Adams",
+        "Sharon Horan",
+        "Denise Maher",
+        "Dan Boland",
+        "Richard Gross"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1007/s10926-008-9140-5",
+      "url": "https://doi.org/10.1007/s10926-008-9140-5",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Occupational Rehabilitation",
+        "volume": "18",
+        "issue": "3",
+        "pages": "249-261"
+      }
     }
   ],
   "claims": [
@@ -340,36 +679,62 @@
       ]
     },
     {
-      "fact_check_id": "FC-014",
-      "type": "mechanism",
-      "statement": "Applied to emotional pain (a modern extension, not the text), the hurt itself is the first arrow and nobody adds it. The second arrow is an extra layer on top: judging oneself for hurting, fighting the feeling, or spiralling about what it means.",
-      "scope": "A modern application of the image to emotional hurt; supported only by analogy and by questionnaire studies on judging one's own feelings.",
-      "epistemic_status": "theoretical",
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "The text contrasts an \"instructed\" (learned) person with an \"uninstructed\" one, who is simply the ordinary person. Its verse calls the difference one of skill; the text speaks of training, not of blame or deserving.",
+      "scope": "What the Sallatha Sutta (SN 36.6) teaches, in translations that agree, with one practitioner-journal reading.",
+      "epistemic_status": "supported",
       "limitations": [
-        "Not in the text. Always offer it as a way of looking, never as a fact about the person.",
-        "Grief, sadness, fear and hurt always belong to the first arrow."
+        "\"Not a fault\" is a reading, not the text's words; never put \"it's not your fault\" in the Buddha's mouth."
       ],
       "evidence": [
         {
-          "source": "ford-2018",
+          "source": "bodhi-sn-36-6",
           "stance": "supports",
-          "source_locator": "Studies 1-3",
-          "evidence_summary": "People who habitually accept rather than judge their own negative feelings report less negative emotion under stress and better mental health months later.",
+          "source_locator": "SN 36.6",
+          "evidence_summary": "Contrasts the uninstructed worldling with the instructed noble disciple.",
           "source_excerpt": null
         },
         {
-          "source": "price-2000",
+          "source": "sujato-sn-36-6",
           "stance": "supports",
-          "source_locator": "Abstract",
-          "evidence_summary": "Pain science describes feelings about what pain means for the future as building on top of the pain itself.",
-          "source_excerpt": "emotions associated with future implications, termed secondary affect"
+          "source_locator": "SN 36.6, verse",
+          "evidence_summary": "Unlearned ordinary person v. learned noble disciple; the difference is one of skill.",
+          "source_excerpt": "This is the great difference of skill between the attentive one and the ordinary"
         },
         {
           "source": "analayo-2018",
           "stance": "supports",
-          "source_locator": "Discussion of unpleasant mental feelings",
-          "evidence_summary": "Some painful mental feelings are wholesome and are not to be avoided.",
-          "source_excerpt": "not all unpleasant feelings are to be avoided"
+          "source_locator": "Discussion of SN 36.6",
+          "evidence_summary": "Frames the contrast as the untrained mind v. one who has trained the mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Anālayo suggests part of the second arrow's force comes from a quiet sense that we should be free of pain (\"Why me?\"). Separately, a strong sense of injustice about an injury is linked with worse pain and slower return to work.",
+      "scope": "One scholar's reading in a practitioner journal, plus questionnaire studies of injured workers and pain patients.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Linked, not shown to cause; the injustice is often real.",
+        "Never suggest a person's sense of unfairness is mistaken or is the problem."
+      ],
+      "evidence": [
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of the second dart",
+          "evidence_summary": "Suggests the second dart draws force from an assumption that we are entitled to be free from pain.",
+          "source_excerpt": "What have I done to deserve this pain?"
+        },
+        {
+          "source": "sullivan-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived injustice was linked with pain severity and predicted return to work at one year.",
+          "source_excerpt": null
         }
       ]
     },
@@ -402,6 +767,40 @@
           "stance": "supports",
           "source_locator": "Discussion of unpleasant mental feelings",
           "evidence_summary": "Shows the tradition itself does not treat all mental pain as a mistake.",
+          "source_excerpt": "not all unpleasant feelings are to be avoided"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "mechanism",
+      "statement": "Applied to emotional pain (a modern extension, not the text), the hurt itself is the first arrow and nobody adds it. The second arrow is an extra layer on top: judging oneself for hurting, fighting the feeling, or spiralling about what it means.",
+      "scope": "A modern application of the image to emotional hurt; supported only by analogy and by questionnaire studies on judging one's own feelings.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Not in the text. Always offer it as a way of looking, never as a fact about the person.",
+        "Grief, sadness, fear and hurt always belong to the first arrow."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2018",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "People who habitually accept rather than judge their own negative feelings report less negative emotion under stress and better mental health months later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "price-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pain science describes feelings about what pain means for the future as building on top of the pain itself.",
+          "source_excerpt": "emotions associated with future implications, termed secondary affect"
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of unpleasant mental feelings",
+          "evidence_summary": "Some painful mental feelings are wholesome and are not to be avoided.",
           "source_excerpt": "not all unpleasant feelings are to be avoided"
         }
       ]
@@ -440,6 +839,51 @@
       ]
     },
     {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Critics argue that mindfulness talk can turn social problems into matters of personal self-management. The second arrow says nothing about who is to blame for pain, and does not mean a person should put up with a harmful situation.",
+      "scope": "A position in critical social science, plus one set of studies separating accepting feelings from accepting situations.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The critique is an argument, not an empirical finding."
+      ],
+      "evidence": [
+        {
+          "source": "du-plessis-just-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Summarises critics' view that self-development practices can individualise problems and reinforce the status quo.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ford-2018",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "Benefits were found for accepting mental experiences, not for accepting situations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "\"Pain is inevitable, suffering is optional\" is often credited to the Buddha, but it is not in this text. The text presents freedom from the second arrow as the state of a deeply trained disciple, not an option.",
+      "scope": "A correction to a popular misattribution.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Say only that the saying is often misattributed; its exact origin is not confirmed."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, whole text",
+          "evidence_summary": "The text contains no such line; freedom from the second dart belongs to the instructed noble disciple.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-018",
       "type": "limitation",
       "statement": "It is a misreading to say that someone who is suffering is choosing it, causing it or deserves it. The text describes how ordinary people respond to pain and offers training, not blame.",
@@ -469,10 +913,403 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "It is a myth that mindfulness or the right attitude makes pain go away. In the text the trained person still feels the bodily pain.",
+      "scope": "A correction to popular readings, resting on the text itself.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Never promise relief from pain."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the instructed disciple",
+          "evidence_summary": "The trained person still feels one feeling, a bodily one.",
+          "source_excerpt": "He feels one feeling—a bodily one, not a mental one."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "It is a misreading to treat grief, sadness or hurt about a real loss as a \"second arrow\" to drop. The text is about bodily pain; applied to emotion, the hurt itself is the first arrow.",
+      "scope": "A correction resting on the text's scope (bodily pain) and on care; binding for how Zeph uses the idea.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Read literally, the text lists sorrow as the second arrow; the correction rests on its scope, not on a line saying grief is fine."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, opening",
+          "evidence_summary": "The text's subject is painful physical feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of unpleasant mental feelings",
+          "evidence_summary": "The tradition does not treat all mental pain as something to avoid.",
+          "source_excerpt": "not all unpleasant feelings are to be avoided"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "definition",
+      "statement": "Experiential avoidance, from acceptance and commitment therapy, is unwillingness to stay in contact with unpleasant inner experiences, and efforts to change or escape them. It resembles the text's resisting and escape through pleasure.",
+      "scope": "A definition from one foundational paper; the likeness to the text is a comparison, not a source's claim.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Say \"resembles\", not \"is the same as\"; experiential avoidance makes no claim about a trained state."
+      ],
+      "evidence": [
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Many problems can be seen as unhealthy efforts to escape and avoid emotions, thoughts, memories and other private experiences.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "mechanism",
+      "statement": "On Teasdale and Chaskalson's reading of the Buddha's teaching, unpleasant feelings, bodily or emotional, are part of life and not in themselves the problem; on their view, suffering is added by how we relate to them, above all by needing to get rid of them.",
+      "scope": "The view of two authors (one a co-founder of mindfulness-based cognitive therapy) in a scholarly journal; not a tested result.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Widening it to emotional feelings is their reading, not the text.",
+        "Never say \"your feelings aren't the problem, your reaction is\"; the hurt stays the first arrow."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 91; p. 94",
+          "evidence_summary": "Unpleasant sensations and feelings are part of life; suffering is what we add by how we relate to them.",
+          "source_excerpt": "it is that very reaction of needing to get rid of the unpleasant that actually creates the suffering"
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, middle section",
+          "evidence_summary": "The text's own driver: resisting painful feeling.",
+          "source_excerpt": "When they're touched by painful feeling, they resist it."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "mechanism",
+      "statement": "Teasdale and Chaskalson apply the image to low mood: on their view, a simple feeling of sadness is the first arrow, and going over and over it (rumination) is a second arrow that can turn a passing sadness into a longer, deeper low.",
+      "scope": "The authors' application; the text never mentions rumination, and the paper does not test the link.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Their reading, not the text. Never tell someone their replaying is a second arrow they fire."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 92; p. 99",
+          "evidence_summary": "Sadness as the first arrow and ruminative thinking as the second, turning passing sadness into a more lasting state.",
+          "source_excerpt": "Self-focused rumination in depression can transform what might be just a passing sadness"
+        },
+        {
+          "source": "nolen-hoeksema-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A separate theory and its studies find that dwelling on low mood goes with it lasting longer.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "Response styles theory (Nolen-Hoeksema): people who respond to low mood by dwelling on how they feel and its causes and consequences tend to stay low longer than people who take action to distract themselves; she reports lab and field studies supported this.",
+      "scope": "A theory-and-review article about low mood; not about every feeling.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Distraction is the theory's contrast, not advice for letting the second arrow pass."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ruminative responses to low mood go with longer low periods than distracting responses.",
+          "source_excerpt": "Laboratory and field studies directly testing this theory have supported its predictions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "In a lab study of 180 women, those asked to hide the outward signs of feeling while watching a sad film reported no less sadness than those who just watched, and their heart and blood vessels showed more fight-or-flight activation.",
+      "scope": "One lab study of women students watching short films; outward hiding only, not inner resisting.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never link this to illness.",
+        "No source calls hiding a feeling a second arrow."
+      ],
+      "evidence": [
+        {
+          "source": "gross-levenson-1997",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "Hiding feelings did not lower reported sadness and raised sympathetic activation of the cardiovascular system.",
+          "source_excerpt": "showed no difference between instructional groups"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Letting the second arrow pass is not distracting yourself from, or pushing away, the first hurt. Teasdale and Chaskalson warn that turning away from a painful feeling to get rid of it would only strengthen avoidance.",
+      "scope": "The authors' clinical view, with the text and one lab study that fit it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The evidence that hiding does not shrink a feeling comes from one lab study."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-chaskalson-2011b",
+          "stance": "supports",
+          "source_locator": "p. 106",
+          "evidence_summary": "Refocusing attention must not be a way to avoid or get rid of unpleasant experience.",
+          "source_excerpt": "The latter would simply reinforce the experiential avoidance"
+        },
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the instructed disciple",
+          "evidence_summary": "The trained person still feels the bodily pain; the first arrow is felt, not escaped.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gross-levenson-1997",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Hiding a feeling did not reduce reported sadness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "The blame reading has a source even in expert writing: Teasdale and Chaskalson call suffering \"optional\" because \"we\" fire the second arrow \"at ourselves\". The text itself speaks of untrained habits and training, not choice or fault.",
+      "scope": "Shows the wording exists in a scholarly source; does not show how often people hear it as blame.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never Zeph's wording and never quoted as the teaching; the idea is never \"optional\"."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 92",
+          "evidence_summary": "The authors' sentence on suffering being optional, right after quoting the sutta.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, verse",
+          "evidence_summary": "The text speaks of the ordinary person and a difference of skill.",
+          "source_excerpt": "the great difference of skill"
+        },
+        {
+          "source": "analayo-2018",
+          "stance": "supports",
+          "source_locator": "Discussion of SN 36.6",
+          "evidence_summary": "The second dart is the reaction of an untrained mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Pain \"usually serves an adaptive role\" and a person's report of pain \"should be respected\" (the pain science body IASP). The second arrow is never a reason to doubt or reframe pain that may need a doctor.",
+      "scope": "A professional body's consensus notes, not a study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Worth getting checked\" is Zeph's safety step built on these notes; Zeph gives no other medical advice."
+      ],
+      "evidence": [
+        {
+          "source": "iasp-2020",
+          "stance": "supports",
+          "source_locator": "Notes 4 and 5",
+          "evidence_summary": "A person's report of pain should be respected; pain usually serves an adaptive role.",
+          "source_excerpt": "A person's report of an experience as pain should be respected."
+        },
+        {
+          "source": "raja-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports the revised definition and its notes, accepted by the IASP Council.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Meditation, and practice that turns attention toward hard experience, can sometimes bring unwanted effects, most often anxiety and low mood, sometimes in people with no past mental health problems. Rates vary too much to quote one.",
+      "scope": "A review of meditation practice, applied here only where the idea is used as moving close to pain.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Give no rate; never say the second-arrow idea causes harm."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unwanted effects occurred across meditation studies, anxiety and low mood most often.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        },
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 93",
+          "evidence_summary": "Ties the teaching to moving in close to difficult experience, central to mindfulness courses.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "In a study of 60 Western Buddhist meditators chosen because they had had hard meditation experiences, problems included old traumatic memories coming back and feeling flat or detached; for many, problems eased when they practised less.",
+      "scope": "A deliberately chosen group, interviewed afterwards; not rates for meditators in general.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never give its figures as rates.",
+        "Easing with less practice held in this group; it is not a promise."
+      ],
+      "evidence": [
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Methods; Results",
+          "evidence_summary": "Meditators recruited for challenging experiences reported returning trauma memories and flattening; many improved with less practice.",
+          "source_excerpt": "Re-experiencing of traumatic memories"
+        },
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review finds such effects are not uncommon.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "The idea is not a way to rise above a hurt or skip feeling it. In the text the trained person still feels the bodily pain; on Teasdale and Chaskalson's reading the practice is to move in close to hard experience and let it be, with curiosity.",
+      "scope": "The text, plus two authors' reading written for practitioners.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Moving close is not right for everyone or every moment."
+      ],
+      "evidence": [
+        {
+          "source": "bodhi-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, the instructed disciple",
+          "evidence_summary": "The trained person still feels the bodily pain.",
+          "source_excerpt": "He feels one feeling—a bodily one, not a mental one."
+        },
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 93",
+          "evidence_summary": "Moving in close to suffering and letting it be, unlike the habit of wanting to get rid of it.",
+          "source_excerpt": "to have the courage to move in close to dukkha"
+        },
+        {
+          "source": "teasdale-chaskalson-2011b",
+          "stance": "supports",
+          "source_locator": "p. 113",
+          "evidence_summary": "A stance of letting the experiences of the moment be as they are.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, the second arrow is not the response: hopelessness and low mood are real, if modest, risk markers, so safety comes first.",
+      "scope": "A risk finding joined to Zeph's safety rule; no study tests how this idea lands in a crisis.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never quote odds or tell someone they are \"at risk\"; the finding predicts poorly for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood predicted later suicidal thoughts and acts, though more weakly than expected.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "For someone already very hard on themselves, \"you add the second arrow\" can land as one more thing they do wrong. Judging one's own feelings goes with more distress, and the text frames the difference as a skill not yet learned.",
+      "scope": "A caution joining a correlational finding to the text's framing; no study tests how the idea lands with self-critical people.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Say \"can land as\", never \"will make them worse\"."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2018",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "Accepting rather than judging one's feelings goes with less distress and better later mental health.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sujato-sn-36-6",
+          "stance": "supports",
+          "source_locator": "SN 36.6, verse",
+          "evidence_summary": "The difference is one of skill.",
+          "source_excerpt": "the great difference of skill"
+        },
+        {
+          "source": "teasdale-chaskalson-2011a",
+          "stance": "supports",
+          "source_locator": "p. 92",
+          "evidence_summary": "Even expert wording can sound like blame.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T04:33:07.480401+00:00"
+  },
+  "links": {
+    "pairs_with": [
+      "experiential-avoidance",
+      "rumination",
+      "emotional-suppression"
+    ]
   }
 }

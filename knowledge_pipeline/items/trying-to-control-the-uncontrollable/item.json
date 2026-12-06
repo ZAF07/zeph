@@ -1,0 +1,1422 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "trying-to-control-the-uncontrollable",
+    "name": "Trying to control the uncontrollable",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Putting effort, hope, worry or frustration into things that are not yours to decide, such as other people's choices, how events turn out or what others think of you, as if they were up to you. Unlike intolerance of uncertainty it can happen when the outcome is already known, and unlike the illusion of control a person may know it is out of their hands and still pour themselves into it.",
+    "explanation": "From the inside it can feel like caring, or like the only responsible thing to do: checking again for news, going over a decision someone else made, or trying once more to get a partner to change. Epictetus thought this is where much anxiety and frustration come from, and gave the example of a performer who is calm singing alone but nervous on stage, because they want the applause as well, and applause is not theirs to decide. Zeph could explore with the person which parts of the situation are theirs to act on and which belong to someone else or to chance, what they are hoping for from the part that isn't theirs, and what it costs them to keep pushing there. This is never about caring less: the parts they can act on matter, and acting on them is not this pattern.",
+    "mechanism": "On the Stoic view, the distress comes less from events than from treating outside things such as approval, results or other people's choices as truly good, so missing them feels like a real loss. One psychology theory describes how it keeps going: when a goal someone cares about is blocked, the first reaction is to try harder; if it truly can't be moved, frustration and low mood follow, and the mind keeps coming back to it while the gap stays open. In the short term the extra effort and worry keep hope alive and feel like doing something. Over time it gets stuck when the person can neither make progress nor let the goal go, and energy goes into what won't move instead of what is theirs to do. Psychology has linked these neighbouring patterns to distress, but no study has shown that this habit causes it.",
+    "components": [],
+    "indicators": [
+      "keeps checking the phone, the news or results for an outcome they have already done all they can about",
+      "says they are more nervous about how others will react (praise, a reply, applause) than about doing their own part well",
+      "keeps trying to get a partner, friend or family member to change, and feels hurt or angry each time they don't",
+      "goes over and over a decision someone else has already made, like a boss's choice or an ex's",
+      "keeps pushing at a goal that has clearly closed, like a job that went to someone else, and feels worse each time",
+      "blames other people or the world when things go wrong that they could not have changed"
+    ],
+    "applicability": [
+      "When a person is frustrated, worried or upset about something that sits with someone else or with chance: another person's choices, a result they are waiting on, or what people think of them.",
+      "When they describe pushing harder and harder at something that is not moving, or going over a decision that is already made, and say it is wearing them out.",
+      "When their worry is mostly about how others will react rather than about doing their own part, as in nerves before a performance, a talk or a date."
+    ],
+    "limitations": [
+      "Little is known about how this develops. No study has yet traced how this habit forms in a person. The one route listed is the Stoic view that nearly everyone is taught, from childhood and by the wider culture in adult life, to prize money, popularity and fame. That is an ancient philosopher's theory, not evidence: no study has tested it, it is pieced together from later reports, and because it applies to nearly everyone it can't explain why one person has the habit more than another. Zeph offers it only as one possible way of seeing it, never as the person's story, never suggests or guesses any other origin (such as a controlling upbringing, anxious parents or trauma), and never says or implies the person's parents or carers taught them wrong.",
+      "Never use this to call something out of someone's hands when they can act on it. Epictetus counted a person's own actions and duties as up to them, and research finds acting to change what can be changed usually helps most; accepting things helped mainly when people had little real control. If part of the problem is theirs to act on, that part is not this pattern. Zeph never claims the Stoics taught people to fight injustice, or that they taught people to accept it quietly.",
+      "Never tell a person their feelings are fully under their control, that they choose how they feel, or that they should be able to switch a feeling off. Epictetus counted desires and aversions as up to us, but research on Acceptance and Commitment Therapy (ACT) treats efforts to control one's own feelings as part of the problem, and the Stoics themselves allowed for feelings that come unbidden. Zeph talks about what the person is hoping for or pushing at in the world, not about controlling emotions.",
+      "No study tests Epictetus's idea directly; the nearest psychology is about neighbouring ideas, mostly from one-time questionnaires. Whether matching your coping to how changeable a problem is helps is contested: some studies find it does, others find little difference between people. Being able to let go of goals that are out of reach is linked to only slightly higher well-being, mostly in studies from one lab. So Zeph says this is linked to distress, never that it causes it.",
+      "Common myth: letting go is always the healthy choice. On average letting go of an unreachable goal has only a small link to well-being, finding new goals to care about matters more, and in groups at risk of depression letting go went with slightly more depression. Zeph never pushes letting go as the fix, and never with someone who seems low.",
+      "Common myth: \"focus on what you can control\" means stop caring about outcomes or people. Epictetus kept a person's own aims, effort and duties to others as up to them, and said to make the best use of what is in their power; what changes is staking their peace on how things turn out.",
+      "Common myth: being \"stoic\" means not feeling or hiding feelings. The Stoics aimed to examine the judgements behind emotions, not to suppress feeling, and in one study the everyday \"keep it in\" idea of being stoic was linked to lower well-being. Zeph never uses \"stoic\" in that everyday sense.",
+      "More control does not always mean less stress; believing something can be controlled can even raise the sense of threat. How much accepting, rather than changing, things helps also differs by culture. So neither \"fight it\" nor \"accept it\" is right for everyone; the question is control over what.",
+      "Often confused with intolerance of uncertainty, which is distress at not knowing what will happen (this pattern can happen when the outcome is already known); experiential avoidance, which is trying to escape or control one's own thoughts and feelings rather than outside things; perfectionism, which is very high standards for one's own work with harsh self-judgement, and overlaps only when the target is the result or others' verdict; and learned helplessness, the opposite mistake of giving up on what could be changed. It also differs from the illusion of control, which is expecting better odds than chance allows.",
+      "A match is a possibility to explore with the person, never a fact about them. Their worry may be a fitting response to something that really matters, and they may know better than Zeph what they can still influence."
+    ],
+    "aliases": [
+      "trying to control what you can't control",
+      "fighting what isn't up to you",
+      "wanting what is not in your power",
+      "worrying about what's out of your hands"
+    ],
+    "origins": [
+      {
+        "route": "Learning early that outside things matter most (on the Stoic view)",
+        "looked_like": "On the Stoic view, nearly everyone picks up, from ordinary upbringing, stories and the praise of the crowd, that money, popularity and fame are what really matter, and this goes on in adult life; it can leave a person pouring hope and worry into things that are not theirs to decide.",
+        "fact_check_id": "FC-018"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "epictetus-enchiridion",
+      "title": "The Enchiridion (tr. Thomas Wentworth Higginson)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/45109",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson",
+        "read_via": "Project Gutenberg; sections 1, 2, 5 and 8 read"
+      }
+    },
+    {
+      "key": "epictetus-discourses-1-1",
+      "title": "Discourses 1.1: Of the things which are in our power and not in our power (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Epictetus/discourses.1.one.html",
+      "publisher": "The Internet Classics Archive",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-13",
+      "title": "Discourses 2.13: On anxiety (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Epictetus/discourses.2.two.html",
+      "publisher": "The Internet Classics Archive",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "seddon-iep-epictetus",
+      "title": "Epictetus (55-135 C.E.)",
+      "authors": [
+        "Keith H. Seddon"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/epictetu/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "first_published": "2005-07-11",
+        "entry_updated": "2025-09-13",
+        "dates_from": "IEP WordPress API (date and modified); the author's full name is from the entry page itself"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "entry_updated": "2025"
+      }
+    },
+    {
+      "key": "long-2002-ch9",
+      "title": "Autonomy and Integrity",
+      "authors": [
+        "A. A. Long"
+      ],
+      "publication_year": 2002,
+      "type": "book_chapter",
+      "doi": "10.1093/0199245568.003.0009",
+      "url": "https://doi.org/10.1093/0199245568.003.0009",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Epictetus: A Stoic and Socratic Guide to Life"
+      }
+    },
+    {
+      "key": "graver-2007",
+      "title": "Stoicism and Emotion",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2007,
+      "type": "book",
+      "doi": "10.7208/chicago/9780226305202.001.0001",
+      "url": "https://doi.org/10.7208/chicago/9780226305202.001.0001",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "graver-2007-ch7",
+      "title": "The Development of Character",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2007,
+      "type": "book_chapter",
+      "doi": "10.7208/chicago/9780226305202.003.0008",
+      "url": "https://doi.org/10.7208/chicago/9780226305202.003.0008",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Stoicism and Emotion",
+        "author_note": "Crossref lists no author or year for this chapter; it is a chapter of Margaret Graver's 2007 book (10.7208/chicago/9780226305202.001.0001)."
+      }
+    },
+    {
+      "key": "cicero-tusculan-3",
+      "title": "Tusculan Disputations, Book 3 (tr. C. D. Yonge)",
+      "authors": [
+        "Cicero"
+      ],
+      "publication_year": 1877,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/14988",
+      "publisher": "Harper & Brothers",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "C. D. Yonge",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "diogenes-laertius-7",
+      "title": "Lives of Eminent Philosophers, Book 7 (tr. R. D. Hicks)",
+      "authors": [
+        "Diogenes Laertius"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. D. Hicks"
+      }
+    },
+    {
+      "key": "brouwer-2020",
+      "title": "Del por qué los seres humanos se vuelven malos. La doctrina del estoicismo temprano sobre la doble perversión",
+      "authors": [
+        "René Brouwer"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.20318/fons.2020.5055",
+      "url": "https://doi.org/10.20318/fons.2020.5055",
+      "publisher": "Universidad Carlos III de Madrid",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "ΠΗΓΗ/FONS",
+        "english_title": "Why human beings become bad: The early Stoic doctrine of double perversion",
+        "note": "Article is in English; Crossref lists the Spanish title."
+      }
+    },
+    {
+      "key": "yu-2026",
+      "title": "Children's pleasures and moral development in Stoicism",
+      "authors": [
+        "Jiangxia Yu"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.14195/1984-249X_36_05",
+      "url": "https://doi.org/10.14195/1984-249X_36_05",
+      "publisher": "Coimbra University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Revista Archai"
+      }
+    },
+    {
+      "key": "zakowski-2001",
+      "title": "Appraised control, coping, and stress in a community sample: A test of the goodness-of-fit hypothesis",
+      "authors": [
+        "Sandra G. Zakowski",
+        "Martica H. Hall",
+        "Laura Cousino Klein",
+        "Andrew Baum"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1207/s15324796abm2303_3",
+      "url": "https://doi.org/10.1207/s15324796abm2303_3",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "park-2001",
+      "title": "Appraisals of controllability and coping in caregivers and HIV+ men: Testing the goodness-of-fit hypothesis",
+      "authors": [
+        "Crystal L. Park",
+        "Susan Folkman",
+        "Alan Bostrom"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.69.3.481",
+      "url": "https://doi.org/10.1037/0022-006x.69.3.481",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "folkman-1984",
+      "title": "Personal control and stress and coping processes: A theoretical analysis",
+      "authors": [
+        "Susan Folkman"
+      ],
+      "publication_year": 1984,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.46.4.839",
+      "url": "https://doi.org/10.1037/0022-3514.46.4.839",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "wrosch-2003-pspb",
+      "title": "Adaptive self-regulation of unattainable goals: Goal disengagement, goal reengagement, and subjective well-being",
+      "authors": [
+        "Carsten Wrosch",
+        "Michael F. Scheier",
+        "Gregory E. Miller",
+        "Richard Schulz",
+        "Charles S. Carver"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1177/0146167203256921",
+      "url": "https://doi.org/10.1177/0146167203256921",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "wrosch-2007",
+      "title": "Giving up on unattainable goals: Benefits for health?",
+      "authors": [
+        "Carsten Wrosch",
+        "Gregory E. Miller",
+        "Michael F. Scheier",
+        "Stephanie Brun de Pontet"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1177/0146167206294905",
+      "url": "https://doi.org/10.1177/0146167206294905",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "barlow-2020",
+      "title": "Goal adjustment capacities and quality of life: A meta-analytic review",
+      "authors": [
+        "Meaghan A. Barlow",
+        "Carsten Wrosch",
+        "Jennifer J. McGrath"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1111/jopy.12492",
+      "url": "https://doi.org/10.1111/jopy.12492",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "wrosch-2003-si",
+      "title": "The importance of goal disengagement in adaptive self-regulation: When giving up is beneficial",
+      "authors": [
+        "Carsten Wrosch",
+        "Michael F. Scheier",
+        "Charles S. Carver",
+        "Richard Schulz"
+      ],
+      "publication_year": 2003,
+      "type": "review",
+      "doi": "10.1080/15298860309021",
+      "url": "https://doi.org/10.1080/15298860309021",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity",
+        "author_note": "Crossref gives the names in capitals; written here in normal case."
+      }
+    },
+    {
+      "key": "klinger-1975",
+      "title": "Consequences of commitment to and disengagement from incentives",
+      "authors": [
+        "Eric Klinger"
+      ],
+      "publication_year": 1975,
+      "type": "journal_article",
+      "doi": "10.1037/h0076171",
+      "url": "https://doi.org/10.1037/h0076171",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "watkins-2008",
+      "title": "Constructive and unconstructive repetitive thought",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1037/0033-2909.134.2.163",
+      "url": "https://doi.org/10.1037/0033-2909.134.2.163",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "heckhausen-schulz-1995",
+      "title": "A life-span theory of control",
+      "authors": [
+        "Jutta Heckhausen",
+        "Richard Schulz"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.102.2.284",
+      "url": "https://doi.org/10.1037/0033-295x.102.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "thompson-1994",
+      "title": "Primary versus secondary and central versus consequence-related control in HIV-positive men",
+      "authors": [
+        "Suzanne C. Thompson",
+        "Christopher Nanni",
+        "Alexandra Levine"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.67.3.540",
+      "url": "https://doi.org/10.1037/0022-3514.67.3.540",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "thompson-1996",
+      "title": "On fighting versus accepting stressful circumstances: Primary and secondary control among HIV-positive men in prison",
+      "authors": [
+        "Suzanne C. Thompson",
+        "Mary A. Collins",
+        "Michael D. Newcomb",
+        "William Hunt"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1307",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1307",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "maier-seligman-2016",
+      "title": "Learned helplessness at fifty: Insights from neuroscience",
+      "authors": [
+        "Steven F. Maier",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1037/rev0000033",
+      "url": "https://doi.org/10.1037/rev0000033",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "morling-evered-2006",
+      "title": "Secondary control reviewed and defined",
+      "authors": [
+        "Beth Morling",
+        "Sharrilyn Evered"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1037/0033-2909.132.2.269",
+      "url": "https://doi.org/10.1037/0033-2909.132.2.269",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "cheng-2014",
+      "title": "Coping flexibility and psychological adjustment to stressful life changes: A meta-analytic review",
+      "authors": [
+        "Cecilia Cheng",
+        "Hi-Po Bobo Lau",
+        "Man-Pui Sally Chan"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0037913",
+      "url": "https://doi.org/10.1037/a0037913",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "stanko-kaczmarek-2024",
+      "title": "“Live the Present Moment!”—Developing the 100-I-K Scale to Examine the Relationship Between Mindfulness and Stoic Attitude",
+      "authors": [
+        "Maja Stańko-Kaczmarek",
+        "Paweł Kleka",
+        "Wojciech Zięba",
+        "Agata Szczepankiewicz"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-024-02468-6",
+      "url": "https://doi.org/10.1007/s12671-024-02468-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "weisz-1980",
+      "title": "Developmental change in perceived control: Recognizing noncontingency in the laboratory and perceiving it in the world",
+      "authors": [
+        "John R. Weisz"
+      ],
+      "publication_year": 1980,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.16.5.385",
+      "url": "https://doi.org/10.1037/0012-1649.16.5.385",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "band-weisz-1988",
+      "title": "How to feel better when it feels bad: Children's perspectives on coping with everyday stress",
+      "authors": [
+        "Eve B. Band",
+        "John R. Weisz"
+      ],
+      "publication_year": 1988,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.24.2.247",
+      "url": "https://doi.org/10.1037/0012-1649.24.2.247",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "skinner-zimmer-gembeck-2007",
+      "title": "The development of coping",
+      "authors": [
+        "Ellen A. Skinner",
+        "Melanie J. Zimmer-Gembeck"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.58.110405.085705",
+      "url": "https://doi.org/10.1146/annurev.psych.58.110405.085705",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "karl-2022",
+      "title": "Misunderstood Stoicism: The negative association between Stoic ideology and well-being",
+      "authors": [
+        "Johannes Alfons Karl",
+        "Paul Verhaeghen",
+        "Shelley N. Aikman",
+        "Stian Solem",
+        "Espen R. Lassen",
+        "Ronald Fischer"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-022-00563-w",
+      "url": "https://doi.org/10.1007/s10902-022-00563-w",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "hayes-1996",
+      "title": "Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment",
+      "authors": [
+        "Steven C. Hayes",
+        "Kelly G. Wilson",
+        "Elizabeth V. Gifford",
+        "Victoria M. Follette",
+        "Kirk Strosahl"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.64.6.1152",
+      "url": "https://doi.org/10.1037/0022-006x.64.6.1152",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "langer-1975",
+      "title": "The illusion of control",
+      "authors": [
+        "Ellen J. Langer"
+      ],
+      "publication_year": 1975,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.32.2.311",
+      "url": "https://doi.org/10.1037/0022-3514.32.2.311",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "carleton-2016",
+      "title": "Into the unknown: A review and synthesis of contemporary models involving uncertainty",
+      "authors": [
+        "R. Nicholas Carleton"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.janxdis.2016.02.007",
+      "url": "https://doi.org/10.1016/j.janxdis.2016.02.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Epictetus split things into those up to us (our opinions, aims, desires and aversions) and those not up to us (body, property, reputation, position). He said treating what isn't ours as our own leaves us blocked, upset and blaming others.",
+      "scope": "What Epictetus taught; a statement about his philosophy, not a tested fact about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Read in an 1890 translation; paraphrase rather than quote it."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Lists what is and is not within our power, and says taking others' things as your own leaves you hindered and disturbed.",
+          "source_excerpt": "Within our power are opinion, aim, desire, aversion"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the Handbook",
+          "evidence_summary": "Quotes Handbook 1.1: some things are up to us and some are not; bodies, possessions and reputations are not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.3",
+          "evidence_summary": "Body, possessions, relationships, reputation and success are externals, outside the sphere of choice.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "On the Stoic view, trying to control the uncontrollable means putting effort, hope, worry or frustration into things that are not yours to decide, like other people's choices, how events turn out, or what others think of you, as if they were.",
+      "scope": "A Stoic idea put into plain words; psychology has no single measure of it.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Present it as Epictetus's idea, not as a finding."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 2 and 8",
+          "evidence_summary": "Desiring things not in our power brings disappointment; do not demand that events happen as you wish.",
+          "source_excerpt": "Demand not that events should happen as you wish"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on externals",
+          "evidence_summary": "Hope placed in outside goods is in the hands of others or of fate.",
+          "source_excerpt": null
+        },
+        {
+          "source": "long-2002-ch9",
+          "stance": "supports",
+          "source_locator": "Chapter 9 abstract",
+          "evidence_summary": "For Epictetus, freedom means not being constrained in one's mind-set by external events.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Grief, fear, envy and anxiety come from supposing happiness is found outside oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Epictetus thought anxiety comes from wanting something not in your power: a lute player is calm singing alone but anxious on stage, because he also wants applause, which isn't up to him. Like sailors watching for a wind no one runs, we wear ourselves out.",
+      "scope": "A philosopher's account of anxiety, not data.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Paraphrase the 1890 translation; do not quote 'torment ourselves' or 'manager of the winds'."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-13",
+          "stance": "supports",
+          "source_locator": "Discourses 2.13",
+          "evidence_summary": "If someone did not want something not in his power, he could not be anxious; the lute player wants applause too.",
+          "source_excerpt": "If he did not want something which is not in his power, how could he be anxious?"
+        },
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Being bound to body, property, brother and friend drags us down; we keep watching which way the wind blows.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the passions",
+          "evidence_summary": "Quotes Discourses 2.13.1 on anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Anxiety results from supposing happiness is found outside oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On the Stoic view, emotions are judgements about what matters, so distress comes less from events than from how we judge them: treating outside things like wealth, reputation or approval as truly good is what makes losing or missing them so upsetting.",
+      "scope": "Stoic theory of emotion; modern psychology does not hold that judgements alone make emotions.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A theory, not a tested result. Never present it as how emotions work in fact."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 5",
+          "evidence_summary": "People are disturbed not by things but by the views they take of them.",
+          "source_excerpt": "Men are disturbed not by things, but by the views which they take of things"
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "The Stoics understood emotions as complex judgements about what we regard as valuable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Feelings express what seems right to us; correcting judgements corrects feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on ethics",
+          "evidence_summary": "The ills we suffer come from mistaken beliefs about what is truly good.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Whether coping works best when it fits how changeable a problem is, is contested. A 2-month study of 72 adults gave partial support; a 2-year study found fit tracked a person's own ups and downs in mood, but people who fitted better on average were not less low.",
+      "scope": "Small community samples, caregivers and men with HIV; self-reported coping.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Results differ by type of coping. A neighbour of this item, not a test of it."
+      ],
+      "evidence": [
+        {
+          "source": "zakowski-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "72 adults over about 2 months; the goodness-of-fit idea was partly confirmed for emotion-focused coping.",
+          "source_excerpt": "the goodness-of-fit hypothesis was partly confirmed"
+        },
+        {
+          "source": "park-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over 2 years, fit tracked changes within a person, but differences in fit between people were not linked to low mood.",
+          "source_excerpt": "between-subjects variation (individual differences) in fit was not associated with depressed mood"
+        },
+        {
+          "source": "folkman-1984",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The theory being tested: links between control and stress are more complex than once assumed.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "People who say they can let go of goals that have become out of reach report somewhat higher well-being, and in some studies better health. But a review of 31 samples found the link was small, taking up new goals mattered more, and in groups at risk of depression it reversed.",
+      "scope": "Mostly one research group; self-reported ability to let go; mostly one-time questionnaires.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A very small average link; never present letting go as the cure."
+      ],
+      "evidence": [
+        {
+          "source": "wrosch-2003-pspb",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across students, adults and parents of children with cancer, letting go and taking up new goals were linked to higher well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wrosch-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Letting go was linked to better self-reported health and more typical daily cortisol patterns.",
+          "source_excerpt": null
+        },
+        {
+          "source": "barlow-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "31 samples: small link for letting go, larger for taking up new goals; reversed in samples at risk of depression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "One theory: when a goal someone cares about is blocked, they first try harder, then feel frustrated and low, and recover as they let go. Repeated thinking keeps going while the gap stays open, and gets stuck when they can neither make progress nor give the goal up.",
+      "scope": "Theory papers and a review's framework; not tested on people stuck on what they can't control.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Repetitive thinking has many causes; this is one account of how the pattern keeps going."
+      ],
+      "evidence": [
+        {
+          "source": "klinger-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Letting go follows frustration, in a cycle of trying harder, anger, low mood and recovery.",
+          "source_excerpt": null
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Control theory section",
+          "evidence_summary": "Repetitive thought continues until the goal is met or abandoned, and becomes unhelpful when a person can neither progress nor abandon it.",
+          "source_excerpt": "can neither make progress toward the goal nor abandon it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Giving up on what can be changed is the opposite mistake: research finds acting to change things usually helps most, and accepting circumstances helped mainly when people had little real control.",
+      "scope": "Field studies of men with HIV and a life-span review; correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The animal work on learned helplessness only names the opposite look-alike; it is not evidence about people."
+      ],
+      "evidence": [
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acting to change the world has first place over adjusting oneself.",
+          "source_excerpt": "Primary control has functional primacy over secondary control"
+        },
+        {
+          "source": "thompson-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adjusting oneself protected people mainly when their control was low.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acting to change things had greater value; adjusting oneself did not work as a backup.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Passivity is the default reaction to long unpleasant events and can be overcome by learning control.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "More control does not always mean less stress: believing something is controllable can raise the sense of threat, and believing it uncontrollable does not always raise stress. What matters is control over what.",
+      "scope": "A theoretical analysis drawing on earlier research, plus one study sharing an author.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "folkman-1984",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Believing an event is controllable does not always reduce stress and can heighten threat.",
+          "source_excerpt": "Control over what?"
+        },
+        {
+          "source": "park-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fit is better understood as depending on the situation than as a personal coping style.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "How much accepting, rather than changing, things helps differs by culture: adjusting yourself is relatively preferred in more group-focused cultures, and fitting your coping to the situation mattered more in less individualistic countries.",
+      "scope": "Broad review conclusions plus one meta-analysis.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither 'accept it' nor 'fight it' is the right answer for everyone."
+      ],
+      "evidence": [
+        {
+          "source": "morling-evered-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adjusting oneself to circumstances is relatively preferred in interdependent cultures.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cheng-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The link between coping flexibility and adjustment was stronger in less individualistic countries.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The benefit of acting to change things differed by ethnicity in one prison sample.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "No study tests Epictetus's idea directly. Questionnaires of Stoic attitudes are new and need more work, and the nearest psychology evidence is mostly correlational and self-report.",
+      "scope": "Judged from the searches behind this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "So every link to distress is worded 'is linked to', never 'causes'."
+      ],
+      "evidence": [
+        {
+          "source": "stanko-kaczmarek-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A new Stoic-attitude questionnaire needs further development; the study was not preregistered.",
+          "source_excerpt": "The 100-I-K questionnaire needs further development"
+        },
+        {
+          "source": "barlow-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Correlational effect sizes of self-reported goal adjustment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cheng-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Correlational links, with conceptual problems in how flexibility is defined.",
+          "source_excerpt": null
+        },
+        {
+          "source": "park-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fit was not linked to mood between people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Little is known about how this develops: no study has yet traced how a habit of trying to control what can't be controlled forms in a person. Studies of children show only ordinary age changes, as children learn to see chance as chance.",
+      "scope": "Judged from the searches behind this item; an absence of evidence, not proof there is none.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph does not guess other origins, such as a controlling upbringing, anxious parents or trauma."
+      ],
+      "evidence": [
+        {
+          "source": "weisz-1980",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cross-sectional; seeing chance outcomes as controllable declines with age.",
+          "source_excerpt": "illusory contingency declines with age"
+        },
+        {
+          "source": "band-weisz-1988",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "From 6 to 12, children reported less trying to change stressful things and more adjusting to them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "skinner-zimmer-gembeck-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Brings together 44 studies of age changes in coping; about normal development, not individual routes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "On the early Stoic view, people come to treat money, popularity and fame as truly good partly because they seem pleasing and partly from what they hear from childhood on and from the crowd's praise in adult life. Wanting such things, not up to us, is what brings anxiety.",
+      "scope": "An ancient theory of how character forms; the Stoics thought it applies to nearly everyone.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Always pair with FC-019. Never blame parents or carers. Paraphrase the old translations."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-tusculan-3",
+          "stance": "supports",
+          "source_locator": "Book 3, sections 2-3",
+          "evidence_summary": "From birth, then from parents, tutors, poets and the crowd, people take in the view that honours and popular reputation are best.",
+          "source_excerpt": null
+        },
+        {
+          "source": "diogenes-laertius-7",
+          "stance": "supports",
+          "source_locator": "7.89",
+          "evidence_summary": "A rational being goes wrong through the deceptiveness of outside pursuits or the influence of companions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "pp. 73-74",
+          "evidence_summary": "The second cause, what people are told, starts in earliest childhood about money and popularity, and goes on in adult life with the crowd's praise.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yu-2026",
+          "stance": "supports",
+          "source_locator": "pp. 22-26",
+          "evidence_summary": "Children are given false ideas of the good by adults who present pleasure, wealth and glory as goods; these become ingrained.",
+          "source_excerpt": "false opinions endure and become ingrained"
+        },
+        {
+          "source": "graver-2007-ch7",
+          "stance": "supports",
+          "source_locator": "Chapter 7 abstract",
+          "evidence_summary": "The twofold cause explains how false values become established and deep-rooted.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.3 and 4.5",
+          "evidence_summary": "Reputation and success are externals; anxiety comes from supposing happiness lies outside oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "The Stoic account of where this comes from is an ancient theory, not evidence: no study has tested it, it is pieced together from later reports, and the Stoics thought it applies to nearly everyone, so it can't explain why one person has the habit more than another.",
+      "scope": "Applies to the Stoic origin route (FC-018).",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "A reconstruction from the surviving sources, leaning on Calcidius, who wrote centuries later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yu-2026",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The error is so common that it helps explain why most people go wrong.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-2007-ch7",
+          "stance": "supports",
+          "source_locator": "Chapter 7 abstract",
+          "evidence_summary": "Closes with the role of luck in moral development.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Being 'stoic' in everyday English, meaning hiding or not feeling emotions, is a misreading of the Stoics. In a pre-registered study in three countries, this everyday idea was linked to lower well-being; the Stoics aimed to examine the judgements behind emotions, not suppress feeling.",
+      "scope": "Adults in New Zealand, Norway and the US; one cross-sectional study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Linked to, not shown to cause."
+      ],
+      "evidence": [
+        {
+          "source": "karl-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pre-registered; everyday Stoic ideology was linked to lower well-being and is a misreading of Stoic philosophy.",
+          "source_excerpt": "a misinterpretation of stoic philosophy"
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "The Stoics did not advocate an across-the-board suppression of feeling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Epictetus does not want people to be unfeeling like a statue.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "'Focus on what you can control' does not mean stop caring about outcomes or people: Epictetus keeps your own aims, effort and duties to others as up to you, and says to make the best use of what is in your power. What changes is staking your peace on how things turn out.",
+      "scope": "A scholarly reading of Epictetus, not a tested result.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "We must make the best use we can of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Handbook 30, the brother example",
+          "evidence_summary": "Duties in one's roles remain, whatever others do.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.4 and 4.6",
+          "evidence_summary": "Externals must be used with care; we should further the interests of those close to us.",
+          "source_excerpt": null
+        },
+        {
+          "source": "long-2002-ch9",
+          "stance": "supports",
+          "source_locator": "Chapter 9 abstract",
+          "evidence_summary": "Integrity includes treating other people with affection and respect.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The idea must not be used to call something 'out of your hands' when the person can act on it: Epictetus counted a person's own actions and duties as up to them, and research finds acting to change what can be changed usually helps most.",
+      "scope": "General point; no source speaks to unfairness or injustice specifically.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never claim the Stoics taught people to fight injustice, or to accept it quietly."
+      ],
+      "evidence": [
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acting to change the world has first place over adjusting oneself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acting to change things had greater adaptive value.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Make the best use of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Handbook 30",
+          "evidence_summary": "Duties in one's roles remain.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Letting go is not always the healthy choice: on average, letting go of unreachable goals has only a small link to well-being, taking up new goals matters more, and in groups at risk of depression letting go went with slightly more depression.",
+      "scope": "One lab's review of correlational studies.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "barlow-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small link for letting go, larger for taking up new goals; reversed in samples at risk of depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wrosch-2003-si",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Letting go is most helpful when it leads to new meaningful goals.",
+          "source_excerpt": "is most adaptive if it leads to pursuing new meaningful goals"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "The Stoic and modern views differ on feelings: Epictetus counts desire and aversion as up to us, while research on Acceptance and Commitment Therapy (ACT) treats efforts to escape or control one's own feelings and thoughts as part of the problem.",
+      "scope": "Two traditions with different aims; the tension is drawn by the fact-check, not by one source.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never tell a person their feelings are fully under their control. The Stoics also allowed involuntary first reactions."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Opinion, aim, desire and aversion are within our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Correcting judgements corrects feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hayes-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines experiential avoidance as unhealthy efforts to escape and avoid emotions, thoughts and memories.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "The Stoics dealt with the occurrence of involuntary feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "definition",
+      "statement": "This differs from the illusion of control, which is expecting better chances of success than the odds allow when chance rules; a person may know something is out of their hands and still pour effort and worry into it.",
+      "scope": "A contrast drawn by the researcher; the source defines only the look-alike.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "langer-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines the illusion of control as expecting a higher chance of success than the odds warrant.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "This differs from intolerance of uncertainty, which is distress at not knowing what will happen; trying to control the uncontrollable can happen even when the outcome is already known, such as a decision someone else has made.",
+      "scope": "A contrast drawn by the researcher; the two overlap in worry.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "carleton-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines fear of the unknown and intolerance of uncertainty.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T02:53:32.674110+00:00"
+  }
+}

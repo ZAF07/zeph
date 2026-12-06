@@ -1,0 +1,2127 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "shades-of-grey",
+    "name": "Seeing the shades of grey",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Seeing the shades of grey is a practice for when a result, a day or an event has been put in one of two boxes, like total success or total failure: you place it on a line from 0 to 100 with truly extreme ends, split the big verdict into its parts and rate each one. It is adapted from the \"continuum technique\" of a clinician in CBT (cognitive behavioural therapy, a talking therapy), has never been tested on its own, and is not positive thinking, changing what something means so it feels better, or a way to make yes-or-no decisions.",
+    "explanation": "From the inside, one flaw can make the whole thing feel like a write-off: \"the talk was a disaster\", \"the day is ruined\", \"I've blown it\". The practice doesn't ask anyone to feel better or rate things high; it asks whether the verdict is as all-or-nothing as it feels, and low, honest numbers are allowed. The only direct evidence is one small trial of a whole 8-week self-help programme for perfectionism, where this kind of work was one week of eight, so it is something to try, not a fix. Zeph could explore what the two boxes are, what 0 and 100 would really look like, which parts went better or worse than the overall verdict, and whether the person would score a friend the same way.",
+    "mechanism": "Nobody knows if or how the exercise works on its own. Padesky, a CBT clinician, noticed that people rate themselves less extremely on the concrete parts of a judgement than on the overall verdict, and that the gap shows harsh \"scoring rules\", like good things getting erased and bad things counting forever. Teasdale and colleagues suggest, from one trial, that cognitive therapy may help by changing the form of thinking (less all-or-nothing) rather than what people believe. On Gilbert's view, quick two-box sorting comes from fast, \"better safe than sorry\" responses to threat, so it reflects how minds work under pressure, not a personal flaw. CBT models of perfectionism see all-or-nothing thinking as one thing that keeps perfectionism going.",
+    "components": [
+      {
+        "name": "Naming the two boxes",
+        "description": "Writing the verdict down as it came and saying which two extremes it uses, like perfect or disaster."
+      },
+      {
+        "name": "A line with truly extreme ends",
+        "description": "A 0 to 100 line for the quality you want, where 0 means complete absence and 100 means flawless."
+      },
+      {
+        "name": "Rating the parts",
+        "description": "Splitting the big verdict into the concrete parts that make it up and rating each one on its own line."
+      },
+      {
+        "name": "Checking the scoring rules",
+        "description": "Noticing rules like one mistake cancels everything, and asking whether you would score a friend that way."
+      },
+      {
+        "name": "Holding both sides",
+        "description": "One sentence that keeps what went well and what didn't together, without one cancelling the other."
+      }
+    ],
+    "indicators": [
+      "calls a good-but-not-perfect result a failure: \"I got 85%, so I basically failed\" or \"it's not good enough\"",
+      "says a whole day, trip or evening was \"ruined\" by one bad moment",
+      "after one slip on a diet, budget or habit, says \"I've blown it now\" and is about to drop the whole plan",
+      "after a mostly good outcome at work or school, can only talk about the one part that fell short",
+      "calls themselves \"useless\" or \"a total failure\" while describing several things that went fine",
+      "says they want to stop beating themselves up over results that are \"never good enough\""
+    ],
+    "applicability": [
+      "When someone has sorted a specific result, day or event into total success or total failure, and the details they give sound mixed.",
+      "When one slip has turned into \"I've blown it\" and they are about to drop a whole plan.",
+      "When perfectionism comes up and the person wants to be less harsh about results that fall a little short. It works on the all-or-nothing part only, as one piece of a programme that lowers perfectionism in trials, though in the one trial that measured all-or-nothing thinking the main perfectionism questionnaire did not beat the waitlist. It fits alongside self-compassion or a small real-life test (behavioural experiments).",
+      "Alongside the golden-mean concept for reflection: both reject two-option thinking, but Aristotle's mean is not a rating exercise.",
+      "Always offered as something to try, with plain words about the evidence: \"one small trial of a whole 8-week programme found all-or-nothing thinking fell on average, though most people in it didn't change much on their own, and this exercise by itself has never been tested\", and that most steps are suggestions, not tested."
+    ],
+    "limitations": [
+      "What is not known: no study has tested the scale exercise on its own. The only evidence is one small pilot trial of a whole 8-week guided self-help programme for perfectionism, run by its developers, where all-or-nothing thinking got one week of the eight. Zeph says \"one small trial of a whole 8-week programme found all-or-nothing thinking fell on average, though most people in it didn't change much on their own, and this exercise by itself has never been tested\", and never says the practice treats all-or-nothing thinking or perfectionism.",
+      "In that trial all-or-nothing thinking fell on average and the drop held at 4 months, but 12 of 17 treated people showed no reliable change (a change bigger than normal ups and downs), and that kind of improvement was not significantly more common than on the waitlist (a comparison group who got nothing yet). Only 4 of 15 did all of that week's exercises. Zeph never promises anyone will think less in black and white.",
+      "The trial tells us nothing about people it left out (serious suicidal thoughts, losing touch with reality, alcohol or drug dependence, very low weight or severely restricted eating, anyone already in therapy). It had weekly calls with a trainee therapist, and online self-help with no therapist did less in a related trial, so whether it helps done alone from a chat, outside perfectionism, or in a repeat trial is unknown.",
+      "Even for perfectionism the evidence is mixed: in the trial the main clinical perfectionism questionnaire did not beat the waitlist at the trial's own strict threshold, though concern over mistakes and personal standards did. Across 15 trials whole CBT-for-perfectionism programmes lowered perfectionism, but no study shows this one exercise does.",
+      "Only the small real-life test was part of a tested programme, and only as part of the whole. The 0 to 100 line and splitting into parts come from one clinician's case-based method; naming the boxes, checking scoring rules, the both/and sentence, labelling the thought and the weekly look-back are views or suggestions. No dose has been tested; the 8 weeks belongs to the whole programme.",
+      "Zeph keeps the practice to a specific result or event. Rating a whole person, including yourself, is deep belief work that clinicians describe as needing basic therapy skills and doing over weeks or months in therapy, with care.",
+      "Correction to a common belief that the continuum technique is a proven treatment for black-and-white thinking: the claim comes from the developers' own summaries, and the only test was of a whole programme in one small pilot, where most treated people did not change reliably.",
+      "It can sound like shades of grey means looking on the bright side, but the ends are complete absence and perfection, so honest ratings can be low, and some things really are all-or-nothing. It is also not cognitive reappraisal, which changes what something means so it feels different; this practice only checks the two-box form of the verdict.",
+      "\"Both/and\" is not automatically healthier: in four studies a more two-sided view of oneself went with more mixed self-ratings and, when prompted, lower adjustment. How people handle contradictions also differs across cultures, so Zeph never ties both/and thinking to anyone's background. Two-box sorting is not always a fault either: some choices really are yes or no.",
+      "Correction to a common belief that the Buddhist middle way teaches seeing things in shades of grey: in the early texts it lies between indulgence and self-punishment and between views about existence, not moderate judging. Likewise, Aristotle does not say pick the middle of everything: some acts have no right amount, and his mean is not a halfway point or a way of deciding. The golden-mean concept is a related reflection, not a treatment for all-or-nothing thinking.",
+      "The Daodejing, Aristotle and early Buddhist passages are views, offered only as parallels, not findings; none was written about all-or-nothing thinking in the CBT sense. Not the same as the stoic practice of examining impressions, which itself sorts things into two boxes (up to me or not).",
+      "A match is a guess, never a fact about the person: someone calling a day \"ruined\" may simply be venting, and something that went badly may really have gone badly."
+    ],
+    "aliases": [
+      "shades of grey",
+      "thinking in shades of grey",
+      "thinking in shades of gray",
+      "continuum technique",
+      "0–100 rating",
+      "rating it on a scale"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "A clinician's view plus our own suggestion, not tested: write the thought down as it came, like \"the talk was a disaster\", and name the two boxes it uses, like \"perfect\" or \"disaster\".",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Words like \"ruined\", \"failure\", \"perfect\" or \"useless\" that leave no room in the middle."
+      },
+      {
+        "do": "From one clinician's case-based method, not tested on its own: draw a line from 0 to 100 for the quality you care about, like \"how well the talk went\". Make the ends truly extreme: 0 means nothing at all went right, 100 means flawless in every way.",
+        "how_long": "about 2 minutes",
+        "notice": "How far the real ends are from what actually happened, in either direction."
+      },
+      {
+        "do": "Based on one clinician's single therapy case, not tested; using made-up or typical examples instead of real people is our suggestion: before rating yours, place two or three made-up or typical examples on the line, like an ordinary result, a so-so one and the worst you can imagine, then place your own.",
+        "how_long": "about 3 minutes",
+        "notice": "Where yours lands next to the others. If it starts to feel like ranking yourself against other people, skip this step."
+      },
+      {
+        "do": "From one clinician's case-based method, not tested on its own: split the big verdict into 3 or 4 parts that make it up (for a talk: preparing, what you said, how you said it, how people responded), give each part its own 0 to 100 line, and rate each one honestly.",
+        "how_long": "about 5 minutes",
+        "notice": "Whether the parts sit somewhere in the middle while the overall verdict felt like zero."
+      },
+      {
+        "do": "A clinician's view plus our own suggestion, not tested: look at your scoring rules. Ask whether one bad part wiped out the good ones, and whether you would score a friend's result the same way.",
+        "how_long": "about 2 minutes",
+        "notice": "Rules like \"one mistake cancels everything\" or \"the bad things count forever\"."
+      },
+      {
+        "do": "Backed only indirectly, by one lab study and a study of mixed feelings, plus views: write one \"both/and\" sentence that holds both sides without \"but\" cancelling either, like \"the ending was rushed and the main part landed well\".",
+        "how_long": "about 1 minute",
+        "notice": "Whether both halves can be true at once. Keep both about this one event and true; drop any half that judges you as a whole person."
+      },
+      {
+        "do": "Optional, and the only step that was part of a tested programme (tested only as part of the whole programme): do one low-stakes task at \"good enough\", say about 80%, on purpose, and see what really happens.",
+        "how_long": "about a day, alongside the task",
+        "notice": "Whether what you feared actually happened, and how you rate the task on your line afterwards."
+      },
+      {
+        "do": "Optional, an untested suggestion with only loose parallels in one mindfulness course and an old Buddhist teaching: when a two-box thought shows up during the day, quietly label it, like \"two boxes again\", and let it pass without arguing with it.",
+        "how_long": "about a few seconds, each time",
+        "notice": "That the thought is a thought about the event, not the final verdict on it."
+      },
+      {
+        "do": "A clinician's view from her cases, not tested: once a week, mark on your line the most and the least you believed the all-or-nothing verdict that week, and what was happening each time.",
+        "how_long": "about 5 minutes, once a week",
+        "notice": "Whether the range moves over the weeks. Small shifts count; in the clinician's case, change was slow."
+      }
+    ],
+    "dose": {
+      "how_long": "A suggestion, not tested: about 10 to 15 minutes for steps 1 to 6.",
+      "how_often": "A suggestion based on a clinician's view, not tested: whenever an all-or-nothing verdict about a result shows up, plus a short weekly look-back.",
+      "try_for": "No dose has been tested for the exercise on its own; the one programme ran 8 weeks and gave all-or-nothing thinking one week of the eight. A suggestion: about 8 weeks, the length of that programme, not a tested length for this exercise.",
+      "fact_check_id": "FC-040"
+    },
+    "signs_its_working": [
+      "They describe a mixed result as mixed, like \"parts went well, the ending didn't\", instead of calling it a failure.",
+      "When asked how something went, they give a middle number like \"about a 60\" rather than \"zero\".",
+      "After one slip, they say \"that was one bad day\" and carry on with the plan.",
+      "They name what went well in the same breath as what went wrong.",
+      "They sound a little less harsh with themselves after a mistake.",
+      "Over a few weeks, the strongest they believe an all-or-nothing verdict is a bit less than before."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "\"But it really was a total failure\"",
+        "feels_like": "The line feels like fooling yourself or making excuses for something that really went badly.",
+        "way_through": "You don't have to rate it high. Define 0 as truly nothing going right, place it honestly even if low, then rate the parts separately; the aim is accuracy, not a nicer story."
+      },
+      {
+        "obstacle": "It feels like positive thinking",
+        "feels_like": "Looking for a \"good side\" seems fake or forced, as if you are being told to cheer up.",
+        "way_through": "Low numbers are allowed. You are only checking whether the verdict is as all-or-nothing as it felt, not hunting for silver linings."
+      },
+      {
+        "obstacle": "Fear of going soft",
+        "feels_like": "A worry that without the all-or-nothing push you will slack off or stop caring about doing well.",
+        "way_through": "The high standard can stay, and aiming for 100 is fine. The exercise only stops an 85 being scored as a 0; many people with high standards feel torn about changing, and that is normal."
+      },
+      {
+        "obstacle": "Head agrees, gut doesn't",
+        "feels_like": "The parts score in the middle, but it still feels like total failure inside.",
+        "way_through": "That gap is common; a clinician's client said much the same. Look at your scoring rules again and repeat it over weeks, not just once."
+      },
+      {
+        "obstacle": "Doing it only in your head, or skipping it",
+        "feels_like": "It seems too obvious to write down, or there never seems to be time for it.",
+        "way_through": "Keep it to steps 1 to 4 on paper or in a notes app. In the one trial, people did the reading but often skipped the exercises."
+      },
+      {
+        "obstacle": "The both/and sentence turns into more criticism",
+        "feels_like": "It comes out as \"I did OK and I'm still useless\", which hurts more than before.",
+        "way_through": "Keep both halves about the specific event and true, and drop any half that judges you as a whole person."
+      },
+      {
+        "obstacle": "\"I've blown it\" after a slip",
+        "feels_like": "One lapse feels like the whole plan is ruined, so there seems no point carrying on.",
+        "way_through": "Rate the whole day or week on the line, not the single moment, and pick the plan back up at the next step. This use is a suggestion, not tested."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person talks about suicide, self-harm, not wanting to be here, or not being safe.",
+        "why": "A thinking exercise is not a safety plan and was never tested in a crisis. Zeph does not suggest it and follows its safety path instead.",
+        "fact_check_id": "FC-041"
+      },
+      {
+        "situation": "The all-or-nothing verdict is about harm, abuse, danger or a firm safety rule, like \"is it really that bad that he hits me sometimes?\"",
+        "why": "Some things really are all-or-nothing. Putting harm on a sliding scale may make it sound minor and could add blame; Zeph takes it seriously, puts safety first and never offers the scale.",
+        "fact_check_id": "FC-042"
+      },
+      {
+        "situation": "The two boxes are about their whole worth as a person, like worthless or worthy, and they sound very low or hopeless.",
+        "why": "Rating their own worth may not suit and may bring painfully low numbers. Zeph keeps to a specific result or event, or suggests talking to a professional.",
+        "fact_check_id": "FC-043"
+      },
+      {
+        "situation": "The all-or-nothing thinking is about food, weight or body, and eating seems very restricted or out of control.",
+        "why": "A self-help exercise may not suit here and was not tested with people like this. Zeph gently suggests professional support instead.",
+        "fact_check_id": "FC-044"
+      },
+      {
+        "situation": "The choice really is two-way, like taking the job or not, or staying or leaving.",
+        "why": "A 0 to 100 scale doesn't fit a yes-or-no decision. Zeph helps them weigh the options or their values instead.",
+        "fact_check_id": "FC-045"
+      },
+      {
+        "situation": "They want to rate a specific person who hurt them, like \"how bad was he, really?\"",
+        "why": "This may not suit, may bring up painful memories and could drift into excusing harm (our inference). Zeph doesn't use the scale for people who caused harm and suggests a professional if memories take over.",
+        "fact_check_id": "FC-046"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "all-or-nothing-thinking",
+      "perfectionism"
+    ]
+  },
+  "sources": [
+    {
+      "key": "padesky-1994",
+      "title": "Schema change processes in cognitive therapy",
+      "authors": [
+        "Christine A. Padesky"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://www.padesky.com/wp-content/uploads/2012/11/schema_change_article_permissions.pdf",
+      "publisher": "John Wiley & Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy",
+        "note": "Publisher-permitted reprint on the author's site; journal DOI 10.1002/cpp.5640010502. The ledger cites the reprint, so the URL is the source identity."
+      }
+    },
+    {
+      "key": "james-barton-2004",
+      "title": "Changing core beliefs with the continuum technique",
+      "authors": [
+        "Ian Andrew James",
+        "Stephen Barton"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1017/s1352465804001614",
+      "url": "https://doi.org/10.1017/s1352465804001614",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "covin-2011",
+      "title": "Measuring cognitive errors: Initial development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy"
+      }
+    },
+    {
+      "key": "apa-dichotomous-thinking",
+      "title": "Dichotomous thinking",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/dichotomous-thinking",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA Dictionary of Psychology",
+        "entry_updated": "2018-04-19"
+      }
+    },
+    {
+      "key": "teasdale-2001",
+      "title": "How does cognitive therapy prevent relapse in residual depression? Evidence from a controlled trial",
+      "authors": [
+        "John D. Teasdale",
+        "Jan Scott",
+        "Richard G. Moore",
+        "Hazel Hayhurst",
+        "Marie Pope",
+        "Eugene S. Paykel"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.69.3.347",
+      "url": "https://doi.org/10.1037/0022-006x.69.3.347",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "gilbert-1998",
+      "title": "The evolved basis and adaptive functions of cognitive distortions",
+      "authors": [
+        "Paul Gilbert"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1111/j.2044-8341.1998.tb01002.x",
+      "url": "https://doi.org/10.1111/j.2044-8341.1998.tb01002.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Medical Psychology"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: a cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/s0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "egan-2007",
+      "title": "The role of dichotomous thinking and rigidity in perfectionism",
+      "authors": [
+        "Sarah J. Egan",
+        "Jan P. Piek",
+        "Murray J. Dyck",
+        "Clare S. Rees"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2007.02.002",
+      "url": "https://doi.org/10.1016/j.brat.2007.02.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "hoiles-2016-thesis",
+      "title": "A randomised controlled trial of guided self-help cognitive behaviour therapy for clinical perfectionism",
+      "authors": [
+        "Kimberley J. Hoiles"
+      ],
+      "publication_year": 2016,
+      "type": "book",
+      "doi": null,
+      "url": "https://curate.curtin.edu.au/articles/A_Randomised_Controlled_Trial_of_Guided_Self-Help_Cognitive_Behaviour_Therapy_for_Clinical_Perfectionism/31629757",
+      "publisher": "Curtin University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Unpublished PhD thesis. Its Study 2 is the full report of the trial published as Hoiles et al. 2022, written by the first author and supervised by a co-developer of CBT for perfectionism (an interest). Used only alongside the journal article's abstract."
+      }
+    },
+    {
+      "key": "hoiles-2022",
+      "title": "A pilot randomised controlled trial of guided self-help cognitive behaviour therapy for perfectionism: Impact on diagnostic status and comorbidity",
+      "authors": [
+        "Kimberley J. Hoiles",
+        "Clare S. Rees",
+        "Robert T. Kane",
+        "Joel Howell",
+        "Sarah J. Egan"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2022.101739",
+      "url": "https://doi.org/10.1016/j.jbtep.2022.101739",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "galloway-2021",
+      "title": "The efficacy of randomised controlled trials of cognitive behaviour therapy for perfectionism: a systematic review and meta-analysis",
+      "authors": [
+        "Ricky Galloway",
+        "Hunna Watson",
+        "Danyelle Greene",
+        "Roz Shafran",
+        "Sarah J. Egan"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1080/16506073.2021.1952302",
+      "url": "https://doi.org/10.1080/16506073.2021.1952302",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "egan-2014",
+      "title": "A randomised controlled trial of face to face versus pure online self-help cognitive behavioural treatment for perfectionism",
+      "authors": [
+        "Sarah J. Egan",
+        "Emily van Noort",
+        "Abby Chee",
+        "Robert T. Kane",
+        "Kimberley J. Hoiles",
+        "Roz Shafran",
+        "Tracey D. Wade"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2014.09.009",
+      "url": "https://doi.org/10.1016/j.brat.2014.09.009",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "oconnor-2025",
+      "title": "Beyond black and white: Reducing dichotomous thinking to foster intellectual humility",
+      "authors": [
+        "Peter J. O'Connor",
+        "Andrew Spark",
+        "Yasmin Awan",
+        "Jordan Moss",
+        "Jessica Chandra"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.tsc.2025.101841",
+      "url": "https://doi.org/10.1016/j.tsc.2025.101841",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Thinking Skills and Creativity"
+      }
+    },
+    {
+      "key": "alberts-2012",
+      "title": "Dealing with problematic eating behaviour. The effects of a mindfulness-based intervention on eating behaviour, food cravings, dichotomous thinking and body image concern",
+      "authors": [
+        "H. J. E. M. Alberts",
+        "R. Thewissen",
+        "L. Raes"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1016/j.appet.2012.01.009",
+      "url": "https://doi.org/10.1016/j.appet.2012.01.009",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Appetite"
+      }
+    },
+    {
+      "key": "adler-hershfield-2012",
+      "title": "Mixed emotional experience is associated with and precedes improvements in psychological well-being",
+      "authors": [
+        "Jonathan M. Adler",
+        "Hal E. Hershfield"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0035633",
+      "url": "https://doi.org/10.1371/journal.pone.0035633",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "spencer-rodgers-2004",
+      "title": "Dialectical self-esteem and East-West differences in psychological well-being",
+      "authors": [
+        "Julie Spencer-Rodgers",
+        "Kaiping Peng",
+        "Lei Wang",
+        "Yubo Hou"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204264243",
+      "url": "https://doi.org/10.1177/0146167204264243",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "peng-nisbett-1999",
+      "title": "Culture, dialectics, and reasoning about contradiction",
+      "authors": [
+        "Kaiping Peng",
+        "Richard E. Nisbett"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.54.9.741",
+      "url": "https://doi.org/10.1037/0003-066x.54.9.741",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "spencer-rodgers-2010",
+      "title": "Cultural differences in expectations of change and tolerance for contradiction: A decade of empirical research",
+      "authors": [
+        "Julie Spencer-Rodgers",
+        "Melissa J. Williams",
+        "Kaiping Peng"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1177/1088868310362982",
+      "url": "https://doi.org/10.1177/1088868310362982",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "chapman-2006",
+      "title": "Dialectical behavior therapy: Current indications and unique elements",
+      "authors": [
+        "Alexander L. Chapman"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2963469/",
+      "publisher": "Matrix Medical Communications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychiatry (Edgmont)",
+        "note": "Paraphrased only; quotes not re-verified."
+      }
+    },
+    {
+      "key": "rathus-2015",
+      "title": "Treatment acceptability study of Walking the Middle Path, a new DBT skills module for adolescents and their families",
+      "authors": [
+        "Jill Rathus",
+        "Bevin Campbell",
+        "Alec Miller",
+        "Heather Smith"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1176/appi.psychotherapy.2015.69.2.163",
+      "url": "https://doi.org/10.1176/appi.psychotherapy.2015.69.2.163",
+      "publisher": "American Psychiatric Association Publishing",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Journal of Psychotherapy"
+      }
+    },
+    {
+      "key": "greene-egan-2025",
+      "title": "The perfectionistic model of pro-environmental behaviour: testing the associations between perfectionism, dichotomous thinking, and the reported frequency of pro-environmental behaviours",
+      "authors": [
+        "Danyelle Greene",
+        "Sarah Egan"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s12144-025-08436-0",
+      "url": "https://doi.org/10.1007/s12144-025-08436-0",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Psychology"
+      }
+    },
+    {
+      "key": "egan-2012",
+      "title": "A clinical investigation of motivation to change standards and cognitions about failure in perfectionism",
+      "authors": [
+        "Sarah J. Egan",
+        "Jan P. Piek",
+        "Murray J. Dyck",
+        "Clare S. Rees",
+        "Martin S. Hagger"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1017/s135246581200063x",
+      "url": "https://doi.org/10.1017/s135246581200063x",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "james-rimes-2017",
+      "title": "Mindfulness-based cognitive therapy versus pure cognitive behavioural self-help for perfectionism: a pilot randomised study",
+      "authors": [
+        "Kirsty James",
+        "Katharine A. Rimes"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-017-0817-8",
+      "url": "https://doi.org/10.1007/s12671-017-0817-8",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "larimer-1999",
+      "title": "Relapse prevention: An overview of Marlatt's cognitive-behavioral model",
+      "authors": [
+        "Mary E. Larimer",
+        "Rebekka S. Palmer",
+        "G. Alan Marlatt"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6760427/",
+      "publisher": "National Institute on Alcohol Abuse and Alcoholism",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Alcohol Research & Health"
+      }
+    },
+    {
+      "key": "legge-daodejing",
+      "title": "The Tao Teh King (Daodejing), tr. James Legge",
+      "authors": [
+        "Laozi"
+      ],
+      "publication_year": 1891,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "James Legge",
+        "note": "Sacred Books of the East, vol. 39 (1891). Chapters 2 and 58."
+      }
+    },
+    {
+      "key": "chan-sep-laozi",
+      "title": "Laozi",
+      "authors": [
+        "Alan Chan"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/laozi/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Substantive revision 22 October 2025."
+      }
+    },
+    {
+      "key": "aristotle-ne-1-ross",
+      "title": "Nicomachean Ethics, Book I (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Aristotle/nicomachaen.1.i.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908. Book I, chapter 3."
+      }
+    },
+    {
+      "key": "aristotle-ne-2-ross",
+      "title": "Nicomachean Ethics, Book II (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908. Book II, chapters 6 and 9."
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2001, revised 2026. Sections 3.2, 5.1 and 5.2."
+      }
+    },
+    {
+      "key": "sujato-an-8-6",
+      "title": "Dutiyalokadhamma Sutta: Worldly Conditions (2nd) (AN 8.6), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/an8.6/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "sujato-sn-56-11",
+      "title": "Dhammacakkappavattana Sutta: Rolling Forth the Wheel of Dhamma (SN 56.11), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn56.11/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "sujato-sn-12-15",
+      "title": "Kaccānagotta Sutta: With Kaccānagotta (SN 12.15), tr. Bhikkhu Sujato",
+      "authors": [
+        "Bhikkhu Sujato"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://suttacentral.net/sn12.15/en/sujato",
+      "publisher": "SuttaCentral",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Sujato"
+      }
+    },
+    {
+      "key": "siderits-sep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Mark Siderits"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2011; substantive revision 2023."
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "troy-2013",
+      "title": "A person-by-situation approach to emotion regulation: Cognitive reappraisal can either help or hurt, depending on the context",
+      "authors": [
+        "A. S. Troy",
+        "A. J. Shallcross",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613496434",
+      "url": "https://doi.org/10.1177/0956797613496434",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "willroth-2025",
+      "title": "Preregistered direct replication and extension of \"The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being\"",
+      "authors": [
+        "E. C. Willroth",
+        "G. Young",
+        "B. Q. Ford",
+        "A. Troy",
+        "D. Swierzewicz",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/09567976251335567",
+      "url": "https://doi.org/10.1177/09567976251335567",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "lethbridge-2011",
+      "title": "The role of perfectionism, dichotomous thinking, shape and weight overvaluation, and conditional goal setting in eating disorders",
+      "authors": [
+        "Jessica Lethbridge",
+        "Hunna J. Watson",
+        "Sarah J. Egan",
+        "Helen Street",
+        "Paula R. Nathan"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1016/j.eatbeh.2011.04.003",
+      "url": "https://doi.org/10.1016/j.eatbeh.2011.04.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Eating Behaviors"
+      }
+    },
+    {
+      "key": "oshio-2012",
+      "title": "An all-or-nothing thinking turns into darkness: Relations between dichotomous thinking and personality disorders",
+      "authors": [
+        "Atsushi Oshio"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1111/j.1468-5884.2012.00515.x",
+      "url": "https://doi.org/10.1111/j.1468-5884.2012.00515.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Japanese Psychological Research"
+      }
+    },
+    {
+      "key": "mieda-2023",
+      "title": "Association between individual differences in dichotomous thinking and current and childhood high-crime environments",
+      "authors": [
+        "Takahiro Mieda",
+        "Shinya Yoshino",
+        "Atsushi Oshio"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/14747049231218726",
+      "url": "https://doi.org/10.1177/14747049231218726",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Evolutionary Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Seeing the shades of grey is an adapted practice, not a tested protocol: instead of putting a result, a day or a person into one of two boxes, you place it on a line from 0 to 100, split the verdict into parts and rate each. It comes from the CBT \"continuum technique\".",
+      "scope": "The routine as adapted for this item; each part has its own source, the whole sequence has none.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The continuum is a therapist-led method; this self-help sequence has never been tested as a whole (FC-023, FC-039)."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "Continuum methods, pp. 270-271",
+          "evidence_summary": "Describes the continuum as charting the ground between two extreme beliefs, to move people towards balanced middle-range beliefs.",
+          "source_excerpt": "One of the purposes of a continuum is to shift absolutistic beliefs to more balanced mid-range beliefs"
+        },
+        {
+          "source": "james-barton-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls the continuum technique a well-known CBT method for changing core beliefs.",
+          "source_excerpt": "the continuum technique, a well-known CBT method for targeting, evaluating and changing core beliefs"
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, all-or-nothing item",
+          "evidence_summary": "Contrasts all-or-nothing thinking with seeing shades of grey.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Padesky, a CBT clinician, describes rating the quality you want on a one-way 0 to 100 line, and splitting a big judgement into concrete parts, each line's ends set at complete absence and perfect achievement. She also uses two-way charts.",
+      "scope": "One clinician's description of a method used in therapy, built on case examples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Describes the method; says nothing about whether it works on its own."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 270-273",
+          "evidence_summary": "Recommends one-way 0-100% scales and criteria continua with absolute ends, and describes two-dimensional charts.",
+          "source_excerpt": "It is critically important to define the criteria continua in absolute extremes at the endpoints"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The everyday name \"thinking in shades of grey\" was made popular by self-help books. A CBT questionnaire on thinking errors describes all-or-nothing thinking as seeing things as good or bad rather than in \"shades of gray\".",
+      "scope": "The name and its everyday meaning; not evidence about the practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link to Burns's self-help writing rests on a paper citing his list; his own text was not read."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Introduction and item text",
+          "evidence_summary": "Says the list of thinking errors was expanded by Burns and contrasts all-or-nothing thinking with shades of gray.",
+          "source_excerpt": null
+        },
+        {
+          "source": "apa-dichotomous-thinking",
+          "stance": "supports",
+          "source_locator": "Entry",
+          "evidence_summary": "Defines dichotomous thinking as thinking in polar opposites.",
+          "source_excerpt": "the tendency to think in terms of polar opposites"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Padesky, a CBT clinician, noticed that people rate themselves less extremely on the concrete parts of a judgement than on the overall verdict, and that the gap shows harsh \"scoring rules\": good things get erased and bad things count forever.",
+      "scope": "A clinician's observation in therapy, illustrated by one case.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view from clinical practice, never measured."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 271-272",
+          "evidence_summary": "Notes people rate themselves less extremely on concrete criteria; a client describes good things being erased and bad things counting forever.",
+          "source_excerpt": "clients are less likely to rate themselves extremely on the more concrete behavioural criteria"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Teasdale and colleagues suggest, from their trial, that cognitive therapy may stop depression coming back by changing how people process upsetting material (less all-or-nothing) rather than what they believe.",
+      "scope": "Adults whose depression had partly but not fully lifted, in one trial; the authors' reading of their results.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The authors' interpretation, using a stand-in measure (ticking extreme answer boxes), not a direct test."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concludes therapy may work by changing the way people process material, not the content of their beliefs.",
+          "source_excerpt": "CT may prevent relapse by training patients to change the way that they process depression-related material"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "On Gilbert's view, thinking errors such as two-box judging come from fast, \"better safe than sorry\" responses to threat, so they reflect basic brain design and not personal irrationality.",
+      "scope": "An evolutionary theory about thinking errors in general.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A theory paper with no data; a view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues thinking errors come from fast defensive processing tuned to threat.",
+          "source_excerpt": "a reflection of basic brain design and not personal irrationality"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "CBT models of perfectionism see all-or-nothing thinking as one of the processes that keep perfectionism going, and CBT for perfectionism gives it its own module.",
+      "scope": "A clinical model of perfectionism.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The model comes from the developer group and rests on same-time links, not tests of this one process."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Model",
+          "evidence_summary": "Describes perfectionism as kept going by a biased way of judging oneself against demanding standards.",
+          "source_excerpt": null
+        },
+        {
+          "source": "egan-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says dichotomous thinking is theoretically linked to perfectionism.",
+          "source_excerpt": "theoretically linked to perfectionism"
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 102, Table 4",
+          "evidence_summary": "The trial's full report lists a week on all-or-nothing thinking with a behavioural experiment and continuums.",
+          "source_excerpt": "All or Nothing Thinking"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In one small pilot trial (40 adults with high perfectionism, most also with an anxiety, mood or eating-related diagnosis), 8 weeks of guided self-help CBT for perfectionism lowered all-or-nothing thinking more than a waitlist (a group not yet helped); it held at 4 months.",
+      "scope": "Adults with high perfectionism at one university clinic in Perth, Australia; a whole programme, run and supervised by its developers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The often-quoted effect size is the treated group's own before-and-after change, not the gap from the waitlist.",
+        "No control group at follow-up; the therapist was a trainee (the first author); the groups differed in how many were women (55% vs 85%).",
+        "Most treated people did not change reliably on all-or-nothing thinking (FC-010)."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Forty people with high perfectionism were randomised to guided self-help or waitlist; dichotomous thinking fell and the change held at 4 months.",
+          "source_excerpt": "maintained at 4 month follow-up"
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 100, 115-120",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: calls of 15 minutes or less, a group-by-time effect on dichotomous thinking, and little change on the waitlist.",
+          "source_excerpt": "Each contact was no longer than 15 minutes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In that programme all-or-nothing thinking got one week of the eight, with homework of a small real-life test and continuum exercises; the other weeks covered other topics, so which part lowered all-or-nothing thinking is unknown.",
+      "scope": "The one trial's programme plan.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The module plan comes from the trial's full report (thesis), as the journal article could not be read."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The trial tested a whole guided self-help CBT-for-perfectionism programme against a waitlist.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 102, Table 4; p. 112",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: week 4 covered all-or-nothing thinking with a behavioural experiment and continuums; other weeks covered other topics.",
+          "source_excerpt": "Challenging dichotomous thinking via behavioural experiments and continuums"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "In that trial most treated people showed no reliable change (one bigger than normal ups and downs) in all-or-nothing thinking: 12 of 17 were unchanged, not significantly better than the waitlist (people not yet helped). At 4 months 8 of 17 had improved, with no control group.",
+      "scope": "The one pilot trial; small numbers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small numbers make this test weak in both directions; the figures come from the trial's full report."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes the small sample and no control group at follow-up.",
+          "source_excerpt": "The sample size was small, and there was no control condition at follow-up"
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 123-124, Tables 16-17",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: 12 of 17 treated people unchanged on dichotomous thinking; no significant difference from waitlist.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Homework fell off in that trial: in the all-or-nothing week everyone who reported did the reading, but only 4 of 15 did all the exercises and 4 did none.",
+      "scope": "About 15 people's own reports in one trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-reported; time spent per exercise was asked but not reported."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A guided self-help format in a small sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 112, Table 9; p. 141",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: readings done by all, exercises done fully by 4 of 15; the author notes exercises were increasingly skipped.",
+          "source_excerpt": "were increasingly not completed by some participants"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "The trial says nothing about people it left out: those with serious suicidal thoughts, psychosis (losing touch with reality), alcohol or drug dependence, very low weight or severely restricted eating, or anyone already in therapy. It ran in one clinic in Perth.",
+      "scope": "Who the one trial did and did not include.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The exclusion list is in the trial's full report only."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Forty people with high perfectionism, most with a diagnosis.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 91-93, 103",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: lists the exclusions and the university clinic setting.",
+          "source_excerpt": "Serious suicide ideation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "In that trial the main clinical perfectionism questionnaire did not fall more than on the waitlist at the trial's own strict threshold, though concern over mistakes and personal standards did. So even for perfectionism the evidence is mixed.",
+      "scope": "One small trial with a strict correction for many outcomes.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A caveat for the perfectionism link, not proof the programme fails; across 15 trials perfectionism did fall (FC-014)."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports personal standards and concern over mistakes as the perfectionism outcomes that improved.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 115, 117, 140",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: the main clinical perfectionism measure did not pass the corrected threshold.",
+          "source_excerpt": "was not supported"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "Across 15 randomised trials of CBT for perfectionism (912 people, average age 23; self-help and face-to-face), perfectionism fell by medium to large amounts and depression by a medium amount. All-or-nothing thinking was not pooled.",
+      "scope": "Mostly young adults; whole programmes, not single exercises.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A review by the developer group; few trials, no comparison with other active treatments."
+      ],
+      "evidence": [
+        {
+          "source": "galloway-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled 15 randomised trials of CBT for perfectionism and found medium to large drops in perfectionism.",
+          "source_excerpt": "Limitations included the small number of trials included and lack of active treatment comparisons"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In one trial of 52 people, online self-help CBT for perfectionism with no therapist contact lowered perfectionism but not depression, anxiety or stress, and face-to-face therapy did better on perfectionism by follow-up.",
+      "scope": "One small trial (16 people in the online group), developer group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A hint that self-help alone does less; one small trial."
+      ],
+      "evidence": [
+        {
+          "source": "egan-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The pure online group showed no significant change in depression, anxiety or stress; face-to-face did better at follow-up.",
+          "source_excerpt": "The face-to-face group was statistically superior to the pure online self-help group at follow-up"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In 158 people whose depression had partly but not fully lifted, therapist-led cognitive therapy lowered how often people ticked extreme answers like \"totally agree\", and that drop helped explain fewer relapses; the content of their beliefs did not.",
+      "scope": "Adults whose depression had partly but not fully lifted, with a therapist.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Uses ticking extreme boxes as a stand-in for all-or-nothing thinking; says nothing about this exercise."
+      ],
+      "evidence": [
+        {
+          "source": "teasdale-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Extreme answering predicted relapse and changed with therapy, meeting tests for explaining its effect.",
+          "source_excerpt": "conformity to mediational criteria"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "In one experiment with 445 people, a short \"dialectical thinking\" task (seeing how opposite views can each hold some truth) raised intellectual humility (openness to being wrong) versus a contrasting task; the authors say it worked by lowering all-or-nothing thinking.",
+      "scope": "One lab experiment, measured in the moment.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Abstract only: the task and sample details are unknown.",
+        "The abstract does not say the black-and-white task raised all-or-nothing thinking."
+      ],
+      "evidence": [
+        {
+          "source": "oconnor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The dialectical thinking task increased intellectual humility by decreasing dichotomous thinking.",
+          "source_excerpt": "the dialectical thinking treatment increased intellectual humility was by decreasing dichotomous thinking"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In one small trial, 26 women with problem eating (not a clinical group) were randomised to an 8-week mindfulness-based eating course or a waitlist; the course group had bigger drops in all-or-nothing thinking, food cravings and body-image concern.",
+      "scope": "26 women, eating-focused.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A whole mindfulness course, not labelling a thought; abstract only; don't apply it beyond eating."
+      ],
+      "evidence": [
+        {
+          "source": "alberts-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The course group showed greater drops in cravings, dichotomous thinking and body image concern.",
+          "source_excerpt": "significantly greater decreases in food cravings, dichotomous thinking, body image concern"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "In 47 adults in therapy, feeling happiness together with sadness, coded from their own writing, went with and came before gains in well-being.",
+      "scope": "Adults in therapy; observational.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "About mixed feelings, not a both/and exercise; a link, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "adler-hershfield-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mixed happiness and sadness went with, and came before, improvements in well-being.",
+          "source_excerpt": "Changes in mixed emotional experience preceded improvements in well-being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "\"Both/and\" is not automatically good for how people see themselves: across four studies, a more two-sided view of oneself went with more mixed self-ratings and, when prompted, with lower psychological adjustment (how well people were coping).",
+      "scope": "Cultural self-esteem studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Its link to a both/and sentence about one event is an inference; it does not show both/and thinking harms."
+      ],
+      "evidence": [
+        {
+          "source": "spencer-rodgers-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More dialectical self-views went with more mixed self-attitudes and, when primed, lower adjustment.",
+          "source_excerpt": "increased dialecticism was related to decreased psychological adjustment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "How people handle seeming contradictions differs by culture: in Peng and Nisbett's studies Chinese participants accepted both of two opposed statements more, while Americans took one side; later work links this to culture.",
+      "scope": "Cross-cultural lab studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Context only: says both/and thinking is shaped by culture, not that it is better; never applied to one person."
+      ],
+      "evidence": [
+        {
+          "source": "peng-nisbett-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Americans polarised and Chinese participants were moderately accepting of both opposed propositions.",
+          "source_excerpt": "Americans polarized their views and Chinese were moderately accepting of both propositions"
+        },
+        {
+          "source": "spencer-rodgers-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A decade of research replicated and expanded the core finding.",
+          "source_excerpt": "replicated and expanded on the core finding"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "definition",
+      "statement": "DBT (dialectical behaviour therapy) is built on dialectics, the idea that opposing forces, like acceptance and change, can be held in balance. Its \"Walking the Middle Path\" module for teenagers and families was rated acceptable by 50 people, with no outcome data.",
+      "scope": "A therapy's view, and one acceptability survey.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view; the module study measured acceptability only."
+      ],
+      "evidence": [
+        {
+          "source": "chapman-2006",
+          "stance": "supports",
+          "source_locator": "Dialectical philosophy in DBT",
+          "evidence_summary": "Describes the dialectical view of opposing forces and synthesis, especially acceptance and change (paraphrased).",
+          "source_excerpt": null
+        },
+        {
+          "source": "rathus-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fifty people in DBT rated the module highly acceptable.",
+          "source_excerpt": "Results indicated high ratings of acceptability"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "No study has tested the continuum or shades-of-grey exercise on its own for all-or-nothing thinking. When the programme's developers call continuum work a proven treatment, the evidence behind it is the whole programme.",
+      "scope": "The whole evidence base found by two targeted searches.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence, not proof that no study exists."
+      ],
+      "evidence": [
+        {
+          "source": "greene-egan-2025",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The developers call continuum work a key proven treatment, citing their own manual.",
+          "source_excerpt": "a key proven treatment for dichotomous thinking"
+        },
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The only trial with dichotomous thinking as an outcome tested a whole programme.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 102, Table 4",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: continuum work was one week's homework among eight modules.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "On Padesky's view, continuum work on deep beliefs about the self suits people with basic therapy skills and is usually repeated over weeks or months in therapy. James and Barton warn that care must be taken with such beliefs.",
+      "scope": "Two clinicians' guidance for therapy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Guidance, not tests."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 272-274",
+          "evidence_summary": "Says these methods suit people who have mastered basic skills and are repeated over weeks or months.",
+          "source_excerpt": "Continuum work is usually done repeatedly over weeks or even months in therapy"
+        },
+        {
+          "source": "james-barton-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Warns that care is needed when working with core beliefs.",
+          "source_excerpt": "care must be taken when working at this level of cognition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "In a qualitative study, people with clinical perfectionism listed many costs but also many benefits of it, and most said they would prefer not to change it. They described all-or-nothing thinking and raising their standards after failure.",
+      "scope": "One clinical group compared with athletes; open answers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Qualitative, abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "egan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Most preferred not to change their perfectionism; they also reported dichotomous thinking.",
+          "source_excerpt": "the majority stated that they would prefer not to change their perfectionism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "In one study of 252 people (a clinical group, athletes and students), all-or-nothing thinking was the strongest predictor of the distressing kind of perfectionism and was less linked to the healthier kind.",
+      "scope": "One cross-sectional survey.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A link at one time point, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "egan-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dichotomous thinking was the variable most predictive of negative perfectionism.",
+          "source_excerpt": "Dichotomous thinking emerged as the variable most predictive of negative perfectionism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "In 60 students troubled by perfectionism, a mindfulness-based course lowered perfectionism more than a CBT self-help guide, and gains in self-compassion explained the difference; all-or-nothing thinking was not measured.",
+      "scope": "Students; one pilot.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No all-or-nothing measure; a hint that self-compassion may do its own work."
+      ],
+      "evidence": [
+        {
+          "source": "james-rimes-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Changes in self-compassion explained the difference between groups.",
+          "source_excerpt": "Pre-post changes in self-compassion significantly mediated the group differences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "mechanism",
+      "statement": "In relapse-prevention models, one slip can bring guilt and a sense of total failure, making a full relapse more likely. The \"I've blown it\" moment is where a graded view might help, but that has not been tested.",
+      "scope": "A clinical model of relapse, mostly drinking.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Using a scale at that moment is an untested inference."
+      ],
+      "evidence": [
+        {
+          "source": "larimer-1999",
+          "stance": "supports",
+          "source_locator": "Abstinence violation effect",
+          "evidence_summary": "Lapses seen as personal failure bring guilt that can lead to more drinking; therapy reframes lapses as mistakes.",
+          "source_excerpt": "not as failures"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "mechanism",
+      "statement": "The Daodejing's view (ch. 2): opposites give rise to each other. Chan reads the text as saying good and bad are relative, that drawing distinctions is not itself the problem, and that trouble starts when one side is ranked as always better.",
+      "scope": "An ancient Taoist text and one scholar's reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view about how opposites relate, not about all-or-nothing thinking in the CBT sense; a parallel only."
+      ],
+      "evidence": [
+        {
+          "source": "legge-daodejing",
+          "stance": "supports",
+          "source_locator": "Ch. 2",
+          "evidence_summary": "Says opposites give birth to the idea of each other.",
+          "source_excerpt": "existence and non-existence give birth the one to (the idea of) the other"
+        },
+        {
+          "source": "chan-sep-laozi",
+          "stance": "supports",
+          "source_locator": "Section on ch. 2",
+          "evidence_summary": "Reads good and bad as relative and distinctions as not necessarily problematic.",
+          "source_excerpt": "distinctions as such are not necessarily problematic"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "mechanism",
+      "statement": "The Daodejing's view (ch. 58), in Legge's translation: \"Misery!--happiness is to be found by its side! Happiness!--misery lurks beneath it!\"",
+      "scope": "An ancient Taoist text, one translation.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Primary text only, with no scholarly reading; a parallel only."
+      ],
+      "evidence": [
+        {
+          "source": "legge-daodejing",
+          "stance": "supports",
+          "source_locator": "Ch. 58",
+          "evidence_summary": "The text's own words on misery and happiness sitting side by side.",
+          "source_excerpt": "Misery!--happiness is to be found by its side!"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "mechanism",
+      "statement": "Aristotle's view: look for only as much precision as the subject allows, since in human affairs many things hold \"for the most part\"; someone who strays a little from goodness is not blamed. Kraut reads him the same way.",
+      "scope": "Aristotle's ethics and one scholar's reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Aristotle wrote about ethics and character, not about rating a result; a parallel only. Overlaps the golden-mean concept."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1-ross",
+          "stance": "supports",
+          "source_locator": "Book I, ch. 3",
+          "evidence_summary": "Advises precision only as far as the subject allows.",
+          "source_excerpt": "look for precision in each class of things just so far as the nature of the subject admits"
+        },
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 9",
+          "evidence_summary": "Says someone who deviates a little from goodness is not blamed.",
+          "source_excerpt": "deviates little from goodness is not blamed"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Reads Aristotle as content with conclusions that hold for the most part.",
+          "source_excerpt": "conclusions that hold only for the most part"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "mechanism",
+      "statement": "One early Buddhist text (AN 8.6) teaches that for a trained disciple who reflects that gain and loss, praise and blame are impermanent, these don't take over the mind, and they no longer favour one and oppose the other.",
+      "scope": "One early Buddhist text, one translation.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "About reflecting on impermanence, not labelling a thought or rating on a scale; a loose parallel only."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-an-8-6",
+          "stance": "supports",
+          "source_locator": "Whole discourse",
+          "evidence_summary": "A trained disciple reflects that worldly conditions are impermanent, and they don't occupy the mind.",
+          "source_excerpt": "They don't favor praise or oppose blame"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Often believed: the continuum technique is a proven treatment for black-and-white thinking. Correction: only a whole programme has been tested, in one small pilot, and most treated people showed no reliable change on all-or-nothing thinking.",
+      "scope": "A correction to a common belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The belief comes from the developers' own summaries; the counter-evidence is one small trial."
+      ],
+      "evidence": [
+        {
+          "source": "greene-egan-2025",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Origin of the belief: the developers call continuum work a key proven treatment.",
+          "source_excerpt": "a key proven treatment for dichotomous thinking"
+        },
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The only trial tested a whole programme, in a small sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 123, Table 16",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: 12 of 17 treated people unchanged; not significantly different from waitlist.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "Often believed: shades of grey means looking on the bright side. Correction: the ends are complete absence and perfection, so honest ratings can be low (one client moved only from 0 to 5%, which still counted), and some things really are all-or-nothing.",
+      "scope": "A correction to a common belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The confusion with positive thinking is the researcher's reading, not a documented source."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 271-272",
+          "evidence_summary": "Ends set at complete absence and perfection; a client's move to 5% still counted.",
+          "source_excerpt": "eventually rated herself as 5% lovable"
+        },
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 6",
+          "evidence_summary": "Some acts have no right amount at all.",
+          "source_excerpt": "It is not possible, then, ever to be right with regard to them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "Often believed: the Buddhist middle way teaches seeing things in shades of grey. Correction: in the early texts the middle way lies between indulgence and self-punishment (SN 56.11) and between views about existence (SN 12.15), not moderate judging.",
+      "scope": "A correction to a common belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "One translation of each text."
+      ],
+      "evidence": [
+        {
+          "source": "sujato-sn-56-11",
+          "stance": "supports",
+          "source_locator": "Opening",
+          "evidence_summary": "The middle way avoids indulgence in sensual pleasure and self-mortification.",
+          "source_excerpt": "the middle way of practice"
+        },
+        {
+          "source": "sujato-sn-12-15",
+          "stance": "supports",
+          "source_locator": "Whole discourse",
+          "evidence_summary": "Describes 'all exists' and 'all does not exist' as two extremes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Middle path",
+          "evidence_summary": "Reads the middle path as between eternalism and annihilationism.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Often believed: Aristotle says pick the middle of everything, or his mean cures black-and-white thinking. Correction: on his view some acts have no right amount at all, the mean is not a halfway point, and it is not a way of making decisions.",
+      "scope": "A correction to a common belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The belief's origin (\"everything in moderation\") is popular wording."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 6",
+          "evidence_summary": "Some acts, like theft and murder, have no right amount.",
+          "source_excerpt": "It is not possible, then, ever to be right with regard to them"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 5.1-5.2",
+          "evidence_summary": "The mean is not an arithmetic midpoint and not a decision procedure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Not known: whether it helps outside perfectionism; whether it helps done alone from a chat, since the trial had weekly therapist calls and online self-help did less in another trial; whether the trial replicates; and whether the both/and and mindfulness findings carry over.",
+      "scope": "Gaps stated from the cleared studies' own designs.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A small sample with high perfectionism and no control at follow-up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "egan-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pure online self-help did less than face-to-face.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oconnor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A single lab experiment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "alberts-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "26 women, eating-focused.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 100",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: weekly therapist calls of up to 15 minutes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "The steps are adapted from several sources and the sequence has never been tested. Only the small real-life test was part of a tested programme; the 0 to 100 line and splitting into parts come from one clinician's cases; the rest are views or suggestions.",
+      "scope": "Where each step comes from.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A map of sources, not a test of any step."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 270-274",
+          "evidence_summary": "Source of the extreme ends, parts, scoring rules and weekly ratings, all in therapy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 102, Table 4",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: week 4 homework of a behavioural experiment and continuums.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oconnor-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The both/and step's nearest support: one lab task.",
+          "source_excerpt": null
+        },
+        {
+          "source": "alberts-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The labelling step's nearest support: a whole mindfulness course.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "statement": "No dose has been tested for the exercise on its own. The one programme ran 8 weeks with a weekly call of up to 15 minutes and gave all-or-nothing thinking one week of the eight. Padesky's view: repeat it over weeks, rate weekly, and use it when absolute judgements show up.",
+      "scope": "A whole programme's length plus a clinician's advice for therapy.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The 8 weeks belongs to a whole programme, not this exercise; time per exercise was not reported."
+      ],
+      "evidence": [
+        {
+          "source": "hoiles-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An 8-week guided self-help programme compared with a waitlist, followed up at 4 months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 99-102",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: an 8-week programme with calls of up to 15 minutes; all-or-nothing thinking in week 4 only.",
+          "source_excerpt": "The 8-week intervention"
+        },
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 272-274",
+          "evidence_summary": "Advises repeating continuum work over weeks, weekly ratings, and using it whenever absolute judgements appear.",
+          "source_excerpt": "rate the new schemas being formed on a weekly basis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "A thinking exercise is not a safety plan: when someone talks of suicide, self-harm or not being safe, Zeph follows its safety path. Hopelessness and low mood are real, if modest, warning signs, and the one trial left out people with serious suicidal thoughts.",
+      "scope": "Zeph's safety rule, joined to a risk finding and a trial exclusion.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Says nothing about the practice causing harm; the practice is simply untested in a crisis."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depression and hopelessness predict suicidal thoughts and behaviour, more weakly than expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "pp. 93, 103",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: serious suicidal thoughts were an exclusion, and those people were referred on.",
+          "source_excerpt": "Serious suicide ideation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "Some things really are all-or-nothing: putting harm, abuse, danger or a firm safety rule on a sliding scale may make it sound minor and could add blame. On Aristotle's view some acts have no right amount; a related reappraisal finding is contested.",
+      "scope": "A philosopher's view and a contested study, joined to this practice by inference.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study tests a scale exercise on harm; worded as may not suit, never as proven to harm."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 6",
+          "evidence_summary": "Some acts have no right amount at all.",
+          "source_excerpt": "It is not possible, then, ever to be right with regard to them"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "The mean takes particular circumstances into account.",
+          "source_excerpt": null
+        },
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under stress people could act on, better reappraisal ability went with more depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "willroth-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A preregistered repeat of a related daily-life finding failed to replicate.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "When the two boxes are about someone's whole worth and they feel very low or hopeless, rating themselves may bring painfully low numbers: in Padesky's case a client first rated herself 0% lovable, and clinicians call this careful, repeated therapy work.",
+      "scope": "Clinicians' views and one case.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study of self-help rating of worth; may not suit, never 'harms'."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 271-273",
+          "evidence_summary": "A client first rated herself 0% lovable; first ratings are usually extreme.",
+          "source_excerpt": "initially evaluated herself as 0% lovable"
+        },
+        {
+          "source": "james-barton-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Care must be taken when working with beliefs about the self.",
+          "source_excerpt": "care must be taken when working at this level of cognition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "When all-or-nothing thinking is about food, weight or body and eating seems very restricted or out of control, a self-help exercise may not suit: it is linked with eating problems, the trial left out very low weight, and the mindfulness study was non-clinical.",
+      "scope": "Untested in this group, not shown to harm.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Exclusions and a correlation show the practice is untested here, nothing more."
+      ],
+      "evidence": [
+        {
+          "source": "lethbridge-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dichotomous thinking was higher in women with eating problems and predicted symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "alberts-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The mindfulness study used a non-clinical sample.",
+          "source_excerpt": "non-clinical sample"
+        },
+        {
+          "source": "hoiles-2016-thesis",
+          "stance": "supports",
+          "source_locator": "p. 93",
+          "evidence_summary": "In the trial's full report (the first author's PhD thesis); the published article may analyse things slightly differently: very low body weight was an exclusion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "statement": "Two-box sorting is not always a fault, and some choices really are two-way, like take the job or not; a 0 to 100 scale doesn't fit a yes-or-no decision. Gilbert sees quick sorting as a threat response, and surveys link it to quick decisions.",
+      "scope": "A theory paper and correlational surveys.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Using something else for real choices is an inference."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sees thinking errors as fast defensive responses.",
+          "source_excerpt": "fast track defensive algorithms"
+        },
+        {
+          "source": "oshio-2012",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Suggests this thinking style may help quick decisions.",
+          "source_excerpt": "this thinking style may be useful for quick decision-making"
+        },
+        {
+          "source": "mieda-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links growing up in a high-crime area to more dichotomous thinking.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "statement": "Rating a specific person who hurt them (\"how bad was he, really?\") is not a self-help task: it may bring up painful memories and could drift into excusing harm. In Padesky's one case this was done only inside therapy. This is an inference.",
+      "scope": "An inference from one therapy case.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source tests or warns about this directly."
+      ],
+      "evidence": [
+        {
+          "source": "padesky-1994",
+          "stance": "supports",
+          "source_locator": "pp. 271-272",
+          "evidence_summary": "In one case, a relative who had abused the client was placed on the line inside therapy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "james-barton-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Care must be taken with core-belief work.",
+          "source_excerpt": "care must be taken when working at this level of cognition"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T07:51:55.355142+00:00"
+  }
+}

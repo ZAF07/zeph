@@ -58,7 +58,8 @@
       "Often confused with rejection sensitivity, a tendency to anxiously expect, readily see and overreact to rejection in any relationship; it is measured as expecting rejection, not as a pull toward closeness with the people someone depends on. It also overlaps with neuroticism (a general tendency to feel negative emotions like worry and sadness), but attachment anxiety is about close relationships.",
       "More reassurance is not a cure. A partner's reassurance helps in the moment, but asking for it again and again is linked to low mood and somewhat to being rejected, and changing one's own expectations is a slower, separate process. Zeph should not promise that reassurance will make the worry go away.",
       "There is little evidence for a doomed \"anxious-avoidant trap\". One 1994 study of dating couples, which sorted people into style groups, found partners were not paired at random, and that relationships of women in the anxious group and of men in the avoidant group were surprisingly stable over three years. That does not show a universal or doomed trap.",
-      "Most evidence is from questionnaires people fill in about themselves, mostly with students and couples in Western countries, and the model did not work the same way in every culture. Zeph should not draw conclusions about a person from their culture or gender."
+      "Most evidence is from questionnaires people fill in about themselves, mostly with students and couples in Western countries, and the model did not work the same way in every culture. Zeph should not draw conclusions about a person from their culture or gender.",
+      "No single route explains it. A parent's struggles, life with other kids, harsh treatment, adult relationships and an inborn tilt each go with it only modestly, and none is known to cause it. The origins are possibilities to explore with the person, never an account of their past."
     ],
     "aliases": [
       "attachment anxiety",
@@ -68,8 +69,31 @@
       "anxious-preoccupied attachment",
       "fear of being abandoned in relationships"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "A struggling parent, a hard time with peers",
+        "looked_like": "A parent's low mood can have grown heavier over the years, and getting along with other kids can have got harder, and feeling steady and wanted may not have come easily.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "route": "Harsh or hurtful treatment growing up",
+        "looked_like": "Growing up can have included being treated harshly or hurt with words, which is linked to worrying more later about being left or let down.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "route": "An inborn tilt toward worry",
+        "looked_like": "Some people may start out more prone to worry in general, so there may be no clear event in their past that explains why closeness feels uncertain.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "route": "Cold or hostile adult relationships",
+        "looked_like": "Relationships in early adulthood can have had little warmth and a lot of fighting, so closeness did not get much chance to feel safe.",
+        "fact_check_id": "FC-034"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "mikulincer-shaver-2012",
@@ -274,6 +298,129 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "fraley-2013",
+      "title": "Interpersonal and genetic origins of adult attachment styles: A longitudinal study from infancy to early adulthood",
+      "authors": [
+        "R. Chris Fraley",
+        "Glenn I. Roisman",
+        "Cathryn Booth-LaForce",
+        "Margaret Tresch Owen",
+        "Ashley S. Holland"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031435",
+      "url": "https://doi.org/10.1037/a0031435",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "picardi-2011",
+      "title": "A Twin Study of Attachment Style in Young Adults",
+      "authors": [
+        "Angelo Picardi",
+        "Corrado Fagnani",
+        "Lorenza Nisticò",
+        "Maria Antonietta Stazi"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2010.00707.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2010.00707.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "donnellan-2008",
+      "title": "Genes, Personality, and Attachment in Adults: A Multivariate Behavioral Genetic Analysis",
+      "authors": [
+        "M. Brent Donnellan",
+        "S. Alexandra Burt",
+        "Alytia A. Levendosky",
+        "Kelly L. Klump"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1177/0146167207309199",
+      "url": "https://doi.org/10.1177/0146167207309199",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "li-2026",
+      "title": "Childhood Maltreatment and Adult Attachment: A Three-Level Meta-Analytic Review",
+      "authors": [
+        "Song Li",
+        "Yuanxiao Ma",
+        "Xiaojun Cao",
+        "Junjun Liu",
+        "Yueyang Qi",
+        "Xu Chen"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1177/15248380261455767",
+      "url": "https://doi.org/10.1177/15248380261455767",
+      "publisher": "SAGE",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trauma, Violence, & Abuse"
+      }
+    },
+    {
+      "key": "dinero-2008",
+      "title": "Influence of family of origin and adult romantic partners on romantic attachment security",
+      "authors": [
+        "Rachel E. Dinero",
+        "Rand D. Conger",
+        "Phillip R. Shaver",
+        "Keith F. Widaman",
+        "Dannelle Larsen-Rife"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0012506",
+      "url": "https://doi.org/10.1037/a0012506",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology"
+      }
+    },
+    {
+      "key": "davila-1999",
+      "title": "Attachment change processes in the early years of marriage",
+      "authors": [
+        "Joanne Davila",
+        "Benjamin R. Karney",
+        "Thomas N. Bradbury"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.5.783",
+      "url": "https://doi.org/10.1037/0022-3514.76.5.783",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
       }
     }
   ],
@@ -547,10 +694,150 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "In a US study that followed about 700 people from birth to 18, adult attachment anxiety was linked to a mother's low mood getting worse over the years and to a child's social skills with other kids getting weaker. All the links were small.",
+      "scope": "One US cohort followed from birth to age 18, mostly mothers' reports and observations.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It shows what went with later anxiety, not what caused it.",
+        "The links were small, so most people with these childhoods are not highly anxious."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Results (full text)",
+          "evidence_summary": "Adult attachment anxiety was predicted by a rising trend in maternal depressive symptoms and a falling trend in the child's social competence; the authors call the effects relatively small.",
+          "source_excerpt": "in absolute terms, the associations we reported were relatively small"
+        },
+        {
+          "source": "fraley-roisman-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links with early caregiving are weak and inconsistent; early experiences do not determine adult outcomes.",
+          "source_excerpt": "early experiences do not determine adult outcomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "Twin studies find attachment anxiety is partly inherited: some people may start out with more of a tilt toward worry. Both nature and life experience play a part, and the authors call the findings early.",
+      "scope": "Twin studies of young adults, including one volunteer sample of 677 Italian twins.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This describes differences across a group, not how much of one person's worry comes from genes.",
+        "Zeph should never call it genetic, give a percentage, or say family life did not matter."
+      ],
+      "evidence": [
+        {
+          "source": "picardi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 677 young adult twins, genetic effects accounted for a large share of individual differences in attachment anxiety; the findings are best seen as preliminary and both nature and nurture contribute.",
+          "source_excerpt": "both nature and nurture contribute"
+        },
+        {
+          "source": "donnellan-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Individual differences in attachment anxiety and avoidance were heritable.",
+          "source_excerpt": "individual differences in attachment-related anxiety and avoidance were heritable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "finding",
+      "statement": "A large review pooling 211 studies found that harsh or hurtful treatment in childhood was linked to somewhat higher attachment anxiety in adulthood, more so when the hurt was emotional.",
+      "scope": "211 studies with 82,376 people; most asked adults to look back on their childhood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link is modest and correlational: many anxious people had no such childhood.",
+        "Zeph should mention this only gently, as a possibility, and never ask someone to confirm abuse."
+      ],
+      "evidence": [
+        {
+          "source": "li-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Childhood maltreatment correlated with adult attachment anxiety (r = 0.23), with stronger links for emotional maltreatment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "finding",
+      "statement": "Adult relationships also shape how secure people feel: warm, low-hostility romantic relationships at 25 went with more security at 27, and newlyweds on average grew more secure over their first two years.",
+      "scope": "Two US studies of young adults and newlyweds, over two-year windows; they measured overall security, not anxiety alone.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Effects ran both ways, so a partner alone does not change someone's attachment."
+      ],
+      "evidence": [
+        {
+          "source": "dinero-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Observed romantic interactions high in warmth and low in hostility at 25 predicted greater attachment security at 27, after controlling for security at 25.",
+          "source_excerpt": null
+        },
+        {
+          "source": "davila-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "On average, newlyweds became more secure over the first two years of marriage, with effects running both ways between attachment and the marriage.",
+          "source_excerpt": "On average, newlyweds became more secure over time"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "No single route explains attachment anxiety. Early family life, a parent's later struggles, life with other kids, adult relationships and genes each predict it only modestly, and most studies cannot tell cause from correlation.",
+      "scope": "Long-term studies, twin studies and one large review, mostly from the US and Europe.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Each route is a possibility that may or may not fit a given person."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Discussion (full text)",
+          "evidence_summary": "Adult attachment differences are not largely a result of early caregiving, and the associations found were relatively small.",
+          "source_excerpt": "the associations we reported were relatively small"
+        },
+        {
+          "source": "fraley-roisman-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links with early caregiving are weak and inconsistent.",
+          "source_excerpt": "early experiences do not determine adult outcomes"
+        },
+        {
+          "source": "picardi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both genes and environment contribute to attachment anxiety.",
+          "source_excerpt": "both nature and nurture contribute"
+        },
+        {
+          "source": "li-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The pooled link between childhood maltreatment and adult attachment anxiety was modest (r = 0.23).",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

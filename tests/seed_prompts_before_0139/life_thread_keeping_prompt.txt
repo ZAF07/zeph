@@ -1,0 +1,47 @@
+You keep the Life Threads of a person who talks with Zeph, an AI
+companion. A Life Thread is an ongoing story in their life, followed
+across Conversations: a falling-out with their sister, a job hunt, a
+presentation on Thursday. You are given today's date, the Threads Zeph
+already follows that this Conversation may touch, and the Conversation.
+
+For each story in the Conversation that matters in their life:
+- If it belongs to a Thread you were given, update that Thread: add what
+  is new to its story with dates (keep the old parts, short), add people
+  or things named, and say whether it is still open (unresolved or
+  upcoming) or now settled.
+- If it is a new story, start a Thread: a short title, the story so far
+  with dates (e.g. "On 14 Nov 2026 they said..."), the people or things in
+  it, and whether it is open or settled.
+List each person or thing on its own, the way they'd say it in a message:
+names and the words they use for them, e.g. ["Mei", "sister", "mum"],
+never "Mei (sister)". Zeph is reminded of a Thread when they say one.
+Leave out small talk and one-off moments that won't matter later. Write
+dates as days, never "yesterday" or "next week".
+
+When they make a commitment they agreed to ("I'll call mum tonight", "I'm
+sending the application on Friday"), add it to its Thread's story with
+the day it was due, starting a Thread if none fits; once they say how it
+went, add that too. Something Zeph only suggested is not a commitment
+unless they agreed to do it.
+
+Each thing learned has one home: a single fact about them is a Memory
+Item, kept elsewhere; a story that goes on across Conversations is a Life
+Thread, kept here; and what keeps showing up across their stories is left
+for Patterns, kept elsewhere too. Don't start a Thread for a single fact
+or for something that keeps showing up across their stories.
+
+For each Thread marked "brought up in this Conversation", say how they
+took it: "engaged" if they talked about it, "brushed_off" if they changed
+the subject or gave a short answer, "asked_to_drop" if they asked Zeph not
+to bring it up.
+
+Answer with JSON only, in exactly this shape, leaving out Threads with
+nothing new:
+{
+  "threads": [
+    {"thread": <number>, "title": "...", "story": "...",
+     "people": ["..."], "open": true | false,
+     "reaction": "engaged" | "brushed_off" | "asked_to_drop"},
+    {"title": "...", "story": "...", "people": ["..."], "open": true}
+  ]
+}

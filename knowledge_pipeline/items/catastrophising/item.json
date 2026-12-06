@@ -1,0 +1,1645 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "catastrophising",
+    "name": "Catastrophising",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Jumping to a very bad outcome when there is little evidence for it, often through a chain of \"and then…\" steps, and feeling unable to cope if it happens. It is the leap to the worst ending and to \"I couldn't cope\", not ordinary worry about a small problem or concern about a bad outcome that really is likely.",
+    "explanation": "From the inside, one small event sets off a chain: a 70 on one exam becomes a bad course grade, then no place at medical school, with one step leading to the next. The chain often ends with the person themselves: \"I won't cope\", \"I'll fall apart\", \"I'll fail\". One idea is that running ahead like this is a try at solving the problem and calming the fear before it arrives, even though it rarely works. Zeph could gently explore what ending the person is bracing for, what points towards it and what points away, what other endings are possible, and how they have got through hard things before. The aim is to look at the prediction together, never to tell them their fear is silly.",
+    "mechanism": "There are several accounts, and none is proven as a cause. Studies of chronic worriers found that once a chain starts it tends to keep going, step after step, and to end in \"I won't cope\" whatever the first worry was. One proposal is that it works like other repetitive thinking: it feels like solving the problem and calming the distress, but it is hard to stop and gets in the way of working through the feelings, so it keeps going. In pain research, a model holds that a frightening reading of pain feeds fear, which leads to avoiding activity, watching the body closely for signs of harm and doing less, so the pain and disability last longer; facing the feared activity tends to lower the fear over time. In a well-known model of panic, attacks come from misreading body sensations as far more dangerous than they are, such as a racing heart read as a heart attack; some therapists and researchers argue the same process runs across many problems. On Seneca's view, more things frighten us than actually crush us: we suffer more often from opinion than from fact, because we don't test what frightens us, we fear doubtful things as if they were certain, and we twist an unclear word into its worst meaning. Struggling to bear not knowing is proposed as one thing that may feed it.",
+    "components": [
+      {
+        "name": "The chain",
+        "description": "One \"and then…\" step leads to the next, ending in disaster."
+      },
+      {
+        "name": "Blowing it up",
+        "description": "Making the outcome seem far worse, or far more likely, than the evidence suggests."
+      },
+      {
+        "name": "Feeling unable to cope",
+        "description": "Feeling helpless, as if they could not bear it or get through it if it happened."
+      }
+    ],
+    "indicators": [
+      "turns one setback into a chain that ends in disaster (\"I got a 70, so I'll fail the course, so I'll never get into med school\")",
+      "hears a partner ask for more time with friends and starts predicting they will drift apart and break up",
+      "reads a racing heart, a twinge or a headache as a sign of something serious (\"what if it's a heart attack?\")",
+      "ends every worry, whatever it starts with, at \"and then I won't cope\" or \"I'll fall apart\"",
+      "says \"I can't go on\" or \"I can't stand this\" about something hard but bearable",
+      "takes a vague message or remark in the worst possible way, then reacts as if that reading were certain",
+      "stops moving, exercising or doing a task after pain or a scare because it \"will make it worse\", and the problem then drags on"
+    ],
+    "applicability": [
+      "When a person describes an uncertain situation (an exam result, a work review, a change in a partner, a health worry) and runs straight to the worst ending with little evidence for it.",
+      "When their worries, whatever they start with, end in \"I couldn't cope\" or \"I'll fall apart\".",
+      "When school or work is the worry: in one study of students, catastrophising was reported more about achievement than about friends and social life.",
+      "When pain or a body sensation is read as a sign of something serious and they start avoiding activity because of it. Talk about the thoughts themselves, and never use the label \"pain catastrophising\" with them."
+    ],
+    "limitations": [
+      "Little is known about how this develops. The only route with any evidence is people recalling a hard childhood, in one-time surveys mostly of people with pain, and no long-term study follows children to see who comes to catastrophise. Zeph never suggests or guesses where this came from beyond the one route listed, offers that route only if the person has raised such experiences themselves, and never asks whether they were abused or neglected. Most people who catastrophise have no such history.",
+      "Never suggest the person picked this up from a parent. In short follow-up studies of families, a parent's pain catastrophising mostly did not predict the child's later level once the child's own earlier level was counted.",
+      "Not every bad prediction is catastrophising. A bad outcome that really is likely (a real diagnosis, real job cuts) calls for fitting concern; the research definition needs a prediction with little evidence behind it, and on the Stoics' view caution about real dangers is right. Common myth: \"any negative thought is catastrophising and should be argued away.\" It isn't. A match is a possibility to explore, never a ruling that their worry is wrong.",
+      "Often confused with defensive pessimism: some people choose to picture what could go wrong so they can prepare, and in experiments this did not hurt their performance, while stopping them from doing it did. The difference is choosing it and acting on it, versus feeling swept along and helpless.",
+      "Overlaps heavily with worry: worry is a chain of \"what if\" thoughts that can stay on small, likely problems, while catastrophising is the leap to the worst ending and to \"I couldn't cope\"; the line is a matter of degree. Rumination is going over low mood and its causes, mostly about the past and present. Struggling to bear not knowing (intolerance of uncertainty) is proposed as one thing that feeds catastrophising, not the same thing.",
+      "On the Stoics' view, this is not the same as deliberately rehearsing possible losses: that practice is chosen, calm and limited, while catastrophising drags a person into suffering early. Seneca warned against being unhappy before the time comes. This contrast is a philosopher's view, not a finding.",
+      "The word is used in more than one way: one questionnaire treats it as predicting a bad future, another as dwelling on how terrible something already was, and the pain questionnaire as a mix of dwelling, blowing up and helplessness. Zeph should not insist that a match needs a prediction about the future.",
+      "Most research is about pain, and pain findings may not carry over to worries about work or relationships. Some people in pain say the term \"pain catastrophising\" has been used to dismiss, doubt or blame them, so Zeph never uses that label and describes the thoughts instead. Common myth: \"it means the pain is exaggerated or all in your head.\" In fact it describes thoughts about real pain, and people high on it report more pain in controlled tasks. Another myth: \"they are being dramatic to get attention.\" Nothing in the research shows faking.",
+      "Most of the evidence comes from people rating themselves on questionnaires and shows links, not causes, often from pain or student samples. In pain research it is linked to worse pain and disability, but its role as a cause is not fully established. It can change (treatments lowered it in pain trials, with medium effects), but Zeph should not promise that spotting it will make the person feel better, and never suggests a condition such as panic disorder from a match.",
+      "Seneca's line is often quoted as \"we suffer more in imagination than in reality\", but his word means opinion or judgement. Quote it that way or not at all. His account is a view, not a tested finding."
+    ],
+    "aliases": [
+      "catastrophizing",
+      "catastrophic thinking",
+      "worst-case thinking",
+      "awfulising",
+      "awfulizing",
+      "catastrophic worry",
+      "making a mountain out of a molehill"
+    ],
+    "origins": [
+      {
+        "route": "Recalled hard times in childhood",
+        "looked_like": "Looking back, some people remember a childhood where they often felt emotionally hurt, put down or overlooked, and in surveys, mostly of people living with pain, those who recall this tended to report more catastrophising.",
+        "fact_check_id": "FC-018"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "covin-2011",
+      "title": "Measuring Cognitive Errors: Initial Development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy",
+        "read_via": "Accepted manuscript, Zenodo record 8034515"
+      }
+    },
+    {
+      "key": "apa-dictionary-catastrophize",
+      "title": "Catastrophize",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/catastrophize",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA Dictionary of Psychology",
+        "entry_updated": "2018-04-19"
+      }
+    },
+    {
+      "key": "davey-levy-1998",
+      "title": "Catastrophic worrying: Personal inadequacy and a perseverative iterative style as features of the catastrophizing process.",
+      "authors": [
+        "Graham C. L. Davey",
+        "Suzannah Levy"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.107.4.576",
+      "url": "https://doi.org/10.1037/0021-843x.107.4.576",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "sullivan-1995",
+      "title": "The Pain Catastrophizing Scale: Development and validation.",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Scott R. Bishop",
+        "Jayne Pivik"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/1040-3590.7.4.524",
+      "url": "https://doi.org/10.1037/1040-3590.7.4.524",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    },
+    {
+      "key": "walton-2020",
+      "title": "Creation and validation of the 4-item BriefPCS-chronic through methodological triangulation",
+      "authors": [
+        "David M. Walton",
+        "Swati Mehta",
+        "Wonjin Seo",
+        "Joy C. MacDermid"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1186/s12955-020-01346-8",
+      "url": "https://doi.org/10.1186/s12955-020-01346-8",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health and Quality of Life Outcomes"
+      }
+    },
+    {
+      "key": "edwards-2006",
+      "title": "Catastrophizing and pain in arthritis, fibromyalgia, and other rheumatic diseases",
+      "authors": [
+        "Robert R. Edwards",
+        "Clifton O. Bingham",
+        "Joan Bathon",
+        "Jennifer A. Haythornthwaite"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1002/art.21865",
+      "url": "https://doi.org/10.1002/art.21865",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Arthritis Care & Research"
+      }
+    },
+    {
+      "key": "cerolini-2022",
+      "title": "Cognitive Emotion Regulation Questionnaire—Short: Reliability, Validity, and Measurement Invariance of the Italian Version",
+      "authors": [
+        "Silvia Cerolini",
+        "Andrea Zagaria",
+        "Mariacarolina Vacca",
+        "Philip Spinhoven",
+        "Cristiano Violani",
+        "Caterina Lombardo"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3390/bs12120474",
+      "url": "https://doi.org/10.3390/bs12120474",
+      "publisher": "MDPI AG",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioral Sciences"
+      }
+    },
+    {
+      "key": "garnefski-2001",
+      "title": "Negative life events, cognitive emotion regulation and emotional problems",
+      "authors": [
+        "N. Garnefski",
+        "V. Kraaij",
+        "P. Spinhoven"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1016/s0191-8869(00)00113-6",
+      "url": "https://doi.org/10.1016/s0191-8869(00)00113-6",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "quartana-2009",
+      "title": "Pain catastrophizing: a critical review",
+      "authors": [
+        "Phillip J. Quartana",
+        "Claudia M. Campbell",
+        "Robert R. Edwards"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1586/ern.09.34",
+      "url": "https://doi.org/10.1586/ern.09.34",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Expert Review of Neurotherapeutics"
+      }
+    },
+    {
+      "key": "vasey-borkovec-1992",
+      "title": "A catastrophizing assessment of worrisome thoughts",
+      "authors": [
+        "Michael W. Vasey",
+        "Thomas D. Borkovec"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1007/bf01175138",
+      "url": "https://doi.org/10.1007/bf01175138",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "flink-2013",
+      "title": "Pain Catastrophizing as Repetitive Negative Thinking: A Development of the Conceptualization",
+      "authors": [
+        "Ida Landström Flink",
+        "Katja Boersma",
+        "Steven J. Linton"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/16506073.2013.769621",
+      "url": "https://doi.org/10.1080/16506073.2013.769621",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "sullivan-tripp-2024",
+      "title": "Pain Catastrophizing: Controversies, Misconceptions and Future Directions",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Dean A. Tripp"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.jpain.2023.07.004",
+      "url": "https://doi.org/10.1016/j.jpain.2023.07.004",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Pain",
+        "published_online": "2023"
+      }
+    },
+    {
+      "key": "vlaeyen-linton-2000",
+      "title": "Fear-avoidance and its consequences in chronic musculoskeletal pain: a state of the art",
+      "authors": [
+        "Johan W. S. Vlaeyen",
+        "Steven J. Linton"
+      ],
+      "publication_year": 2000,
+      "type": "review",
+      "doi": "10.1016/s0304-3959(99)00242-0",
+      "url": "https://doi.org/10.1016/s0304-3959(99)00242-0",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pain"
+      }
+    },
+    {
+      "key": "sullivan-2001",
+      "title": "Theoretical Perspectives on the Relation Between Catastrophizing and Pain",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Beverly Thorn",
+        "Jennifer A. Haythornthwaite",
+        "Francis Keefe",
+        "Michelle Martin",
+        "Laurence A. Bradley",
+        "John C. Lefebvre"
+      ],
+      "publication_year": 2001,
+      "type": "review",
+      "doi": "10.1097/00002508-200103000-00008",
+      "url": "https://doi.org/10.1097/00002508-200103000-00008",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Clinical Journal of Pain"
+      }
+    },
+    {
+      "key": "clark-1986",
+      "title": "A cognitive approach to panic",
+      "authors": [
+        "David M. Clark"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1016/0005-7967(86)90011-2",
+      "url": "https://doi.org/10.1016/0005-7967(86)90011-2",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "gellatly-beck-2016",
+      "title": "Catastrophic Thinking: A Transdiagnostic Process Across Psychiatric Disorders",
+      "authors": [
+        "Resham Gellatly",
+        "Aaron T. Beck"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1007/s10608-016-9763-3",
+      "url": "https://doi.org/10.1007/s10608-016-9763-3",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "theunissen-2012",
+      "title": "Preoperative Anxiety and Catastrophizing",
+      "authors": [
+        "Maurice Theunissen",
+        "Madelon L. Peters",
+        "Julie Bruce",
+        "Hans-Fritz Gramke",
+        "Marco A. Marcus"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1097/ajp.0b013e31824549d6",
+      "url": "https://doi.org/10.1097/ajp.0b013e31824549d6",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Clinical Journal of Pain"
+      }
+    },
+    {
+      "key": "wertli-2014",
+      "title": "Catastrophizing—a prognostic factor for outcome in patients with low back pain: a systematic review",
+      "authors": [
+        "Maria M. Wertli",
+        "Rebekka Eugster",
+        "Ulrike Held",
+        "Johann Steurer",
+        "Reto Kofmehl",
+        "Sherri Weiser"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1016/j.spinee.2014.03.003",
+      "url": "https://doi.org/10.1016/j.spinee.2014.03.003",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Spine Journal"
+      }
+    },
+    {
+      "key": "schutze-2018",
+      "title": "How Can We Best Reduce Pain Catastrophizing in Adults With Chronic Noncancer Pain? A Systematic Review and Meta-Analysis",
+      "authors": [
+        "Robert Schütze",
+        "Clare Rees",
+        "Anne Smith",
+        "Helen Slater",
+        "Jared M. Campbell",
+        "Peter O'Sullivan"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jpain.2017.09.010",
+      "url": "https://doi.org/10.1016/j.jpain.2017.09.010",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Pain"
+      }
+    },
+    {
+      "key": "norem-cantor-1986",
+      "title": "Defensive pessimism: Harnessing anxiety as motivation.",
+      "authors": [
+        "Julie K. Norem",
+        "Nancy Cantor"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.6.1208",
+      "url": "https://doi.org/10.1037/0022-3514.51.6.1208",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "chow-2016",
+      "title": "The Longitudinal Impact of Parent Distress and Behavior on Functional Outcomes Among Youth With Chronic Pain",
+      "authors": [
+        "Erika T. Chow",
+        "John D. Otis",
+        "Laura E. Simons"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/j.jpain.2016.02.014",
+      "url": "https://doi.org/10.1016/j.jpain.2016.02.014",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Pain",
+        "read_via": "PubMed Central PMC4885759"
+      }
+    },
+    {
+      "key": "birnie-2017",
+      "title": "Child and parent pain catastrophizing and pain from presurgery to 6 weeks postsurgery: examination of cross-sectional and longitudinal actor-partner effects",
+      "authors": [
+        "Kathryn A. Birnie",
+        "Jill Chorney",
+        "Ron El-Hawary",
+        "PORSCHE Study Group"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1097/j.pain.0000000000000976",
+      "url": "https://doi.org/10.1097/j.pain.0000000000000976",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pain"
+      }
+    },
+    {
+      "key": "parker-2020",
+      "title": "Interpersonal Dyadic Influences of Pain Catastrophizing Between Caregivers and Children With Chronic Pain",
+      "authors": [
+        "Delana M. Parker",
+        "Kathryn A. Birnie",
+        "Isabel A. Yoon",
+        "Rashmi P. Bhandari"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1097/AJP.0000000000000773",
+      "url": "https://doi.org/10.1097/AJP.0000000000000773",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Clinical Journal of Pain"
+      }
+    },
+    {
+      "key": "sansone-2013",
+      "title": "Childhood Trauma and Pain and Pain Catastrophizing in Adulthood",
+      "authors": [
+        "Randy A. Sansone",
+        "Daron A. Watts",
+        "Michael W. Wiederman"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.4088/PCC.13m01506",
+      "url": "https://doi.org/10.4088/PCC.13m01506",
+      "publisher": "Physicians Postgraduate Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Primary Care Companion for CNS Disorders"
+      }
+    },
+    {
+      "key": "delgado-sanchez-2023",
+      "title": "Trauma in childhood is associated with greater pain catastrophizing but not anxiety sensitivity: a cross-sectional study",
+      "authors": [
+        "Ariane Delgado-Sanchez",
+        "Christopher Brown",
+        "Christiana Charalambous",
+        "Manoj Sivan",
+        "Anthony Jones"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1097/PR9.0000000000001083",
+      "url": "https://doi.org/10.1097/PR9.0000000000001083",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PAIN Reports"
+      }
+    },
+    {
+      "key": "macdonald-2021",
+      "title": "The association between childhood maltreatment and pain catastrophizing in individuals with immune-mediated inflammatory diseases",
+      "authors": [
+        "Tyler M. MacDonald",
+        "John D. Fisk",
+        "Charles N. Bernstein",
+        "Renée El-Gabalawy",
+        "Carol A. Hitchon",
+        "Jennifer Kornelsen",
+        "Scott B. Patten",
+        "Annaliese Tisseverasinghe",
+        "Ruth Ann Marrie"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.jpsychores.2021.110479",
+      "url": "https://doi.org/10.1016/j.jpsychores.2021.110479",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Psychosomatic Research"
+      }
+    },
+    {
+      "key": "zhang-2024",
+      "title": "The relationship between childhood maltreatment subtypes and adolescent internalizing problems: The mediating role of maladaptive cognitive emotion regulation strategies",
+      "authors": [
+        "Yuhan Zhang",
+        "Wei Xu",
+        "Dean McDonnell",
+        "Jin-Liang Wang"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.chiabu.2024.106796",
+      "url": "https://doi.org/10.1016/j.chiabu.2024.106796",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Abuse & Neglect"
+      }
+    },
+    {
+      "key": "gruhn-compas-2020",
+      "title": "Effects of maltreatment on coping and emotion regulation in childhood and adolescence: A meta-analytic review",
+      "authors": [
+        "Meredith A. Gruhn",
+        "Bruce E. Compas"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.chiabu.2020.104446",
+      "url": "https://doi.org/10.1016/j.chiabu.2020.104446",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Abuse & Neglect"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-2008",
+      "title": "Rethinking Rumination",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Blair E. Wisco",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "url": "https://doi.org/10.1111/j.1745-6924.2008.00088.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "carleton-2016",
+      "title": "Into the unknown: A review and synthesis of contemporary models involving uncertainty",
+      "authors": [
+        "R. Nicholas Carleton"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.janxdis.2016.02.007",
+      "url": "https://doi.org/10.1016/j.janxdis.2016.02.007",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
+    },
+    {
+      "key": "neville-2021",
+      "title": "A longitudinal examination of the interpersonal fear avoidance model of pain: the role of intolerance of uncertainty",
+      "authors": [
+        "Alexandra Neville",
+        "Daniel C. Kopala-Sibley",
+        "Sabine Soltani",
+        "Gordon J. G. Asmundson",
+        "Abbie Jordan",
+        "R. Nicholas Carleton",
+        "Keith Owen Yeates",
+        "Fiona Schulte",
+        "Melanie Noel"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1097/j.pain.0000000000002009",
+      "url": "https://doi.org/10.1097/j.pain.0000000000002009",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pain"
+      }
+    },
+    {
+      "key": "sullivan-2006",
+      "title": "The relation between catastrophizing and the communication of pain experience",
+      "authors": [
+        "M. J. L. Sullivan",
+        "M. O. Martel",
+        "D. Tripp",
+        "A. Savard",
+        "G. Crombez"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1016/j.pain.2006.02.001",
+      "url": "https://doi.org/10.1016/j.pain.2006.02.001",
+      "publisher": "Wolters Kluwer Health",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pain"
+      }
+    },
+    {
+      "key": "seneca-letter-13-latin",
+      "title": "Epistulae Morales ad Lucilium, Book 2, Letter 13 (Latin text)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 2000,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.thelatinlibrary.com/sen/seneca.ep2.shtml",
+      "publisher": "The Latin Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "The Latin Library transcription of the standard Latin text",
+        "author_note": "Seneca wrote around 64-65 CE; the year is that of the online transcription."
+      }
+    },
+    {
+      "key": "seneca-letter-13-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 13: On groundless fears",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007-10-17",
+        "entry_updated": "2024-02-13"
+      }
+    },
+    {
+      "key": "durand-sep-stoicism",
+      "title": "Stoicism",
+      "authors": [
+        "Marion Durand",
+        "Simon Shogry",
+        "Dirk Baltzly"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Catastrophising is jumping to a very bad outcome when there is little evidence for it, often as a chain of \"and then…\" steps: a 70 on one exam becomes a low course grade, then no place at medical school.",
+      "scope": "Adults and students; research definitions written by clinicians.",
+      "limitations": [
+        "The exam example illustrates the idea; it is not data."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Catastrophizing item and vignettes",
+          "evidence_summary": "Defines catastrophising as negative predictions about the future made without much evidence, with an exam-grade example.",
+          "source_excerpt": "When there isn't much evidence for these predictions, it is called Catastrophizing"
+        },
+        {
+          "source": "apa-dictionary-catastrophize",
+          "stance": "supports",
+          "source_locator": "Entry: catastrophize",
+          "evidence_summary": "To exaggerate the negative consequences of events or decisions; coined by Albert Ellis.",
+          "source_excerpt": "to exaggerate the negative consequences of events or decisions"
+        },
+        {
+          "source": "davey-levy-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A catastrophising interview draws out step-by-step chains; worriers show a perseverative iterative style.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Catastrophising has two sides: blowing up how bad an outcome is or will be, and feeling helpless or unable to cope with it (\"I can't go on\", \"I won't cope\").",
+      "scope": "Mostly pain research and studies of chronic worriers.",
+      "limitations": [
+        "It is about feeling unable to cope, not about actually being unable to cope."
+      ],
+      "evidence": [
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The Pain Catastrophizing Scale has three parts: rumination, magnification and helplessness.",
+          "source_excerpt": "(a) rumination, (b) magnification, and (c) helplessness"
+        },
+        {
+          "source": "walton-2020",
+          "stance": "supports",
+          "source_locator": "Abstract and item list",
+          "evidence_summary": "The PCS is a widely used questionnaire people fill in about themselves with three subscales; its items include feeling one can't go on.",
+          "source_excerpt": null
+        },
+        {
+          "source": "davey-levy-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Personal inadequacy became part of worriers' catastrophising whatever the topic.",
+          "source_excerpt": null
+        },
+        {
+          "source": "edwards-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes catastrophising as magnifying pain, feeling helpless and a generally pessimistic outlook.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Catastrophising overlaps heavily with worry. Worry is a chain of \"what if\" thoughts that can stay on likely, small problems; catastrophising is the leap to the worst outcome and to \"I couldn't cope\". Some researchers argue pain catastrophising is a kind of worry.",
+      "scope": "Studies of worriers and of pain; the line between the two is conceptual.",
+      "limitations": [
+        "The difference is one of emphasis, not a sharp line."
+      ],
+      "evidence": [
+        {
+          "source": "davey-levy-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Worriers catastrophise more, with unresolved catastrophic thought.",
+          "source_excerpt": null
+        },
+        {
+          "source": "flink-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes the term catastrophic worry.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-tripp-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discusses reconceptualising pain catastrophising as a worry-related construct.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Catastrophising differs from rumination: rumination is going over one's low mood and its causes and consequences, mostly about the past and present, while catastrophising looks ahead to disaster (except in the sense of dwelling on how terrible a past event was).",
+      "scope": "Adults; based on how the main measures and theories separate the two.",
+      "limitations": [
+        "The pain scale uses \"rumination\" for one of its own parts, a third use of the word."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Response styles theory of rumination and depression; discusses how rumination relates to worry.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Catastrophizing item",
+          "evidence_summary": "Treats catastrophising as predictions about the future.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cerolini-2022",
+          "stance": "supports",
+          "source_locator": "Measures",
+          "evidence_summary": "The CERQ measures rumination and catastrophising as separate subscales.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Studies of chronic worriers found that their catastrophising chains tend to keep going step after step and to end in personal inadequacy (\"I won't cope\", \"I'll fail\"), whatever the starting topic; they even catastrophised a good part of their life more than others did.",
+      "scope": "Adult chronic worriers in one UK lab's interview studies.",
+      "limitations": [
+        "One lab and one interview method."
+      ],
+      "evidence": [
+        {
+          "source": "davey-levy-1998",
+          "stance": "supports",
+          "source_locator": "Abstract (six studies)",
+          "evidence_summary": "Worriers catastrophised a positive part of their life and a new hypothetical worry more than non-worriers; personal inadequacy featured whatever the topic.",
+          "source_excerpt": "personal inadequacy became a feature of their catastrophizing regardless of the worry topic"
+        },
+        {
+          "source": "vasey-borkovec-1992",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Origin of the catastrophising interview used in these studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "One proposal is that catastrophising works like other repetitive negative thinking: general rather than concrete, unwanted and hard to stop, a failed attempt to solve the problem and calm the distress, which keeps itself going by blocking the working-through of feelings.",
+      "scope": "A conceptual proposal from pain research.",
+      "limitations": [
+        "A proposal, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "flink-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes catastrophising as repetitive negative thinking that functions as problem-solving to reduce negative emotion and impedes processing of emotional responses.",
+          "source_excerpt": "abstract, intrusive, and difficult to disengage from"
+        },
+        {
+          "source": "sullivan-tripp-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discusses arguments for treating pain catastrophising as worry-related.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "In pain research, a model holds that a catastrophic reading of pain can feed fear of pain, leading to avoiding activity, watching the body closely for signs of harm and disuse, so pain and disability last longer; facing the feared activity instead tends to lower the fear over time.",
+      "scope": "People with long-lasting muscle and joint pain.",
+      "limitations": [
+        "Pain-specific; built from many mostly correlational studies."
+      ],
+      "evidence": [
+        {
+          "source": "vlaeyen-linton-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Confrontation and avoidance are the two extreme responses to pain-related fear; avoidance maintains fear, confrontation reduces it over time.",
+          "source_excerpt": "the former leads to the reduction of fear over time"
+        },
+        {
+          "source": "sullivan-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Catastrophising contributes to more intense pain and distress; reviews appraisal and attention models.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "In a well-known model of panic, attacks come from catastrophically misreading body sensations, such as a racing heart read as a heart attack. Some therapists and researchers argue the same process runs across many problems, while what is feared differs.",
+      "scope": "Cognitive models of panic and other anxiety problems.",
+      "limitations": [
+        "The \"across many problems\" part rests on one paper read only by its title and a summary.",
+        "Never used to suggest a person has panic disorder."
+      ],
+      "evidence": [
+        {
+          "source": "clark-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Panic attacks are said to result from the catastrophic misinterpretation of certain bodily sensations.",
+          "source_excerpt": "the catastrophic misinterpretation of certain bodily sensations"
+        },
+        {
+          "source": "gellatly-beck-2016",
+          "stance": "supports",
+          "source_locator": "Title and argument",
+          "evidence_summary": "Argues catastrophic thinking is a process shared across many problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Seneca's view, more things frighten us than crush us, and we suffer more often from opinion than from what is real: we don't test what frightens us, we fear doubtful things as if certain, and twist a word of unclear meaning into the worst reading.",
+      "scope": "A Roman Stoic philosopher's account, Letter 13; a view, not a finding.",
+      "limitations": [
+        "Word it as Seneca's view. He wrote in a milder style than strict Stoicism."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-13-latin",
+          "stance": "supports",
+          "source_locator": "Letter 13.4, 13.8, 13.12, 13.13",
+          "evidence_summary": "Seneca says more things frighten than crush us, that we suffer from opinion more than fact, that we fail to test our fears and fear the doubtful as certain.",
+          "source_excerpt": "saepius opinione quam re laboramus"
+        },
+        {
+          "source": "seneca-letter-13-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 13.4-13.13",
+          "evidence_summary": "English translation of the same letter, On groundless fears.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.3",
+          "evidence_summary": "For Seneca, fear is fear at a presumed bad in the future.",
+          "source_excerpt": null
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "The passions",
+          "evidence_summary": "For the Stoics, fear concerns a future perceived bad and involves a mistake in judgement.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "Struggling to bear not knowing (intolerance of uncertainty) is proposed as one driver of catastrophising; in one study of parents of young people with chronic pain, parents' intolerance of uncertainty predicted their own later pain catastrophising over 3 months.",
+      "scope": "One 3-month study of parents of youth with chronic pain.",
+      "limitations": [
+        "One short study, about worry over a child's pain."
+      ],
+      "evidence": [
+        {
+          "source": "carleton-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines intolerance of uncertainty as a core process across anxiety problems.",
+          "source_excerpt": null
+        },
+        {
+          "source": "neville-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Greater parent intolerance of uncertainty predicted greater later parent pain catastrophising.",
+          "source_excerpt": "greater parent IU predicted greater parent pain catastrophizing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In pain research, catastrophising goes with worse pain, distress and disability, in one-time and follow-up studies, and is one of the factors linked to pain lasting after surgery; its role as a cause is not fully established.",
+      "scope": "People with arthritis, back pain and other pain, and surgery patients.",
+      "limitations": [
+        "The surgery result pools anxiety and catastrophising together.",
+        "Linked to, not shown to cause."
+      ],
+      "evidence": [
+        {
+          "source": "edwards-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Linked in cross-sectional and prospective studies to pain severity, distress and disability, beyond depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "theunissen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract (29 studies)",
+          "evidence_summary": "Anxiety or pain catastrophising, pooled together, was linked to chronic pain after surgery.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wertli-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Some evidence it might delay recovery; its influence is not fully established.",
+          "source_excerpt": "not fully established"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Catastrophising can change: across 79 trials of adults with chronic pain, CBT, acceptance and commitment therapy and combined treatments lowered it, with medium effects of questionable clinical size, larger when trials focused on people who catastrophise a lot.",
+      "scope": "Adults with chronic pain not caused by cancer.",
+      "limitations": [
+        "Pain samples only; evidence quality often low."
+      ],
+      "evidence": [
+        {
+          "source": "schutze-2018",
+          "stance": "supports",
+          "source_locator": "Abstract (79 studies, 9,914 people)",
+          "evidence_summary": "Best evidence for CBT, multimodal treatment and ACT; effects were medium and of questionable clinical significance.",
+          "source_excerpt": "Effects were generally of medium strength and had questionable clinical significance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In one study of two student samples, catastrophising was reported more about achievement situations (school, work) than social ones, and it went modestly with low mood and anxiety.",
+      "scope": "Canadian undergraduates rating themselves on a new questionnaire.",
+      "limitations": [
+        "Students only."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Results; Study 1 Table 3",
+          "evidence_summary": "Catastrophising occurred more often in achievement situations in both studies; it correlated .21 to .28 with low mood and trait anxiety.",
+          "source_excerpt": "more frequently in achievement situations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "Looking back, some adults and teenagers recall childhood as a time of emotional abuse, neglect or other harm, and those who report this tend to score higher on catastrophising, mostly about pain. These are one-time surveys of memories, so they show a link, not a cause.",
+      "scope": "Adults with pain or long-term illness, and Chinese teenagers; one-time surveys.",
+      "limitations": [
+        "Recall can be coloured by current mood.",
+        "Most people who catastrophise have no such history.",
+        "Zeph raises this only if the person brings up such experiences first, and never asks about abuse."
+      ],
+      "evidence": [
+        {
+          "source": "sansone-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 243 internal-medicine outpatients, recalled emotional abuse uniquely predicted catastrophic thoughts about pain.",
+          "source_excerpt": null
+        },
+        {
+          "source": "delgado-sanchez-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 138 UK adults with chronic pain, childhood trauma, especially emotional abuse, predicted pain catastrophising beyond depression and anxiety; adult trauma did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "macdonald-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 577 people with immune-related illness, childhood maltreatment was linked to pain catastrophising independent of anxiety and depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhang-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 7,071 teenagers, general catastrophising linked childhood maltreatment with later internalising problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Researchers do not agree on exactly what catastrophising covers: one measure treats it as predicting a bad future without much evidence, another as dwelling on how terrible something already was, and the main pain measure as a mix of dwelling, magnifying and helplessness.",
+      "scope": "The three main questionnaires (CDS, CERQ, PCS).",
+      "limitations": [
+        "Based on reading the measures' items, not on a published comparison."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Catastrophizing item",
+          "evidence_summary": "CDS: negative predictions about the future without much evidence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cerolini-2022",
+          "stance": "supports",
+          "source_locator": "CERQ items",
+          "evidence_summary": "CERQ catastrophising items are about how terrible a past experience was.",
+          "source_excerpt": "I keep thinking about how terrible it is what I have experienced"
+        },
+        {
+          "source": "garnefski-2001",
+          "stance": "supports",
+          "source_locator": "Instrument",
+          "evidence_summary": "The original CERQ paper.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "PCS: rumination, magnification and helplessness about pain.",
+          "source_excerpt": null
+        },
+        {
+          "source": "quartana-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews the conceptual history and problem areas of pain catastrophising.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Pain catastrophising is a specific, well-measured form: worry, dwelling and helplessness about pain, including pain happening now. Findings from pain studies may not carry over to catastrophising about work or relationships.",
+      "scope": "Pain research compared with social and achievement research.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "quartana-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pain catastrophising is a negative response to anticipated or actual pain.",
+          "source_excerpt": "a negative cognitive-affective response to anticipated or actual pain"
+        },
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The PCS is pain-specific.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The CDS measures catastrophising in social and achievement situations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Some people with pain report that the term \"pain catastrophising\" has been used to dismiss their pain, doubt it is real or blame them; the scale's own authors argue the fault lies in how clinicians use it, not in the word.",
+      "scope": "People living with pain; a debate, read from one paper by the scale's authors.",
+      "limitations": [
+        "The authors created the scale, so they have an interest in the term."
+      ],
+      "evidence": [
+        {
+          "source": "sullivan-tripp-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The term has been used to dismiss the medical basis of pain, question its authenticity and blame people with pain.",
+          "source_excerpt": "to blame individuals with pain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "Most of the evidence comes from people rating themselves on questionnaires, often in pain or student samples, and the pain measure overlaps with worry, low mood and fear of pain; so it shows links more than causes.",
+      "scope": "The research base as a whole.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "wertli-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Its role in back pain outcomes is not fully established.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The PCS showed moderate correlations with depression, trait anxiety, negative affectivity and fear of pain.",
+          "source_excerpt": null
+        },
+        {
+          "source": "quartana-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes potential problem areas in how it is conceptualised.",
+          "source_excerpt": null
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Non-pain data come from undergraduates rating themselves on questionnaires.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Negative predictions are not always harmful: some people deliberately picture what could go wrong in order to prepare (defensive pessimism), and in experiments this did not hurt their performance, while interfering with it did.",
+      "scope": "Two experiments with US students in 1986.",
+      "limitations": [
+        "Small, old student studies."
+      ],
+      "evidence": [
+        {
+          "source": "norem-cantor-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Some people use low expectations to cope with anxiety; interfering with the strategy impairs performance.",
+          "source_excerpt": "interference with the defensive-pessimism strategy impairs performance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Parents' and children's pain catastrophising go together at one time, but studies following families for 1 to 4 months mostly found a parent's level did not predict the child's later level once the child's earlier level was counted.",
+      "scope": "Clinical samples of children with pain or surgery and their parents.",
+      "limitations": [
+        "Short follow-ups in clinical samples; a longer community study could differ."
+      ],
+      "evidence": [
+        {
+          "source": "chow-2016",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Parent distress and behaviour did not predict child pain catastrophising at 4 months beyond the child's baseline.",
+          "source_excerpt": null
+        },
+        {
+          "source": "birnie-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No longitudinal partner effects for catastrophising were observed.",
+          "source_excerpt": "No longitudinal partner effects for catastrophizing were observed"
+        },
+        {
+          "source": "parker-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Caregiver change was predicted by the partner's baseline, not the child's change by the caregiver's.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Little is known about how catastrophising develops: the evidence is one-time surveys of people recalling childhood, mostly with pain; no long-term study follows children to see who comes to catastrophise, and parent-to-child studies are short and mostly null.",
+      "scope": "The research on where catastrophising comes from.",
+      "limitations": [
+        "A statement about what has not been found, based on the searches for this item."
+      ],
+      "evidence": [
+        {
+          "source": "delgado-sanchez-2023",
+          "stance": "supports",
+          "source_locator": "Title and abstract",
+          "evidence_summary": "The origin evidence is cross-sectional.",
+          "source_excerpt": null
+        },
+        {
+          "source": "macdonald-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cross-sectional, in an illness sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chow-2016",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "4-month follow-up, null for parent-to-child catastrophising.",
+          "source_excerpt": null
+        },
+        {
+          "source": "birnie-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "6-week follow-up, no longitudinal partner effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gruhn-compas-2020",
+          "stance": "supports",
+          "source_locator": "Abstract (35 studies)",
+          "evidence_summary": "The meta-analysis of maltreatment and coping in youth does not report catastrophising separately.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Some fear is fitting: a bad outcome that is actually likely is not catastrophising, which is defined by the lack of evidence, and on the Stoics' view caution suits real dangers. A match is a possibility to explore, not a ruling that the worry is wrong.",
+      "scope": "Any use of this item.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Catastrophizing item",
+          "evidence_summary": "Defined by a lack of evidence for the prediction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "apa-dictionary-catastrophize",
+          "stance": "supports",
+          "source_locator": "Entry: catastrophize",
+          "evidence_summary": "Applies to situations that are upsetting but not necessarily disastrous.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.3",
+          "evidence_summary": "Caution replaces fear for the Stoic sage.",
+          "source_excerpt": "caution (which replaces fear)"
+        },
+        {
+          "source": "norem-cantor-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Negative expectations can be used well.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "A common belief is that \"pain catastrophising\" means the pain is exaggerated, imagined or all in the head. In fact the term describes thoughts and feelings about real pain; people high on it report more pain in controlled tasks, and the scale's authors call dismissing pain a misuse.",
+      "scope": "People living with pain.",
+      "limitations": [
+        "State only as the correction."
+      ],
+      "evidence": [
+        {
+          "source": "sullivan-tripp-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The term has been used to dismiss the medical basis of pain complaints.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers reported more pain in a cold-water task and a medical procedure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "A common belief is that people who catastrophise are being dramatic to get attention. In fact one model proposes that pain behaviour may draw support, but it rests on small lab studies and says nothing about faking.",
+      "scope": "Small lab studies with students.",
+      "limitations": [
+        "Never imply a person is performing."
+      ],
+      "evidence": [
+        {
+          "source": "sullivan-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Catastrophising was linked to pain behaviour and observers' pain judgements, but not to observers' accuracy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sullivan-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The communal coping model is one of four theoretical models.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "A common belief is that any negative prediction is catastrophising and should be argued away. In fact the research definition needs a prediction with little evidence behind it; some negative expectations are accurate, and some people use them well to prepare.",
+      "scope": "Any use of this item.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Catastrophizing item",
+          "evidence_summary": "The definition requires that there isn't much evidence for the prediction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "norem-cantor-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defensive pessimists use low expectations without harm to performance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Seneca's line is often quoted as \"we suffer more often in imagination than in reality\", but his Latin word means opinion: we suffer more often from opinion than from fact. The point is about judgement, not only imagination.",
+      "scope": "Quoting Seneca's Letter 13.4.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "seneca-letter-13-latin",
+          "stance": "supports",
+          "source_locator": "Letter 13.4",
+          "evidence_summary": "The Latin reads opinione, opinion.",
+          "source_excerpt": "saepius opinione quam re laboramus"
+        },
+        {
+          "source": "seneca-letter-13-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 13.4",
+          "evidence_summary": "Gummere translates the line with \"imagination\".",
+          "source_excerpt": null
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "The passions",
+          "evidence_summary": "Stoic passions are judgements that involve a mistake.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "On the Stoics' view, catastrophising differs from deliberately rehearsing possible losses: that practice is chosen, calm and limited, while catastrophising drags a person into suffering early; Seneca warns against being unhappy before the time comes.",
+      "scope": "A philosophical contrast; a view, not a finding.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "seneca-letter-13-latin",
+          "stance": "supports",
+          "source_locator": "Letter 13.4",
+          "evidence_summary": "Seneca warns not to be unhappy before the time, since what is feared may never come.",
+          "source_excerpt": "ne sis miser ante tempus"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.6",
+          "evidence_summary": "Epictetus recommends deliberately reminding ourselves that those we love are mortal.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:40:39.637602+00:00"
+  }
+}

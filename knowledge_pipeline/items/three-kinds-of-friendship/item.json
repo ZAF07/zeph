@@ -19,15 +19,15 @@
     "components": [
       {
         "name": "Friendship of use",
-        "description": "Each values what the other is useful for, like a colleague, study partner or business contact. Aristotle still counts it as a friendship, though it tends to end when the usefulness does."
+        "description": "Each values what the other is useful for, like a colleague, study partner or business contact. Aristotle still counts it as a friendship, though on his view it tends to end when the usefulness does."
       },
       {
         "name": "Friendship of pleasure",
-        "description": "Each values the fun or enjoyment the other brings, like a party friend or a gym or gaming mate. Tends to change when tastes or routines change."
+        "description": "Each values the fun or enjoyment the other brings, like a party friend or a gym or gaming mate. On Aristotle's view, it tends to change when tastes or routines change."
       },
       {
         "name": "Friendship of character",
-        "description": "Each wishes the other well for who they are. Also useful and pleasant, but slow to build, needs lots of time together, and is possible with only a few people."
+        "description": "Each wishes the other well for who they are. On Aristotle's view, it is also useful and pleasant, but slow to build, needs lots of time together, and is possible with only a few people."
       }
     ],
     "indicators": [
@@ -49,10 +49,11 @@
       "A philosophy concept, not a tested psychological theory. No study sorts friendships into use, pleasure and character, so Zeph should never say research confirms Aristotle. Findings on contact and time together are nearby points only.",
       "Friendships of use or pleasure are not fake, and having them does not make anyone a lesser person or a failure. A common myth says Aristotle thought only character friendships are real; in fact he calls all three friendships. Scholars also disagree on how much use and pleasure friends care for each other's own sake, so Zeph should not say they \"don't really care\".",
       "Myth: \"if a friendship ended, it was never real\". Aristotle treats endings as normal for use and pleasure friendships, discusses character friendships ending too, and suggests remembering the closeness that was there. A fading friendship does not show either person lacks good character.",
-      "Myth: \"Aristotle said you can only have about five real friends\". He gives no number; character friends are few because you can only share your life with a few. Nor did he define a friend in the Ethics as \"a single soul dwelling in two bodies\"; that is a later anecdote about him.",
+      "Myth: \"Aristotle said you can only have about five real friends\". He gives no number; on his view, character friends are few because you can only share your life with a few. Nor did he define a friend in the Ethics as \"a single soul dwelling in two bodies\"; that is a later anecdote about him.",
       "Aristotle's remark that older people are not much given to friendship and seek useful ties should not be applied to older adults. One long-term study found their networks shrank mostly through losing loose contacts, while close ties stayed fairly stable.",
       "Often confused with communal versus exchange relationships (whether people give to meet a need or to repay a debt). That is about the rules of giving; Aristotle's kinds are about why you love the person.",
-      "May not fit when a friendship ended through betrayal, a fight or abuse (then the question is about harm and trust), when the person is lonely in general rather than puzzled by one friendship, or for family ties, which Aristotle's wider word philia covered but which the three-way split fits less well."
+      "May not fit when a friendship ended through betrayal, a fight or abuse (then the question is about harm and trust), when the person is lonely in general rather than puzzled by one friendship, or for family ties: Aristotle's wider word philia covered them, but the three-way split is mainly discussed for chosen friends and may fit family ties less well.",
+      "The research and fact-check found no pattern of thinking or feeling (no construct or mechanism) that this lens is known to help with, so it links to none. For worries about rejection, like \"they only kept me around because I was useful\", the lens may be more a risk than a help (see not_when)."
     ],
     "aliases": [
       "Aristotle on friendship",
@@ -63,7 +64,93 @@
       "virtue friendship",
       "philia"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What first drew the two of you together, and what kept you close?",
+        "about": "What the friendship rested on: usefulness, fun, or who the other person is."
+      },
+      {
+        "question": "How has the friendship changed since the thing you shared, like the job, course, team or city, came to an end?",
+        "about": "In Aristotle's account, friendships of use or pleasure fade once what held them together goes."
+      },
+      {
+        "question": "What do you value in them that would still be there if they could no longer help you or make you laugh?",
+        "about": "Aristotle's character friendship: caring about the person for who they are."
+      },
+      {
+        "question": "When has a friendship that began as fun or practical grown into something deeper over time?",
+        "about": "On Aristotle's view, time and familiarity can deepen what a relationship rests on."
+      },
+      {
+        "question": "How might the two of you have seen this friendship differently?",
+        "about": "Aristotle's view that many quarrels come from friends seeing the friendship differently."
+      },
+      {
+        "question": "What would you like to remember fondly about this friendship, even if it has ended?",
+        "about": "Aristotle's view that a former friend is owed a remembrance of the closeness there was."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Friendships based on being useful are fake, not real friendships.",
+        "correction": "Aristotle says \"we too ought perhaps to call such people friends\", and Kraut reads him as holding they \"deserve to be called friendships\". On his view they are friendships in a looser sense, resting on the benefit rather than on the person."
+      },
+      {
+        "misreading": "If a friendship ended, it was never real.",
+        "correction": "On Aristotle's view use and pleasure friendships often end, character friendships can end when one person changes, and a former friend is still owed \"a remembrance of their former intimacy\"."
+      },
+      {
+        "misreading": "It can sound like only character friendships count, so someone without one has no real friends.",
+        "correction": "On Aristotle's view character friendship is rare by nature: slow to build, needing lots of time together, and possible with only a few people. The other kinds are still friendships, not a verdict on the person."
+      },
+      {
+        "misreading": "It can sound like Aristotle tells you to drop people once they stop being useful.",
+        "correction": "He describes such friendships ending and calls breaking one off \"nothing strange\", which allows it but does not tell anyone to do it. Even with a friend who has turned bad, his view is to help their character first if they can be helped."
+      },
+      {
+        "misreading": "It can sound like friends are only for what you get out of them.",
+        "correction": "On Aristotle's view character friends wish each other well for the other's sake. Kraut sees \"no reason to attribute this extreme form of egoism to Aristotle\"; acts of friendship can be partly for the friend and partly for oneself."
+      },
+      {
+        "misreading": "It can sound like a friendship of use just means being used.",
+        "correction": "On Aristotle's view a use friendship is still a friendship, and is no wrong when both know what it rests on. The wrong he names is pretending to love someone for who they are while wanting something else, worse than forging money."
+      },
+      {
+        "misreading": "It can sound like character friendship is only for people of perfect virtue.",
+        "correction": "Kraut reads Aristotle as calling a friendship between equally good people \"perfect\", while one based on good character between people at very different stages, like a parent and a small child, is still character-based, only less complete."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person feels lonely in general, says they have no one, or asks how to find friends.",
+        "why": "The lens may not suit this: it explains why particular friendships change, not how to find connection, and sorting the few ties they have into \"lesser\" kinds could add to a sense of being rejected. Stay with the loneliness itself, and if it is long-lasting or heavy, gently suggest support.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "situation": "The person says that everyone in their life only likes them for what they do for them.",
+        "why": "The split into use and pleasure may sound like it confirms that harsh story. Don't offer the kinds as a verdict; explore the story with them instead. On Aristotle's own view, being useful to a friend does not mean you are not cared for.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "A \"friend\" threatens to end the friendship unless they comply, controls who they see, frightens them or harms them.",
+        "why": "The lens may not suit this: it sorts friendships by what each loves in the other, not by harm, so calling it \"a use friendship\" could make it sound normal. Treat it as a question of harm and safety, name the concern, and point them to trusted people or support.",
+        "fact_check_id": "FC-036"
+      },
+      {
+        "situation": "The friendship ended through betrayal or a serious fight, and they are still hurt.",
+        "why": "Saying \"it was only a pleasure friendship\" could brush aside a real hurt; even on Aristotle's view, pretending to love someone for who they are is a real wrong. Stay with the hurt and the broken trust instead.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "The tie they are worried about is with family, like a parent, sibling or child, especially an estrangement.",
+        "why": "Aristotle's word philia covered family too, but the split into use, pleasure and character is mainly discussed for chosen friends and may fit family ties less well, so use another lens for this.",
+        "fact_check_id": "FC-009"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": []
   },
   "sources": [
     {
@@ -208,6 +295,80 @@
       "metadata": {
         "journal": "Journal of Social and Personal Relationships"
       }
+    },
+    {
+      "key": "aristotle-ne-9-ross",
+      "title": "Nicomachean Ethics, Book IX (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Aristotle/nicomachaen.9.ix.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908."
+      }
+    },
+    {
+      "key": "hawkley-cacioppo-2010",
+      "title": "Loneliness Matters: A Theoretical and Empirical Review of Consequences and Mechanisms",
+      "authors": [
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1007/s12160-010-9210-8",
+      "url": "https://doi.org/10.1007/s12160-010-9210-8",
+      "publisher": "Oxford University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "kiyak-2026",
+      "title": "The loneliness paradox: a scoping review of cognitive biases in loneliness",
+      "authors": [
+        "Ceyda Kiyak",
+        "S. Gareth Edwards",
+        "Sara L. Bengtsson"
+      ],
+      "publication_year": 2026,
+      "type": "review",
+      "doi": "10.1080/02699931.2026.2753638",
+      "url": "https://doi.org/10.1080/02699931.2026.2753638",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "smith-rose-schwartz-mette-2010",
+      "title": "Relational and Overt Aggression in Childhood and Adolescence: Clarifying Mean-level Gender Differences and Associations with Peer Acceptance",
+      "authors": [
+        "Rhiannon L. Smith",
+        "Amanda J. Rose",
+        "Rebecca A. Schwartz-Mette"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9507.2009.00541.x",
+      "url": "https://doi.org/10.1111/j.1467-9507.2009.00541.x",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Development"
+      }
     }
   ],
   "claims": [
@@ -240,7 +401,7 @@
     {
       "fact_check_id": "FC-003",
       "type": "definition",
-      "statement": "In a character friendship, each wishes the other well for the other's own sake, because of who they are. Such friends are also useful and pleasant to each other, so this kind contains the other two.",
+      "statement": "On Aristotle's view, in a character friendship, each wishes the other well for the other's own sake, because of who they are. Such friends are also useful and pleasant to each other, so this kind contains the other two.",
       "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
       "epistemic_status": "well_established",
       "limitations": [
@@ -430,10 +591,322 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Aristotle says most quarrels arise when friends are \"not friends in the spirit in which they think they are\": one thinks they are loved for their character, the other is in it for use or fun. He calls pretending to love someone for their character worse than forging money.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One translation; no scholarly reading of this passage was checked.",
+        "On his view a use friendship that both know is a use friendship is not a wrong."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-9-ross",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3",
+          "evidence_summary": "Says differences arise when friends are not friends in the way they think, and that faking love for someone's character is worse than counterfeiting coin.",
+          "source_excerpt": "not friends in the spirit in which they think they are"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Greek \"philia\" is wider than English \"friendship\". It covers family, business partners and fellow citizens, so Aristotle's scheme was not only about chosen friends.",
+      "scope": "Applies to the whole item, especially when the tie is with family.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The three-way split is still mainly discussed for friendship in the everyday sense."
+      ],
+      "evidence": [
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Notes that the Greeks use philia for family relationships and do not keep it for chosen ones.",
+          "source_excerpt": "do not reserve it for voluntary relationships"
+        },
+        {
+          "source": "helm-sep-friendship",
+          "stance": "supports",
+          "source_locator": "Note 6",
+          "evidence_summary": "Says the Aristotelian notion of philia includes family attachment but is mainly friendship.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "On Aristotle's view, ending is not the first step with a friend who has turned bad: if they can be helped, help their character first; breaking off with one who can't is \"nothing strange\". An outgrown friend is owed \"a remembrance of their former intimacy\".",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Primary text only; no scholarly reading of this passage was checked.",
+        "The remembrance does not apply, he says, when the break came from \"excess of wickedness\". Aristotle's view, not advice Zeph gives."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-9-ross",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3",
+          "evidence_summary": "Advises helping a friend who can be reformed, calls breaking off with one who cannot nothing strange, and asks for a remembrance of past closeness.",
+          "source_excerpt": "he should keep a remembrance of their former intimacy"
+        },
+        {
+          "source": "aristotle-ne-1165b-rackham",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3 (Bekker 1165b)",
+          "evidence_summary": "Same passage in Rackham's translation.",
+          "source_excerpt": "Perhaps we ought to remember our past intimacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Helm notes that, read one way, use and pleasure friendships look \"at best deficient\" next to character friendship, and most modern accounts ignore them. Kraut reads Aristotle as holding that they still \"deserve to be called friendships\".",
+      "scope": "Scholars' readings of Aristotle and of modern accounts of friendship.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Helm does not say this reading is where the everyday \"only virtue friendship counts\" idea comes from."
+      ],
+      "evidence": [
+        {
+          "source": "helm-sep-friendship",
+          "stance": "supports",
+          "source_locator": "Section 1",
+          "evidence_summary": "Says pleasure and use friendships look deficient on one reading, and that most modern accounts ignore them.",
+          "source_excerpt": "pleasure and utility friendships are at best deficient modes of friendship"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Reads Aristotle as counting the lesser kinds as friendships.",
+          "source_excerpt": "Friendships based on advantage alone or pleasure alone deserve to be called friendships"
+        },
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 4",
+          "evidence_summary": "Aristotle says such people should perhaps be called friends.",
+          "source_excerpt": "we too ought perhaps to call such people friends"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Kraut reads Aristotle as defending self-love only when it is love of virtue, and sees \"no reason to attribute this extreme form of egoism to Aristotle\". On this reading, acts of friendship can be partly for the friend and partly for oneself.",
+      "scope": "One scholar's reading of Aristotle (Kraut).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One scholarly reading; other readings of the egoism worry were not checked."
+      ],
+      "evidence": [
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Says Aristotle defends self-love only as love of virtue and rejects an extreme egoist reading.",
+          "source_excerpt": "There is no reason to attribute this extreme form of egoism to Aristotle"
+        },
+        {
+          "source": "aristotle-ne-9-ross",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 8",
+          "evidence_summary": "Keeps the blameworthy sense of lover of self for those who grab the bigger share of wealth, honours and pleasures.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "The three kinds may not suit someone lonely in general, or asking how to find friends. The idea explains why particular friendships change, not how to find connection; for someone who already reads others as rejecting, sorting ties into \"lesser\" kinds could add to that.",
+      "scope": "Our reasoning, joining findings on loneliness (mostly one-time surveys) to the scope of Aristotle's account. Not tested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source tests the three kinds with lonely people; never say the idea harms them.",
+        "Studies link loneliness with reading others as rejecting; they don't show loneliness causes it."
+      ],
+      "evidence": [
+        {
+          "source": "kiyak-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Scoping review: lonely people most consistently read unclear social signs as hostile or rejecting; nearly all studies were cross-sectional.",
+          "source_excerpt": "lonely individuals interpreted ambiguous social cues as hostile or rejecting"
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Mechanisms section",
+          "evidence_summary": "Their model holds that lonely people's negative social expectations can become self-fulfilling.",
+          "source_excerpt": "a self-fulfilling prophecy"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Presents the three kinds as bases for friendships, an account of what holds a friendship together.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "The three kinds may not suit someone who concludes that everyone \"only likes me for what I do for them\"; the split can sound like it confirms that story. On Aristotle's view, being useful does not show you aren't cared for: character friends are useful to each other too.",
+      "scope": "Our reasoning from Aristotle's account and a model of loneliness. Not tested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source applies the three kinds to low self-worth.",
+        "Scholars also disagree about how much care the use and pleasure kinds hold."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 3",
+          "evidence_summary": "Good friends are also useful to each other.",
+          "source_excerpt": "the good are both good without qualification and useful to each other"
+        },
+        {
+          "source": "helm-sep-friendship",
+          "stance": "supports",
+          "source_locator": "Note 2",
+          "evidence_summary": "Reports Cooper's argument that even use and pleasure friends are wished well for their own sake.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Mechanisms section",
+          "evidence_summary": "Their model holds that negative social expectations can draw out behaviour that confirms them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "The three kinds may not suit a \"friend\" who threatens to end the friendship unless the person complies, controls who they see, frightens or harms them. Aristotle sorts friendships by what each loves, not by harm, so calling it \"a use friendship\" could make it sound normal.",
+      "scope": "Aristotle's account, plus studies of using friendship as leverage in school and college peer groups.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The leverage studies are of children, teens and college students; none is on control in adult friendships.",
+        "Treating it as a question of harm and safety is our reading. Never diagnose the friend."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 4",
+          "evidence_summary": "Says even bad people can be friends for pleasure or use.",
+          "source_excerpt": "even bad men may be friends of each other"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Describes the three kinds as bases, sorted by what binds friends together.",
+          "source_excerpt": "three bases for friendships"
+        },
+        {
+          "source": "smith-rose-schwartz-mette-2010",
+          "stance": "supports",
+          "source_locator": "Measures (relational aggression items)",
+          "evidence_summary": "Counts threatening to stop liking a friend unless they comply as relational aggression.",
+          "source_excerpt": "tells their friends they will stop liking them unless the friends do what they say"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "The three kinds may not suit a friendship that ended through betrayal or a serious breach of trust. \"It was only a pleasure friendship\" could dismiss a real hurt; on Aristotle's view, pretending to love someone for their character is a real wrong.",
+      "scope": "Aristotle's account; applying it to betrayal in general is our reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Primary text only (two translations of one passage)."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-9-ross",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3",
+          "evidence_summary": "Says one may fairly complain of a friend who loved us for use or pleasure but pretended to love our character.",
+          "source_excerpt": "he pretended to love us for our character"
+        },
+        {
+          "source": "aristotle-ne-1165b-rackham",
+          "stance": "supports",
+          "source_locator": "Book IX, ch. 3 (Bekker 1165b)",
+          "evidence_summary": "Calls such a deceiver worse than a counterfeiter.",
+          "source_excerpt": "a worse malefactor than those who counterfeit the coinage"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "mechanism",
+      "statement": "Aristotle notes that some pleasure-based relationships last: many lovers stay constant \"if familiarity has led them to love each other's characters\". On his view, what a relationship rests on can deepen over time.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, as read in translation and by modern scholars. A philosophical account, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "His example is lovers, not friends in general, so applying it to friendships is a mild extension."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 4",
+          "evidence_summary": "Says many lovers stay constant once familiarity leads them to love each other's characters.",
+          "source_excerpt": "if familiarity has led them to love each other's characters, these being alike"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Reads character friendship as needing a great deal of time together.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "limitation",
+      "statement": "Character friendship is not only for people of perfect virtue. Kraut reads Aristotle as calling it \"perfect\" between equally good people, while one between people at very different stages, like a parent and a small child, is still character-based, only less complete.",
+      "scope": "One scholar's reading of Aristotle (Kraut).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Kraut is the only scholarly reading checked."
+      ],
+      "evidence": [
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Says a friendship between equally virtuous people is perfect, and one across a large gap is imperfect because of the inequality.",
+          "source_excerpt": "If they are equally virtuous, their friendship is perfect"
+        },
+        {
+          "source": "aristotle-ne-8-ross",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 7",
+          "evidence_summary": "Describes friendships that involve an inequality, such as father to son.",
+          "source_excerpt": "that which involves an inequality between the parties"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T04:36:57.087147+00:00"
   }
 }

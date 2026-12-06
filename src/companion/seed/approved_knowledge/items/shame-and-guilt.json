@@ -43,7 +43,9 @@
       "Common belief: \"guilt is good and shame is always bad.\" Correction: \"I did a bad thing\" rather than \"I am bad\" is a useful lens, but shame can lead to repair when the damage feels fixable, and guilt can be harmful when it is about things someone could not control.",
       "Not simply \"shame is public, guilt is private\": both are often felt alone, and both rise when others find out. Studies disagree on whether being seen matters more for shame.",
       "Often confused with embarrassment, which one study found people feel as a different feeling, not just a milder one; with humiliation, which some researchers describe as focused on the harm someone else did to you rather than on what is wrong with yourself; and with low self-esteem, an overall view of yourself rather than a feeling set off by an event.",
-      "Most studies are questionnaires, often with US students, so they show what goes together, not what causes what. Zeph should not say shame causes low mood, should not label the person as shame-prone, and should treat a match as a possibility to explore, not a fact about them."
+      "Most studies are questionnaires, often with US students, so they show what goes together, not what causes what. Zeph should not say shame causes low mood, should not label the person as shame-prone, and should treat a match as a possibility to explore, not a fact about them.",
+      "Little is known about how this develops: most studies are small, look at young children in lab tasks or ask adults to recall childhood, and few follow people into adulthood. Zeph never suggests or guesses where someone's shame or guilt came from beyond the routes listed, and offers those only as things that are true for some people.",
+      "The links between hard childhoods and being shame-prone are small, part of shame-proneness seems to be inherited (in one twin study of teenagers), and findings on parenting conflict. Being shame-prone does not mean someone had a hard childhood, so Zeph never infers a person's childhood from their shame."
     ],
     "aliases": [
       "shame vs guilt",
@@ -52,8 +54,21 @@
       "self-conscious emotions",
       "moral emotions"
     ],
+    "origins": [
+      {
+        "route": "Harsh discipline growing up",
+        "looked_like": "Discipline at home may have been harsh when they were a child, and for some people that goes with being quicker to feel shame about themselves by their teens.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "route": "Remembering being ignored or put down",
+        "looked_like": "Looking back, some people remember often feeling ignored or put down as a child; memories like this go with more shame now, though how they feel today can colour what they remember.",
+        "fact_check_id": "FC-030"
+      }
+    ],
     "content": {}
   },
+  "links": {},
   "sources": [
     {
       "key": "tangney-2007",
@@ -303,6 +318,144 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "stuewig-mccloskey-2005",
+      "title": "The Relation of Child Maltreatment to Shame and Guilt Among Adolescents: Psychological Routes to Depression and Delinquency",
+      "authors": [
+        "Jeffrey Stuewig",
+        "Laura A. McCloskey"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/1077559505279308",
+      "url": "https://doi.org/10.1177/1077559505279308",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Maltreatment"
+      }
+    },
+    {
+      "key": "bennett-2010",
+      "title": "Neglected Children, Shame-Proneness, and Depressive Symptoms",
+      "authors": [
+        "David S. Bennett",
+        "Margaret Wolan Sullivan",
+        "Michael Lewis"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/1077559510379634",
+      "url": "https://doi.org/10.1177/1077559510379634",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Maltreatment",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3771652/"
+      }
+    },
+    {
+      "key": "flach-cariola-2025",
+      "title": "Developmental Trauma and Shame-proneness: A systematic review",
+      "authors": [
+        "Vitória Ibias Flach",
+        "Laura A. Cariola"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1007/s43076-025-00441-3",
+      "url": "https://doi.org/10.1007/s43076-025-00441-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Psychology"
+      }
+    },
+    {
+      "key": "claesson-sohlberg-2002",
+      "title": "Internalized shame and early interactions characterized by indifference, abandonment and rejection: replicated findings",
+      "authors": [
+        "Katja Claesson",
+        "Staffan Sohlberg"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1002/cpp.331",
+      "url": "https://doi.org/10.1002/cpp.331",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy"
+      }
+    },
+    {
+      "key": "webb-2007",
+      "title": "Shame, guilt, symptoms of depression, and reported history of psychological maltreatment",
+      "authors": [
+        "Marcia Webb",
+        "Dawn Heisler",
+        "Steve Call",
+        "Sarah A. Chickering",
+        "Trina A. Colburn"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.chiabu.2007.09.003",
+      "url": "https://doi.org/10.1016/j.chiabu.2007.09.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Abuse & Neglect"
+      }
+    },
+    {
+      "key": "parisette-sparks-2015",
+      "title": "Parental Predictors of Children's Shame and Guilt at Age 6 in a Multimethod, Longitudinal Study",
+      "authors": [
+        "Alyssa Parisette-Sparks",
+        "Sara J. Bufferd",
+        "Daniel N. Klein"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1080/15374416.2015.1063430",
+      "url": "https://doi.org/10.1080/15374416.2015.1063430",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Child & Adolescent Psychology",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854809/"
+      }
+    },
+    {
+      "key": "nikolic-2021",
+      "title": "Aetiology of shame and its association with adolescent depression and anxiety: results from a prospective twin and sibling study",
+      "authors": [
+        "Milica Nikolić",
+        "Laurie J. Hannigan",
+        "Georgina Krebs",
+        "Abram Sterne",
+        "Alice M. Gregory",
+        "Thalia C. Eley"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1111/jcpp.13465",
+      "url": "https://doi.org/10.1111/jcpp.13465",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Child Psychology and Psychiatry",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9292396/"
       }
     }
   ],
@@ -557,10 +710,167 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "Growing up with harsh discipline is linked to being more shame-prone later: in one study that followed children for 8 years, harsh parenting in childhood went with more shame-proneness as a teenager.",
+      "scope": "One long-term study of children followed into their teens, in a sample chosen to study family violence; an independent review backs the general direction.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link is small and holds for some people, not all; it does not show that a parent caused someone's shame.",
+        "Only the harsh discipline in childhood was measured earlier; how the teens felt about their parents was measured at the same time as their shame."
+      ],
+      "evidence": [
+        {
+          "source": "stuewig-mccloskey-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children followed for 8 years: harsh parenting in childhood was related to shame-proneness in adolescence, through feeling rejected by a parent as a teen.",
+          "source_excerpt": "harsh parenting in childhood was related to shame proneness in adolescence"
+        },
+        {
+          "source": "bennett-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Lists harsh, rejecting and authoritarian parenting among known risks for children's shame.",
+          "source_excerpt": null
+        },
+        {
+          "source": "flach-cariola-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A systematic review of 14 recent studies found small but significant links between hard childhood experiences and shame-proneness.",
+          "source_excerpt": "small but significant positive correlations between developmental trauma and shame-proneness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "Looking back, adults who remember being often ignored or emotionally left alone, or put down, as children tend to report more shame now; in one study those memories went with shame but not with guilt.",
+      "scope": "Students and other non-clinical adults recalling their childhood at one point in time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are memories, not records: how someone feels now can colour what they remember, so this shows what goes together with shame, not what happened."
+      ],
+      "evidence": [
+        {
+          "source": "claesson-sohlberg-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two samples, memories of an ignoring, abandoning mother went with more internalised shame.",
+          "source_excerpt": "An association between memories of an ignoring, abandoning mother and shame was replicated in both samples"
+        },
+        {
+          "source": "webb-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 280 students, a reported history of psychological mistreatment was linked to shame but not to guilt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Part of how shame-prone someone is seems to be inherited: in one twin and sibling study of teenagers, about 42% of the differences in shame-proneness were linked to genes.",
+      "scope": "One study of UK teenagers, using a short shame questionnaire that does not separate shame from guilt.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Partly inherited, not \"genetic\": most of the rest came from experiences siblings do not share."
+      ],
+      "evidence": [
+        {
+          "source": "nikolic-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Twin and sibling study: shame-proneness 42% heritable, with a large share from experiences siblings do not share and no clear effect of the shared family environment.",
+          "source_excerpt": "The heritability of shame (42%)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Findings on parenting and shame conflict: small early studies found critical or strict parenting went with more shame in young children, but a larger study of 446 children found parenting styles at age 3 mostly did not predict shame and guilt at age 6.",
+      "scope": "Young children observed in lab tasks; none of these studies looks at adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Do not say strict parents make shame-prone children."
+      ],
+      "evidence": [
+        {
+          "source": "parisette-sparks-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "In 446 children, mothers' styles and authoritarian style at 3 did not predict shame and guilt at 6.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Little is known about how shame-proneness and guilt-proneness develop into adulthood: most studies are small, look at young children in lab tasks or ask adults to recall childhood, and few follow people into adulthood.",
+      "scope": "The research on how shame and guilt develop, which mostly covers children and teens.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The sources say this for children and teens; that few studies reach adulthood is a reading of the studies reviewed."
+      ],
+      "evidence": [
+        {
+          "source": "parisette-sparks-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Says little is known about what contributes to these feelings in young children.",
+          "source_excerpt": "little is known about the factors that contribute to these emotions in young children"
+        },
+        {
+          "source": "nikolic-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "An independent team says little is known about where shame comes from.",
+          "source_excerpt": "Little is known, however, about the aetiology of shame"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "The links between hard childhoods and shame-proneness are small, and part of shame-proneness is inherited, so being shame-prone does not mean someone was treated harshly as a child.",
+      "scope": "Reviews and studies of children, teens and adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph never infers a person's childhood from their shame."
+      ],
+      "evidence": [
+        {
+          "source": "flach-cariola-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links between hard childhood experiences and shame-proneness were small.",
+          "source_excerpt": "small but significant positive correlations between developmental trauma and shame-proneness"
+        },
+        {
+          "source": "nikolic-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shame-proneness was moderately heritable in teens.",
+          "source_excerpt": null
+        },
+        {
+          "source": "parisette-sparks-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Most parenting styles did not predict later shame and guilt.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:34:58.852109+00:00"
   }
 }

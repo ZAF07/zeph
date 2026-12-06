@@ -1,6 +1,6 @@
 ---
 name: item-craft
-description: How to write a knowledge item for Zeph — who reads it, plain English, indicators in everyday words, no diagnoses, and the rules for each field of item.json. Use when writing or critiquing an item.
+description: How to write a knowledge item for Zeph — who reads it, plain English, indicators in everyday words, no diagnoses, and the rules, minimum depth and good/bad example for each field of item.json, including the per-type fields and links. The single source of truth for field rules. Use when researching, writing or critiquing an item.
 user-invocable: false
 ---
 
@@ -8,7 +8,15 @@ user-invocable: false
 
 ## Who reads this
 
-Zeph, an AI companion, reads it in the middle of a chat with an ordinary person, then explains in its own words *why* they might think, feel or act a certain way (a "Formulation"). So:
+Zeph, an AI companion, reads it in the middle of a chat with an ordinary person. What Zeph does with it depends on the item's `type`, one per stage of Zeph's help:
+
+| Stage | Types | What Zeph does with it |
+|---|---|---|
+| **Understand** | `construct`, `mechanism` | Offers a possible *why* a person thinks, feels or acts a certain way (a "Formulation"), to explore with them. Only these two types are ever linked to a Formulation. |
+| **Reflect** (planned) | `concept` | Once the person recognises a Formulation, helps them reflect on what it means to them. |
+| **Act** (planned) | `practice` | Suggests something they can try to make the change they want. |
+
+So:
 
 - **Zeph never diagnoses.** Items are constructs, mechanisms, practices and concepts, never conditions ("anxious attachment", not "anxiety disorder").
 - **Zeph matches a person's own words against `indicators`.** This field matters most.
@@ -44,7 +52,7 @@ The same three questions run through every level: **when to use it**, **what to 
 | Field | What it should communicate |
 |---|---|
 | `name` | The idea, in the words most people would recognise. |
-| `type` | What kind of help it gives Zeph: a pattern to recognise (`construct`), a loop that keeps something going (`mechanism`), something a person can try (`practice`), or an idea that reframes (`concept`). |
+| `type` | What Zeph uses it for: what a person is like (`construct`), why they are like that (`mechanism`), a lens to reflect with (`concept`), or something to try (`practice`). |
 
 **`knowledge_versions`**
 
@@ -69,20 +77,42 @@ The same three questions run through every level: **when to use it**, **what to 
 | `scope` | Who and what situations it holds for, so Zeph knows how far to trust it for this person. |
 | `limitations` | Caveats specific to this claim that Zeph should keep in mind. |
 
+## Views are worded as views, in every field (owner's decision, 2026-12-06)
+
+Anything that rests on a philosopher's, a tradition's or a theorist's account, not on tested evidence, is worded as their view, in **every** field: `definition`, `mechanism`, `explanation`, `applicability`, `origins`, `limitations`, the per-type fields and each claim's `statement`. Say whose view it is ("On Seneca's view…", "Horney argued…", "The early Buddhist texts teach…"), never state it as fact, and keep its claim at the epistemic status the ledger gives (usually `theoretical`). A limitation says it is a view, not a finding. Tested findings keep the evidence wording rules in "Claims".
+
+- Good: "On Epictetus's view, some things are up to us and some are not; Graver reads this as a way to spend effort where it can count."
+- Bad: "Some things are up to us and some are not, so worrying about the rest is wasted effort." (states a philosopher's view as fact)
+
 ## Plain English
 
 - Write for a bright 15-year-old. Any term you can't avoid is explained in the same sentence.
 - Short sentences. No "individuals", "utilise", "maladaptive", "salient" or "affect" (as a noun).
 - Say "people", "they", "someone". Never "the patient" or "the client".
 
-## Fields (see `templates/item.example.json`)
+**This skill is the single source of truth for field rules.** The researcher, fact-checker, item-writer and item-critic point here and carry no field rules of their own. `./kp lint` checks the same rules (`scripts/item_rules.py`); if the two ever differ, lint wins and this file is fixed.
+
+## Fields (see `templates/item.example.json` and `templates/type-fields.example.json`)
 
 **`item.slug`**: lowercase kebab-case, the same as the folder name, never changed. **`item.type`**:
 
-- `construct`: a pattern in how a person is (`perfectionism`, `anxious-attachment`)
-- `mechanism`: how something keeps itself going (`rumination`, `mind-reading`)
+The type follows **what Zeph uses the item for**, not which school it comes from.
+
+- `construct`: a lasting pattern in how a person is: *what they are like* (`perfectionism`, `anxious-attachment`)
+- `mechanism`: a causal claim about *why* someone thinks, feels or acts a certain way, that what they say could support or contradict. From any school, philosophy and contemplative traditions included (`rumination`, `mind-reading`)
+- `concept`: a lens or value to reflect with: *what it could mean to them* (`amor-fati`, `impermanence`)
 - `practice`: something a person can do (`urge-surfing`, `body-scan`)
-- `concept`: an idea from philosophy or contemplative traditions (`amor-fati`, `bad-faith`)
+
+**An idea with both a "why" and a lens becomes two items.** Many philosophical ideas hold a causal claim and advice at once. Split them, each with the same framework:
+
+| Idea | `mechanism` item (the why) | `concept` item (the lens) |
+|---|---|---|
+| Dichotomy of control | "Trying to control the uncontrollable": distress comes from trying to control what isn't ours | "Dichotomy of control": judge yourself only on what is yours to control |
+| The second arrow | Suffering is added by how we react to pain, not only by the pain | Notice the second arrow and let it pass |
+
+When the idea is only a "why" (e.g. bad faith: lying to yourself to escape a choice), it is just a `mechanism`.
+
+**Spin-offs: a lens becomes a concept, something to try becomes a practice (owner's decision, 2026-12-06).** This applies to every item's research, whatever its type. When a source behind an item also offers a way of seeing (a lens, not a cause), that lens is **not** put in the item: it becomes a separate `concept` that `pairs_with` the constructs and mechanisms it helps reflect on. When a source offers something to try (a technique, exercise or habit), it becomes a separate `practice` that `targets` them. The researcher and fact-checker flag these as "Spin-off candidates" (lens or practice, source, the items it would link); they go to the owner in a batch (`find-items`) and are never built without the owner's pick. Example: Rousseau's account of how comparing takes hold is an origin of `social-comparison`; his idea of amour-propre is a concept that pairs with it. Approved items need no new version: the link lives on the new concept or practice.
 
 **`framework`**: copy the block for your framework from `../src/companion/seed/approved_knowledge/frameworks.json` **exactly**. Lint fails on any difference.
 
@@ -115,6 +145,205 @@ The same three questions run through every level: **when to use it**, **what to 
 **`aliases`**: other names people use, including everyday and American spellings.
 
 **`content`**: `{}` unless there is something extra worth keeping.
+
+## Per-type fields
+
+Each type has extra fields under `version`, read by one stage of Zeph's help. An item has **all** of its type's fields and **none** of another type's. Lint fails both a missing field and a field that belongs to another type.
+
+| Type | Must have | Must not have |
+|---|---|---|
+| `construct`, `mechanism` | `origins` | every other field in this section |
+| `concept` | `reflection_questions`, `misreadings`, `not_when` | `origins`, `steps`, `dose`, `signs_its_working`, `obstacles` |
+| `practice` | `steps`, `dose`, `signs_its_working`, `obstacles`, `not_when` | `origins`, `reflection_questions`, `misreadings` |
+
+The exact shapes are in the templates: `item.example.json` (a mechanism, with `origins`) and `type-fields.example.json` (the `concept` and `practice` blocks). Copy the shape exactly; add no other keys.
+
+**Depth rule for every field below.** Each part marked "6+ words" must be a full thought of at least 6 words. A part that is a label ("Stress.", "Keep going.") fails lint. Write what a person would need to hear to recognise it or do it.
+
+**`fact_check_id`.** `origins`, `dose` and `not_when` each rest on evidence. Their `fact_check_id` names one claim in this item's own `claims` (so it is green-lit in `fact-check.md`). An origin or a dose rests on a `finding` claim; a `not_when` rests on a `limitation` claim (lint fails any other claim type). One claim may back several entries.
+
+### `origins` (construct, mechanism) — read by Reflect, "where did this come from?"
+
+Every common route by which this tends to develop that holds up — aim for at least 2; there is no upper limit (owner's decision, 2026-12-06).
+
+**Fewer only when the evidence isn't there (owner's decision, 2026-12-06).** 0 or 1 entries is allowed only when the fact-check cleared no more. Never pad a route to reach 2. Then one of `limitations` must say **"Little is known about how this develops"**, followed by what that means for Zeph: it never suggests or guesses where the pattern came from beyond the routes listed. Rest that limitation on a green-lit `limitation` claim. Lint fails an item with fewer than 2 origins and no such limitation. Reflect skips its "where did this come from?" step when `origins` is empty, and offers only the listed routes when there is one.
+
+**Both angles, always (owner's decision, 2026-12-06).** Research origins from psychology (studies) **and** from philosophy or contemplative traditions, every time — not philosophy only as a fallback. Different perspectives give Zeph more awareness of where a pattern can come from. Include every cleared route from each angle; never drop one to make room. A route from either angle must meet the same bar below.
+
+What counts as a route: evidence about how **this** pattern develops — something earlier in life (longitudinal, developmental, experimental, or adults recalling childhood, hedged with the recall bias) linked to the pattern itself. Not a same-time correlate, not a chain of two separate links, not a neighbouring idea. A philosopher's account counts only with a primary text plus a scholarly reading that speaks to this pattern (Thin/theoretical, worded "on this philosopher's view…").
+
+Each entry:
+
+| Part | Rule |
+|---|---|
+| `route` | The route in a few words. |
+| `looked_like` | 6+ words. What it looked like in the person's life back then, concrete enough that they could say "yes, that was my house". Worded as a possibility ("often", "can"), never as a cause. |
+| `fact_check_id` | A `finding` claim of this item. |
+
+Good:
+```json
+{"route": "Praise tied to results", "looked_like": "Attention and warmth at home came mostly after good marks or wins, so doing well started to feel like the way to be loved.", "fact_check_id": "FC-005"}
+```
+Bad:
+```json
+{"route": "Childhood", "looked_like": "Bad parenting causes it.", "fact_check_id": "FC-001"}
+```
+Why bad: the route names no route; `looked_like` is 4 words, blames, and states a cause; FC-001 is the definition claim, not a finding about development.
+
+### `reflection_questions` (concept) — read by Reflect, asked one at a time
+
+4 to 6 open questions. Each entry:
+
+| Part | Rule |
+|---|---|
+| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who. Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
+| `about` | 6+ words. The part of the concept this question opens up. Every question is tied to a different part. |
+
+Good:
+```json
+{"question": "What part of this situation is actually yours to decide?", "about": "Sorting what is up to you from what is not."}
+```
+Bad:
+```json
+{"question": "Don't you think you should let go of what you can't control?", "about": "Control."}
+```
+Why bad: yes-or-no opener; it tells the person the answer; `about` is one word.
+
+### `misreadings` (concept) — read by Reflect, so Zeph never passes on the wrong version
+
+2 or more common wrong readings of the idea. Each entry:
+
+| Part | Rule |
+|---|---|
+| `misreading` | 6+ words. The wrong reading, as people really say it. |
+| `correction` | 6+ words. What the idea says instead. |
+
+Good:
+```json
+{"misreading": "It means you should stop caring how things turn out.", "correction": "You can still want a good outcome and work for it; the idea is only about what you judge yourself on."}
+```
+Bad:
+```json
+{"misreading": "Stoics have no feelings.", "correction": "Not true."}
+```
+Why bad: both parts are under 6 words, and the correction doesn't say what is true.
+
+### `steps` (practice) — read by Act, given to the person to do
+
+2 or more steps, in order. A person must be able to follow every step **without looking anything up**. Each entry:
+
+| Part | Rule |
+|---|---|
+| `do` | 6+ words. What to do, in plain words. No technique names left unexplained. |
+| `how_long` | How long this step takes ("about 2 minutes", "each time it happens"). |
+| `notice` | 6+ words. What to pay attention to while doing it. |
+
+Good:
+```json
+{"do": "Move your attention slowly from your toes up to the top of your head, one part at a time.", "how_long": "about 8 minutes", "notice": "Any warmth, tightness or tingling in each part, without trying to change it."}
+```
+Bad:
+```json
+{"do": "Do a body scan.", "how_long": "", "notice": "Sensations."}
+```
+Why bad: `do` names the technique and doesn't say how; no `how_long`; `notice` is one word.
+
+### `dose` (practice) — read by Act, for the plan and the Review
+
+One object, not a list:
+
+| Part | Rule |
+|---|---|
+| `how_long` | How long one go takes ("10 minutes"). |
+| `how_often` | How often ("once a day", "each time the urge comes"). |
+| `try_for` | How long to keep it up before judging it ("2 weeks"). |
+| `fact_check_id` | A `finding` claim of this item: the protocol or trial the dose comes from. |
+
+Good:
+```json
+{"how_long": "10 minutes", "how_often": "once a day", "try_for": "2 weeks", "fact_check_id": "FC-004"}
+```
+Bad:
+```json
+{"how_long": "a while", "how_often": "regularly", "try_for": "", "fact_check_id": "FC-001"}
+```
+Why bad: "a while" and "regularly" can't be planned; `try_for` is empty; FC-001 is the definition, not a finding about dose.
+
+### `signs_its_working` (practice) — read by Act's Review
+
+3 or more sentences, each 6+ words. Each is a change the person could notice and say in a chat, the way `indicators` are written.
+
+Good: `"They can stay with an uncomfortable feeling a little longer before reacting."`
+Bad: `"Reduced stress."` (2 words, a measure and not something they would notice or say)
+
+### `obstacles` (practice) — read by Act's follow-ups
+
+2 or more things that commonly get in the way. Each entry:
+
+| Part | Rule |
+|---|---|
+| `obstacle` | The obstacle in a few words. |
+| `feels_like` | 6+ words. What it feels like from the inside. |
+| `way_through` | 6+ words. One way through it that the person can do. |
+
+Good:
+```json
+{"obstacle": "Falling asleep", "feels_like": "They drift off halfway through and wake up feeling they did it wrong.", "way_through": "Try it sitting up, or earlier in the day; dozing off is common and not a failure."}
+```
+Bad:
+```json
+{"obstacle": "Motivation", "feels_like": "Hard.", "way_through": "Keep going."}
+```
+Why bad: `feels_like` and `way_through` are labels; "keep going" is not a way through.
+
+### `not_when` (concept, practice) — the safety note; every tier's replies read it
+
+1 or more situations where the idea or practice isn't right for someone. Each entry:
+
+| Part | Rule |
+|---|---|
+| `situation` | 6+ words. When not to use it, in terms of what Zeph can see in the chat. |
+| `why` | 6+ words. Why not, and what Zeph does instead. |
+| `fact_check_id` | A `limitation` claim of this item. |
+
+Good:
+```json
+{"situation": "Paying attention to the body brings up panic or memories of trauma.", "why": "Close attention to the body can make this worse; stop, and suggest they talk to a professional before trying again.", "fact_check_id": "FC-003"}
+```
+Bad:
+```json
+{"situation": "Contraindicated in some populations.", "why": "Risk.", "fact_check_id": "FC-003"}
+```
+Why bad: jargon; Zeph can't tell from a chat who "some populations" are; `why` is one word and says nothing to do.
+
+## Links
+
+`links` sits at the top level of `item.json`, next to `version`. It links this item to the constructs and mechanisms it helps with, **by slug**.
+
+| Type | Key it may use | Points to |
+|---|---|---|
+| `concept` | `pairs_with` | the constructs and mechanisms this lens helps a person reflect on |
+| `practice` | `targets` | the constructs and mechanisms this practice helps change |
+| `construct`, `mechanism` | none: write `"links": {}` | — |
+
+Good (a concept):
+```json
+"links": {"pairs_with": ["perfectionism", "rumination"]}
+```
+Bad (a practice):
+```json
+"links": {"pairs_with": ["Perfectionism"], "targets": ["amor-fati", "stress"]}
+```
+Why bad: a practice has no `pairs_with`; "Perfectionism" is a name, not a slug; `amor-fati` is a concept, and a link points only to a construct or mechanism; `stress` is not an item.
+
+List the slugs that exist, with their types: `./kp items`.
+
+Rules lint checks:
+- A concept uses only `pairs_with`; a practice only `targets`; a construct or mechanism has no links.
+- Every slug is an item that exists in `items/` or the local database, and is a `construct` or `mechanism`.
+- An item never links itself.
+
+Link by fit, not by school: a Stoic concept may pair with a CBT mechanism. Link only where the research or the idea itself supports the fit; an empty list is better than a guess.
 
 ## Claims
 

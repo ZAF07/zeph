@@ -13,9 +13,9 @@
     "type": "practice"
   },
   "version": {
-    "definition": "A short Stoic practice at the end of the day, best known from Seneca (On Anger 3.36): going back over what you did and said, hiding nothing, noting what went well and what went badly, and drawing a rule for next time. It looks at your own conduct, good and bad, to change it; it is not a gratitude list or a confession.",
-    "explanation": "Seneca describes waiting until the lamp is out, then going over his whole day. He borrows Sextius's three questions: \"What bad habit have you cured to-day? What fault have you resisted? In what respect are you better?\" His tone is firm but forgiving: he names a slip plainly, says \"I will pardon you this time\", and turns it into a rule for the future. This is a philosophy practice to offer, not a method shown to work on its own. Zeph could explore what the person did today that they would like to repeat, one moment they would handle differently, what rule they would take from it, and whether they can look at it without beating themselves up.",
-    "mechanism": "In Seneca's account the review works by making daily conduct answerable: he claims anger becomes easier to control when it knows it must face a judge every day. The aim was moral improvement, fewer faults and a life more in line with your principles, not feeling better, though Seneca says calm sleep follows. Scholars read it as a check on how well you kept principles you already hold, aimed at changing what you do. One well-known reading, Michel Foucault's, sees Seneca less as a judge and more as an administrator adjusting the day's accounts; this is one interpretation and is disputed, and the text itself uses courtroom words. Related research suggests going over things helps more when it stays concrete and specific than when it turns into abstract self-judging, but no study tests the evening review itself.",
+    "definition": "A short Stoic practice at the end of the day, best known from Seneca (On Anger 3.36): going back over what you did and said, hiding nothing, noting what went well and what went badly, pardoning the slips and drawing a rule for next time. It looks at your own conduct, good and bad, to change it; it is not a gratitude list, a confession or a verdict on who you are.",
+    "explanation": "Seneca describes waiting until the lamp is out, then going over his whole day. He borrows three questions from the Roman philosopher Sextius: \"What bad habit have you cured to-day? What fault have you resisted? In what respect are you better?\" His tone is firm but forgiving: he names a slip plainly, says \"I will pardon you this time\", and turns it into a rule for the future. This is a philosophy practice to offer, not a method shown to work on its own. Zeph could explore what the person did today that they would like to repeat, one moment they would handle differently, what rule they would take from it, and whether they can look at it as something they did rather than proof of who they are.",
+    "mechanism": "In Seneca's account the review works by making daily conduct answerable: he claims anger grows gentler when it knows it must face a judge every day, and that calm sleep follows. These are his claims, not tested. His aim was moral improvement, fewer faults and a life more in line with your principles, not feeling better. Scholars read it as a check on how well you kept principles you already hold, aimed at changing what you do. One well-known reading, Michel Foucault's, sees Seneca less as a judge and more as an administrator adjusting the day's accounts; this is one interpretation and is disputed, and the text itself uses courtroom words. One modern Stoic guide adds the view that the next morning's plan should pick up the evening's lesson, a \"learning cycle\". Because the review looks at acts, not the whole self, it may help someone move from \"I am bad\" to \"I did this, and here's what I'll do next time\"; this is an idea-level fit that no study has tested, and for someone full of shame it could add blame instead. Related research suggests going over things helps more when it stays concrete and specific than when it turns into abstract self-judging, but no study tests the evening review itself.",
     "components": [
       {
         "name": "Look back over the whole day",
@@ -23,11 +23,11 @@
       },
       {
         "name": "Sextius's questions",
-        "description": "Asking what bad habit you cured, what fault you resisted, and in what way you are better."
+        "description": "Asking, as the Roman philosopher Sextius did, what bad habit you cured, what fault you resisted, and in what way you are better."
       },
       {
         "name": "Praise and correct",
-        "description": "Noting what went well as well as what went badly; in Seneca's words the mind is \"either praised or admonished\"."
+        "description": "Noting what went well as well as what went badly; in Seneca's words the mind is \"either praised or admonished\" (praised or told off)."
       },
       {
         "name": "Pardon",
@@ -49,13 +49,14 @@
     "applicability": [
       "When a person wants to change a habit in how they act (temper, bluntness, overcommitting) and is looking for a simple daily way to keep track of it.",
       "When a person asks how to reflect on their days, learn from them or build a reflection habit.",
-      "When a person is harsh with themselves about a mistake, as a firm but forgiving way to look at it: name it, pardon it, take one rule forward."
+      "When a person is harsh with themselves about one particular slip, as a firm but forgiving way to look at it: name the act, pardon it, take one rule forward. It may help them move from \"I am bad\" to \"I did this\", though this is untested."
     ],
     "limitations": [
-      "Not shown to work on its own. A common claim is that \"science shows the Stoic evening review improves wellbeing\"; it does not. No study we know of tests the review by itself; one small trial of a Stoic package that included a daily review found less self-reported rumination, with caveats.",
-      "Not harsh self-judgement: Seneca reviews honestly, pardons himself and draws a rule for next time. But it is not a self-care exercise meant to make you feel better about your day either. Seneca's aim was to become a better person; a gentle tone serves that aim. Zeph may offer a gentler modern version but should say it is a modern take, not Seneca's purpose.",
-      "Often confused with rumination (anxious, circular going over of problems) and with \"Three Good Things\", which lists only what went well. The review is about your own conduct, good and bad, and ends in a rule for next time. It is also not a confession or a search for a hidden \"true self\". For someone whose reflecting is already anxious and circular, more reflection may not help: related research suggests reflecting a lot is not the same as learning from it. A single hard slip, looked at once, is a fair fit; if going over things is already a long-running, circular habit, check that with the person before suggesting more reflection.",
-      "Look-alikes from other Stoics: Marcus Aurelius's morning exercise (Meditations 2.1) looks forward to the day, not back on it. Epictetus (Discourses 4.6) mocks a courtier who uses an old set of nightly self-review questions to scold himself for failing to flatter, which suggests a review is only as good as the standard you hold yourself to.",
+      "Not shown to work on its own. A common claim is that \"science shows the Stoic evening review improves wellbeing\"; it does not. No study we know of tests the review by itself; one small trial of a Stoic package that included a daily review found less self-reported rumination, with caveats. No dose for the review on its own has been tested either.",
+      "Not harsh self-judgement: Seneca reviews honestly, pardons himself and draws a rule for next time. But it is not a self-care exercise meant to make you feel better about your day either. Seneca's aim was to become a better person; a gentle tone serves that aim. Zeph may offer a gentler modern version but should say it is a modern take, not Seneca's purpose. The modern guide's line about treating yourself as \"a friend and wise advisor\" is the guide's own gloss, not Seneca's words.",
+      "Often confused with rumination (anxious, circular going over of problems) and with \"Three Good Things\", which lists only what went well. The review is about your own conduct, good and bad, and ends in a rule for next time. It is also not a confession or a search for a hidden \"true self\". Related research separates curious reflection from anxious rumination, but that split is a rough guide, not a promise that a reflective review is safe, and reflecting a lot is not the same as learning from it. A single hard slip, looked at once, is a fair fit; if going over things is already a long-running, circular habit, check that with the person before suggesting more reflection.",
+      "No study tests whether the review changes shame or guilt. Its focus on acts may help someone see a slip as something they did rather than who they are, but for someone already full of shame, going over the day's failures could add blame instead.",
+      "Look-alikes from other Stoics: Marcus Aurelius's morning exercise (Meditations 2.1) looks forward to the day, not back on it. Epictetus (Discourses 4.6) mocks a courtier (a man at the emperor's court) who uses an old set of nightly self-review questions to scold himself for failing to flatter, which suggests a review is only as good as the standard you hold yourself to.",
       "For someone whose mind races at night, a review at bedtime could add to it; repetitive thinking at bedtime is linked to taking longer to fall asleep. A match is a possibility to explore with the person, never a fact about them."
     ],
     "aliases": [
@@ -66,7 +67,122 @@
       "end-of-day review",
       "daily self-examination"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Choose a quiet moment near the end of the day. One modern guide suggests sitting up before you get into bed so you think clearly; Seneca did it lying down once the light was out.",
+        "how_long": "about 1 minute, a rough guide",
+        "notice": "Whether you feel clear-headed, drowsy or wound up; if wound up, keep it short or do it earlier."
+      },
+      {
+        "do": "Walk through the day in order from waking: who you met, what you did and what you said, leaving nothing out.",
+        "how_long": "about 3 to 5 minutes, a rough guide",
+        "notice": "The moments that stand out, good and bad, without stopping to argue with each one yet."
+      },
+      {
+        "do": "Ask yourself what you did well today, even something small like keeping your temper or keeping a promise, and let yourself be glad of it.",
+        "how_long": "about 1 minute, a rough guide",
+        "notice": "That small things count; the old verses Epictetus quoted say to rejoice in what was done well."
+      },
+      {
+        "do": "Ask where you went wrong and what you meant to do but left undone. Name the specific act, like \"I cut her off\", not your whole self, like \"I'm awful\".",
+        "how_long": "1 to 2 minutes, a rough guide",
+        "notice": "Whether your inner voice turns to name-calling; that is the cue to go back to the act."
+      },
+      {
+        "do": "Pardon yourself for the slip and set one small rule for next time, as Seneca did: \"See that you never do that again; I will pardon you this time.\"",
+        "how_long": "about 1 minute, a rough guide",
+        "notice": "Whether you have one concrete thing to try tomorrow, not a vow to become a different person."
+      },
+      {
+        "do": "Close the review. If something is still unsettled, jot down one next step or leave it for the morning, then stop.",
+        "how_long": "under 1 minute, a rough guide",
+        "notice": "Any pull to keep going over it; going round in circles is the signal to stop for tonight."
+      }
+    ],
+    "dose": {
+      "how_long": "5 to 10 minutes in all, the suggestion of one modern Stoic guide (the Stoic Week handbook); not tested",
+      "how_often": "every night, as Seneca says he did; his habit, not a tested schedule",
+      "try_for": "about 2 weeks, then check in: the one trial used a package of 8 daily sessions of about 20 minutes, over about 2 weeks; no dose for the review on its own has been tested, and a habit can take much longer to feel easy",
+      "fact_check_id": "FC-029"
+    },
+    "signs_its_working": [
+      "They can name something they did well today, not only what went wrong, and sound glad of it; the old verses ask for both.",
+      "They describe a slip without calling themselves names and say what they will try next time, which Seneca and the modern guide see as the point.",
+      "They mention catching an old habit, like nearly snapping at someone and holding back; Seneca believed anger grows gentler when it knows a nightly review is coming.",
+      "Their morning plans pick up last night's lesson, like \"today I'll wait before replying\"; the modern guide calls this a learning cycle.",
+      "The review stays short and they can put it down and sleep; Seneca claimed calm sleep follows, though this is untested and some people find the opposite.",
+      "Their notes about the day sound less negative over time; the one trial saw fewer negative words, but with nothing to compare against, so this is a weak sign."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Going round in circles",
+        "feels_like": "It turns into replaying the same scene and asking \"why am I like this?\" with no end in sight.",
+        "way_through": "Switch to concrete questions like \"what happened, and what will I try next time?\", keep to about 10 minutes, and leave the rest for the morning."
+      },
+      {
+        "obstacle": "Turning on yourself",
+        "feels_like": "The review becomes a list of failures and harsh names, and they end up feeling worse than before.",
+        "way_through": "Use Seneca's pardon line and name the act, not your character; related research suggests being forgiving about a mistake need not make you slack off."
+      },
+      {
+        "obstacle": "Mind racing in bed",
+        "feels_like": "Going over the day in bed wakes them up, and sleep takes longer to come.",
+        "way_through": "Do it earlier, sitting up before bed, keep it brief, and end by writing down one next step for tomorrow."
+      },
+      {
+        "obstacle": "Forgetting or skipping",
+        "feels_like": "Some nights they are too tired or simply forget, then feel they have failed at it.",
+        "way_through": "Tie it to something already done every night, like brushing teeth; in habit research one missed day did not undo the habit."
+      },
+      {
+        "obstacle": "Only seeing the bad",
+        "feels_like": "Their mind jumps straight to every mistake, and the good parts seem not to count at all.",
+        "way_through": "Start with what went well before what went wrong; the old verses and Seneca's \"praised or admonished\" (praised or told off) both ask for the good too."
+      },
+      {
+        "obstacle": "\"Nothing happened today\"",
+        "feels_like": "The day feels blank or routine, so there seems to be nothing worth reviewing.",
+        "way_through": "Walk through it hour by hour; small moments count, and Seneca's own examples were small, like arguing too hotly."
+      },
+      {
+        "obstacle": "Judging by the wrong yardstick",
+        "feels_like": "They judge the day by whether they pleased people or looked good, not by how they acted.",
+        "way_through": "Ask what was yours to do and whether you acted by your own values; Epictetus mocked a man at court who reviewed his day for failures to flatter."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They talk about wanting to die, harming themselves, or not being safe.",
+        "why": "A self-review is not the right step here and could deepen brooding. Zeph leaves the practice aside and follows its safety path instead.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They are already very low, and talk about their day keeps turning into \"what is wrong with me\".",
+        "why": "In lab studies with students, dwelling on feelings and traits while low made thinking darker, so this may not suit, even framed as reflection. Zeph offers something kind or absorbing instead and, if the low mood lasts, suggests talking to a professional.",
+        "fact_check_id": "FC-036"
+      },
+      {
+        "situation": "They say they sleep badly and their mind races at night.",
+        "why": "A review in bed may add to the racing. Zeph suggests doing it earlier in the evening, sitting up and kept short, or skipping it.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "They keep calling themselves bad or worthless as a person, not just about one thing they did.",
+        "why": "Going over the day's failures could add blame rather than lessons, so this may not suit for now. Zeph suggests a self-compassion practice first; in one small student study, writing kindly about a shame memory eased shame.",
+        "fact_check_id": "FC-043"
+      },
+      {
+        "situation": "Something shocking or frightening happened to them today.",
+        "why": "Going over it in detail at night may not suit; single guided sessions after such events showed no benefit and possible harm. Zeph suggests leaning on people they trust or a professional instead.",
+        "fact_check_id": "FC-039"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "shame-and-guilt"
+    ]
   },
   "sources": [
     {
@@ -173,6 +289,399 @@
       "metadata": {
         "journal": "Cognitive Therapy and Research"
       }
+    },
+    {
+      "key": "epictetus-discourses-3-10-higginson-1890",
+      "title": "Discourses, Book 3, Chapter 10 (tr. Thomas Wentworth Higginson)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=disc:book=3:chapter=10",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson"
+      }
+    },
+    {
+      "key": "epictetus-discourses-4-6-higginson-1890",
+      "title": "Discourses, Book 4, Chapter 6 (tr. Thomas Wentworth Higginson)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=disc:book=4:chapter=6",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson"
+      }
+    },
+    {
+      "key": "huffman-sep-pythagoreanism",
+      "title": "Pythagoreanism",
+      "authors": [
+        "Carl Huffman"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/pythagoreanism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 2006
+      }
+    },
+    {
+      "key": "stoic-week-handbook-2016",
+      "title": "The Stoic Week 2016 Handbook: Stoicism & Love",
+      "authors": [
+        "Christopher Gill",
+        "Patrick Ussher",
+        "John Sellars",
+        "Tim Lebon",
+        "Jules Evans",
+        "Gill Garratt",
+        "Donald Robertson"
+      ],
+      "publication_year": 2016,
+      "type": "website",
+      "doi": null,
+      "url": "https://modernstoicism.com/wp-content/uploads/2021/06/Stoic-Week-2016-Handbook-Stoicism-Today.pdf",
+      "publisher": "Modern Stoicism (Stoicism Today)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "section": "Evening Meditation",
+        "interest": "Written by the organisers of Stoic Week, who promote Stoic practice; its advice is untested."
+      }
+    },
+    {
+      "key": "lally-2010",
+      "title": "How are habits formed: Modelling habit formation in the real world",
+      "authors": [
+        "Phillippa Lally",
+        "Cornelia H. M. van Jaarsveld",
+        "Henry W. W. Potts",
+        "Jane Wardle"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1002/ejsp.674",
+      "url": "https://doi.org/10.1002/ejsp.674",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology",
+        "year_note": "Online 2009, in print 2010."
+      }
+    },
+    {
+      "key": "bono-2013",
+      "title": "Building Positive Resources: Effects of Positive Events and Positive Reflection on Work Stress and Health",
+      "authors": [
+        "Joyce E. Bono",
+        "Theresa M. Glomb",
+        "Winny Shen",
+        "Eugene Kim",
+        "Amanda J. Koch"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.5465/amj.2011.0272",
+      "url": "https://doi.org/10.5465/amj.2011.0272",
+      "publisher": "Academy of Management",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Academy of Management Journal"
+      }
+    },
+    {
+      "key": "tangney-2007",
+      "title": "Moral Emotions and Moral Behavior",
+      "authors": [
+        "June Price Tangney",
+        "Jeff Stuewig",
+        "Debra J. Mashek"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.56.091103.070145",
+      "url": "https://doi.org/10.1146/annurev.psych.56.091103.070145",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "johnson-obrien-2013",
+      "title": "Self-Compassion Soothes the Savage Ego-Threat System: Effects on Negative Affect, Shame, Rumination, and Depressive Symptoms",
+      "authors": [
+        "Edward A. Johnson",
+        "Karen A. O'Brien"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2013.32.9.939",
+      "url": "https://doi.org/10.1521/jscp.2013.32.9.939",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "lyubomirsky-1995",
+      "title": "Effects of self-focused rumination on negative thinking and interpersonal problem solving",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.69.1.176",
+      "url": "https://doi.org/10.1037/0022-3514.69.1.176",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "rogers-joiner-2017",
+      "title": "Rumination, Suicidal Ideation, and Suicide Attempts: A Meta-Analytic Review",
+      "authors": [
+        "Megan L. Rogers",
+        "Thomas E. Joiner"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1037/gpr0000101",
+      "url": "https://doi.org/10.1037/gpr0000101",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology"
+      }
+    },
+    {
+      "key": "trapnell-campbell-1999",
+      "title": "Private self-consciousness and the five-factor model of personality: Distinguishing rumination from reflection",
+      "authors": [
+        "Paul D. Trapnell",
+        "Jennifer D. Campbell"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.2.284",
+      "url": "https://doi.org/10.1037/0022-3514.76.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "rose-2002",
+      "title": "Psychological debriefing for preventing post traumatic stress disorder (PTSD)",
+      "authors": [
+        "Suzanna C. Rose",
+        "Jonathan Bisson",
+        "Rachel Churchill",
+        "Simon Wessely"
+      ],
+      "publication_year": 2002,
+      "type": "review",
+      "doi": "10.1002/14651858.CD000560",
+      "url": "https://doi.org/10.1002/14651858.CD000560",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cochrane Database of Systematic Reviews"
+      }
+    },
+    {
+      "key": "nice-ng116-2018",
+      "title": "Post-traumatic stress disorder (NICE guideline NG116)",
+      "authors": [
+        "National Institute for Health and Care Excellence"
+      ],
+      "publication_year": 2018,
+      "type": "guideline",
+      "doi": null,
+      "url": "https://www.nice.org.uk/guidance/ng116",
+      "publisher": "National Institute for Health and Care Excellence",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "recommendation": "1.6.5"
+      }
+    },
+    {
+      "key": "carney-waters-2006",
+      "title": "Effects of a Structured Problem-Solving Procedure on Pre-Sleep Cognitive Arousal in College Students With Insomnia",
+      "authors": [
+        "Colleen E. Carney",
+        "William F. Waters"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1207/s15402010bsm0401_2",
+      "url": "https://doi.org/10.1207/s15402010bsm0401_2",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioral Sleep Medicine"
+      }
+    },
+    {
+      "key": "scullin-2018",
+      "title": "The effects of bedtime writing on difficulty falling asleep: A polysomnographic study comparing to-do lists and completed activity lists",
+      "authors": [
+        "Michael K. Scullin",
+        "Madison L. Krueger",
+        "Hannah K. Ballard",
+        "Natalya Pruett",
+        "Donald L. Bliwise"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000374",
+      "url": "https://doi.org/10.1037/xge0000374",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "harvey-2002",
+      "title": "A cognitive model of insomnia",
+      "authors": [
+        "A. G. Harvey"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(01)00061-4",
+      "url": "https://doi.org/10.1016/S0005-7967(01)00061-4",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "ellis-davidi-2005",
+      "title": "After-Event Reviews: Drawing Lessons From Successful and Failed Experience",
+      "authors": [
+        "Shmuel Ellis",
+        "Inbar Davidi"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0021-9010.90.5.857",
+      "url": "https://doi.org/10.1037/0021-9010.90.5.857",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Psychology"
+      }
+    },
+    {
+      "key": "grant-2002",
+      "title": "The Self-Reflection and Insight Scale: A New Measure of Private Self-Consciousness",
+      "authors": [
+        "Anthony M. Grant",
+        "John Franklin",
+        "Peter Langford"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.2224/sbp.2002.30.8.821",
+      "url": "https://doi.org/10.2224/sbp.2002.30.8.821",
+      "publisher": "Scientific Journal Publishers",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Behavior and Personality: an international journal"
+      }
+    },
+    {
+      "key": "seligman-2005",
+      "title": "Positive Psychology Progress: Empirical Validation of Interventions",
+      "authors": [
+        "Martin E. P. Seligman",
+        "Tracy A. Steen",
+        "Nansook Park",
+        "Christopher Peterson"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066X.60.5.410",
+      "url": "https://doi.org/10.1037/0003-066X.60.5.410",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "marcus-meditations-long",
+      "title": "Meditations (tr. George Long)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1862,
+      "type": "book",
+      "doi": null,
+      "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/single-page",
+      "publisher": "Standard Ebooks",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
     }
   ],
   "claims": [
@@ -240,6 +749,133 @@
           "source_locator": "On Anger 3.36",
           "evidence_summary": "The same three questions in Stewart's translation.",
           "source_excerpt": "what vice have you checked? in what respect are you better?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "definition",
+      "statement": "Seneca's own order: once the lamp is out and his wife, who knows his habit, has gone quiet, he goes over the whole day, what he said and did, hiding and skipping nothing. He pardons himself or sets a rule for next time, then sleeps. He says he does this daily.",
+      "scope": "Seneca's account of his own habit in On Anger 3.36.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "One author's account of his own habit; translations differ in wording.",
+        "His daily habit is not a tested schedule."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca reviews the whole day once the lamp is out and his wife is quiet, then pardons himself or sets a rule.",
+          "source_excerpt": "when the lamp is taken out of my sight, and my wife, who knows my habit, has ceased to talk, I pass the whole day in review"
+        },
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.3-4, pp. 338-341",
+          "evidence_summary": "The same order in the Loeb translation, ending with the pardon.",
+          "source_excerpt": "See that you never do that again; I will pardon you this time"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Seneca examines himself every evening.",
+          "source_excerpt": "every evening, examines himself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "The Pythagorean Golden Verses, as Epictetus quotes them, ask before sleep: what have I done, where did I go wrong, what did I leave undone? Then be sorry for the bad and glad of the good. Epictetus says to keep these lines for use, not to recite them.",
+      "scope": "An ancient poem of uncertain date, as quoted by Epictetus; not a Stoic text itself.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One 1890 translation; the poem's date and author are uncertain.",
+        "Say \"the Golden Verses, quoted by Epictetus\", never \"Pythagoras taught\"."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-10-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Discourses 3.10.2-3",
+          "evidence_summary": "Epictetus quotes the nightly questions and says to keep them for use.",
+          "source_excerpt": "What have I done? In what have I transgressed?"
+        },
+        {
+          "source": "huffman-sep-pythagoreanism",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Lines 40-44 of the Golden Verses describe a practice similar to Sextius's.",
+          "source_excerpt": "Something similar to the Sextian version of the practice is found in lines 40-44 of the Golden Verses"
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Gives a modern translation of the same lines, used here for the translation only.",
+          "source_excerpt": "Where did I go wrong? What did I do? And what duty's left undone?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "statement": "One modern Stoic guide (the Stoic Week Handbook) suggests: before getting into bed, take 5-10 minutes to picture the day in order; ask what you did badly, did well and could do differently; criticise your acts, not yourself; and if stuck, leave it till morning.",
+      "scope": "One modern guide written by the organisers of Stoic Week; its extra advice is untested.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The 5-10 minutes, the \"before getting into bed\" advice and the \"leave it till morning\" rule are the guide's own additions, not from the ancient texts."
+      ],
+      "evidence": [
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Gives the timing, the order, the questions, acts-not-self and setting thoughts aside till morning.",
+          "source_excerpt": "Criticise your specific actions rather than yourself as a person in general"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "The whole-day review, pardon and rule that the guide builds on.",
+          "source_excerpt": "I conceal nothing from myself, and omit nothing"
+        },
+        {
+          "source": "epictetus-discourses-3-10-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Discourses 3.10.2-3",
+          "evidence_summary": "The questions the guide adapts.",
+          "source_excerpt": "Where have I failed in what I ought to do?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "definition",
+      "statement": "The evening review is not the same as \"Three Good Things\", which lists only what went well each day and why. The evening review covers your own conduct, good and bad, and aims to correct it.",
+      "scope": "A contrast between two definitions.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast is drawn from the two definitions, not stated by a source."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Three Good Things exercise",
+          "evidence_summary": "The exercise asks people to write three things that went well and why, each night for a week.",
+          "source_excerpt": "write down three things that went well each day and their causes every night for one week"
+        },
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36",
+          "evidence_summary": "Seneca's review covers faults cured and resisted; the mind is praised or admonished.",
+          "source_excerpt": "when the soul has either praised or admonished itself"
         }
       ]
     },
@@ -370,6 +1006,165 @@
       ]
     },
     {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "In its source the review is a tool against anger. Seneca says anger becomes easier to control when it knows it must face a judge every day; his own examples are arguing too hotly and correcting someone too bluntly.",
+      "scope": "Seneca's own account in On Anger 3.36.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "That it works is Seneca's claim; it is not tested."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-de-ira-basore-1928",
+          "stance": "supports",
+          "source_locator": "De Ira 3.36.2-4",
+          "evidence_summary": "Anger becomes more controllable under daily review; his slips are arguing and reproving too bluntly.",
+          "source_excerpt": "Anger will cease and become more controllable"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Places the passage in On Anger.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "mechanism",
+      "statement": "Epictetus mocks a courtier who uses the old nightly questions to scold himself for failing to flatter, and tells the student to measure the day by reason: \"What have I done, either unfriendly or unsocial?\" A review is only as good as the standard behind it.",
+      "scope": "Epictetus's view in Discourses 4.6.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Primary text only; the student's version is placed in the morning, not at night.",
+        "\"Only as good as the standard\" is a plain-words summary of the contrast."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-4-6-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Discourses 4.6",
+          "evidence_summary": "The flatterer turns the Pythagorean questions to flattery; the student should ask what was unfriendly or unsocial.",
+          "source_excerpt": "What have I done, either unfriendly or unsocial?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "mechanism",
+      "statement": "On Seneca's view, the review has two effects: anger grows gentler when it knows it must face the judge every day, and the sleep that follows is sweet, calm and sound. These are his claims, not tested.",
+      "scope": "Seneca's own testimony.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study tests either effect.",
+        "Related research suggests a review in bed can slow sleep for some people (see FC-019)."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca says anger becomes gentler under daily judgment and praises the sleep after the review.",
+          "source_excerpt": "how sweet is the sleep which follows this self-examination?"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Reads the passage as self-examination for improvement.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "mechanism",
+      "statement": "One modern Stoic guide's view: forgive yourself while resolving to act differently, praise what you did well, and let the next morning's plan pick up last night's lesson, so morning and evening form a \"learning cycle\". This is advice, not tested.",
+      "scope": "One modern guide, written by an interested party.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The pardon is Seneca's; the \"learning cycle\" is the guide's idea."
+      ],
+      "evidence": [
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Advises forgiving yourself while resolving to change, praising what went well, and a morning-evening learning cycle.",
+          "source_excerpt": "forgiving yourself while resolving to behave differently in the future"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca's pardon, which the guide quotes.",
+          "source_excerpt": "I pardon you this time: see that you never do that anymore"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-049",
+      "type": "mechanism",
+      "statement": "By design the review aims at acts, not the whole self: name the slip, pardon it, plan a change. That fits guilt (about an act) more than shame (about the self), so it may help someone move from \"I am bad\" to \"I did this\". An idea-level fit; untested.",
+      "scope": "An idea drawn from the practice's design and from research on shame and guilt.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study tests the review on shame or guilt (FC-042).",
+        "For someone full of shame it could also add blame (FC-043)."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca names specific slips and pardons himself.",
+          "source_excerpt": "In that dispute you spoke too contentiously"
+        },
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shame is about the whole self, guilt about a specific act; guilt goes with repair.",
+          "source_excerpt": "shame involves a negative evaluation of the global self; guilt involves a negative evaluation of a specific behavior"
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Advises criticising actions, not yourself as a person.",
+          "source_excerpt": "Criticise your specific actions rather than yourself as a person in general"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Related research separates two kinds of self-focus: reflection (curious, open) and rumination (anxious, going round in circles). In trait studies they are largely unrelated, and distress goes with rumination while reflection goes with self-knowledge.",
+      "scope": "Trait questionnaire studies of adults; links, not causes; not a study of any evening practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A rough guide only, not a safety guarantee: one meta-analysis also linked reflection with suicidal thinking (FC-038)."
+      ],
+      "evidence": [
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Private self-focus mixes two unrelated tendencies, rumination and reflection.",
+          "source_excerpt": "two unrelated, motivationally distinct dispositions--rumination and reflection"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Section on rumination and reflection",
+          "evidence_summary": "Rumination is threat-driven; reflection, driven by curiosity, goes with more self-knowledge.",
+          "source_excerpt": "motivated by epistemic curiosity"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-014",
       "type": "finding",
       "statement": "Related research suggests going over things can help or harm depending on how you do it. Concrete, specific thinking about what happened tends to be constructive; abstract, judging thinking (\"why can't I handle things better?\") tends not to be.",
@@ -386,6 +1181,265 @@
           "source_locator": "Abstract and section on level of construal",
           "evidence_summary": "Whether repetitive thought helps depends partly on abstract versus concrete processing; self-critical, evaluative thinking is the unhelpful kind.",
           "source_excerpt": "Why can't I handle things better?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "Related research: in four experiments, people asked to treat a mistake or weakness with self-compassion felt more motivated to make amends and improve, and studied longer after a failure, than people in comparison groups.",
+      "scope": "One paper, mostly US undergraduates, short-term and mostly self-reported; not a study of evening reflection.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Pairs with Seneca's pardon but is not evidence for it."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract (Experiments 2 and 3)",
+          "evidence_summary": "Self-compassion raised motivation to make amends and time spent studying after failure.",
+          "source_excerpt": "motivation to make amends and avoid repeating a recent moral transgression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Related research: in one field study, soldiers who reviewed both their successes and their failures after each training day improved more than soldiers who reviewed only their failures.",
+      "scope": "One field study of soldiers doing navigation training with group reviews.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; group reviews of a task, not private reflection on conduct."
+      ],
+      "evidence": [
+        {
+          "source": "ellis-davidi-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Performance improved more when soldiers reviewed failures and successes than failures only.",
+          "source_excerpt": "debriefed on their failures and successes after each training day"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "Parallel only: in a three-week study of employees, a brief end-of-workday reflection on good events led to less stress and better health that evening. It looked only at good events, not at their own conduct.",
+      "scope": "One workplace study; positive events only.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Supports at most \"start with what went well\"; never transfer to the full review."
+      ],
+      "evidence": [
+        {
+          "source": "bono-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "End-of-workday positive reflection lowered evening stress and improved health.",
+          "source_excerpt": "a brief, end-of-workday positive reflection led to decreased stress and improved health in the evening"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "statement": "Parallel only: in one small study (33 students with sleep complaints), writing down possible solutions to worries for 5 nights led to a calmer mind before sleep than writing down the worries alone.",
+      "scope": "One small student study over 5 nights.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Does not say when in the evening the writing was done.",
+        "Supports ending on one next step, not the timing of the review."
+      ],
+      "evidence": [
+        {
+          "source": "carney-waters-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Writing solutions to worries lowered mental arousal before sleep compared with writing worries.",
+          "source_excerpt": "the constructive worry group had decreased pre-sleep cognitive arousal relative to the worry group"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "Parallel only (habit research): people repeating a chosen daily habit at the same cue took from 18 to 254 days before it felt nearly as automatic as it would get, and missing one day did not really set them back.",
+      "scope": "One study of 96 volunteers; eating, drinking and exercise habits, not reflection.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Self-reported; the curve fitted well for fewer than half the people.",
+        "Never a dose for the review."
+      ],
+      "evidence": [
+        {
+          "source": "lally-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Time to near-peak automaticity ranged from 18 to 254 days; one missed day did not matter much.",
+          "source_excerpt": "Missing one opportunity to perform the behaviour did not materially affect the habit formation process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "finding",
+      "statement": "Parallel only: research mostly finds guilt (feeling bad about one act) goes with wanting to repair or apologise, while shame (feeling bad about the whole self) goes with wanting to hide or escape. Much of it is correlational and about traits.",
+      "scope": "Mostly questionnaire studies of adults and students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Backs the idea-level fit (FC-049), not a claim that the review changes either feeling."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Abstract and section on shame and guilt",
+          "evidence_summary": "Shame goes with hiding or escaping; guilt with repair, confession and apology.",
+          "source_excerpt": "shame involves a negative evaluation of the global self; guilt involves a negative evaluation of a specific behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "finding",
+      "statement": "Parallel only: shame-prone students who wrote about a shame memory with self-compassion felt less shame straight after than students who just wrote out their feelings; two weeks later, only the self-compassion group showed a drop in shame-proneness.",
+      "scope": "One student study, short follow-up, self-report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The two-week result is a drop within the self-compassion group, not a direct comparison with the other groups."
+      ],
+      "evidence": [
+        {
+          "source": "johnson-obrien-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassionate writing lowered shame more than expressive writing; only that group's shame-proneness fell at two weeks.",
+          "source_excerpt": "At two-week follow-up, participants in the self-compassion condition alone showed reductions in shame-proneness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "statement": "The only tested dose is for a package, not the review alone: in one small trial, high worriers did 8 daily online sessions of about 20 minutes (readings plus three exercises, one a review of the day), at times they chose, over a median of 12 days.",
+      "scope": "One trial of 45 high worriers; a Stoic package, not necessarily done in the evening.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Tells you what was tested, not what works best.",
+        "No dose for the evening review on its own has been tested."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Eight sessions of about 20 minutes, a daily review among three practices, median 12 days to finish.",
+          "source_excerpt": "The Stoic training would take approximately 20 minutes to complete"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "finding",
+      "statement": "In the one trial, people's written day reviews used fewer negative-emotion words by the last session than the first. There was no comparison exercise, and the authors say only that it needs more study.",
+      "scope": "One small trial, no control exercise.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Word counts stand in for feelings; a weak sign at most, never proof the review works."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Results (text analysis) and Discussion",
+          "evidence_summary": "Fewer negative words after training; no control exercise for comparison.",
+          "source_excerpt": "warrants further investigation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The evening review looks back on the day; Stoic morning preparation looks forward. Marcus Aurelius's Meditations 2.1 is a morning exercise (\"Begin the morning by saying to thyself...\"), not a nightly review.",
+      "scope": "Marcus Aurelius's Meditations 2.1.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Nobody knows at what time of day the Meditations entries were written."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-long",
+          "stance": "supports",
+          "source_locator": "Meditations 2.1",
+          "evidence_summary": "Marcus prepares in the morning for the difficult people he will meet.",
+          "source_excerpt": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "More self-reflection does not automatically mean more insight. In one study, people who scored higher on self-reflection also reported more anxiety and stress, and diary keepers scored higher on reflection but lower on insight.",
+      "scope": "One cross-sectional study that built a questionnaire.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Diary keepers may differ to begin with; it does not show diaries reduce insight."
+      ],
+      "evidence": [
+        {
+          "source": "grant-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-reflection scores went with anxiety and stress; diary keepers reflected more but had less insight.",
+          "source_excerpt": "The SRIS-SR correlated positively with anxiety and stress"
+        },
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More self-focus goes with more distress as well as more self-knowledge.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Timing may matter. Repetitive thinking at bedtime is linked to taking longer to fall asleep, and in one sleep-lab study writing about finished tasks at bedtime slowed sleep more than a to-do list. For a racing mind, a bedtime review could add to it.",
+      "scope": "Healthy young adults and small samples with sleep complaints; no study tests a Seneca-style review at bedtime.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The sleep-lab study was one night with no evaluation, pardon or lesson in the writing."
+      ],
+      "evidence": [
+        {
+          "source": "scullin-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People writing a to-do list fell asleep faster than those writing a completed-tasks list.",
+          "source_excerpt": "Participants in the to-do list condition fell asleep significantly faster than those in the completed-list condition"
+        },
+        {
+          "source": "harvey-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Negative thinking in bed raises arousal and distress.",
+          "source_excerpt": "excessive negatively toned cognitive activity triggers both autonomic arousal and emotional distress"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Section on consequences of repetitive thought",
+          "evidence_summary": "Repetitive thought goes with poorer sleep and longer time to fall asleep.",
+          "source_excerpt": "longer time to fall asleep"
+        },
+        {
+          "source": "carney-waters-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Writing solutions to worries lowered pre-sleep arousal compared with writing worries.",
+          "source_excerpt": null
         }
       ]
     },
@@ -408,10 +1462,257 @@
           "source_excerpt": "any effects found may be as a result of regression towards the mean"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "No study we know of has tested how long, how often or for how many weeks to do the evening review on its own. 5-10 minutes is a modern guide's advice, every night is Seneca's habit, and the one trial tested a package.",
+      "scope": "Searches of research on Stoic practices.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence claim based on searches."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The review was one part of a 20-minute package; no group did the review alone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Gives 5-10 minutes as advice, with no study cited.",
+          "source_excerpt": "take 5-10 minutes"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca's daily habit, not a dose.",
+          "source_excerpt": "daily plead my cause before myself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "statement": "No source gives a time for each step. The modern guide gives only a total of 5-10 minutes, and Seneca gives no timing, so any time per step is just a suggestion.",
+      "scope": "The modern handbook and On Anger 3.36.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Gives only a total time for the whole review.",
+          "source_excerpt": "take 5-10 minutes"
+        },
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "No timing given.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "limitation",
+      "statement": "The sources differ on where to do it. Seneca reviewed lying down in the dark before sleep; the modern guide advises doing it before getting into bed, so you think clearly rather than drowsily. Neither is tested.",
+      "scope": "Seneca and one modern guide.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Two sources' advice, no data."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-anger-stewart-1900",
+          "stance": "supports",
+          "source_locator": "On Anger 3.36",
+          "evidence_summary": "Seneca reviews once the lamp is out and his wife is quiet.",
+          "source_excerpt": "when the lamp is taken out of my sight"
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Advises doing it before getting into bed.",
+          "source_excerpt": "It's best if you can do this before actually getting into bed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "Parallel only: in students already low in mood, being led to dwell on their feelings and traits made their view of events more negative and their problem solving worse than distraction did; in students whose mood was fine, it did not.",
+      "scope": "Lab studies of students from 1995, short-term results.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not a test of the review; \"may not suit\", never \"proven to harm\"."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low-mood students led to dwell on themselves read events more negatively and solved problems worse than those who distracted.",
+          "source_excerpt": "generated less effective solutions to interpersonal problems"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Abstract, judging self-focus is unhelpful, especially in low mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "For someone talking about wanting to die or not being safe, a self-review is not the right step: across 29 studies, brooding, and even reflection, was linked with suicidal thinking. The modern Stoic guide says it is no substitute for treatment. Zeph follows its safety path.",
+      "scope": "Cross-sectional studies, so links, not causes; none tested a Stoic review.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Word as \"may deepen brooding\", never \"proven to harm\"."
+      ],
+      "evidence": [
+        {
+          "source": "rogers-joiner-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Brooding and reflection were both linked with suicidal thinking across 29 studies; cross-sectional designs only.",
+          "source_excerpt": "these parameters should be taken with caution"
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Copyright Notice and Terms of Use",
+          "evidence_summary": "The guide says it is no substitute for treatment and not for people with severe mental health problems.",
+          "source_excerpt": "not intended as a substitute for medical advice or treatment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Calling the review \"reflection, not rumination\" does not make it safe. Some studies find reflection unrelated to distress, but a meta-analysis linked it with suicidal thinking (not attempts). The research disagrees, so that split is a rough guide only.",
+      "scope": "Correlational studies that may measure \"reflection\" in different ways.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Present both sides; never say a reflective review is risk-free."
+      ],
+      "evidence": [
+        {
+          "source": "rogers-joiner-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reflection was linked with suicidal thinking but not attempts.",
+          "source_excerpt": null
+        },
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination and reflection are unrelated; distress goes with rumination.",
+          "source_excerpt": "unrelated, motivationally distinct dispositions"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Whether repetitive thought helps depends on how it is done and the context.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Parallel only: one guided session going over a recent shocking event in detail did not reduce distress or prevent lasting distress after the event, and UK guidance advises against it. That was guided sessions, not private reflection, so a detailed night review may not suit.",
+      "scope": "Trials of single guided sessions within a month of a traumatic event; the fit to private reflection is loose.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never \"proven to harm\"; the reason is no benefit shown and possible harm in a related format."
+      ],
+      "evidence": [
+        {
+          "source": "rose-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Single-session debriefing did not reduce distress or prevent PTSD; one trial found higher risk at one year.",
+          "source_excerpt": "Single session individual debriefing did not reduce psychological distress nor prevent the onset of post traumatic stress disorder"
+        },
+        {
+          "source": "nice-ng116-2018",
+          "stance": "supports",
+          "source_locator": "Recommendation 1.6.5",
+          "evidence_summary": "Advises against psychologically focused debriefing right after a traumatic event.",
+          "source_excerpt": "Do not offer psychologically-focused debriefing in the immediate aftermath of a traumatic event"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "No study we found tests whether the evening review changes shame or guilt. The one trial of a Stoic package with a daily review measured worry, rumination, attention, self-belief, mood and Stoic attitudes, not shame or guilt.",
+      "scope": "Searches of research on Stoic practices.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence claim based on searches."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Method (measures)",
+          "evidence_summary": "Measures were anxiety, rumination, attention control, self-efficacy, mood and Stoic attitudes; none for shame or guilt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "For someone very hard on themselves or full of shame about who they are, going over the day's failures could add blame rather than lessons; even the modern Stoic guide warns against being a harsh critic. Untested for the review, so it may not suit.",
+      "scope": "Inferred from research on shame, guilt and self-critical thinking.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study tests the review with shame-prone people.",
+        "Word as \"could add blame\", never \"will harm\"."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Section on guilt fused with shame",
+          "evidence_summary": "Guilt does most harm when it fuses with shame.",
+          "source_excerpt": "guilt is most likely to be maladaptive when it becomes fused with shame"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unhelpful repetitive thought shares negative, self-critical, judging content.",
+          "source_excerpt": "negative, self-critical, evaluative"
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "Evening Meditation",
+          "evidence_summary": "Warns against being a harsh critic of yourself.",
+          "source_excerpt": "rather than a harsh or punitive critic"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T06:37:32.230043+00:00"
   }
 }

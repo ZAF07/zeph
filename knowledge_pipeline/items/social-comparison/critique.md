@@ -1,17 +1,28 @@
-# Critique: social-comparison — round 2
+# Critique: social-comparison — round 2 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
 ## Checklist
-1. No overclaiming: PASS — the mechanism now says "common and ordinary" and "can offer", and the explanation says "may not feel like a choice" (FC-005 hedged). limitations[2] gives FC-015 both ways (one lab found passive-scrolling harm; a large survey review mostly did not), gives FC-011 as a small, short-lived dip, and calls FC-012/013 "links, not causes" based on "a small number of survey studies". FC-008 is shown as contested, FC-009 as thin with its "within reach" condition, FC-016 as "Much... seems to", and FC-021 as "One line of research". There are no Festinger quotes, and the three reasons are not credited to Wood.
-2. Claims match the ledger: PASS — all 7 statements match their ledger entries and are no stronger. Type and status are copied. The FC-011 scope no longer says "mostly young adults". Evidence cites only sources the ledger lists for each claim, and Veleda is now cited by DOI in both the ledger and the item.
-3. Indicators: PASS — there are 8 everyday, concrete signs, each traced to the research's grounded signs (INCOM items via FC-003, plus FC-004, FC-005, FC-007 and FC-011). They use no jargon and do not name the item. They describe the measuring itself, which sets this item apart from envy.
-4. No diagnosis: PASS — "symptoms" is gone. limitations[5] says the clinical links hold only for people in treatment, and tells Zeph never to suggest depression, anxiety or low self-esteem.
-5. Plain English: PASS — no banned words, no "patient(s)" or "symptoms", and terms like contrast and upward are explained where they are used.
-6. Limitations: PASS — there are 8. Envy is named as the look-alike, and all three Myths (FC-018/019/020) are corrected without swinging to "comparison is good". limitations[5] no longer contradicts the survey links in limitations[2].
-7. Kindness: PASS — comparing is framed as ordinary, and the explanation offers questions without judging.
-8. Operational: PASS — applicability gives clear triggers. The explanation lists what to explore. The limitations say what not to assume. The item is more specific than the interpersonal-psychology framework.
-9. Fit for Zeph: PASS — Zeph can offer one gentle "maybe seeing their news made you measure yourself against them" and check it with the explanation's questions.
+1. No overclaiming: PASS — the mechanism says "common and ordinary", "can offer", "Some experiments suggest", and notes there is no clear long-term loop. FC-015 is given both ways. FC-008 is written as contested. FC-011/012/013 are "links, not causes". The Rousseau limitation says theory, not evidence, and says the child studies do not prove Rousseau right (FC-029). Origin 2 now keeps Rousseau's view and the scholars' reading apart (see line 11).
+2. Claims match the ledger: PASS — all 12 statements (FC-001/002/004/007/011/015/017/022/026/027/029/030) match their ledger entries in meaning and are no stronger. Type and status are copied (FC-022 emerging, FC-026/027 theoretical, FC-029/030 supported). Each claim cites only sources the ledger lists for it, each with a `supports`. Unchanged since round 1.
+3. Indicators: PASS — 8 everyday signs, things people say or do, grounded in FC-003/004/005/007/011. None names the item or uses jargon. They describe the measuring itself, which sets this item apart from envy.
+4. No diagnosis: PASS — no labels, no "symptoms". limitations[5] keeps the clinical links to people in treatment and tells Zeph never to suggest depression, anxiety or low self-esteem.
+5. Plain English: PASS — no banned words. Origin 2 now glosses amour-propre plainly ("valuing yourself by how you compare with others"); the bookish "self-regard" is gone.
+6. Limitations: PASS — 10 of them. Envy is named as the look-alike. The three Myths (FC-018/019/020) are corrected. The "Little is known about how this develops" limitation (FC-030) and the Rousseau limitation (FC-029) are present and accurate.
+7. Kindness: PASS — comparing is framed as ordinary. No origin blames a parent or teacher, and limitations[8] says "never as something a parent did".
+8. Operational: PASS — applicability gives clear triggers, the explanation lists what to explore, and the limitations say what not to assume, including not to guess at origins beyond the two listed. More specific than the interpersonal-psychology framework.
+9. Fit for Zeph, by type: PASS — Zeph can offer one gentle "maybe seeing their news made you measure yourself against them" and check it with the explanation's questions.
+10. Right type: PASS — `mechanism` fits: a "why" (other people become the yardstick when there is no clear measure) that what a person says can support or contradict.
+11. origins: PASS — origin 1 (FC-022) unchanged and sound: recognisable scene, hedged ("can have found", "were linked to"), names no adult, stays inside what was measured. Origin 2 (FC-027) fix confirmed: (a) "On Rousseau's view" now covers only what the primary text says (rivalry can plant envy and vanity; measure a child only against their own progress from year to year), and the amour-propre aim is given separately as "Scholars read him as...", matching FC-027 and not clashing with FC-029; (b) "races" is dropped, so it no longer contradicts the ledger's note that Rousseau staged careful races; "a childhood full of rivalry, with lots of who-did-best contests" fits "avoid rivalry, or use it with great care"; (c) the dangling clause is gone, and both sentences read cleanly aloud. Worded as possibility ("can plant"), blames no one, never calls amour-propre "selfishness". Both angles (study and philosophy) present.
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: n/a
+19. Links: PASS — `"links": {}`, correct for a mechanism.
+20. No field of another type: PASS — `version` has only the base fields plus `origins`. `content` is `{}`. Nothing from another type is hidden elsewhere.
 
 ## Failures to fix
-None. All 10 round 1 failures are fixed. The Veleda source now carries `doi: 10.47626/2237-6089-2022-0573`, the ledger cites it by DOI in FC-001, FC-003 and FC-017, and lint ran with the Crossref check on. `kp tier --audit` also passes: 21 of 21 claims are green-lit.
+None.

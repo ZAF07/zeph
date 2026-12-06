@@ -4,6 +4,8 @@
 
 - Solid: 4 Supported: 8 Contested: 0 Thin: 8 Myth: 3
 - Tier distribution: T1=57 T2=1 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes Nyanaponika's Wheel essay, which the map tiers T1 by its Access to Insight domain but which is a teaching essay and never carries a claim alone)
+- Re-run (2026-12-06, issue 02), FC-024 to FC-034: Supported 6, Thin 5 (two of them DO NOT USE: FC-031, FC-034). Totals now: Solid 4, Supported 14, Contested 0, Thin 13, Myth 3. New source lines: T1=20 (two are the edhamma.github.io CONTAINER, written T1 as the Ñāṇamoli translation it holds); totals T1=77 T2=1.
+- Re-run overall: the concept fields can be built. The meditation safety point is worded narrowly (FC-029 selected sample plus the Farias review, FC-028; neither names equanimity). Spiritual bypass and the grief inference do not clear as claims; their cautions survive only on FC-026, FC-009 and FC-010. The kamma line (FC-025) is limitation only. Link `experiential-avoidance` supported (FC-032).
 - Overall: Enough cleared material for an honest item, as long as it keeps two ideas apart. The traditional meaning (upekkhā as the fourth brahmavihāra: evenness and impartiality toward beings) is solid on the texts (MN 7, MN 62, Visuddhimagga IX) plus Anālayo's scholarly reading. The psychology construct (evenness toward one's own pleasant and unpleasant experience) is young: one proposed definition (Desbordes et al. 2015), one lab's decoupling model with partial support, and two self-report scales from 2020 with different factor structures; every psychology finding here is Thin or hedged, and nothing may say equanimity causes better well-being or that "equanimity training" lowers stress biology. The limits are strong and independent: equanimity is not indifference, apathy or cold dullness (the Visuddhimagga's "near enemy"); it is not suppressing feelings; and in AN 5.166 the Buddha rebukes Ānanda for looking on with equanimity while a senior monk is harassed, so it is not always the right response. The researcher's own look-alike lines (a clean split from non-attachment; a contrast with Stoic apatheia) have no source and are ruled out.
 
 ## Claim Ledger
@@ -319,6 +321,147 @@
 - Ruling: use with hedge
 - Notes: Fine for everyday signs (mood rising and falling with praise and blame) and for a hedged pointer to the impermanence item ("one discourse links seeing that these things pass with not being pushed around by them"). Do not call impermanence "the insight" and equanimity "the response" as a teaching; that split is the researcher's.
 
+### FC-024 — On the Visuddhimagga's account (IX.88–89), equanimity is developed only after loving-kindness, compassion and gladness: the meditator starts with a neutral person, then a dear person, a close friend, a hostile person and oneself, until the barriers between them break down. This is the tradition's view of how it is cultivated.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one commentary's meditation method; the scholarly support (Nyanaponika) is a teaching essay that speaks to the four abidings working together, not to this exact order
+- Sources:
+  - T1 | https://edhamma.github.io/vism/latex/html/ch-15.html | Vism IX.88 (Ñāṇamoli BPS translation, HTML mirror; container holding the same scholarly translation as S5): "one who wants to develop equanimity must have already obtained the triple or quadruple jhāna" in loving-kindness etc., then looks with equanimity first at a neutral person; IX.89: "Therefore he should arouse equanimity towards the neutral person in the way already stated", then breaks down the barriers between dear person, boon companion, hostile person and himself
+  - T1 | https://www.accesstoinsight.org/lib/authors/nyanaponika/wheel006.html | Nyanaponika: equanimity is "the crown and culmination of the other three sublime states"; "Love imparts to equanimity its selflessness"; "Compassion guards equanimity from falling into a cold indifference"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Always "on the Visuddhimagga's account" or "in this tradition". Nyanaponika does not state the order of practice; he supports only that equanimity rests on and is warmed by the other three, which backs the "not loving less" misreading. The edhamma.github.io mirror is a CONTAINER in tiers.yaml; tier written as the item it holds (T1 scholarly translation).
+
+### FC-025 — The Visuddhimagga (IX.96) names the "proximate cause" of equanimity as seeing that "beings are owners of their deeds" (kamma): whose choice, if not theirs, makes them happy or free from suffering. This is the tradition's view of what supports impartiality, and it is easily heard as "people deserve what happens to them".
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: primary text only; no scholarly reading opened for this line, and the blame risk is the fact-checker's judgement, not a source's
+- Sources:
+  - T1 | https://edhamma.github.io/vism/latex/html/ch-15.html | Vism IX.96: neutrality towards beings; proximate cause seeing ownership of deeds (kamma): "Beings are owners of their deeds"; success when resentment and approval subside
+  - T1 | https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf | the same translation, IX.96 (S5; FC-002 Notes)
+- Corroboration: same-origin
+- Ruling: limitation only
+- Notes: Settles doubt 3. Backs only the writer's caution: never offer this line, or anything like "it's their karma" or "they chose this", to someone who has been hurt or is suffering. Not a definition Zeph offers. Both sources are one translation.
+
+### FC-026 — Desbordes et al. note that equanimity "has also been conflated with emotional control and emotional suppression", and report the Buddhist view that indifference "may even be considered a subtle form of aversion" rather than calm.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one review's statement that confusion exists; it gives no survey of how often
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0269-8 | Desbordes et al. 2015 (PMC4350240 re-read 2026-12-06): "Equanimity has also been conflated with emotional control and emotional suppression"; "Indifference may even be considered a subtle form of aversion"
+  - T1 | https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf | IX.101: worldly indifference ("equanimity of unknowing") is the near enemy, so looking calm is not the same as equanimity
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: The "subtle aversion" point is a Buddhist-psychology view that Desbordes et al. report from two cited sources; word it as that view. Backs the not_when for using calm or acceptance talk to steer round a painful feeling or problem, together with FC-009, FC-010 and FC-032, without the label "spiritual bypass" (FC-031).
+
+### FC-027 — Feeling nothing where a response would be expected is not equanimity. Desbordes et al.: "A lack of emotional response in circumstances when it is normally expected is usually considered a mark of psychopathology"; mere indifference is very different from equanimity.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a review's statement of clinical convention, not a study of equanimity versus numbness
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0269-8 | Desbordes et al. 2015: the sentence quoted, in the section on equanimity and the time course of emotion
+  - T1 | https://doi.org/10.1007/s12671-020-01503-6 | Rogers et al. 2021: equanimity "should not be mistaken with indifference or apathy" (already read for FC-008)
+- Corroboration: independent
+- Ruling: use
+- Notes: Never use "psychopathology" or any diagnosis with a User. Plain wording: lasting numbness, flatness or "not caring" is a sign to check in on how someone is and suggest support if it lasts, not calm to praise. Backs the numb/flat not_when with FC-008 and FC-011.
+
+### FC-028 — Meditation can sometimes bring unwanted effects. A systematic review of 83 studies (6,703 meditators) found adverse events in 8.3% overall, but 3.7% in experiments and 33.2% in observational studies; anxiety, depression and odd thinking or perception were the most common, and the authors say they "may occur in individuals with no previous history of mental health problems".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: harms are poorly and unevenly reported in meditation trials, so the rate is uncertain and depends heavily on study design
+- Sources:
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020, Acta Psychiatrica Scandinavica 142(5) 374–393, abstract read via OpenAlex: figures as stated; "the occurrence of AEs during or after meditation practices is not uncommon"
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017: independent qualitative evidence that such challenges, including emotional flattening, occur (see FC-029)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Not about equanimity; about meditation in general. Never say equanimity, or equanimity practice, causes these. Give no single rate. New source found by the fact-checker. Backs the meditation not_when with FC-029.
+
+### FC-029 — In a study of 60 Western Buddhist meditators recruited because they had had challenging meditation experiences, 17% reported emotional flattening or detachment, 18% loss of pleasure and motivation and 43% old traumatic memories coming back; for 60%, problems eased when they practised less. These are not rates for meditators in general.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: deliberately selected ("outlier") sample and retrospective interviews; no base rates, and the study does not mention equanimity
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017 (PMC5443484): "deviant case sampling" / "outlier sampling"; inclusion required "the ability to report on meditation-related experience that was challenging, difficult"; Table 4: affective flattening or emotional detachment 17%, re-experiencing of traumatic memories 43%, anhedonia and avolition 18%; Table 5: "decrease when practice is reduced (de-challenge)" 60%
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020: independent review finding such effects are not uncommon
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Settles doubt 1. Use only to back a narrow not_when: someone who meditates and reports going flat, feeling detached or unreal, or traumatic memories flooding back is not nudged towards more evenness; Zeph suggests easing off and talking to an experienced teacher or a clinician. Never quote the percentages as how often this happens. The 60% easing is within this selected sample and is not advice that stopping always helps.
+
+### FC-030 — One researcher (Britton) proposes, as a hypothesis to test, that mindfulness qualities have a "middle way": too much prefrontal control of emotion "can be associated with global emotional blunting and dissociation", and stepping back from experience should go far enough "but not too far".
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a hypothesis-building review ("an overarching and testable explanatory framework"); it does not test or name equanimity
+- Sources:
+  - T1 | https://doi.org/10.1016/j.copsyc.2018.12.011 | Britton 2019 (PMC6612475 author manuscript): sentences quoted; proposes "a research agenda that investigates the possibility of mindfulness as non-monotonic"; the word equanimity is absent
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Settles doubt 1. Never on its own as backing for a not_when, and never stated as a finding or as applying to equanimity. At most: "some researchers suggest that more distance from feelings is not always better". Same research group as Lindahl (FC-029).
+
+### FC-031 — "Spiritual bypass", using spiritual ideas or practices to avoid painful feelings and unresolved problems, is a recognised pattern that applies to misused equanimity.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: neither source measures spiritual bypass in relation to equanimity; one only measured proxies
+- Sources:
+  - T1 | https://doi.org/10.1002/j.2161-007x.2010.tb00014.x | Cashwell et al. 2010 abstract (OpenAlex): says the idea "has not been empirically studied"; measured spirituality, mindfulness, alexithymia and narcissism against depression and anxiety in college students; spiritual bypass itself not measured
+  - T1 | https://doi.org/10.1007/s11089-017-0796-7 | Picciotto & Fox 2017/2018: metadata only; OpenAlex has no abstract; content not verified
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Settles doubt 2 for R-21. The term rests on a trade book (Welwood) not opened, one study that did not measure it and one study whose content is unverified. The underlying caution survives without the label: FC-026 (confused with control and suppression), FC-009 (not suppression), FC-032 (relating to experience without avoidance) and FC-010 (some moments need action).
+
+### FC-032 — Desbordes et al. present equanimity as relating to experience "in the absence of habitual defense mechanisms such as avoidance or suppression", and contrast it with experiential avoidance, "unhealthy efforts to escape and avoid emotions, thoughts, memories". A separate research group's model makes the same contrast: equanimity unhooks wanting and not-wanting from how unpleasant something feels, and was linked with less avoidance driven by unpleasantness.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the contrast is conceptual in Desbordes et al.; the only data (Shoham et al.) are within-person links in one lab's mindfulness course
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0269-8 | Desbordes et al. 2015 (PMC4350240): both phrases quoted; the escape-and-avoid passage names this pattern experiential avoidance
+  - T1 | https://doi.org/10.1007/s12671-016-0564-2 | Hadash et al. 2016: decoupling of "wanting and not wanting" from hedonic tone (FC-006)
+  - T1 | https://doi.org/10.1177/2167702618770446 | Shoham et al. 2018: mindful moments "associated with … decreased hedonic-based avoidance" (FC-013)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Desbordes (US) and the Bernstein lab (Israel) are independent. Word as "researchers describe equanimity as the opposite move to avoidance", not "equanimity reduces avoidance". This is the link support for `experiential-avoidance`: KEEP.
+
+### FC-033 — Desbordes et al. say that, unlike reappraisal, "equanimity does not modify the cognitive interpretation of an external stimulus"; on their account it instead helps a person see thoughts as passing mental events rather than accurate pictures of reality.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one review's proposal, borrowed from mindfulness research (they cite Chambers et al. 2009); untested for equanimity
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0269-8 | Desbordes et al. 2015: the sentence quoted, followed in the same paragraph by the point about thoughts as transient mental events
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Corrects R-23. The research quoted only the first half and read it as "changes how one reacts to a feeling, not what one concludes from it". The second half is close to decentering and weakens the reason given for dropping `emotional-reasoning` (see Corrections). Word as Desbordes et al.'s account.
+
+### FC-034 — Equanimity is unhelpful, or the wrong lens, in fresh grief, shock or acute crisis.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no source tests or states this; it is the researcher's inference from FC-009
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0269-8 | Desbordes et al. 2015 says only that equanimity is not suppression and that fitting emotion (fear when a driver cuts in) is adaptive; grief and crisis are not discussed
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Settles doubt 2. Not clearable as a claim about grief. The fresh-grief not_when may stay only as a cautious entry resting on FC-009 (equanimity is not suppressing feelings; feeling that fits the moment is not the target) and FC-026 (often confused with suppression), worded as "strong feeling fits what happened here; offering evenness now can sound like 'don't feel this'", with no claim that research shows equanimity is harmful in grief.
+
 ## Do-Not-Assert List
 
 - FC-021: never say research separates non-attachment (outcomes, things) from equanimity (experience, people). No source does, and it clashes with the non-attachment item.
@@ -332,6 +475,13 @@
 - Never present feeling less, or not feeling, as the goal (FC-009, FC-019).
 - Don't quote Bodhi (2000; 2005) or Nyanaponika as the only support for anything; Bodhi was not opened.
 - Don't say AN 8.6 is about "equanimity" (the word isn't in it).
+
+- (Re-run 2026-12-06) Never offer "beings are owners of their deeds", "it's their karma" or "they chose this" to someone hurt or suffering (FC-025).
+- Never quote Lindahl's percentages (17%, 43%, 18%) as how often meditators have these problems; the sample was chosen for difficulties (FC-029). Never say equanimity or equanimity practice causes flattening, detachment or trauma memories (FC-028, FC-029 do not mention equanimity).
+- Never present Britton's "middle way" as a finding or as being about equanimity (FC-030).
+- Don't use the term "spiritual bypass" or say research shows it (FC-031).
+- Don't say research shows equanimity is harmful or unhelpful in grief or crisis (FC-034); the not_when caution rests on FC-009 and FC-026 only.
+- Never use "psychopathology" or any diagnostic word with a User (FC-027).
 
 ## Corrections to the Research
 
@@ -347,9 +497,30 @@
 - Look-alike impermanence: kept only as a hedged textual pointer (FC-023).
 - Nyanaponika (S4): verified quotes; there is no sentence saying "equanimity is not indifference" as such; closest are "not on indifferent dullness" and "not dull, heartless and frigid".
 - Everyday signs: ES-16 item "When I notice my feelings, I have to act on them immediately" and "I can't relax because I am never sure it will pass" verified in Rogers Table 2/appendix. The sign "treats friends, rivals and strangers very differently… wears them out" rests only on the traditional sense (FC-002) and has no source tying it to wearing people out; keep it as a writer's caution or drop it.
+- (Re-run 2026-12-06) R-15 → FC-024: §88–89 verified on the edhamma mirror. Nyanaponika does not state the order of practice; he supports only that equanimity is the "crown and culmination" of the other three and that compassion guards it from cold indifference. Anālayo not re-checked for the order; not cited for it.
+- R-16 → FC-025: verified; ruled `limitation only` (Thin, theoretical) to back the writer's caution. Not a definition.
+- R-17 → FC-026: both quotes verified in Desbordes et al.
+- R-18 → FC-027: quote verified. Keep "psychopathology" out of anything said to a User.
+- R-19 → FC-029: verified; the paper calls it "deviant case sampling"/"outlier sampling", so the figures are not rates. Added the 60% de-challenge figure. Added an independent source the research missed, Farias et al. 2020 systematic review (FC-028), so the meditation not_when does not rest on a selected sample alone.
+- R-20 → FC-030: verified; a self-described testable framework, no mention of equanimity. Thin, theoretical, never alone behind a not_when.
+- R-21 → FC-031: DO NOT USE. Cashwell 2010 did not measure spiritual bypass (it says the idea "has not been empirically studied" and measures proxies); Picciotto & Fox has no abstract available and was not verified. The not_when about using calm to avoid a problem is kept, re-based on FC-026, FC-009, FC-032 and FC-010, without the label.
+- R-22 → FC-032: verified; Desbordes et al. name the escape-and-avoid pattern experiential avoidance. Corroborated by the independent Bernstein-lab model (FC-006, FC-013). Link `experiential-avoidance`: supported, KEEP.
+- R-23 → FC-033: half-quoted. The same paragraph goes on that equanimity helps a person see thoughts as transient mental events rather than accurate pictures of reality. So "changes how one reacts to a feeling, not what one concludes from it" overstates the source. Link `emotional-reasoning`: the drop can stand, since no source ties equanimity to emotional reasoning, but not for the reason given. The second half of FC-033 is a weak conceptual bridge (Desbordes' proposal only). Owner may revisit; `decentering` remains the closer lens.
+- Fresh-grief not_when → FC-034 DO NOT USE as a claim. The entry may stay only as a cautious caution resting on FC-009 and FC-026, worded without saying research shows anything about grief.
+- Writer's not_when on "owners of their deeds": allowed, backed by FC-025.
+- Link-map possibility `emotional-suppression` (researcher's flag): FC-026 and FC-032 support the conceptual contrast; owner to decide. Not ruled as a link here.
+- Spin-off "Monitor and accept": dose not re-checked; would need its own dose and safety claims.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-004, FC-005, FC-008, FC-009, FC-010, FC-011, FC-016
-- use with hedge: FC-003, FC-006, FC-007, FC-012, FC-013, FC-014, FC-015, FC-017, FC-023
-- limitation only: FC-018, FC-019, FC-020
+- use: FC-001, FC-002, FC-004, FC-005, FC-008, FC-009, FC-010, FC-011, FC-016, FC-027
+- use with hedge: FC-003, FC-006, FC-007, FC-012, FC-013, FC-014, FC-015, FC-017, FC-023, FC-024, FC-026, FC-028, FC-029, FC-030, FC-032, FC-033
+- limitation only: FC-018, FC-019, FC-020, FC-025
+
+Type needs (concept, re-run 2026-12-06): definitions FC-001, FC-002, FC-004, FC-024. Limitations backing each not_when entry: ongoing harm or danger, FC-010; numb, flat or "don't care any more", FC-027 with FC-008 and FC-011; fresh grief or crisis (cautious entry only), FC-009 with FC-026; meditation going flat, detached or bringing back trauma memories, FC-029 with FC-028; using calm or acceptance talk to steer round a painful problem, FC-026 with FC-009 and FC-010; writer's caution on the kamma line, FC-025. Link `experiential-avoidance`: FC-032 with FC-006 and FC-013. Link `emotional-reasoning`: no green-lit support; drop.
+
+## Spin-off candidates
+
+- Practice: equanimity meditation across people (neutral person, dear person, friend, hostile person, oneself), on the Visuddhimagga's account (IX.88–89; FC-024), with Nyanaponika as the scholarly reading. Would link `loving-kindness` (overlap to judge) and, by the idea only, resentment-type patterns. Word as the tradition's method; it presupposes the first three abidings, and needs its own dose and safety sources.
+- Practice: monitor and accept (Lindsay et al. 2018, 2019 smartphone trials; theory in Lindsay and Creswell 2017): noticing body sensations with acceptance, not just monitoring. Would target `experiential-avoidance` and `emotional-suppression`. Dose and safety not yet checked.
+- Concept (lens): the eight worldly conditions (gain and loss, fame and disgrace, praise and blame, pleasure and pain), from AN 8.6, on the sutta's account. Would pair with `people-pleasing`, `social-comparison`, `perfectionism`, `rejection-sensitivity`. Needs a scholarly reading before it can be built.

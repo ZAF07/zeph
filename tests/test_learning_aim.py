@@ -27,6 +27,9 @@ MONEY_AIM = {
     "learned_so_far": ["about 3 months of savings", "mum may help"],
     "still_missing": ["any debts or fixed costs", "whether they'd take any job"],
     "changed_because": None,
+    "purpose": "life_map",
+    "area": "money",
+    "formulation": None,
 }
 
 
@@ -61,7 +64,8 @@ def test_a_learning_aim_is_saved_and_shown_to_the_next_reply_plan(
     assert saved["still_missing"] == MONEY_AIM["still_missing"]
     earlier = earlier_reply_plans_seen(chat_model)
     assert (
-        "Learning aim (learning, from the conversation): understand their money "
+        "Learning aim (learning, from the conversation, for the Life Map: money): "
+        "understand their money "
         "situation: savings, how long they can last. Learned so far: about 3 "
         "months of savings; mum may help. Still missing: any debts or fixed "
         "costs; whether they'd take any job."
@@ -85,9 +89,10 @@ def test_a_set_aside_aim_keeps_why_it_changed(
     assert saved is not None
     assert saved["status"] == "set_aside"
     assert saved["changed_because"] == "brushed_off"
-    assert "Learning aim (set aside, brushed off, from the conversation)" in (
-        earlier_reply_plans_seen(chat_model)
-    )
+    assert (
+        "Learning aim (set aside, brushed off, from the conversation, for the Life "
+        "Map: money)"
+    ) in earlier_reply_plans_seen(chat_model)
 
 
 @pytest.mark.parametrize(

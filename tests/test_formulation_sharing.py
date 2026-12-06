@@ -353,7 +353,7 @@ def test_the_reply_plan_may_say_shared_formulations_and_keeps_the_rest_silent(
     assert f"[1] (exploring) {PLEASING_HYPOTHESIS} Knowledge entry: [1]." in shown
     assert f"- {AVOIDANCE_HYPOTHESIS}" in shown[silent:]
     assert AVOIDANCE_HYPOTHESIS not in shown[:silent]
-    assert "[1] People-pleasing:" in shown
+    assert "[1] People-pleasing (mechanism):" in shown
     with engine.connect() as connection:
         said = connection.execute(
             text("SELECT form -> 'formulations_said' FROM reply_plans")
@@ -414,7 +414,7 @@ def test_why_do_i_do_that_after_a_share_draws_on_the_pinned_knowledge(
     chat_model.script_reply_plan(reply_plan_answer(knowledge=[1]))
     told = reply_instructions(client, chat_model, "why do I do that?")
 
-    assert f"People-pleasing (knowledge version {version_id}" in told
+    assert f"People-pleasing (mechanism, knowledge version {version_id}" in told
     assert "Putting what someone asks ahead of your own needs" in told
 
 
@@ -493,6 +493,7 @@ def test_an_exploring_formulation_gets_an_explore_curiosity_after_the_wait(
     assert explore["aim"] == "explore_formulation"
     assert explore["question"] == EXPLORATION_QUESTION
     assert explore["formulation_id"] == formulation_id
+    assert explore["purpose"] == "journey"
     assert explore["not_before"] is not None
 
 

@@ -1,0 +1,1404 @@
+{
+  "framework": {
+    "slug": "psychoanalytic-psychology",
+    "name": "Psychoanalytic psychology",
+    "domain": "psychology",
+    "description": "A family of theories, starting with Freud and developed by later writers such as Karen Horney, that look at how early relationships and inner conflicts shape the way people see themselves. Horney described how a person may build an idealised picture of who they should be, and live by its demands.",
+    "purpose": "Help a person notice the picture of who they think they must be, and the demands it makes on them. Ask whose picture it is, and what it would be like to meet themselves as they are.",
+    "limitations": "Largely clinical theory drawn from therapy cases, with little testing by experiment, and theorists differ widely. It can sound like blaming childhood or parents. Zeph should offer it only as one theorist's view, never as a diagnosis or a finding. It should never use words like 'neurotic', and never suggest a person's past caused how they are."
+  },
+  "item": {
+    "slug": "ideal-self",
+    "name": "The ideal self and the \"tyranny of the should\"",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On Karen Horney's view, a person may build in imagination a picture of who they should be, the \"idealised self\", and live under its inner orders, the \"shoulds\", whose hold she called \"the tyranny of the should\". Unlike genuine ideals, which a person chooses, on her view the shoulds are driven (\"I must, or else\"), ignore what is possible right now, and serve a picture that can never be reached.",
+    "explanation": "On Horney's view, the shoulds can feel from the inside like plain facts about what a decent or capable person is: never tired, always kind, able to do in one hour what takes three. When someone falls short, she held, they turn hard on themselves, and even friendly criticism can feel like being condemned. On her account the picture often makes up for feeling not enough, and it can be a picture of endless goodness and unselfishness as much as of success. Zeph could explore what the version of them they think they have to be looks like here, which standards feel like \"I want\" and which like \"I must\", what is possible for them right now, and how they speak to themselves when they fall short. This is one theorist's view to reflect with, never a finding about the person.",
+    "mechanism": "On Horney's view the lens works by telling two kinds of standard apart: shoulds, felt as \"I must in order to avoid some danger\", and genuine ideals, where \"the wish, the judgment, the decision is ours\". Seeing which is which, and what is possible right now, may turn pressure into a choice about which standards to keep. She also held that this needs \"some sympathy for the suffering self\" and patient work, because insight alone can set off more self-attack. This is clinical theory that has never been tested; research on gaps between selves tests a different model (Higgins's), not Horney's.",
+    "components": [
+      {
+        "name": "The actual self",
+        "description": "On Horney's view, everything a person is right now, strengths and struggles alike."
+      },
+      {
+        "name": "The idealised self",
+        "description": "On Horney's view, the picture of who they think they should be, built in imagination and impossible to reach."
+      },
+      {
+        "name": "The real self",
+        "description": "On Horney's view, the live source of a person's own feelings, wishes and growth; she called it \"the most speculative of all\"."
+      },
+      {
+        "name": "The shoulds",
+        "description": "On Horney's view, the inner orders that push a person toward the picture, ignoring what they can feel or do right now."
+      },
+      {
+        "name": "Shoulds versus genuine ideals",
+        "description": "On Horney's view, ideals also bind us but are chosen and our own; shoulds are driven by \"I must, or else\"."
+      }
+    ],
+    "indicators": [
+      "says they should be able to do in an hour what really takes two or three, and is angry at themselves when they can't",
+      "feels disgusted with themselves when a report, a talk or a new skill doesn't come easily",
+      "lists who they ought to be (the perfect partner, friend or colleague, always kind, always on top of things) and says they keep falling short",
+      "hears mild feedback from a boss, partner or friend as harsh condemnation",
+      "feels pulled between two shoulds at once, like being relaxed and fun yet always in control",
+      "talks at length about what everyone expects of them but goes blank when asked what they want"
+    ],
+    "applicability": [
+      "When someone describes a long list of who they should be and keeps judging themselves for falling short of it.",
+      "When they set demands on themselves that ignore their time, energy or health, and turn on themselves when they can't meet them.",
+      "When they can't tell which of their standards they truly want and which they feel they must meet \"or else\".",
+      "After a should-statements or perfectionism pattern has been recognised, as a way to reflect on what the shoulds serve.",
+      "When they brush off a success because it fell short of their own idea of how it should have gone (never to say whether their doubt is right)."
+    ],
+    "limitations": [
+      "This is Horney's clinical theory, a view and not a finding: no study has tested it and no validated measure of her idealised self was found. Self-discrepancy research tests Higgins's model, not hers, so Zeph never says research supports, confirms or proves Horney.",
+      "Little is known about how rigid shoulds develop, and Horney named no single cause. Zeph never suggests that a parent, the family or the past caused this, and does not explore where the picture came from.",
+      "Not every should is a problem: values, duties and real requirements are normal, and on Horney's view responsibilities a person chooses are genuine ideals. Zeph should not assume a standard is an inner should just because the person uses the word.",
+      "Often confused with Higgins's ideal self, which is a person's ordinary hopes (small gaps are common and fine); with simply thinking badly of yourself (low self-esteem), which Higgins treats as different; and with conscience, which on Horney's view the shoulds are not.",
+      "Myth: being hard on yourself is what keeps you improving. Horney held that change starts with sympathy for oneself, and related research (one paper) suggests self-compassion after a failure can raise motivation to improve.",
+      "Myth: \"the tyranny of the should\" is a CBT or Ellis term. The phrase is Horney's own (1950).",
+      "How much a gap between who you are and who you think you should be weighs may differ by culture; Zeph never implies someone's family or cultural expectations are false.",
+      "On Horney's account, seeing the pattern can set off more self-attack, and in lab studies of Higgins's model, not Horney's, bringing a large gap to mind raised sadness or tension for a while. A match is a possibility to explore gently, never a fact about the person."
+    ],
+    "aliases": [
+      "idealised self",
+      "idealized self",
+      "idealised image",
+      "idealized image",
+      "the tyranny of the should",
+      "tyranny of the shoulds",
+      "inner dictates",
+      "who I'm supposed to be"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What does the version of you that you think you have to be look like here?",
+        "about": "The idealised picture itself and its exact shape in this situation."
+      },
+      {
+        "question": "How much of this is \"I want\" and how much is \"I must, or else\"?",
+        "about": "Horney's line between a freely chosen ideal and a driven should."
+      },
+      {
+        "question": "What is actually possible for you this week, with the time, energy and limits you have now?",
+        "about": "On Horney's view, the shoulds ignore what a person can feel or do right now."
+      },
+      {
+        "question": "How do you speak to yourself when you fall short of it?",
+        "about": "The harsh self-attack that, on Horney's view, keeps the shoulds in force."
+      },
+      {
+        "question": "Who are you trying to satisfy when you hold yourself to this?",
+        "about": "Whose picture it is, since on Paris's reading of Horney shoulds are often felt as other people's expectations."
+      },
+      {
+        "question": "What do you feel or want here, apart from what you think you should feel?",
+        "about": "On Horney's view, the real self: their own feelings and wishes under the shoulds, an idea she herself called speculative."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "It means having ideals or high standards is the problem.",
+        "correction": "On Horney's view genuine ideals also bind us but are chosen; what she named is driven shoulds that ignore what is possible. In self-discrepancy research, too, small gaps between who you are and who you hope to be are the ordinary case."
+      },
+      {
+        "misreading": "If I stop being this hard on myself, I'll just get lazy.",
+        "correction": "Horney heard this often and held that change starts with some sympathy for yourself; related research (one paper) suggests self-compassion after a failure can raise motivation to improve."
+      },
+      {
+        "misreading": "So my parents or my childhood did this to me.",
+        "correction": "Horney named no single cause, her account is untested, and little is known about how this develops; the lens looks at the picture as it is now, not at who is to blame."
+      },
+      {
+        "misreading": "The idealised self means being arrogant or thinking you're better than everyone.",
+        "correction": "On Horney's view the picture can be one of endless kindness, goodness or unselfishness, and it often makes up for feeling not enough."
+      },
+      {
+        "misreading": "So I should drop every should and just do whatever I feel like.",
+        "correction": "On Horney's view the real self makes decisions and takes responsibility for them; the aim is to see yourself as you are and own your choices, not to drop all standards."
+      },
+      {
+        "misreading": "Now that I see it, I should be free of it by tomorrow.",
+        "correction": "On Horney's view, expecting one insight to end the pattern is part of the pattern; change takes patient work and some kindness toward yourself."
+      },
+      {
+        "misreading": "It's all other people's expectations, so they are the ones to blame.",
+        "correction": "On Paris's reading of Horney, shoulds are often felt as other people's demands; asking whose picture it is opens a choice about which standards to keep, not blame."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They sound hopeless, say they don't want to be here, or talk of harming themselves.",
+        "why": "Safety comes first, not reflection: Zeph leaves the lens aside, follows its crisis steps and points them to urgent help.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "They are already attacking themselves hard, saying things like \"I'm disgusting\" or \"I'm worthless\".",
+        "why": "Turning to the gap can add to the pain; Zeph offers warmth and kindness first, and brings in the lens only later, gently.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "situation": "The talk turns to who or what in their childhood caused their shoulds.",
+        "why": "Horney named no single cause, her account is untested and little is known about how this develops; Zeph does not guess at causes and keeps to the picture as it is now.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "They disclose abuse, trauma or a recent personal crisis.",
+        "why": "A reflection lens is not a trauma tool; Zeph sets the lens aside, listens, and suggests talking to a professional.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "The demand is real and comes from outside them, such as a job requirement, a care duty or a visa rule.",
+        "why": "Not every should comes from an inner picture; Zeph helps with the practical problem first and keeps the lens for any extra, impossible part of the demand.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "They speak of family or cultural expectations that they value and want to meet.",
+        "why": "How much such gaps weigh may differ by culture; Zeph never implies those expectations are false, and asks which ones the person truly endorses.",
+        "fact_check_id": "FC-016"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "should-statements",
+      "perfectionism",
+      "impostor-phenomenon"
+    ]
+  },
+  "sources": [
+    {
+      "key": "horney-1950",
+      "title": "Neurosis and Human Growth: The Struggle Toward Self-Realization",
+      "authors": [
+        "Karen Horney"
+      ],
+      "publication_year": 1950,
+      "type": "book",
+      "doi": null,
+      "url": "https://merton.bellarmine.edu/files/original/f8327de5adb7b4804bbe41b3fbdeadb0e4f27670.pdf",
+      "publisher": "W. W. Norton",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "read_via": "Thomas Merton Center scan of the 1950 W. W. Norton edition (only the pages Merton annotated); the pp. 65 and 67 quotes also match a Rollins College study page (https://myweb.rollins.edu/jsiry/HorneyTyranny.html)",
+        "page_note": "Two quoted sentences sit on a ch. 3 scan page with no printed page number (between pp. 73 and 83), so they are cited as ch. 3"
+      }
+    },
+    {
+      "key": "paris-1997",
+      "title": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature, Chapter 2",
+      "authors": [
+        "Bernard J. Paris"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/",
+      "publisher": "New York University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature",
+        "chapter_title": "Horney's mature theory",
+        "read_via": "the author's copy on his University of Florida page, which says it may differ slightly from the print version"
+      }
+    },
+    {
+      "key": "horney-1939",
+      "title": "New Ways in Psychoanalysis",
+      "authors": [
+        "Karen Horney"
+      ],
+      "publication_year": 1939,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/in.ernet.dli.2015.187526",
+      "publisher": "W. W. Norton",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "archive.org scan of the 1939 W. W. Norton first edition; chapter XIII read in full text"
+      }
+    },
+    {
+      "key": "higgins-1987",
+      "title": "Self-discrepancy: A theory relating self and affect",
+      "authors": [
+        "E. Tory Higgins"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.94.3.319",
+      "url": "https://doi.org/10.1037/0033-295X.94.3.319",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "higgins-1986",
+      "title": "Self-discrepancies and emotional vulnerability: How magnitude, accessibility, and type of discrepancy influence affect",
+      "authors": [
+        "E. Tory Higgins",
+        "Ronald N. Bond",
+        "Ruth Klein",
+        "Timothy Strauman"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.1.5",
+      "url": "https://doi.org/10.1037/0022-3514.51.1.5",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "51",
+        "issue": "1",
+        "pages": "5-15"
+      }
+    },
+    {
+      "key": "strauman-higgins-1987",
+      "title": "Automatic activation of self-discrepancies and emotional syndromes: When cognitive structures influence affect",
+      "authors": [
+        "Timothy J. Strauman",
+        "E. Tory Higgins"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.53.6.1004",
+      "url": "https://doi.org/10.1037/0022-3514.53.6.1004",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "53",
+        "issue": "6",
+        "pages": "1004-1014"
+      }
+    },
+    {
+      "key": "mason-2019",
+      "title": "Self-discrepancy theory as a transdiagnostic framework: A meta-analysis of self-discrepancy and psychopathology",
+      "authors": [
+        "Tyler B. Mason",
+        "Kathryn E. Smith",
+        "Allison Engwall",
+        "Alisson Lass",
+        "Michael Mead",
+        "Morgan Sorby",
+        "Kayla Bjorlie",
+        "Timothy J. Strauman",
+        "Stephen Wonderlich"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000186",
+      "url": "https://doi.org/10.1037/bul0000186",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "chis-2024",
+      "title": "Gene–Environment Interactions in Irrational Beliefs: The Roles of Childhood Adversity and Multiple Candidate Genes",
+      "authors": [
+        "Adina Chiș",
+        "Lia-Ecaterina Oltean",
+        "Mirela Bîlc",
+        "Romana Vulturar",
+        "Radu Șoflău",
+        "Daniel David",
+        "Aurora Szentágotai-Tătar",
+        "Andrei C. Miu"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.3390/ijms25084206",
+      "url": "https://doi.org/10.3390/ijms25084206",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Molecular Sciences",
+        "read_via": "full text and Supplementary Table S2 on Europe PMC"
+      }
+    },
+    {
+      "key": "visla-2016",
+      "title": "Irrational Beliefs and Psychological Distress: A Meta-Analysis",
+      "authors": [
+        "Andreea Vîslă",
+        "Christoph Flückiger",
+        "Martin grosse Holtforth",
+        "Daniel David"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1159/000441231",
+      "url": "https://doi.org/10.1159/000441231",
+      "publisher": "Karger",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics"
+      }
+    },
+    {
+      "key": "turner-2016",
+      "title": "Rational Emotive Behavior Therapy (REBT), Irrational and Rational Beliefs, and the Mental Health of Athletes",
+      "authors": [
+        "Martin J. Turner"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2016.01423",
+      "url": "https://doi.org/10.3389/fpsyg.2016.01423",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "volume": "7"
+      }
+    },
+    {
+      "key": "cornette-2009",
+      "title": "Self-discrepancy and suicidal ideation",
+      "authors": [
+        "Michelle M. Cornette",
+        "Timothy J. Strauman",
+        "Lyn Y. Abramson",
+        "Andrew M. Busch"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1080/02699930802012005",
+      "url": "https://doi.org/10.1080/02699930802012005",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion",
+        "volume": "23",
+        "issue": "3",
+        "pages": "504-527"
+      }
+    },
+    {
+      "key": "baumeister-1990",
+      "title": "Suicide as escape from self",
+      "authors": [
+        "Roy F. Baumeister"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.97.1.90",
+      "url": "https://doi.org/10.1037/0033-295X.97.1.90",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review",
+        "volume": "97",
+        "issue": "1",
+        "pages": "90-113"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "volume": "71",
+        "pages": "101-114"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science (PLoS)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "pmcid": "PMC5443484"
+      }
+    },
+    {
+      "key": "heine-lehman-1999",
+      "title": "Culture, Self-Discrepancies, and Self-Satisfaction",
+      "authors": [
+        "Steven J. Heine",
+        "Darrin R. Lehman"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1177/01461672992511001",
+      "url": "https://doi.org/10.1177/01461672992511001",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "volume": "25",
+        "issue": "8",
+        "pages": "915-925"
+      }
+    },
+    {
+      "key": "smith-2019",
+      "title": "Perfectionism and the Five-Factor Model of Personality: A Meta-Analytic Review",
+      "authors": [
+        "Martin M. Smith",
+        "Simon B. Sherry",
+        "Vanja Vidovic",
+        "Donald H. Saklofske",
+        "Joachim Stoeber",
+        "Aryn Benoit"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868318814973",
+      "url": "https://doi.org/10.1177/1088868318814973",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "hewitt-flett-1991",
+      "title": "Perfectionism in the self and social contexts: Conceptualization, assessment, and association with psychopathology",
+      "authors": [
+        "Paul L. Hewitt",
+        "Gordon L. Flett"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.60.3.456",
+      "url": "https://doi.org/10.1037/0022-3514.60.3.456",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "sakulku-alexander-2011",
+      "title": "The impostor phenomenon",
+      "authors": [
+        "J. Sakulku",
+        "J. Alexander"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://so06.tci-thaijo.org/index.php/IJBS/article/view/521",
+      "publisher": "Behavioral Science Research Institute, Srinakharinwirot University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Behavioral Science"
+      }
+    },
+    {
+      "key": "hill-gotwals-2025",
+      "title": "A meta-analysis of multidimensional perfectionism and impostor phenomenon",
+      "authors": [
+        "Andrew P. Hill",
+        "John K. Gotwals"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.jrp.2025.104639",
+      "url": "https://doi.org/10.1016/j.jrp.2025.104639",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "On Karen Horney's view (Neurosis and Human Growth, 1950), a person may build in imagination a picture of who they should be, the \"idealised self\". The \"shoulds\" are its inner orders, and she called their hold \"the tyranny of the should\".",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "One clinician's psychoanalytic theory, never tested; the claim is only about what her text says."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "p. 65; pp. 158-159",
+          "evidence_summary": "Names the inner dictates \"the tyranny of the should\" and describes the idealised self as what we should be in our imagination.",
+          "source_excerpt": "Since they are inexorable, I call them 'the tyranny of the should.'"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2 (p. 68)",
+          "evidence_summary": "Reads the shoulds as serving to make oneself over into one's idealised self.",
+          "source_excerpt": "to make oneself over into one's idealized self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view there are three selves: the actual self (all a person is right now), the idealised self (who they think they should be, which cannot be reached) and the real self (the live source of their own feelings, wishes and growth), \"the most speculative of all\".",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Theoretical ideas from clinical work; Horney herself called the real self speculative.",
+        "The p. 17 wording about the real self is known only through Paris's quotation."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 157-158",
+          "evidence_summary": "Defines the actual self as everything a person is at a given time, the real self as the possible self, and the idealised self as impossible to reach; calls the real self the most speculative.",
+          "source_excerpt": "The actual self is an all-inclusive term for everything that a person is at a given time"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2 (quoting Horney 1950 p. 17)",
+          "evidence_summary": "Describes the real self as the inner nature a person can fulfil, the source of their own feelings, thoughts and wishes.",
+          "source_excerpt": "the clarity and depth of [our] own feelings, thoughts, wishes, interests"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, shoulds differ in kind from genuine ideals. Ideals also bind us, but we choose them (\"The wish, the judgment, the decision is ours\"); shoulds are driven, the difference between \"I want\" and \"I must in order to avoid some danger\".",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Horney's distinction, untested; no study separates the two in a person."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 29, 72-73",
+          "evidence_summary": "Says shoulds differ in kind, not degree, from real ideals, and that chosen responsibilities are our own wish, judgment and decision.",
+          "source_excerpt": "The wish, the judgment, the decision is ours"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2",
+          "evidence_summary": "Reads the shoulds as marked by coerciveness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, the shoulds ignore what a person can feel or do as they are right now, can pull against each other (be spontaneous, yet always in control), and aim at the absolute (perfect honesty, never feeling hurt) rather than gradual change.",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Clinical description drawn from her patients, untested."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65, 67, 72",
+          "evidence_summary": "Lists shoulds such as never being tired and doing in one hour what takes two or three; says they disregard what the person can feel or do at present.",
+          "source_excerpt": "for what he can feel or do as he is at present"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2",
+          "evidence_summary": "Describes the shoulds' disregard for feasibility and the crossfire of conflicting shoulds.",
+          "source_excerpt": "The crossfire of conflicting shoulds"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, falling short of the shoulds brings self-hate and self-contempt, and that threat is what makes them so harsh. Being merciless with oneself can also make other people's criticism, even friendly, feel as condemning as one's own.",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Clinical theory, untested.",
+        "The criticism sentence sits on a scan page with no printed number, so it is cited as ch. 3."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2 (p. 85)",
+          "evidence_summary": "Reads the threat of self-hate as what lies behind the shoulds.",
+          "source_excerpt": "It is the threat of a punitive self-hate"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "ch. 3",
+          "evidence_summary": "Describes hypersensitivity to criticism: being merciless toward oneself makes others' criticism, friendly or not, feel as condemning as one's own.",
+          "source_excerpt": "The most general disturbance on this score is hypersensitivity to criticism"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Paris reads Horney as saying shoulds are often felt as other people's expectations. Horney adds that when a person's shoulds match what their culture expects of them, they may feel only \"an almost imperceptible strain\".",
+      "scope": "Paris's reading of Horney (1997) and Horney's 1950 text. Theorists' views, not tested findings.",
+      "limitations": [
+        "The first half is one scholar's reading; the culture sentence is cited as ch. 3 because its page has no printed number."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2",
+          "evidence_summary": "Says we often feel our shoulds as the expectations of others.",
+          "source_excerpt": "We often feel our shoulds as the expectations of others"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "ch. 3",
+          "evidence_summary": "Says shoulds that coincide with what the culture expects may bring only a faint strain.",
+          "source_excerpt": "he may feel merely an almost imperceptible strain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, the idealised picture makes up for feeling not enough (in Paris's words, when people feel they are nothing they must claim to be all), and it can be a picture of goodness, love and unselfishness as much as of power or brilliance.",
+      "scope": "Horney's 1950 text and Paris's reading of it. A theorist's view, not a tested finding.",
+      "limitations": [
+        "The \"nothing / all\" line is Paris's summary, not Horney's own sentence."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2 (citing Horney 1950 pp. 22, 222)",
+          "evidence_summary": "Says the idealised image makes up for feeling like nothing, and can be built from lovable qualities such as goodness and unselfishness.",
+          "source_excerpt": "It is when people feel themselves to be nothing that they must claim to be all"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65, 83",
+          "evidence_summary": "Mentions idealised images in the direction of goodness, love and saintliness, and shoulds of utmost generosity and unselfishness.",
+          "source_excerpt": "those whose idealized image lies in the direction of goodness, love, and saintliness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A psychology parallel, not proof of Horney: self-discrepancy theory (Higgins) separates the actual self from the ideal self (hopes for you) and the ought self (duties), each held from your own or an important other's standpoint, and links gaps to sadness or to tension.",
+      "scope": "One research programme's theory, studied mostly with students.",
+      "limitations": [
+        "The theory's specific emotion predictions did not hold up in a later meta-analysis.",
+        "Higgins's ideal self is ordinary hopes, not Horney's impossible picture."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "abstract; pp. 320-321",
+          "evidence_summary": "Defines ideal self-states as hopes and wishes, ought self-states as duties, each from one's own or a significant other's standpoint, and ties gaps to dejection or agitation.",
+          "source_excerpt": "own or a significant other's hopes, wishes, or aspirations"
+        },
+        {
+          "source": "higgins-1986",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Defines the ideal self as own or others' hopes and goals and the ought self as own or others' beliefs about duty.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A meta-analysis of 70 studies found a small-to-medium, robust link between self-discrepancy and depression, anxiety and other problems. The theory's specific split (ideal gaps with depression, ought gaps with anxiety) was not supported.",
+      "scope": "Mostly cross-sectional questionnaire studies of adults and students.",
+      "limitations": [
+        "A link, not a cause.",
+        "Tests Higgins's model, not Horney's."
+      ],
+      "evidence": [
+        {
+          "source": "mason-2019",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Reports a small-to-medium, highly robust association between self-discrepancy and psychopathology; the specific ideal/ought split was not supported.",
+          "source_excerpt": "a small-to-medium association between self-discrepancy and psychopathology that was highly robust"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In two small lab studies of students from one research group, bringing to mind who they hoped, or felt they ought, to be raised sadness or tension for a while in students with large gaps, but not in students with small gaps.",
+      "scope": "Undergraduates in 1980s lab experiments from one lab; short-lived mood ratings.",
+      "limitations": [
+        "No modern replication was checked.",
+        "Says nothing about how a conversation would land for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1986",
+          "stance": "supports",
+          "source_locator": "abstract (Study 2)",
+          "evidence_summary": "For high-discrepancy students but not low-discrepancy students, priming ideals raised dejection and priming oughts raised agitation.",
+          "source_excerpt": "For high-discrepancy subjects, but not low-discrepancy subjects"
+        },
+        {
+          "source": "strauman-higgins-1987",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Activating mismatches brought on brief dejection or agitation in students with those gaps; replicated in a second study.",
+          "source_excerpt": "Activating mismatches induced momentary syndromes of dejection"
+        },
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "p. 329",
+          "evidence_summary": "Describes the 1986 priming study and its design.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In four experiments from one paper, students prompted to treat a failure or weakness with self-compassion showed more motivation to improve, and studied longer after a failure, than students in comparison groups.",
+      "scope": "Mostly US undergraduates, short-term, mostly self-reported motivation.",
+      "limitations": [
+        "One paper from one lab; no replication found.",
+        "A related parallel only, not evidence for Horney."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Self-compassion led to more motivation to make amends, more study time after failure and more motivation to change a weakness.",
+          "source_excerpt": "greater motivation to change the weakness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Horney's account is clinical theory from her therapy work, not evidence: no study has tested it and no validated measure of her idealised self was found. She warned her patterns are \"directions of development\", not types, and that most cases are mixed.",
+      "scope": "Applies to every Horney claim in this item.",
+      "limitations": [
+        "\"Never tested\" is judged from Paris and a literature search, not from a review that says so."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2 (quoting Horney 1950 p. 191)",
+          "evidence_summary": "Presents Horney's types as composites from clinical work and quotes her saying they are directions of development, with most cases mixed.",
+          "source_excerpt": "directions of development than of types"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "p. 158",
+          "evidence_summary": "Calls the real self the most speculative of all.",
+          "source_excerpt": "it seems the most speculative of all"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Horney named no single cause for the idealised picture: she said the hindering conditions are \"too manifold to list\", and pointed to \"the sum total\" of a situation. Her account is untested, and little is known about how rigid shoulds develop.",
+      "scope": "Horney's texts (1939, 1950) and the research on how rigid demands develop, which is mostly cross-sectional.",
+      "limitations": [
+        "In the one study that looked at demandingness on its own, memories of a harsh childhood were not clearly linked to it (one Romanian student sample).",
+        "Horney's account does centre on the early surroundings, so Zeph neither states nor denies any route."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "p. 18",
+          "evidence_summary": "Says the unfavourable conditions that hinder growth are too many to list.",
+          "source_excerpt": "Such unfavorable conditions are too manifold to list here"
+        },
+        {
+          "source": "horney-1939",
+          "stance": "supports",
+          "source_locator": "p. 218",
+          "evidence_summary": "Says no single feature of childhood but the sum total of the situation accounts for the development.",
+          "source_excerpt": "not one or another individual feature in childhood, but the sum total of the entire situation"
+        },
+        {
+          "source": "chis-2024",
+          "stance": "supports",
+          "source_locator": "Discussion; Supplementary Table S2",
+          "evidence_summary": "Notes very limited work on how such thinking develops; demandingness was not significantly linked to recalled maltreatment.",
+          "source_excerpt": "very limited work has addressed the factors that contribute to the development of maladaptive thinking"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes that the evidence on rigid beliefs is mostly cross-sectional.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "In Horney's own account, seeing the pattern can set off more self-attack: after an insight some patients came back \"profoundly discouraged and depressed\" or told themselves \"You are no good\". She held there must first be \"some sympathy for the suffering self\".",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding. Drawn from psychoanalytic patients.",
+      "limitations": [
+        "Clinical observation, not a study; may not hold for ordinary adults reflecting on their own."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 115, 143-144",
+          "evidence_summary": "Describes patients who see a way out and then come back discouraged, telling themselves they are no good, and says sympathy for the suffering self must come first.",
+          "source_excerpt": "There must first be some sympathy for the suffering self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "When someone sounds hopeless, says they don't want to be here, or talks of harming themselves, this lens is not the response: safety comes first. Self-gaps went with hopelessness and suicidal thinking in one student study, and hopelessness is a modest risk marker.",
+      "scope": "One cross-sectional study of 152 students, one theory paper and a meta-analysis of longitudinal studies; nothing tests how this lens lands in a crisis.",
+      "limitations": [
+        "Never say self-gaps cause suicidal thinking, and never tell someone they are at risk.",
+        "Risk markers predict poorly for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "cornette-2009",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "In 152 undergraduates, self-discrepancies were associated with suicidal thinking, best explained through hopelessness.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baumeister-1990",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Theory: the path to escape from self begins with falling severely short of standards and expectations.",
+          "source_excerpt": "The causal chain begins with events that fall severely short of standards and expectations"
+        },
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Hopelessness and depression predict later suicidal thoughts and acts, but weakly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "section on exclusion criteria",
+          "evidence_summary": "Exclusion lists for reflective programmes generally include suicidality.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "How much a gap between who you are and who you think you should be weighs may differ by culture: in one study, Japanese students had larger gaps than Canadian students, yet those gaps were less tied to depression scores.",
+      "scope": "One cross-cultural study of students, plus Horney's remark on shoulds that match cultural expectations.",
+      "limitations": [
+        "Says nothing about any one person from any culture; Zeph never makes a claim about a cultural group to a user."
+      ],
+      "evidence": [
+        {
+          "source": "heine-lehman-1999",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Japanese students had larger actual-ideal discrepancies than Canadians, but these were less tied to depression scores.",
+          "source_excerpt": "the relation between depression scores and actual-ideal discrepancies was weaker for Japanese"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "ch. 3",
+          "evidence_summary": "Shoulds that coincide with what the culture expects may bring only a faint strain.",
+          "source_excerpt": "coincide with attitudes culturally expected"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "For someone already attacking themselves hard, turning to the gap between who they are and who they should be can add to the pain: in lab studies it raised sadness or tension for a while in people with large gaps, and Horney saw insight set off more self-attack.",
+      "scope": "A join of two small student lab studies and Horney's clinical observation; no study tests this lens with self-critical people.",
+      "limitations": [
+        "A caution, not a finding: it can add to the pain, not that it will.",
+        "If they sound hopeless, the crisis caution applies instead."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1986",
+          "stance": "supports",
+          "source_locator": "abstract (Study 2)",
+          "evidence_summary": "Priming ideals or oughts raised dejection or agitation only in high-discrepancy students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strauman-higgins-1987",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Activating mismatches brought on brief dejection or agitation.",
+          "source_excerpt": "induced momentary syndromes"
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 115, 143-144",
+          "evidence_summary": "Sympathy for the suffering self must come first; insight can be followed by \"You are no good\".",
+          "source_excerpt": "You are no good, and will never get anywhere."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "A reflection lens is not a trauma tool. Exclusion lists for reflective, close-attention programmes include PTSD, severe depression and recent personal crisis, though they are to be \"viewed flexibly\". When someone discloses abuse or trauma, Zeph suggests a professional.",
+      "scope": "Expert lists for mindfulness programmes and an interview study of meditation teachers; not about a reflective lens about the self.",
+      "limitations": [
+        "Not evidence that this lens harms trauma survivors.",
+        "Zeph never screens or diagnoses."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "section on exclusion criteria",
+          "evidence_summary": "Exclusion lists generally include PTSD, severe depression and recent personal crisis; most teachers named trauma history as important; the criteria must be viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Interview study of meditation practitioners and teachers behind the trauma-history figures.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Not every \"should\" comes from an idealised picture. Values, duties and real requirements are normal; the theories target the rigid, absolute version. When a demand is real and outside the person, the lens fits at most the extra, impossible part of it.",
+      "scope": "Theory papers and Horney's distinction; no study tests where a real demand ends and an inner should begins.",
+      "limitations": [
+        "Not tested; a caution about where the lens fits, not a stated harm."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "section on rational and irrational beliefs",
+          "evidence_summary": "Wanting is rational; the problem is the leap to \"must\"; preferences are flexible and non-extreme.",
+          "source_excerpt": null
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines demandingness as absolutistic, inflexible requirements, not standards as such.",
+          "source_excerpt": null
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65, 73",
+          "evidence_summary": "Responsibilities we ourselves recognise are our own decision; inner dictates are demands too difficult and too rigid.",
+          "source_excerpt": "fulfilling responsibilities which we ourselves recognize as such"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Self-discrepancy research tests Higgins's model, not Horney's. Higgins's ideal self is a person's ordinary hopes (small gaps are common and fine), while Horney's idealised self cannot be reached by her definition. Even Higgins's own specific predictions did not all hold up.",
+      "scope": "Applies whenever self-discrepancy research is mentioned alongside Horney.",
+      "limitations": [
+        "Zeph never says research supports, confirms or proves Horney."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "p. 319",
+          "evidence_summary": "Lists Horney among classic theorists of self-conflict, but says the theory was built for distinct aims.",
+          "source_excerpt": "But its construction was guided by a distinct set of aims"
+        },
+        {
+          "source": "mason-2019",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "The theory's specific ideal/ought prediction was not supported.",
+          "source_excerpt": null
+        },
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "p. 158",
+          "evidence_summary": "The idealised self is impossible of attainment.",
+          "source_excerpt": "impossible of attainment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that being hard on yourself keeps you improving. Horney heard this often from patients and held that change starts with sympathy for oneself; related research (one paper, four experiments) suggests self-compassion after a failure can raise motivation to improve.",
+      "scope": "Horney's clinical view plus one paper's student experiments.",
+      "limitations": [
+        "Not evidence that harshness never helps anyone."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65, 115",
+          "evidence_summary": "Patients say it is better to expect too much of oneself than too little and fear becoming lax; Horney says sympathy for the suffering self must come first.",
+          "source_excerpt": "it is better to expect too much of himself than too little"
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Self-compassion raised self-improvement motivation in four experiments.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "The phrase \"the tyranny of the should\" is Horney's own (1950, p. 65), not a CBT or Ellis term.",
+      "scope": "About where the phrase comes from only.",
+      "limitations": [
+        "Says nothing about whether CBT or Ellis drew on Horney; Zeph makes no such claim."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "p. 65",
+          "evidence_summary": "Horney coins the phrase.",
+          "source_excerpt": "I call them 'the tyranny of the should.'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Having ideals or high standards is not the problem on Horney's view: genuine ideals also bind us but are chosen; what she named is driven shoulds that ignore what is possible. In self-discrepancy research too, small gaps between ideal and actual self are the ordinary case.",
+      "scope": "Horney's distinction and a theory's framing; nothing tests where healthy standards end.",
+      "limitations": [
+        "A view plus a theory's framing, not a test of healthy standards."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 72-73",
+          "evidence_summary": "The shoulds lack the moral seriousness of genuine ideals, which are our own wish, judgment and decision.",
+          "source_excerpt": "The shoulds, therefore, lack the moral seriousness of genuine ideals"
+        },
+        {
+          "source": "higgins-1986",
+          "stance": "supports",
+          "source_locator": "abstract (Study 2)",
+          "evidence_summary": "Low-discrepancy students showed no rise in sadness or tension when their ideals were brought to mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Dropping every should is not what Horney meant: on her view the real self \"enables us to make decisions and assume responsibility for them\", and she valued seeing oneself as one is and bearing the consequences of one's actions.",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Horney's view only."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 157, 169",
+          "evidence_summary": "The real self makes decisions and takes responsibility; she values a square recognition of one's being as it is and bearing the consequences.",
+          "source_excerpt": "enables us to make decisions and assume responsibility for them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, expecting one insight to have outgrown a pattern is itself part of the pattern; change \"requires patient work\".",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "Horney's clinical view only."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 67, 144",
+          "evidence_summary": "Treating recognition as having outgrown something ignores that it requires patient work; imagined instant change is followed by self-attack.",
+          "source_excerpt": "That it requires patient work"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "On Horney's view, the shoulds are not the same as conscience or morality: she called it one of Freud's \"gravest errors\" to treat these inner dictates as morality in general.",
+      "scope": "What Horney argued in Neurosis and Human Growth (1950), from her clinical work. A theorist's view, not a tested finding.",
+      "limitations": [
+        "One theorist's argument against Freud."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 72-73",
+          "evidence_summary": "Calls it one of Freud's gravest errors to regard the inner dictates as morality in general.",
+          "source_excerpt": "It was one of Freud's gravest errors"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Having a gap between who you are and who you hope or ought to be is not the same as simply thinking badly of yourself (low self-esteem); Higgins separates the two, though some have asked whether the gap adds much beyond plain negativity.",
+      "scope": "One theorist's distinction, debated in the research.",
+      "limitations": [
+        "Whether the gap adds to plain negativity is debated."
+      ],
+      "evidence": [
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "abstract; p. 334",
+          "evidence_summary": "Discusses differences from actual-self negativity such as low self-esteem, and notes the question whether discrepancy adds anything beyond negativity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Horney's \"tyranny of the should\" is one theorist's account of where should-statements come from: on her view, shoulds are the orders of an idealised picture. This lens lets a person reflect on what their shoulds serve and whether each is \"I want\" or \"I must\".",
+      "scope": "Rests on Horney's untested theory; the CBT should-statements habit is defined by questionnaires, not by her account.",
+      "limitations": [
+        "Never say CBT took the idea from Horney."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 29, 65, 67, 73",
+          "evidence_summary": "Describes the shoulds, their disregard for what is possible, and the \"I want\" versus \"I must\" difference.",
+          "source_excerpt": null
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "ch. 2",
+          "evidence_summary": "Reads the shoulds as generated by the idealised image.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "On Horney's view (1939), perfectionistic trends are ruled by \"shoulds\". In perfectionism research, the gap between one's standards and one's performance, and believing others demand perfection, count as perfectionistic concerns. The idealised self is broader than flawless work.",
+      "scope": "Horney's 1939 text plus perfectionism measures; the join between them is by idea.",
+      "limitations": [
+        "The measures do not measure Horney's idealised self.",
+        "Never label anyone a perfectionist."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1939",
+          "stance": "supports",
+          "source_locator": "pp. 207, 220",
+          "evidence_summary": "Describes perfectionistic trends ruled by shoulds and musts, aimed at being beyond reproach.",
+          "source_excerpt": "they are ruled by a series of 'shoulds' and 'musts'"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Groups socially prescribed perfectionism, concern over mistakes, doubts and discrepancy as perfectionistic concerns.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hewitt-flett-1991",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Names self-oriented, other-oriented and socially prescribed perfectionism.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Clance's clinical account, as summarised in a review, people who feel like impostors hold their own idea of ideal success and discount a success if their performance falls short of it. Impostor feelings also go with perfectionistic concerns. The lens fits the gap-to-an-ideal part only.",
+      "scope": "A clinical account seen through a review, plus correlational research; no study measures self-gaps against impostor feelings.",
+      "limitations": [
+        "Zeph never tells someone whether their doubt is right, wrong or \"just\" a gap to an ideal."
+      ],
+      "evidence": [
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "p. 79",
+          "evidence_summary": "Summarises Clance: impostors have their own concept of ideal success and disregard success if there is any gap to their ideal standard.",
+          "source_excerpt": "have their own concept of ideal success"
+        },
+        {
+          "source": "hill-gotwals-2025",
+          "stance": "supports",
+          "source_locator": "abstract",
+          "evidence_summary": "Impostor feelings go strongly with perfectionistic concerns, mainly a need to appear perfect to others.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:21:49.340959+00:00"
+  }
+}

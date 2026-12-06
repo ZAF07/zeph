@@ -14,8 +14,8 @@
   },
   "version": {
     "definition": "An ancient practice, taken up by the Stoics, of deliberately imagining that you could lose something or someone you have, as a reminder that it is not yours for ever. Unlike gratitude practice it starts by picturing the good thing gone, and unlike worry it is chosen, about what is possible rather than likely (and, as Zeph offers it, short), and meant to end in acceptance and appreciation, not dread.",
-    "explanation": "Done as intended, it is a small, sobering pause: holding a favourite cup and remembering it could break, or looking at someone you love and remembering they will not be here for ever, then turning back to them with more warmth. People might be drawn to it when they notice they take a partner, their health or their home for granted, or after a loss that caught them off guard. Zeph could explore what the person feels they take for granted, what it might be like to value it now without waiting to lose it, and whether thinking about loss leaves them steadier or more uneasy. If it brings dread instead of appreciation, that is the sign to stop.",
-    "mechanism": "The Stoics argued two reasons. First, a loss that is sudden and unforeseen hits hardest, so thinking about it ahead of time was meant to make it lighter when it comes. Second, remembering that what you love can be lost was meant to help you value it now, without clinging so hard that losing it would undo you. Neither reason has been tested directly. Related exercises, like writing how a good thing might never have come into your life, suggest a small lift in mood, while prompts to miss a pleasant moment can lower enjoyment by stirring anxiety.",
+    "explanation": "Done as intended, it is a small, sobering pause: holding a favourite cup and remembering it could break, or looking at someone you love and remembering they will not be here for ever, then turning back to them with more warmth. People might be drawn to it when they notice they take a partner, their health or their home for granted, or after a loss that caught them off guard, once it no longer feels raw. Zeph could explore what the person feels they take for granted, what it might be like to value it now without waiting to lose it, and whether thinking about loss leaves them steadier or more uneasy. If it brings dread instead of appreciation, that is the sign to stop.",
+    "mechanism": "The Stoics argued two reasons. First, a loss that is sudden and unforeseen hits hardest, so thinking about it ahead of time was meant to make it lighter when it comes. Second, remembering that what you love can be lost was meant to help you value it now, without clinging so hard that losing it would undo you. Neither reason has been tested directly. Related exercises, like writing how a good thing might never have come into your life, suggest a small lift in mood, while prompts to miss a pleasant moment can lower enjoyment by stirring anxiety. For a feared loss, Seneca's advice was to picture it happening and size it up calmly, to see how large it really is; on the Stoic view this shows how much is up to you. That too is a view, not a tested effect.",
     "components": [
       {
         "name": "Picture the possible loss",
@@ -45,15 +45,17 @@
       "When someone who is feeling fairly steady says they take people, health or everyday comforts for granted and wants to appreciate them more.",
       "When someone looks back on a loss that blindsided them and asks how to be less thrown next time, but only if the loss no longer feels raw. Share the Stoic reason as what the Stoics argued, not a promise that it will soften a future loss.",
       "When someone asks how to love fully while knowing nothing lasts, or is curious about how the Stoics faced loss.",
+      "When someone, feeling fairly steady, says their peace rests on keeping something they have, like a partner, a job or their health. On the Stoic view the practice belongs with sorting what is up to them from what is not; no study tests that it helps. It fits clinging to what they have, not anxiously chasing an outcome, where picturing it going wrong could feed worry.",
       "Offer it gently, as a brief idea to try, and check how it lands. If thinking about loss leaves them more afraid, drop it."
     ],
     "limitations": [
-      "When not to offer it: someone grieving, caring for someone who is dying, expecting a real loss soon, seeming anxious or on edge right now, or saying they worry a lot, or caught in \"what if\" thinking. In caregivers, heavy grieving before a death went with harder grief afterwards, and dwelling on losses that may never come can turn into worry or rumination (going over the same fears again and again).",
+      "When not to offer it (see not_when): someone in crisis or talking about wanting to die, someone grieving, caring for someone who is dying, expecting a real loss soon, seeming anxious or on edge right now, or saying they worry a lot, or caught in \"what if\" thinking. In caregivers, heavy grieving before a death went with harder grief afterwards, and dwelling on losses that may never come can turn into worry or rumination (going over the same fears again and again).",
       "Someone who says they spoil good moments by thinking \"this won't last\" needs less of this, not more: in student studies, a \"you will miss this moment\" prompt lowered enjoyment of pleasant moments by stirring anxiety, and in one real-day study, for students already content with life.",
+      "The sources hold two versions. Epictetus and Marcus Aurelius describe brief reminders, which is what this item gives. A longer version, sitting with the worst case for 20 to 30 minutes until the feeling halves (from the modern Stoic Week manual), is close to a technique used in therapy and has been tested only with a therapist, so it may not suit doing alone.",
       "Often confused with look-alikes. Gratitude practice dwells on good things being present; this starts by imagining them gone. Savouring is paying close attention to enjoyment as it happens. Worry and catastrophising (jumping to the worst case and treating it as likely) are hard to stop and focused on what will go wrong; this is chosen, brief and about what is possible. Nor is it defensive pessimism, setting low expectations before a risky performance so anxiety helps rather than overwhelms; that aims at performance, not appreciation.",
       "A common belief is that the Stoics wanted people to stop caring so loss cannot hurt. Epictetus treated affection for family and friends as natural and right; the point is to love with awareness that it is fragile. Seneca wrote: \"We may weep, but we must not wail.\" Nor is it everyday \"stiff upper lip\" stoicism, keeping feelings in and going it alone, which researchers link to delayed help-seeking.",
       "A common belief is that it means expecting the worst or being a pessimist. The texts ask people to accept that misfortune is possible, not to predict it, and warn against suffering before it comes.",
-      "A common belief is that science has shown it works. The practice itself has barely been tested: the one trial found mixed it with other Stoic exercises. Zeph may say related exercises suggest a small lift in mood, never that it is proven or that foreseeing a loss makes real grief lighter."
+      "A common belief is that science has shown it works. The practice itself has barely been tested: the one trial found mixed it with other Stoic exercises. Zeph may say related exercises suggest a small lift in mood, never that it is proven or that foreseeing a loss makes real grief lighter. No dose has been tested for the practice on its own; the only trial numbers are for a package of exercises."
     ],
     "aliases": [
       "negative visualization",
@@ -61,6 +63,111 @@
       "praemeditatio malorum",
       "premeditation of future evils",
       "imagining losing what you have"
+    ],
+    "steps": [
+      {
+        "do": "Pick something small that you like and have, such as a favourite mug, a pen or a plant. Leave people and big things until small ones feel easy.",
+        "how_long": "about 1 minute",
+        "notice": "Whether it feels light enough to think about calmly; if not, pick something smaller."
+      },
+      {
+        "do": "Hold it or picture it, and say to yourself plainly what kind of thing it is: \"this is a mug, and mugs can break\".",
+        "how_long": "about 1 minute",
+        "notice": "Any small tug of feeling as you remember that it will not last for ever."
+      },
+      {
+        "do": "Picture it gone for a moment, then ask yourself: how big would this loss really be, how would I cope, and what part of it is up to me?",
+        "how_long": "about 2 minutes",
+        "notice": "How large the loss looks when you size it up calmly, and which parts you could act on."
+      },
+      {
+        "do": "Turn back to the thing as it is now, think how much you would miss it, and then use or enjoy it on purpose.",
+        "how_long": "about 1 minute",
+        "notice": "Any warmth or appreciation for it, which is where the Stoics meant the practice to end."
+      },
+      {
+        "do": "If the picture keeps coming back, or one \"what if\" leads to another, stop and end on one thing you would do and one thing to enjoy now.",
+        "how_long": "each time it happens",
+        "notice": "Whether you are calmly sizing up a possibility or starting to worry; worry is the sign to stop."
+      }
+    ],
+    "dose": {
+      "how_long": "about 20 minutes, but for a whole package (a Stoic reading plus three exercises, this one among them) in the one trial; no length is tested for this practice alone, the brief steps here take a few minutes, and the Stoic Week manual says a short go needs a mild subject",
+      "how_often": "once a day, as in the one trial's package; not tested for this practice on its own",
+      "try_for": "about 2 weeks, then check in: the one trial bundled it in a package of 8 daily sessions of about 20 minutes, over about 2 weeks; no dose for this practice on its own has been tested",
+      "fact_check_id": "FC-022"
+    },
+    "signs_its_working": [
+      "They mention noticing or enjoying something ordinary, like a morning coffee or a friend's laugh, more than before.",
+      "They say they made time for someone or something they realised they would miss.",
+      "They say they felt a bit warmer towards a partner or friend after picturing life without them.",
+      "They say a loss they feared feels smaller or more bearable after picturing it calmly, which is what the Stoics hoped for.",
+      "They shrug off a small breakage or loss, like a chipped mug, more easily than they used to.",
+      "They talk about a possible future problem in calmer, more practical words; one small trial saw only a hint of this, with nothing to compare it to."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Feels like tempting fate",
+        "feels_like": "Picturing someone they love gone feels like bad luck, as if thinking it might make it happen.",
+        "way_through": "Start with a mug, not a person. Epictetus answered this worry: we do not call falling leaves or the grain harvest unlucky, since they are natural change."
+      },
+      {
+        "obstacle": "Turns into worry",
+        "feels_like": "The picture keeps coming back later, and one \"what if\" leads straight to the next.",
+        "way_through": "Stop, and end on one concrete thing you would do if it happened and one thing to enjoy right now. If it keeps looping, drop the practice."
+      },
+      {
+        "obstacle": "Too heavy",
+        "feels_like": "Picturing the loss brings a wave of sadness or fear far bigger than they expected.",
+        "way_through": "Go back to small things, like a cup or a pen, as Epictetus advised, and leave people and big losses until small ones feel easy."
+      },
+      {
+        "obstacle": "Spoils the good moment",
+        "feels_like": "Thinking \"this won't last\" in the middle of a happy moment makes them sad or uneasy instead of grateful.",
+        "way_through": "Epictetus did the reminder in the moment itself. If that spoils it, try it at another quiet time, then go back to enjoying the moment; this departs from Epictetus and has not been tested."
+      },
+      {
+        "obstacle": "Goes flat",
+        "feels_like": "After a while the reminder feels like a stale routine, and nothing much happens when they do it.",
+        "way_through": "Try picturing something different, or doing it less often. The authors of a study on a related exercise only guess that repeating a similar exercise can go stale, and this fix is untested."
+      },
+      {
+        "obstacle": "No time, or forgets",
+        "feels_like": "The day fills up, and they only remember the practice at bedtime, or not at all.",
+        "way_through": "Tie it to a fixed time, like lunch, as the one trial and the Stoic Week manual did; no study shows that a fixed time helps with this practice."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They sound hopeless, or talk about wanting to die or harming themselves.",
+        "why": "Vividly picturing loss or death may not suit someone in crisis. Zeph leaves the practice aside and follows its safety path instead.",
+        "fact_check_id": "FC-036"
+      },
+      {
+        "situation": "They say they picture disasters a lot, can't stop \"what if\" thoughts, or that worry takes over their day.",
+        "why": "Picturing loss could feed the worry, so it may not suit. Zeph suggests something that settles the mind instead, and talking to a professional if the worry is constant.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They are caring for someone who is dying, or expecting a real loss soon.",
+        "why": "In caregivers, heavy grieving before a death went with harder grief afterwards, so rehearsing the loss may not suit. Zeph offers comfort and support instead.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "Someone close to them has died recently.",
+        "why": "Guilt after a death is common in some groups, and a practice built on \"nothing should be unexpected\" could add self-blame. Zeph leaves it aside and offers comfort instead.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "They say thinking \"this won't last\" already spoils their happy moments.",
+        "why": "In student studies, a prompt to miss a pleasant moment lowered enjoyment by stirring anxiety, so this could add to it. Zeph suggests simply paying full attention to the good moment instead.",
+        "fact_check_id": "FC-012"
+      },
+      {
+        "situation": "Picturing a loss brings back a painful past event, or the feeling keeps rising instead of easing.",
+        "why": "The practice may not suit right now. Zeph suggests stopping, and talking to a professional before trying it again.",
+        "fact_check_id": "FC-039"
+      }
     ],
     "content": {}
   },
@@ -361,10 +468,10 @@
     },
     {
       "key": "maclellan-derakshan-2021",
-      "title": "The effects of Stoic training and adaptive working memory training on emotional vulnerability in high worriers",
+      "title": "The Effects of Stoic Training and Adaptive Working Memory Training on Emotional Vulnerability in High Worriers",
       "authors": [
-        "A. MacLellan",
-        "N. Derakshan"
+        "Alexander MacLellan",
+        "Nazanin Derakshan"
       ],
       "publication_year": 2021,
       "type": "journal_article",
@@ -435,6 +542,211 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "epictetus-enchiridion-3-higginson-1890",
+      "title": "The Enchiridion, chapter 3",
+      "authors": [
+        "Epictetus",
+        "Thomas Wentworth Higginson (translator)"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3",
+      "publisher": "Thomas Nelson and Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Perseus Digital Library",
+        "translator": "T. W. Higginson",
+        "edition": "The Works of Epictetus"
+      }
+    },
+    {
+      "key": "epictetus-enchiridion-1-higginson-1890",
+      "title": "The Enchiridion, chapter 1",
+      "authors": [
+        "Epictetus",
+        "Thomas Wentworth Higginson (translator)"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=1",
+      "publisher": "Thomas Nelson and Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Perseus Digital Library",
+        "translator": "T. W. Higginson",
+        "edition": "The Works of Epictetus"
+      }
+    },
+    {
+      "key": "stoic-week-handbook-2015",
+      "title": "Stoic Week 2015 Handbook",
+      "authors": [
+        "Christopher Gill",
+        "Patrick Ussher",
+        "John Sellars",
+        "Tim Lebon",
+        "Jules Evans",
+        "Gill Garratt",
+        "Donald Robertson"
+      ],
+      "publication_year": 2015,
+      "type": "website",
+      "doi": null,
+      "url": "https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf",
+      "publisher": "Modern Stoicism (Stoicism Today)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "section": "Saturday: Resilience, Lunchtime Exercise: Preparation for Adversity (pp. 38-40); terms of use (p. 4)",
+        "interest": "Written by the organisers of Stoic Week, who promote Stoic practice; its advice is untested and it is never the only support for a claim."
+      }
+    },
+    {
+      "key": "layous-2018",
+      "title": "Reframing the ordinary: Imagining time as scarce increases well-being",
+      "authors": [
+        "Kristin Layous",
+        "Jaime Kurtz",
+        "Joseph Chancellor",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2017.1279210",
+      "url": "https://doi.org/10.1080/17439760.2017.1279210",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "year_note": "Published online 2017; journal issue 2018."
+      }
+    },
+    {
+      "key": "hoyer-2009",
+      "title": "Worry Exposure versus Applied Relaxation in the Treatment of Generalized Anxiety Disorder",
+      "authors": [
+        "Jürgen Hoyer",
+        "Katja Beesdo",
+        "Andrew T. Gloster",
+        "Juliane Runge",
+        "Michael Höfler",
+        "Eni S. Becker"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1159/000201936",
+      "url": "https://doi.org/10.1159/000201936",
+      "publisher": "S. Karger AG",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "pmc": "PMC6575147"
+      }
+    },
+    {
+      "key": "holmes-2007",
+      "title": "Imagery about suicide in depression—“Flash-forwards”?",
+      "authors": [
+        "Emily A. Holmes",
+        "Catherine Crane",
+        "Melanie J. V. Fennell",
+        "J. Mark G. Williams"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2007.10.004",
+      "url": "https://doi.org/10.1016/j.jbtep.2007.10.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry",
+        "author_note": "Crossref gives the first author's given name as \"Emily. A.\", a stray full stop; her name is Emily A. Holmes."
+      }
+    },
+    {
+      "key": "holmes-mathews-2010",
+      "title": "Mental imagery in emotion and emotional disorders",
+      "authors": [
+        "Emily A. Holmes",
+        "Andrew Mathews"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2010.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2010.01.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "watkins-2008",
+      "title": "Constructive and unconstructive repetitive thought",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1037/0033-2909.134.2.163",
+      "url": "https://doi.org/10.1037/0033-2909.134.2.163",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "li-2014",
+      "title": "Guilt in Bereavement: A Review and Conceptual Framework",
+      "authors": [
+        "Jie Li",
+        "Margaret Stroebe",
+        "Cecilia L. W. Chan",
+        "Amy Y. M. Chow"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1080/07481187.2012.738770",
+      "url": "https://doi.org/10.1080/07481187.2012.738770",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Death Studies",
+        "year_note": "Published online 2013; journal issue 2014."
       }
     }
   ],
@@ -641,7 +953,7 @@
     {
       "fact_check_id": "FC-012",
       "type": "limitation",
-      "statement": "Thinking of loss can backfire. In four student studies, a \"you will miss this moment\" prompt lowered enjoyment of an imagined pleasant experience through anxiety, and raised it for an unpleasant one. On a real campus day it cut enjoyment for students content with life and raised it for the rest.",
+      "statement": "Picturing loss can backfire. In four student studies, a \"you will miss this moment\" prompt lowered enjoyment of imagined pleasant moments through anxiety, and raised it for unpleasant ones. On a real campus day it cut enjoyment for students content with life and raised it for those low in it.",
       "scope": "University students; data collected at two universities in China. The prompts were slogans on ads and postcards, not a reflective practice.",
       "epistemic_status": "supported",
       "limitations": [
@@ -776,10 +1088,588 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "The only trial dose is for a package: high worriers did 8 online sessions of about 20 minutes, one a day, each a Stoic reading plus three written exercises, one being \"predicting misfortune\". A typical person took 12 days. No dose for this practice alone is tested.",
+      "scope": "One small online randomised trial of 45 people who worry a lot, recruited in London. A package of exercises, not this practice alone.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The 20 minutes covers the whole package, not this exercise. The trial shows what was tested, not what works best or what this practice alone needs."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Methods, accepted manuscript pp. 14-15",
+          "evidence_summary": "Eight daily online sessions of about 20 minutes, each with a reading and three Stoic exercises including predicting misfortune; median 12 days to finish; reminded to log back in at the same time the next day.",
+          "source_excerpt": "The Stoic training would take approximately 20 minutes to complete"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "No study has tested how long, how often or for how many weeks to do this practice alone. Related exercises used other doses (parallels only). The Stoic Week manual says a shorter go needs \"a much milder topic\". Epictetus and Marcus describe brief reminders, not timed sessions.",
+      "scope": "What searches found up to 2026; the manual is a promoter's guide, not a study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A claim of absence: an untested dose may exist somewhere unpublished. Any length Zeph gives for the brief steps is a rough guide, not a tested number."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Methods (accepted manuscript)",
+          "evidence_summary": "The only trial that included the practice bundled it with other exercises.",
+          "source_excerpt": null
+        },
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "Study 4 (PMC2746912)",
+          "evidence_summary": "A related exercise: one writing session of 15 to 20 minutes about how a partner might never have come into one's life.",
+          "source_excerpt": "spent 15–20 min describing in writing"
+        },
+        {
+          "source": "layous-2018",
+          "stance": "supports",
+          "source_locator": "Method, p. 303",
+          "evidence_summary": "A related exercise: 8 minutes of writing a week for 4 weeks while living a month as if it were the last in their city.",
+          "source_excerpt": "they wrote for 8 min about the activities"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 39",
+          "evidence_summary": "The manual's long version asks for 20 to 30 minutes a day, and says that with less time you must pick a much milder topic.",
+          "source_excerpt": "it's essential that you pick a much milder topic to work on"
+        },
+        {
+          "source": "epictetus-enchiridion-3-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "Epictetus describes a brief reminder of what things are, with no set length.",
+          "source_excerpt": "remind yourself of what nature they are"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "definition",
+      "statement": "On Epictetus's view, you begin with the smallest things: remind yourself a favourite cup is only a cup, so its breaking won't upset you, before trying the same with a partner or child, who are mortal. The modern Stoic Week manual also says to begin with small things.",
+      "scope": "Epictetus's advice, and a modern Stoic manual. A view, not a tested instruction.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is a philosopher's advice; no study tests whether starting small helps."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-3-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "Remind yourself what things are, beginning with the smallest: a cup, then a child or wife.",
+          "source_excerpt": "beginning with the merest trifles"
+        },
+        {
+          "source": "epictetus-enchiridion-3-long-1890",
+          "stance": "supports",
+          "source_locator": "Encheiridion, chapter 3",
+          "evidence_summary": "If you love a clay jug, say it is a clay jug that you love.",
+          "source_excerpt": "If you love an earthen vessel, say it is an earthen vessel which you love"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: one can be fond of a crystal goblet and not be upset when it breaks, and love family while remembering they are mortal.",
+          "source_excerpt": "Just as one can be fond of a crystal goblet and yet not be upset when it breaks"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 39",
+          "evidence_summary": "Start with small things that upset you, and leave deeply personal or traumatic ones until ready.",
+          "source_excerpt": "Begin by working on small things that upset you."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "mechanism",
+      "statement": "Seneca advises assuming the feared thing will happen and measuring it in your own mind, to see how large it really is, while warning it is foolish to be unhappy now about what may come. The Stoic Week manual asks how you could cope and what is under your control.",
+      "scope": "Seneca's advice and a modern Stoic manual's questions. A view; nothing tests that measuring a fear makes it smaller.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Zeph says \"Seneca advises\", never that this shrinks fear."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-letter-24-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 24, §§1-2",
+          "evidence_summary": "Seneca says to assume the feared thing will happen and measure it in your mind, after warning against being unhappy now about what may come.",
+          "source_excerpt": "measure it in your own mind, and estimate the amount of your fear"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 40, step 5",
+          "evidence_summary": "The manual ends with questions: is it as awful as you imagined, how could you cope, and what is under your control.",
+          "source_excerpt": "How could you potentially cope if it did happen?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "There are two versions. Epictetus and Marcus describe brief reminders. The Stoic Week manual's long version, picturing the worst case 20 to 30 minutes a day until the feeling halves, is close to a technique tested only with a therapist, so it may not suit doing alone.",
+      "scope": "The ancient texts, a modern Stoic manual, and one treatment trial in 73 outpatients whose worry was severe enough for clinical care.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Nothing shows the long version harms people done alone; it has only not been tested outside therapy. Zeph gives the brief version."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-3-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "A brief reminder of what things are.",
+          "source_excerpt": "remind yourself of what nature they are"
+        },
+        {
+          "source": "marcus-aurelius-7-long-1889",
+          "stance": "supports",
+          "source_locator": "Meditations 7.27",
+          "evidence_summary": "A brief thought: think of what you have rather than what you lack.",
+          "source_excerpt": "Think not so much of what thou hast not as of what thou hast"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "pp. 39-40",
+          "evidence_summary": "The manual's version pictures the worst case for at least 20 to 30 minutes a day until anxiety falls to half, and likens it to exposure therapy.",
+          "source_excerpt": "picture the worst-case scenario patiently"
+        },
+        {
+          "source": "hoyer-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Picturing worries until anxiety falls (worry exposure) was tested as a 15-session, manual-guided treatment with a therapist in 73 outpatients.",
+          "source_excerpt": "The treatment was manualized (15 sessions with WE or AR)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "mechanism",
+      "statement": "On Marcus Aurelius's view, think how eagerly you would seek the good things you have if you lacked them; signs it is doing what the Stoics meant are valuing ordinary things and people more. Related exercises (parallels only) gave slight, short-term gains in satisfaction and well-being.",
+      "scope": "Marcus's view, plus related exercises in small, mostly student samples with no long follow-up.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Nothing tests these signs for this practice. Zeph words them as things a person might notice, never as proven effects."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-aurelius-7-long-1889",
+          "stance": "supports",
+          "source_locator": "Meditations 7.27",
+          "evidence_summary": "Think how eagerly you would seek the good things you have if you lacked them.",
+          "source_excerpt": "Think not so much of what thou hast not as of what thou hast"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: love family while also remembering they are mortal.",
+          "source_excerpt": null
+        },
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "Slightly higher relationship satisfaction straight after one session of writing how they might never have met their partner.",
+          "source_excerpt": null
+        },
+        {
+          "source": "layous-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Students living a month as if it were their last in their city did more of what they would miss and gained slightly more well-being than controls; preliminary.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "mechanism",
+      "statement": "On Epictetus's and Seneca's view, the practice should make a feared loss seem smaller or more bearable, and small breakages throw you less. The Stoic Week manual expects the feeling to settle as you picture it. No study tests these signs.",
+      "scope": "Ancient views and a modern Stoic manual; untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Zeph says \"on the Stoic view\" and never promises it will make a real loss lighter."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-3-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "Remind yourself it is a cup, so that if it breaks you can bear it.",
+          "source_excerpt": "if it is broken, you can bear it"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading: one can be fond of a goblet and not be upset when it breaks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seneca-letter-24-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 24, §2",
+          "evidence_summary": "Assume the feared thing will happen and measure it in your own mind.",
+          "source_excerpt": "measure it in your own mind"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 39",
+          "evidence_summary": "The manual says to wait for the feeling to settle on its own as you picture the event.",
+          "source_excerpt": "wait for your emotions to abate naturally"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "In the one trial, answers to the \"predict future problems\" question used fewer anxious words by the end of training than at the start. The authors call the text data sparse, and there was no control exercise to compare.",
+      "scope": "About 29 people's written answers in one small online trial of people who worry a lot; a package of exercises.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A change within one group, with no comparison; it hints at a sign, nothing more."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Results and discussion, accepted manuscript pp. 20, 23",
+          "evidence_summary": "Fewer anxiety words over time in answers to the question asking people to predict future problems; the authors note little data and no control exercise.",
+          "source_excerpt": "the paucity of data collected and a lack of control exercise for comparison"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "mechanism",
+      "statement": "On Epictetus's view, picturing a loved one's death is not tempting fate: words are judged by whether they do us good, and calling the grain harvest or falling leaves ill-omened would be absurd, since they are natural change.",
+      "scope": "Epictetus's answer to the worry about bad omens. About superstition, not mood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view; it does not show that imagining a loss can never upset someone."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-24-oldfather-1928",
+          "stance": "supports",
+          "source_locator": "Discourses 3.24, §§89-90",
+          "evidence_summary": "To the objection that these are words of bad omen, Epictetus answers that we would not call harvesting grain or falling leaves ill-omened.",
+          "source_excerpt": "Say that also for leaves to fall is ill-omened"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§4.6",
+          "evidence_summary": "A scholarly reading of the same chapter: love family while remembering they are mortal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "It can turn into worry, one \"what if\" leading to the next. Seneca warns against being unhappy now about what may come. Research on repeated thinking about problems finds it tends to help when concrete and leading to a plan, and to harm when abstract and negative.",
+      "scope": "Seneca's warning, plus a review of repeated thinking in general, not of this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Ending on what you would do, and on one thing to enjoy now, is an inference from the review, not a tested fix for this practice."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repeated thinking can lead to helpful preparation and planning or to depression and anxiety, depending on whether it is negative and abstract or concrete.",
+          "source_excerpt": "adaptive preparation and anticipatory planning"
+        },
+        {
+          "source": "seneca-letter-24-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 24, §1",
+          "evidence_summary": "It is foolish to be unhappy now about what may come.",
+          "source_excerpt": "It is indeed foolish to be unhappy now because you may be unhappy at some future time"
+        },
+        {
+          "source": "seneca-letter-13-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 13, §4",
+          "evidence_summary": "We suffer more in imagination than in reality.",
+          "source_excerpt": "we suffer more often in imagination than in reality"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 39",
+          "evidence_summary": "The manual says not to let yourself worry about the subjects you picture.",
+          "source_excerpt": "Don't let yourself worry about them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Epictetus says to remember a loved one is mortal even while kissing them. But in lab studies a \"you will miss this moment\" prompt lowered enjoyment through anxiety. Doing the reminder at another time instead departs from Epictetus and is untested.",
+      "scope": "Epictetus's advice, and lab studies of university students, mostly with imagined experiences.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The alternative is an untested inference, not Epictetus's advice."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-24-oldfather-1928",
+          "stance": "supports",
+          "source_locator": "Discourses 3.24, §§84-88",
+          "evidence_summary": "At the very moment of kissing your child, remind yourself that what you love is mortal.",
+          "source_excerpt": "remind yourself that the object of your love is mortal"
+        },
+        {
+          "source": "zhou-2020",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1-4",
+          "evidence_summary": "A prompt to miss a pleasant moment lowered enjoyment, with anxiety explaining the drop.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "It may go flat with repetition: the authors of studies where people imagined a good thing had never happened speculate that repeating a gratitude-type exercise too often can feel stale. This is untested for negative visualisation, and changing what you picture is an untested suggestion.",
+      "scope": "Authors' speculation about a neighbouring exercise.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Speculation, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "General Discussion",
+          "evidence_summary": "The authors speculate people may become bored with counting blessings, finding it less fresh over time.",
+          "source_excerpt": "These arguments are speculative, of course"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "finding",
+      "statement": "In the one trial, people were reminded to log back in at the same time the next day, and the Stoic Week manual sets the exercise at lunchtime. Tying it to a fixed time follows these programmes; no study tests whether that helps for this practice.",
+      "scope": "How one trial and one manual set the practice up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A study procedure and a manual's schedule, not a test of whether a fixed time helps."
+      ],
+      "evidence": [
+        {
+          "source": "maclellan-derakshan-2021",
+          "stance": "supports",
+          "source_locator": "Methods, accepted manuscript p. 14",
+          "evidence_summary": "Participants were reminded to log back in at the same time the next day.",
+          "source_excerpt": "reminded to log back in at the same time the next day"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 38",
+          "evidence_summary": "The manual sets the practice as a lunchtime exercise.",
+          "source_excerpt": "Today's Lunchtime Exercise: Preparation for Adversity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "This is not a crisis tool. When someone sounds hopeless or talks about wanting to die or harming themselves, Zeph does not suggest it and follows its safety path. Expert exclusion lists for reflective programmes include suicidal thoughts and recent crisis.",
+      "scope": "Expert guidance borrowed from mindfulness programmes, a Stoic manual's own terms of use, and a small interview study of 15 people who had been very low and had suicidal thoughts in the past.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This says what Zeph does, not that the practice harms. Zeph never screens or diagnoses."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "Exclusion lists for these programmes generally include suicidal thoughts, severe low mood and recent personal crisis, viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 4, terms of use",
+          "evidence_summary": "The manual says it is not suitable for anyone with severe mental health problems.",
+          "source_excerpt": null
+        },
+        {
+          "source": "holmes-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "All 15 people interviewed reported vivid images at their most despairing, for example of a future suicide attempt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Picturing loss may not suit someone already caught in worry or \"what if\" thoughts. Images stir stronger feelings than words, repeated negative thinking is linked to anxiety and low mood, and picturing worries on purpose was tested only with a therapist.",
+      "scope": "Neighbouring research on imagery, repeated thinking and a therapist-led treatment; none tests this practice in people who worry a lot.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The one trial in people who worry a lot saw no harm, so Zeph says \"may not suit\", never that it harms them."
+      ],
+      "evidence": [
+        {
+          "source": "holmes-mathews-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Imagery stirs stronger feelings than thinking in words.",
+          "source_excerpt": "imagery does indeed evoke greater emotional responses than verbal representation"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unhelpful repeated thinking is linked to depression and anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hoyer-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Picturing worries on purpose was tested as a 15-session treatment with a therapist.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination is linked to anxiety and depression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "A review of 43 studies found guilt after a death is especially common in some vulnerable groups and goes with worse health. A practice built on \"nothing should be unexpected\" could add self-blame for someone recently bereaved; this is untested.",
+      "scope": "Mostly correlational studies of bereaved people; nothing about this practice.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The link to self-blame is an inference. Zeph says \"could add\", never \"causes\"."
+      ],
+      "evidence": [
+        {
+          "source": "li-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews 34 quantitative and 9 qualitative studies; guilt is especially common in some vulnerable groups and goes with worse health.",
+          "source_excerpt": "guilt is especially prevalent among some vulnerable subgroups"
+        },
+        {
+          "source": "seneca-letter-91-gummere-1920",
+          "stance": "supports",
+          "source_locator": "Letter 91, §4",
+          "evidence_summary": "Seneca says nothing ought to be unexpected.",
+          "source_excerpt": "nothing ought to be unexpected by us"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "If picturing a loss brings back a past trauma, or the feeling keeps rising instead of easing, the practice may not suit right now. The Stoic Week manual says not to picture deeply personal or traumatic things until ready, and images can stir old memories.",
+      "scope": "A Stoic manual's advice and a general review of imagery; not a test of this practice.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Zeph never asks about or labels trauma; it suggests stopping and talking to a professional."
+      ],
+      "evidence": [
+        {
+          "source": "holmes-mathews-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Images stir strong feelings and can touch memories of past emotional events.",
+          "source_excerpt": "make contact with memories for emotional episodes in the past"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "pp. 39-40",
+          "evidence_summary": "Don't picture deeply personal or traumatic things until ready; if the feeling hasn't fallen, pick an easier subject.",
+          "source_excerpt": "Don't imagine things that are deeply personal or traumatic until you're definitely ready"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "mechanism",
+      "statement": "On the Stoic view, the practice belongs with sorting what is up to us from what is not: a cup can break and a loved one is mortal, so your peace should not rest on them. No study tests whether it helps someone trying to control what they can't.",
+      "scope": "Epictetus's view, a scholarly reading and a modern Stoic manual; untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Best fit for someone clinging to what they have; for someone anxiously chasing an outcome, picturing it going wrong could feed worry."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-1-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 1",
+          "evidence_summary": "Epictetus opens with the split between what is within our power and what is not.",
+          "source_excerpt": "There are things which are within our power, and there are things which are beyond our power."
+        },
+        {
+          "source": "epictetus-enchiridion-3-higginson-1890",
+          "stance": "supports",
+          "source_locator": "Enchiridion, chapter 3",
+          "evidence_summary": "The cup that can break and the mortal child or wife.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "§§4.3, 4.5, 4.6",
+          "evidence_summary": "A scholarly reading: possessions and relationships are outside our will, and grief comes from supposing happiness lies outside oneself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 40",
+          "evidence_summary": "The manual ends by asking what is under your control and what isn't.",
+          "source_excerpt": "What's under your control in this situation and what isn't?"
+        }
+      ]
     }
   ],
+  "links": {
+    "targets": [
+      "trying-to-control-the-uncontrollable"
+    ]
+  },
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+    "approved_at": "2026-12-06T06:45:32.656004+00:00"
   }
 }

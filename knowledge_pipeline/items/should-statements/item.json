@@ -53,7 +53,9 @@
       "A common belief is that the word \"should\" is the problem and you can just swap it for \"could\". The correction: CBT and REBT target rigid, absolute demands, not the word; a flexible \"I'd like to\" or a value someone truly holds is fine, and no study was found that tests swapping the word. Zeph should not offer word-swapping as the fix.",
       "Often confused with perfectionism, where self-worth hangs on meeting demanding standards, and with regret (\"I shouldn't have said that\"), which clinicians list separately. Zeph should tell these apart and never call someone a perfectionist.",
       "Zeph should not assume which feeling a should brings, e.g. guilt for rules about yourself or resentment for rules about others; the research does not back a fixed match. In one student study, shoulds did not predict how angry people felt after being provoked.",
-      "The links between shoulds and distress are modest and come mostly from one-off questionnaires of students or people in treatment in Western countries, so they show links, not causes. Duty and obligation may carry different weight across cultures. A match is a possibility to explore, not a fact about the person."
+      "The links between shoulds and distress are modest and come mostly from one-off questionnaires of students or people in treatment in Western countries, so they show links, not causes. Duty and obligation may carry different weight across cultures. A match is a possibility to explore, not a fact about the person.",
+      "Little is known about how this develops. No study we found follows should and must thinking over time, and in the one study that looked at rigid demands on their own, adults' memories of a harsh childhood were not clearly linked to them. Zeph never suggests or guesses where someone's shoulds came from beyond the one route listed, offers it only as a possibility, and never as something a parent or family did.",
+      "Karen Horney's account of where shoulds come from is a theory, not evidence: it grew out of her clinical work and no study has tested it. It was written to describe neurosis, so it is a possible path, not a label for anyone. Zeph offers it only as one way of seeing it (\"on Horney's view...\"), never as a finding or as how shoulds really develop, and never uses the word \"neurotic\" or Horney's character types with the person."
     ],
     "aliases": [
       "shoulds",
@@ -63,8 +65,16 @@
       "demandingness",
       "rigid rules"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "A childhood short on warmth or safety (Horney's view)",
+        "looked_like": "On Karen Horney's view, a childhood that felt short on warmth, care or a sense of being safe can leave a deep insecurity; a person may cope by building a picture of who they should be, and the shoulds become the strict rules for turning into that picture.",
+        "fact_check_id": "FC-018"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "covin-2011",
@@ -297,6 +307,67 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "horney-1950",
+      "title": "Neurosis and Human Growth",
+      "authors": [
+        "Karen Horney"
+      ],
+      "publication_year": 1950,
+      "type": "book",
+      "doi": "10.4324/9781315010526",
+      "url": "https://doi.org/10.4324/9781315010526",
+      "publisher": "W. W. Norton",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "reprint": "Routledge, 2013 (the DOI is the reprint)",
+        "read_via": "page-cited quotations on a Rollins College study page (https://myweb.rollins.edu/jsiry/HorneyTyranny.html) and in Paris 1997; the book itself was not opened"
+      }
+    },
+    {
+      "key": "paris-1997",
+      "title": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature, Chapter 2",
+      "authors": [
+        "Bernard J. Paris"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/",
+      "publisher": "New York University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Imagined Human Beings: A Psychological Approach to Character and Conflict in Literature",
+        "read_via": "the author's copy on his University of Florida page, which says it may differ slightly from the print version"
+      }
+    },
+    {
+      "key": "chis-2024",
+      "title": "Gene–Environment Interactions in Irrational Beliefs: The Roles of Childhood Adversity and Multiple Candidate Genes",
+      "authors": [
+        "Adina Chiș",
+        "Lia-Ecaterina Oltean",
+        "Mirela Bîlc",
+        "Romana Vulturar",
+        "Radu Șoflău",
+        "Daniel David",
+        "Aurora Szentágotai-Tătar",
+        "Andrei C. Miu"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.3390/ijms25084206",
+      "url": "https://doi.org/10.3390/ijms25084206",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Molecular Sciences",
+        "read_via": "full text and Supplementary Table S2 on Europe PMC"
       }
     }
   ],
@@ -616,10 +687,104 @@
           "source_excerpt": "absolutistic/inflexible requirements"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Karen Horney's view (1950), when a child's need for warmth, care and safety goes badly unmet, a deep insecurity can follow. The person may cope by building a picture of who they should be, and the shoulds are the inner rules for becoming it: \"the tyranny of the should\".",
+      "scope": "One psychoanalyst's theory, built from her clinical work and read by a literary scholar; not tested in studies.",
+      "limitations": [
+        "Theory, not evidence; word it as \"on Horney's view\" and as something that \"can\" happen, never as a cause.",
+        "Say \"a childhood short on warmth or safety\" only; never say what a parent or family did.",
+        "Do not use the word \"neurotic\" or Horney's character types with a person."
+      ],
+      "evidence": [
+        {
+          "source": "horney-1950",
+          "stance": "supports",
+          "source_locator": "pp. 65 and 86–87 (quoted on a Rollins College study page)",
+          "evidence_summary": "Names the inner dictates \"the tyranny of the should\" (p. 65); a child needs warmth, care, protection and confidence, and harmful early influences can block healthy growth (pp. 86–87).",
+          "source_excerpt": "Since they are inexorable, I call them 'the tyranny of the should'"
+        },
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2, section on Horney's theory",
+          "evidence_summary": "When psychological needs are seriously frustrated, basic anxiety follows; an idealised image is built to make up for it, and the shoulds serve to make oneself over into that image.",
+          "source_excerpt": "a profound insecurity and vague apprehensiveness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "On Horney's view, the shoulds ignore what is actually possible (they assume nothing should be impossible for oneself), people expect others to live up to their shoulds too, and the threat of self-hate when they fall short is what makes the shoulds so harsh.",
+      "scope": "What Horney's text says, as read by a literary scholar; the theory itself is untested.",
+      "limitations": [
+        "State as Horney's view only.",
+        "Do not turn the part about others into \"shoulds about others cause anger\"."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2, section on the tyranny of the should",
+          "evidence_summary": "The shoulds show a disregard for what is feasible, are also applied to others, and are made harsh by the threat of self-hate.",
+          "source_excerpt": "nothing should be, or is, impossible for oneself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Little is known about how rigid \"should\" and \"must\" thinking develops. No study we found follows it over time, and in the one study that looked at rigid demands on their own, adults' memories of a harsh childhood were not clearly linked to them.",
+      "scope": "Judged from one search and researchers' own statements; the null result is one Romanian student sample, self-report at one sitting.",
+      "limitations": [
+        "Absence of evidence, not proof that shoulds have no cause.",
+        "Do not quote the study's numbers to a person."
+      ],
+      "evidence": [
+        {
+          "source": "chis-2024",
+          "stance": "supports",
+          "source_locator": "Abstract; Discussion; Supplementary Table S2",
+          "evidence_summary": "Authors say very little work looks at how such thinking develops; in their sample demandingness was not significantly linked to recalled childhood maltreatment, and results are preliminary.",
+          "source_excerpt": "very limited work has addressed the factors that contribute to the development of maladaptive thinking"
+        },
+        {
+          "source": "visla-2016",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Studies of irrational beliefs are mostly one-off questionnaires, so they show links with distress, not how the beliefs form.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Horney's account of where shoulds come from is a theory, not evidence: it grew out of her clinical work and no study has tested it. It was written about neurosis, so it describes a possible path, not a label for anyone.",
+      "scope": "Applies to Horney's account; \"never tested\" is judged from Paris's chapter and one search, not a review.",
+      "limitations": [
+        "Always pair it with the \"little is known\" limitation."
+      ],
+      "evidence": [
+        {
+          "source": "paris-1997",
+          "stance": "supports",
+          "source_locator": "Chapter 2, section on Horney's types",
+          "evidence_summary": "Presents Horney's types as composites drawn from her experience with people, reports no study testing them, and applies the theory to literary characters.",
+          "source_excerpt": "Her types are composites, drawn from her experience with people"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T02:58:27.186084+00:00"
   }
 }

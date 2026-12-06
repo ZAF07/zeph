@@ -14,6 +14,7 @@ from companion.core.check_in_decision import (
     CheckInRules,
     HoldBack,
     SkipForDailyLimit,
+    SkipForFollowUp,
     decide_check_in,
     next_due_after_change,
     next_due_after_quiet_hours_move,
@@ -57,6 +58,7 @@ from companion.core.models import (
     Feature,
     HeldBack,
     HoldBackReason,
+    JourneyFollowUp,
     ModelStep,
     NextDueTimeChange,
     PauseLength,
@@ -76,6 +78,7 @@ from companion.core.platform_settings import (
     CHECK_IN_THINKING,
     CONVERSATION_QUIET_GAP,
     CURIOSITY_CHECK_INS_PER_WEEK,
+    JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW,
     PERSONA,
     RECENT_CONVERSATION_SUMMARIES,
     thinking_to_use,
@@ -100,6 +103,7 @@ CHECK_INS_LOOKED_BACK_FOR_LAST_SENT = 100
 MEMORY_INTRO = "What you remember about them:"
 BLOCKED_SKIP_REASON = "User has blocked the Companion on Telegram"
 CURIOSITY_CHECK_INS_COUNTED_OVER = timedelta(days=7)
+FOLLOW_UPS_TOLD_OVER = timedelta(days=7)
 PAUSE_LENGTHS = {
     PauseLength.DAY: timedelta(days=1),
     PauseLength.WEEK: timedelta(weeks=1),
@@ -412,6 +416,32 @@ def describe_due_curiosities_for_check_in(
     )
 
 
+def describe_recent_follow_ups(
+    follow_ups: Sequence[JourneyFollowUp], time_zone: str | None
+) -> str:
+    """Write the User's recent Journey Follow-ups for the Check-in model.
+
+    Args:
+        follow_ups: The Follow-ups, newest first.
+        time_zone: The User's IANA time zone, for when each went out.
+
+    Returns:
+        What each covered and when, with the rule never to ask about them
+        again; "" for none.
+    """
+    if not follow_ups:
+        return ""
+    lines = "\n".join(
+        f"- {format_moment(follow_up.decided_at, time_zone)}: {follow_up.covered}"
+        for follow_up in follow_ups
+    )
+    return (
+        "Journey Follow-ups Zeph sent lately, at times they agreed, newest "
+        "first. They are covered: never ask about the same thing again, in any "
+        f"words:\n{lines}"
+    )
+
+
 def describe_check_in(
     user: User,
     kinds: list[CheckInKind],
@@ -422,6 +452,7 @@ def describe_check_in(
     shared_photos: str = "",
     due_curiosities: str = "",
     unfinished_aim: str = "",
+    follow_ups: str = "",
 ) -> str:
     """Write what the Check-in model is told to decide on a Check-in.
 
@@ -438,12 +469,14 @@ def describe_check_in(
         due_curiosities: The User's numbered due Curiosities; "" if none
             are offered.
         unfinished_aim: The last unfinished Learning Aim; "" if none.
+        follow_ups: The recent Journey Follow-ups not to ask about again;
+            "" if none.
 
     Returns:
         The Kinds, what to call the User, their local day and time, when
         they last talked, recent Check-ins, what is remembered about them,
-        their Shared Photos, their due Curiosities and the last unfinished
-        Learning Aim.
+        their Shared Photos, their due Curiosities, the last unfinished
+        Learning Aim and recent Journey Follow-ups.
     """
     kind_lines = "\n".join(f"- {kind.name}: {kind.description}" for kind in kinds)
     remembered = memory or "Nothing remembered about them."
@@ -454,7 +487,7 @@ def describe_check_in(
     )
     extras = "".join(
         f"\n\n{extra}"
-        for extra in (shared_photos, due_curiosities, unfinished_aim)
+        for extra in (shared_photos, due_curiosities, unfinished_aim, follow_ups)
         if extra
     )
     return (
@@ -935,6 +968,7 @@ class CheckInService:
                 CURIOSITY_CHECK_INS_PER_WEEK
             ),
             kinds=tuple(self.list_kinds()),
+            follow_up_window=platform_settings.get(JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW),
         )
 
     def _gather_facts(
@@ -975,6 +1009,9 @@ class CheckInService:
         curiosity_check_ins = repositories.check_ins.count_curiosity_check_ins_since(
             user_ids, now - CURIOSITY_CHECK_INS_COUNTED_OVER
         )
+        follow_ups = repositories.journeys.list_follow_ups_for_users(
+            user_ids, now - FOLLOW_UPS_TOLD_OVER
+        )
         all_facts = []
         for snapshot in snapshots:
             user_id = snapshot.user.id
@@ -1006,6 +1043,7 @@ class CheckInService:
                     ),
                     curiosity_check_ins_this_week=curiosity_check_ins.get(user_id, 0),
                     last_sent_at=sent[0].decided_at if sent else None,
+                    recent_follow_ups=tuple(follow_ups.get(user_id, [])),
                 )
             )
         return all_facts
@@ -1030,6 +1068,8 @@ class CheckInService:
         """
         if isinstance(plan, SkipForDailyLimit):
             self._skip_for_daily_limit(snapshot.user, plan, now)
+        elif isinstance(plan, SkipForFollowUp):
+            self._skip_for_follow_up(snapshot.user, plan, now)
         elif isinstance(plan, AskAboutFewer):
             self._ask_about_fewer(snapshot.user, plan, fewer_message, now)
         elif isinstance(plan, AskModel):
@@ -1086,6 +1126,7 @@ class CheckInService:
             curiosities_to_ask,
             plan.last_talked_at,
             unfinished_aim,
+            plan.recent_follow_ups,
         )
         if decision.kind is None:
             skipped = CheckIn(
@@ -1166,6 +1207,34 @@ class CheckInService:
             skipped,
             due_at_read=user.check_ins.next_due_at,
             next_due_at=plan.stays_due_at,
+            pause_until_resumed=False,
+        )
+
+    def _skip_for_follow_up(
+        self, user: User, plan: SkipForFollowUp, now: datetime
+    ) -> None:
+        """Record a Skipped Check-in: a Journey Follow-up went out within the window.
+
+        Nothing is saved if the User's Due Time changed since the tick read
+        it.
+
+        Args:
+            user: The due User, as read for this tick.
+            plan: Their next Due Time and the window.
+            now: The current time.
+        """
+        hours = int(plan.window.total_seconds() // 3600)
+        skipped = CheckIn(
+            id=uuid4(),
+            user_id=user.id,
+            outcome=CheckInOutcome.SKIPPED,
+            decided_at=now,
+            skip_reason=f"A Journey Follow-up went out within the last {hours} hours",
+        )
+        self._repositories.check_ins.add(
+            skipped,
+            due_at_read=user.check_ins.next_due_at,
+            next_due_at=plan.next_due_at,
             pause_until_resumed=False,
         )
 
@@ -1360,6 +1429,7 @@ class CheckInService:
         due_curiosities: list[Curiosity],
         last_talked_at: datetime | None,
         unfinished_aim: HeldAim | None,
+        recent_follow_ups: Sequence[JourneyFollowUp],
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
 
@@ -1373,6 +1443,8 @@ class CheckInService:
                 None if they never talked.
             unfinished_aim: The last unfinished Learning Aim its message
                 may open with; None for none.
+            recent_follow_ups: The Journey Follow-ups sent lately, not to
+                ask about again.
 
         Returns:
             The decision.
@@ -1396,6 +1468,7 @@ class CheckInService:
                 kinds, due_curiosities, user.time_zone
             ),
             describe_unfinished_aim_for_check_in(unfinished_aim),
+            describe_recent_follow_ups(recent_follow_ups, user.time_zone),
         )
         answer = self._chat_model.generate(
             snapshot=snapshot,

@@ -251,7 +251,7 @@ def test_the_shared_tab_saves_on_its_own_and_turns_away_a_pricing_slot(
     assert saved.status_code == 200
     public = client.get("/api/copy").json()["texts"]
     assert public["shared.footer.copyright"] == "© 2027 Zeph"
-    assert public["pricing.plus.button"] == "Start Plus"
+    assert public["pricing.plus.button"] == "Start Reflect"
 
 
 def test_each_bad_text_turns_away_the_whole_save_with_a_reason_on_its_slot(

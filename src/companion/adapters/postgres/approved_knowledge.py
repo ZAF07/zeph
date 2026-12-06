@@ -1,5 +1,6 @@
 import hashlib
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -19,9 +20,11 @@ from companion.adapters.postgres.tables import (
     frameworks,
     knowledge_claims,
     knowledge_items,
+    knowledge_links,
     knowledge_versions,
     sources,
 )
+from companion.core.models import KnowledgeLinkKind, KnowledgeType
 from companion.core.ports import Embedder
 
 FILE_HASH_KEY = "pipeline_file_hash"
@@ -30,6 +33,26 @@ FRAMEWORKS_FILE_NAME = "frameworks.json"
 ITEMS_DIR_NAME = "items"
 FRAMEWORK_TEXT_FIELDS = ("description", "purpose", "limitations")
 LOCK_STATEMENT = text("SELECT pg_advisory_xact_lock(hashtext('approved_knowledge'))")
+LINKS_KEY = "links"
+TYPED_FIELDS = (
+    "origins",
+    "reflection_questions",
+    "misreadings",
+    "steps",
+    "dose",
+    "signs_its_working",
+    "obstacles",
+    "not_when",
+)
+LINKING_TYPE = {
+    KnowledgeLinkKind.PAIRS_WITH: KnowledgeType.CONCEPT,
+    KnowledgeLinkKind.TARGETS: KnowledgeType.PRACTICE,
+}
+LINKED_TO_TYPES = (KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM)
+
+
+class KnowledgeLinkError(ValueError):
+    """Raised when an item's link can't be written: unknown slug or wrong type."""
 
 
 @dataclass(frozen=True)
@@ -104,7 +127,11 @@ def load_approved_knowledge(
     Run on every start, in every environment. Frameworks are synced from
     `frameworks.json`. Each item in `items/` that isn't loaded yet goes in
     as the next published version, retiring the old one, in its own
-    transaction. Safe to run again and from several backends at once.
+    transaction. Then each item's links are written, so two new items can
+    link whatever their file order. A link to a slug that is neither in the
+    folder nor in the database, or between types it can't join, is refused
+    before anything is written. Safe to run again and from several backends
+    at once.
 
     Args:
         engine: The database.
@@ -114,14 +141,161 @@ def load_approved_knowledge(
 
     Returns:
         What happened to each item, in file name order.
+
+    Raises:
+        KnowledgeLinkError: If an item links a slug that doesn't exist, or
+            an item of a type the link can't join.
     """
     framework_blocks = json.loads((folder / FRAMEWORKS_FILE_NAME).read_text("utf-8"))
     sync_frameworks(engine, framework_blocks)
     item_files = sorted((folder / ITEMS_DIR_NAME).glob("*.json"))
-    return [
-        load_approved_item(engine, json.loads(path.read_text("utf-8")), embedder)
-        for path in item_files
+    items = [json.loads(path.read_text("utf-8")) for path in item_files]
+    refuse_links_that_cannot_be_written(engine, items)
+    outcomes = [load_approved_item(engine, item, embedder) for item in items]
+    with engine.begin() as connection:
+        connection.execute(LOCK_STATEMENT)
+        for item in items:
+            write_links(connection, item)
+    return outcomes
+
+
+def linked_slugs(item: dict[str, Any]) -> list[tuple[KnowledgeLinkKind, str]]:
+    """List the links an item JSON asks for.
+
+    Args:
+        item: The parsed item JSON; its `links` block holds `pairs_with`
+            and `targets`, each a list of slugs.
+
+    Returns:
+        Each link's kind and the slug it points to.
+    """
+    links = item.get(LINKS_KEY) or {}
+    return [(kind, slug) for kind in KnowledgeLinkKind for slug in links.get(kind, [])]
+
+
+def link_refusals(item: dict[str, Any], item_types: Mapping[str, str]) -> list[str]:
+    """Say why each of an item's links that can't be written is refused.
+
+    A concept may pair with, and a practice may target, a construct or
+    mechanism that exists; nothing else.
+
+    Args:
+        item: The parsed item JSON.
+        item_types: The type of every item that exists or is about to, by
+            slug, this item included.
+
+    Returns:
+        One line per refused link; empty when every link can be written.
+    """
+    slug = item["item"]["slug"]
+    item_type = item_types[slug]
+    refusals: list[str] = []
+    for kind, linked_slug in linked_slugs(item):
+        if linked_slug not in item_types:
+            refusals.append(
+                f"'{slug}' links '{linked_slug}' ({kind.value}), which doesn't exist."
+            )
+        elif (
+            item_type != LINKING_TYPE[kind]
+            or item_types[linked_slug] not in LINKED_TO_TYPES
+        ):
+            refusals.append(
+                f"'{slug}' ({item_type}) can't link '{linked_slug}' "
+                f"({item_types[linked_slug]}) with {kind.value}: only a "
+                f"{LINKING_TYPE[kind].value} may, and only to a construct or "
+                "mechanism."
+            )
+    return refusals
+
+
+def refuse_links_that_cannot_be_written(
+    engine: Engine, items: list[dict[str, Any]]
+) -> None:
+    """Refuse the whole load if any item has a link that can't be written.
+
+    Checked before anything is written, against the items in the database
+    and the ones about to be loaded, each with the type its file gives it.
+
+    Args:
+        engine: The database.
+        items: Every approved item JSON about to be loaded.
+
+    Raises:
+        KnowledgeLinkError: Naming each refused link.
+    """
+    with engine.connect() as connection:
+        item_types = {
+            row.slug: row.type
+            for row in connection.execute(
+                select(knowledge_items.c.slug, knowledge_items.c.type)
+            )
+        }
+    item_types.update((item["item"]["slug"], item["item"]["type"]) for item in items)
+    refusals = [
+        refusal for item in items for refusal in link_refusals(item, item_types)
     ]
+    if refusals:
+        raise KnowledgeLinkError(
+            "Approved knowledge has links that can't be written; nothing was "
+            "loaded: " + " ".join(refusals)
+        )
+
+
+def write_links(connection: Connection, item: dict[str, Any]) -> None:
+    """Make an item's links in the database the ones its JSON asks for.
+
+    Nothing is written when they are the same already.
+
+    Args:
+        connection: The open transaction.
+        item: The parsed item JSON, whose item is in the database.
+
+    Raises:
+        KnowledgeLinkError: If a linked slug isn't in the database, or the
+            link joins types it can't.
+    """
+    slug = item["item"]["slug"]
+    wanted_slugs = linked_slugs(item)
+    stored_items = {
+        row.slug: row
+        for row in connection.execute(
+            select(
+                knowledge_items.c.id, knowledge_items.c.slug, knowledge_items.c.type
+            ).where(
+                knowledge_items.c.slug.in_(
+                    [slug, *(linked for _, linked in wanted_slugs)]
+                )
+            )
+        )
+    }
+    refusals = link_refusals(
+        item, {stored.slug: stored.type for stored in stored_items.values()}
+    )
+    if refusals:
+        raise KnowledgeLinkError(" ".join(refusals))
+    item_id = stored_items[slug].id
+    wanted = {(stored_items[linked].id, kind.value) for kind, linked in wanted_slugs}
+    stored_links = {
+        (row.to_item_id, row.kind)
+        for row in connection.execute(
+            select(knowledge_links.c.to_item_id, knowledge_links.c.kind).where(
+                knowledge_links.c.from_item_id == item_id
+            )
+        )
+    }
+    if stored_links == wanted:
+        return
+    connection.execute(
+        delete(knowledge_links).where(knowledge_links.c.from_item_id == item_id)
+    )
+    if wanted:
+        connection.execute(
+            insert(knowledge_links),
+            [
+                {"from_item_id": item_id, "to_item_id": linked_id, "kind": kind}
+                for linked_id, kind in sorted(wanted, key=str)
+            ],
+        )
 
 
 def load_approved_item(
@@ -131,7 +305,8 @@ def load_approved_item(
 
     If the same content is a draft, that draft is published. Otherwise it is
     added as the next version and published; an earlier pipeline draft in
-    the way is removed. The old published version is retired first.
+    the way is removed. The old published version is retired first, and the
+    item then takes the file's type, so an approved file can retype an item.
 
     Args:
         engine: The database.
@@ -168,6 +343,7 @@ def load_approved_item(
             remove_version(connection, latest.id)
             number = latest.version
         retire_published(connection, item_id)
+        retype_item(connection, item_id, item["item"]["type"])
         version_id = add_version(
             connection,
             item,
@@ -266,6 +442,24 @@ def find_or_add_item(
     return added
 
 
+def retype_item(connection: Connection, item_id: UUID, item_type: str) -> None:
+    """Give an item the type its approved file states, if it differs.
+
+    Run after the old published version is retired: the database refuses a
+    type that a draft or published version's fields don't fit.
+
+    Args:
+        connection: The open transaction.
+        item_id: The knowledge item.
+        item_type: The type in the approved file.
+    """
+    connection.execute(
+        update(knowledge_items)
+        .where(knowledge_items.c.id == item_id, knowledge_items.c.type != item_type)
+        .values(type=item_type)
+    )
+
+
 def add_sources(
     connection: Connection, source_blocks: list[dict[str, Any]]
 ) -> dict[str, UUID]:
@@ -342,7 +536,7 @@ def add_version(
     reviewer: str | None,
     reviewed_at: datetime | None,
 ) -> UUID:
-    """Insert one version of an item.
+    """Insert one version of an item, with the per-type fields it carries.
 
     Args:
         connection: The open transaction.
@@ -373,6 +567,7 @@ def add_version(
             limitations=version["limitations"],
             aliases=version.get("aliases", []),
             content={**version.get("content", {}), FILE_HASH_KEY: file_hash(item)},
+            **{field: version.get(field) for field in TYPED_FIELDS},
             search_text=search,
             embedding=embedding,
             embedding_model=DEFAULT_MODEL,
@@ -412,6 +607,7 @@ def add_claims(
                 scope=claim.get("scope", ""),
                 epistemic_status=claim["epistemic_status"],
                 limitations=claim.get("limitations", []),
+                fact_check_id=claim.get("fact_check_id") or "",
             )
             .returning(knowledge_claims.c.id)
         ).scalar_one()

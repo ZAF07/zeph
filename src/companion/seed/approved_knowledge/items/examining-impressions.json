@@ -50,7 +50,8 @@
     "applicability": [
       "When a person reports a strong first reaction to a message, comment or event and treats that reaction as plain fact.",
       "When they are about to act on a hot first reaction (send the text, quit, confront someone) and say they want to be steadier.",
-      "When they show interest in Stoic ideas, or ask for a way to pause and check their own reading of a situation."
+      "When they show interest in Stoic ideas, or ask for a way to pause and check their own reading of a situation.",
+      "When their first reading runs ahead to the worst outcome, guesses what someone else is thinking, or treats a strong feeling as proof. On the Stoic view, the pause stops an impression from drawing \"lively pictures\" of what will follow, keeping to what was reported separates what someone did from the motive added, and an impression is not yet the truth. No study tests the practice on these patterns."
     ],
     "limitations": [
       "This is a Stoic philosophy practice, not a proven therapy. No study has tested examining impressions on its own; the few studies of Stoic training are small and test whole packages. Zeph should offer it as an idea to try, never as a technique shown to work.",
@@ -60,6 +61,7 @@
       "\"Up to you\" means your own judgements, wants and choices, not outcomes in the world. Some evidence suggests rethinking a stressor may not help as much when the person could change the situation, but a later, larger study failed to replicate a related finding, so this caution is mixed and modern, not Stoic. Zeph must not use it to talk someone out of acting on a problem they can fix.",
       "It overlaps with replacing a thought: Epictetus also advised meeting a base impression with \"some other beautiful and noble appearance\". So it is mostly about accuracy and what is up to you, but not wholly separate from positive thinking.",
       "Often linked to cognitive behavioural therapy (CBT): founders of cognitive therapies named Epictetus as a forerunner, but CBT's evidence is not evidence for this Stoic practice. One way to see the difference, roughly: a CBT thought record mostly weighs evidence, while the Stoic test adds \"is this up to me, and is it really bad?\" Mindful decentering steps back from a thought without judging it; this practice steps back and then judges.",
+      "Its links to catastrophising (jumping to the worst outcome), mind-reading (assuming you know what others think) and emotional reasoning (taking a feeling as proof) rest on the Stoic texts and the idea itself, not on any study. CBT has its own tools for these patterns; they are a parallel only, and their evidence does not carry over to this Stoic practice.",
       "A match is a guess about the moment, not a fact about the person. Some first reactions are accurate, and some anger or grief is a fitting response to real harm."
     ],
     "aliases": [
@@ -69,7 +71,130 @@
       "the Stoic pause",
       "withholding assent"
     ],
+    "steps": [
+      {
+        "do": "When a strong first reaction hits, like a jolt of hurt, anger or dread, catch the first sentence your mind says, such as \"he's insulting me\" or \"this is a disaster\".",
+        "how_long": "a moment",
+        "notice": "Early warning signs like heat in your face or a tight chest; a modern Stoic course (not the ancient Stoics) suggests watching for these, and on the Stoic view the first jolt is not your choice and not a fault."
+      },
+      {
+        "do": "Pause before you act or agree, and speak to the reaction the way Epictetus suggested: \"Wait for me a little: let me see who you are.\" Remind yourself it is a first impression, not yet the plain truth.",
+        "how_long": "a moment",
+        "notice": "The small gap that opens up; you do not have to reply, send or decide anything yet."
+      },
+      {
+        "do": "If the feeling is too strong to look at clearly, put the question aside until you are calmer, maybe later the same day. Epictetus advised that just gaining time makes it easier to steady yourself.",
+        "how_long": "as long as needed",
+        "notice": "That waiting counts as part of the practice, not as failing at it."
+      },
+      {
+        "do": "Say to yourself, in one plain sentence, only what was actually seen or said, such as \"she said the report needs work\". Then pick out the words you added on top, such as \"so I'm useless\".",
+        "how_long": "a moment or two, a rough guide",
+        "notice": "Which part is the report and which part is the verdict, like Epictetus's example of saying \"he drinks a lot\" rather than \"he drinks badly\"."
+      },
+      {
+        "do": "Sort the situation into two piles: what is up to you, meaning your own judgements, choices and actions, and what is not, like other people's views or how things turn out.",
+        "how_long": "a moment or two, a rough guide",
+        "notice": "Where your effort could actually go, without telling yourself that the other pile does not matter."
+      },
+      {
+        "do": "Test the verdict you added: is it really as bad as it first seemed? A modern Stoic course, drawing on Epictetus, also suggests asking what a calm, fair person you admire would make of it; that is the course's idea and untested.",
+        "how_long": "a minute or two, a rough guide",
+        "notice": "Whether you are agreeing because the verdict is true or just because it is loud; you never have to decide that a real loss is unimportant."
+      },
+      {
+        "do": "Decide: agree with the first reading, agree with part of it, or let it go. If part of the situation is up to you, choose one small thing to do about it.",
+        "how_long": "a moment",
+        "notice": "Whether you are using the check to talk yourself out of fixing something you could fix; that caution is a modern one, not Stoic."
+      },
+      {
+        "do": "In the evening, look back only at the day's strong first reactions: write down one or two you went along with, and one you checked, and the steps that led to each.",
+        "how_long": "a few minutes, a rough guide",
+        "notice": "Small progress, like catching a reaction sooner or a flare-up not coming at all; Epictetus suggested counting the calm days."
+      }
+    ],
+    "dose": {
+      "how_long": "a few minutes, as part of a short daily session; no time for this practice on its own has been tested",
+      "how_often": "once a day, best in the evening, which is what one small uncontrolled study of an online Stoic course (SeRenE) asked for its written look-back at the day's judgements",
+      "try_for": "12 sessions, one each working day (about two and a half weeks), the length of that course; no dose for this practice on its own has been tested, and the in-the-moment check has no tested schedule",
+      "fact_check_id": "FC-026"
+    },
+    "signs_its_working": [
+      "They catch a first reaction and call it a first reading, saying something like \"that's just how it hit me\".",
+      "They wait before sending the angry text or making the snap decision, and say they are glad they did.",
+      "They tell what happened apart from what they added, like \"he didn't reply; I'm the one adding that he's angry\".",
+      "They say \"I can't control that, but I can control how I respond\", and seem to mean it.",
+      "They mention being a little less hard on themselves after a setback than they used to be.",
+      "They notice flare-ups coming less often, which was Epictetus's own way of measuring progress.",
+      "They say the check is starting to come by itself, sooner than it did before."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Only remembering afterwards",
+        "feels_like": "They realise hours later that they swallowed the first reaction whole, and feel they have failed at it.",
+        "way_through": "Look back at that moment in the evening, which is itself the format one course used; Epictetus expected slips and counted progress in days, not perfection."
+      },
+      {
+        "obstacle": "Too upset to think",
+        "feels_like": "The feeling is so strong that questioning it feels impossible, fake or even insulting.",
+        "way_through": "Put it aside until they are calmer and come back to it later; Epictetus advised that gaining time is itself the first step."
+      },
+      {
+        "obstacle": "Feels like being told they are wrong to feel",
+        "feels_like": "They hear \"examine your judgements\" as \"you're being judgemental or irrational for feeling this\".",
+        "way_through": "The first jolt is normal and allowed, and only the added verdict gets checked; calling it a \"first reading\" or an \"interpretation\" can make that clearer."
+      },
+      {
+        "obstacle": "Turning it into self-blame",
+        "feels_like": "They think \"it's my own judgement upsetting me, so it's all my fault\" and feel worse.",
+        "way_through": "Check the reading without putting themselves on trial; on Epictetus's view, blaming yourself is a beginner's stage, and the aim is to blame neither yourself nor others."
+      },
+      {
+        "obstacle": "Feels cold, like bottling things up",
+        "feels_like": "They feel they must stop caring, or stop showing sadness, to do it properly.",
+        "way_through": "The Stoics did not aim to feel nothing, and Epictetus did not want people unfeeling like a statue; they can still feel and show care and sadness."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They sound hopeless, are in crisis, or talk about harming themselves or someone else.",
+        "why": "A reasoning drill is not the right response here. Zeph leaves the practice aside and follows its safety path instead.",
+        "fact_check_id": "FC-036"
+      },
+      {
+        "situation": "They describe ongoing mistreatment, abuse or unfair treatment by someone else.",
+        "why": "Questioning their reaction may not suit: in studies of a related skill, calming the upset also lowered the push to act, and it could leave them feeling their reaction is the problem. Zeph acknowledges the harm and helps with action and support.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "They are in fresh grief, or describe a raw loss that has only just happened.",
+        "why": "Pressing the Stoic verdict that a loss is not truly bad onto fresh grief may not suit, and could become a way of not feeling it. Zeph stays with the loss; Epictetus himself allowed lamenting with a grieving friend.",
+        "fact_check_id": "FC-035"
+      },
+      {
+        "situation": "They want to use it as a way to stop feeling or showing emotion at all.",
+        "why": "That everyday \"stoic\" outlook was linked to lower well-being in one large survey study, and is a misreading of the Stoics. Zeph corrects the misreading first, and offers the practice only if it still fits.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "situation": "They describe severe or long-standing struggles, like deep low mood that will not lift or memories of trauma that keep intruding.",
+        "why": "A self-guided Stoic drill may not suit; it has only been studied in students, volunteers and one clinical group. Zeph suggests professional help as the better first step.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "The problem is a practical one that they could fix or change right now.",
+        "why": "Some research suggests rethinking a stressor helps less when the situation can be changed, though a related finding did not replicate. Zeph gently helps them act first, and keeps the check for the parts they cannot change.",
+        "fact_check_id": "FC-012"
+      }
+    ],
     "content": {}
+  },
+  "links": {
+    "targets": [
+      "catastrophising",
+      "mind-reading",
+      "emotional-reasoning"
+    ]
   },
   "sources": [
     {
@@ -269,6 +394,279 @@
       "metadata": {
         "journal": "SAGE Open Nursing"
       }
+    },
+    {
+      "key": "epictetus-encheiridion-16",
+      "title": "Encheiridion 16 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=16",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-encheiridion-45",
+      "title": "Encheiridion 45 (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=45",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-3-8",
+      "title": "Discourses 3.8: How we must exercise ourselves against appearances (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=3:chapter=8",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "marcus-meditations-8",
+      "title": "Meditations, Book 8 (tr. George Long)",
+      "authors": [
+        "Marcus Aurelius"
+      ],
+      "publication_year": 1862,
+      "type": "book",
+      "doi": null,
+      "url": "http://classics.mit.edu/Antoninus/meditations.8.eight.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "kamtekar-sep-marcus",
+      "title": "Marcus Aurelius",
+      "authors": [
+        "Rachana Kamtekar"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Revised 2025."
+      }
+    },
+    {
+      "key": "stoic-week-handbook-2016",
+      "title": "The Stoic Week 2016 Handbook: Stoicism & Love",
+      "authors": [
+        "Christopher Gill",
+        "Patrick Ussher",
+        "John Sellars",
+        "Tim LeBon",
+        "Jules Evans",
+        "Gill Garratt",
+        "Donald Robertson"
+      ],
+      "publication_year": 2016,
+      "type": "website",
+      "doi": null,
+      "url": "https://modernstoicism.com/wp-content/uploads/2021/06/Stoic-Week-2016-Handbook-Stoicism-Today.pdf",
+      "publisher": "Modern Stoicism (Stoicism Today)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "section": "p. 3 (who it suits)",
+        "interest": "Written by the people who run and evaluate Stoic Week; its advice is untested."
+      }
+    },
+    {
+      "key": "eisma-stroebe-2021",
+      "title": "Emotion Regulatory Strategies in Complicated Grief: A Systematic Review",
+      "authors": [
+        "Maarten C. Eisma",
+        "Margaret S. Stroebe"
+      ],
+      "publication_year": 2021,
+      "type": "review",
+      "doi": "10.1016/j.beth.2020.04.004",
+      "url": "https://doi.org/10.1016/j.beth.2020.04.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "karl-2022",
+      "title": "Misunderstood Stoicism: The negative association between Stoic ideology and well-being",
+      "authors": [
+        "Johannes Alfons Karl",
+        "Paul Verhaeghen",
+        "Shelley N. Aikman",
+        "Stian Solem",
+        "Espen R. Lassen",
+        "Ronald Fischer"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-022-00563-w",
+      "url": "https://doi.org/10.1007/s10902-022-00563-w",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "ford-2019",
+      "title": "Using reappraisal to regulate negative emotion after the 2016 U.S. Presidential election: Does emotion regulation trump political action?",
+      "authors": [
+        "Brett Q. Ford",
+        "Matthew Feinberg",
+        "Phoebe Lam",
+        "Iris B. Mauss",
+        "Oliver P. John"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000200",
+      "url": "https://doi.org/10.1037/pspp0000200",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "perez-soto-2011",
+      "title": "Cognitive reappraisal in the context of oppression: Implications for psychological functioning.",
+      "authors": [
+        "Christopher R. Perez",
+        "José A. Soto"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021254",
+      "url": "https://doi.org/10.1037/a0021254",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "troy-2013",
+      "title": "A person-by-situation approach to emotion regulation: Cognitive reappraisal can either help or hurt, depending on the context",
+      "authors": [
+        "A. S. Troy",
+        "A. J. Shallcross",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613496434",
+      "url": "https://doi.org/10.1177/0956797613496434",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "haines-2016",
+      "title": "The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being",
+      "authors": [
+        "S. J. Haines",
+        "J. Gleeson",
+        "P. Kuppens",
+        "T. Hollenstein",
+        "J. Ciarrochi",
+        "I. Labuschagne",
+        "C. Grace",
+        "P. Koval"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/0956797616669086",
+      "url": "https://doi.org/10.1177/0956797616669086",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "willroth-2025",
+      "title": "Preregistered direct replication and extension of \"The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being\"",
+      "authors": [
+        "E. C. Willroth",
+        "G. Young",
+        "B. Q. Ford",
+        "A. Troy",
+        "D. Swierzewicz",
+        "I. B. Mauss"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/09567976251335567",
+      "url": "https://doi.org/10.1177/09567976251335567",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
     }
   ],
   "claims": [
@@ -295,6 +693,39 @@
           "source_locator": "Section on the use of impressions and moral progress",
           "evidence_summary": "Humans can examine impressions through the faculty of assent; progress begins by slowing down to reflect before assenting.",
           "source_excerpt": "slowing down one's thought processes to allow for reflection prior to assent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Epictetus's words for the pause, in Long's translation: \"Appearances, wait for me a little: let me see who you are, and what you are about\". He adds: do not let it lead you on to \"draw lively pictures of the things which will follow\".",
+      "scope": "Epictetus's Discourses, in George Long's translation.",
+      "limitations": [
+        "Wording differs between translations; quote each with its own source and do not mix them."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Tells the reader to ask an impression to wait, and not to let it draw vivid pictures of what will follow.",
+          "source_excerpt": "do not allow the appearance to lead you on and draw lively pictures"
+        },
+        {
+          "source": "epictetus-discourses-3-12",
+          "stance": "supports",
+          "source_locator": "Discourses 3.12",
+          "evidence_summary": "Advises saying \"Wait, let me see what you are and whence you come\" to an appearance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the use of impressions",
+          "evidence_summary": "Quotes the same line from Discourses 2.18 in a modern translation.",
+          "source_excerpt": "Impression, wait for me a little"
         }
       ]
     },
@@ -352,6 +783,39 @@
       ]
     },
     {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A related habit in Marcus Aurelius and Epictetus: keep to what actually happened before adding a verdict. \"He spoke ill of me\" is what was reported; \"I have been harmed\" is added. Say \"he drinks a lot\", not \"he drinks badly\".",
+      "scope": "Marcus's Meditations and Epictetus's Encheiridion, read with a modern scholarly entry.",
+      "limitations": [
+        "Scholars disagree on how far Marcus meant a fully value-free description; the safe use is the plain split between what was seen or said and the verdict added to it."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-8",
+          "stance": "supports",
+          "source_locator": "Meditations 8.49",
+          "evidence_summary": "Say nothing more to yourself than the first appearances report: someone spoke ill of you is reported, the injury is not.",
+          "source_excerpt": "Say nothing more to thyself than what the first appearances report"
+        },
+        {
+          "source": "epictetus-encheiridion-45",
+          "stance": "supports",
+          "source_locator": "Encheiridion 45",
+          "evidence_summary": "Do not say someone bathes badly, but that he bathes quickly; the same for drinking much.",
+          "source_excerpt": "do not say that he bathes badly, but that he bathes quickly"
+        },
+        {
+          "source": "kamtekar-sep-marcus",
+          "stance": "qualifies",
+          "source_locator": "Section on Marcus's ethics",
+          "evidence_summary": "Reports Hadot's reading of this passage as assenting only to plain descriptions, and disputes that the aim is to see things stripped of value.",
+          "source_excerpt": "the goal is not to regard things in the world as stripped of value"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-006",
       "type": "mechanism",
       "statement": "The Stoics held that first jolts (turning pale, a startle, a flash of hurt) are involuntary and are not yet the emotion. The practice works on the next step, agreeing with the impression, not on stopping the first jolt.",
@@ -372,6 +836,39 @@
           "source_locator": "Section on the passions",
           "evidence_summary": "Describes Stoic pre-emotions as emotional reactions that happen without assent.",
           "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Epictetus treated this as a habit built by practice: each time you go along with an angry impression you feed the habit, and each time you resist it, it weakens. On Graver's reading, habit alone is never enough; the check has to keep being made.",
+      "scope": "What Epictetus taught; a philosopher's account of habit, not a tested learning effect.",
+      "limitations": [
+        "Epictetus's view, not a study finding."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Every habit is kept up and increased by matching actions; giving way to anger throws fuel on the fire.",
+          "source_excerpt": "thrown fuel upon fire"
+        },
+        {
+          "source": "epictetus-discourses-3-12",
+          "stance": "supports",
+          "source_locator": "Discourses 3.12",
+          "evidence_summary": "Practise enduring abuse if you are irritable; exercise where appearances are slippery.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on moral progress",
+          "evidence_summary": "Tempers change through repeated practice, but one can never rely on habit alone.",
+          "source_excerpt": "One can never rely solely on habituation"
         }
       ]
     },
@@ -406,6 +903,40 @@
           "source_locator": "Results",
           "evidence_summary": "Of 28 Stoic studies in nursing and allied health, most were theoretical and few were interventional; calls for more trials.",
           "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Some research suggests rethinking a stressor may help less when the situation can be changed: one study linked more skill at rethinking (reappraisal) to more low mood under controllable stress. But a related daily-life finding failed to replicate, so the evidence is mixed.",
+      "scope": "Adults in self-report and daily-life studies of reappraisal; a modern caution, not a Stoic teaching.",
+      "limitations": [
+        "The first study is correlational and has a correction that could not be read, so its figures are not quoted.",
+        "Never say reframing makes things worse when a problem can be fixed."
+      ],
+      "evidence": [
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal ability went with lower depression under uncontrollable stress and higher depression under controllable stress (N = 170).",
+          "source_excerpt": null
+        },
+        {
+          "source": "haines-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with higher well-being used reappraisal more in low-control moments and less in high-control ones.",
+          "source_excerpt": null
+        },
+        {
+          "source": "willroth-2025",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "A preregistered direct replication of Haines et al. (N = 285) found no evidence for this strategy-situation fit.",
+          "source_excerpt": "We failed to replicate the original findings"
         }
       ]
     },
@@ -460,10 +991,388 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Epictetus's first move when a reaction is strong is delay: \"try not to be carried away by the appearance. For if you once gain time and delay, you will more easily master yourself.\" Graver reads his method as slowing down to reflect before agreeing.",
+      "scope": "Epictetus's Encheiridion, read with a modern scholarly entry.",
+      "limitations": [
+        "Epictetus's advice, not a tested technique. Putting it off \"until calmer, maybe this evening\" is a modern course's wording, not his."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-encheiridion-20",
+          "stance": "supports",
+          "source_locator": "Encheiridion 20",
+          "evidence_summary": "Advises not being carried away by the appearance, and gaining time.",
+          "source_excerpt": "if you once gain time and delay, you will more easily master yourself"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on moral progress",
+          "evidence_summary": "Self-improvement begins with slowing down one's thinking to allow reflection before assent.",
+          "source_excerpt": "consciously slowing down one's thought processes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Epictetus taught this as daily practice and measured progress in days: \"count the days on which you have not been angry\". On Graver's reading, with practice the right response starts to come by itself, though watchfulness is still needed.",
+      "scope": "Epictetus's Discourses, read with a modern scholarly entry; his view of how habits change, not data.",
+      "limitations": [
+        "A view, not a tested schedule; it is never the dose.",
+        "Disc. 3.8's drill about a dead son is never quoted or used as an example."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-3-8",
+          "stance": "supports",
+          "source_locator": "Discourses 3.8",
+          "evidence_summary": "We ought to exercise ourselves daily against appearances, as against trick arguments.",
+          "source_excerpt": "we ought to exercise ourselves daily against appearances"
+        },
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Keep quiet at first and count the days you were not angry; flare-ups come every second day, then every third.",
+          "source_excerpt": "count the days on which you have not been angry"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on moral progress",
+          "evidence_summary": "As the habit of screening impressions sets in, correct responses come automatically, yet vigilance is still needed.",
+          "source_excerpt": "constant vigilance is still required"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "One small uncontrolled study of an online Stoic course (SeRenE, 24 medical students) set four short written exercises a day for 12 sessions, 15–20 minutes a day in all. One was noting the day's judgements and tracing how each arose, best done in the evening.",
+      "scope": "24 volunteer medical students in the UK; one group, measured before and after, no control group.",
+      "limitations": [
+        "No dose for examining impressions on its own has been tested.",
+        "The tested format is a written evening look-back, not the in-the-moment check; the course held three other exercises, and the authors call the numbers mixed."
+      ],
+      "evidence": [
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Methods; Additional file 1 (training package)",
+          "evidence_summary": "The course was designed to take 15–20 minutes a day for 12 days, with four exercises a day; the Examining Judgements exercise is best done in the evening.",
+          "source_excerpt": "designed to take 15–20 minutes each day for 12 consecutive days"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In interviews after the SeRenE course, some students said they noticed their own thought processes more, felt they could control their responses even when not the situation, and were less hard on themselves after a setback.",
+      "scope": "Interview themes from one small uncontrolled study of a whole course.",
+      "limitations": [
+        "Not evidence that examining impressions works; the course designers were among the authors."
+      ],
+      "evidence": [
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Results (qualitative)",
+          "evidence_summary": "Students described noticing their thought processes, controlling responses, and not beating themselves up.",
+          "source_excerpt": "it's not a situation you can control, but you can control your responses"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Some people hear \"examine your judgements\" as \"stop being judgemental of others\" and miss the point; in the SeRenE course several students did, and the authors suggest the word \"interpretations\" instead.",
+      "scope": "Interviews from one small uncontrolled course study.",
+      "limitations": [
+        "One small study; it supports saying \"first reading\" or \"interpretation\" rather than \"judgement\"."
+      ],
+      "evidence": [
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Results (qualitative); Discussion",
+          "evidence_summary": "Students misread \"judgments\" as being judgemental; the authors suggest trialling \"interpretations\".",
+          "source_excerpt": "I don't usually judge people"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "A modern Stoic course turns the practice into a short routine: catch early warning signs of a strong feeling (often in the body), pause for thinking space, put it off if very strong until calmer, then ask if it is in your power and what a wise person you admire would do.",
+      "scope": "One modern course handbook (Stoic Week 2016), drawing on Epictetus; not tested.",
+      "limitations": [
+        "Interest: the handbook's authors run and evaluate Stoic Week.",
+        "A modern course's routine drawing on Epictetus, not what the Stoics taught; no study tests it.",
+        "The handbook's add-on that such things are \"not fundamentally important\" is the demanding Stoic value claim and is not passed on as fact."
+      ],
+      "evidence": [
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "pp. 30-31",
+          "evidence_summary": "Catch the early-warning signs, pause for thinking space, postpone strong feelings until calmer, then ask three questions including what a wise person would do.",
+          "source_excerpt": "Pause to give yourself thinking space"
+        },
+        {
+          "source": "epictetus-encheiridion-20",
+          "stance": "supports",
+          "source_locator": "Encheiridion 20",
+          "evidence_summary": "Gain time and delay: the postpone step.",
+          "source_excerpt": "if you once gain time and delay"
+        },
+        {
+          "source": "epictetus-encheiridion-1",
+          "stance": "supports",
+          "source_locator": "Encheiridion 1",
+          "evidence_summary": "Test first whether the appearance relates to what is in our power: the first question.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Go to the company of noble and just people and compare yourself with them: the wise-person question.",
+          "source_excerpt": "compare yourself with them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Reading \"my judgement upsets me\" as \"so it is my fault\" turns the practice into self-blame. On Epictetus's view that is a beginner's stage: the untrained blame others, a beginner blames himself, the trained blame neither. In one small course study, students felt less self-blame.",
+      "scope": "Epictetus's Encheiridion plus one small uncontrolled study; the misuse is an inference.",
+      "limitations": [
+        "No source shows the practice causes self-blame.",
+        "Ench. 5 also says to blame \"ourselves, that is, our opinions\", so it does not forbid all self-criticism."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-encheiridion-5",
+          "stance": "supports",
+          "source_locator": "Encheiridion 5",
+          "evidence_summary": "The uninstructed blame others, the beginner blames himself, the instructed blames neither.",
+          "source_excerpt": "neither to blame another, nor himself"
+        },
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Results (qualitative)",
+          "evidence_summary": "A student said they did not have to beat themselves up after a setback.",
+          "source_excerpt": "I don't have to completely beat myself up about it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Using the practice to stop feeling or showing emotion is a misreading that may not suit. In a pre-registered survey in three countries (N = 1,307), an everyday \"stoic\" outlook of not showing or feeling emotion was linked to lower well-being.",
+      "scope": "Adults in New Zealand, Norway and the US; one cross-sectional self-report study.",
+      "limitations": [
+        "Linked to, not shown to cause; it measures everyday \"stoic\" beliefs, not Stoic practice."
+      ],
+      "evidence": [
+        {
+          "source": "karl-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Stoic ideology (not showing or feeling emotion) was negatively related to well-being; the authors call it a misreading of Stoic philosophy.",
+          "source_excerpt": "a misinterpretation of stoic philosophy"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on emotions",
+          "evidence_summary": "Epictetus's view is not that one should be unfeeling like a statue.",
+          "source_excerpt": "unfeeling like a statue"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Questioning your reaction to real, ongoing mistreatment may calm the feeling at the cost of acting on it. In studies of reappraisal (rethinking a situation), it lowered upset and, through that, plans to act; under strongly felt oppression it went with worse functioning.",
+      "scope": "US adults after the 2016 election, and one small correlational study of Latino Americans; tests reappraisal, not this practice.",
+      "limitations": [
+        "No study of personal mistreatment or abuse; extending it there is inference. Never say it is proven to harm."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal predicted lower negative emotion, which accounted for lower intentions to take political action.",
+          "source_excerpt": "lower intentions to engage in political action"
+        },
+        {
+          "source": "perez-soto-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For people high on perceived oppression, reappraisal was negatively linked with psychological functioning.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Using this practice on a fresh loss may not suit. Pressing the Stoic verdict that a loss is not truly bad onto fresh grief could become a way of not feeling it, and avoiding grief is linked to grief that lasts. Epictetus himself allowed lamenting with a grieving friend.",
+      "scope": "An inference joining the Stoic value claim to a review of grief research; no study tests this practice in grief.",
+      "limitations": [
+        "The review found reappraisal-type strategies on the helpful side; the caution is about pressing the Stoic verdict, not about thinking in grief."
+      ],
+      "evidence": [
+        {
+          "source": "eisma-stroebe-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "64 studies, 7,715 bereaved people: strong evidence that avoidance and rumination play a role in grief that persists.",
+          "source_excerpt": "experiential avoidance and rumination play a role in the persistence of complicated grief"
+        },
+        {
+          "source": "epictetus-encheiridion-16",
+          "stance": "supports",
+          "source_locator": "Encheiridion 16",
+          "evidence_summary": "Sympathise in words with a grieving person and even lament with them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on externals",
+          "evidence_summary": "On the Stoic view externals, relationships included, are indifferent, a demanding claim.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves or others, a reasoning drill is not the response; safety comes first. No study tests this practice in a crisis, and the course that teaches it says it is no substitute for medical help.",
+      "scope": "A safety rule joined to a risk finding; the Stoic course studies used students and volunteers.",
+      "limitations": [
+        "Says what to do, not that the practice harms."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and depression are real but modest predictors of suicidal thoughts and behaviour.",
+          "source_excerpt": null
+        },
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "The sample was volunteer third-year medical students; mental health status was not reported.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "p. 3",
+          "evidence_summary": "The course says it is not a substitute for medical advice or treatment.",
+          "source_excerpt": "not intended as a substitute for medical advice or treatment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "The practice has only been studied in students, volunteers and one kidney dialysis group, and the Stoic Week course says it does not suit severe mental health problems. For severe or long-standing struggles, a self-guided Stoic drill may not suit; professional help comes first.",
+      "scope": "An absence of evidence plus a course's own caution, not a study of harm.",
+      "limitations": [
+        "Do not repeat the course's diagnostic labels to a person."
+      ],
+      "evidence": [
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "24 volunteer medical students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2026-rct",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "People on kidney dialysis, given a whole Stoic package.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stoic-week-handbook-2016",
+          "stance": "supports",
+          "source_locator": "p. 3",
+          "evidence_summary": "The course says it is not suitable for people with severe mental health problems.",
+          "source_excerpt": "other severe mental health problems"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "No study tests examining impressions against catastrophising, mind-reading or emotional reasoning. The links rest on the Stoic texts: don't let an impression draw \"lively pictures\" of what follows; keep to what was reported; an impression is not yet the truth.",
+      "scope": "A reading of the Stoic texts plus a search; the CBT terms are modern, so the match is a likeness, not an identity.",
+      "limitations": [
+        "CBT's tools for these patterns are a parallel only; their evidence does not carry over."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Do not let the appearance draw lively pictures of the things that will follow.",
+          "source_excerpt": "draw lively pictures of the things which will follow"
+        },
+        {
+          "source": "epictetus-encheiridion-45",
+          "stance": "supports",
+          "source_locator": "Encheiridion 45",
+          "evidence_summary": "Describe the act, not a verdict on it; you cannot know whether someone acts wrongly until you know the judgement behind it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-encheiridion-1",
+          "stance": "supports",
+          "source_locator": "Encheiridion 1",
+          "evidence_summary": "Tell a harsh appearance it is an appearance and in no manner what it appears to be.",
+          "source_excerpt": "You are an appearance, and in no manner what you appear to be"
+        },
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Of 28 Stoic studies in nursing and allied health, most were theoretical and few interventional; none tests this practice against these patterns.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T06:45:26.594819+00:00"
   }
 }

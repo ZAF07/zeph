@@ -30,8 +30,16 @@
         "description": "Noticing when staying in bed, withdrawing or going over things in your head is a way of avoiding something, and trying a different response."
       },
       {
+        "name": "Asking someone to help",
+        "description": "One BA manual suggests asking a supportive person to help with, or join in, an activity that is hard to do alone."
+      },
+      {
         "name": "Values and goals",
         "description": "In some versions, choosing activities by what matters to the person. Whether this part adds to the benefit is disputed."
+      },
+      {
+        "name": "Weekly look back",
+        "description": "Once a week, looking over what was done and how it felt, keeping what helped and planning a little more for the next week."
       }
     ],
     "indicators": [
@@ -45,7 +53,9 @@
     "applicability": [
       "When someone with low mood describes pulling back from life: staying in, cancelling plans, dropping hobbies, letting tasks pile up.",
       "When they say they are waiting to feel motivated or \"up to it\" before doing things, and the waiting is going on and on.",
-      "When avoiding something (a task, a person, a situation) brings short relief but leaves them feeling worse or more stuck afterwards.",
+      "When avoiding something (a task, a person, a situation) brings short relief but leaves them feeling worse or more stuck afterwards. BA's model targets this same avoid-for-relief loop.",
+      "When they spend long stretches going over things in their head instead of doing them. BA sees this kind of brooding as one way of avoiding, and swaps it for a small planned step.",
+      "When they keep putting off a task that brings up bad feelings. BA's step of approaching instead of avoiding fits this loop; one larger program that included it reduced procrastination, though BA's own part in that is unknown.",
       "When they want something practical to try, as a small step, not as therapy."
     ],
     "limitations": [
@@ -53,8 +63,10 @@
       "Often confused with the older idea of just scheduling pleasant activities. Modern behavioural activation also asks what each habit does for the person, especially whether it is a way of avoiding. It overlaps with acceptance and commitment therapy (another talking therapy that centres on acting on what matters to you) in working with values, but whether values work adds to the benefit is disputed.",
       "A common belief is \"wait until you feel motivated, then act\". Behavioural activation suggests acting on the plan even without motivation, since waiting tends to lower motivation further. Zeph should say this \"tends to\" help, never that action will make someone feel better.",
       "It is sometimes seen as too simple, only for mild low mood. Its ideas are simple but hard to carry out, and it matched CBT (cognitive behavioural therapy, a common talking therapy) in large trials. One trial found the activity part changed negative thinking as much as full cognitive therapy (a therapy that works directly on changing thoughts), so people may not need to fix their thinking first, though one trial cannot settle that.",
-      "Almost all the evidence is from adults with depression, mostly helped by a trained worker. Self-guided versions help less, results vary a lot, and nothing has tested it through an AI companion. Zeph offers it as something to try, not as therapy, and should not assume the person is depressed. Pulling back can also come from illness, grief, exhaustion or real limits on time and money.",
-      "Not a response to crisis: trials left out people who were suicidal. If someone talks about wanting to die or harming themselves, this is not the tool; that belongs to the safety path."
+      "Almost all the evidence is from adults with depression, mostly helped by a trained worker. Self-guided versions help less on average, results vary a lot, and nothing has tested it through an AI companion. In digital versions the benefit was there at 2 to 6 months but not at 12 months. Zeph offers it as something to try, not as therapy, and should not assume the person is depressed. Pulling back can also come from illness, grief, exhaustion or real limits on time and money.",
+      "Not a response to crisis: trials left out people who were suicidal, even self-help trials, and people doing BA can still reach crisis. BA is not a safety plan. If someone talks about wanting to die or harming themselves, this is not the tool; that belongs to the safety path.",
+      "On brooding: BA sees going over things in your head as a way of avoiding. Small trials suggest BA may lower brooding, but in one student trial brooding only fell from before to after, not compared with people on a waiting list, and an online grief trial lost most of its people. Treat it as a hope, not a promise.",
+      "BA's model and the idea of experiential avoidance (staying away from painful thoughts and feelings) both describe avoiding for quick relief at a later cost. But no trial has shown that BA lowers experiential avoidance measured directly, so Zeph should not say it does."
     ],
     "aliases": [
       "behavioral activation",
@@ -62,7 +74,128 @@
       "behavioural activation therapy",
       "activity scheduling for low mood"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "For about a week, jot down what you do in each part of the day, and give each activity two quick scores out of 10: how much you enjoyed it and how important it felt. Once a day, also score your mood out of 10.",
+        "how_long": "a couple of minutes, a few times a day",
+        "notice": "Which activities lift your mood a little, which flatten it, and what you have stopped doing or keep avoiding."
+      },
+      {
+        "do": "Think about five parts of life: people close to you, daily jobs at home, fun, work or study, and health. Write one thing that matters to you in each, then list a few activities that would fit it.",
+        "how_long": "about 20 minutes, once, and look at it again later",
+        "notice": "Things you used to do and have dropped since feeling low, and anything you keep putting off."
+      },
+      {
+        "do": "Pick one to three small activities from your list for the next few days. Cut any big task into a first small piece you could finish today.",
+        "how_long": "about 10 minutes",
+        "notice": "Any pull to fix everything at once or to just fill the day; keeping busy for its own sake is not the aim."
+      },
+      {
+        "do": "Give each activity a set day and time, like an appointment, and do it then whether or not you feel like it.",
+        "how_long": "about 5 minutes to plan, then the activity itself",
+        "notice": "The thought \"I'll do it when I feel like it\", and treat it as a feeling, not a decision."
+      },
+      {
+        "do": "If an activity feels too hard to do alone, ask one person you trust to help with it or to do it with you.",
+        "how_long": "a short message or call",
+        "notice": "Who in your life could make one hard step a little easier."
+      },
+      {
+        "do": "When you catch yourself going over and over something, or putting a task off, ask what it is helping you avoid right now. Then do the next small planned thing instead.",
+        "how_long": "each time it happens",
+        "notice": "Whether the going over is solving anything, or mostly keeping a hard feeling or task away."
+      },
+      {
+        "do": "Once a week, look back over your notes and scores. Keep what helped, drop what didn't, and plan a little more for the next week.",
+        "how_long": "about 15 minutes, once a week",
+        "notice": "Links between what you did and how you felt; a week with no change is useful to know too."
+      }
+    ],
+    "dose": {
+      "how_long": "a few minutes at a time (about 3 to 4 minutes a go in one small app trial), plus a short look back each week",
+      "how_often": "about once a day in that app trial; no dose for daily life has been tested",
+      "try_for": "the trials ran about 8 weeks on average, most with some human guidance; self-guided BA helps less on average",
+      "fact_check_id": "FC-033"
+    },
+    "signs_its_working": [
+      "Some people notice they did a planned activity on a day they did not feel like it.",
+      "They say they have broken a \"do nothing, feel terrible\" stretch, even for a day or two.",
+      "They have picked back up something they had dropped, like cooking a couple of days a week.",
+      "They say they spend less time going over things in their head.",
+      "They are talking or spending time with other people more than before.",
+      "They split a big task into chunks and feel less overwhelmed, and less guilty about doing half of it.",
+      "They are doing a bit more even though pain or illness has not gone away."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Waiting to feel like it",
+        "feels_like": "They keep planning to start \"when I feel more up to it\", and that day doesn't come.",
+        "way_through": "Do the planned thing at the set time, starting very small; BA's view is that motivation tends to follow action, not come before it."
+      },
+      {
+        "obstacle": "It starts to feel like homework",
+        "feels_like": "Logging and planning feel like pressure or a test, and a missed day feels like failing, which can drag mood down.",
+        "way_through": "Keep the notes short, and treat a missed day as something to look at in the weekly look back, not as a failure."
+      },
+      {
+        "obstacle": "Low mood gets in the way",
+        "feels_like": "They know what might help, but the heaviness makes it hard to start the thing they planned.",
+        "way_through": "Shrink the step until it is doable today, or ask someone to help with it or join in."
+      },
+      {
+        "obstacle": "Big tasks feel overwhelming",
+        "feels_like": "The whole job looks too big to face, so they end up doing none of it.",
+        "way_through": "Split it into small chunks and count each chunk as done, even if the rest waits for another day."
+      },
+      {
+        "obstacle": "The notes stop after a day",
+        "feels_like": "The first day goes well, then the log is forgotten and it feels pointless to restart.",
+        "way_through": "Pick a set time each day to fill it in, like after a meal, so it doesn't depend on remembering."
+      },
+      {
+        "obstacle": "Drifting back afterwards",
+        "feels_like": "After a few better weeks they worry about slipping back into old habits once the plan ends.",
+        "way_through": "Keep the short weekly look back going even after things feel better, and plan a check-in a few weeks on."
+      },
+      {
+        "obstacle": "It feels too simple",
+        "feels_like": "It seems to only scratch the surface of a life that is more complicated than a list of activities.",
+        "way_through": "A few people feel this; they can try it for a few weeks and see, and look for other help if it doesn't fit."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They mention suicidal thoughts, self-harm, or a recent suicide attempt.",
+        "why": "BA has not been tested with people at risk, even in self-help trials. Zeph does not offer it and follows its safety path instead.",
+        "fact_check_id": "FC-044"
+      },
+      {
+        "situation": "Someone already trying the steps starts to talk about harming themselves or wanting to die.",
+        "why": "People doing BA can still reach crisis, and BA is not a safety plan. Zeph sets the practice aside and follows its safety path.",
+        "fact_check_id": "FC-045"
+      },
+      {
+        "situation": "They describe highs with racing thoughts and little need for sleep, hearing or seeing things others don't, or heavy drinking or drug use.",
+        "why": "Trials left these people out, so BA is untested here and may not suit them. Zeph suggests talking to a doctor or other professional.",
+        "fact_check_id": "FC-044"
+      },
+      {
+        "situation": "A long-term physical illness or ongoing pain limits what they can do.",
+        "why": "The evidence for BA here is weak and uncertain, though not a sign of harm. If they want to try, Zeph keeps steps very small and suggests checking the pace with their doctor.",
+        "fact_check_id": "FC-046"
+      },
+      {
+        "situation": "Their low mood sounds very heavy or has gone on for a long time.",
+        "why": "Self-help may not be enough on its own. A GP or therapist can offer BA with support, so Zeph suggests that alongside any small step.",
+        "fact_check_id": "FC-047"
+      },
+      {
+        "situation": "The person says or shows they are a child or a teenager.",
+        "why": "Too few BA trials have been done with young people. Zeph suggests talking with a trusted adult or a professional instead.",
+        "fact_check_id": "FC-020"
+      }
+    ]
   },
   "sources": [
     {
@@ -303,6 +436,329 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Psychological Medicine"
+      }
+    },
+    {
+      "key": "dahne-2018",
+      "title": "Development and Preliminary Feasibility Study of a Brief Behavioral Activation Mobile Application (Behavioral Apptivation) to Be Used in Conjunction With Ongoing Therapy",
+      "authors": [
+        "Jennifer Dahne",
+        "Jacob Kustanowitz",
+        "C. W. Lejuez"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.cbpra.2017.05.004",
+      "url": "https://doi.org/10.1016/j.cbpra.2017.05.004",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive and Behavioral Practice"
+      }
+    },
+    {
+      "key": "dahne-2019",
+      "title": "Pilot Randomized Trial of a Self-Help Behavioral Activation Mobile App for Utilization in Primary Care",
+      "authors": [
+        "Jennifer Dahne",
+        "C. W. Lejuez",
+        "Vanessa A. Diaz",
+        "Marty S. Player",
+        "Jacob Kustanowitz",
+        "Julia W. Felton",
+        "Matthew J. Carpenter"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2018.12.003",
+      "url": "https://doi.org/10.1016/j.beth.2018.12.003",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "jia-2025",
+      "title": "Effectiveness of Digital Behavioral Activation Interventions for Depression and Anxiety: Systematic Review and Meta-Analysis",
+      "authors": [
+        "Eric Jia",
+        "Jushawn Macon",
+        "Michelle Doering",
+        "Joanna Abraham"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.2196/68054",
+      "url": "https://doi.org/10.2196/68054",
+      "publisher": "JMIR Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Medical Internet Research"
+      }
+    },
+    {
+      "key": "watkins-2009",
+      "title": "Depressive Rumination: Investigating Mechanisms to Improve Cognitive Behavioural Treatments",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2009,
+      "type": "review",
+      "doi": "10.1080/16506070902980695",
+      "url": "https://doi.org/10.1080/16506070902980695",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "mcindoo-2016",
+      "title": "Mindfulness-based therapy and behavioral activation: A randomized controlled trial with depressed college students",
+      "authors": [
+        "C. C. McIndoo",
+        "A. A. File",
+        "T. Preddy",
+        "C. G. Clark",
+        "D. R. Hopko"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2015.12.012",
+      "url": "https://doi.org/10.1016/j.brat.2015.12.012",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "eisma-2015",
+      "title": "Internet-Based Exposure and Behavioral Activation for Complicated Grief and Rumination: A Randomized Controlled Trial",
+      "authors": [
+        "Maarten C. Eisma",
+        "Paul A. Boelen",
+        "Jan van den Bout",
+        "Wolfgang Stroebe",
+        "Henk A. W. Schut",
+        "Jaap Lancee",
+        "Margaret S. Stroebe"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2015.05.007",
+      "url": "https://doi.org/10.1016/j.beth.2015.05.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "haakana-2024",
+      "title": "Effectiveness of an add-on brief group behavioral activation treatment for depression in psychiatric care: a randomized clinical trial",
+      "authors": [
+        "Riikka Haakana",
+        "Tom Rosenström",
+        "Lauri Parkkinen",
+        "Martti T. Tuomisto",
+        "Erkki Isometsä"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyt.2024.1284363",
+      "url": "https://doi.org/10.3389/fpsyt.2024.1284363",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychiatry"
+      }
+    },
+    {
+      "key": "rozental-2015",
+      "title": "Internet-based cognitive-behavior therapy for procrastination: A randomized controlled trial",
+      "authors": [
+        "Alexander Rozental",
+        "Erik Forsell",
+        "Andreas Svensson",
+        "Gerhard Andersson",
+        "Per Carlbring"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/ccp0000023",
+      "url": "https://doi.org/10.1037/ccp0000023",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "finning-2017",
+      "title": "Cost and outcome of behavioural activation versus cognitive behavioural therapy for depression (COBRA): a qualitative process evaluation",
+      "authors": [
+        "Katie Finning",
+        "David A. Richards",
+        "Lucy Moore",
+        "David Ekers",
+        "Dean McMillan",
+        "Paul A. Farrand",
+        "Heather A. O'Mahen",
+        "Edward R. Watkins",
+        "Kim A. Wright",
+        "Emily Fletcher",
+        "Shelley Rhodes",
+        "Rebecca Woodhouse",
+        "Faye Wray"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1136/bmjopen-2016-014161",
+      "url": "https://doi.org/10.1136/bmjopen-2016-014161",
+      "publisher": "BMJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMJ Open"
+      }
+    },
+    {
+      "key": "bosanquet-2026",
+      "title": "'Lifting the cloud: Older adults reconnecting with the everyday to address low mood and depression'—A process evaluation within the Managing Multiple Health Conditions in Older Adults (MODS) trial",
+      "authors": [
+        "Kate Bosanquet",
+        "Della Bailey",
+        "Peter A. Coventry",
+        "Suzanne Crosland",
+        "David Ekers",
+        "Simon Gilbody",
+        "Elizabeth Littlewood",
+        "Dean McMillan",
+        "Rebecca Woodhouse",
+        "Carolyn A. Chew-Graham"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pmen.0000755",
+      "url": "https://doi.org/10.1371/journal.pmen.0000755",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS Mental Health"
+      }
+    },
+    {
+      "key": "rhodes-2014",
+      "title": "Cost and outcome of behavioural activation versus cognitive behaviour therapy for depression (COBRA): study protocol for a randomised controlled trial",
+      "authors": [
+        "Shelley Rhodes",
+        "David A. Richards",
+        "David Ekers",
+        "Dean McMillan",
+        "Sarah Byford",
+        "Paul A. Farrand",
+        "Simon Gilbody",
+        "Steven D. Hollon",
+        "Willem Kuyken",
+        "Christopher Martell",
+        "Heather A. O'Mahen",
+        "Emer O'Neill",
+        "Nigel Reed",
+        "Rod S. Taylor",
+        "Ed R. Watkins",
+        "Kim A. Wright"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1186/1745-6215-15-29",
+      "url": "https://doi.org/10.1186/1745-6215-15-29",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trials"
+      }
+    },
+    {
+      "key": "yisma-2025",
+      "title": "Efficacy and safety of behavioural activation on depression in people with co-occurring non-communicable diseases: systematic review and meta-analysis",
+      "authors": [
+        "Engida Yisma",
+        "Kuda Muyambi",
+        "Sandra Walsh",
+        "Shwikar Othman",
+        "Richard Gray",
+        "Kuan Liung Tan",
+        "Mary Steen",
+        "Martin Jones"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjo.2024.870",
+      "url": "https://doi.org/10.1192/bjo.2024.870",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BJPsych Open"
+      }
+    },
+    {
+      "key": "rozental-2013",
+      "title": "Internet-Based Cognitive Behavior Therapy for Procrastination: Study Protocol for a Randomized Controlled Trial",
+      "authors": [
+        "Alexander Rozental",
+        "Per Carlbring"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.2196/resprot.2801",
+      "url": "https://doi.org/10.2196/resprot.2801",
+      "publisher": "JMIR Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JMIR Research Protocols"
+      }
+    },
+    {
+      "key": "dimidjian-2006",
+      "title": "Randomized trial of behavioral activation, cognitive therapy, and antidepressant medication in the acute treatment of adults with major depression",
+      "authors": [
+        "Sona Dimidjian",
+        "Steven D. Hollon",
+        "Keith S. Dobson",
+        "Karen B. Schmaling",
+        "Robert J. Kohlenberg",
+        "Michael E. Addis",
+        "Robert Gallop",
+        "Joseph B. McGlinchey",
+        "David K. Markley",
+        "Jackie K. Gollan",
+        "David C. Atkins",
+        "David L. Dunner",
+        "Neil S. Jacobson"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006X.74.4.658",
+      "url": "https://doi.org/10.1037/0022-006X.74.4.658",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
       }
     }
   ],
@@ -576,10 +1032,418 @@
           "source_excerpt": "We excluded RCTs conducted in inpatient settings"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "BA works with brooding by what it does, not by what it says: people learn to notice when going over things in their head is a way of avoiding, and to try a different response.",
+      "scope": "A clinical approach described in BA reviews and the COBRA trial, for adults with low mood or depression.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Sources describe this rumination work in slightly different ways; it has not been tested on its own."
+      ],
+      "evidence": [
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Rumination section",
+          "evidence_summary": "Rumination and self-attack are treated as ways of avoiding painful situations.",
+          "source_excerpt": "serve to avoid aversive situations"
+        },
+        {
+          "source": "mazzucchelli-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Martell's BA protocol includes behavioural strategies for rumination that focus on what the thinking does.",
+          "source_excerpt": "behavioral strategies for targeting rumination, including an emphasis on the function of ruminative thinking"
+        },
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Methods, interventions",
+          "evidence_summary": "BA in COBRA included developing other behavioural responses to rumination.",
+          "source_excerpt": "development of alternative behavioural responses to rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "definition",
+      "statement": "Written BA guides share a core: log what you do each day and how it felt, choose activities that fit what matters to you and what you have been avoiding, put them in your schedule, do them, and look back each week to plan more.",
+      "scope": "Two written BA protocols (the Brief BA manual and the COBRA trial's BA), both used with a therapist or worker.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The Brief BA manual itself was not opened; its content comes from its own team's descriptions.",
+        "The five life areas and the enjoyment and importance scores are details of one manual."
+      ],
+      "evidence": [
+        {
+          "source": "dahne-2018",
+          "stance": "supports",
+          "source_locator": "Brief BA treatment components",
+          "evidence_summary": "The manual covers life areas, values and activities, daily monitoring with enjoyment and importance scores, and planning more activities at the end of each week.",
+          "source_excerpt": "at the end of each week, scheduling additional activities for the following week"
+        },
+        {
+          "source": "dahne-2019",
+          "stance": "supports",
+          "source_locator": "Methods, Moodivate",
+          "evidence_summary": "A self-help app based on Brief BA includes life areas and values, daily monitoring and planning, and mood monitoring.",
+          "source_excerpt": null
+        },
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Methods, interventions",
+          "evidence_summary": "COBRA's BA included monitoring activities, scheduling activities, and reducing avoidance.",
+          "source_excerpt": "increase their contact with individually specified positive situations and reduce their avoidance of other situations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "definition",
+      "statement": "One BA manual suggests asking a supportive person to help with an activity that is hard to do alone.",
+      "scope": "The Brief BA manual, as described by its own team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This part has not been tested on its own."
+      ],
+      "evidence": [
+        {
+          "source": "dahne-2018",
+          "stance": "supports",
+          "source_locator": "Brief BA treatment components",
+          "evidence_summary": "The manual includes naming a supportive person to help with difficult activities.",
+          "source_excerpt": "identification of a supportive individual to facilitate completion of difficult activities"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "finding",
+      "statement": "No daily-life dose for self-guided BA has been tested. In one small pilot, people used a self-help BA app about once a day for 8 weeks, a few minutes a go. Digital BA programs ran about 8 weeks on average, most with some human guidance.",
+      "scope": "One pilot of 52 adults in US primary care, and a review of 17 digital BA trials.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The pilot was small, and its BA app did not beat a CBT app; it beat a small usual-care group.",
+        "The review mostly pooled guided programs."
+      ],
+      "evidence": [
+        {
+          "source": "dahne-2019",
+          "stance": "supports",
+          "source_locator": "Results, app use",
+          "evidence_summary": "People used the app a mean of about 47 times over 8 weeks, about 3.5 minutes each time.",
+          "source_excerpt": "spent 3.50 (2.76) minutes using the app per session"
+        },
+        {
+          "source": "jia-2025",
+          "stance": "supports",
+          "source_locator": "Results, study characteristics",
+          "evidence_summary": "Across 17 trials, programs lasted about 8 weeks on average; 12 were guided.",
+          "source_excerpt": "a mean (SD) duration of approximately 8.1 (SD 7.3) weeks"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Digital BA lowered depression at 2, 3 and 6 months compared with control groups, but not at 12 months, and did not clearly change anxiety or daily functioning. Most programs had some human guidance.",
+      "scope": "Trials of digital BA, mostly with some human guidance.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The 12-month and functioning results rest on only 2 studies each, which differed a lot."
+      ],
+      "evidence": [
+        {
+          "source": "jia-2025",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Effects were significant at 2, 3 and 6 months; no sustained benefit at 12 months.",
+          "source_excerpt": "no sustained benefits observed at 12 months"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "finding",
+      "statement": "Small trials suggest BA may lower brooding: in 50 depressed students, four BA sessions beat a wait-list on depression, but brooding only fell from before to after. In 47 bereaved adults, guided online BA lowered grief brooding, but 59% dropped out.",
+      "scope": "Two small trials: US college students and Dutch bereaved adults.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The grief trial's authors judged exposure the better fit, and its results only partly held up among those who finished."
+      ],
+      "evidence": [
+        {
+          "source": "mcindoo-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "BA and mindfulness both beat the wait-list; rumination improved from before to after treatment.",
+          "source_excerpt": "significant pre-post treatment improvements across measures of depression, rumination, stress, and mindfulness"
+        },
+        {
+          "source": "eisma-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Online BA lowered grief rumination after treatment but had high dropout.",
+          "source_excerpt": "BA suffered from high dropout (59%)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "mechanism",
+      "statement": "As an independent researcher on brooding describes it, BA treats brooding as a form of avoiding, and looks at what the brooding does for the person to help swap it for doing something that moves toward things.",
+      "scope": "A description of the BA model by a rumination researcher; adults with depression.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This describes the model; it is not a test that this is how BA lowers brooding.",
+        "The author calls the evidence for these ideas preliminary."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2009",
+          "stance": "supports",
+          "source_locator": "BA and rumination-focused CBT",
+          "evidence_summary": "Within BA, rumination is seen as avoidance, and functional analysis helps replace it with approach behaviour.",
+          "source_excerpt": "rumination is conceptualized as a form of avoidance"
+        },
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Rumination section",
+          "evidence_summary": "Rumination is described as serving to avoid painful situations.",
+          "source_excerpt": "serve to avoid aversive situations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "BA's model and the idea of experiential avoidance overlap: both see avoiding painful thoughts, feelings and situations as bringing quick relief at a later cost. But no trial has shown that BA lowers experiential avoidance measured directly.",
+      "scope": "BA's clinical model, and the one trial found that measured experiential avoidance during BA.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No trial has shown\" means none was found in searches.",
+        "The one trial that measured it was a trial where BA did not beat usual care."
+      ],
+      "evidence": [
+        {
+          "source": "veale-2008",
+          "stance": "supports",
+          "source_locator": "Ferster's model",
+          "evidence_summary": "Activities can work as escape from painful thoughts, feelings or situations.",
+          "source_excerpt": "function as avoidance and escape from aversive thoughts, feelings or external situations"
+        },
+        {
+          "source": "mazzucchelli-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Avoidance eases short-term distress at a longer-term cost.",
+          "source_excerpt": null
+        },
+        {
+          "source": "haakana-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "An experiential-avoidance questionnaire did not fall in the BA groups.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "statement": "One online CBT program for procrastination, with BA as one of several parts, lowered self-rated procrastination against a wait-list in 150 adults. Its authors see BA as helping people approach tasks instead of avoiding them. BA's own share is unknown.",
+      "scope": "One Swedish trial of adults who sought help for procrastination.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "BA was not tested on its own, and the result was self-reported."
+      ],
+      "evidence": [
+        {
+          "source": "rozental-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Guided and unguided versions both lowered procrastination against a wait-list.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rozental-2013",
+          "stance": "supports",
+          "source_locator": "Methods, treatment modules",
+          "evidence_summary": "The program's authors describe BA as helping people approach tasks and commitments instead of avoiding them.",
+          "source_excerpt": "tasks and commitments are approached rather than avoided"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "finding",
+      "statement": "Some people interviewed after BA described breaking a \"do nothing, feel terrible\" cycle, being pushed to act, brooding less and talking with others more. Older adults with long-term illness described splitting tasks into chunks and doing more despite pain.",
+      "scope": "Interview studies of people taking part in two UK BA trials.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "These are some people's own accounts, not what will happen for everyone."
+      ],
+      "evidence": [
+        {
+          "source": "finning-2017",
+          "stance": "supports",
+          "source_locator": "Results, BA participants",
+          "evidence_summary": "BA participants described being pushed to act, ruminating less and talking more.",
+          "source_excerpt": "pushed me to act, to do something"
+        },
+        {
+          "source": "bosanquet-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Older adults described breaking tasks into chunks and feeling better despite pain.",
+          "source_excerpt": "I didn't feel guilty doing half a job"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "Things that can get in the way: homework can feel like pressure and bring fear of failure; low mood itself can make it hard to act; a few find BA too simple for a complicated life; logs can lapse after a day; some fear drifting back once support ends.",
+      "scope": "Interview studies from two UK trials and one case report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The pressure and low-mood barriers were described across BA and CBT, not counted for BA alone."
+      ],
+      "evidence": [
+        {
+          "source": "finning-2017",
+          "stance": "supports",
+          "source_locator": "Results, barriers",
+          "evidence_summary": "Homework could feel like pressure and bring fear and failure; 2 of 18 BA participants found it too simple.",
+          "source_excerpt": "Some felt a pressure to complete homework and it could create feelings of fear and failure"
+        },
+        {
+          "source": "bosanquet-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Participants worried about drifting back after the sessions ended.",
+          "source_excerpt": "the danger is just to drift back into your old ways"
+        },
+        {
+          "source": "dahne-2018",
+          "stance": "supports",
+          "source_locator": "Case example",
+          "evidence_summary": "One person completed monitoring for a day after her session, then stopped.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "Even self-help BA trials left out people at risk: an app pilot excluded people with recent suicidal thoughts, and the COBRA trial excluded people who were acutely suicidal, had recently attempted suicide, or had bipolar disorder, psychosis or alcohol or drug dependence.",
+      "scope": "Two BA trials' entry rules.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Being left out of trials shows BA is untested in these groups, not that it harms them."
+      ],
+      "evidence": [
+        {
+          "source": "dahne-2019",
+          "stance": "supports",
+          "source_locator": "Methods, participants",
+          "evidence_summary": "People with current or past-month suicidal thoughts were excluded.",
+          "source_excerpt": null
+        },
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Methods, participants",
+          "evidence_summary": "Excluded people who were acutely suicidal, recently attempted suicide, or had dependence, bipolar disorder or psychosis.",
+          "source_excerpt": "were acutely suicidal or had attempted suicide in the previous 2 months"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "statement": "People doing BA can still reach crisis: in the COBRA trial a few people in the BA group had serious events linked to their depression, judged not caused by the treatment, and the trial ran with suicide risk plans. BA is not a safety plan.",
+      "scope": "One large UK trial and its protocol.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The events were few and judged unrelated to BA; they are not a rate."
+      ],
+      "evidence": [
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Results, adverse events",
+          "evidence_summary": "Serious events in the BA group were judged depression-related, not treatment-related.",
+          "source_excerpt": "depression-related, but not treatment-related"
+        },
+        {
+          "source": "rhodes-2014",
+          "stance": "supports",
+          "source_locator": "Methods, risk management",
+          "evidence_summary": "When risk arose, staff would get GP advice and follow suicide risk management plans.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "statement": "For people with a long-term physical illness, the evidence for BA is weak: a review of 12 trials found little effect on depression, results varied a lot, and only 3 trials reported on harms.",
+      "scope": "Adults with long-term physical conditions in 12 trials.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Weak evidence is not evidence of harm; the review said firm conclusions can't be drawn."
+      ],
+      "evidence": [
+        {
+          "source": "yisma-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "BA had little effect on depression in people with long-term physical conditions; three trials gave data on harms.",
+          "source_excerpt": "behavioural activation had little effect on depression symptom improvement in people with NCDs"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "limitation",
+      "statement": "The evidence for BA with severe or long-lasting low mood comes from therapist-led BA. Self-guided BA helps less on average, and no trial sets a level where self-help stops being suitable, so suggesting a GP or therapist fits the evidence better then.",
+      "scope": "An inference from where the BA evidence comes from.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No study has tested self-help BA against how severe low mood is; there is no cut-off."
+      ],
+      "evidence": [
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-guided BA had a smaller average effect than BA overall.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dimidjian-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The result for more severely depressed adults came from BA given by therapists.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+    "approved_at": "2026-12-06T06:02:40.690175+00:00"
+  },
+  "links": {
+    "targets": [
+      "rumination",
+      "experiential-avoidance",
+      "procrastination-as-mood-repair"
+    ]
   }
 }

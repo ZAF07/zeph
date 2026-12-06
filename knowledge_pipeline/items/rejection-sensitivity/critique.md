@@ -1,25 +1,28 @@
-# Critique: rejection-sensitivity — round 2
+# Critique: rejection-sensitivity — round 2 (re-run 2026-12-06)
 Verdict: PASS
-Lint: PASS (one WARN: `gao-2021` year 2021 vs Crossref 2019. Crossref has the online-first date; 2021 is the print issue, 22(1). Fine to keep.)
+Lint: PASS (one WARN, carried over: `gao-2021` year 2021 vs Crossref 2019. Crossref has the online-first date; 2021 is the print issue. Fine to keep. The first lint run hit a Crossref rate limit (HTTP 429); the retry passed.)
 
 ## Checklist
-1. No overclaiming: PASS. The one-lab mechanisms stay hedged. The threat alarm is "researchers in the lab that developed the idea describe it as" (FC-004). The couple loop is "one lab's studies ... suggest ... can sometimes", with the women-only conflict caveat (FC-006). The low mood link now has its own sentence, credited to an independent 75-study review, as "links rather than proven causes" (FC-010). Mistreatment is "only weakly linked" (FC-012). Nothing says "causes".
-2. Claims match the ledger: PASS. FC-001, 004, 005, 009, 010, 015 and 017 have the same meaning as the ledger and are no stronger. Type and epistemic_status are copied exactly. Evidence uses only the sources the ledger lists for each claim. FC-010 and FC-015 lost their numbers but kept their meaning ("moderate links", "overlaps a fair bit"). Text taken from green-lit ids outside the claims list is still backed, with the hedges kept:
-   - FC-002 backs indicators 1 and 2
-   - FC-006 and FC-021 back the mechanism and the "bracing protects" myth
-   - FC-012, 014, 018, 019, 020, 022 and 023 back the limitations
-3. Indicators: PASS. There are 6, all everyday things a person says or does. None names the item or uses jargon. Each is grounded:
-   - 1 and 2: the questionnaire items (FC-002)
-   - 3: FC-001 and FC-005
-   - 4, 5 and 6: the range of reactions (FC-009)
-
-   The ungrounded "then regrets it" is gone. Indicators 1 and 2 (asks of family or friends) tell it apart from anxious attachment, which is about one partner.
-4. No diagnosis: PASS. No DSM, atypical depression, borderline, body dysmorphic disorder, "symptoms" or "disorder". RSD appears only as a popular label in a myth correction. It is called "not ... a diagnosis", there is no figure, ADHD is named only inside the debunked claim, and the text says Zeph "must not suggest the person has any condition". FC-010's limitation says "low mood", not depressed.
-5. Plain English: PASS. The correlation figures are gone from the claim statements and claim limitations. Attachment anxiety, rumination and neuroticism are each explained where they appear. No banned words.
-6. Limitations: PASS. There are 6. Look-alikes are named: anxious attachment, low self-esteem, rumination. All three myths are corrected (clingy, bracing protects, RSD and ADHD) with the ledger's hedges. The text also says what Zeph should not assume: that the person is driving a partner away, that they were mistreated, that it can be trained away, or that the other person isn't really pulling away.
-7. Kindness: PASS. Bracing is framed as self-protection, and the hurt as understandable. There is no blame.
-8. Operational: PASS. Applicability gives three clear triggers. The explanation lists what to explore: what they expected, what actually happened, other readings, and how they reacted. The limitations say what not to assume. The item is narrower than the interpersonal-psychology framework and does not repeat it.
-9. Fit for Zeph: PASS. It supports one gentle "maybe part of you was already braced for a no, so the late reply landed as proof". Sex appears only as a research-scope caveat, which FC-006 and FC-021 require, and FC-009 tells Zeph not to tie any reaction to a person's sex.
+1. No overclaiming: PASS. Definition, explanation and mechanism are unchanged and stay hedged ("one lab", "describe it as", "links rather than proven causes"). The rewritten FC-025 origin says "may often have" and "came before", never "causes", and keeps "one study of young teens" and "only in boys".
+2. Claims match the ledger: PASS. Claims are unchanged from round 1. FC-025 to FC-030 keep the ledger's meaning, no stronger; type and epistemic_status are copied (025, 026, 027, 029 emerging; 028, 030 supported). Evidence cites only the sources the ledger lists for each claim.
+3. Indicators: PASS. Unchanged: 6, everyday, grounded in FC-002, FC-005 and FC-009, none names the item. Asks to friends and family tell it apart from anxious attachment.
+4. No diagnosis: PASS. No condition is named or implied. RSD is handled only as a myth correction. The maltreatment origin is a recalled experience, not a label.
+5. Plain English: PASS. The new origin text is plain ("left them out", "did not want them around"). No banned words.
+6. Limitations: PASS. 7 limitations. Look-alikes (anxious attachment, low self-esteem, rumination), three myths corrected, the one-lab caveat, no tested way to lower it, and the origins limitation (FC-030 small links, not causes; FC-029 bullying is not an origin).
+7. Kindness: PASS. Nothing judges the person or blames a parent. The FC-025 scene describes what classmates did, not a fault in the person.
+8. Operational: PASS. Applicability says when to reach for it; limitations say what not to assume (never that someone was mistreated, never that they drive a partner away). Narrower than the framework.
+9. Fit for Zeph (construct): PASS. Zeph can offer one gentle "maybe this is part of it" and explore what the person expected, saw and did.
+10. Right type: PASS. A lasting pattern in how a person is: `construct`.
+11. origins: PASS. Round-1 failure fixed. FC-025's `looked_like` is now a scene a person could recognise ("At school, classmates may often have left them out or made clear they did not want them around"), worded as a possibility, with the hedges kept ("one study of young teens", "only in boys") and no added detail. It follows the ledger note's own suggested wording ("being left out by classmates can come before...") and the research scene for R-17. The easing-when-liked half is dropped, so the entry is now about how the pattern develops. The route is renamed to match. FC-026, FC-027 and FC-028 are unchanged and still pass: scenes, worded "may have" or "some people recall", no parent blamed, no detail beyond their claims, each on a green-lit `finding` claim about development. 4 origins, within 2 to 4.
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: n/a
+19. Links: PASS. A construct, `"links": {}` as required.
+20. No field of another type: PASS. `version` has only the shared fields plus `origins`. `content` is `{}`. Nothing moved in from another type.
 
 ## Failures to fix
 None.

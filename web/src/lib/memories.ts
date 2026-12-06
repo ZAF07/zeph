@@ -30,11 +30,10 @@ export function memorySourceLabel(
  * name is the `memories.tabs.<tab>` Copy slot.
  */
 export const memoriesTabs = [
-  "memories",
-  "about",
-  "threads",
+  "life_map",
   "patterns",
-  "helps",
+  "threads",
+  "facts",
   "summaries",
   "photos",
 ] as const;
@@ -42,20 +41,24 @@ export const memoriesTabs = [
 /** One tab of the Memories page. */
 export type MemoriesTab = (typeof memoriesTabs)[number];
 
+/** The tab the Memories page opens on, which has no `tab` query value. */
+const firstMemoriesTab: MemoriesTab = "life_map";
+
 /**
  * Picks the Memories tab named by a `?tab=` value.
  *
  * @param value - The `tab` query value, or null when there is none.
- * @returns That tab, or the Memories tab when the value names no tab.
+ * @returns That tab, or the Life map tab when the value names no tab, as
+ *   with the earlier `about`, `helps` and `memories` values.
  */
 export function memoriesTabFromQuery(value: string | null): MemoriesTab {
   const tab = memoriesTabs.find((option) => option === value);
-  return tab ?? "memories";
+  return tab ?? firstMemoriesTab;
 }
 
 /**
  * Builds the query string for a Memories tab, keeping any other query
- * values. The Memories tab has no `tab` value.
+ * values. The Life map tab has no `tab` value.
  *
  * @param search - The current query string, such as `?design=menu-open`.
  * @param tab - The tab to show.
@@ -66,7 +69,7 @@ export function searchWithMemoriesTab(
   tab: MemoriesTab,
 ): string {
   const params = new URLSearchParams(search);
-  if (tab === "memories") {
+  if (tab === firstMemoriesTab) {
     params.delete("tab");
   } else {
     params.set("tab", tab);

@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,9 +6,9 @@ import { Memories } from "@/components/Memories";
 import type {
   ApiClient,
   DaySummary,
+  LifeMapArea,
   LifeThread,
   MemoryGroup,
-  MoveOutcome,
   Pattern,
   SharedPhoto,
   UserPortrait,
@@ -32,8 +32,8 @@ const apiClient = {
   deleteLifeThread: vi.fn<ApiClient["deleteLifeThread"]>(),
   listPatterns: vi.fn<ApiClient["listPatterns"]>(),
   deletePattern: vi.fn<ApiClient["deletePattern"]>(),
-  listMoveOutcomes: vi.fn<ApiClient["listMoveOutcomes"]>(),
-  deleteMoveOutcome: vi.fn<ApiClient["deleteMoveOutcome"]>(),
+  listLifeMap: vi.fn<ApiClient["listLifeMap"]>(),
+  deleteLifeMapArea: vi.fn<ApiClient["deleteLifeMapArea"]>(),
   getUserPortrait: vi.fn<ApiClient["getUserPortrait"]>(),
   deleteUserPortrait: vi.fn<ApiClient["deleteUserPortrait"]>(),
 };
@@ -147,33 +147,41 @@ const patterns: Pattern[] = [
   },
 ];
 
-const moveOutcomes: MoveOutcome[] = [
-  {
-    id: "outcome-1",
-    move: "Push",
-    role: "lead",
-    situation: "Their launch kept slipping; they couldn’t say what done meant.",
-    feeling: "frustrated, a bit stuck",
-    result: "helped",
-    why: "Pinning down a finish line gave them a next step they took.",
-    made_at: "2026-11-14T09:00:00Z",
-  },
-  {
-    id: "outcome-2",
-    move: "Plan steps",
-    role: "support",
-    situation: "Planning the week after a long day.",
-    feeling: "exhausted",
-    result: "didnt_help",
-    why: "Too much to take in while they were worn out.",
-    made_at: "2026-11-08T09:00:00Z",
-  },
-];
-
 const portrait: UserPortrait = {
   text: "Maya is a designer weighing a new role. Walks help; pep talks don’t.",
   updated_at: "2026-11-13T09:00:00Z",
 };
+
+const lifeMap: LifeMapArea[] = [
+  {
+    area: "work",
+    name: "Work and career",
+    description: "Their job or studies.",
+    known: "Designs products at a small studio and is weighing a new role.",
+    updated_at: "2026-11-14T09:00:00Z",
+  },
+  {
+    area: "family",
+    name: "Family",
+    description: "Parents, siblings, children.",
+    known: "Close to their sister Mei, though they fell out over money.",
+    updated_at: "2026-11-12T09:00:00Z",
+  },
+  {
+    area: "partner",
+    name: "Partner",
+    description: "Their partner or love life.",
+    known: null,
+    updated_at: null,
+  },
+  {
+    area: "money",
+    name: "Money",
+    description: "How they stand with money.",
+    known: null,
+    updated_at: null,
+  },
+];
 
 const sharedPhotos: SharedPhoto[] = [
   {
@@ -212,8 +220,8 @@ describe("Memories", () => {
     apiClient.deleteLifeThread.mockResolvedValue(undefined);
     apiClient.listPatterns.mockResolvedValue(patterns);
     apiClient.deletePattern.mockResolvedValue(undefined);
-    apiClient.listMoveOutcomes.mockResolvedValue(moveOutcomes);
-    apiClient.deleteMoveOutcome.mockResolvedValue(undefined);
+    apiClient.listLifeMap.mockResolvedValue(lifeMap);
+    apiClient.deleteLifeMapArea.mockResolvedValue(undefined);
     apiClient.getUserPortrait.mockResolvedValue(portrait);
     apiClient.deleteUserPortrait.mockResolvedValue(undefined);
     URL.createObjectURL = vi.fn(() => "blob:photo");
@@ -223,7 +231,7 @@ describe("Memories", () => {
   it("swaps the panel and sets ?tab= when a tab is clicked, without a page load", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
-    const memoriesTab = await screen.findByRole("tab", { name: "Memories" });
+    const lifeMapTab = await screen.findByRole("tab", { name: "Life map" });
 
     await user.click(screen.getByRole("tab", { name: "Photos" }));
 
@@ -234,13 +242,13 @@ describe("Memories", () => {
       "true",
     );
     expect(screen.getByRole("heading", { name: "Photos" })).toBeVisible();
-    expect(screen.queryByText("Goes by Maya")).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Memories" })).toBe(memoriesTab);
+    expect(screen.queryByText(portrait.text)).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Life map" })).toBe(lifeMapTab);
 
-    await user.click(memoriesTab);
+    await user.click(lifeMapTab);
 
     expect(window.location.search).toBe("");
-    expect(screen.getByText("Goes by Maya")).toBeVisible();
+    expect(screen.getByText(portrait.text)).toBeVisible();
   });
 
   it("keeps other query flags when it sets ?tab=", async () => {
@@ -249,16 +257,15 @@ describe("Memories", () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await user.click(await screen.findByRole("tab", { name: "Facts" }));
 
-    expect(window.location.search).toBe("?design=menu-open&tab=about");
+    expect(window.location.search).toBe("?design=menu-open&tab=facts");
   });
 
   it.each([
-    ["about", "About you", "What I know about you"],
-    ["threads", "What's going on", "What's going on in your life"],
     ["patterns", "Patterns", "Patterns"],
-    ["helps", "What helps you", "What helps you"],
+    ["threads", "What's going on", "What's going on in your life"],
+    ["facts", "Facts", "Delete all memories"],
     ["summaries", "Conversation Summaries", "Conversation Summaries"],
     ["photos", "Photos", "Photos"],
   ])(
@@ -280,24 +287,193 @@ describe("Memories", () => {
   it("has no User Memory switch or Memory-off notice", async () => {
     renderWithQueries(<Memories copy={seedCopy()} />);
 
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
+    expect(await screen.findByText(portrait.text)).toBeVisible();
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(apiClient.updatePreferences).not.toHaveBeenCalled();
   });
 
-  it("opens the Memories tab when ?tab= is unknown", async () => {
-    navigation.search = "tab=nonsense";
+  it.each(["nonsense", "about", "helps", "memories"])(
+    "opens the Life map tab when loaded with ?tab=%s",
+    async (tab) => {
+      navigation.search = `tab=${tab}`;
+      renderWithQueries(<Memories copy={seedCopy()} />);
+
+      expect(
+        await screen.findByRole("heading", { name: "Your life map" }),
+      ).toBeVisible();
+      expect(screen.getByRole("tab", { name: "Life map" })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+    },
+  );
+
+  it("lists the tabs with the Life map first and no What helps you or About you tab", async () => {
     renderWithQueries(<Memories copy={seedCopy()} />);
 
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
-    expect(screen.getByRole("tab", { name: "Memories" })).toHaveAttribute(
+    await screen.findByRole("tabpanel");
+
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+      "Life map",
+      "Patterns",
+      "What's going on",
+      "Facts",
+      "Conversation Summaries",
+      "Photos",
+    ]);
+    expect(screen.getByRole("tab", { name: "Life map" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
+    expect(apiClient.listLifeMap).toHaveBeenCalled();
+  });
+
+  it("shows the Life Map by default: the Portrait, then what Zeph knows in each life area", async () => {
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Your life map" }),
+    ).toBeVisible();
+    expect(window.location.search).toBe("");
+    expect(
+      screen.getByRole("heading", { name: "What I know about you" }),
+    ).toBeVisible();
+    expect(screen.getByText(portrait.text)).toBeVisible();
+    expect(screen.getByText("Work and career")).toBeVisible();
+    expect(
+      screen.getByText(
+        "Designs products at a small studio and is weighing a new role.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByText("Updated 14 Nov")).toBeVisible();
+    expect(screen.getByText("Family")).toBeVisible();
+    expect(
+      screen.getByText(
+        "Close to their sister Mei, though they fell out over money.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByText("Updated 12 Nov")).toBeVisible();
+  });
+
+  it("names the life areas Zeph knows nothing about yet in one line, with no card", async () => {
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    expect(
+      await screen.findByText(
+        "Zeph doesn't know much yet about: Partner, Money.",
+      ),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", {
+        name: "Delete what Zeph knows about: Partner",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("has no line of unknown life areas when Zeph knows something in each", async () => {
+    apiClient.listLifeMap.mockResolvedValue(lifeMap.slice(0, 2));
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Your life map" });
+
+    expect(
+      screen.queryByText("Zeph doesn't know much yet", { exact: false }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("deletes what Zeph knows about a life area and loads the Life Map again", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+    const deleteWork = await screen.findByRole("button", {
+      name: "Delete what Zeph knows about: Work and career",
+    });
+    apiClient.listLifeMap.mockResolvedValue([
+      { ...lifeMap[0], known: null, updated_at: null },
+      ...lifeMap.slice(1),
+    ]);
+
+    await user.click(deleteWork);
+
+    expect(apiClient.deleteLifeMapArea).toHaveBeenCalledWith("work");
+    expect(
+      await screen.findByText(
+        "Zeph doesn't know much yet about: Work and career, Partner, Money.",
+      ),
+    ).toBeVisible();
+    expect(apiClient.listLifeMap).toHaveBeenCalledTimes(2);
+    expect(
+      screen.queryByText(
+        "Designs products at a small studio and is weighing a new role.",
+      ),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Family")).toBeVisible();
+  });
+
+  it("keeps a life area and explains when deleting it fails", async () => {
+    apiClient.deleteLifeMapArea.mockRejectedValue(new Error("down"));
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Delete what Zeph knows about: Family",
+      }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We couldn’t delete that. Please try again.",
+    );
+    expect(screen.getByText("Family")).toBeVisible();
+  });
+
+  it("explains when Zeph knows nothing in any life area yet", async () => {
+    apiClient.listLifeMap.mockResolvedValue(
+      lifeMap.map((area) => ({ ...area, known: null, updated_at: null })),
+    );
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    expect(
+      await screen.findByText(
+        "As you talk with Zeph, what it learns about each part of your life appears here a little while after the Conversation ends.",
+      ),
+    ).toBeVisible();
+    expect(
+      screen.queryByText("Zeph doesn't know much yet", { exact: false }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(portrait.text)).toBeVisible();
+  });
+
+  it("loads the Life Map again after a Memory Item is deleted", async () => {
+    navigation.search = "tab=facts";
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Delete memory: Goes by Maya",
+      }),
+    );
+
+    await waitFor(() => expect(apiClient.listLifeMap).toHaveBeenCalledTimes(2));
+  });
+
+  it("loads the Life Map again after a Life Thread is deleted", async () => {
+    navigation.search = "tab=threads";
+    const user = userEvent.setup();
+    renderWithQueries(<Memories copy={seedCopy()} />);
+
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Delete story: Falling-out with Mei",
+      }),
+    );
+
+    await waitFor(() => expect(apiClient.listLifeMap).toHaveBeenCalledTimes(2));
   });
 
   it("shows Memory Items grouped by Memory Category with where they came from", async () => {
+    navigation.search = "tab=facts";
     renderWithQueries(<Memories copy={seedCopy()} />);
 
     const lifeDetails = within(
@@ -314,6 +490,7 @@ describe("Memories", () => {
   });
 
   it("deletes a single Memory Item", async () => {
+    navigation.search = "tab=facts";
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
@@ -333,6 +510,7 @@ describe("Memories", () => {
   });
 
   it("keeps a Memory Item and explains when deleting it fails", async () => {
+    navigation.search = "tab=facts";
     apiClient.deleteMemoryItem.mockRejectedValue(new Error("down"));
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -350,6 +528,7 @@ describe("Memories", () => {
   });
 
   it("deletes all Memory Items only after confirming", async () => {
+    navigation.search = "tab=facts";
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
@@ -444,10 +623,9 @@ describe("Memories", () => {
   });
 
   it("shows what Zeph knows about the User and when it was updated", async () => {
-    const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await screen.findByRole("heading", { name: "Your life map" });
 
     expect(
       screen.getByRole("heading", { name: "What I know about you" }),
@@ -460,7 +638,7 @@ describe("Memories", () => {
   it("deletes what Zeph knows about the User", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await screen.findByRole("heading", { name: "Your life map" });
 
     await user.click(
       screen.getByRole("button", { name: "Delete what Zeph knows about you" }),
@@ -475,7 +653,7 @@ describe("Memories", () => {
     apiClient.deleteUserPortrait.mockRejectedValue(new Error("down"));
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await screen.findByRole("heading", { name: "Your life map" });
 
     await user.click(
       screen.getByRole("button", { name: "Delete what Zeph knows about you" }),
@@ -489,10 +667,9 @@ describe("Memories", () => {
 
   it("explains when there is no Portrait yet", async () => {
     apiClient.getUserPortrait.mockResolvedValue(null);
-    const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
 
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await screen.findByRole("heading", { name: "Your life map" });
 
     expect(screen.getByText("Nothing here yet")).toBeVisible();
   });
@@ -500,7 +677,7 @@ describe("Memories", () => {
   it("shows and deletes the Portrait", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(await screen.findByRole("tab", { name: "About you" }));
+    await screen.findByRole("heading", { name: "Your life map" });
 
     await user.click(
       screen.getByRole("button", { name: "Delete what Zeph knows about you" }),
@@ -684,85 +861,6 @@ describe("Memories", () => {
     expect(apiClient.deletePattern).toHaveBeenCalledWith("pattern-3");
   });
 
-  it("shows what helps: each Move Outcome's situation, feeling, result, why and date", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("tab", { name: "What helps you" }),
-    );
-
-    expect(
-      screen.getByRole("heading", { name: "What helps you" }),
-    ).toBeVisible();
-    const [push, planSteps] = screen.getAllByRole("listitem");
-    expect(within(push).getByText("Push")).toBeVisible();
-    expect(within(push).getByText("Helped")).toBeVisible();
-    expect(within(push).getByText("When")).toBeVisible();
-    expect(
-      within(push).getByText(
-        "Their launch kept slipping; they couldn’t say what done meant.",
-      ),
-    ).toBeVisible();
-    expect(within(push).getByText("Feeling")).toBeVisible();
-    expect(within(push).getByText("frustrated, a bit stuck")).toBeVisible();
-    expect(within(push).getByText("Why")).toBeVisible();
-    expect(
-      within(push).getByText(
-        "Pinning down a finish line gave them a next step they took.",
-      ),
-    ).toBeVisible();
-    expect(within(push).getByText("14 Nov")).toBeVisible();
-    expect(within(planSteps).getByText("Plan steps")).toBeVisible();
-    expect(within(planSteps).getByText("Didn’t help")).toBeVisible();
-  });
-
-  it("deletes a Move Outcome", async () => {
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(
-      await screen.findByRole("tab", { name: "What helps you" }),
-    );
-
-    await user.click(
-      screen.getByRole("button", { name: "Delete what helps: Push, 14 Nov" }),
-    );
-
-    expect(apiClient.deleteMoveOutcome).toHaveBeenCalledWith("outcome-1");
-    expect(screen.queryByText("Push")).not.toBeInTheDocument();
-    expect(screen.getByText("Plan steps")).toBeVisible();
-  });
-
-  it("keeps a Move Outcome and explains when deleting it fails", async () => {
-    apiClient.deleteMoveOutcome.mockRejectedValue(new Error("down"));
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-    await user.click(
-      await screen.findByRole("tab", { name: "What helps you" }),
-    );
-
-    await user.click(
-      screen.getByRole("button", { name: "Delete what helps: Push, 14 Nov" }),
-    );
-
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn’t delete that. Please try again.",
-    );
-    expect(screen.getByText("Push")).toBeVisible();
-  });
-
-  it("explains when nothing is known yet about what helps", async () => {
-    apiClient.listMoveOutcomes.mockResolvedValue([]);
-    const user = userEvent.setup();
-    renderWithQueries(<Memories copy={seedCopy()} />);
-
-    await user.click(
-      await screen.findByRole("tab", { name: "What helps you" }),
-    );
-
-    expect(screen.getByText("Nothing here yet")).toBeVisible();
-  });
-
   it("shows each Shared Photo with its photo, description, note and date", async () => {
     const user = userEvent.setup();
     renderWithQueries(<Memories copy={seedCopy()} />);
@@ -849,6 +947,7 @@ describe("Memories", () => {
   });
 
   it("explains when nothing has been remembered yet", async () => {
+    navigation.search = "tab=facts";
     apiClient.listMemoryGroups.mockResolvedValue([]);
     renderWithQueries(<Memories copy={seedCopy()} />);
 
@@ -868,16 +967,15 @@ describe("Memories", () => {
     ).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Try again" }));
 
-    expect(await screen.findByText("Goes by Maya")).toBeVisible();
+    expect(await screen.findByText(portrait.text)).toBeVisible();
   });
 
   describe("reads every word from Copy", () => {
     const tabSlots = [
-      "memories",
-      "about",
-      "threads",
+      "life_map",
       "patterns",
-      "helps",
+      "threads",
+      "facts",
       "summaries",
       "photos",
     ];
@@ -926,13 +1024,11 @@ describe("Memories", () => {
           response: "⟦data⟧",
         })),
       );
-      apiClient.listMoveOutcomes.mockResolvedValue(
-        moveOutcomes.map((outcome) => ({
-          ...outcome,
-          move: "⟦data⟧",
-          situation: "⟦data⟧",
-          feeling: "⟦data⟧",
-          why: "⟦data⟧",
+      apiClient.listLifeMap.mockResolvedValue(
+        lifeMap.map((area) => ({
+          ...area,
+          name: "⟦data⟧",
+          known: area.known === null ? null : "⟦data⟧",
         })),
       );
       apiClient.listDaySummaries.mockResolvedValue(
@@ -992,7 +1088,9 @@ describe("Memories", () => {
       apiClient.getUserPortrait.mockResolvedValue(null);
       apiClient.listLifeThreads.mockResolvedValue([]);
       apiClient.listPatterns.mockResolvedValue([]);
-      apiClient.listMoveOutcomes.mockResolvedValue([]);
+      apiClient.listLifeMap.mockResolvedValue(
+        lifeMap.map((area) => ({ ...area, known: null, updated_at: null })),
+      );
       apiClient.listDaySummaries.mockResolvedValue([]);
       apiClient.listSharedPhotos.mockResolvedValue([]);
 
@@ -1028,6 +1126,7 @@ describe("Memories", () => {
 
     it("shows only Copy text when a change or a delete fails, and in the delete all dialog", async () => {
       const user = userEvent.setup();
+      navigation.search = "tab=facts";
       markData();
       apiClient.deleteMemoryItem.mockRejectedValue(new Error("down"));
 
@@ -1054,6 +1153,7 @@ describe("Memories", () => {
     });
 
     it("words the delete all dialog for one memory with one Memory Item", async () => {
+      navigation.search = "tab=facts";
       const user = userEvent.setup();
       apiClient.listMemoryGroups.mockResolvedValue([
         { category: "Life details", items: [groups[0].items[0]] },
@@ -1074,6 +1174,7 @@ describe("Memories", () => {
     });
 
     it("words the delete all dialog for several memories with more than one", async () => {
+      navigation.search = "tab=facts";
       const user = userEvent.setup();
       renderWithQueries(<Memories copy={markedCopy()} />);
 

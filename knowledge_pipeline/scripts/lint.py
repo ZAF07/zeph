@@ -1,42 +1,75 @@
 import argparse
 import json
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+from dotenv import dotenv_values
 
 from knowledge_pipeline.scripts.crossref import (
     FetchWork,
     check_doi,
     fetch_crossref_work,
 )
+from knowledge_pipeline.scripts.database import database_item_types
 from knowledge_pipeline.scripts.item_rules import (
     item_problems,
     known_framework_problems,
     ledger_problems,
+    link_problems,
 )
 from knowledge_pipeline.scripts.ledger import parse_ledger
 from knowledge_pipeline.scripts.paths import (
+    ENV_FILE,
     FRAMEWORKS_FILE,
     ITEM_FILE_NAME,
+    ITEMS_DIR,
     LEDGER_FILE_NAME,
     item_dir,
 )
 
 
+def known_item_types(items_dir: Path, in_database: Mapping[str, str]) -> dict[str, str]:
+    """List the type of every item a link may name.
+
+    Args:
+        items_dir: The pipeline's `items/` folder.
+        in_database: The type of each item in the local database, by slug.
+
+    Returns:
+        Types by slug: the database's items, then the folder's on top. A
+        folder whose `item.json` can't be read is left out.
+    """
+    types = dict(in_database)
+    for item_file in sorted(items_dir.glob(f"*/{ITEM_FILE_NAME}")):
+        try:
+            knowledge_item = json.loads(item_file.read_text("utf-8")).get("item", {})
+        except json.JSONDecodeError:
+            continue
+        types[item_file.parent.name] = knowledge_item.get("type", "")
+    return types
+
+
 def lint_item(
-    folder: Path, fetch_work: FetchWork | None
+    folder: Path,
+    fetch_work: FetchWork | None,
+    item_types: Mapping[str, str] | None = None,
 ) -> tuple[list[str], list[str]]:
     """Check one item's JSON against the field rules, its ledger and Crossref.
 
     Args:
         folder: The item's folder, holding `item.json` and `fact-check.md`.
         fetch_work: Fetches Crossref records, or None to skip the DOI check.
+        item_types: The type of every item a link may name, by slug; None
+            when no item exists to link to.
 
     Returns:
         The problems (which block it) and the warnings.
     """
     item: dict[str, Any] = json.loads((folder / ITEM_FILE_NAME).read_text("utf-8"))
     problems = item_problems(item)
+    problems += link_problems(item, item_types or {})
     known_frameworks = json.loads(FRAMEWORKS_FILE.read_text("utf-8"))
     problems += known_framework_problems(item.get("framework", {}), known_frameworks)
     if item.get("item", {}).get("slug") != folder.name:
@@ -80,9 +113,12 @@ def main(arguments: list[str]) -> int:
     )
     parsed = parser.parse_args(arguments)
     fetch_work = None if parsed.offline else fetch_crossref_work
+    item_types = known_item_types(
+        ITEMS_DIR, database_item_types(dotenv_values(ENV_FILE))
+    )
     failed = False
     for slug in parsed.slugs:
-        problems, warnings = lint_item(item_dir(slug), fetch_work)
+        problems, warnings = lint_item(item_dir(slug), fetch_work, item_types)
         for problem in problems:
             print(f"FAIL  {slug}: {problem}")
         for warning in warnings:

@@ -1,0 +1,1446 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "unconditional-self-acceptance",
+    "name": "Unconditional self-acceptance",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On Albert Ellis's view, in rational emotive behaviour therapy (REBT, a form of CBT), unconditional self-acceptance means fully accepting yourself whether or not you do well and whether or not other people approve of you, by refusing to give your whole self any rating, good or bad, and rating only what you do. It differs from self-esteem, which is a rating of your worth that goes up and down: it drops the rating rather than raising it. It also differs from the self-compassion practice, which is about treating yourself kindly when things hurt; this is a stance on whether your worth gets rated at all.",
+    "explanation": "From the inside, a person without this stance can feel that each mistake, each bad review or each unanswered message is a verdict on all of them, so they feel like a better or worse person from one day to the next. Ellis's idea, offered here as his view, is to keep judging the act (\"that talk went badly\") while refusing to turn it into a judgement of the person (\"so I'm a failure\"). It is not about thinking you are great, and it is not about giving up on change or brushing off harm you did. Zeph could explore what the person's sense of worth seems to hang on right now, which part of a criticism is about what they did and which part feels like it is about all of them, and what they might work toward if it did not have to prove anything about them.",
+    "mechanism": "This is Ellis's view of how it works, not a tested finding. Ellis argued that rating your whole self is illogical, because a person has countless changing traits and there is no valid way to add them up, and self-defeating, because worth then has to be proved again and again, which he held breeds anxiety, depression, shame and a sense of worthlessness. Dropping the rating of the whole person, on his view, leaves you free to judge your acts honestly and work on them. Surveys fit this only loosely: on the one main questionnaire, higher scores went with less proneness to depression and steadier self-esteem in students, but the studies are mostly one-off surveys, the measure overlaps with self-esteem, and after criticism high scorers' mood dipped just as much as anyone's.",
+    "components": [
+      {
+        "name": "No rating of the whole self",
+        "description": "On Ellis's view you give your whole self no score at all, neither good nor bad."
+      },
+      {
+        "name": "Acts are still judged",
+        "description": "Your deeds, traits and performances can still be judged good or bad, and worked on."
+      },
+      {
+        "name": "Not tied to doing well",
+        "description": "Acceptance does not wait until you succeed, behave correctly or fix your flaws."
+      },
+      {
+        "name": "Not tied to approval",
+        "description": "Acceptance does not depend on whether other people approve of, respect or love you."
+      }
+    ],
+    "indicators": [
+      "says \"I'm such a failure\" or \"I'm useless\" after one mistake, judging all of themselves by one act",
+      "feels like a better or worse person depending on marks, likes, a review at work or whether someone replied",
+      "says they will feel okay about themselves \"once\" they get the job, lose the weight or finish the degree",
+      "says \"if they don't like me, there must be something wrong with me\", needing the people who matter to like them before they feel worthwhile",
+      "keeps comparing themselves with friends or colleagues to decide whether they measure up as a person",
+      "hears criticism of one piece of work as a verdict on who they are, and either runs down the critic or runs down themselves"
+    ],
+    "applicability": [
+      "When someone judges their whole self from one result: a failed exam, a bad review, a break-up, a mistake at work.",
+      "When someone's sense of being worth something seems to rise and fall with praise, approval, likes or how they compare with others.",
+      "When someone says they can only feel okay about themselves once they have fixed a flaw or reached a goal.",
+      "When someone has recognised a pattern like perfectionism, shame, impostor feelings or fear of rejection and wants to reflect on what their worth rests on, and is calm enough to reflect."
+    ],
+    "limitations": [
+      "This is Ellis's view, and the evidence for it is thin: nearly all of it uses one questionnaire whose quality is doubted, mostly in one-off surveys of students, with no randomised trial found. Zeph never says it reduces anxiety, depression or shame.",
+      "Often confused with self-esteem. Some studies find the links vanish once self-esteem is allowed for, while others find it predicts things self-esteem does not, so it is unsettled whether it adds anything. Zeph never calls it better than self-esteem.",
+      "Myth: \"Accepting myself means I don't have to change.\" Correction: on Ellis's view only the verdict on your whole self is dropped; you keep judging your acts and can work to change them.",
+      "Myth: \"Self-acceptance means high self-esteem, thinking you're great.\" Correction: it drops any rating of the whole self, high or low; in one survey it went with less narcissism once self-esteem was allowed for.",
+      "Not the same as the self-compassion practice (kindness toward yourself in pain, a sense of shared humanity, balanced awareness of painful feelings) or Ryff's self-acceptance (a positive attitude to yourself that accepts good and bad qualities, which is still a rating). Dryden argues the first two differ but strengthen each other.",
+      "It does not make criticism or rejection stop hurting: in one study, high scorers' mood dipped as much as others' after negative feedback.",
+      "It is only about how a person rates themselves; it says nothing about whether they are being treated unfairly, and a match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "self-acceptance",
+      "unconditional self acceptance",
+      "accepting yourself without conditions"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What would change if you judged what you did here, rather than judging yourself as a whole?",
+        "about": "Rating the act or trait rather than the whole person, Ellis's central move."
+      },
+      {
+        "question": "Which things does your sense of being worth something seem to hang on right now?",
+        "about": "The conditions people stake their worth on, such as success, approval or comparison."
+      },
+      {
+        "question": "When criticism comes, what part of it is about what you did, and what part feels like it is about all of you?",
+        "about": "Separating feedback on a performance from a verdict on the whole self."
+      },
+      {
+        "question": "What would you want to work toward if it didn't have to prove anything about you?",
+        "about": "Goals chosen for themselves rather than set to prove your worth."
+      },
+      {
+        "question": "What would it look like to accept yourself and still take what you did seriously?",
+        "about": "Acceptance of the person alongside judging acts, owning them and changing them."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Accepting myself means I don't need to change anything.",
+        "correction": "On Ellis's view you keep judging your acts and can work hard to change them; only the verdict on your whole self is dropped, and he argued that verdict gets in the way of change."
+      },
+      {
+        "misreading": "Self-acceptance just means having high self-esteem and thinking I'm great.",
+        "correction": "It drops any rating of your whole self, high as much as low; raising self-esteem is a different aim and has not been shown to bring benefits."
+      },
+      {
+        "misreading": "If I accept myself, it doesn't matter what I did to other people.",
+        "correction": "On Ellis's view the person is accepted but harmful acts are still judged bad, and a person can still live responsibly or irresponsibly with others."
+      },
+      {
+        "misreading": "I can only accept myself once I've fixed my flaws.",
+        "correction": "Unconditional means now, flaws included: on Ellis's view acceptance does not wait on doing well or on others' approval."
+      },
+      {
+        "misreading": "It's just the same thing as being kind to myself.",
+        "correction": "Self-compassion is kindness toward yourself when it hurts; this is a stance of not rating your worth at all. Dryden argues the two differ but help each other."
+      },
+      {
+        "misreading": "I just need to tell myself I'm worthwhile until I believe it.",
+        "correction": "Telling yourself you're worthwhile over and over hasn't been shown to help, and some research suggests it can land badly for people who feel worst about themselves. On Ellis's view the stance is about judging what you do, not giving your whole self a score, good or bad."
+      },
+      {
+        "misreading": "Accepting myself means putting up with however people treat me.",
+        "correction": "It is only about how you rate yourself; it says nothing about whether you are treated fairly, and unfair treatment matters in its own right."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They sound hopeless, are in crisis, or talk about not wanting to live or about harming themselves.",
+        "why": "A lens on self-worth is not a crisis response, and its research is almost all from people not in crisis; Zeph follows its safety steps first and offers no lens.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "They say \"I'm worthless\" and push back, or seem to feel worse, when told otherwise.",
+        "why": "Pressing positive statements about worth has not been shown to help and may land badly, and very self-critical people can find kindness frightening; Zeph does not argue about their worth and slows down to look at one specific act or feeling.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "They use \"I accept myself\" to brush off harm they did to someone else.",
+        "why": "On Ellis's view the act is still judged even when the person is accepted; Zeph keeps the harm in view and helps them think about owning it and making amends.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "They are being treated unfairly or left out, at work, in a family or because of who they are.",
+        "why": "This lens could make it sound like the fix is only in how they see themselves, while unfair treatment harms well-being in its own right; Zeph takes the treatment seriously first.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "Their culture or faith gives worth a different meaning, such as worth given by God, family or community.",
+        "why": "How people think about worth may differ across cultures and faiths, and this is debated; Zeph asks what worth means to them rather than pressing Ellis's frame on them.",
+        "fact_check_id": "FC-017"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "perfectionism",
+      "shame-and-guilt",
+      "impostor-phenomenon",
+      "rejection-sensitivity"
+    ]
+  },
+  "sources": [
+    {
+      "key": "ellis-ego-essay",
+      "title": "REBT diminishes much of the human ego",
+      "authors": [
+        "Albert Ellis"
+      ],
+      "publication_year": 2021,
+      "type": "website",
+      "doi": null,
+      "url": "https://albertellis.org/wp-content/uploads/2021/09/REBT-DIMINISHES-MUCH-OF-THE-HUMAN-EGO.pdf",
+      "publisher": "Albert Ellis Institute",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "year_note": "Undated essay; 2021 is the year the institute uploaded this copy. Its reference list runs to 1995, so it is a later revision, probably of Ellis's 1976 paper.",
+        "interest_note": "The Albert Ellis Institute trains REBT therapists."
+      }
+    },
+    {
+      "key": "samfira-sava-2023",
+      "title": "The effectiveness of a rational-emotive intervention on teachers' unconditional self-acceptance, perfectionism, and pupil control ideology",
+      "authors": [
+        "Elena Mirela Samfira",
+        "Florin Alin Sava"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2023.1240269",
+      "url": "https://doi.org/10.3389/fpsyg.2023.1240269",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "davies-2008",
+      "title": "Irrational Beliefs and Unconditional Self-Acceptance. II. Experimental Evidence for a Causal Link between Two Key Features of REBT",
+      "authors": [
+        "Martin F. Davies"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-007-0060-7",
+      "url": "https://doi.org/10.1007/s10942-007-0060-7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "year_note": "Online 2007, in print 2008."
+      }
+    },
+    {
+      "key": "popov-2019",
+      "title": "When is Unconditional Self-Acceptance a Better Predictor of Mental Health than Self-Esteem?",
+      "authors": [
+        "Stanislava Popov"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-018-0310-x",
+      "url": "https://doi.org/10.1007/s10942-018-0310-x",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "year_note": "Online 2018, in print 2019."
+      }
+    },
+    {
+      "key": "chamberlain-haaga-2001-health",
+      "title": "Unconditional Self-Acceptance and Psychological Health",
+      "authors": [
+        "John M. Chamberlain",
+        "David A. F. Haaga"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1023/A:1011189416600",
+      "url": "https://doi.org/10.1023/A:1011189416600",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "chamberlain-haaga-2001-feedback",
+      "title": "Unconditional Self-Acceptance and Responses to Negative Feedback",
+      "authors": [
+        "John M. Chamberlain",
+        "David A. F. Haaga"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1023/A:1011141500670",
+      "url": "https://doi.org/10.1023/A:1011141500670",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "crocker-wolfe-2001",
+      "title": "Contingencies of self-worth",
+      "authors": [
+        "Jennifer Crocker",
+        "Connie T. Wolfe"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.108.3.593",
+      "url": "https://doi.org/10.1037/0033-295X.108.3.593",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "macinnes-2006",
+      "title": "Self-esteem and self-acceptance: an examination into their relationship and their effect on psychological health",
+      "authors": [
+        "D. L. MacInnes"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1111/j.1365-2850.2006.00959.x",
+      "url": "https://doi.org/10.1111/j.1365-2850.2006.00959.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Psychiatric and Mental Health Nursing",
+        "author_note": "Crossref gives only the initials D. L. and the surname in capitals."
+      }
+    },
+    {
+      "key": "flett-2003",
+      "title": "Dimensions of Perfectionism, Unconditional Self-Acceptance, and Depression",
+      "authors": [
+        "Gordon L. Flett",
+        "Avi Besser",
+        "Richard A. Davis",
+        "Paul L. Hewitt"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1023/A:1025051431957",
+      "url": "https://doi.org/10.1023/A:1025051431957",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "scott-2007",
+      "title": "The Effect of Perfectionism and Unconditional Self-acceptance on Depression",
+      "authors": [
+        "Joe Scott"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-006-0032-3",
+      "url": "https://doi.org/10.1007/s10942-006-0032-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "stankovic-2015",
+      "title": "Frustration intolerance and unconditional self-acceptance as mediators of the relationship between perfectionism and depression",
+      "authors": [
+        "Sanda Stankovic",
+        "Marija Matic",
+        "Tatjana Vukosavljevic-Gvozden",
+        "Goran Opacic"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.2298/PSI1502101S",
+      "url": "https://doi.org/10.2298/PSI1502101S",
+      "publisher": "Serbian Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psihologija"
+      }
+    },
+    {
+      "key": "neff-2003",
+      "title": "Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself",
+      "authors": [
+        "Kristin Neff"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1080/15298860309032",
+      "url": "https://doi.org/10.1080/15298860309032",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "dryden-2013",
+      "title": "Unconditional Self-Acceptance and Self-Compassion",
+      "authors": [
+        "Windy Dryden"
+      ],
+      "publication_year": 2013,
+      "type": "book_chapter",
+      "doi": "10.1007/978-1-4614-6806-6_7",
+      "url": "https://doi.org/10.1007/978-1-4614-6806-6_7",
+      "publisher": "Springer New York",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Strength of Self-Acceptance: Theory, Practice and Research",
+        "pages": "107-120"
+      }
+    },
+    {
+      "key": "crisan-2023",
+      "title": "A Comparison Between Self-compassion and Unconditional Self-acceptance: Interventions on Self-blame, Empathy, Shame-, Guilt-Proneness, and Performance",
+      "authors": [
+        "Stefania Crisan",
+        "Miruna Canache",
+        "Dan Buksa",
+        "Diana Nechita"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-022-00451-5",
+      "url": "https://doi.org/10.1007/s10942-022-00451-5",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy",
+        "year_note": "Online 2022, in print 2023."
+      }
+    },
+    {
+      "key": "park-crocker-2008",
+      "title": "Contingencies of self-worth and responses to negative interpersonal feedback",
+      "authors": [
+        "Lora E. Park",
+        "Jennifer Crocker"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1080/15298860701398808",
+      "url": "https://doi.org/10.1080/15298860701398808",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "baumeister-2003",
+      "title": "Does High Self-Esteem Cause Better Performance, Interpersonal Success, Happiness, or Healthier Lifestyles?",
+      "authors": [
+        "Roy F. Baumeister",
+        "Jennifer D. Campbell",
+        "Joachim I. Krueger",
+        "Kathleen D. Vohs"
+      ],
+      "publication_year": 2003,
+      "type": "review",
+      "doi": "10.1111/1529-1006.01431",
+      "url": "https://doi.org/10.1111/1529-1006.01431",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science in the Public Interest"
+      }
+    },
+    {
+      "key": "neff-vonk-2009",
+      "title": "Self-Compassion Versus Global Self-Esteem: Two Different Ways of Relating to Oneself",
+      "authors": [
+        "Kristin D. Neff",
+        "Roos Vonk"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2008.00537.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2008.00537.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "year_note": "Online 2008, in print 2009."
+      }
+    },
+    {
+      "key": "heine-1999",
+      "title": "Is there a universal need for positive self-regard?",
+      "authors": [
+        "Steven J. Heine",
+        "Darrin R. Lehman",
+        "Hazel Rose Markus",
+        "Shinobu Kitayama"
+      ],
+      "publication_year": 1999,
+      "type": "review",
+      "doi": "10.1037/0033-295X.106.4.766",
+      "url": "https://doi.org/10.1037/0033-295X.106.4.766",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "sedikides-2003",
+      "title": "Pancultural self-enhancement",
+      "authors": [
+        "Constantine Sedikides",
+        "Lowell Gaertner",
+        "Yoshiyasu Toguchi"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.1.60",
+      "url": "https://doi.org/10.1037/0022-3514.84.1.60",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "park-crocker-mickelson-2004",
+      "title": "Attachment Styles and Contingencies of Self-Worth",
+      "authors": [
+        "Lora E. Park",
+        "Jennifer Crocker",
+        "Kristin D. Mickelson"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204264000",
+      "url": "https://doi.org/10.1177/0146167204264000",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "wood-2009",
+      "title": "Positive Self-Statements: Power for Some, Peril for Others",
+      "authors": [
+        "Joanne V. Wood",
+        "W.Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "flynn-bordieri-2020",
+      "title": "On the failure to replicate past findings regarding positive affirmations and self-esteem",
+      "authors": [
+        "Maureen K. Flynn",
+        "Michael J. Bordieri"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1016/j.jcbs.2020.03.003",
+      "url": "https://doi.org/10.1016/j.jcbs.2020.03.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science"
+      }
+    },
+    {
+      "key": "gilbert-2011",
+      "title": "Fears of compassion: Development of three self-report measures",
+      "authors": [
+        "Paul Gilbert",
+        "Kirsten McEwan",
+        "Marcela Matos",
+        "Amanda Rivis"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1348/147608310X526511",
+      "url": "https://doi.org/10.1348/147608310X526511",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Psychotherapy: Theory, Research and Practice"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "schmitt-2014",
+      "title": "The consequences of perceived discrimination for psychological well-being: A meta-analytic review",
+      "authors": [
+        "Michael T. Schmitt",
+        "Nyla R. Branscombe",
+        "Tom Postmes",
+        "Amber Garcia"
+      ],
+      "publication_year": 2014,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0035754",
+      "url": "https://doi.org/10.1037/a0035754",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "feenstra-2020",
+      "title": "Contextualizing the Impostor \"Syndrome\"",
+      "authors": [
+        "Sanne Feenstra",
+        "Christopher T. Begeny",
+        "Michelle K. Ryan",
+        "Floor A. Rink",
+        "Janka I. Stoker",
+        "Jennifer Jordan"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2020.575024",
+      "url": "https://doi.org/10.3389/fpsyg.2020.575024",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "article_type": "Perspective, no new data"
+      }
+    },
+    {
+      "key": "tangney-2007",
+      "title": "Moral Emotions and Moral Behavior",
+      "authors": [
+        "June Price Tangney",
+        "Jeff Stuewig",
+        "Debra J. Mashek"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.56.091103.070145",
+      "url": "https://doi.org/10.1146/annurev.psych.56.091103.070145",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "cozzarelli-major-1990",
+      "title": "Exploring the Validity of the Impostor Phenomenon",
+      "authors": [
+        "Catherine Cozzarelli",
+        "Brenda Major"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.1990.9.4.401",
+      "url": "https://doi.org/10.1521/jscp.1990.9.4.401",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "ryff-2014",
+      "title": "Psychological Well-Being Revisited: Advances in the Science and Practice of Eudaimonia",
+      "authors": [
+        "Carol D. Ryff"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1159/000353263",
+      "url": "https://doi.org/10.1159/000353263",
+      "publisher": "S. Karger AG",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychotherapy and Psychosomatics",
+        "accessed_copy": "PMC4241300"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In REBT, as Albert Ellis put it, unconditional self-acceptance means fully accepting yourself whether or not you behave well, correctly or competently, and whether or not other people approve of, respect or love you.",
+      "scope": "What REBT and Ellis hold, as described by independent research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Well attested as what REBT says, not as something people can easily reach."
+      ],
+      "evidence": [
+        {
+          "source": "samfira-sava-2023",
+          "stance": "supports",
+          "source_locator": "Introduction, quoting Ellis 1994, p. 101",
+          "evidence_summary": "Quotes Ellis's definition: full acceptance whether or not one behaves well, and whether or not others approve, respect or love one.",
+          "source_excerpt": "the individual fully and unconditionally accepts himself whether or not he behaves intelligently, correctly, or competently"
+        },
+        {
+          "source": "davies-2008",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines REBT self-acceptance as accepting oneself regardless of competence or others' approval.",
+          "source_excerpt": "In REBT, self-acceptance means accepting oneself unconditionally regardless of whether one behaves competently or correctly"
+        },
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Essay text",
+          "evidence_summary": "Ellis's own wording of the stance.",
+          "source_excerpt": "I can choose to accept myself unconditionally—whether or not I do well or get approved by others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Ellis's central move, on his view, is to give your whole self no rating at all, good or bad, and to rate only your acts, traits and performances.",
+      "scope": "What REBT holds, as described by several research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Describes the stance, not how often people manage it; research uses of the term are not fully consistent."
+      ],
+      "evidence": [
+        {
+          "source": "popov-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes unconditional self-acceptance as the absence of a tendency to rate one's worth globally.",
+          "source_excerpt": "an absence of the person's tendency to globally evaluate his/her self-worth"
+        },
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "REBT holds that esteeming oneself, favourably or unfavourably, is illogical.",
+          "source_excerpt": "esteeming oneself—favorably or unfavorably—is illogical"
+        },
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "On REBT's view any level of self-esteem reflects a habit of rating one's worth globally.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Essay text",
+          "evidence_summary": "Ellis refuses to rate his totality and rates only traits, deeds, acts and performances.",
+          "source_excerpt": "I can thereby refuse to rate 'myself,' 'my totality,' 'my personhood' at all."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Ellis argued that rating your whole self is illogical, since there is no valid way to add up countless changing traits, and self-defeating, since worth must be proved again and again, which he held breeds anxiety, depression and shame. This is his view, not a tested finding.",
+      "scope": "Ellis's and REBT's argument; not tested directly.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A philosophical argument; surveys fit it but cannot test it."
+      ],
+      "evidence": [
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States REBT's thesis that global self-esteem is illogical and counterproductive.",
+          "source_excerpt": "illogical (implying an objective basis for evaluating global worth) and counterproductive"
+        },
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Why ego-ism and self-rating are illogical, points 1-5; disadvantages 3 and 8",
+          "evidence_summary": "Ellis sets out why a total rating cannot be made and how self-rating keeps people anxious and ashamed.",
+          "source_excerpt": "what kind of math would we employ to total them?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "Self-esteem is a rating of your own worth that rises and falls with success and failure in areas you stake it on. Unconditional self-acceptance is meant to drop the rating, not raise it. Scores on the two are related but not the same.",
+      "scope": "Definitions from several research groups; overlap measured mostly in student and community samples.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "How much the two overlap varies by study and sample."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem rises and falls with successes and failures in areas one stakes worth on.",
+          "source_excerpt": "rises and falls around its typical level in response to successes and failures"
+        },
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "On REBT's view it is better to accept oneself unconditionally than to hold any level of self-esteem.",
+          "source_excerpt": "it would be preferable to accept oneself unconditionally"
+        },
+        {
+          "source": "macinnes-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem and self-acceptance were found similar but not the same.",
+          "source_excerpt": "similar but not synonymous"
+        },
+        {
+          "source": "popov-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unconditional self-acceptance and self-esteem often correlate moderately.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In one student study, higher self-acceptance scores went with less proneness to depression and steadier self-esteem. After criticism of a speech, high scorers judged their work more fairly and ran down the critic less, but their mood dipped no less.",
+      "scope": "One sample of university students; the feedback part is a lab task.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, not repeated; a survey link, not a cause.",
+        "Travels with the thin-evidence and self-esteem-overlap limits (FC-013, FC-014)."
+      ],
+      "evidence": [
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers were lower in depression-proneness and self-esteem swings, more objective about their performance and less apt to run down critics; mood reactions did not differ as predicted.",
+          "source_excerpt": "more objective in evaluating their performance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In student surveys from three countries, all kinds of perfectionism went with lower self-acceptance scores, and lower scores accounted for part of the link between perfectionism, especially feeling others demand perfection, and depression. All were one-off surveys.",
+      "scope": "Three student or non-clinical samples (94, 134 and 321 people).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One-off surveys cannot show that perfectionism lowers self-acceptance or that low self-acceptance causes depression.",
+        "In the 2015 study another belief, struggling to bear frustration, mattered more.",
+        "Travels with the thin-evidence and self-esteem-overlap limits (FC-013, FC-014)."
+      ],
+      "evidence": [
+        {
+          "source": "flett-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "All three perfectionism dimensions went with lower unconditional self-acceptance, which mediated the link between socially prescribed perfectionism and depression.",
+          "source_excerpt": "were associated negatively with unconditional self-acceptance"
+        },
+        {
+          "source": "scott-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Path analysis supported the earlier mediator model in a second sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stankovic-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frustration intolerance and unconditional self-acceptance both mediated perfectionism and low mood, frustration intolerance more strongly.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "definition",
+      "statement": "Self-compassion is kindness toward yourself in pain or failure, a sense of shared humanity, and balanced awareness of painful feelings. In Dryden's view it and unconditional self-acceptance differ but strengthen each other; one small study found similar outcomes.",
+      "scope": "Neff's definition; Dryden's clinical view; one small comparison study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The 'differ but combine' point is Dryden's view; only one small study compares the two."
+      ],
+      "evidence": [
+        {
+          "source": "neff-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines self-compassion as self-kindness, common humanity and mindfulness.",
+          "source_excerpt": "holding painful thoughts and feelings in balanced awareness"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "Chapter page",
+          "evidence_summary": "Dryden argues the two can be joined in idea and practice and add to one another.",
+          "source_excerpt": "augment one another"
+        },
+        {
+          "source": "crisan-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The two seem different concepts that may lead to similar outcomes by different means.",
+          "source_excerpt": "possible that the two lead to similar outcomes, using different means"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "The evidence is thin: nearly all of it uses one questionnaire whose quality is doubted, mostly in one-off self-report surveys of students, mostly in the REBT field's own journal, with no randomised trial found.",
+      "scope": "The research on unconditional self-acceptance as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "'No randomised trial' comes from a search, not from a review saying so."
+      ],
+      "evidence": [
+        {
+          "source": "davies-2008",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes there is only one recognised measure, with doubts about its quality, so findings need repeating with other measures and methods.",
+          "source_excerpt": "since there is only one recognized measure of unconditional self-acceptance, the findings need to be replicated"
+        },
+        {
+          "source": "samfira-sava-2023",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Names non-random allocation as the main limitation and calls for randomised studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introduces the questionnaire as a new measure.",
+          "source_excerpt": "a novel questionnaire measure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Whether this adds anything beyond ordinary self-esteem is contested: some links vanish once self-esteem is allowed for, and self-esteem sometimes predicts mental health better, while other studies find it predicts things self-esteem does not.",
+      "scope": "Small samples of students, community adults and one clinical group.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Small samples, different outcomes and one shared questionnaire make the studies hard to compare."
+      ],
+      "evidence": [
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links with depression, happiness and self-deception were absent or disappeared once self-esteem was controlled.",
+          "source_excerpt": null
+        },
+        {
+          "source": "popov-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Earlier studies found self-esteem sometimes predicts better; here self-acceptance predicted mental health and self-esteem did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "macinnes-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem was more tied to mood and depression, self-acceptance to general well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Accepting yourself is not giving up on change: on Ellis's view you keep judging your acts and can work to change them. High scorers judged their own work more fairly, and in self-compassion research an accepting stance after failure raised the wish to improve.",
+      "scope": "Ellis's view, one lab task, and four experiments on a neighbouring idea (self-compassion).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The motivation result is about self-compassion, a neighbour, not this idea itself."
+      ],
+      "evidence": [
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Disadvantage 7",
+          "evidence_summary": "Ellis argues that seeing yourself as a rotten person makes defects worse and gets in the way of changing them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers were more objective in judging their own performance.",
+          "source_excerpt": "were more objective in evaluating their performance"
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-compassion after a mistake increased motivation to improve.",
+          "source_excerpt": "taking an accepting approach to personal failure may make people more motivated to improve themselves"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Raising self-esteem is a different aim and has not been shown to bring benefits: a major review found no evidence that boosting it causes benefits, and high self-esteem includes defensive and narcissistic people. In one survey, self-acceptance went with less narcissism.",
+      "scope": "A major review of self-esteem research, plus survey studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review does link high self-esteem with greater happiness; it does not say self-esteem is useless.",
+        "The narcissism link is one survey."
+      ],
+      "evidence": [
+        {
+          "source": "baumeister-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no evidence that boosting self-esteem causes benefits; high self-esteem includes narcissistic and defensive people.",
+          "source_excerpt": "We have not found evidence that boosting self-esteem (by therapeutic interventions or school programs) causes benefits"
+        },
+        {
+          "source": "neff-vonk-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem, but not self-compassion, went with narcissism.",
+          "source_excerpt": "Self-esteem (but not self-compassion) was positively associated with narcissism"
+        },
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-acceptance went with less narcissism, with self-esteem controlled.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "What worth means may differ across cultures and faiths, and this is debated: one review argues the need for a good view of yourself is rooted in North American culture, others find people everywhere enhance themselves. Some people base their worth on God's love.",
+      "scope": "Mostly US and Japan comparisons, and US students; none of it tests this idea.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "None of these studies tests unconditional self-acceptance itself."
+      ],
+      "evidence": [
+        {
+          "source": "heine-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the need for positive self-regard is rooted in North American culture.",
+          "source_excerpt": "is not a universal, but rather is rooted in significant aspects of North American culture"
+        },
+        {
+          "source": "sedikides-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Americans and Japanese both self-enhanced, each on the traits their culture values.",
+          "source_excerpt": "Self-enhancement is a universal human motive"
+        },
+        {
+          "source": "park-crocker-mickelson-2004",
+          "stance": "supports",
+          "source_locator": "Method, measures",
+          "evidence_summary": "God's love measured as one basis on which students staked their self-worth.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Repeating positive statements about yourself has not been shown to help, and might backfire for people who feel low: in two experiments, people with low self-esteem felt worse after repeating \"I'm a lovable person\", but a later two-study replication found no such effect.",
+      "scope": "Experiments with students and online adults; neither tests unconditional self-acceptance.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The backfire result did not replicate; never state it as settled."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low self-esteem participants who repeated a positive self-statement felt worse than those who did not.",
+          "source_excerpt": "felt worse than those who did not"
+        },
+        {
+          "source": "flynn-bordieri-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two studies found no differences between conditions, and self-esteem did not change the effect.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Some very self-critical people find kindness toward themselves hard and even frightening; fear of self-compassion went with self-criticism, insecure attachment, depression, anxiety and stress.",
+      "scope": "One survey of students and therapists, plus clinical observation; about self-compassion, not this idea.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A neighbouring finding from one cross-sectional study."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Highly self-critical people can find self-compassion difficult and fear it.",
+          "source_excerpt": "some individuals, particularly those high in self-criticism, can find self-compassion and receiving compassion difficult and can be fearful of it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "On Ellis's view, accepting the person does not make the act acceptable: harmful deeds are still judged bad, and a person can still live responsibly or irresponsibly with others. In self-compassion research, an accepting stance after a wrong raised the wish to make amends.",
+      "scope": "Ellis's view, plus one experiment on a neighbouring idea (self-compassion).",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The acceptance part is Ellis's text; the amends result is about self-compassion."
+      ],
+      "evidence": [
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Essay text; illegitimate aspect 10",
+          "evidence_summary": "Traits and deeds can still be judged, including whether they let you live responsibly with others.",
+          "source_excerpt": "enable you to live responsibly or irresponsibly with others"
+        },
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "REBT rejects rating the self, not judging performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Experiment 2",
+          "evidence_summary": "Self-compassion after a recent wrong increased motivation to make amends and not repeat it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, this lens is not the response: hopelessness and low mood are real, if modest, warning signs, and the research on this idea is almost all from people not in crisis. Safety comes first.",
+      "scope": "A meta-analysis of long-term studies, joined to the scope of self-acceptance research.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Points to Zeph's safety steps; it does not claim the idea harms, and the risk finding predicts poorly for any one person."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depression and hopelessness predicted later suicidal thoughts and acts, though more weakly than expected.",
+          "source_excerpt": "Overall prediction was weaker than anticipated"
+        },
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Studied a non-clinical adult sample, showing the scope of the evidence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "macinnes-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with severe, lasting mental health problems scored lower on self-acceptance than the general population.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "This idea is about how people rate themselves; it says nothing about unfair treatment. Feeling discriminated against is linked to worse well-being, even in long-term studies and experiments, and some researchers argue that treating impostor feelings only as a personal problem overlooks the setting.",
+      "scope": "Meta-analyses of discrimination research; a perspective piece on impostor feelings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The setting argument is a view, and how much impostor feelings come from the setting is debated; neither source tests this idea."
+      ],
+      "evidence": [
+        {
+          "source": "schmitt-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived discrimination went with worse well-being, including in longitudinal studies and experiments.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feenstra-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues research mostly treats impostor feelings as an issue of the person.",
+          "source_excerpt": "predominantly approaches this phenomenon as an issue of the individual"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "mechanism",
+      "statement": "On Ellis's view, rating your whole self leaves you prone to shame, and his split between rating the self and rating the act matches the common split between shame (about the whole self) and guilt (about one act). No study tests this idea as a way to reduce shame.",
+      "scope": "Ellis's view joined to research on shame and guilt; no direct test.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A fit by idea; the one training study had no untrained comparison group."
+      ],
+      "evidence": [
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Shame and guilt section",
+          "evidence_summary": "Shame is a negative judgement of the whole self, guilt of a specific act.",
+          "source_excerpt": "shame involves a negative evaluation of the global self; guilt involves a negative evaluation of a specific behavior"
+        },
+        {
+          "source": "dryden-2013",
+          "stance": "supports",
+          "source_locator": "Chapter page, footnote 5",
+          "evidence_summary": "Ties shame to seeing the self as defective, diminished or disgusting.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Disadvantage 8",
+          "evidence_summary": "Ellis holds that self-rating leaves people close to depression, shame and worthlessness.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crisan-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shame-proneness fell in both active groups, with no untrained group to compare.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "mechanism",
+      "statement": "Ellis argued that winning worth by impressing others leads you to see yourself as a phony. In a separate study, students with strong impostor feelings lost more self-esteem after a result they saw as failure. No study of this idea and impostor feelings was found.",
+      "scope": "Ellis's view plus one neighbouring student study; no direct test.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never implies impostor feelings are only a self-rating problem: unfair settings matter too (FC-023)."
+      ],
+      "evidence": [
+        {
+          "source": "ellis-ego-essay",
+          "stance": "supports",
+          "source_locator": "Disadvantage 5",
+          "evidence_summary": "Ellis says that rating yourself by impressing others leads you to see yourself as a phony.",
+          "source_excerpt": "You consequently look upon yourself as a phony"
+        },
+        {
+          "source": "cozzarelli-major-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Impostors lost more state self-esteem than others after a felt failure, not after success.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "mechanism",
+      "statement": "This idea means worth that does not hang on being liked. Research on basing worth on approval found bigger drops after rejection-like feedback, and high self-acceptance scorers ran down critics less, though their mood dipped as much. No study links this idea to rejection sensitivity.",
+      "scope": "Neighbouring research on approval-based worth plus one lab task with students.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never implies the idea stops rejection from hurting: mood dipped as much (FC-007)."
+      ],
+      "evidence": [
+        {
+          "source": "park-crocker-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Students whose worth rested more on approval felt lower self-esteem and worse mood after negative likeability feedback.",
+          "source_excerpt": null
+        },
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers were less apt to run down critics, but mood reactions did not differ as predicted.",
+          "source_excerpt": "less apt to denigrate people who provided negative evaluations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Myth: \"Accepting myself means I don't have to change.\" Correction: on Ellis's view only the verdict on your whole self is dropped; you keep judging your acts and can work to change them.",
+      "scope": "Ellis's view, with neighbouring support.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The correction is Ellis's view."
+      ],
+      "evidence": [
+        {
+          "source": "chamberlain-haaga-2001-feedback",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "REBT rejects rating the whole self, not judging performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An accepting approach to failure raised motivation to improve (self-compassion research).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Myth: \"Self-acceptance means high self-esteem, thinking you're great.\" Correction: it drops any rating of the whole self, high or low; in one survey it went with less narcissism once self-esteem was allowed for.",
+      "scope": "REBT's definition plus one survey.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The narcissism part rests on one survey."
+      ],
+      "evidence": [
+        {
+          "source": "chamberlain-haaga-2001-health",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Any level of self-esteem reflects global self-rating; self-acceptance went with less narcissism with self-esteem controlled.",
+          "source_excerpt": null
+        },
+        {
+          "source": "popov-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-acceptance is the absence of rating one's worth globally.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "definition",
+      "statement": "Ryff's \"self-acceptance\", a part of well-being, is a positive attitude toward yourself that accepts good and bad qualities. That is still a positive judgement of yourself, whereas Ellis's version drops judging the whole self.",
+      "scope": "Ryff's well-being model, contrasted by idea with Ellis's definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast is drawn by idea, not by a source comparing the two."
+      ],
+      "evidence": [
+        {
+          "source": "ryff-2014",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "A high scorer on self-acceptance has a positive attitude toward the self and accepts good and bad qualities.",
+          "source_excerpt": "Possesses a positive attitude toward the self"
+        },
+        {
+          "source": "popov-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unconditional self-acceptance is the absence of rating one's worth globally.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "definition",
+      "statement": "The main questionnaire asks about worth that hangs on conditions, with items such as \"I set goals for myself that I hope will prove my worth\" and \"I avoid comparing myself to others to decide if I am a worthwhile person\".",
+      "scope": "The Unconditional Self-Acceptance Questionnaire, used in most studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These items point to patterns worth noticing; they are not a test or a diagnosis."
+      ],
+      "evidence": [
+        {
+          "source": "davies-2008",
+          "stance": "supports",
+          "source_locator": "Method, measures",
+          "evidence_summary": "Quotes these two questionnaire items and describes its 20 items, split into conditional and unconditional acceptance.",
+          "source_excerpt": "I set goals for myself that I hope will prove my worth"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:13:58.628520+00:00"
+  }
+}

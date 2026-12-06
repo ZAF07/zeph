@@ -48,7 +48,7 @@ describe("Landing", () => {
     const { container } = render(<Landing copy={seedCopy()} />);
 
     const pricing = within(container.querySelector("#pricing") as HTMLElement);
-    for (const name of ["Get Started", "Start Plus", "Start Pro"]) {
+    for (const name of ["Get Started", "Start Reflect", "Start Act"]) {
       expect(pricing.getByRole("link", { name })).toHaveAttribute(
         "href",
         "/sign-up",

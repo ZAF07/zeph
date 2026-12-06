@@ -3,18 +3,26 @@ Verdict: PASS
 Lint: PASS
 
 ## Checklist
-1. No overclaiming: PASS — `explanation` no longer credits Epicurus with calling respect natural. Respect now sits in a separate sentence that credits no source ("Wanting food, comfort or respect is not the problem in itself"). `mechanism` is framed as Epicurus's view from its first words ("In Epicurus's view… he thought… He held…"), so it reads as philosophy, not a rule about people (FC-004, FC-019). Nothing says "causes". The PD 7 condition and the FC-006 hedge are kept.
-2. Claims match the ledger: PASS — the same 7 green-lit claims as round 1 (FC-001, 004, 005, 007, 008, 010, 014). Type and status are copied exactly, the sources are only those the ledger lists, and the Hicks/Bailey wording follows the ledger's corrections (PD 15 "recedes to an infinite distance"; VS 21 "the physical").
-3. Indicators: PASS — there are 6, in everyday words, and none names the item or uses jargon. Indicator 4 now centres on a moving target ("picks a new person to match and says they're still behind"), which ties it to FC-004 and sets it apart from plain social comparison. As a set, the indicators fit limitless, belief-driven chasing.
-4. No diagnosis: PASS — no clinical labels or symptom language.
-5. Plain English: PASS — "prodigal", "extrinsic goals" and "correlational" (now "only shows that things go together, not that one causes the other") are each explained where they appear. No banned words.
-6. Limitations: PASS — there are 8. Look-alikes are named: Stoic advice, materialism/extrinsic goals, and comparison. Both myths (FC-009, FC-016) appear only as corrections. limitations[0] now carries FC-015's hedge ("in large US studies… a link, not proof of cause"). The Stoic look-alike is hedged as Epictetus, "one Stoic, writing centuries later" (FC-020). The FC-018 guard and the PD 7 condition are kept. There is no Buddhist look-alike, no "epicure" history, no FC-022 or money priming, and no Cooper or Nussbaum.
-7. Kindness: PASS — never judges or shames a person's wants. Protects people short of money and people who want fair pay or respect.
-8. Operational: PASS — clear triggers in `applicability` (applicability[2] now says "allowed", in line with FC-008). `explanation` gives questions to explore. `limitations` say what not to assume. The item is narrower than the Epicureanism framework and doesn't repeat it.
-9. Fit for Zeph: PASS — "what will happen if I get it, and if I don't?" plus the moving-target signs give Zeph a gentle "maybe this is why" opening, offered as one way of seeing things.
-
-Other checks:
-- IEP `publication_year: 2026`: acceptable. The schema requires a whole number, the entry is undated, the metadata note says it is the year it was read, and `the-absurd` does the same.
+1. No overclaiming: PASS — Epicurus's views are now attributed everywhere: claims FC-004, FC-005 and FC-006 ("On Epicurus's view…", "Epicurus held…"), every `components` description, explanation sentence 3 ("on his view"), and limitation 1 and not_when 1 ("On Epicurus's own view"). The psychology stays hedged: FC-013's scoring caveat, FC-017 written as debated, FC-015 as "a link, not proof of cause".
+2. Claims match the ledger: PASS — every id is green-lit, and type and status are copied (the Myths FC-009 and FC-016 are limitation / well_established). Adding the view's owner changed no meaning and made nothing stronger.
+3. Indicators: PASS — 6 everyday says-or-does signs, each taken from the research's grounded signs. None names the item or uses jargon. The "target keeps moving" and "can't say what amount would be enough" signs set it apart from plain social comparison and plain money worry.
+4. No diagnosis: PASS — the compulsive-buying not_when says "may be more than a habit of wanting" and suggests a professional. It names no disorder, says nothing about drugs or treatment results, and gives no prevalence figure.
+5. Plain English: PASS — "prodigal" and "extrinsic goals" are explained where they appear, and there are no banned words.
+6. Limitations: PASS — 9 limitations. Look-alikes named (Stoic advice per FC-020, materialism and extrinsic goals). Both Myths corrected (FC-009, FC-016). One limitation says it is a view, not tested advice.
+7. Kindness: PASS — nothing judging. Fair wishes for pay and respect are protected.
+8. Operational: PASS — the item says when to use it, what to explore and what not to assume. It is narrower than the Epicureanism framework.
+9. Fit for Zeph (concept): PASS — the weighing question and the "finish line" idea let Zeph help someone reflect without lecturing.
+10. Right type: PASS — the causal part is offered only as Epicurus's view inside a lens.
+11. origins: n/a
+12. reflection_questions: PASS — 6 open questions, none leading. Q5 is now "What do you expect getting this would give you, or keep you safe from?" Each `about` covers a different part, and together they cover the three kinds, the weighing question, the false belief and comparison.
+13. misreadings: PASS — only FC-009 and FC-016 are written as views people hold. The other four begin "It can sound like…", as the Do-Not-Assert list requires. Each correction says what the idea says instead.
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: PASS — 5 situations Zeph can see in a chat. Each `why` says what to do instead. Each id is a green-lit limitation claim (FC-023, FC-024, FC-018, FC-008, FC-014). Both safety points are covered.
+19. Links: PASS — `social-comparison` exists and is a mechanism. Applicability 4 now gives Epicurus's "envy no one" (FC-027) and Lucretius on envy (FC-026), each as his own view, and calls the joining "a fit by idea, not their claim" (FC-030). This matches limitation 8 and Q6.
+20. No field of another type: PASS — no fields from other types, and `content` is `{}`. No spin-off appears in the item (no weighing practice, no death lens, no friends-as-security lens).
 
 ## Failures to fix
 None.

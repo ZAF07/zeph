@@ -32,8 +32,14 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.journeys import (
+    PostgresChangePlanRepository,
+    PostgresJourneyRepository,
+    PostgresReflectionRepository,
+)
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
+    change_plans,
     check_in_kinds,
     check_ins,
     connection_tokens,
@@ -43,10 +49,15 @@ from companion.adapters.postgres.tables import (
     curiosities,
     daily_usage,
     day_summaries,
+    everyone_tier,
     feature_switches,
     formulation_evidence,
     formulations,
     helplines,
+    journey_steps,
+    journeys,
+    life_areas,
+    life_map_areas,
     life_threads,
     life_threads_in_mind,
     memory_categories,
@@ -62,6 +73,7 @@ from companion.adapters.postgres.tables import (
     pending_auth_account_deletions,
     personal_stickers,
     platform_settings,
+    reflections,
     reply_plans,
     safeguard_events,
     shared_photos,
@@ -70,10 +82,14 @@ from companion.adapters.postgres.tables import (
     understandings,
     user_feature_switches,
     user_portraits,
+    user_tiers,
     users,
 )
 from companion.core.features import feature_details
 from companion.core.models import (
+    ActAsk,
+    ActAskCase,
+    ActAskUnderstand,
     AssessedObservation,
     BringUpWay,
     ChannelPhoto,
@@ -103,6 +119,7 @@ from companion.core.models import (
     CuriosityChanges,
     CuriosityKeepingShape,
     CuriosityOutcome,
+    CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
@@ -110,6 +127,7 @@ from companion.core.models import (
     DailyUsage,
     DaySummary,
     Directness,
+    EveryoneTier,
     EvidenceStance,
     Feature,
     FeatureSwitch,
@@ -123,12 +141,18 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
+    JourneyStatus,
+    JourneyStepStatus,
     KnowledgeLookup,
     LearningAim,
+    LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
     LibrarySticker,
+    LifeArea,
+    LifeAreaDetails,
+    LifeMapArea,
     LifeThread,
     LifeThreadToSave,
     MemoryCategory,
@@ -159,6 +183,7 @@ from companion.core.models import (
     ObservationToSave,
     ObservationType,
     OfferedTool,
+    OwnTier,
     Pattern,
     PatternEvidence,
     PatternObservation,
@@ -178,10 +203,12 @@ from companion.core.models import (
     SharedPhoto,
     StoredSetting,
     SupportingObservation,
+    TakenJourneyStep,
     TelegramConnection,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
+    Tier,
     ToolCallRecord,
     TraceKind,
     Understanding,
@@ -629,6 +656,30 @@ def _to_personal_sticker(row: Row[Any]) -> PersonalSticker:
     )
 
 
+def _to_life_areas(keys: Sequence[str]) -> tuple[LifeArea, ...]:
+    """Turn stored life area keys into life areas.
+
+    Args:
+        keys: The stored keys.
+
+    Returns:
+        The life areas.
+    """
+    return tuple(LifeArea(key) for key in keys)
+
+
+def _life_area_keys(areas: Sequence[LifeArea]) -> list[str]:
+    """Turn life areas into the keys stored for them.
+
+    Args:
+        areas: The life areas.
+
+    Returns:
+        Their keys.
+    """
+    return [area.value for area in areas]
+
+
 def _to_memory_item(row: Row[Any]) -> MemoryItem:
     """Turn a `memory_items` row into a MemoryItem.
 
@@ -647,6 +698,7 @@ def _to_memory_item(row: Row[Any]) -> MemoryItem:
         source_conversation_id=row.source_conversation_id,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        life_areas=_to_life_areas(row.life_areas),
     )
 
 
@@ -668,6 +720,7 @@ def _memory_item_values(item: MemoryItem) -> dict[str, Any]:
         "source_conversation_id": item.source_conversation_id,
         "created_at": item.created_at,
         "updated_at": item.updated_at,
+        "life_areas": _life_area_keys(item.life_areas),
     }
 
 
@@ -954,6 +1007,41 @@ class PostgresUserRepository:
             ):
                 status = FormulationStatus(counted.status)
                 formulation_counts[counted.user_id][status] = counted.how_many
+            journey_counts: dict[UUID, dict[JourneyStatus, int]] = defaultdict(dict)
+            for counted in connection.execute(
+                select(
+                    journeys.c.user_id,
+                    journeys.c.status,
+                    func.count().label("how_many"),
+                ).group_by(journeys.c.user_id, journeys.c.status)
+            ):
+                journey_status = JourneyStatus(counted.status)
+                journey_counts[counted.user_id][journey_status] = counted.how_many
+            steps_reached = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(journeys.c.user_id, func.count().label("how_many"))
+                    .select_from(journey_steps.join(journeys))
+                    .where(journey_steps.c.status == JourneyStepStatus.REACHED)
+                    .group_by(journeys.c.user_id)
+                )
+            }
+            reflection_counts = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(
+                        reflections.c.user_id, func.count().label("how_many")
+                    ).group_by(reflections.c.user_id)
+                )
+            }
+            change_plan_counts = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(
+                        change_plans.c.user_id, func.count().label("how_many")
+                    ).group_by(change_plans.c.user_id)
+                )
+            }
         return [
             UserOverview(
                 user=_to_user(row),
@@ -966,6 +1054,10 @@ class PostgresUserRepository:
                 observation_count=row.observation_count,
                 pattern_count=row.pattern_count,
                 formulation_counts=formulation_counts.get(row.id, {}),
+                journey_counts=journey_counts.get(row.id, {}),
+                journey_steps_reached=steps_reached.get(row.id, 0),
+                reflection_count=reflection_counts.get(row.id, 0),
+                change_plan_count=change_plan_counts.get(row.id, 0),
             )
             for row in rows
         ]
@@ -2599,8 +2691,19 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
-        for id_name in ("curiosity_id", "thread_id"):
+        for id_name in (
+            "curiosity_id",
+            "thread_id",
+            "formulation_id",
+            "journey_step_id",
+        ):
             aim[id_name] = str(aim[id_name]) if aim[id_name] else None
+    if values["journey_step"] is not None:
+        values["journey_step"]["journey_step_id"] = str(
+            values["journey_step"]["journey_step_id"]
+        )
+    if values["act_ask"] is not None and values["act_ask"]["theory_id"] is not None:
+        values["act_ask"]["theory_id"] = str(values["act_ask"]["theory_id"])
     return values
 
 
@@ -2632,8 +2735,9 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    said why no Curiosity was asked, held a Learning Aim or named the
-    Formulations its Read drew on, reads as having none.
+    said why no Curiosity was asked, held a Learning Aim, named the
+    Formulations its Read drew on, took a Journey Step or read a direct
+    ask for help, reads as having none.
 
     Args:
         stored: The form as saved.
@@ -2706,6 +2810,51 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             UUID(formulation_id)
             for formulation_id in stored.get("formulations_said") or []
         ),
+        journey_step=_to_taken_journey_step(stored.get("journey_step")),
+        act_ask=_to_act_ask(stored.get("act_ask")),
+    )
+
+
+def _to_act_ask(stored: dict[str, Any] | None) -> ActAsk | None:
+    """Turn a saved direct ask for help back into one.
+
+    Args:
+        stored: The ask as saved; None for a form with none, or one saved
+            before direct asks.
+
+    Returns:
+        The ask; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return ActAsk(
+        case=ActAskCase(stored["case"]),
+        about=stored["about"],
+        quote=stored["quote"],
+        observation_type=ObservationType(stored["observation_type"]),
+        understand=(
+            ActAskUnderstand(stored["understand"]) if stored["understand"] else None
+        ),
+        practices_now=stored["practices_now"],
+        theory_id=UUID(stored["theory_id"]) if stored["theory_id"] else None,
+    )
+
+
+def _to_taken_journey_step(stored: dict[str, Any] | None) -> TakenJourneyStep | None:
+    """Turn a saved taken Journey Step back into one.
+
+    Args:
+        stored: The step as saved; None for a form that took none, or one
+            saved before Journeys.
+
+    Returns:
+        The taken step; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return TakenJourneyStep(
+        journey_step_id=UUID(stored["journey_step_id"]),
+        raised_by_user=stored["raised_by_user"],
     )
 
 
@@ -2731,6 +2880,16 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         learned_so_far=tuple(stored["learned_so_far"]),
         still_missing=tuple(stored["still_missing"]),
         changed_because=stored["changed_because"],
+        purpose=LearningAimPurpose(stored["purpose"])
+        if stored.get("purpose")
+        else None,
+        life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
+        formulation_id=(
+            UUID(stored["formulation_id"]) if stored.get("formulation_id") else None
+        ),
+        journey_step_id=(
+            UUID(stored["journey_step_id"]) if stored.get("journey_step_id") else None
+        ),
     )
 
 
@@ -2888,6 +3047,7 @@ def _to_life_thread(row: Row[Any]) -> LifeThread:
         last_reaction=(
             ThreadReaction(row.last_reaction) if row.last_reaction else None
         ),
+        life_areas=_to_life_areas(row.life_areas),
     )
 
 
@@ -3048,6 +3208,9 @@ class PostgresLifeThreadRepository:
                                 "last_reaction": to_save.thread.last_reaction,
                                 "name_keys": list(to_save.name_keys),
                                 "embedding": to_save.embedding,
+                                "life_areas": _life_area_keys(
+                                    to_save.thread.life_areas
+                                ),
                             }
                             for to_save in added
                         ]
@@ -3065,6 +3228,7 @@ class PostgresLifeThreadRepository:
                         is_open=bindparam("new_is_open"),
                         updated_at=bindparam("new_updated_at"),
                         last_reaction=bindparam("new_last_reaction"),
+                        life_areas=bindparam("new_life_areas"),
                         embedding=func.coalesce(
                             bindparam(
                                 "new_embedding", type_=life_threads.c.embedding.type
@@ -3082,6 +3246,9 @@ class PostgresLifeThreadRepository:
                             "new_is_open": to_save.thread.is_open,
                             "new_updated_at": to_save.thread.updated_at,
                             "new_last_reaction": to_save.thread.last_reaction,
+                            "new_life_areas": _life_area_keys(
+                                to_save.thread.life_areas
+                            ),
                             "new_embedding": to_save.embedding,
                         }
                         for to_save in changed
@@ -3199,6 +3366,174 @@ class PostgresLifeThreadRepository:
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
         return [_to_life_thread(row) for row in rows]
+
+    def closest_with_closeness(
+        self, user_id: UUID, embedding: list[float]
+    ) -> tuple[LifeThread, float] | None:
+        """Find a User's one Thread closest in meaning, and how close it is.
+
+        Threads with no embedding are never found.
+
+        Args:
+            user_id: The User's ID; only their Threads are searched.
+            embedding: What the Threads are compared with.
+
+        Returns:
+            The closest Thread and its closeness, from 0 to 1 (cosine
+            similarity); None when they have no Thread with an embedding.
+        """
+        distance = life_threads.c.embedding.cosine_distance(embedding)
+        statement: Select[Any] = (
+            select(*LIFE_THREAD_COLUMNS, distance.label("distance"))
+            .where(
+                life_threads.c.user_id == user_id,
+                life_threads.c.embedding.is_not(None),
+            )
+            .order_by(distance, life_threads.c.started_at)
+            .limit(1)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        if not rows:
+            return None
+        return _to_life_thread(rows[0]), 1 - float(rows[0].distance)
+
+
+class PostgresLifeMapRepository:
+    """Stores each User's Life Map and the life areas' edited wording in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def list_edited_areas(self) -> list[LifeAreaDetails]:
+        """List the life areas whose wording an Admin saved.
+
+        Returns:
+            Their wording; areas never edited are left out.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(select(life_areas)).all()
+        return [
+            LifeAreaDetails(
+                area=LifeArea(row.area), name=row.name, description=row.description
+            )
+            for row in rows
+        ]
+
+    def save_area_details(self, details: LifeAreaDetails) -> None:
+        """Save an Admin's name and description for a life area.
+
+        Args:
+            details: The area and its new wording.
+        """
+        statement = insert(life_areas).values(
+            area=details.area.value,
+            name=details.name,
+            description=details.description,
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    index_elements=[life_areas.c.area],
+                    set_={
+                        "name": statement.excluded.name,
+                        "description": statement.excluded.description,
+                    },
+                )
+            )
+
+    def list_for_user(self, user_id: UUID) -> list[LifeMapArea]:
+        """List a User's Life Map entries.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            One entry per life area written so far.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(life_map_areas).where(life_map_areas.c.user_id == user_id)
+            ).all()
+        return [
+            LifeMapArea(
+                user_id=row.user_id,
+                area=LifeArea(row.area),
+                known=row.known,
+                missing=tuple(row.missing),
+                updated_at=row.updated_at,
+            )
+            for row in rows
+        ]
+
+    def save_many(self, entries: Sequence[LifeMapArea]) -> None:
+        """Save Life Map entries, each replacing the one its User has for the area.
+
+        Args:
+            entries: The entries.
+        """
+        if not entries:
+            return
+        statement = insert(life_map_areas).values(
+            [
+                {
+                    "user_id": entry.user_id,
+                    "area": entry.area.value,
+                    "known": entry.known,
+                    "missing": list(entry.missing),
+                    "updated_at": entry.updated_at,
+                }
+                for entry in entries
+            ]
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    index_elements=[life_map_areas.c.user_id, life_map_areas.c.area],
+                    set_={
+                        "known": statement.excluded.known,
+                        "missing": statement.excluded.missing,
+                        "updated_at": statement.excluded.updated_at,
+                    },
+                )
+            )
+
+    def delete_areas(self, user_id: UUID, areas: Sequence[LifeArea]) -> bool:
+        """Delete a User's Life Map entries for some life areas.
+
+        Args:
+            user_id: The User's ID.
+            areas: The life areas.
+
+        Returns:
+            True if any entry was deleted.
+        """
+        if not areas:
+            return False
+        with self._database.begin() as connection:
+            result = connection.execute(
+                delete(life_map_areas).where(
+                    life_map_areas.c.user_id == user_id,
+                    life_map_areas.c.area.in_(_life_area_keys(areas)),
+                )
+            )
+        return result.rowcount > 0
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete a User's whole Life Map.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(life_map_areas).where(life_map_areas.c.user_id == user_id)
+            )
 
 
 class PostgresUserPortraitRepository:
@@ -3378,6 +3713,10 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         times_raised=row.times_raised,
         formulation_id=row.formulation_id,
         knowledge_version_id=row.knowledge_version_id,
+        life_area=LifeArea(row.life_area) if row.life_area else None,
+        purpose=CuriosityPurpose(row.purpose) if row.purpose else None,
+        missing_point=row.missing_point,
+        journey_step_id=row.journey_step_id,
     )
 
 
@@ -3447,7 +3786,56 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(
                     curiosities.c.user_id == user_id,
-                    curiosities.c.formulation_id.is_not(None),
+                    curiosities.c.aim.in_(
+                        [
+                            CuriosityAim.SHARE_FORMULATION,
+                            CuriosityAim.EXPLORE_FORMULATION,
+                        ]
+                    ),
+                )
+                .order_by(curiosities.c.created_at, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def list_invitations_raised_since(
+        self, user_id: UUID, since: datetime
+    ) -> list[datetime]:
+        """List when a User's stage invitation Curiosities were asked since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            When each was raised, oldest first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities.c.raised_at)
+                .where(
+                    curiosities.c.user_id == user_id,
+                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION.value,
+                    curiosities.c.raised_at >= since,
+                )
+                .order_by(curiosities.c.raised_at)
+            ).all()
+        return [row.raised_at for row in rows]
+
+    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Journey invitation Curiosities.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .where(
+                    curiosities.c.user_id == user_id,
+                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION,
                 )
                 .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
@@ -3975,6 +4363,7 @@ class PostgresUserMemoryRepository:
                         source=item.source.value,
                         source_conversation_id=item.source_conversation_id,
                         updated_at=item.updated_at,
+                        life_areas=_life_area_keys(item.life_areas),
                     )
                 )
             if changes.removed_ids:
@@ -5386,6 +5775,125 @@ class PostgresCheckInRepository:
             connection.execute(delete(check_ins).where(check_ins.c.user_id == user_id))
 
 
+class PostgresTierRepository:
+    """Stores the Tier for everyone and each User's own Tier in Postgres."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def get_for_everyone(self) -> EveryoneTier | None:
+        """Read the stored Tier for everyone.
+
+        Returns:
+            It with its last change; None while it was never set.
+        """
+        statement = select(
+            everyone_tier.c.tier, everyone_tier.c.changed_at, users.c.email
+        ).select_from(
+            everyone_tier.outerjoin(users, users.c.id == everyone_tier.c.changed_by)
+        )
+        with self._database.connect() as connection:
+            row = connection.execute(statement).first()
+        if row is None:
+            return None
+        return EveryoneTier(
+            tier=Tier(row.tier), changed_by_email=row.email, changed_at=row.changed_at
+        )
+
+    def save_for_everyone(
+        self, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save the Tier for everyone.
+
+        Args:
+            tier: The Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        values = {
+            "tier": tier.value,
+            "changed_at": changed_at,
+            "changed_by": changed_by,
+        }
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(everyone_tier)
+                .values(id=True, **values)
+                .on_conflict_do_update(index_elements=["id"], set_=values)
+            )
+
+    def list_for_users(self, user_ids: Sequence[UUID]) -> dict[UUID, OwnTier]:
+        """Read many Users' own Tiers, in one query.
+
+        Args:
+            user_ids: The Users.
+
+        Returns:
+            Each User's own Tier; a User following everyone's is left out.
+        """
+        statement = (
+            select(
+                user_tiers.c.user_id,
+                user_tiers.c.tier,
+                user_tiers.c.changed_at,
+                users.c.email,
+            )
+            .select_from(
+                user_tiers.outerjoin(users, users.c.id == user_tiers.c.changed_by)
+            )
+            .where(user_tiers.c.user_id.in_(user_ids))
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return {
+            row.user_id: OwnTier(
+                tier=Tier(row.tier),
+                changed_by_email=row.email,
+                changed_at=row.changed_at,
+            )
+            for row in rows
+        }
+
+    def save_for_user(
+        self, user_id: UUID, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save a User's own Tier.
+
+        Args:
+            user_id: The User.
+            tier: Their own Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        values = {
+            "tier": tier.value,
+            "changed_at": changed_at,
+            "changed_by": changed_by,
+        }
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(user_tiers)
+                .values(user_id=user_id, **values)
+                .on_conflict_do_update(index_elements=["user_id"], set_=values)
+            )
+
+    def remove_for_user(self, user_id: UUID) -> None:
+        """Remove a User's own Tier, so they follow everyone's.
+
+        Args:
+            user_id: The User.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(user_tiers).where(user_tiers.c.user_id == user_id)
+            )
+
+
 class PostgresFeatureSwitchRepository:
     """Stores each Feature's switches, for everyone and per User, in Postgres."""
 
@@ -6324,6 +6832,40 @@ class PostgresObservationRepository:
             ).first()
         return found is not None
 
+    def get(self, observation_id: UUID) -> Observation | None:
+        """Read one Observation.
+
+        Args:
+            observation_id: The Observation's ID.
+
+        Returns:
+            The Observation; None if it is gone.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                select(observations).where(observations.c.id == observation_id)
+            ).first()
+        return _to_observation(row) if row is not None else None
+
+    def list_for_messages(self, message_ids: Sequence[UUID]) -> list[Observation]:
+        """List the Observations already kept from some messages.
+
+        Args:
+            message_ids: The messages.
+
+        Returns:
+            The Observations that came from them, oldest first.
+        """
+        if not message_ids:
+            return []
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(observations)
+                .where(observations.c.message_id.in_(list(message_ids)))
+                .order_by(observations.c.occurred_at)
+            ).all()
+        return [_to_observation(row) for row in rows]
+
     def list_closest_earlier(
         self,
         user_id: UUID,
@@ -6991,6 +7533,10 @@ def _build_repositories(
         reply_plans=PostgresReplyPlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
+        life_map=PostgresLifeMapRepository(database),
+        journeys=PostgresJourneyRepository(database),
+        reflections=PostgresReflectionRepository(database),
+        change_plans=PostgresChangePlanRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
         formulations=PostgresFormulationRepository(database),
@@ -7003,6 +7549,7 @@ def _build_repositories(
         personal_stickers=PostgresPersonalStickerRepository(database),
         check_ins=PostgresCheckInRepository(database),
         feature_switches=PostgresFeatureSwitchRepository(database),
+        tiers=PostgresTierRepository(database),
         pending_auth_account_deletions=PostgresPendingAuthAccountDeletionRepository(
             database
         ),

@@ -35,6 +35,10 @@ const users: AdminUser[] = [
       supported_and_relevant: 0,
       set_aside: 0,
     },
+    journey_counts: { active: 0, paused: 0, ended: 0 },
+    journey_steps_reached: 0,
+    reflection_count: 0,
+    tier: "understand",
     has_portrait: false,
   },
 ];

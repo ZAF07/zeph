@@ -1,15 +1,15 @@
 import type {
   ApiClient,
   DaySummary,
+  LifeMapArea,
   LifeThread,
   Pattern,
   MemoryGroup,
-  MoveOutcome,
   SharedPhoto,
   UserPortrait,
 } from "@/lib/api-client";
 
-/** Alex's Memory Items, as drawn in `Memories.html` and `M-Memories.html`. */
+/** Alex's Memory Items, as drawn in `Memories--tab-facts.html`. */
 const memoryGroups: MemoryGroup[] = [
   {
     category: "Goals",
@@ -63,7 +63,7 @@ const memoryGroups: MemoryGroup[] = [
   },
 ];
 
-/** Alex's User Portrait, as drawn in `Memories--tab-about.html`. */
+/** Alex's User Portrait, as drawn in `Memories.html` and `M-Memories.html`. */
 const portrait: UserPortrait = {
   text: "Alex works hard and measures himself by momentum, which makes rest feel like a risk. He is weighing a bigger change and wants to be sure it is a choice and not an escape. He responds well to direct questions.",
   updated_at: "2026-11-12T22:00:00+08:00",
@@ -118,18 +118,84 @@ const patterns: Pattern[] = [
   },
 ];
 
-/** Alex's Move Outcomes, as drawn in `Memories--tab-helps.html`. */
-const moveOutcomes: MoveOutcome[] = [
+/**
+ * A life area of Alex's Life Map that Zeph knows nothing about yet.
+ *
+ * @param area - The life area's key.
+ * @param name - Its name.
+ * @param description - What belongs in it.
+ * @returns The life area with nothing known.
+ */
+function unknownArea(
+  area: LifeMapArea["area"],
+  name: string,
+  description: string,
+): LifeMapArea {
+  return { area, name, description, known: null, updated_at: null };
+}
+
+/** Alex's Life Map, as drawn in `Memories.html` and `M-Memories.html`. */
+const lifeMap: LifeMapArea[] = [
   {
-    id: "design-outcome-1",
-    move: "Ask a question",
-    role: "lead",
-    situation: "Worried about a review the day before",
-    feeling: "Anxious, restless",
-    result: "helped",
-    why: "Separating what he controls from what he doesn't calmed him down",
-    made_at: "2026-11-11T20:00:00+08:00",
+    area: "work",
+    name: "Work and career",
+    description:
+      "Their job or studies, the people there and where they want it to go.",
+    known:
+      "Started a new job a few weeks ago and has been running on autopilot since. Prepared carefully for his performance review, and it went better than feared.",
+    updated_at: "2026-11-12T22:00:00+08:00",
   },
+  {
+    area: "family",
+    name: "Family",
+    description:
+      "Parents, siblings, children and other relatives, and how they get on.",
+    known: "Wants more patience with his father.",
+    updated_at: "2026-11-02T20:00:00+08:00",
+  },
+  unknownArea(
+    "partner",
+    "Partner",
+    "Their partner or love life: who, how it is going and what they want.",
+  ),
+  unknownArea(
+    "friends",
+    "Friends",
+    "Their friends and social life, and who they lean on.",
+  ),
+  unknownArea(
+    "health",
+    "Health",
+    "Body and mind: conditions, sleep, food, exercise and how they cope.",
+  ),
+  unknownArea(
+    "money",
+    "Money",
+    "How they stand with money: income, worries, debts and savings.",
+  ),
+  unknownArea(
+    "home",
+    "Home",
+    "Where and with whom they live, pets included, and how home feels.",
+  ),
+  unknownArea(
+    "interests",
+    "Interests",
+    "What they do for fun and what they are into.",
+  ),
+  {
+    area: "goals",
+    name: "Goals and ambitions",
+    description: "What they are working toward and want their life to become.",
+    known:
+      "Wants to rest without feeling he is falling behind. Weighing whether to move into a van and travel for a while, and whether that would be a choice or an escape.",
+    updated_at: "2026-11-12T22:00:00+08:00",
+  },
+  unknownArea(
+    "values",
+    "Values",
+    "What matters most to them and what they believe about living well.",
+  ),
 ];
 
 /** Alex's Day Summaries, as drawn in `Memories--tab-summaries.html`. */
@@ -165,9 +231,9 @@ const sharedPhotos: SharedPhoto[] = [
 export const memoriesFixtures: Partial<ApiClient> = {
   listMemoryGroups: async () => memoryGroups,
   getUserPortrait: async () => portrait,
+  listLifeMap: async () => lifeMap,
   listLifeThreads: async () => lifeThreads,
   listPatterns: async () => patterns,
-  listMoveOutcomes: async () => moveOutcomes,
   listDaySummaries: async () => summaries,
   listSharedPhotos: async () => sharedPhotos,
   getSharedPhotoImage: () => new Promise<Blob>(() => {}),

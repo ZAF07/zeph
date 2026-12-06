@@ -54,6 +54,11 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Runs the Formulation step alone on a made-up Pattern with the seed knowledge. It links the right knowledge entry, or none when nothing fits; the Judge checks the evidence, a competing explanation and that nothing reads as a diagnosis.",
     },
+    journey_judging: {
+      label: "Journey judging",
+      checks:
+        "Runs the Journey judging step alone on one Reflect step Zeph took. The step is reached or not as expected, and What I see now keeps a Reflection word for word in the User’s words, or none.",
+    },
   };
 
 /**

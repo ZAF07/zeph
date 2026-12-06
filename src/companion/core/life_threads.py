@@ -7,12 +7,18 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.life_map import (
+    describe_life_areas_to_tag,
+    list_life_areas,
+    read_life_areas,
+)
 from companion.core.memory_retrieval import format_day
 from companion.core.models import (
     BringUpWay,
     ChatLine,
     ChatRole,
     ConversationMessage,
+    LifeAreaDetails,
     LifeThread,
     LifeThreadToSave,
     MessageDirection,
@@ -41,6 +47,7 @@ logger = logging.getLogger(__name__)
 RECENT_TEXTS_TO_SEARCH = 3
 LONGEST_NAME_IN_WORDS = 3
 MOST_THREADS_AT_CONVERSATION_END = 10
+THREADS_TO_TAG = "Thread you start or update"
 REACTION_WORDS = {
     ThreadReaction.ENGAGED: "they engaged",
     ThreadReaction.CHANGED_SUBJECT: "they changed the subject",
@@ -579,7 +586,8 @@ def plan_thread_changes(
     An entry with a known Thread's number changes that Thread; one without a
     number starts a Thread if it has a title and story. An unknown number,
     a number already used, or a reaction for a Thread not brought up in this
-    Conversation is skipped.
+    Conversation is skipped. Each Thread takes the life areas its entry
+    names; a changed Thread whose entry names none keeps its areas.
 
     Args:
         entries: The Threads, as the model wrote them.
@@ -598,6 +606,7 @@ def plan_thread_changes(
             continue
         title, story = read_text(entry, "title"), read_text(entry, "story")
         people = read_people(entry)
+        life_areas = read_life_areas(entry.get("areas"))
         is_open = entry.get("open")
         number = entry.get("thread")
         if number is None:
@@ -613,6 +622,7 @@ def plan_thread_changes(
                     is_open=is_open if isinstance(is_open, bool) else True,
                     started_at=now,
                     updated_at=now,
+                    life_areas=life_areas or (),
                 )
             )
             continue
@@ -629,6 +639,7 @@ def plan_thread_changes(
             story=story or existing.story,
             people=people if people is not None else existing.people,
             is_open=is_open if isinstance(is_open, bool) else existing.is_open,
+            life_areas=life_areas or existing.life_areas,
             last_reaction=(
                 ThreadReaction(reaction)
                 if existing.id in raised_here
@@ -654,6 +665,7 @@ def describe_threads_to_keep(
     messages: list[ConversationMessage],
     now: datetime,
     time_zone: str | None,
+    life_areas: Sequence[LifeAreaDetails],
 ) -> str:
     """Write what the Life Thread keeping model is given.
 
@@ -663,9 +675,11 @@ def describe_threads_to_keep(
         messages: The Conversation's messages, oldest first.
         now: The current time.
         time_zone: The User's IANA time zone, for the days.
+        life_areas: Every life area's wording, to tag Threads with.
 
     Returns:
-        Today's date, the Threads and the Conversation.
+        Today's date, the life areas to tag Threads with, the Threads and
+        the Conversation.
     """
     thread_lines = "\n".join(
         f"[{number}] {describe_thread(thread, time_zone)}"
@@ -674,6 +688,7 @@ def describe_threads_to_keep(
     )
     return (
         f"Today: {format_day(now, time_zone)}\n\n"
+        f"{describe_life_areas_to_tag(life_areas, THREADS_TO_TAG)}\n\n"
         f"Life Threads Zeph follows that this may touch:\n"
         f"{thread_lines or 'None yet.'}\n\n"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
@@ -749,7 +764,12 @@ class LifeThreadKeeper:
         entries = self._ask(
             snapshot,
             describe_threads_to_keep(
-                known, raised_ids, messages, now, snapshot.user.time_zone
+                known,
+                raised_ids,
+                messages,
+                now,
+                snapshot.user.time_zone,
+                list_life_areas(self._repositories),
             ),
         )
         if entries is None:

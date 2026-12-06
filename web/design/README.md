@@ -42,7 +42,7 @@ Translate inline styles to Tailwind classes using the tokens, with arbitrary val
 | `Onboarding` | `/onboarding` | The file stacks all six steps, separated by dashed lines, so each is visible. The app shows one at a time, as now. `?design=all-steps` renders them stacked for the test. |
 | `ConnectTelegram` | `/connect-telegram` | Main card plus its other states. |
 | `Dashboard` | `/` signed in | Home. |
-| `Memories` + six `Memories--tab-*` | `/memories`, `?tab=` | Seven tabs, one visible at a time: Memories, About you, What's going on, Patterns, What helps you, Day Summaries, Photos. |
+| `Memories` + five `Memories--tab-*` | `/memories`, `?tab=` | Six tabs, one visible at a time: Life map, Patterns, What's going on, Facts, Day Summaries, Photos. |
 | `CheckIns`, `Account` | `/check-ins`, `/account` | |
 | `Plan` | `/plan` | To build. UI only. |
 | `Admin` | `/admin` | To build. Overview, replaces the redirect to Users. |
@@ -263,6 +263,14 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 |---|---|---|
 | 03 | The Patterns tab is back, after "What's going on", on every Memories tab row. Each Pattern is one card like a Life Thread's: name, status pill (Established is the cream pill; Emerging and Faded are outlined), description, then "situation → response". Delete only: no quotes, no sections, no switch. | every `Memories*` file, `Memories--tab-patterns`, `M-Memories--tab-patterns` |
 | 05 | User Memory is always on, so every drawn switch for it is gone: the "Memory on" switch and "Changed in chat" line in the Memories banner, the "Remember meaningful details" card on Account, the switch row on Onboarding's Memory step (now a plain notice headed "I remember what you share.") and the "Memories, switched off" sample in States. Home's note reads "Zeph remembers what you share." Landing and How it works no longer say "with permission" or "Turn memory off". | every `Memories*` file, `Account`, `M-Account`, `Onboarding`, `M-Onboarding`, `Dashboard`, `Dashboard--menu-folded`, `M-Dashboard`, `M-Menu`, `Landing`, `M-Landing`, `M-Landing--nav-open`, `HowItWorks`, `M-HowItWorks`, `States` |
+
+## Understand-reflect-act additions (6 Dec 2026)
+
+| Issue | What changed in the design | Reference files |
+|---|---|---|
+| 03 | No new parts. The Memories tab row is now Life map, Patterns, What's going on, Facts, Day Summaries, Photos. "What helps you" and "About you" are gone. The Life map tab opens the page: "What I know about you" (the old About you panel), then "Your life map" with one card per life area Zeph knows something about (a Life Thread's card with no pill: name, what Zeph knows, "Updated" day, delete), then one soft 14px line naming the areas with nothing yet. Facts is the old Memories panel. The line under the page heading names the Life Map. | every `Memories*` file; `Memories` and `M-Memories` (Life map), new `Memories--tab-facts`; `Memories--tab-about` and `Memories--tab-helps` removed |
+| 05 | Pricing names the Tiers: Understand, Reflect and Act, with the lines agreed in GRILL D26; prices stay. The Users side panel has a Tier row above "Features for this user": the User's Tier, "Follows everyone’s Tier" or "This user’s own Tier", and a select of Default (everyone's Tier) or one Tier. The Plan page and Home's Plan card show the User's Tier name and price in the app; in fixture mode they keep the drawn placeholders. Baselines for the changed files need rebuilding with `shoot.cjs`. | `Landing`, `M-Landing`, `M-Landing--nav-open`, `AdminUsers` |
+| 09 | No new parts. Home's journey row after "Your journey" and "What you’ve recognised" now holds "Your reflections" and, beside it, "Your change plans": a Reflection's row (the goal in their words; one soft line of the practice, how often, the tries, "Part of your life" when done and "Started" day; delete). Baselines rebuilt with a filtered `shoot.cjs`, as for issue 05. | `Dashboard`, `Dashboard--menu-folded`, `M-Dashboard`, `M-Menu` |
 
 ## Build order (the redesign, finished)
 

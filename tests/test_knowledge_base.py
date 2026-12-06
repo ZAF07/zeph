@@ -19,7 +19,7 @@ from companion.adapters.postgres.tables import (
     knowledge_versions,
 )
 from companion.core.knowledge_retrieval import fuse_rankings
-from companion.core.models import KnowledgeEntry
+from companion.core.models import KnowledgeEntry, KnowledgeType
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import (
     ChatModelCall,
@@ -243,13 +243,16 @@ def test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply(
             )
             .where(knowledge_items.c.slug == "perfectionism")
         ).one()
-    assert "[1] Perfectionism: Judging your own worth largely by" in shown
+    assert "[1] Perfectionism (construct): Judging your own worth largely by" in shown
     assert seeded_settings["knowledge_entries_per_reply"] == 3
     listed = shown.split("with what each is:\n")[1].split("\n\n")[0]
     assert 1 <= len(listed.splitlines()) <= 3
     instructions = reply_call.instructions
     assert seeded_settings["reply_knowledge_intro"] in instructions
-    assert f"Perfectionism (knowledge version {perfectionism.id}, v1, " in instructions
+    assert (
+        f"Perfectionism (construct, knowledge version {perfectionism.id}, v1, "
+        in instructions
+    )
     assert f"How it works: {perfectionism.mechanism}" in instructions
     assert "- Clinical perfectionism is the over-dependence of self-evaluation" in (
         instructions
@@ -279,7 +282,7 @@ def test_only_the_published_version_is_offered_never_a_retired_one_or_a_draft(
         client, chat_model, "how does the lantern breath go?", knowledge=[1]
     )
 
-    assert "[1] Lantern Breath: Breathe in for four counts." in shown
+    assert "[1] Lantern Breath (mechanism): Breathe in for four counts." in shown
     assert "seven counts" not in shown + reply_call.instructions
     assert "nine counts" not in shown + reply_call.instructions
     assert f"knowledge version {second_id}, v2" in reply_call.instructions
@@ -374,6 +377,7 @@ def entry(version_id: UUID, name: str) -> KnowledgeEntry:
         version_id=version_id,
         slug=name.lower(),
         name=name,
+        type=KnowledgeType.MECHANISM,
         version=1,
         framework=None,
         definition=f"{name} defined.",

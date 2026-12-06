@@ -1,0 +1,1472 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "rumination",
+    "name": "Rumination",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Rumination is going over your distress again and again, passively: dwelling on how bad you feel and on its possible causes and consequences, instead of solving the problem or doing something about it. It looks mostly back at what happened and why, which sets it apart from worry, which looks ahead to what might happen.",
+    "explanation": "From the inside it can feel like working something out: the person asks \"why do I feel like this?\" or \"why does this always happen to me?\", or replays a conversation wishing it had gone differently. In lab studies, people with low mood who ruminated felt they were gaining insight, which helps explain why it is hard to stop, even while their thinking grew more pessimistic. Some people do it alone, and some go over the same problem with a friend again and again. Zeph could explore what the person keeps coming back to, whether going over it has led to any answer or step, what they hope the thinking will give them, and how they feel afterwards.",
+    "mechanism": "Response styles theory says rumination keeps low mood going: it lets the mood colour thinking, gets in the way of solving problems and stops people from acting. In lab studies, low-mood people asked to ruminate became more pessimistic, came up with poorer solutions and were less willing to do pleasant things that might lift their mood, yet felt they were gaining insight. That sense of getting somewhere is the short-term pull; the cost is low mood that lasts, and in studies a ruminative style predicts later depression and anxiety, though it is not shown to cause them. One theory suggests that when this dwelling is repeated in the same places or moods, it can become a habit that those cues set off on their own.",
+    "components": [
+      {
+        "name": "Brooding",
+        "description": "A passive, judging going-over of your mood, such as asking why you always react this way or why you have problems others don't."
+      },
+      {
+        "name": "Reflection",
+        "description": "A deliberate turning inward to understand and solve a problem; whether this part is helpful is still debated."
+      }
+    ],
+    "indicators": [
+      "asks \"why do I always react this way?\" or \"why can't I handle things better?\" after a setback, again and again, without landing on an answer",
+      "keeps going back over a recent conversation or event hours or days later, wishing it had gone better",
+      "turns down a walk, a film or seeing friends because they \"need to figure out\" why they feel this way first",
+      "says going over it makes them feel they're \"getting somewhere\", but nothing changes and they take no step",
+      "talks the same problem over with the same friend for hours, again and again, and feels closer but no better",
+      "explains a setback at work or with a partner only by something being wrong with them"
+    ],
+    "applicability": [
+      "When someone describes going over a setback, a conversation or their low mood again and again, with \"why\" questions that lead nowhere.",
+      "When they say they can't move on or do anything until they have figured out why they feel this way, or turn down things that might lift their mood.",
+      "When the same problem keeps coming back, with a friend or with Zeph, without any step forward.",
+      "When low mood or anxiety seems to last longer because they keep dwelling on it."
+    ],
+    "limitations": [
+      "Little is known about how this develops. Studies of how rumination develops are few, mostly self-report and short, start measuring it only around the teen years, and mostly study mothers. The routes in origins are links found in groups, not causes, and Zeph never suggests or guesses where the pattern came from beyond them. One large study found no sign that parents pass it on by example, so Zeph never says someone learned it from a parent.",
+      "Part of the tendency may be inherited: in one study of adult twins, about 37 to 41% of the differences in rumination were linked to genes, and most of the rest to each person's own experiences. This describes groups, not one person; Zeph never says someone \"got it from\" anyone, or that genes decide it.",
+      "Often confused with worry. The two are closely related, and many people do both, but the one difference that has held up is that worry looks ahead (\"what if…?\") and rumination looks back (\"why did…?\"). It also overlaps with catastrophising (expecting the worst): one pain questionnaire counts rumination as a part of catastrophising.",
+      "Not all going over things is harmful. Thinking things over can help people recover from upsetting events and plan ahead, so thinking a lot about a recent loss is not on its own a sign of rumination. Whether it helps seems to depend on what the thoughts are about and the situation; one review proposes it also depends on whether they stay on \"why?\" or move to concrete \"how?\" steps.",
+      "The split into brooding and reflection is contested: in one community study reflection predicted less low mood a year later, but in people who are currently depressed the two parts blur. Zeph never tells someone their dwelling is \"just reflection, so it's fine\".",
+      "Most evidence is from questionnaires, which show links, not causes; the lab studies are short tasks, mostly with low-mood students; and much of the research comes from Western samples (one study found Korean students reported more brooding than US students). In studies a ruminative style predicts later depression and anxiety, but it is not shown to cause them in any one person. It is a way of thinking, not a diagnosis, and a match is a possibility to explore, never a fact about the person.",
+      "Myth: \"If I think about it long enough, I'll understand it and feel better.\" In lab studies, rumination made low-mood people more pessimistic and worse at solving problems, even though it felt like insight. Distraction is not a cure either: studies of it in daily life are mixed.",
+      "Myth: talking problems out with friends always helps. Going over the same problems again and again with a friend builds closeness but, in girls, predicted more depression and anxiety over time. Zeph never discourages talking to friends; only the over-and-over kind is linked to harm.",
+      "Myth: rumination is only a depression thing. It is also linked to anxiety, eating and substance problems, and more.",
+      "Myth: women ruminate and men don't. Women report a little more on average, but the difference is small and the two groups overlap a lot.",
+      "Myth: you can just stop thinking about it. Deliberately pushing thoughts away can backfire and bring on the very state of mind someone hoped to avoid, so Zeph never says \"just stop thinking about it\".",
+      "Myth: any looking inward is navel-gazing. Curious self-reflection and concrete, problem-focused thinking are not linked to the same harms as rumination."
+    ],
+    "aliases": [
+      "ruminating",
+      "brooding",
+      "dwelling",
+      "going over and over it",
+      "replaying things",
+      "overthinking the past",
+      "depressive rumination",
+      "ruminative response style"
+    ],
+    "origins": [
+      {
+        "route": "A run of stressful events",
+        "looked_like": "In the months after a run of stressful events, such as a break-up, an illness in the family or trouble at school or work, they may have noticed themselves going over things more than before. Studies link such stretches to more dwelling in the months that follow.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "route": "A harder childhood",
+        "looked_like": "Growing up may have been harder or more stressful for them than for many others. People who recall a harder childhood tend to ruminate more as adults, though this is a link found in groups, and memories of childhood can be coloured by how someone feels now.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "route": "Strict rules about feelings at home",
+        "looked_like": "As a young child there may have been little room to show anger or handle upsets in their own way. Some studies link this to more dwelling in the teen years, mostly in children prone to strong feelings, but a larger study found no such link.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "route": "Going over problems with a close friend",
+        "looked_like": "As a teenager they and a close friend may have spent hours going back over the same problems and bad feelings together, a kind of talk that often comes with a warm, close friendship. In some studies it is linked to more dwelling alone later on.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "route": "Starting out prone to strong feelings",
+        "looked_like": "From early on they may have reacted strongly to upsets, more than other children around them. In one group of families followed from birth, babies rated as prone to strong negative feelings went on to ruminate somewhat more as teenagers.",
+        "fact_check_id": "FC-022"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "nolen-hoeksema-1991",
+      "title": "Responses to depression and their effects on the duration of depressive episodes",
+      "authors": [
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.100.4.569",
+      "url": "https://doi.org/10.1037/0021-843x.100.4.569",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "stade-ruscio-2023",
+      "title": "A Meta-Analysis of the Relationship Between Worry and Rumination",
+      "authors": [
+        "Elizabeth C. Stade",
+        "Ayelet Meron Ruscio"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1177/21677026221131309",
+      "url": "https://doi.org/10.1177/21677026221131309",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychological Science",
+        "accessed_copy": "Lab copy on web.sas.upenn.edu (Ruscio lab), introduction read"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-2008",
+      "title": "Rethinking Rumination",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Blair E. Wisco",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "url": "https://doi.org/10.1111/j.1745-6924.2008.00088.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "whitmer-gotlib-2011",
+      "title": "Brooding and Reflection Reconsidered: A Factor Analytic Examination of Rumination in Currently Depressed, Formerly Depressed, and Never Depressed Individuals",
+      "authors": [
+        "Anson Whitmer",
+        "Ian H. Gotlib"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-011-9361-3",
+      "url": "https://doi.org/10.1007/s10608-011-9361-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "accessed_copy": "Lab copy on web.stanford.edu (Gotlib lab), pp. 99-100 and Table 2 read"
+      }
+    },
+    {
+      "key": "treynor-2003",
+      "title": "Rumination Reconsidered: A Psychometric Analysis",
+      "authors": [
+        "Wendy Treynor",
+        "Richard Gonzalez",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1023/a:1023910315561",
+      "url": "https://doi.org/10.1023/a:1023910315561",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "lyubomirsky-1995",
+      "title": "Effects of self-focused rumination on negative thinking and interpersonal problem solving",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.69.1.176",
+      "url": "https://doi.org/10.1037/0022-3514.69.1.176",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "watkins-roberts-2020",
+      "title": "Reflecting on rumination: Consequences, causes, mechanisms and treatment of rumination",
+      "authors": [
+        "Edward R. Watkins",
+        "Henrietta Roberts"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1016/j.brat.2020.103573",
+      "url": "https://doi.org/10.1016/j.brat.2020.103573",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy",
+        "interest_note": "Watkins reports royalties and fees from rumination-focused CBT."
+      }
+    },
+    {
+      "key": "lyubomirsky-1993",
+      "title": "Self-perpetuating properties of dysphoric rumination",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.65.2.339",
+      "url": "https://doi.org/10.1037/0022-3514.65.2.339",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "watkins-nolen-hoeksema-2014",
+      "title": "A habit-goal framework of depressive rumination",
+      "authors": [
+        "Edward R. Watkins",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0035540",
+      "url": "https://doi.org/10.1037/a0035540",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-2000",
+      "title": "The role of rumination in depressive disorders and mixed anxiety/depressive symptoms",
+      "authors": [
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.109.3.504",
+      "url": "https://doi.org/10.1037/0021-843x.109.3.504",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "nolen-hoeksema-morrow-1991",
+      "title": "A prospective study of depression and posttraumatic stress symptoms after a natural disaster: The 1989 Loma Prieta earthquake",
+      "authors": [
+        "Susan Nolen-Hoeksema",
+        "Jannay Morrow"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.61.1.115",
+      "url": "https://doi.org/10.1037/0022-3514.61.1.115",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "aldao-2010",
+      "title": "Emotion-regulation strategies across psychopathology: A meta-analytic review",
+      "authors": [
+        "Amelia Aldao",
+        "Susan Nolen-Hoeksema",
+        "Susanne Schweizer"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2009.11.004",
+      "url": "https://doi.org/10.1016/j.cpr.2009.11.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "mclaughlin-2011",
+      "title": "Rumination as a transdiagnostic factor in depression and anxiety",
+      "authors": [
+        "Katie A. McLaughlin",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2010.12.006",
+      "url": "https://doi.org/10.1016/j.brat.2010.12.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "watkins-2005",
+      "title": "Comparisons between rumination and worry in a non-clinical population",
+      "authors": [
+        "Ed Watkins",
+        "Michelle Moulds",
+        "Bundy Mackintosh"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2004.11.008",
+      "url": "https://doi.org/10.1016/j.brat.2004.11.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "rood-2009",
+      "title": "The influence of emotion-focused rumination and distraction on depressive symptoms in non-clinical youth: A meta-analytic review",
+      "authors": [
+        "Lea Rood",
+        "Jeffrey Roelofs",
+        "Susan M. Bögels",
+        "Susan Nolen-Hoeksema",
+        "Erik Schouten"
+      ],
+      "publication_year": 2009,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2009.07.001",
+      "url": "https://doi.org/10.1016/j.cpr.2009.07.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "castro-2024",
+      "title": "The effect of parenting behaviours on adolescents’ rumination: a systematic review of longitudinal studies",
+      "authors": [
+        "Tiago Castro",
+        "Tiago Miguel Pinto",
+        "Ana Morais",
+        "Raquel Costa",
+        "Inês Jongenelen",
+        "Diogo Lamela"
+      ],
+      "publication_year": 2024,
+      "type": "review",
+      "doi": "10.1007/s00787-023-02309-2",
+      "url": "https://doi.org/10.1007/s00787-023-02309-2",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Child & Adolescent Psychiatry",
+        "accessed_copy": "Full text on PubMed Central (PMC11588890)"
+      }
+    },
+    {
+      "key": "watkins-2008",
+      "title": "Constructive and unconstructive repetitive thought",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1037/0033-2909.134.2.163",
+      "url": "https://doi.org/10.1037/0033-2909.134.2.163",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "trapnell-campbell-1999",
+      "title": "Private self-consciousness and the five-factor model of personality: Distinguishing rumination from reflection",
+      "authors": [
+        "Paul D. Trapnell",
+        "Jennifer D. Campbell"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.2.284",
+      "url": "https://doi.org/10.1037/0022-3514.76.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kwon-2013",
+      "title": "Cultural and gender differences in emotion regulation: Relation to depression",
+      "authors": [
+        "Hoin Kwon",
+        "K. Lira Yoon",
+        "Jutta Joormann",
+        "Jung-Hye Kwon"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2013.792244",
+      "url": "https://doi.org/10.1080/02699931.2013.792244",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition & Emotion"
+      }
+    },
+    {
+      "key": "hilt-2012",
+      "title": "Early family context and development of adolescent ruminative style: Moderation by temperament",
+      "authors": [
+        "Lori M. Hilt",
+        "Jeffrey M. Armstrong",
+        "Marilyn J. Essex"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2011.621932",
+      "url": "https://doi.org/10.1080/02699931.2011.621932",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion",
+        "accessed_copy": "Full text on PubMed Central (PMC3292851)"
+      }
+    },
+    {
+      "key": "michl-2013",
+      "title": "Rumination as a mechanism linking stressful life events to symptoms of depression and anxiety: Longitudinal evidence in early adolescents and adults",
+      "authors": [
+        "Louisa C. Michl",
+        "Katie A. McLaughlin",
+        "Kathrine Shepherd",
+        "Susan Nolen-Hoeksema"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031994",
+      "url": "https://doi.org/10.1037/a0031994",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "dunning-2022",
+      "title": "Intergenerational Transmission of Rumination via Parenting Behaviors and Family Characteristics: The Impact on Adolescent Internalizing Symptoms",
+      "authors": [
+        "Erin E. Dunning",
+        "Samantha Birk",
+        "Thomas M. Olino",
+        "Lauren B. Alloy"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s10578-020-01104-3",
+      "url": "https://doi.org/10.1007/s10578-020-01104-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Psychiatry & Human Development"
+      }
+    },
+    {
+      "key": "miu-2022",
+      "title": "Emotion regulation as mediator between childhood adversity and psychopathology: A meta-analysis",
+      "authors": [
+        "Andrei C. Miu",
+        "Aurora Szentágotai-Tătar",
+        "Róbert Balázsi",
+        "Diana Nechita",
+        "Ioana Bunea",
+        "Seth D. Pollak"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2022.102141",
+      "url": "https://doi.org/10.1016/j.cpr.2022.102141",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "spasojevic-alloy-2002",
+      "title": "Who Becomes a Depressive Ruminator? Developmental Antecedents of Ruminative Response Style",
+      "authors": [
+        "Jelena Spasojević",
+        "Lauren B. Alloy"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1891/jcop.16.4.405.52529",
+      "url": "https://doi.org/10.1891/jcop.16.4.405.52529",
+      "publisher": "Springer Publishing Company",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cognitive Psychotherapy"
+      }
+    },
+    {
+      "key": "stone-gibb-2015",
+      "title": "Brief report: Preliminary evidence that co-rumination fosters adolescents' depression risk by increasing rumination",
+      "authors": [
+        "Lindsey B. Stone",
+        "Brandon E. Gibb"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.adolescence.2014.10.008",
+      "url": "https://doi.org/10.1016/j.adolescence.2014.10.008",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "felton-2019",
+      "title": "Talking Together, Thinking Alone: Relations among Co-Rumination, Peer Relationships, and Rumination",
+      "authors": [
+        "Julia W. Felton",
+        "David A. Cole",
+        "Mazneen Havewala",
+        "Gretchen Kurdziel",
+        "Victoria Brown"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-018-0937-z",
+      "url": "https://doi.org/10.1007/s10964-018-0937-z",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence",
+        "accessed_copy": "Full text on PubMed Central (PMC6441632)"
+      }
+    },
+    {
+      "key": "rose-2002",
+      "title": "Co-Rumination in the Friendships of Girls and Boys",
+      "authors": [
+        "Amanda J Rose"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1111/1467-8624.00509",
+      "url": "https://doi.org/10.1111/1467-8624.00509",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Development"
+      }
+    },
+    {
+      "key": "mezulis-2011",
+      "title": "Rumination Mediates the Relationship between Infant Temperament and Adolescent Depressive Symptoms",
+      "authors": [
+        "Amy H. Mezulis",
+        "Heather A. Priess",
+        "Janet Shibley Hyde"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1155/2011/487873",
+      "url": "https://doi.org/10.1155/2011/487873",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Depression Research and Treatment"
+      }
+    },
+    {
+      "key": "johnson-2014",
+      "title": "Genetic and environmental influences on rumination and its covariation with depression",
+      "authors": [
+        "Daniel P. Johnson",
+        "Mark A. Whisman",
+        "Robin P. Corley",
+        "John K. Hewitt",
+        "Naomi P. Friedman"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2014.881325",
+      "url": "https://doi.org/10.1080/02699931.2014.881325",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "rose-2007",
+      "title": "Prospective associations of co-rumination with friendship and emotional adjustment: Considering the socioemotional trade-offs of co-rumination",
+      "authors": [
+        "Amanda J. Rose",
+        "Wendy Carlson",
+        "Erika M. Waller"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.43.4.1019",
+      "url": "https://doi.org/10.1037/0012-1649.43.4.1019",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "johnson-whisman-2013",
+      "title": "Gender differences in rumination: A meta-analysis",
+      "authors": [
+        "Daniel P. Johnson",
+        "Mark A. Whisman"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.paid.2013.03.019",
+      "url": "https://doi.org/10.1016/j.paid.2013.03.019",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "wenzlaff-wegner-2000",
+      "title": "Thought Suppression",
+      "authors": [
+        "Richard M. Wenzlaff",
+        "Daniel M. Wegner"
+      ],
+      "publication_year": 2000,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.51.1.59",
+      "url": "https://doi.org/10.1146/annurev.psych.51.1.59",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "sullivan-1995",
+      "title": "The Pain Catastrophizing Scale: Development and validation",
+      "authors": [
+        "Michael J. L. Sullivan",
+        "Scott R. Bishop",
+        "Jayne Pivik"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/1040-3590.7.4.524",
+      "url": "https://doi.org/10.1037/1040-3590.7.4.524",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Assessment"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Rumination is going over your distress again and again, passively: dwelling on how you feel and on its possible causes and consequences, rather than solving the problem or doing something about it.",
+      "scope": "Adults and teenagers; the research meaning, which is narrower than everyday 'overthinking'.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "In everyday speech people 'ruminate' on anything; the research is about dwelling on distress."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines ruminative responses as focusing on symptoms and their possible causes and consequences, contrasted with taking action to distract.",
+          "source_excerpt": "focusing on their symptoms and the possible causes and consequences of their symptoms"
+        },
+        {
+          "source": "stade-ruscio-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "A separate lab describes rumination as repetitive negative thinking about feelings or past events.",
+          "source_excerpt": "repetitive negative thinking about one's feelings or past events"
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States response styles theory: rumination gets in the way of action and problem solving.",
+          "source_excerpt": "interferes with instrumental behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "A widely used 10-item questionnaire splits rumination into two parts: brooding, a passive and judging going-over of your mood, and reflection, a deliberate turning inward to understand and solve the problem.",
+      "scope": "Adults in community and clinical samples who filled in the Ruminative Responses Scale.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Known mainly through a later paper's account of the original study."
+      ],
+      "evidence": [
+        {
+          "source": "whitmer-gotlib-2011",
+          "stance": "supports",
+          "source_locator": "p. 99",
+          "evidence_summary": "Reports Treynor et al.'s definitions of brooding and reflection and the two five-item factors.",
+          "source_excerpt": "defined brooding as passive and judgmental pondering of one's mood"
+        },
+        {
+          "source": "treynor-2003",
+          "stance": "supports",
+          "source_locator": "Whole article",
+          "evidence_summary": "The original psychometric study that proposed the two parts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "Whether reflection is the healthy part is contested. In one large community study, brooding predicted more low mood a year later while reflection predicted less; but in people who are currently depressed, the two parts blur together.",
+      "scope": "One community sample of 1,328 adults, plus a later study of currently, formerly and never depressed adults.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The 'reflection helps' result is one sample, read through a later paper's summary.",
+        "Reflection still went with more low mood at the time."
+      ],
+      "evidence": [
+        {
+          "source": "whitmer-gotlib-2011",
+          "stance": "supports",
+          "source_locator": "p. 99 and Abstract",
+          "evidence_summary": "Summarises Treynor's one-year results and reports that the two parts are not distinct in currently depressed people.",
+          "source_excerpt": "the distinction between brooding and reflection is blurred in currently depressed individuals"
+        },
+        {
+          "source": "treynor-2003",
+          "stance": "supports",
+          "source_locator": "Whole article",
+          "evidence_summary": "The original community study with the one-year follow-up.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "Response styles theory says rumination keeps low mood going: it lets the mood colour thinking, gets in the way of problem solving and stops people from acting. In lab studies, low-mood people who ruminated solved problems worse than those who distracted themselves.",
+      "scope": "The theory is about adults; the lab studies used short tasks, mostly with low-mood students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Most of the lab work comes from one research group."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States how ruminative responses are thought to prolong low mood.",
+          "source_excerpt": "allow the depressed mood to negatively bias thinking and interfere with instrumental behavior and problem-solving"
+        },
+        {
+          "source": "lyubomirsky-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low-mood students asked to ruminate gave more pessimistic explanations and poorer solutions than those asked to distract.",
+          "source_excerpt": "generated less effective solutions to interpersonal problems"
+        },
+        {
+          "source": "watkins-roberts-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A separate author gives the same account of how rumination keeps low mood going.",
+          "source_excerpt": "magnifying and prolonging negative mood states, interfering with problem-solving and instrumental behaviour"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "finding",
+      "statement": "In lab studies, low-mood people asked to ruminate saw things in a more negative, biased way, were more pessimistic about their future and gave the most pessimistic explanations for their problems.",
+      "scope": "Short lab tasks with low-mood students, from one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Lab tasks last minutes; real-life dwelling may differ."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ruminating low-mood participants endorsed more negative interpretations and were more pessimistic about the future.",
+          "source_excerpt": "more pessimistic about positive events in their future"
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review concludes rumination makes negative thinking worse and harms problem solving.",
+          "source_excerpt": "enhances negative thinking, impairs problem solving"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In lab studies, low-mood people asked to ruminate felt they were gaining insight into their problems, yet were less willing to do pleasant, distracting things, even ones they expected to enjoy. Low mood without rumination did not do this.",
+      "scope": "Lab and questionnaire studies with low-mood students, from one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short lab tasks; one research group."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ruminating low-mood participants felt they were gaining insight and were less willing to do pleasant activities; low mood alone had neither effect.",
+          "source_excerpt": "would feel they were gaining insight"
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review: rumination gets in the way of action.",
+          "source_excerpt": "interferes with instrumental behavior"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "One theory suggests that when dwelling on unmet goals is repeated in the same settings, such as a place or a mood, it can become a mental habit that those cues set off on their own, and that is hard to change.",
+      "scope": "A proposed theory; not yet tested as a whole.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Both papers share a first author who earns fees from a rumination therapy.",
+        "It is a theory of what keeps rumination going, not of where it comes from."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-nolen-hoeksema-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that repeated self-focused thinking about goal gaps in the same context can become a habit cued by context.",
+          "source_excerpt": "with repetition in the same context, episodes of self-focused repetitive thought triggered by goal discrepancies can become habitual"
+        },
+        {
+          "source": "watkins-roberts-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the same model: dwelling on problem goals becoming a learnt habit.",
+          "source_excerpt": "dwelling on problematic goals developing into a learnt habit"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "A ruminative style predicts later depression: in community adults it predicted new episodes of depression and more anxiety, and students who already ruminated before a 1989 earthquake felt more low and stressed afterwards.",
+      "scope": "Community adults and 137 US students; mostly one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Predicts, not causes.",
+        "In young people, links were not stable once earlier low mood was taken into account."
+      ],
+      "evidence": [
+        {
+          "source": "nolen-hoeksema-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination predicted depressive disorders, including new episodes, and anxiety symptoms.",
+          "source_excerpt": "new onsets of depressive episodes"
+        },
+        {
+          "source": "nolen-hoeksema-morrow-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Students with a ruminative style measured before the earthquake had more symptoms at both follow-ups.",
+          "source_excerpt": "more depression and stress symptoms for both follow-ups"
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review: rumination more consistently predicts the start of depression than how long it lasts.",
+          "source_excerpt": "more consistently predict the onset of depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Rumination is not only about depression. In a meta-analysis of 114 studies, it had the largest link to problems with anxiety, low mood, eating and drinking or drug use of six ways of handling feelings, and it helps explain why depression and anxiety often come together.",
+      "scope": "Mostly questionnaire studies of adults and teenagers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Mostly measured at one time point, so these are links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 114 studies, rumination showed a large effect size, the largest of the strategies studied.",
+          "source_excerpt": "a large effect size for rumination"
+        },
+        {
+          "source": "mclaughlin-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination accounted for the overlap of depression and anxiety in teenagers and partly in adults.",
+          "source_excerpt": null
+        },
+        {
+          "source": "watkins-roberts-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes rumination as a vulnerability across many mental health problems.",
+          "source_excerpt": "transdiagnostic mental health vulnerability"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Worry and rumination are closely related but not the same: across many studies, people who do one tend to do the other, but far from always. The only difference that has held up is that worry looks to the future and rumination to the past.",
+      "scope": "719 effect sizes from about 69,000 people, all self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The past-future difference may partly come from how the two are defined for people filling in questionnaires."
+      ],
+      "evidence": [
+        {
+          "source": "stade-ruscio-2023",
+          "stance": "supports",
+          "source_locator": "Abstract and introduction",
+          "evidence_summary": "Meta-analysis finds the two closely related but not the same; temporal orientation is the one replicated difference.",
+          "source_excerpt": "closely related but nonredundant constructs"
+        },
+        {
+          "source": "watkins-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 149 women, rumination and worry differed on past and future orientation.",
+          "source_excerpt": "future orientation, past orientation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Most of the evidence comes from self-report questionnaires, which show links rather than causes; the lab studies are short tasks, often with students; and in young people, links with later depression were not stable once earlier depression was counted.",
+      "scope": "The rumination research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "rood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Youth effect sizes were not stable after controlling for earlier depression.",
+          "source_excerpt": "should be interpreted with considerable caution"
+        },
+        {
+          "source": "castro-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The reviewed studies relied mostly on self-reports.",
+          "source_excerpt": "The studies relied mostly on self-reports"
+        },
+        {
+          "source": "lyubomirsky-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lab studies used brief inductions with low-mood and other students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Not all repeated thinking about yourself is harmful. Thinking things over can help people recover from upsetting events and plan ahead; whether it helps depends on the content and the situation, and one review proposes it also matters whether it stays on 'why?' or moves to 'how?'.",
+      "scope": "Reviews and questionnaire research with adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The 'why' versus 'how' principle is a review's proposal."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repeated thought can help recovery and planning; principles include content, context and abstract versus concrete thinking.",
+          "source_excerpt": "recovery from upsetting and traumatic events"
+        },
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Curious self-reflection and anxious rumination are distinct dispositions.",
+          "source_excerpt": "two unrelated, motivationally distinct dispositions--rumination and reflection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Much of the research comes from Western samples. In one study, Korean students reported more brooding than US students, and the links between ways of handling feelings and low mood differed by culture.",
+      "scope": "One study of 380 students in Seoul and 384 in Miami.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One two-country student study."
+      ],
+      "evidence": [
+        {
+          "source": "kwon-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Korean students reported more brooding than American students; links with depression differed by culture.",
+          "source_excerpt": "reported more frequent use of brooding"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Little is known about how rumination develops. Developmental studies are few, mostly self-report and short, start measuring rumination only around the teen years, and mostly study mothers.",
+      "scope": "Developmental research on rumination.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "hilt-2012",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Authors say very little is known about how rumination develops.",
+          "source_excerpt": "We know very little about the development of rumination"
+        },
+        {
+          "source": "michl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes little research on what leads to a ruminative style.",
+          "source_excerpt": "a dearth of research examining factors that might lead to a ruminative response style"
+        },
+        {
+          "source": "dunning-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that the development of rumination is not well understood.",
+          "source_excerpt": "the development of rumination is not well understood"
+        },
+        {
+          "source": "castro-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes mostly self-report, varied methods and a focus on mothers.",
+          "source_excerpt": "methodological heterogeneity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "Rumination often rises after a run of stressful life events: in two samples followed over 7 to 12 months, young teenagers and adults who reported more stressful events went on to ruminate more.",
+      "scope": "1,065 early adolescents over 7 months and 1,132 adults over 12 months; all self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Months, not childhood.",
+        "A link, not proof that stress causes it."
+      ],
+      "evidence": [
+        {
+          "source": "michl-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In both samples, reported stressful events were linked over time to more rumination.",
+          "source_excerpt": "self-reported exposure to stressful life events was associated longitudinally with increased engagement in rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "Rumination is more common in people who report a harder childhood: a meta-analysis of 215 studies linked childhood hardship to a habit of ruminating, and college students who recalled a harder childhood ruminated more.",
+      "scope": "Mostly adults recalling childhood, in studies done at one point in time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Memories of childhood can be coloured by how someone feels now.",
+        "Childhood hardship is a broad category; it says nothing about what happened to one person."
+      ],
+      "evidence": [
+        {
+          "source": "miu-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Childhood adversity was linked to habitual rumination across 215 studies.",
+          "source_excerpt": "childhood adversity was positively associated with"
+        },
+        {
+          "source": "spasojevic-alloy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 137 college students, recalled childhood hardship went with a ruminative style.",
+          "source_excerpt": "were all related to ruminative response style"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Findings are mixed on homes with strict rules about feelings. Some studies link it, such as a child not being allowed to get angry with a parent, to more rumination as a teen, mostly in children prone to strong feelings; a larger study found no link.",
+      "scope": "A few longitudinal studies of children and teens, mostly reported by mothers.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Small effect in one group of families; a larger study of 629 teens found no such link.",
+        "A link, not a cause, and not a judgement of any parent."
+      ],
+      "evidence": [
+        {
+          "source": "hilt-2012",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Rules about feelings reported at age 4 and a half predicted slightly more rumination at 13 to 15, only in children high in negative feelings.",
+          "source_excerpt": "I do not allow my child to get angry with me"
+        },
+        {
+          "source": "castro-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Review of 9 longitudinal studies: controlling and critical parenting was linked to more teen rumination, with mixed methods.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dunning-2022",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 629 teens, neither parenting nor family characteristics predicted rumination.",
+          "source_excerpt": "Neither parenting behaviors nor family characteristics predicted adolescent rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "There is no good evidence that parents pass rumination on by example: in one large study of 629 teenagers, mothers' own rumination did not predict their child's rumination a year later.",
+      "scope": "One large study, mostly mothers, over one year.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study; fathers were barely studied."
+      ],
+      "evidence": [
+        {
+          "source": "dunning-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mothers' rumination did not predict teens' rumination.",
+          "source_excerpt": "Maternal rumination was not predictive of adolescent rumination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "Talking problems over and over with a close friend (co-rumination) is linked to a teenager's own rumination rising later: two studies that followed teens found this, though one other found the reverse direction.",
+      "scope": "Teenagers followed over months; self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One earlier study found rumination came first and co-rumination followed."
+      ],
+      "evidence": [
+        {
+          "source": "stone-gibb-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 201 high-school freshmen, co-rumination predicted more rumination six months later.",
+          "source_excerpt": "co-rumination predicted prospective increases in rumination"
+        },
+        {
+          "source": "felton-2019",
+          "stance": "supports",
+          "source_locator": "Abstract and results",
+          "evidence_summary": "In 360 young people, co-rumination predicted later rumination, not the reverse.",
+          "source_excerpt": "initial elevations in co-rumination predicted increases in rumination for all youth"
+        },
+        {
+          "source": "rose-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines co-rumination as going over problems and negative feelings together with a friend.",
+          "source_excerpt": "extensively discussing and revisiting problems"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "Babies their mothers rated as prone to strong negative feelings at age 1 went on to ruminate more as teenagers, and temperament also changed how strongly home life was linked to later rumination.",
+      "scope": "One group of US families followed from birth; temperament rated by mothers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Both studies appear to come from the same group of families."
+      ],
+      "evidence": [
+        {
+          "source": "mezulis-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 301 youths followed from birth, rumination linked infant negative emotionality to later low mood.",
+          "source_excerpt": "rumination significantly mediated the association between infancy NE and age 15 depressive symptoms"
+        },
+        {
+          "source": "hilt-2012",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Temperament moderated the links between early family life and teen rumination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "Part of the tendency to ruminate may be inherited: in 663 adult twins, about 37 to 41% of the differences in rumination were linked to genes, and most of the rest to each twin's own experiences.",
+      "scope": "One sample of adult twins; a figure about groups, not about any one person.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Says nothing about why one person ruminates."
+      ],
+      "evidence": [
+        {
+          "source": "johnson-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination was moderately heritable and strongly shaped by each person's own experiences.",
+          "source_excerpt": "Rumination was moderately heritable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Many believe thinking a problem over long enough brings understanding and relief. In lab studies, rumination instead made low-mood people more pessimistic and worse at solving problems, even though it felt like insight.",
+      "scope": "Lab studies with low-mood students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Distraction is not a cure: studies of distraction in daily life are mixed."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ruminating felt like gaining insight.",
+          "source_excerpt": "would feel they were gaining insight into their problems"
+        },
+        {
+          "source": "lyubomirsky-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ruminators produced poorer solutions; those who distracted did as well as people without low mood.",
+          "source_excerpt": "generated less effective solutions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Many believe talking problems out with friends always helps. Going over the same problems again and again (co-rumination) builds closeness but, in girls, predicted more depression and anxiety over time.",
+      "scope": "Children and teenagers; the risk held for girls, not boys.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Talking to friends is not the problem; only the over-and-over kind is."
+      ],
+      "evidence": [
+        {
+          "source": "rose-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For girls, co-rumination predicted more symptoms and better friendship quality over time.",
+          "source_excerpt": "increased positive friendship quality over time"
+        },
+        {
+          "source": "rose-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Co-rumination went with close friendships and with depression and anxiety.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Many believe rumination is only a depression thing; it is also linked to anxiety, eating and substance problems, and more.",
+      "scope": "Mostly questionnaire studies.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Large effect for rumination across anxiety, depression, eating and substance symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nolen-hoeksema-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination is linked to anxiety, binge eating, binge drinking and self-harm.",
+          "source_excerpt": "anxiety, binge eating, binge drinking, and self-harm"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Many believe women ruminate and men don't; women do report a little more on average, but the difference is small and the two groups overlap a lot.",
+      "scope": "59 studies, about 14,000 people, self-report.",
+      "epistemic_status": "contested",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "johnson-whisman-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Women scored slightly higher; the effects were small.",
+          "source_excerpt": "small in magnitude"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Many believe you can just stop thinking about it; deliberately pushing thoughts away can backfire and bring on the very state of mind someone hoped to avoid.",
+      "scope": "A review of thought-suppression research.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Effects vary between studies; it can backfire, not always."
+      ],
+      "evidence": [
+        {
+          "source": "wenzlaff-wegner-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression can be counterproductive.",
+          "source_excerpt": "helping assure the very state of mind one had hoped to avoid"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "Many believe any looking inward is navel-gazing and bad for you; curious self-reflection and concrete, problem-focused thinking are not linked to the same harms as rumination.",
+      "scope": "Questionnaire research and reviews with adults.",
+      "epistemic_status": "contested",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination and reflection are distinct dispositions.",
+          "source_excerpt": "unrelated, motivationally distinct dispositions"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concrete repeated thinking can be constructive.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "definition",
+      "statement": "Rumination overlaps with catastrophising: a widely used pain questionnaire counts rumination as one of catastrophising's three parts, alongside magnifying the threat and feeling helpless.",
+      "scope": "One questionnaire, from pain research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One scale from pain research."
+      ],
+      "evidence": [
+        {
+          "source": "sullivan-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The Pain Catastrophizing Scale has three parts: rumination, magnification and helplessness.",
+          "source_excerpt": "a three component solution comprising (a) rumination, (b) magnification"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:50:56.505718+00:00"
+  }
+}

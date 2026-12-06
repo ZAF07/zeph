@@ -16,8 +16,10 @@ import { queryKeys } from "@/lib/queries";
 import { useApiClient } from "@/lib/use-api-client";
 
 /**
- * The Memories tab: Memory Items grouped by Memory Category, each deletable,
- * and "Delete all memories", which asks first, worded for one memory or several.
+ * The Facts tab: Memory Items grouped by Memory Category, each deletable,
+ * and "Delete all memories", which asks first, worded for one memory or
+ * several. A delete also removes Life Map summaries, so the Life Map loads
+ * again.
  *
  * @param props - `groups` are the User's Memory Items by category, `copy`
  *   is the Memories page's Copy, and `timeZone` is the User's time zone.
@@ -43,6 +45,7 @@ export function MemoryItemsList({
   function showGroupsLeft(groupsLeft: MemoryGroup[]) {
     queryClient.setQueryData(queryKeys.memoryGroups, groupsLeft);
     void queryClient.invalidateQueries({ queryKey: queryKeys.home });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.lifeMap });
   }
 
   const deleteItem = useMutation({

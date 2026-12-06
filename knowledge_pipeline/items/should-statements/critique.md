@@ -1,17 +1,32 @@
-# Critique: should-statements — round 2
+# Critique: should-statements — round 1 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
+(Lint: one WARN only, `horney-1950` year 1950 vs Crossref 2013. The source's metadata says the DOI is the 2013 Routledge reprint, so 1950 is right. `./kp tier --audit`: 24 claims, 20 usable, 20 green-lit, PASS. Two same-origin WARNs on FC-003 and FC-006, both known in the ledger.)
+
 ## Checklist
-1. No overclaiming: PASS — The explanation now says a should "may not feel like a rule… can feel like a plain fact". FC-016 (guilt/resentment pairing) is still not asserted. The guilt half appears only as hedged, contested FC-005, and limitation 4 warns against assuming any fixed feeling match. The new FC-006 sentence in the mechanism is hedged ("a related idea", "found mainly in schoolchildren") and says "goes with", not "causes". FC-009 still gives both sides.
-2. Claims match the ledger: PASS — There are 11 claims, all green-lit. Type and status are copied exactly (FC-006: mechanism, supported). Evidence uses only the sources the ledger lists for each claim. FC-006 cites ryan-deci-2000 (read in full) and ryan-connell-1989 (abstract only, used only for what the abstract says). Its scope states the schoolchildren sample, the same lab and the bridge to CBT, and its limitation keeps it apart from judging events. All statements are under 300 characters. Eleven claims is fine, because each backs distinct text.
-3. Indicators: PASS — Unchanged from round 1. There are 6, everyday and grounded in FC-001 and FC-002. None names the item, and together they separate it from perfectionism and regret.
-4. No diagnosis: PASS — No labels aimed at the person. "Never call someone a perfectionist" is kept.
-5. Plain English: PASS — FC-002 and FC-009 now spell out REBT, "demandingness" and "meta-analysis". No banned words.
-6. Limitations: PASS — There are 5. They name the look-alikes, correct the swap-for-"could" myth, and say what not to assume and the limits of the evidence.
-7. Kindness: PASS — The aim is to look at the rule with the person, never to tell them their standards are wrong.
-8. Operational: PASS — The mechanism now has the loop: a should can feel like it keeps standards up (more effort) while adding pressure (more anxiety, worse coping with failure). The explanation adds "what the rule does for them, and what they would fear if they let it go". It is narrower than the CBT framework and does not repeat it.
-9. Fit for Zeph: PASS — Zeph can offer one gentle "maybe part of what's hurting is a rule that it *had* to go this way", then ask what the rule does for them.
+1. No overclaiming: PASS — The mechanism keeps REBT's demand idea as theory ("REBT treats…"). FC-009 is written as disputed and FC-005 as "one theory suggests…, though a large review found this exact match… weak". The motivation link (FC-006) is a "related idea", said to come mainly from schoolchildren. The new Horney material is never stated as a cause: the origin says "can leave" and "may cope", under "On Karen Horney's view". No "causes" rests on correlational data.
+2. Claims match the ledger: PASS — FC-018 (finding/theoretical), FC-019 (mechanism/supported), FC-023 (limitation/supported) and FC-024 (limitation/supported) match the ledger in meaning and status, and are a little narrower in wording. FC-018 drops "basic anxiety" and the word "neurotic". FC-023 drops the r values, as the ledger asks. The earlier claims are unchanged. Every claim id is green-lit, and each one's evidence cites only sources the ledger lists for it, with a "supports".
+3. Indicators: PASS — 6 indicators, all things a person says or does, in everyday words. They rest on FC-001's CDS examples (the 85 vs 90, being funny when out) and on the components. None names the item or uses jargon. Each turns on a rigid rule ("must", "should never", "should be over this"), so together they tell this item apart from perfectionism (self-worth tied to standards) and regret (past-tense shoulds).
+4. No diagnosis: PASS — No clinical labels aimed at the person. "Neurosis" appears only to describe what Horney's book was about, and comes with an explicit rule never to use "neurotic" or her character types with the person. Zeph is told never to call anyone a perfectionist.
+5. Plain English: PASS — REBT is explained where it first appears ("a form of CBT"), and there are no banned words. One small note: "neurosis" in the last limitation is not glossed. It names Horney's subject, which FC-024 itself states, and the person never sees the word, so it is not a fail.
+6. Limitations: PASS — 7 limitations. Look-alikes are named (perfectionism, regret). The myth about swapping "should" for "could" is corrected (FC-017). The cultural and correlational limits are stated. The required "Little is known about how this develops" limitation is there, rests on FC-023, and tells Zeph never to guess beyond the one route. The Horney "theory, not evidence" limitation (FC-024) sits right after it, as the ledger requires.
+7. Kindness: PASS — The explanation is to "look at the rule with them, never to tell them their standards are wrong". Nothing blames the person or their family. The origin and the limitation both rule out blaming a parent.
+8. Operational: PASS — Applicability gives clear triggers: "must" or "have to" in their talk, being hard on themselves after a fine result, a broken unspoken rule. The explanation gives questions to explore: what the rule is, value or demand, the softer version, what it does for them. The limitations say what not to assume (which feeling comes, word-swapping, where it came from). It goes well past the CBT framework text.
+9. Fit for Zeph (mechanism): PASS — Zeph can offer one gentle "maybe it's the rule itself: it says you must, so an 85 feels like a fail". The origin gives Reflect a single, carefully hedged "on one view…" to offer.
+10. Right type: PASS — It is a causal claim: a rule turned into a demand keeps the distress going. So it is a `mechanism` and needs no concept split.
+11. origins: PASS — There is one entry, and it stays strictly within FC-018. It is worded "On Karen Horney's view…", with "can" and "may" throughout. It describes "a childhood that felt short on warmth, care or a sense of being safe", which is the ledger's permitted wording. It names no parents and says nothing a family did. It uses no "neurotic", no "disgraceful creature" and no character types. It adds no reasons beyond insecurity, then a pictured self, then shoulds as its rules. FC-018 is a green-lit `finding` about how this develops. The scene is less concrete than the "yes, that was my house" ideal, but the ledger forbids any more detail, and that is the right trade. Only one route is allowed: the fact-check cleared only FC-018. Seneca (FC-020) and childhood maltreatment (FC-022) are DO NOT USE, and nothing from psychology passed. The "Little is known about how this develops" limitation is present and tells Zeph not to guess. Psychoanalytic theory is treated on the same terms as philosophy, as in the bad-faith precedent: a primary text (seen through page-cited quotes, CONTAINER written T1) plus a university-press reading (Paris, T2), held at Thin/theoretical and worded as one person's view.
+12. reflection_questions: n/a — mechanism.
+13. misreadings: n/a — mechanism.
+14. steps: n/a — mechanism.
+15. dose: n/a — mechanism.
+16. signs_its_working: n/a — mechanism.
+17. obstacles: n/a — mechanism.
+18. not_when: n/a — mechanism.
+19. Links: PASS — `"links": {}`, which is right for a mechanism.
+20. No field of another type: PASS — The version keys are the base fields plus `origins` only. `content` is `{}`. Nothing from another type has been moved into `content` or any other field.
 
 ## Failures to fix
 None.
+
+Optional, not required: gloss "neurosis" in the last limitation (e.g. "neurosis, the old word for lasting inner conflict and distress") or drop that clause. Its meaning is already carried by "a possible path, not a label for anyone".

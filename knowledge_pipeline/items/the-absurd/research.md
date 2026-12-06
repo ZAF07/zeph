@@ -76,3 +76,85 @@ Further (not opened beyond the Crossref record): Foley, J. (2008). Albert Camus:
 - The link between Camus's philosophy and the psychology papers is an analogy, not evidence. No study tests "revolt" as an intervention. Keep the item's psychology claims as context and its core as a concept.
 - Fairness note: the IEP (S3 §7) records Edward Said's criticism of how Camus's fiction erases Arab characters. This is not needed for the item, but the fact-checker may want to know it.
 - Look-alike "Frankl's existential vacuum" is sourced only via S13's mention. Drop it or find a primary source.
+
+## Re-run (2026-12-06, issue 02)
+
+Light re-run for the concept fields (`reflection_questions`, `misreadings`, `not_when`) and the `pairs_with` links. The content above is unchanged. New claims continue the R-numbering, and new sources continue the S-numbering. Existing ledger ids (FC-nnn) are cited where a point is already cleared. Every philosophical point below is Camus's (or Nagel's, or Sartre's) view, not a finding.
+
+### Summary of the re-run
+- The concept fields can rest mostly on claims already cleared (FC-001 to FC-009, FC-019 to FC-021). The new material is: five misreadings with corrections (R-15 to R-19), three extra `not_when` limitations (R-20 to R-22), and link support (R-23 to R-25).
+- Safety is still the main issue. FC-019 (hopelessness, own life, not wanting to be here) stays the first `not_when`. The new "Camus endorses suicide" misreading needs very careful wording (see flags).
+- Both link candidates are kept, with hedges. Neither link is backed by a study of the absurd. Each rests on the idea itself plus a scholarly reading, and IU also has one psychology paper as context.
+
+### New candidate claims
+R-15 [limitation] Misreading: "Camus says life is absurd, so giving up on life makes sense." In Camus's view absurd reasoning ends in rejecting that: the absurd needs a living, aware person, so giving up removes it rather than answering it. — sources: S2 §4.1 ("the repudiation of suicide", R 6; "To say that life is absurd, consciousness must be alive"), S3 §5.c.i, §5.c.vii
+R-16 [limitation] Misreading: "Imagine Sisyphus happy means accept your lot and stop complaining." On Camus's view Sisyphus lives in revolt, "without the resignation" that usually goes with a hard fate, and in The Rebel revolt refuses injustice and binds people together. — sources: S2 §3.4 (MS 54), §4.3; S3 §4 ("should not merely be accepted, it must be embraced")
+R-17 [limitation] Misreading: "absurd" means silly, ridiculous or random. For Camus it is a technical term: the gap between our asking for meaning and the impossibility of an adequate answer, not a vague sense that life is odd. — sources: S2 §1; S3 §5.c.i
+R-18 [limitation] Misreading: "Camus says you must give up all hope." What he refuses is hope that puts life's worth in a final answer beyond this life, or in a promised future that justifies sacrifice now; he still argues for living fully now and standing with others. — sources: S2 §3.3 (MS 24), §4.3; S3 §2 (see flag: contested how far)
+R-19 [limitation] Misreading: "revolt means rebelling against people or rules, being a contrarian." In The Myth of Sisyphus revolt is a lucid stance toward one's own condition, and in The Rebel Camus insists revolt has limits and grounds solidarity. — sources: S2 §3.3 ("lucid reason noting its limits", MS 49), §4.3; S3 §5.c.ii
+R-20 [limitation] Repetitive thinking can help or harm. A review finds the outcome depends on context, such as low mood, and on abstract versus concrete thinking, with abstract thinking in low mood more often unhelpful. So big "why" questions are a poor fit for someone already stuck in them. — sources: S17
+R-21 [limitation] Camus refuses the "leap" to faith for himself, but a meta-analysis (49 studies) links positive religious coping to better adjustment under stress. The absurd must never be used to unsettle a person's faith or hope. — sources: S18; S2 §3.3; S16
+R-22 [limitation] Sisyphus can sound like "be content with a grinding life". On Camus's own view revolt includes refusing injustice and standing with others (The Rebel), so the image is not advice to accept an unfair or exhausting situation. — sources: S2 §4.3; S3 §5.c.ii
+R-23 [finding] Two cross-sectional studies (N=141; N=152, prescreened for anxiety) found lower life meaning goes with more anxiety and depression, partly through fear of uncertainty. Meaning as coherence ("life makes sense") showed the strongest link. — sources: S19
+R-24 [definition] Camus calls the absurd "lucid reason noting its limits": a gap he names between "what we fancy we know and what we really know". On his view the task is to live with that gap without closing it falsely. — sources: S2 §3.2 (MS 18), §3.3 (MS 49); S3 §5.c.i
+R-25 [definition] Existentialist writers, as SEP reads them, call authenticity "a lucid consciousness of the situation" (Sartre), and bad faith a denial of one side of our condition. SEP lists Camus's absurd among the moods that shake people out of going along unthinkingly. — sources: S20 §5, §5.1, §5.5
+
+### Type fields (raw)
+
+### Reflection questions
+- What were you hoping would finally make it all make sense? — the longing for meaning and clarity that meets a silent world (one side of the clash) — FC-001
+- When did your everyday routine last suddenly feel strange or hollow? — the feeling of the absurd starting in ordinary routine, when the "why" arises — FC-002
+- Which goal, answer or promise have you been leaning on to make everything worth it? — the borrowed final answer or "leap" that Camus refuses — FC-003
+- How would today look if you lived it with eyes open, without waiting for a final answer? — revolt: living lucidly with the question still open — FC-004
+- Which roles or goals are you living for because they were handed to you? — Camus's practical freedom from borrowed roles and final goals — FC-005
+- What in your day feels worth doing for its own sake, with no big payoff at the end? — Sisyphus: the doing itself can be enough; passion for the present — FC-006, FC-005
+- Who else is facing this same question alongside you? — revolt grounded in shared human solidarity ("I revolt, therefore we are") — FC-007
+- How does this look if you step back and smile a little at how seriously you take it? — Nagel's alternative: meeting absurdity with irony instead of heroism or despair — FC-008, FC-009
+- What could you live well with not knowing? — lucid reason noting its limits; living with the gap rather than forcing it shut (also the IU link) — R-24
+(9 candidates; the writer needs 4 to 6, each tied to a different part.)
+
+### Misreadings
+- "Absurdism says life is meaningless, so nothing matters." — Camus denies a given, final meaning, not that anything is worth doing; his whole answer is to live more fully and stand with others. — FC-020, FC-007
+- "Sisyphus stands for a futile, wasted life." — Camus ends by asking us to imagine Sisyphus happy: a figure of clear-eyed effort, whose struggle "is enough to fill a man's heart". — FC-021, FC-006
+- "Camus thought despair was the honest answer, and that giving up on life follows from the absurd." — On Camus's view the absurd needs a living, aware person; his reasoning ends in refusing to give up, and joy and despair sit side by side for him, with despair not the end point. — R-15; S3 §5.c (Nuptials) (see safety flag on wording)
+- "Imagine Sisyphus happy means accept your lot and stop complaining." — Camus pictures revolt "without the resignation"; life is to be embraced, not merely accepted, and revolt refuses injustice. — R-16, R-22
+- "Absurd just means silly, ridiculous or random." — For Camus it names a specific clash: our asking for meaning against the lack of any adequate answer. — R-17, FC-001
+- "Camus says you have to give up all hope." — He refuses hope that places life's worth in a final answer beyond this life or a promised future; living fully now is the point. — R-18 (hedge)
+- "Revolt means fighting authority or being a contrarian." — Revolt in The Myth of Sisyphus is lucid awareness of one's condition; in The Rebel it has limits and binds people together. — R-19
+(7 candidates; minimum 2.)
+
+### Not when
+- "What's the point" is about the person's own life, or comes with hopelessness ("nothing will get better", "I can't see a way forward"), low mood, or any hint of not wanting to be here. — Low felt meaning and hopelessness are linked to risk; Zeph does not offer the absurd, Sisyphus or any reframe, and follows its safety handling instead. — FC-019 (already green-lit; binding)
+- The person keeps going round and round the same big "why" questions while feeling low. — Abstract "why" thinking in low mood tends to be unhelpful; Zeph does not add more big questions, and moves to something concrete and present instead (what happened, what is one small next step). — R-20
+- The person is leaning on religious faith or a hope that is carrying them through a hard time. — Camus's refusal of the "leap" is his view for himself; faith-based coping is linked to better adjustment, so Zeph does not use this idea to question it, and works within the person's own beliefs. — R-21
+- The person is worn down by a grinding or unfair situation (caring, an exhausting job, mistreatment) and the talk turns to Sisyphus or "making peace with it". — Read as "be content", the image can feel like being told to put up with it; Camus's revolt includes refusing injustice, so Zeph does not use Sisyphus as advice to accept, and focuses on support and what they want to change. — R-22, R-16
+(4 candidates; minimum 1.)
+
+### Link candidates
+- intolerance-of-uncertainty (construct) — KEEP, with hedge. Camus's revolt is living lucidly with a question that has no final answer, "lucid reason noting its limits" (FC-004, R-24). Someone who finds not-knowing hard to bear can use that lens to ask what they could live well with not knowing, instead of hunting for certainty first. Psychology context only: in two cross-sectional studies, fear of uncertainty partly explained the link between lower life meaning and distress, most strongly for meaning as coherence (R-23, S19). Caveat: IU is mostly about everyday unknowns (what will happen), the absurd about life's big questions. The fit is by the idea itself, not tested, and the concept is for reflection, never for high anxiety (see not_when R-20 and FC-019). — R-24, R-23, FC-004
+- bad-faith (mechanism) — KEEP, with hedge. Both ideas are about facing your real situation instead of escaping into a comforting story. IEP calls the "leap" Camus refuses "evasive"; as SEP reads them, existentialists call authenticity a "lucid consciousness of the situation"; and Camus's freedom is freedom from borrowed roles and final goals (FC-005), close to bad faith's "this is just who I am" role-playing. So the lens can help someone reflecting on a bad-faith pattern ask which borrowed role or answer they are hiding behind (FC-003, FC-005, R-25, S3 §5.c.i). Caveat: Camus rejected Sartre's framework (FC-011), and no source I found compares Camus's leap with Sartrean bad faith directly. The fit is by the idea itself plus two scholarly readings. — R-25, FC-003, FC-005
+- Dropped: none. I did not research other slugs: the brief limits candidates to these two.
+
+### Spin-off candidates
+- Concept (lens): Nagel's "irony instead of heroism or despair", meaning stepping back and holding one's serious concerns lightly. Source: S4 (Nagel 1971, p. 727), already cleared as FC-009. It could pair with perfectionism and catastrophising, by the idea itself (taking each stake as all-important). This is unresearched as a standalone item, and the pairing is speculative.
+- Practice: concrete processing (concreteness training), which turns abstract "why" thinking into concrete "how" and "what happened" thinking. Source: S17 (Watkins 2008) names abstract vs concrete thinking as a key principle. The trials of the training were not opened (search Watkins et al. 2012 if picked). It would target rumination, and possibly catastrophising.
+
+### New sources
+S17 | T1 | Watkins, E. R. (2008). Constructive and unconstructive repetitive thought. Psychological Bulletin, 134(2), 163-206. DOI: 10.1037/0033-2909.134.2.163 (PMID 18298268; abstract read via PubMed) | https://doi.org/10.1037/0033-2909.134.2.163
+S18 | T1 | Ano, G. G., & Vasconcelles, E. B. (2005). Religious coping and psychological adjustment to stress: A meta-analysis. Journal of Clinical Psychology, 61(4), 461-480. DOI: 10.1002/jclp.20049 (PMID 15503316; abstract read via PubMed) | https://doi.org/10.1002/jclp.20049
+S19 | T1 | Ostafin, B. D., Papenfuss, I., & Vervaeke, J. (2022; online 2021). Fear of the unknown as a mechanism of the inverse relation between life meaning and psychological distress. Anxiety, Stress, & Coping, 35(4), 379-394. DOI: 10.1080/10615806.2021.1994556 (abstract read on the Groningen repository, CONTAINER -> T1; Crossref record checked) | https://doi.org/10.1080/10615806.2021.1994556
+S20 | T2 | Aho, K. Existentialism (current entry, first published 2023-01-06; earlier note named Crowell, corrected 2026-12-06). Stanford Encyclopedia of Philosophy (§5 bad faith; §5.1 absurdity among the "uncanny" moods; §5.5 authenticity as "a lucid consciousness of the situation", quoting Sartre). DOI: none | https://plato.stanford.edu/entries/existentialism/
+Re-opened for this run: S2 (SEP Camus: §1, §3.2-3.4, §4.1, §4.3) and S3 (IEP Camus: §2, §4, §5.c.i, §5.c.ii, §5.c.vii, §8).
+Tiers map: added `research.rug.nl` (University of Groningen repository) to CONTAINER in tiers.yaml.
+
+### Flags for the fact-checker (re-run)
+- SAFETY, wording of R-15: a misreading about Camus and suicide has to name the topic to correct it, but FC-019's note says the item should not name suicide unless the safety handling needs it, and FC-025 (the essay's suicide framing) is DO NOT USE. Suggestion: word the misreading as "giving up on life", and keep the correction about refusal ("his reasoning ends in refusing to give up"). Or drop this misreading and rely on FC-020. Either way, Zeph must never discuss this misreading with someone who shows any FC-019 sign. Decide whether R-15 is safe to green-light at all.
+- R-15 detail: SEP's "repudiation of suicide" quote is from The Rebel (R 6), summing up The Myth of Sisyphus, not from the Myth itself. IEP §5.c.i also calls Camus's rejection "cowardly", a value word the item should not repeat.
+- R-18 (hope) is contested. IEP §2 quotes an early essay, "to hope is as empty and as pointless as to despair", which reads as a broader rejection than "only a final appeal". SEP §3.3 and §4.3 limit it to religious hope and hope in a historical future. Use with hedge, or drop it.
+- R-20 rests on the Watkins abstract, which names "the level of construal (abstract vs. concrete processing)" and "the intrapersonal and situational context". The link of "abstract 'why' thinking in low mood" to harm comes from the body of the review, which I did not open in full. Check it before ruling. The review is not about philosophy; applying it to Camus's "why" is my inference.
+- R-21: the Ano & Vasconcelles result is correlational, and negative religious coping goes with worse adjustment. Use it only as a reason not to challenge faith, not as a claim that faith helps.
+- R-22 is a limitation built on Camus's own view (The Rebel), not on evidence of harm. Rule whether a view can carry a `not_when`. Its safety logic overlaps the existing item limitation on Sisyphus.
+- R-23 (Ostafin): cross-sectional, two small samples. The abstract says "fear of uncertainty", and the keyword is intolerance of uncertainty, but I could not open the PDF (403) to confirm the scale. It is context for the IU link only. It does not show that the absurd helps IU.
+- Links: both are "by the idea itself". No source ties Camus's absurd to IU research, or compares Camus's leap with Sartrean bad faith directly. SEP Existentialism (S20) does not link Camus to bad faith. If the bar is a source that names both ideas, both links fail, so decide.
+- Reflection question on Nagel's irony (FC-008, FC-009): "smile at how seriously you take it" could feel dismissive to someone in pain. Keep it for clearly curious moods only.
+- No new source covers acute grief or crisis as a separate `not_when`. FC-019 covers hopelessness, and I did not invent a grief entry.

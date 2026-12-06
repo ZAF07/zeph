@@ -56,7 +56,8 @@
       "A common belief is \"your attachment style is set in childhood and can't change\". Attachment is only moderately stable over the years, and later relationships, such as close friendships, also shape it. Early care does leave a lasting pull, so Zeph should not say childhood doesn't matter, and cannot know a person's childhood from how they act now.",
       "A common belief is that avoidant attachment is a \"bad\" or broken style. Theory treats it as a way of coping that makes sense when comfort was not reliably there. It can have costs in close relationships, but it is not a disorder or a verdict on the person.",
       "Researchers think avoidance may lessen in relationships that give good experiences of depending on someone, and partners can soften avoidant reactions in the moment. This is mainly theory still being tested, so Zeph should never say a partner's love or a good relationship will \"fix\" it.",
-      "Most evidence comes from questionnaires filled in by students and couples, mainly in Western countries, so it shows links, not causes, and may not hold the same way everywhere. Zeph should not draw conclusions about men versus women or about any culture from it."
+      "Most evidence comes from questionnaires filled in by students and couples, mainly in Western countries, so it shows links, not causes, and may not hold the same way everywhere. Zeph should not draw conclusions about men versus women or about any culture from it.",
+      "Where it came from is only ever a possibility. Care, friendships and harsh treatment growing up are linked to adult avoidance, but the links are small: in one large study all the early experiences together explained at most about 29% of it. Zeph should never say a parent or the past \"made\" someone avoidant, nor that childhood doesn't matter."
     ],
     "aliases": [
       "attachment avoidance",
@@ -66,8 +67,31 @@
       "dismissing attachment",
       "avoidance of closeness"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Comfort that often didn't come",
+        "looked_like": "Reaching out when upset was often met with distance, impatience or being left to cope alone, and over the years handling things solo can start to feel safer than asking.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "route": "Feelings that were ignored or put down",
+        "looked_like": "Being brushed off, ignored or treated harshly when sad or scared, especially in emotional ways, is linked to feeling less at ease leaning on people later.",
+        "fact_check_id": "FC-031"
+      },
+      {
+        "route": "Friendships that drifted or stayed shallow",
+        "looked_like": "Childhood friendships that grew less close over the years, or finding it hard to make friends, can mean little practice in leaning on someone outside home.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "route": "Cold or hostile close relationships later on",
+        "looked_like": "Family talks in the teens, or a partner in the twenties, that were short on warmth and heavy on criticism can go with feeling less secure and less at ease relying on others.",
+        "fact_check_id": "FC-032"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "brennan-1998",
@@ -427,6 +451,69 @@
       "metadata": {
         "site": "APA Dictionary of Psychology",
         "entry_updated": "2023-11-15"
+      }
+    },
+    {
+      "key": "zayas-2011",
+      "title": "Roots of Adult Attachment: Maternal Caregiving at 18 Months Predicts Adult Peer and Partner Attachment",
+      "authors": [
+        "Vivian Zayas",
+        "Walter Mischel",
+        "Yuichi Shoda",
+        "J. Lawrence Aber"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1177/1948550610389822",
+      "url": "https://doi.org/10.1177/1948550610389822",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychological and Personality Science"
+      }
+    },
+    {
+      "key": "li-2026",
+      "title": "Childhood Maltreatment and Adult Attachment: A Three-Level Meta-Analytic Review",
+      "authors": [
+        "Song Li",
+        "Yuanxiao Ma",
+        "Xiaojun Cao",
+        "Junjun Liu",
+        "Yueyang Qi",
+        "Xu Chen"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1177/15248380261455767",
+      "url": "https://doi.org/10.1177/15248380261455767",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trauma, Violence, & Abuse"
+      }
+    },
+    {
+      "key": "dinero-2008",
+      "title": "Influence of family of origin and adult romantic partners on romantic attachment security",
+      "authors": [
+        "Rachel E. Dinero",
+        "Rand D. Conger",
+        "Phillip R. Shaver",
+        "Keith F. Widaman",
+        "Dannelle Larsen-Rife"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0012506",
+      "url": "https://doi.org/10.1037/a0012506",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology"
       }
     }
   ],
@@ -801,10 +888,112 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "In two studies that followed children into adulthood, people whose mothers gave more sensitive, better-quality care over early childhood were somewhat less avoidant as young adults. The links were small and do not show that care causes avoidance.",
+      "scope": "Two US cohorts: a large one (up to 707 people at 18) and a very small one; both correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small effects (about β = −.12); most variation is left unexplained (FC-033). Never say a parent made someone avoidant."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Results (PMC3885143)",
+          "evidence_summary": "Greater maternal sensitivity over time went with less global and romantic avoidance at 18 (β = −.12).",
+          "source_excerpt": "experienced greater maternal sensitivity over time were less avoidant at age 18"
+        },
+        {
+          "source": "zayas-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Quality of maternal caregiving at 18 months predicted adults' discomfort relying on partners and peers about 20 years later.",
+          "source_excerpt": "quality of maternal caregiving experienced at 18 months of age predicted"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "In a large US group followed from birth, a best friendship that grew closer over childhood was the strongest sign of being less avoidant at 18. Lower social skills in childhood also went with more avoidance.",
+      "scope": "One US cohort (up to 707 people), correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Modest effects in one cohort; other routes were not ruled out. Word as a possibility, never a cause."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Results (PMC3885143)",
+          "evidence_summary": "Rising best-friendship quality predicted less avoidance at 18 (β = −.33; romantic β = −.41); early and rising social skills predicted less avoidance (β = −.11).",
+          "source_excerpt": "experienced an increasingly high-quality best friendship over time"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "A review pooling 211 studies (82,376 people) found that harsh treatment or neglect in childhood is linked to adult avoidance and anxiety, with small to moderate links, and stronger links for emotional mistreatment.",
+      "scope": "Mostly adults recalling childhood in questionnaires; mainly one-time surveys.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A link, not proof of cause. The stronger emotional link is for attachment overall, not avoidance alone; do not say emotional neglect leads to avoidance in particular."
+      ],
+      "evidence": [
+        {
+          "source": "li-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Maltreatment correlated with avoidance r = .20 and anxiety r = .23, stronger for emotional maltreatment, across 211 studies and 82,376 participants.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "Warm, sensitive family talks seen in the teens were linked to feeling more secure with a partner at 25 and 27, and warm, low-hostility time with a partner at 25 predicted more security at 27.",
+      "scope": "One rural, mostly white Iowa sample (about 269 people); observer-rated, followed over years.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Measured overall security, not avoidance on its own; say \"less secure\", not \"more avoidant\"."
+      ],
+      "evidence": [
+        {
+          "source": "dinero-2008",
+          "stance": "supports",
+          "source_locator": "Results (PMC2689376)",
+          "evidence_summary": "Observed family warmth and sensitivity at 15–16 related to romantic security later; partner warmth and low hostility at 25 predicted security at 27 controlling for security at 25.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Upbringing explains only part of adult avoidance. In one large US study, all the early experiences measured together explained at most about 29% of the differences, so most of it is not accounted for by early life.",
+      "scope": "One US cohort; the figure depends on which early experiences were measured.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Do not swing to saying childhood doesn't matter (FC-014)."
+      ],
+      "evidence": [
+        {
+          "source": "fraley-2013",
+          "stance": "supports",
+          "source_locator": "Discussion (PMC3885143)",
+          "evidence_summary": "The antecedents studied explained at most 29% of the variation in global avoidance; the authors call the links relatively small.",
+          "source_excerpt": "Collectively, the antecedents we examined explained, at most, 29% of the variation in global avoidance"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 3 Supported: 11 Contested: 0 Thin: 4 Myth: 3
-- Tier distribution: T1=38 T2=7 T3=0 T4=0 T5=1 T6=0 UNKNOWN=0 (source lines; CONTAINERs counted by the edition or journal they hold)
+- Solid: 3 Supported: 18 Contested: 0 Thin: 19 Myth: 3
+- Tier distribution: T1=77 T2=12 T3=0 T4=11 T5=1 T6=0 UNKNOWN=0 (source lines; CONTAINERs counted by the edition or journal they hold)
 - Overall: Enough cleared material for an honest item, but only as a philosophy item. What the practice is, and the two reasons the ancient texts give for it (a foreseen loss hits less hard; remembering things can be lost helps you value them), are well grounded in the primary texts (Cicero, Seneca, Epictetus, Marcus Aurelius) and checked against scholarly readings (SEP; Chouinard 2023). Modern evidence for the practice itself is close to nothing: one small online trial (45 high worriers) bundled it with two other Stoic exercises. Nearby lab exercises (imagining a good thing never happened, imagining time running out, reflecting on death) show small, short-term boosts in small student samples; the item may only say "related exercises suggest". Nothing tests the "softens the blow" claim on imagined loss. The risk side is real and must reach the item: prompts to miss the present can lower enjoyment through anxiety (FC-012), heavy grieving before a real expected death goes with worse bereavement (FC-014), and dwelling on possible evils is the very objection Epicurus and Seneca raised and looks like rumination (FC-015). Zeph should not suggest it to someone who is anxious, caught in "what if" thinking, grieving or caring for someone who is dying.
+- Re-run (2026-12-06, issue 02, practice fields): FC-022 to FC-043 added. No trial tests this practice alone, so the dose rests on the one bundled trial (FC-022, Thin, hedged with FC-023: no dose tested for this practice on its own); the researcher's "5–10 minutes" has no source (FC-043, not usable). Steps follow the brief version (Epictetus, Marcus); the Stoic Week manual's long exposure version may not suit self-help (FC-026). not_when rests on neighbouring research and the cleared crisis pattern, all worded "may not suit". The link to trying-to-control-the-uncontrollable is kept hedged, as a Stoic view only (FC-042). The Stoic Week handbook (11 T4 lines) is an interested party and never the only support.
 
 ## Claim Ledger
 
@@ -285,6 +286,303 @@
 - Ruling: use with hedge
 - Notes: use to separate the practice from "bottling it up". Say "researchers link everyday stoicism to delayed help-seeking", not that it causes harm.
 
+### FC-022 — The only trial dose is for a package, not this practice alone: in one small randomised trial, high worriers did 8 online sessions of about 20 minutes, one a day, each with a Stoic reading plus three written exercises, one of them "predicting misfortune". People sat the sessions at a time they chose and took a median of 12 days to finish. No dose for negative visualisation on its own has been tested.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: n = 45 high worriers, one trial, online, a package with two other exercises and readings, baseline group differences; it tells you what was tested, not what works best or what this practice alone needs
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-020-10183-4 | MacLellan & Derakshan 2021 (author's accepted manuscript re-read this run, eprints.bbk.ac.uk/id/eprint/41952, pp. 14–15): "asked to submit their answers to the three core Stoic practices: predicting misfortune, examining judgments and completing a daily assessment"; "The Stoic training would take approximately 20 minutes to complete"; "The effects of an 8 session Stoic training"; "the median number of days being 12 days to complete the training"; participants were "reminded to log back in at the same time the next day"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: this is the dose claim, consistent with evening-review FC-029 (same trial, same wording basis). The dose may say only: "the one trial bundled it in a package of 8 daily sessions of about 20 minutes, over about 2 weeks; no dose for this practice on its own has been tested". The 20 minutes covers the whole package, not this exercise. "Try it for about 2 weeks" may be framed as the length of the one trial, a point to check in, not a promise. A shorter go may be offered only with FC-023's wording. Re-run claim (R-15).
+
+### FC-023 — No study has tested how long, how often or for how many weeks to do negative visualisation on its own. Related exercises used other doses (one 15–20 minute writing session about how a good thing might never have happened; 8 minutes of writing a week for 4 weeks while living a month "as if it were the last" here), and these are parallels only. The one modern Stoic manual gives 20–30 minutes a day for its longer exposure version and says that with less time you must pick "a much milder topic". Epictetus and Marcus Aurelius describe brief reminders, not timed sessions.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim of absence; rests on what was searched (re-run research plus this check), and the manual is T4
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-020-10183-4 | the only trial including the practice bundled it (FC-022)
+  - T1 | https://doi.org/10.1037/a0013316 | Koo et al. 2008, full text (PMC2746912), Study 4: participants "spent 15–20 min describing in writing"; one session; satisfaction measured straight after, no later follow-up
+  - T1 | https://doi.org/10.1080/17439760.2017.1279210 | Layous et al. 2018, full text (eScholarship) p. 303: "they wrote for 8 min about the activities"; weekly for 4 weeks; note 1: "we only had 52% power"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | Stoic Week 2015 Handbook p. 39 (text extracted this run): "Try to spend at least 20—30 minutes doing this each day. (If you cannot spare this much time then it's essential that you pick a much milder topic to work on, which generates a level of emotion low enough to naturally abate within fewer minutes.)" Interested party: Modern Stoicism promotes Stoic practice.
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3 | Ench. 3 (Higginson): a reminder to "remind yourself of what nature they are", with no set length
+- Corroboration: independent
+- Ruling: use
+- Notes: backs the dose's hedge. The researcher's "5–10 minutes, once a day or a few times a week, 1–2 weeks" has no source (FC-043, not usable). If the item offers a few minutes for the brief steps, it must say no length has been tested and that a short go suits a mild subject (manual's advice, attributed), never present it as a tested dose.
+
+### FC-024 — On Epictetus's view, you begin with the smallest things: remind yourself that a favourite cup is only a cup, so that if it breaks you are not disturbed, before practising the same reminder about a partner or child, who are mortal. The modern Stoic Week manual gives the same order: "Begin by working on small things" and leave deeply personal or painful subjects until you are ready.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a philosopher's view, not a tested instruction; the manual is T4
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3 | Ench. 3, Higginson (1890), checked this run: "remind yourself of what nature they are, beginning with the merest trifles"; a cup, then a child or wife
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=enc:chapter=3 | Ench. 3, Long (1890): "If you love an earthen vessel, say it is an earthen vessel which you love"
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | Graver, SEP §4.6: "Just as one can be fond of a crystal goblet and yet not be upset when it breaks", so we love family "while also reminding ourselves of their mortality"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 39: "Don't imagine things that are deeply personal or traumatic until you're definitely ready to do so without feeling overwhelmed. Begin by working on small things that upset you." Interested party.
+- Corroboration: independent
+- Ruling: use
+- Notes: backs step 1 (pick a small thing) and the "too heavy" obstacle's way through (go back to small things). Word as Epictetus's advice. Re-run claim (R-18).
+
+### FC-025 — Seneca's advice for a fear is to assume the feared thing will happen, measure it in your own mind, and so see how large it really is; in the same letter he warns that it is "foolish to be unhappy now" about what may come. The modern Stoic Week manual ends its exercise with questions in the same spirit: is it really as awful as you imagined, how could you cope, and what is under your control and what isn't.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: Seneca's own words with no scholarly reading found for this specific step (SEP "Seneca" does not discuss premeditation); the questions are from a T4 manual; nothing tests that measuring a fear makes it smaller
+- Sources:
+  - T1 | https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_24 | Letter 24, Gummere (Loeb), checked this run: §1 "It is indeed foolish to be unhappy now because you may be unhappy at some future time"; §2 "assume that what you fear may happen will certainly happen"; "measure it in your own mind, and estimate the amount of your fear"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 40, step 5 "Analysis": "Is it really as awful as you imagined? How could you potentially cope if it did happen? What's under your control in this situation and what isn't?" Interested party.
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs step 3 (how would I cope, what is up to me) and the sign "a feared loss feels smaller". Word as "Seneca advises" or "the Stoic Week manual asks", never "this shrinks fear". The researcher's "think of what can happen, not only what usually happens" (Letter 91) is FC-001 territory, not needed here. Re-run claim (R-19).
+
+### FC-026 — The sources hold two versions. Epictetus and Marcus Aurelius describe brief reminders (this is a cup; think how you would miss what you have). The Stoic Week manual's version is long: picture the worst case for at least 20–30 minutes a day, rate the feeling, and keep going until it falls to half; the manual itself likens this to exposure therapy. Picturing worries until anxiety falls ("worry exposure") has been tested only as a therapist-led treatment (15 manualised sessions, 73 outpatients with generalized anxiety disorder). So the long version is close to a clinical technique and may not suit self-help; this item gives the brief version.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the worry-exposure trial is a parallel in a clinical sample and shows the technique works there with a therapist; nothing shows the self-guided long version harms people, only that it has not been tested outside therapy
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3 | Ench. 3: a brief reminder of "what nature they are"
+  - T1 | https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VII | Marcus 7.27: "Think not so much of what thou hast not as of what thou hast"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | pp. 39–40: "just as exposure therapy in CBT today aims to reduce the anxiety attached to specific situations"; "picture the worst-case scenario patiently"; "at least 20—30 minutes"; "If your anxiety level hasn't reduced to at least half its peak level then you might need to pick an easier subject, or else spend more time". Interested party.
+  - T1 | https://doi.org/10.1159/000201936 | Hoyer et al. 2009, abstract (Europe PMC): "Worry exposure (WE) is a core element of cognitive-behavioral treatment for generalized anxiety disorder"; "73 outpatients meeting DSM-IV criteria for GAD"; "The treatment was manualized (15 sessions with WE or AR)"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: owner-facing ruling on the doubt: yes, the item should keep to the brief version and may say "a longer version, sitting with the worst case until the feeling halves, is close to a technique used in therapy and may not suit doing alone". Never say the long version is harmful or that worry exposure "works" for the general reader. Re-run claims (R-20, R-21).
+
+### FC-027 — Picturing a feared event in the mind, repeatedly and for long enough, "often works almost as well" as real exposure.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a T4 manual's own unsourced statement about anxiety treatment in general; not traced to any study
+- Sources:
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 39: "psychologists have also established that simply picturing the same event in the mind, repeatedly and for long enough, often works almost as well"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: untraced claim from an interested party; not needed for the brief version.
+
+### FC-028 — Signs the brief practice is doing what the Stoics meant are about appreciation: noticing or valuing ordinary things and people more, and making time for what one would miss. On Marcus Aurelius's view you should think how eagerly you would seek the good things you have if you lacked them. In related exercises (parallels only), people felt slightly more satisfied with a partner right after writing how they might never have met, and students living a month "as if it were the last" here did more of what they would miss and gained slightly more well-being.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the Stoic part is a view; the studies test neighbouring exercises in small, mostly student samples with no long follow-up; nothing tests these signs for this practice
+- Sources:
+  - T1 | https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VII | Marcus 7.27 (Long): "Think not so much of what thou hast not as of what thou hast"; think how eagerly they would be sought if you had them not
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | SEP §4.6: love family "while also reminding ourselves of their mortality"
+  - T1 | https://doi.org/10.1037/a0013316 | Koo et al. 2008 Study 4 (as cleared in FC-008): slightly higher relationship satisfaction straight after one writing session
+  - T1 | https://doi.org/10.1080/17439760.2017.1279210 | Layous et al. 2018 (as cleared in FC-010): weekly reports on activities they would miss; slightly more well-being than controls, preliminary
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the signs "notices or enjoys something ordinary more", "made time for someone or something they would miss" and "feels a bit warmer towards a partner after imagining life without them". Word the signs as things a person might notice, never as proven effects; studies are "related exercises" only (FC-008, FC-010).
+
+### FC-029 — Signs the practice is doing what the Stoics meant on the resilience side: a feared loss seems smaller or more bearable after picturing it calmly, and small losses or breakages throw the person less. This is Epictetus's and Seneca's view of what the practice is for; the Stoic Week manual expects the feeling to settle as you picture it. No study tests these signs.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: views and a T4 manual; untested
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3 | Ench. 3: remind yourself it is a cup, so that "if it is broken, you can bear it"
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | SEP §4.6: fond of a goblet "and yet not be upset when it breaks"
+  - T1 | https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_24 | Letter 24 §2: assume it will happen and "measure it in your own mind"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 39: "wait for your emotions to abate naturally". Interested party.
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the signs "a feared loss feels smaller or more bearable" and "less thrown when a small thing breaks". Word "on the Stoic view"; never promise it makes real losses lighter (FC-005, FC-014).
+
+### FC-030 — In the one trial, answers to the "predict future problems" question held fewer anxious words at the end of training than at the start; the authors say the text data were sparse and had no control exercise.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: within-group change in word counts, package of exercises, about 29 people analysed, no control exercise; the authors say it does "not provide much material for interpretation"
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-020-10183-4 | AAM pp. 20, 23: main effect of time for the anxiety word category; "The significant reduction in 'anxious' words used in the question instructing participants to predict future problems is an encouraging sign"; "the paucity of data collected and a lack of control exercise for comparison"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: may back a sign "talks about a future problem in calmer, more practical words" only if worded as one small, uncontrolled observation. Optional; the writer can drop it.
+
+### FC-031 — On Epictetus's view, picturing a loved one's death is not tempting fate: to the objection that such words are ill-omened, he answers that the test is whether words do us good, and that calling the harvest of grain or the fall of leaves ill-omened would be absurd, since they are natural change.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a view; SEP reads the same passage (Disc. 3.24) for the mortality reminder but does not discuss the omen reply itself
+- Sources:
+  - T1 | https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_3/Chapter_24 | Disc. 3.24, Oldfather (Loeb 1928), checked this run: §89 "Nay, but these are words of bad omen", answered that words are judged by whether they do us good; §90 "Say that also the harvesting of ears of grain is ill-omened"; "Say that also for leaves to fall is ill-omened"
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | SEP §4.6 reading of Disc. 3.24: love family "while also reminding ourselves of their mortality (3.24)"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the obstacle "feels like tempting fate". Word as Epictetus's answer, and pair it with "start with a mug, not a person" (FC-024). Never say science shows imagining cannot cause harm; this is about superstition, not mood. Re-run claim (R-25), section numbers corrected.
+
+### FC-032 — The practice can turn into worry: the picture keeps coming back and one "what if" leads to the next. Seneca warns against being unhappy now about what may come, and the Stoic Week manual says not to let yourself worry about the subject. Research on repeated thinking about problems finds it tends to help when it is concrete and leads to a plan, and to harm when it is abstract and negative; so ending on what you would do, and on one thing to enjoy now, keeps it closer to the helpful kind.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the review is about repetitive thought in general, not this practice; the "end on a plan" fix is an inference from it
+- Sources:
+  - T1 | https://doi.org/10.1037/0033-2909.134.2.163 | Watkins 2008, Psychological Bulletin, abstract (Europe PMC): constructive consequences include "adaptive preparation and anticipatory planning"; unconstructive ones "depression, anxiety"; principles include "the valence of thought content" and "the level of construal (abstract vs. concrete processing)"
+  - T1 | https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_24 | Letter 24 §1: "It is indeed foolish to be unhappy now because you may be unhappy at some future time"
+  - T1 | https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13 | Letter 13 §4: "we suffer more often in imagination than in reality" (as cleared in FC-015)
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 39: "Don't let yourself worry about them". Interested party.
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the obstacle "turns into worry" and step 5 (stop if it loops). Word the research as general ("repeated thinking about problems"), not as a test of this practice. Re-run claim (R-23).
+
+### FC-033 — Epictetus says to remind yourself of a loved one's mortality in the very moment of affection (while kissing your child). But in one set of lab studies, a "you will miss this moment" prompt during a pleasant (imagined) experience lowered enjoyment through raised anxiety. So if the reminder spoils good moments for someone, doing it at another time and then turning to enjoy the moment is an option, but it departs from Epictetus and has not been tested.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the fix is an untested inference; the lab studies are student samples, mostly imagined experiences
+- Sources:
+  - T1 | https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_3/Chapter_24 | Disc. 3.24: in the moment of kissing the child, "remind yourself that the object of your love is mortal" (as cleared in FC-002)
+  - T1 | https://doi.org/10.3389/fpsyg.2020.577308 | Zhou et al. 2020 (as cleared in FC-012): the prompt lowered enjoyment of pleasant experiences, with anxiety mediating
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the obstacle "spoils the good moment". The way_through must say plainly it differs from Epictetus's own advice, e.g. "Epictetus did it in the moment; if that spoils it for you, try it at another time and then come back to enjoying the moment".
+
+### FC-034 — The practice may go flat with repetition: the authors of the mental-subtraction studies speculate, citing earlier work, that repeating a gratitude-type exercise too often can become stale and less meaningful; this has not been tested for negative visualisation, and changing what you picture is an untested suggestion.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: authors' speculation in a discussion section, about a neighbouring exercise
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013316 | Koo et al. 2008, General Discussion (PMC2746912): "when it comes to counting one's blessings, more might not be better"; people may become "bored with the practice, finding it less fresh and meaningful over time"; "These arguments are speculative, of course"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs the obstacle "stops having any effect". Word "may", and the fix as a suggestion.
+
+### FC-035 — In the one trial, people were reminded to log back in at the same time the next day, and the Stoic Week manual sets the exercise as a lunchtime routine; tying the practice to a fixed slot in the day follows these programmes, though no study tests it for this practice.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: a study procedure and a T4 manual's schedule, not a test of whether a fixed slot helps
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-020-10183-4 | AAM p. 14: participants were "reminded to log back in at the same time the next day"; emailed after two missed days
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 38: "Today's Lunchtime Exercise: Preparation for Adversity". Interested party.
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs the obstacle "no time or forgets". Word as how these programmes set it up, not as a proven aid.
+
+### FC-036 — Negative visualisation is not a crisis tool. When someone sounds hopeless, talks about wanting to die or harming themselves, Zeph does not suggest it and follows its safety path. Recommended exclusion lists for reflective, close-attention programmes generally include suicidality, severe depression, PTSD and recent personal crisis, and the Stoic Week manual itself says it is not suitable for anyone with clinical depression, PTSD or other severe mental health problems. A small interview study (15 people with past depression and suicidal thoughts) found vivid images of a future suicide at their worst moments, so vividly picturing death may not suit someone in crisis.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: exclusion lists are expert consensus from mindfulness programmes, borrowed here; the imagery study is 15 clinical interviews about suicide imagery in general, not this practice
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer, Crane, Miller & Kuyken 2019, Clinical Psychology Review (read in full for assent FC-018 and beginners-mind FC-022; reused as in amour-propre FC-019): exclusion lists "generally include substance dependence, suicidality, psychosis, PTSD, severe depression, severe social anxiety, and recent bereavement, divorce, or other personal crisis"; "exclusion criteria must be viewed flexibly"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 4, Terms of use: "This experiment is not suitable for anyone who is suffering from psychosis, personality disorder, clinical depression, PTSD, or other severe mental health problems." Interested party.
+  - T1 | https://doi.org/10.1016/j.jbtep.2007.10.004 | Holmes, Crane, Fennell & Williams 2007, abstract (Europe PMC): "Interviews with 15 depressed and formerly suicidal patients in remission found that all patients reported experiencing detailed mental imagery ... when at their most despairing, for example images of making a future suicide attempt"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when on crisis, pointing to Zeph's safety path; reuses the cleared crisis pattern. It says what to do, not that the practice harms. Zeph never screens or diagnoses. Re-run claim (R-28), re-anchored on Baer et al.
+
+### FC-037 — Picturing loss may not suit someone already caught in worry: who spends a lot of time picturing disasters, can't stop "what if" thoughts, or says worry takes over their day. Picturing in images stirs stronger feelings than thinking in words, repeated abstract negative thinking is linked to anxiety and depression, and deliberately picturing worries has been tested only as a therapist-led treatment. Zeph suggests something that settles the mind instead, and a professional if worry is constant.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: all neighbouring research; none tests negative visualisation in worriers (the one trial, in high worriers, saw no harm but was small and bundled)
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2010.01.001 | Holmes & Mathews 2010, abstract (Europe PMC): "imagery does indeed evoke greater emotional responses than verbal representation"; images can "make contact with memories for emotional episodes in the past"
+  - T1 | https://doi.org/10.1037/0033-2909.134.2.163 | Watkins 2008: unconstructive repetitive thought linked to "depression, anxiety"; depends on valence and abstract vs concrete processing
+  - T1 | https://doi.org/10.1159/000201936 | Hoyer et al. 2009: worry exposure as a manualised 15-session treatment for GAD outpatients
+  - T1 | https://doi.org/10.1111/j.1745-6924.2008.00088.x | Nolen-Hoeksema et al. 2008 (as cleared in FC-015): rumination associated with anxiety and depression
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when on worry and "what if" thinking, alongside FC-015. Word "may not suit" or "could feed the worry", never "proven to harm". The trial in high worriers (FC-013) found no harm, so do not say worriers are harmed. Re-run claims (R-21, R-22, R-23).
+
+### FC-038 — Guilt after a death is common in some groups and goes with worse health outcomes (a review of 34 quantitative and 9 qualitative studies, mostly correlational). A practice built on "nothing should be unexpected" could add blame for someone recently bereaved; this is an untested inference.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the review is correlational and says nothing about this practice; the link to self-blame is an inference
+- Sources:
+  - T1 | https://doi.org/10.1080/07481187.2012.738770 | Li, Stroebe, Chan & Chow 2014, abstract (Europe PMC): "Thirty-four quantitative and 9 qualitative studies are reviewed"; "guilt is especially prevalent among some vulnerable subgroups, and it is associated with maladaptive health outcomes"
+  - T1 | https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_91 | Letter 91 §4: "nothing ought to be unexpected by us" (as cleared in FC-001)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs, with FC-014, the not_when on recent bereavement or caring for someone who is dying. Word "could add blame", never "causes guilt". The researcher's reading of Seneca's consolations (R-24, S38) is dropped: Seneca does not blame Marcia in those words.
+
+### FC-039 — If picturing a particular loss brings back a past trauma, or the feeling keeps rising instead of easing, the practice may not suit right now. The Stoic Week manual itself says not to picture deeply personal or traumatic things until ready, and images can tap memories of past emotional events. Zeph suggests stopping and talking to a professional.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the trauma caution is a T4 manual's advice; the T1 review is general and does not test this practice
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2010.01.001 | Holmes & Mathews 2010: imagery evokes "greater emotional responses than verbal representation" and can "make contact with memories for emotional episodes in the past"
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 39: "Don't imagine things that are deeply personal or traumatic until you're definitely ready to do so without feeling overwhelmed"; p. 40: if the feeling hasn't fallen, "pick an easier subject". Interested party.
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when on trauma or a feeling that keeps rising. Word "may not suit"; Zeph never asks about or labels trauma.
+
+### FC-040 — Imagining time as scarce may not help older adults who already savour daily life, or may lower well-being for those who would worry about leaving loved ones.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the authors' own speculation about a neighbouring exercise, untested
+- Sources:
+  - T1 | https://doi.org/10.1080/17439760.2017.1279210 | Layous et al. 2018, discussion p. 306: "this intervention may either not boost well-being in older adults ... or it may even reduce well-being"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: a parallel of a parallel, untested, and an age-based exclusion with no evidence behind it. Not for not_when. Re-run claim (R-26).
+
+### FC-041 — Thinking through bad outcomes beforehand helps defensive pessimists but not optimists.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the opened abstract tests coping, mastery and relaxation imagery before a performance task, not imagining loss; it does not say what the research summary claimed
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167296224003 | Spencer & Norem 1996, abstract (Crossref, opened this run): defensive pessimists "performed better in the coping imagery condition (imagining correcting mistakes)" than in relaxation; "The opposite was true for OPTs"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: the study is about imagery before a performance, too far from negative visualisation to back a not_when. Re-run claim (R-27).
+
+### FC-042 — On the Stoic view, negative visualisation belongs with the split between what is up to us and what is not: Epictetus opens the Enchiridion with that split, and his reminder that a cup can break and a loved one is mortal is about not resting your peace on things outside your control. The Stoic Week manual ends the exercise by asking "What's under your control in this situation and what isn't?" No study tests whether the practice helps someone who is trying to control what they can't.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a view plus a T4 manual's framing; untested
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=1 | Ench. 1, Higginson, checked this run: "There are things which are within our power, and there are things which are beyond our power."
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0237:text=enc:chapter=3 | Ench. 3: the cup and the mortal child or wife
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | Graver, SEP §4.3 bodies, possessions and relationships are "externals ... external to the sphere of volition"; §4.5 grief and similar feelings "result from the incorrect supposition that happiness is to be found outside oneself"; §4.6 the goblet and the mortality reminder
+  - T4 | https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf | p. 40: "What's under your control in this situation and what isn't?"; p. 39: judgements "that place too much importance on things that are not under your direct control". Interested party.
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the link to trying-to-control-the-uncontrollable, kept hedged as a Stoic view only. It fits best for someone clinging to what they have (a person, a job, health); for someone anxiously chasing an outcome, picturing it going badly could feed worry (FC-037). Word "on the Stoic view".
+
+### FC-043 — Do negative visualisation for about 5–10 minutes, once a day or a few times a week, for 1–2 weeks.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the researcher's own synthesis; no study or manual gives these numbers
+- Sources:
+  - T1 | https://doi.org/10.1007/s10608-020-10183-4 | the one trial used 8 sessions of about 20 minutes for a package (FC-022), not 5–10 minutes for this practice
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: must not appear as a dose or as any tested number. See FC-022 and FC-023 for what the dose may say.
+
 ## Do-Not-Assert List
 
 - FC-016: never present the contrast-avoidance model as linked to, or as research on, Stoic premeditation.
@@ -296,6 +594,15 @@
 - Never say Koo et al.'s gains came from surprise, or that people "predicted the opposite" (FC-008).
 - Never say the Stoics wanted people to stop caring or not grieve (FC-018); never claim Seneca rejected premeditation (FC-015).
 - Never suggest the practice to someone grieving, caring for someone who is dying, anxious, or caught in "what if" thinking (FC-012, FC-014, FC-015).
+
+- FC-027: never say picturing a feared event works "almost as well" as real exposure.
+- FC-043: never give "5–10 minutes, once a day or a few times a week, for 1–2 weeks" as a dose, or any length as tested for this practice alone (FC-022, FC-023).
+- FC-040: never tell older adults the practice is not for them on age grounds.
+- FC-041: never cite Spencer & Norem (1996) as showing that thinking through bad outcomes helps some people and not others.
+- Never present the Stoic Week long exposure version (20–30 minutes a day, until the feeling halves) as a self-help step, or say worry exposure "works" for the general reader (FC-026).
+- Never say the practice helps someone stop trying to control the uncontrollable as a fact; only "on the Stoic view" (FC-042).
+- Never say negative visualisation harms worriers, the bereaved or people in crisis; only "may not suit" or "could add" (FC-036 to FC-039).
+- Never say the reminder "at a set time apart from the good moment" is Epictetus's advice (FC-033).
 
 ## Corrections to the Research
 
@@ -314,8 +621,33 @@
 - Irvine's "Self-Denial" chapter (voluntary discomfort look-alike) not opened; not in the ledger.
 - Wikisource sources: now classed as CONTAINER in tiers.yaml; tiered by the edition held (Gummere, Oldfather, Long), all T1.
 
+Re-run (2026-12-06, issue 02):
+
+- R-15: confirmed in the accepted manuscript; consistent with evening-review FC-029. The 20 minutes covers the whole package (reading plus three exercises), not "predicting misfortune" alone (FC-022).
+- Suggested dose "5–10 minutes, once a day or a few times a week, 1–2 weeks": no source; not usable (FC-043). The Stoic Week manual's only shorter option is "a much milder topic" (FC-023).
+- R-19: SEP "Seneca" (S10) does not discuss premeditation, so it is not a scholarly reading for this step; FC-025 rests on Letter 24 alone and is Thin. The Letter 91 "what can happen" point was not needed.
+- R-20 / R-21: the handbook's "almost as well as real exposure" line is untraced (FC-027, not usable). Hoyer et al. had 73 GAD outpatients (not stated in R-21).
+- R-24: Li et al. review says guilt is "especially prevalent among some vulnerable subgroups", not "common after a death" in general; the Seneca consolations reading (S38) dropped (FC-038).
+- R-25: in the Oldfather Wikisource copy the ill-omen objection is §89 and grain and leaves §90, not §§85–90.
+- R-26: not usable for not_when (FC-040).
+- R-27: abstract opened on Crossref. It tests coping, mastery and relaxation imagery before a performance, not "thinking through bad outcomes" in general; dart-throwing is not in the abstract. Dropped (FC-041).
+- R-28: re-anchored on the cleared crisis pattern (Baer et al. 2019) plus the handbook's own terms of use; Holmes et al. 2007 kept as supporting detail only (FC-036).
+- Obstacle "spoils the good moment": Zhou et al. show the problem, not the fix; the "do it at another time" way through is untested and departs from Epictetus (FC-033).
+- Obstacle "stops having any effect": Koo et al.'s speculation is about counting blessings, citing earlier work; worded as speculation (FC-034).
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-007, FC-013, FC-014, FC-015
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-012, FC-017, FC-021
+- use: FC-001, FC-002, FC-007, FC-013, FC-014, FC-015, FC-023, FC-024
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-012, FC-017, FC-021, FC-022, FC-025, FC-026, FC-028, FC-029, FC-030, FC-031, FC-032, FC-033, FC-034, FC-035, FC-036, FC-037, FC-038, FC-039, FC-042
 - limitation only: FC-018, FC-019, FC-020
+- Practice fields (re-run): dose rests on FC-022 (the one trial's package, hedged with FC-023: no dose tested for this practice alone). not_when: crisis FC-036; already caught in worry or "what if" thinking FC-037 (with FC-015); recently bereaved or caring for someone who is dying FC-014 and FC-038; spoils happy moments FC-012; trauma or a feeling that keeps rising FC-039. Steps: FC-024 (start small), FC-002 (say what it is), FC-025 (how would I cope, what is up to me), FC-006 (turn back to what you have), FC-032 (stop if it loops); brief version only (FC-026). Signs: FC-028, FC-029, FC-030 (optional). Obstacles: FC-031 (tempting fate), FC-032 (turns into worry), FC-024 (too heavy), FC-033 (spoils the moment), FC-034 (goes flat), FC-035 (no time or forgets).
+- Link: trying-to-control-the-uncontrollable kept hedged, as a Stoic view only (FC-042).
+
+## Spin-off candidates
+
+(For the owner's `find-items` batch; never put in this item.)
+
+- practice — Voluntary discomfort ("practising poverty"): for a few days live with less and ask "is this what I feared?" — Seneca, Letter 18 (Seneca's view; primary text not opened in this check) — would link `trying-to-control-the-uncontrollable` and this item.
+- lens — Memento mori (remembering you will die) as a way of seeing what matters now — Marcus Aurelius, Meditations 12.3, as quoted in the Stoic Week manual p. 39 (Marcus's view) — check overlap with the existing `impermanence` item first.
+- practice — Mental subtraction of a good thing (write how it might never have happened) — Koo et al. 2008 — likely overlaps `gratitude-practice`; check before proposing.
+- practice — Planned time-scarcity savouring ("live this month as if it were your last here") — Layous et al. 2018 — likely overlaps `savouring`; check before proposing.
