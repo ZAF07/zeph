@@ -354,6 +354,9 @@ class UserOverview:
         pattern_count: How many Patterns the Companion keeps for them.
         formulation_counts: How many Formulations they have in each status;
             a status with none is left out.
+        journey_counts: How many Journeys they have in each status; a
+            status with none is left out.
+        journey_steps_reached: How many Journey Steps they have reached.
     """
 
     user: User
@@ -366,6 +369,8 @@ class UserOverview:
     observation_count: int = 0
     pattern_count: int = 0
     formulation_counts: Mapping["FormulationStatus", int] = field(default_factory=dict)
+    journey_counts: Mapping["JourneyStatus", int] = field(default_factory=dict)
+    journey_steps_reached: int = 0
 
 
 @dataclass(frozen=True)
@@ -1605,7 +1610,10 @@ class CuriosityAim(StrEnum):
     the ones the model writes. Share a Formulation and Explore a
     Formulation are written by code from the User's Formulations: sharing
     one offers a possible reason as a question, exploring one asks one of
-    its exploration questions or what it is missing.
+    its exploration questions or what it is missing. A Journey invitation
+    asks whether the User wants to start a Journey's stage, or, after a
+    pause for a first "no", whether they want to go on: code writes it, the
+    Journey judging step judges it, and it is never asked in a Check-in.
     """
 
     COMMITMENT = "commitment"
@@ -1617,6 +1625,7 @@ class CuriosityAim(StrEnum):
     LEARNING_AIM = "learning_aim"
     SHARE_FORMULATION = "share_formulation"
     EXPLORE_FORMULATION = "explore_formulation"
+    JOURNEY_INVITATION = "journey_invitation"
 
 
 class CuriosityPurpose(StrEnum):
@@ -1712,8 +1721,8 @@ class Curiosity:
         missing_point: The point missing from its life area that a guess
             fills; None for any other Curiosity.
         journey_step_id: The Journey Step it moves forward, a target when
-            its purpose is Journey; None until Journey Steps exist, when a
-            Journey one targets its Formulation.
+            its purpose is Journey; None for any other, and for a Journey
+            one saved before Journey Steps, which targets its Formulation.
     """
 
     id: UUID
@@ -1880,6 +1889,9 @@ class LearningAim:
             otherwise.
         formulation_id: The Formulation a Journey one moves forward; None
             otherwise.
+        journey_step_id: The Journey Step a Journey one moves forward, when
+            the Reply Plan took that step; None otherwise. Such an aim
+            writes no Curiosity: the step itself carries over.
     """
 
     aim: str
@@ -1895,6 +1907,7 @@ class LearningAim:
     purpose: LearningAimPurpose | None = None
     life_area: LifeArea | None = None
     formulation_id: UUID | None = None
+    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -2033,6 +2046,20 @@ class ChosenCheckIn:
 
 
 @dataclass(frozen=True)
+class TakenJourneyStep:
+    """The Journey Step a Reply Plan takes in its reply.
+
+    Attributes:
+        journey_step_id: The step, one of those the Reply Plan was shown.
+        raised_by_user: Whether the User's own latest message raised it, so
+            it doesn't count toward the weekly cap.
+    """
+
+    journey_step_id: UUID
+    raised_by_user: bool
+
+
+@dataclass(frozen=True)
 class ReplyPlanForm:
     """The form the Reply Plan model fills in: what the reply does.
 
@@ -2078,6 +2105,7 @@ class ReplyPlanForm:
         formulations_said: The Formulations the said Read draws on, by ID;
             only ones the User was told about, and only when the Read is
             said.
+        journey_step: The Journey Step the reply takes; None for none.
     """
 
     need: str
@@ -2105,6 +2133,7 @@ class ReplyPlanForm:
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
     formulations_said: tuple[UUID, ...] = ()
+    journey_step: TakenJourneyStep | None = None
 
 
 @dataclass(frozen=True)
@@ -2920,6 +2949,143 @@ class UserTierStatus:
     everyone: Tier
 
 
+class JourneyStage(StrEnum):
+    """A stage of a Journey after Understand: Reflect, then Act."""
+
+    REFLECT = "reflect"
+    ACT = "act"
+
+
+class JourneyStatus(StrEnum):
+    """Where a Journey is.
+
+    Active: Zeph moves it forward at openings. Paused: after two brush-offs
+    (until the User raises it; no end time) or after a first "no" (until a
+    set time, then Zeph asks once more). Ended: every step reached or
+    skipped.
+    """
+
+    ACTIVE = "active"
+    PAUSED = "paused"
+    ENDED = "ended"
+
+
+class JourneyStepName(StrEnum):
+    """A step of a Journey, fixed in code; each belongs to one stage."""
+
+    MEANING = "meaning"
+    ORIGINS = "origins"
+    COSTS_AND_GAINS = "costs_and_gains"
+    LINKS = "links"
+    WHAT_I_SEE_NOW = "what_i_see_now"
+    CHOOSE_A_CHANGE = "choose_a_change"
+    PICK_A_PRACTICE = "pick_a_practice"
+    PLAN = "plan"
+    TRY_AND_FOLLOW_UP = "try_and_follow_up"
+    REVIEW = "review"
+
+
+class JourneyStepStatus(StrEnum):
+    """How far a Journey Step has got."""
+
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    REACHED = "reached"
+    SKIPPED = "skipped"
+
+
+class JourneyAskRaiser(StrEnum):
+    """Who raised a Journey Step in a Conversation.
+
+    Only Zeph raising it on its own counts toward the weekly cap; a step
+    the User raised, or one whose agreed Follow-up time had come, doesn't.
+    """
+
+    ZEPH = "zeph"
+    USER = "user"
+    FOLLOW_UP = "follow_up"
+
+
+@dataclass(frozen=True)
+class JourneyStep:
+    """One step of a Journey: what Zeph wants to reach with the User.
+
+    Attributes:
+        id: Our ID for the step.
+        journey_id: The Journey it belongs to.
+        stage: The stage it belongs to.
+        step: Which step it is.
+        status: How far it has got.
+        goal: What Zeph wants to reach in it.
+        updated_at: When it last changed; among equals, the step waiting
+            longest goes first.
+        scheduled_at: The time the User agreed for it, for a Follow-up;
+            None for none.
+        reached_at: When it was reached; None until then.
+        outcome: What came of it, in a short line; None until judged.
+    """
+
+    id: UUID
+    journey_id: UUID
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStepStatus
+    goal: str
+    updated_at: datetime
+    scheduled_at: datetime | None = None
+    reached_at: datetime | None = None
+    outcome: str | None = None
+
+
+@dataclass(frozen=True)
+class Journey:
+    """Zeph's path with one Formulation through a stage, step by step.
+
+    Attributes:
+        id: Our ID for the Journey.
+        user_id: The User it is with.
+        formulation_id: The Formulation it is about; None for an Act goal
+            with no Formulation.
+        stage: The stage it is in.
+        status: Active, paused or ended.
+        created_at: When it was made, with its invitation.
+        updated_at: When it last changed.
+        steps: Its steps, in their fixed order.
+        pause_until: When a pause after a first "no" ends; None otherwise.
+        no_count: How many times the User said they don't want to go on.
+        brush_offs: Brush-offs since the User last raised it themselves.
+    """
+
+    id: UUID
+    user_id: UUID
+    formulation_id: UUID | None
+    stage: JourneyStage
+    status: JourneyStatus
+    created_at: datetime
+    updated_at: datetime
+    steps: tuple[JourneyStep, ...] = ()
+    pause_until: datetime | None = None
+    no_count: int = 0
+    brush_offs: int = 0
+
+
+@dataclass(frozen=True)
+class JourneyAsk:
+    """A Journey Step raised in a Conversation, kept for the weekly cap.
+
+    Attributes:
+        journey_step_id: The step raised.
+        conversation_id: The Conversation it was raised in.
+        asked_at: When it was first raised there.
+        raised_by: Who raised it.
+    """
+
+    journey_step_id: UUID
+    conversation_id: UUID
+    asked_at: datetime
+    raised_by: JourneyAskRaiser
+
+
 @dataclass(frozen=True)
 class Setting[T]:
     """A platform setting's key and how to read its stored value.
@@ -2987,6 +3153,7 @@ class ModelStep(StrEnum):
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"
     CURIOSITIES = "curiosities"
+    JOURNEY_JUDGING = "journey_judging"
     MOVE_OUTCOMES = "move_outcomes"
     CURIOSITY_ASKED_CHECK = "curiosity_asked_check"
     SETTINGS_CLAIM_CHECK = "settings_claim_check"

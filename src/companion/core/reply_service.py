@@ -2,6 +2,7 @@ from dataclasses import replace
 
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
+from companion.core.journeys import JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import ThreadReminder
 from companion.core.memory_retrieval import MemoryRetrieval
@@ -31,7 +32,8 @@ class ReplyService:
     then the Understanding reads what the User said, means, feels and
     wants, deciding nothing; then the Companion is reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
-    come and finds the User's past Move Outcomes closest to the Message;
+    come, finds the User's past Move Outcomes closest to the Message and
+    lists the Journey next steps it may take, in order;
     then the Reply Plan
     decides what the User needs and which Moves to make, which User Memory
     matters, which Threads and Curiosities to bring up, which of the
@@ -41,7 +43,8 @@ class ReplyService:
     the knowledge entries the Reply Plan chose are recalled; then the reply
     is composed, in its strict priority order, a small check asks whether
     it brought up the Check-in it was offered, and it is delivered, and the
-    Threads and Curiosities it brought up are marked raised. A struggling
+    Threads and Curiosities it brought up are marked raised and the Journey
+    step it took is kept. A struggling
     User is offered none of their Shared Photos back unless they asked for
     one.
     Every step reads the User from the same snapshot.
@@ -62,6 +65,7 @@ class ReplyService:
         woven_check_ins: WovenCheckIns,
         recent_messages: RecentMessagesReader,
         model_call_log: ModelCallLog,
+        journey_steering: JourneySteering,
     ) -> None:
         """Set up the service.
 
@@ -86,6 +90,8 @@ class ReplyService:
             recent_messages: Reads the messages every step of the reply sees.
             model_call_log: Records whether the Curiosity was really asked,
                 on the Reply Plan's shape.
+            journey_steering: Lists the Journey steps each reply may take,
+                and keeps the one it took.
         """
         self._reply_gate = reply_gate
         self._conversations = conversations
@@ -100,6 +106,7 @@ class ReplyService:
         self._woven_check_ins = woven_check_ins
         self._recent_messages = recent_messages
         self._model_call_log = model_call_log
+        self._journey_steering = journey_steering
 
     def handle(
         self, message: MessageToAnswer, snapshot: UserSnapshot, attempt: ReplyAttempt
@@ -148,6 +155,9 @@ class ReplyService:
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
         )
+        journey_steps = self._journey_steering.next_steps(
+            snapshot, understanding.form.struggling, understanding.form.means
+        )
         planned = self._reply_plan.plan(
             snapshot,
             understanding,
@@ -160,6 +170,7 @@ class ReplyService:
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means
             ),
+            journey_steps=journey_steps,
         )
         plan = planned.reply_plan.form
         attempt.raise_if_dropped()
@@ -220,6 +231,9 @@ class ReplyService:
                 self._woven_check_ins.take_back(snapshot, offered)
             raise
         self._thread_reminder.mark_raised(message.conversation_id, plan.bring_up)
+        self._journey_steering.record_taken(
+            snapshot, message.conversation_id, plan.journey_step, journey_steps
+        )
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
         asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts

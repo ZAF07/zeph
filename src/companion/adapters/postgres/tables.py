@@ -539,7 +539,12 @@ curiosities = Table(
     Column("life_area", Text),
     Column("purpose", Text),
     Column("missing_point", Text),
-    Column("journey_step_id", Uuid),
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="CASCADE"),
+        index=True,
+    ),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -688,6 +693,109 @@ formulations = Table(
         "pattern_id IS NOT NULL OR observation_id IS NOT NULL",
         name="ck_formulations_pattern_or_observation",
     ),
+)
+
+journeys = Table(
+    "journeys",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    Column("stage", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("pause_until", DateTime(timezone=True)),
+    Column("no_count", Integer, nullable=False, server_default="0"),
+    Column("brush_offs", Integer, nullable=False, server_default="0"),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint("stage IN ('reflect', 'act')", name="ck_journeys_stage"),
+    CheckConstraint(
+        "status IN ('active', 'paused', 'ended')", name="ck_journeys_status"
+    ),
+)
+
+journey_steps = Table(
+    "journey_steps",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("position", Integer, nullable=False),
+    Column("stage", Text, nullable=False),
+    Column("step", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("goal", Text, nullable=False),
+    Column("scheduled_at", DateTime(timezone=True)),
+    Column("reached_at", DateTime(timezone=True)),
+    Column("outcome", Text),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("journey_id", "step", name="uq_journey_steps_journey_step"),
+    CheckConstraint(
+        "status IN ('pending', 'in_progress', 'reached', 'skipped')",
+        name="ck_journey_steps_status",
+    ),
+)
+
+declined_journeys = Table(
+    "declined_journeys",
+    metadata,
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("stage", Text, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("declined_at", DateTime(timezone=True), nullable=False),
+)
+
+journey_asks = Table(
+    "journey_asks",
+    metadata,
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("asked_at", DateTime(timezone=True), nullable=False),
+    Column("raised_by", Text, nullable=False),
+    Index("ix_journey_asks_user_id_asked_at", "user_id", "asked_at"),
 )
 
 formulation_evidence = Table(

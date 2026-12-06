@@ -305,6 +305,7 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         pattern_prompt=seeded_settings["pattern_prompt"],
         formulation_prompt=seeded_settings["formulation_prompt"],
         life_map_prompt=seeded_settings["life_map_prompt"],
+        journey_judging_prompt=seeded_settings["journey_judging_prompt"],
     )
 
 

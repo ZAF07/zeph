@@ -44,6 +44,8 @@ from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
+from companion.core.journey_judging import JourneyJudge
+from companion.core.journeys import JourneyInviter, JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
@@ -276,6 +278,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             clock=dependencies.clock,
         ),
         model_call_log=model_call_log,
+        journey_steering=JourneySteering(
+            repositories=dependencies.repositories,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+        ),
         move_outcome_finder=MoveOutcomeFinder(
             repositories=dependencies.repositories, embedder=dependencies.embedder
         ),
@@ -406,6 +413,15 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
             model_call_log=model_call_log,
+        ),
+        journey_judge=JourneyJudge(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
+        journey_inviter=JourneyInviter(
+            repositories=dependencies.repositories,
+            clock=dependencies.clock,
         ),
         move_outcome_keeper=MoveOutcomeKeeper(
             repositories=dependencies.repositories,

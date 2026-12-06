@@ -392,6 +392,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Patterns",
         "Formulations",
         "Curiosity keeping",
+        "Journey judging",
         "Move Outcome keeping",
         "User Portrait",
         "Personal Sticker keeping",

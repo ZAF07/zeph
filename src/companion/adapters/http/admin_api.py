@@ -42,6 +42,7 @@ from companion.core.models import (
     Helpline,
     HelplineDetails,
     HoldBackReason,
+    JourneyStatus,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
@@ -106,6 +107,8 @@ class AdminUserResponse(BaseModel):
     observation_count: int
     pattern_count: int
     formulation_counts: dict[FormulationStatus, int]
+    journey_counts: dict[JourneyStatus, int]
+    journey_steps_reached: int
     tier: Tier
 
 
@@ -1388,6 +1391,10 @@ def to_admin_user_response(overview: UserOverview, tier: Tier) -> AdminUserRespo
             status: overview.formulation_counts.get(status, 0)
             for status in FormulationStatus
         },
+        journey_counts={
+            status: overview.journey_counts.get(status, 0) for status in JourneyStatus
+        },
+        journey_steps_reached=overview.journey_steps_reached,
         tier=tier,
     )
 

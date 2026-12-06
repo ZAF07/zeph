@@ -1,6 +1,6 @@
 # 06 — Journey core: tables, rules, stage invitations, steering, judging
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: 04, 05
 
@@ -59,3 +59,13 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 - Docs: CONTEXT.md (Journey, Journey Step: built parts), `docs/message-pipeline/README.md`.
 
 ## Comments
+
+### Plan (6 Dec 2026, agent on branch `ura-06-journey-core`)
+
+- **When a Journey is made.** Code makes the Journey and its steps (all pending) at the same moment it writes the "start Reflect" invitation Curiosity, so the invitation targets a real Journey Step (the first one, Meaning) and every answer has somewhere to live: a time goes on the step, brush-offs and "no" counts go on the Journey. A Journey is **started** once any step is no longer pending. Steering shows only started Journeys (plus one paused by brush-offs, taken only if the User raises it). The active-at-once limit counts started, active Journeys.
+- **Invitation** = new Curiosity aim `journey_invitation` (purpose Journey, target its step). Never in a Check-in (D27: openings only). The Curiosity keeping call never sees it; the Journey judging call judges it. Left out of the due list while the weekly cap is used up or the Tier doesn't include its stage. After a first "no" pause ends, code writes it again ("ask once more, gently").
+- **Weekly cap** counts rows in a new small table `journey_asks` (step, Conversation, who raised it: zeph / user / follow_up), one per step per Conversation, plus invitation Curiosities raised in the last 7 days. Only Zeph-raised ones count. Over the cap, steps are still shown but only "if their own latest message raises it".
+- **Steering**: a new Reply Plan section lists the ordered next steps (scheduled time come, then closeness to the latest message by embedding, then waiting longest) with goal and the Formulation's knowledge through `format_knowledge_entry` (Tier gated). Form field `journey_step` {number, raised_by_user}. Code keeps only shown numbers and drops an "only if they raise it" step not raised by the User. A taken step becomes the Learning Aim (purpose Journey, its step); such an aim writes no Curiosity at Conversation end (the step itself carries over).
+- **Judging**: new Conversation-end step after Curiosities, one model call only when a Journey was raised (invitation raised, or a step asked) in the Conversation. New prompt, model, thinking settings and Model Call Log step `journey_judging`.
+- **Tier downgrade**: worked out when read (a Journey whose stage the Tier doesn't include is skipped), nothing written, so an upgrade resumes it.
+- Only Reflect "meaning" is offered to the Reply Plan; later steps get wired in 07/09.

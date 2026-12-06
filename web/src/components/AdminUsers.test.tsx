@@ -40,6 +40,8 @@ const maya: AdminUser = {
     supported_and_relevant: 5,
     set_aside: 6,
   },
+  journey_counts: { active: 2, paused: 1, ended: 0 },
+  journey_steps_reached: 3,
   tier: "understand",
 };
 
@@ -63,6 +65,8 @@ const ren: AdminUser = {
     supported_and_relevant: 0,
     set_aside: 0,
   },
+  journey_counts: { active: 0, paused: 0, ended: 0 },
+  journey_steps_reached: 0,
   tier: "understand",
 };
 
@@ -183,6 +187,18 @@ describe("AdminUsers", () => {
     expect(
       panel.getByText("Formulations, set aside").nextSibling,
     ).toHaveTextContent("6");
+    expect(panel.getByText("Journeys, active").nextSibling).toHaveTextContent(
+      "2",
+    );
+    expect(panel.getByText("Journeys, paused").nextSibling).toHaveTextContent(
+      "1",
+    );
+    expect(panel.getByText("Journeys, ended").nextSibling).toHaveTextContent(
+      "0",
+    );
+    expect(
+      panel.getByText("Journey steps reached").nextSibling,
+    ).toHaveTextContent("3");
     expect(panel.getByText("Portrait").nextSibling).toHaveTextContent(
       "Written",
     );

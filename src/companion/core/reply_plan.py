@@ -26,6 +26,15 @@ from companion.core.formulation_read import (
     with_pinned_knowledge,
 )
 from companion.core.formulation_rules import count_evidence_by_formulation
+from companion.core.journeys import (
+    NO_JOURNEY_STEPS,
+    JourneySteps,
+    apply_taken_step,
+    describe_journey_steps,
+    format_journey_step_for_reply,
+    invitation_lines,
+    read_taken_step,
+)
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -53,6 +62,7 @@ from companion.core.models import (
     CheckInKind,
     ChosenCheckIn,
     ChosenKnowledge,
+    CuriosityAim,
     CuriosityToRaise,
     CuriosityTreatment,
     Directness,
@@ -397,6 +407,7 @@ def describe_message_for_reply_plan(
     check_in_aim: LearningAim | None = None,
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
     life_areas: Sequence[LifeAreaDetails] = (),
+    journey_section: str = "",
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -430,6 +441,8 @@ def describe_message_for_reply_plan(
             and those it keeps silent.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
+        journey_section: The Journey next steps it may take and the example
+            lines for inviting and picking a time; "" for none.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -438,7 +451,8 @@ def describe_message_for_reply_plan(
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's Formulations (those told and those not), the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, the knowledge entries found, the due
+        them, the topics they asked to drop, the Journey next steps with
+        their example lines, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
         Reply Plans, earlier messages across Conversations and
@@ -515,6 +529,7 @@ def describe_message_for_reply_plan(
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
+        f"{journey_section}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge entries that match their latest message, with what each "
         f"is:\n"
@@ -830,6 +845,7 @@ def read_reply_plan_form(
     knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+    journey_steps: JourneySteps = NO_JOURNEY_STEPS,
 ) -> ReplyPlanForm | None:
     """Read the Reply Plan model's JSON form.
 
@@ -843,7 +859,10 @@ def read_reply_plan_form(
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
     The Formulations the Read draws on are named by their numbers among the
-    sayable ones, and kept only when the Read is said.
+    sayable ones, and kept only when the Read is said. The Journey Step
+    taken is named by its number among those shown; one it may take only
+    if the User raised it is dropped when they didn't, and a step taken
+    becomes the Learning Aim.
 
     Args:
         answer: The model's answer.
@@ -854,6 +873,7 @@ def read_reply_plan_form(
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
         formulations: The Formulations it was shown.
+        journey_steps: The Journey steps it was shown, by number.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -909,8 +929,9 @@ def read_reply_plan_form(
             by_number,
             formulations.sayable,
         ),
+        journey_step=read_taken_step(parsed.get("journey_step"), journey_steps),
     )
-    return keep_held_back_threads_alone(form, reminded)
+    return keep_held_back_threads_alone(apply_taken_step(form, journey_steps), reminded)
 
 
 def settle_curiosities(
@@ -1276,6 +1297,22 @@ def describe_reply_plan_shape(
     )
 
 
+def invitation_offered(due: DueCuriosities) -> bool:
+    """Say whether a stage invitation is due or being followed up in this reply.
+
+    Args:
+        due: The Curiosities offered to the reply.
+
+    Returns:
+        True when one of those offered, or the one followed up, is a Journey
+        invitation.
+    """
+    asked = [item.curiosity for item in due.offered]
+    if due.following_up is not None:
+        asked.append(due.following_up)
+    return any(curiosity.aim == CuriosityAim.JOURNEY_INVITATION for curiosity in asked)
+
+
 class ReplyPlanService:
     """Makes the Reply Plan of each Message, after the Understanding.
 
@@ -1333,6 +1370,7 @@ class ReplyPlanService:
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
+        journey_steps: JourneySteps = NO_JOURNEY_STEPS,
     ) -> PlannedReply:
         """Make and save the Reply Plan of the Conversation's newest Message.
 
@@ -1367,6 +1405,8 @@ class ReplyPlanService:
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
+            journey_steps: The Journey steps it may take, by number; none
+                while the User is struggling.
 
         Returns:
             The saved Reply Plan, what it adds to the reply and the Check-in
@@ -1417,6 +1457,11 @@ class ReplyPlanService:
                 check_in_aim,
                 formulations,
                 list_life_areas(self._repositories),
+                describe_journey_steps(
+                    journey_steps,
+                    invitation_lines(snapshot),
+                    invitation_offered(due),
+                ),
             ),
             reminded,
             due,
@@ -1424,6 +1469,7 @@ class ReplyPlanService:
             check_in_kinds,
             past_days.append,
             formulations,
+            journey_steps,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1443,7 +1489,10 @@ class ReplyPlanService:
             ASKS_WHY_INSTEAD if held_by_asking_why else "",
         )
         asks_another_question = (
-            asked_why or bool(form.curiosities) or form.follow_up_curiosity
+            asked_why
+            or bool(form.curiosities)
+            or form.follow_up_curiosity
+            or form.journey_step is not None
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1484,11 +1533,18 @@ class ReplyPlanService:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                format_curiosity_sections_for_reply(
-                    form.curiosities,
-                    need,
-                    asked_why,
-                    due.following_up if form.follow_up_curiosity else None,
+                "\n\n".join(
+                    section
+                    for section in (
+                        format_curiosity_sections_for_reply(
+                            form.curiosities,
+                            need,
+                            asked_why,
+                            due.following_up if form.follow_up_curiosity else None,
+                        ),
+                        format_journey_step_for_reply(form.journey_step, journey_steps),
+                    )
+                    if section
                 ),
                 past_days,
                 format_dropped_topics_for_reply(due),
@@ -1601,6 +1657,7 @@ class ReplyPlanService:
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
         formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+        journey_steps: JourneySteps = NO_JOURNEY_STEPS,
     ) -> ReplyPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1617,6 +1674,7 @@ class ReplyPlanService:
             on_past_day_read: Called with what each call of the past-day
                 tool read.
             formulations: The Formulations it was shown.
+            journey_steps: The Journey steps it was shown.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1647,6 +1705,7 @@ class ReplyPlanService:
             knowledge_entries,
             check_in_kinds,
             formulations,
+            journey_steps,
         )
         if form is None:
             logger.warning(

@@ -29,6 +29,7 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
+from companion.core.journeys import may_invite_now
 from companion.core.life_map import list_life_areas, read_life_area, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
@@ -124,7 +125,7 @@ HOW_TO_RAISE_WORDS = {
     ),
 }
 AIMS_NEVER_ASKED_IN_A_CHECK_IN = frozenset(
-    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP}
+    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP, CuriosityAim.JOURNEY_INVITATION}
 )
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
     {
@@ -133,7 +134,12 @@ AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
         CuriosityAim.LIFE_MAP,
         CuriosityAim.SHARE_FORMULATION,
         CuriosityAim.EXPLORE_FORMULATION,
+        CuriosityAim.JOURNEY_INVITATION,
     }
+)
+AIMS_JUDGED_BY_JOURNEY_JUDGING = frozenset({CuriosityAim.JOURNEY_INVITATION})
+AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING = (
+    FORMULATION_AIMS | AIMS_JUDGED_BY_JOURNEY_JUDGING
 )
 AIMS_FOR_THE_LIFE_MAP = frozenset(
     {CuriosityAim.COMMITMENT, CuriosityAim.LOOK_BACK, CuriosityAim.GUESS}
@@ -175,6 +181,12 @@ AIM_WORDS = {
     ),
     CuriosityAim.EXPLORE_FORMULATION: (
         "explore a possible reason Zeph already shared with them"
+    ),
+    CuriosityAim.JOURNEY_INVITATION: (
+        "invite them to look at what a possible reason they recognised means "
+        "for their life, now or another day. Ask it only at an opening: a "
+        "pause, a topic winding down, a casual hello, or something they said "
+        "that leads there; never mid-story, upset, busy or leaving"
     ),
 }
 TREATMENT_WORDS = {
@@ -912,7 +924,9 @@ class CuriosityRaiser:
             when Curiosities doesn't work for the User, they are struggling,
             the Conversation raised as many as it may, or the pace doesn't
             allow one yet. A Curiosity a Learning Aim of this Conversation
-            marked learned is never among them, nor followed up. The one
+            marked learned is never among them, nor followed up, nor a
+            Journey invitation while their Tier doesn't include Reflect or
+            Zeph has used up its Journey asks for the week. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             struggling it may not be followed up.
@@ -948,12 +962,14 @@ class CuriosityRaiser:
             or not self._pace_allows(snapshot, conversation_id)
         ):
             return due_here
+        may_invite = may_invite_now(self._repositories, snapshot, self._clock.now())
         waiting = [
             curiosity
             for curiosity in due_curiosities(
                 store.list_waiting(snapshot.user.id), snapshot
             )
             if curiosity.id not in learned_here
+            and (may_invite or curiosity.aim != CuriosityAim.JOURNEY_INVITATION)
         ]
         return replace(
             due_here,
@@ -1603,7 +1619,8 @@ def plan_curiosity_from_aim(
         Thread the aim came from, with the aim's purpose and target: its
         life area for Life Map, its Formulation for Journey. None for an aim
         from a Curiosity or for keeping it engaging, one learned, one they
-        brushed off, or one held for natural chat. One held before purposes
+        brushed off, one held for natural chat, or one for a Journey Step
+        the Reply Plan took (the step carries over). One held before purposes
         has none, so it is checked out later (`keep_only_purposeful`).
     """
     aim = held.aim
@@ -1612,6 +1629,7 @@ def plan_curiosity_from_aim(
         or aim.status == LearningAimStatus.LEARNED
         or held.brushed_off
         or aim.purpose == LearningAimPurpose.NATURAL_CHAT
+        or aim.journey_step_id is not None
     ):
         return None
     purpose = (
@@ -2212,7 +2230,9 @@ class CuriosityKeeper:
 
         The model sees the User's Memory Items, the Threads the Conversation
         touches, their waiting Curiosities (but those code writes to share or
-        explore a Formulation, so it can't reword them), those raised in it,
+        explore a Formulation, so it can't reword them), those raised in it
+        (never a Journey invitation, waiting or raised: Journey judging
+        judges those),
         the Formulations brought up in it, to judge how they were taken,
         those raised
         recently, the next Move the Companion had in mind but never made,
@@ -2238,7 +2258,11 @@ class CuriosityKeeper:
         store = self._repositories.curiosities
         user_id = snapshot.user.id
         waiting = store.list_waiting(user_id)
-        raised_here = store.list_raised_in(conversation_id)
+        raised_here = [
+            curiosity
+            for curiosity in store.list_raised_in(conversation_id)
+            if curiosity.aim not in AIMS_JUDGED_BY_JOURNEY_JUDGING
+        ]
         reply_plans = self._repositories.reply_plans.list_for_conversation(
             conversation_id
         )
@@ -2270,7 +2294,8 @@ class CuriosityKeeper:
                         *(
                             curiosity
                             for curiosity in waiting
-                            if curiosity.aim not in FORMULATION_AIMS
+                            if curiosity.aim
+                            not in AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING
                         ),
                     ],
                     start=1,

@@ -594,6 +594,7 @@ def reply_plan_answer(
     follow_up_curiosity: object = False,
     learning_aim: object = None,
     formulations_said: object = None,
+    journey_step: object = None,
 ) -> str:
     """Build the form the Reply Plan model answers with.
 
@@ -639,6 +640,9 @@ def reply_plan_answer(
         formulations_said: The numbers of the Formulations the said Read
             draws on, or anything else a model might write there; None
             leaves it out of the answer.
+        journey_step: The Journey step taken, e.g. {"number": 1,
+            "raised_by_user": false}, or anything else a model might write
+            there; None leaves it out of the answer.
 
     Returns:
         The form as JSON.
@@ -672,6 +676,8 @@ def reply_plan_answer(
         answer["learning_aim"] = learning_aim
     if formulations_said is not None:
         answer["formulations_said"] = formulations_said
+    if journey_step is not None:
+        answer["journey_step"] = journey_step
     return json.dumps(answer)
 
 
@@ -714,6 +720,7 @@ class ScriptedChatModel:
         pattern_prompt: str = "",
         formulation_prompt: str = "",
         life_map_prompt: str = "",
+        journey_judging_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -741,6 +748,8 @@ class ScriptedChatModel:
             formulation_prompt: The instructions that mark a Formulation
                 call.
             life_map_prompt: The instructions that mark a Life Map call.
+            journey_judging_prompt: The instructions that mark a Journey
+                judging call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -756,6 +765,7 @@ class ScriptedChatModel:
         self._observation_answers: list[str | Exception] = []
         self._pattern_answers: list[str | Exception] = []
         self._life_map_answers: list[str | Exception] = []
+        self._journey_judging_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
@@ -771,6 +781,7 @@ class ScriptedChatModel:
         self.observation_prompt = observation_prompt
         self.pattern_prompt = pattern_prompt
         self.life_map_prompt = life_map_prompt
+        self.journey_judging_prompt = journey_judging_prompt
         self.formulation_prompt = formulation_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -786,6 +797,7 @@ class ScriptedChatModel:
         self.observation_calls: list[ChatModelCall] = []
         self.pattern_calls: list[ChatModelCall] = []
         self.life_map_calls: list[ChatModelCall] = []
+        self.journey_judging_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
@@ -889,6 +901,15 @@ class ScriptedChatModel:
                 Life Map calls should get them.
         """
         self._life_map_answers.extend(answers)
+
+    def script_journey_judging(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Journey judging calls.
+
+        Args:
+            answers: The answers, or failures to raise, in the order the
+                Journey judging calls should get them.
+        """
+        self._journey_judging_answers.extend(answers)
 
     def script_patterns(self, *answers: str | Exception) -> None:
         """Queue answers for the next Pattern calls.
@@ -1041,6 +1062,16 @@ class ScriptedChatModel:
                 self._life_map_answers.pop(0)
                 if self._life_map_answers
                 else json.dumps({"areas": []})
+            )
+        elif (
+            self.journey_judging_prompt and instructions == self.journey_judging_prompt
+        ):
+            self.journey_judging_calls.append(call)
+            self.call_order.append("journey_judging")
+            answer = (
+                self._journey_judging_answers.pop(0)
+                if self._journey_judging_answers
+                else json.dumps({"journeys": []})
             )
         elif self.pattern_prompt and instructions == self.pattern_prompt:
             self.pattern_calls.append(call)

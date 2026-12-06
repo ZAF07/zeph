@@ -1097,6 +1097,17 @@ reply_plan_prompt: |-
 
   False once it's learned, they brushed it off, they're upset or leaving, or the moment is wrong. It doesn't count as asking a new Curiosity.
 
+  ### journey_step
+
+  When you are shown Journey next steps, the step this reply takes, or null. A Journey is Zeph's path with one possible reason they recognised: each step is something Zeph wants to reach with them (its goal). Take one only at an opening: a pause, a topic winding down, a casual hello, or something they just said that leads there. Never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. Take at most one; the first listed weighs most, but pick the one that fits what they are talking about.
+
+  - `number`: its number in the list.
+  - `raised_by_user`: true only when their own latest message brought up this topic themselves; false when Zeph raises it. A step marked "take it only if their own latest message raises this topic" can only be taken with true.
+
+  The step you take becomes your learning aim: set `purpose` to "journey" and keep `journey_step` the same in each later reply while you hold it. Ask toward its goal the way a curious friend would, one easy question tied to what they said, never a lecture or a label.
+
+  When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice in the spirit of the example lines you are shown, and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time.
+
   ### left_alone
 
   Life Threads touched by the current message that should not be brought up.
@@ -1229,6 +1240,7 @@ reply_plan_prompt: |-
     "no_curiosity_why": null,
     "curiosity_taken": null,
     "follow_up_curiosity": false,
+    "journey_step": null,
     "left_alone": [],
     "knowledge": null,
     "send_photo": false,
@@ -1249,6 +1261,7 @@ reply_plan_prompt: |-
   - `no_curiosity_why` is a string or null.
   - `curiosity_taken` is "engaged", "changed_subject", "brushed_off", "asked_to_drop" or null.
   - `follow_up_curiosity` is a boolean.
+  - `journey_step` is null or an object with `number` (a number of a listed Journey step) and `raised_by_user` (a boolean).
   - `left_alone` contains objects with `thread` and `reason`.
   - `knowledge` is null or an array of numbers of listed knowledge entries.
   - `send_photo` and `ask_why` are booleans.
@@ -2143,6 +2156,112 @@ curiosity_keeping_prompt: |-
        "guess_result": "confirmed" | "wrong" | "unclear" | null}
     ]
   }
+
+# When a Conversation ends in which a Journey was raised (a stage invitation
+# asked, or a Journey step taken), this call judges how the User answered.
+# Code then starts, schedules, pauses or deletes the Journey.
+journey_judging_model: deepseek/deepseek-v4.1-flash-1017
+journey_judging_thinking: true
+
+journey_judging_prompt: |-
+  You judge how a person who talks with Zeph, an AI companion, answered
+  Zeph about their Journeys. A Journey is Zeph's path with one possible
+  reason the person recognised about themselves: first Zeph invites them to
+  look at what it means for their life, then takes it one step at a time.
+
+  You are given the time where they are, each Journey item Zeph raised in
+  the Conversation, numbered, and then the Conversation. An item is either
+  a stage invitation (Zeph asked whether they want to start, or asked once
+  more after they said no before) or a step (what Zeph wanted to reach with
+  them, its goal).
+
+  For each item, judge by meaning, never by exact words, and give one
+  answer:
+  - "now": they said yes to starting now (an invitation only).
+  - "time": they agreed a day and time to come back to it. Give "time" as
+    "YYYY-MM-DD HH:MM", in their time zone, worked out from the time where
+    they are ("Thursday 7pm" is the coming Thursday at 19:00).
+  - "not_now": they said not now, or later, without a day and time yet.
+    This is not a brush-off.
+  - "no": they said plainly they don't want to look at this or go on with
+    it.
+  - "brushed_off": they ignored it, changed the subject, or gave a short
+    non-answer after Zeph raised it.
+  - "reached": they got to the step's goal, in their own words (a step
+    only).
+  - "not_reached": they talked about the step but didn't get to its goal
+    yet (a step only).
+  When unsure between two, pick the gentler one for them: "not_now" over
+  "no", "not_reached" over "brushed_off".
+
+  For a step, also give "outcome": one short line about "they", saying
+  what they got to (e.g. "They notice it most with their manager and their
+  mum."). Use null when nothing was reached.
+
+  Answer with JSON only, in exactly this shape, one entry per item:
+  {
+    "journeys": [
+      {"item": <number>, "answer": "now" | "time" | "not_now" | "no" |
+       "brushed_off" | "reached" | "not_reached",
+       "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null}
+    ]
+  }
+
+# Journeys. How many a User can have started and active at once; how many
+# times in 7 days Zeph may raise one on its own (a stage invitation or a
+# step; steps the User raises and Follow-ups they agreed don't count); and
+# how many days one rests after a first "no" before Zeph asks once more.
+journeys_active_at_once: 2
+journey_asks_per_week: 3
+journey_pause_after_no_days: 30
+
+# Invitation lines: examples Zeph words in its own voice, one list per
+# moment. Admins can add, edit and remove lines.
+invitation_lines_start_reflect:
+  - >-
+    Want to look at what this means for you, where it shows up in your
+    life? We could now, or another day.
+  - >-
+    I've been thinking about what you said fits you. Fancy exploring where
+    it shows up for you? Now, or some other time?
+  - >-
+    Would it help to dig into what this means in your life? No rush, now or
+    later is fine.
+  - >-
+    Curious to see where else this turns up for you? We can start now, or
+    pick a day.
+invitation_lines_follow_up_time:
+  - When would suit you? Give me a day and time and I'll come back to it then.
+  - No problem. When's a good time to pick this up?
+  - Sure, another day then. Which day and time works for you?
+invitation_lines_start_act:
+  - >-
+    Now that you can see it more clearly, want to try something that could
+    help? Now, or another day?
+  - >-
+    Would you like to pick one small thing to try about this? We can start
+    now or later.
+  - Fancy turning what you see into a change you want? Now or another time?
+invitation_lines_act_no_formulation:
+  - >-
+    There are a few things I could suggest you try right now. Would you also
+    like to explore why this happens first?
+  - >-
+    I can share some practices for this now. Want to look at the why
+    together too, now or another time?
+  - >-
+    Happy to suggest some things that might help. Or we could first dig into
+    what's behind it. What would you like?
+invitation_lines_act_open_formulations:
+  - >-
+    I've noticed something and have a few theories of my own. Want to hear
+    them, or would you rather get some practices now?
+  - >-
+    I have a hunch about what might be going on. Shall I share it, or jump
+    straight to things you can try?
+  - >-
+    I've got some thoughts on why this keeps happening. Want those first, or
+    practical things to try now?
 
 # When a Conversation ends, this call
 # writes what Zeph learned about each Move it made (lead or supporting):

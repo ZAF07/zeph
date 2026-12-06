@@ -13,6 +13,7 @@ import {
   ApiError,
   type AdminUser,
   type FormulationStatus,
+  type JourneyStatus,
   type UserRole,
 } from "@/lib/api-client";
 import { formatDay } from "@/lib/dates";
@@ -27,6 +28,12 @@ const formulationStatuses: { id: FormulationStatus; label: string }[] = [
   { id: "exploring", label: "exploring" },
   { id: "supported_and_relevant", label: "supported" },
   { id: "set_aside", label: "set aside" },
+];
+
+const journeyStatuses: { id: JourneyStatus; label: string }[] = [
+  { id: "active", label: "active" },
+  { id: "paused", label: "paused" },
+  { id: "ended", label: "ended" },
 ];
 
 const sectionHeading =
@@ -90,6 +97,14 @@ export function UserManagePanel({ user }: { user: AdminUser }) {
       label: `Formulations, ${status.label}`,
       value: String(user.formulation_counts[status.id]),
     })),
+    ...journeyStatuses.map((status) => ({
+      label: `Journeys, ${status.label}`,
+      value: String(user.journey_counts[status.id]),
+    })),
+    {
+      label: "Journey steps reached",
+      value: String(user.journey_steps_reached),
+    },
     { label: "Move outcomes", value: String(user.move_outcome_count) },
     { label: "Portrait", value: user.has_portrait ? "Written" : "Not written" },
   ];

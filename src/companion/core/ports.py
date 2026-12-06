@@ -34,6 +34,9 @@ from companion.core.models import (
     FormulationChanges,
     Helpline,
     HelplineDetails,
+    Journey,
+    JourneyAsk,
+    JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
     KnowledgeType,
@@ -1338,6 +1341,109 @@ class LifeMapRepository(Protocol):
         ...
 
 
+class JourneyRepository(Protocol):
+    """Stores each User's Journeys, their steps, and the asks for the weekly cap."""
+
+    def list_for_user(self, user_id: UUID) -> list[Journey]:
+        """List a User's Journeys with their steps.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Journeys, the first made first, each with its steps in
+            order.
+        """
+        ...
+
+    def save(self, journey: Journey) -> None:
+        """Save a Journey and its steps, new or changed.
+
+        Args:
+            journey: The Journey as it should be stored.
+        """
+        ...
+
+    def delete_declined(self, journey: Journey, declined_at: datetime) -> None:
+        """Delete a Journey the User said a second "no" to, and remember the "no".
+
+        Its steps and any Curiosity about them go with it. Its Formulation
+        and stage are kept, with no content, so that stage is never offered
+        again for that Formulation.
+
+        Args:
+            journey: The Journey.
+            declined_at: When they said it.
+        """
+        ...
+
+    def list_declined(self, user_id: UUID) -> set[tuple[UUID, JourneyStage]]:
+        """List the Formulations and stages a User declined for good.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Each declined Formulation's ID with its stage.
+        """
+        ...
+
+    def record_ask(self, user_id: UUID, ask: JourneyAsk) -> None:
+        """Keep that a step was raised in a Conversation; once per Conversation.
+
+        Args:
+            user_id: The User.
+            ask: The step raised, where, when and by whom; a step already
+                raised in that Conversation keeps its first ask.
+        """
+        ...
+
+    def list_asks_since(self, user_id: UUID, since: datetime) -> list[JourneyAsk]:
+        """List a User's Journey asks since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            The asks, oldest first.
+        """
+        ...
+
+    def list_asked_in(self, conversation_id: UUID) -> list[JourneyAsk]:
+        """List the Journey steps raised in a Conversation.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            Its asks, oldest first.
+        """
+        ...
+
+    def list_invitations_raised_since(
+        self, user_id: UUID, since: datetime
+    ) -> list[datetime]:
+        """List when a User's stage invitation Curiosities were asked since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            When each was raised, oldest first.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Journeys.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
+
 class ObservationRepository(Protocol):
     """Stores the Observations drawn from what each User said."""
 
@@ -1722,6 +1828,17 @@ class CuriosityRepository(Protocol):
 
     def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
         """List every one of a User's Curiosities that shares or explores a Formulation.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
+        """
+        ...
+
+    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Journey invitation Curiosities.
 
         Args:
             user_id: The User's ID.
@@ -3144,6 +3261,7 @@ class Repositories:
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository
+    journeys: JourneyRepository
     observations: ObservationRepository
     patterns: PatternRepository
     formulations: FormulationRepository

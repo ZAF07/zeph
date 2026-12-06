@@ -12,6 +12,7 @@ from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     FORMULATION_PROMPT,
+    JOURNEY_JUDGING_PROMPT,
     LIFE_MAP_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
@@ -54,6 +55,7 @@ class CallShape(StrEnum):
     CONVERSATION_END = "conversation end"
     LIFE_THREADS = "life threads"
     LIFE_MAP = "life_map"
+    JOURNEY_JUDGING = "journey judging"
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"
@@ -96,6 +98,7 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(PATTERN_PROMPT): CallShape.PATTERNS,
         settings.get(FORMULATION_PROMPT): CallShape.FORMULATIONS,
         settings.get(CURIOSITY_KEEPING_PROMPT): CallShape.CURIOSITIES,
+        settings.get(JOURNEY_JUDGING_PROMPT): CallShape.JOURNEY_JUDGING,
         settings.get(MOVE_OUTCOME_KEEPING_PROMPT): CallShape.MOVE_OUTCOMES,
         settings.get(PORTRAIT_PROMPT): CallShape.PORTRAIT,
         settings.get(PERSONAL_STICKER_KEEPING_PROMPT): CallShape.PERSONAL_STICKERS,
@@ -284,6 +287,8 @@ class LoadTestChatModel:
                 return json.dumps({"formulation": None, "competing": []})
             case CallShape.CURIOSITIES:
                 return json.dumps({"curiosities": []})
+            case CallShape.JOURNEY_JUDGING:
+                return json.dumps({"journeys": []})
             case CallShape.MOVE_OUTCOMES:
                 return json.dumps({"move_outcomes": []})
             case CallShape.PERSONAL_STICKERS:

@@ -337,6 +337,25 @@ CURIOSITY_CHECK_INS_PER_WEEK = Setting(
 CURIOSITY_KEEPING_MODEL = Setting("curiosity_keeping_model", read_text)
 CURIOSITY_KEEPING_THINKING = Setting("curiosity_keeping_thinking", read_on_off)
 CURIOSITY_KEEPING_PROMPT = Setting("curiosity_keeping_prompt", read_text)
+JOURNEY_JUDGING_MODEL = Setting("journey_judging_model", read_text)
+JOURNEY_JUDGING_THINKING = Setting("journey_judging_thinking", read_on_off)
+JOURNEY_JUDGING_PROMPT = Setting("journey_judging_prompt", read_text)
+JOURNEYS_ACTIVE_AT_ONCE = Setting("journeys_active_at_once", read_whole_number)
+JOURNEY_ASKS_PER_WEEK = Setting("journey_asks_per_week", read_whole_number)
+JOURNEY_PAUSE_AFTER_NO = Setting("journey_pause_after_no_days", read_days)
+INVITATION_LINES_ACT_NO_FORMULATION = Setting(
+    "invitation_lines_act_no_formulation", read_text_list
+)
+INVITATION_LINES_ACT_OPEN_FORMULATIONS = Setting(
+    "invitation_lines_act_open_formulations", read_text_list
+)
+INVITATION_LINES_START_REFLECT = Setting(
+    "invitation_lines_start_reflect", read_text_list
+)
+INVITATION_LINES_START_ACT = Setting("invitation_lines_start_act", read_text_list)
+INVITATION_LINES_FOLLOW_UP_TIME = Setting(
+    "invitation_lines_follow_up_time", read_text_list
+)
 MOVE_OUTCOME_KEEPING_MODEL = Setting("move_outcome_keeping_model", read_text)
 MOVE_OUTCOME_KEEPING_THINKING = Setting("move_outcome_keeping_thinking", read_on_off)
 MOVE_OUTCOME_KEEPING_PROMPT = Setting("move_outcome_keeping_prompt", read_text)
@@ -1091,6 +1110,117 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         "Curiosity keeping thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_PROMPT.key,
+        "Journey judging prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells Journey judging how the User answered a stage invitation (now, "
+            "a time, not now, no) and whether each Journey step raised was "
+            "reached, brushed off or refused. Runs when a Conversation ends in "
+            "which a Journey was raised, after Curiosity keeping."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_MODEL.key,
+        "Journey judging model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_JUDGING_THINKING.key,
+        "Journey judging thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEYS_ACTIVE_AT_ONCE.key,
+        "Most active Journeys at once",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=10,
+        hint=(
+            "How many Journeys a User can have started and active at one time. No "
+            "new stage invitation is written while they are full."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_ASKS_PER_WEEK.key,
+        "Journey asks per week",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=50,
+        hint=(
+            "How many times in 7 days Zeph may raise a Journey on its own (a stage "
+            "invitation or a step). Steps the User raises and Follow-ups they "
+            "agreed to don't count."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_PAUSE_AFTER_NO.key,
+        "Days a Journey pauses after a first no",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=365,
+        hint=(
+            "After a User first says they don't want to go on, the Journey rests "
+            "this many days, then Zeph asks once more, gently. A second no ends "
+            "and deletes it."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_START_REFLECT.key,
+        "Invitation lines: start Reflect",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, of how Zeph invites a User to look at what a "
+            "recognised possible reason means for their life. Zeph words it in its "
+            "own voice, in their spirit."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_FOLLOW_UP_TIME.key,
+        "Invitation lines: pick a Follow-up time",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples of how Zeph asks when to come back to it, after a User says "
+            "not now. One per line."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_START_ACT.key,
+        "Invitation lines: start Act",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples of how Zeph invites a User to act on what they now see, one "
+            "per line. Not used yet."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_ACT_NO_FORMULATION.key,
+        "Invitation lines: Act ask, no possible reason yet",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, for an Act User asking for help on something "
+            "Zeph has no possible reason for yet: practices now, or explore why "
+            "first. Not used yet."
+        ),
+    ),
+    EditableSetting(
+        INVITATION_LINES_ACT_OPEN_FORMULATIONS.key,
+        "Invitation lines: Act ask, possible reasons still open",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "Examples, one per line, for an Act User asking for help when Zeph has "
+            "theories not settled yet: hear them, or get practices now. Not used "
+            "yet."
+        ),
     ),
     EditableSetting(
         MOVE_OUTCOME_KEEPING_PROMPT.key,
@@ -1952,6 +2082,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=CURIOSITY_KEEPING_PROMPT.key,
         model_key=CURIOSITY_KEEPING_MODEL.key,
         thinking_key=CURIOSITY_KEEPING_THINKING.key,
+    ),
+    CoreService(
+        name="Journey judging",
+        runs_when="After quiet gap",
+        description=(
+            "For each Journey raised in the Conversation, judges how the User "
+            "answered its stage invitation (now, a time, not now, no) and whether "
+            "the step raised was reached, brushed off or refused. Code then "
+            "starts, schedules, pauses or deletes the Journey. With no Journey "
+            "raised it makes no call."
+        ),
+        prompt_key=JOURNEY_JUDGING_PROMPT.key,
+        model_key=JOURNEY_JUDGING_MODEL.key,
+        thinking_key=JOURNEY_JUDGING_THINKING.key,
     ),
     CoreService(
         name="Move Outcome keeping",

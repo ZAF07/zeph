@@ -32,6 +32,7 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.journeys import PostgresJourneyRepository
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
     check_in_kinds,
@@ -48,6 +49,8 @@ from companion.adapters.postgres.tables import (
     formulation_evidence,
     formulations,
     helplines,
+    journey_steps,
+    journeys,
     life_areas,
     life_map_areas,
     life_threads,
@@ -129,6 +132,8 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
+    JourneyStatus,
+    JourneyStepStatus,
     KnowledgeLookup,
     LearningAim,
     LearningAimPurpose,
@@ -189,6 +194,7 @@ from companion.core.models import (
     SharedPhoto,
     StoredSetting,
     SupportingObservation,
+    TakenJourneyStep,
     TelegramConnection,
     ThreadLeftAlone,
     ThreadReaction,
@@ -992,6 +998,25 @@ class PostgresUserRepository:
             ):
                 status = FormulationStatus(counted.status)
                 formulation_counts[counted.user_id][status] = counted.how_many
+            journey_counts: dict[UUID, dict[JourneyStatus, int]] = defaultdict(dict)
+            for counted in connection.execute(
+                select(
+                    journeys.c.user_id,
+                    journeys.c.status,
+                    func.count().label("how_many"),
+                ).group_by(journeys.c.user_id, journeys.c.status)
+            ):
+                journey_status = JourneyStatus(counted.status)
+                journey_counts[counted.user_id][journey_status] = counted.how_many
+            steps_reached = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(journeys.c.user_id, func.count().label("how_many"))
+                    .select_from(journey_steps.join(journeys))
+                    .where(journey_steps.c.status == JourneyStepStatus.REACHED)
+                    .group_by(journeys.c.user_id)
+                )
+            }
         return [
             UserOverview(
                 user=_to_user(row),
@@ -1004,6 +1029,8 @@ class PostgresUserRepository:
                 observation_count=row.observation_count,
                 pattern_count=row.pattern_count,
                 formulation_counts=formulation_counts.get(row.id, {}),
+                journey_counts=journey_counts.get(row.id, {}),
+                journey_steps_reached=steps_reached.get(row.id, 0),
             )
             for row in rows
         ]
@@ -2637,8 +2664,17 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
-        for id_name in ("curiosity_id", "thread_id", "formulation_id"):
+        for id_name in (
+            "curiosity_id",
+            "thread_id",
+            "formulation_id",
+            "journey_step_id",
+        ):
             aim[id_name] = str(aim[id_name]) if aim[id_name] else None
+    if values["journey_step"] is not None:
+        values["journey_step"]["journey_step_id"] = str(
+            values["journey_step"]["journey_step_id"]
+        )
     return values
 
 
@@ -2670,8 +2706,9 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     """Turn a saved form back into a Reply Plan form.
 
     A form saved before Reply Plans formed a Read, weighed a Check-in,
-    said why no Curiosity was asked, held a Learning Aim or named the
-    Formulations its Read drew on, reads as having none.
+    said why no Curiosity was asked, held a Learning Aim, named the
+    Formulations its Read drew on or took a Journey Step, reads as having
+    none.
 
     Args:
         stored: The form as saved.
@@ -2744,6 +2781,25 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
             UUID(formulation_id)
             for formulation_id in stored.get("formulations_said") or []
         ),
+        journey_step=_to_taken_journey_step(stored.get("journey_step")),
+    )
+
+
+def _to_taken_journey_step(stored: dict[str, Any] | None) -> TakenJourneyStep | None:
+    """Turn a saved taken Journey Step back into one.
+
+    Args:
+        stored: The step as saved; None for a form that took none, or one
+            saved before Journeys.
+
+    Returns:
+        The taken step; None if none was saved.
+    """
+    if stored is None:
+        return None
+    return TakenJourneyStep(
+        journey_step_id=UUID(stored["journey_step_id"]),
+        raised_by_user=stored["raised_by_user"],
     )
 
 
@@ -2775,6 +2831,9 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
         formulation_id=(
             UUID(stored["formulation_id"]) if stored.get("formulation_id") else None
+        ),
+        journey_step_id=(
+            UUID(stored["journey_step_id"]) if stored.get("journey_step_id") else None
         ),
     )
 
@@ -3647,6 +3706,26 @@ class PostgresCuriosityRepository:
                             CuriosityAim.EXPLORE_FORMULATION,
                         ]
                     ),
+                )
+                .order_by(curiosities.c.created_at, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Journey invitation Curiosities.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .where(
+                    curiosities.c.user_id == user_id,
+                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION,
                 )
                 .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
@@ -7311,6 +7390,7 @@ def _build_repositories(
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),
+        journeys=PostgresJourneyRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
         formulations=PostgresFormulationRepository(database),

@@ -1,0 +1,403 @@
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import pytest
+
+from companion.core.journey_rules import (
+    STEPS_BY_STAGE,
+    JourneyLimits,
+    OfferedStep,
+    accept_invitation,
+    apply_brush_off,
+    apply_no,
+    apply_user_raised,
+    is_due_to_ask_again,
+    is_started,
+    may_start_another,
+    new_journey,
+    next_step,
+    order_steps,
+    raiser_for,
+    reach_step,
+    schedule_step,
+    skip_step,
+    start_step,
+    steps_to_offer,
+    weekly_cap_reached,
+    zeph_asks_this_week,
+)
+from companion.core.models import (
+    Journey,
+    JourneyAsk,
+    JourneyAskRaiser,
+    JourneyStage,
+    JourneyStatus,
+    JourneyStep,
+    JourneyStepName,
+    JourneyStepStatus,
+    Tier,
+)
+
+NOW = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
+USER_ID = uuid4()
+LIMITS = JourneyLimits(
+    active_at_once=2, asks_per_week=3, pause_after_no=timedelta(days=30)
+)
+
+
+def reflect_journey() -> Journey:
+    """A Reflect Journey just made with its invitation: every step pending."""
+    return new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+
+
+def started(journey: Journey | None = None) -> Journey:
+    """A Reflect Journey the User said yes to: Meaning in progress."""
+    return accept_invitation(journey or reflect_journey(), NOW, None)
+
+
+def step_named(journey: Journey, name: JourneyStepName) -> JourneyStep:
+    """Find one step of a Journey by name."""
+    return next(step for step in journey.steps if step.step == name)
+
+
+def statuses(journey: Journey) -> list[JourneyStepStatus]:
+    """List each step's status, in order."""
+    return [step.status for step in journey.steps]
+
+
+def test_steps_are_fixed_in_order_per_stage() -> None:
+    assert STEPS_BY_STAGE[JourneyStage.REFLECT] == (
+        JourneyStepName.MEANING,
+        JourneyStepName.ORIGINS,
+        JourneyStepName.COSTS_AND_GAINS,
+        JourneyStepName.LINKS,
+        JourneyStepName.WHAT_I_SEE_NOW,
+    )
+    assert STEPS_BY_STAGE[JourneyStage.ACT] == (
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PICK_A_PRACTICE,
+        JourneyStepName.PLAN,
+        JourneyStepName.TRY_AND_FOLLOW_UP,
+        JourneyStepName.REVIEW,
+    )
+
+
+def test_a_new_journey_has_every_step_pending_with_a_goal_and_is_not_started() -> None:
+    journey = reflect_journey()
+
+    assert journey.status == JourneyStatus.ACTIVE
+    assert [step.step for step in journey.steps] == list(
+        STEPS_BY_STAGE[JourneyStage.REFLECT]
+    )
+    assert all(step.goal for step in journey.steps)
+    assert set(statuses(journey)) == {JourneyStepStatus.PENDING}
+    assert not is_started(journey)
+    assert next_step(journey) == journey.steps[0]
+
+
+def test_saying_yes_starts_the_first_step() -> None:
+    journey = started()
+
+    assert is_started(journey)
+    assert statuses(journey)[0] == JourneyStepStatus.IN_PROGRESS
+    assert journey.steps[0].scheduled_at is None
+
+
+def test_saying_yes_for_a_time_stores_the_time_on_the_step() -> None:
+    thursday = NOW + timedelta(days=4)
+
+    journey = accept_invitation(reflect_journey(), NOW, thursday)
+
+    assert journey.steps[0].status == JourneyStepStatus.IN_PROGRESS
+    assert journey.steps[0].scheduled_at == thursday
+
+
+def test_reaching_a_step_moves_next_to_the_following_one_without_starting_it() -> None:
+    journey = started()
+
+    reached = reach_step(journey, journey.steps[0].id, NOW, "Sees it at work too")
+
+    assert reached.steps[0].status == JourneyStepStatus.REACHED
+    assert reached.steps[0].reached_at == NOW
+    assert reached.steps[0].outcome == "Sees it at work too"
+    assert reached.steps[1].status == JourneyStepStatus.PENDING
+    assert next_step(reached) == reached.steps[1]
+
+
+def test_a_step_reached_early_is_done_and_skipped_over_later() -> None:
+    journey = started()
+    costs = step_named(journey, JourneyStepName.COSTS_AND_GAINS)
+
+    early = reach_step(journey, costs.id, NOW, None)
+    meaning_done = reach_step(early, early.steps[0].id, NOW, None)
+    origins_done = reach_step(meaning_done, meaning_done.steps[1].id, NOW, None)
+
+    assert next_step(origins_done) == origins_done.steps[3]
+
+
+def test_a_skipped_step_is_passed_over() -> None:
+    journey = started()
+    meaning_done = reach_step(journey, journey.steps[0].id, NOW, None)
+
+    skipped = skip_step(meaning_done, meaning_done.steps[1].id, NOW)
+
+    assert skipped.steps[1].status == JourneyStepStatus.SKIPPED
+    assert next_step(skipped) == skipped.steps[2]
+
+
+def test_the_journey_ends_once_every_step_is_reached_or_skipped() -> None:
+    journey = started()
+    for step in journey.steps[:-1]:
+        journey = reach_step(journey, step.id, NOW, None)
+    assert journey.status == JourneyStatus.ACTIVE
+
+    ended = skip_step(journey, journey.steps[-1].id, NOW)
+
+    assert ended.status == JourneyStatus.ENDED
+    assert next_step(ended) is None
+
+
+def test_starting_and_scheduling_a_step() -> None:
+    journey = started()
+    meaning_done = reach_step(journey, journey.steps[0].id, NOW, None)
+    later = NOW + timedelta(days=2)
+
+    origins = start_step(meaning_done, meaning_done.steps[1].id, NOW)
+    scheduled = schedule_step(origins, origins.steps[1].id, later, NOW)
+
+    assert origins.steps[1].status == JourneyStepStatus.IN_PROGRESS
+    assert scheduled.steps[1].scheduled_at == later
+
+
+def test_one_brush_off_counts_and_two_pause_the_journey_until_they_raise_it() -> None:
+    once = apply_brush_off(started(), NOW)
+    twice = apply_brush_off(once, NOW)
+
+    assert (once.status, once.brush_offs) == (JourneyStatus.ACTIVE, 1)
+    assert (twice.status, twice.brush_offs) == (JourneyStatus.PAUSED, 2)
+    assert twice.pause_until is None
+
+
+def test_the_user_raising_it_resumes_a_journey_paused_by_brush_offs() -> None:
+    paused = apply_brush_off(apply_brush_off(started(), NOW), NOW)
+
+    resumed = apply_user_raised(paused, NOW)
+
+    assert (resumed.status, resumed.brush_offs) == (JourneyStatus.ACTIVE, 0)
+
+
+def test_the_user_raising_it_doesnt_lift_a_pause_after_a_no() -> None:
+    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+
+    assert apply_user_raised(paused, NOW).status == JourneyStatus.PAUSED
+
+
+def test_a_first_no_pauses_for_the_set_time_and_a_second_ends_it() -> None:
+    first = apply_no(started(), NOW, LIMITS.pause_after_no)
+
+    assert first is not None
+    assert first.status == JourneyStatus.PAUSED
+    assert first.no_count == 1
+    assert first.pause_until == NOW + timedelta(days=30)
+    assert apply_no(first, NOW, LIMITS.pause_after_no) is None
+
+
+def test_a_no_to_the_first_invitation_pauses_a_journey_not_yet_started() -> None:
+    first = apply_no(reflect_journey(), NOW, LIMITS.pause_after_no)
+
+    assert first is not None
+    assert (first.status, first.no_count) == (JourneyStatus.PAUSED, 1)
+    assert not is_started(first)
+
+
+def test_zeph_asks_once_more_only_after_a_first_no_pause_ends() -> None:
+    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+
+    assert not is_due_to_ask_again(paused, NOW + timedelta(days=29))
+    assert is_due_to_ask_again(paused, NOW + timedelta(days=30))
+    by_brush_offs = apply_brush_off(apply_brush_off(started(), NOW), NOW)
+    assert not is_due_to_ask_again(by_brush_offs, NOW + timedelta(days=90))
+
+
+def test_saying_yes_when_asked_once_more_resumes_the_journey() -> None:
+    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+
+    resumed = accept_invitation(paused, NOW + timedelta(days=31), None)
+
+    assert resumed.status == JourneyStatus.ACTIVE
+    assert resumed.pause_until is None
+    assert resumed.no_count == 1
+    assert resumed.steps[0].status == JourneyStepStatus.IN_PROGRESS
+
+
+def test_only_started_active_journeys_count_toward_the_active_limit() -> None:
+    one_started = started()
+    invited = reflect_journey()
+    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+
+    assert may_start_another([one_started, invited, paused], LIMITS.active_at_once)
+    assert not may_start_another([one_started, started()], LIMITS.active_at_once)
+
+
+def ask(days_ago: float, raised_by: JourneyAskRaiser) -> JourneyAsk:
+    """A Journey Step raised some days ago."""
+    return JourneyAsk(
+        journey_step_id=uuid4(),
+        conversation_id=uuid4(),
+        asked_at=NOW - timedelta(days=days_ago),
+        raised_by=raised_by,
+    )
+
+
+def test_the_weekly_cap_counts_only_asks_zeph_raised_in_the_last_week() -> None:
+    asks = [
+        ask(1, JourneyAskRaiser.ZEPH),
+        ask(2, JourneyAskRaiser.USER),
+        ask(3, JourneyAskRaiser.FOLLOW_UP),
+        ask(8, JourneyAskRaiser.ZEPH),
+    ]
+    invitations_raised = [NOW - timedelta(days=1), NOW - timedelta(days=9)]
+
+    count = zeph_asks_this_week(asks, invitations_raised, NOW)
+
+    assert count == 2
+    assert not weekly_cap_reached(count, LIMITS.asks_per_week)
+    assert weekly_cap_reached(3, LIMITS.asks_per_week)
+
+
+def offer(
+    journeys: list[Journey],
+    tier: Tier = Tier.REFLECT,
+    struggling: bool = False,
+    cap_reached: bool = False,
+) -> list[OfferedStep]:
+    """The steps a reply may take, as the rules give them."""
+    return steps_to_offer(journeys, tier, NOW, struggling, cap_reached)
+
+
+def test_a_started_journeys_next_step_is_offered() -> None:
+    journey = started()
+
+    [offered] = offer([journey])
+
+    assert offered.step == journey.steps[0]
+    assert not offered.only_if_they_raise
+    assert not offered.follow_up_due
+
+
+def test_no_step_is_offered_while_the_user_is_struggling() -> None:
+    assert offer([started()], struggling=True) == []
+
+
+def test_a_journey_not_started_or_ended_or_paused_after_a_no_is_not_offered() -> None:
+    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+    ended = replace(started(), status=JourneyStatus.ENDED)
+
+    assert offer([reflect_journey(), paused, ended]) == []
+
+
+def test_a_journey_paused_by_brush_offs_is_offered_only_if_they_raise_it() -> None:
+    paused = apply_brush_off(apply_brush_off(started(), NOW), NOW)
+
+    [offered] = offer([paused])
+
+    assert offered.only_if_they_raise
+
+
+def test_over_the_weekly_cap_steps_are_offered_only_if_they_raise_them() -> None:
+    [offered] = offer([started()], cap_reached=True)
+
+    assert offered.only_if_they_raise
+
+
+def test_an_agreed_time_that_has_come_is_offered_even_over_the_cap() -> None:
+    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+
+    [offered] = offer([due], cap_reached=True)
+
+    assert offered.follow_up_due
+    assert not offered.only_if_they_raise
+
+
+def test_a_step_whose_agreed_time_hasnt_come_is_not_offered() -> None:
+    later = accept_invitation(reflect_journey(), NOW, NOW + timedelta(days=1))
+
+    assert offer([later]) == []
+
+
+def test_no_step_above_the_users_tier_is_offered() -> None:
+    assert offer([started()], tier=Tier.UNDERSTAND) == []
+    act = accept_invitation(
+        new_journey(USER_ID, None, JourneyStage.ACT, NOW), NOW, None
+    )
+    assert offer([act], tier=Tier.REFLECT) == []
+    assert offer([act], tier=Tier.ACT) == []
+
+
+def test_only_steps_wired_to_prompts_are_offered() -> None:
+    journey = started()
+    meaning_done = reach_step(journey, journey.steps[0].id, NOW, None)
+
+    assert offer([meaning_done]) == []
+
+
+def offered_step(
+    updated_days_ago: float, scheduled_minutes_ago: float | None = None
+) -> OfferedStep:
+    """An offered step that last changed some days ago."""
+    journey = started()
+    step = replace(
+        journey.steps[0],
+        updated_at=NOW - timedelta(days=updated_days_ago),
+        scheduled_at=(
+            NOW - timedelta(minutes=scheduled_minutes_ago)
+            if scheduled_minutes_ago is not None
+            else None
+        ),
+    )
+    return OfferedStep(
+        journey=journey,
+        step=step,
+        only_if_they_raise=False,
+        follow_up_due=scheduled_minutes_ago is not None,
+    )
+
+
+def test_steps_are_ordered_by_time_come_then_closeness_then_waiting_longest() -> None:
+    newest_far = offered_step(1)
+    oldest_far = offered_step(5)
+    close = offered_step(0)
+    time_come = offered_step(0, scheduled_minutes_ago=10)
+    closeness = {
+        newest_far.step.id: 0.2,
+        oldest_far.step.id: 0.2,
+        close.step.id: 0.9,
+        time_come.step.id: 0.1,
+    }
+
+    ordered = order_steps([newest_far, oldest_far, close, time_come], closeness)
+
+    assert ordered == [time_come, close, oldest_far, newest_far]
+
+
+@pytest.mark.parametrize(
+    ("follow_up_due", "raised_by_user", "expected"),
+    [
+        (False, False, JourneyAskRaiser.ZEPH),
+        (False, True, JourneyAskRaiser.USER),
+        (True, False, JourneyAskRaiser.FOLLOW_UP),
+        (True, True, JourneyAskRaiser.USER),
+    ],
+)
+def test_who_raised_a_step_decides_whether_it_counts_toward_the_cap(
+    follow_up_due: bool, raised_by_user: bool, expected: JourneyAskRaiser
+) -> None:
+    offered = replace(offered_step(0), follow_up_due=follow_up_due)
+
+    assert raiser_for(offered, raised_by_user) == expected

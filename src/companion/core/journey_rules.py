@@ -1,0 +1,634 @@
+"""Journey rules: plain code, no model calls (ADR-0042, GRILL D11, D16, D17, D27).
+
+A Journey is Zeph's path with one Formulation through a stage. Its steps are
+fixed here. These functions decide which step is next, how a step moves on,
+how brush-offs and a "no" pause or end a Journey, which steps a reply may
+take and in what order, and the weekly cap on asks Zeph raises itself.
+"""
+
+from collections.abc import Callable, Collection, Mapping, Sequence
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
+from uuid import UUID, uuid4
+
+from companion.core.models import (
+    Journey,
+    JourneyAsk,
+    JourneyAskRaiser,
+    JourneyStage,
+    JourneyStatus,
+    JourneyStep,
+    JourneyStepName,
+    JourneyStepStatus,
+    PlatformSettings,
+    Tier,
+)
+from companion.core.platform_settings import (
+    JOURNEY_ASKS_PER_WEEK,
+    JOURNEY_PAUSE_AFTER_NO,
+    JOURNEYS_ACTIVE_AT_ONCE,
+)
+
+STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
+    JourneyStage.REFLECT: (
+        JourneyStepName.MEANING,
+        JourneyStepName.ORIGINS,
+        JourneyStepName.COSTS_AND_GAINS,
+        JourneyStepName.LINKS,
+        JourneyStepName.WHAT_I_SEE_NOW,
+    ),
+    JourneyStage.ACT: (
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PICK_A_PRACTICE,
+        JourneyStepName.PLAN,
+        JourneyStepName.TRY_AND_FOLLOW_UP,
+        JourneyStepName.REVIEW,
+    ),
+}
+STEP_GOALS: Mapping[JourneyStepName, str] = {
+    JourneyStepName.MEANING: (
+        "Where this pattern shows up in their life: the people, places and "
+        "moments where they notice it, in their own words."
+    ),
+    JourneyStepName.ORIGINS: "Where it came from, if they want to go there.",
+    JourneyStepName.COSTS_AND_GAINS: "What it gives them and what it costs them.",
+    JourneyStepName.LINKS: "How it ties to the other patterns they recognised.",
+    JourneyStepName.WHAT_I_SEE_NOW: "What they now see about it, in their own words.",
+    JourneyStepName.CHOOSE_A_CHANGE: "What they want to be different, in their words.",
+    JourneyStepName.PICK_A_PRACTICE: "One or two practices that fit; they choose.",
+    JourneyStepName.PLAN: "When, where and how often they will try it.",
+    JourneyStepName.TRY_AND_FOLLOW_UP: "How each try went.",
+    JourneyStepName.REVIEW: "Whether it is working: keep, adjust or swap.",
+}
+STEP_NAMES: Mapping[JourneyStepName, str] = {
+    JourneyStepName.MEANING: "Meaning",
+    JourneyStepName.ORIGINS: "Origins",
+    JourneyStepName.COSTS_AND_GAINS: "Costs and gains",
+    JourneyStepName.LINKS: "Links",
+    JourneyStepName.WHAT_I_SEE_NOW: "What I see now",
+    JourneyStepName.CHOOSE_A_CHANGE: "Choose a change",
+    JourneyStepName.PICK_A_PRACTICE: "Pick a practice",
+    JourneyStepName.PLAN: "Plan",
+    JourneyStepName.TRY_AND_FOLLOW_UP: "Try and follow up",
+    JourneyStepName.REVIEW: "Review",
+}
+STAGE_TIERS: Mapping[JourneyStage, Tier] = {
+    JourneyStage.REFLECT: Tier.REFLECT,
+    JourneyStage.ACT: Tier.ACT,
+}
+OFFERED_STEPS = frozenset({JourneyStepName.MEANING})
+FEWEST_BRUSH_OFFS_TO_PAUSE = 2
+WEEK = timedelta(days=7)
+OPEN_STEP_STATUSES = frozenset(
+    {JourneyStepStatus.PENDING, JourneyStepStatus.IN_PROGRESS}
+)
+
+
+@dataclass(frozen=True)
+class JourneyLimits:
+    """The Admin-set limits on Journeys.
+
+    Attributes:
+        active_at_once: The most started, active Journeys a User can have.
+        asks_per_week: The most Journey asks Zeph raises on its own in a
+            week.
+        pause_after_no: How long a Journey pauses after a first "no".
+    """
+
+    active_at_once: int
+    asks_per_week: int
+    pause_after_no: timedelta
+
+
+@dataclass(frozen=True)
+class OfferedStep:
+    """A Journey's next step that a reply may take.
+
+    Attributes:
+        journey: The Journey.
+        step: Its next step.
+        only_if_they_raise: Whether the reply may take it only when the
+            User's own latest message raises it: the Journey is paused by
+            brush-offs, or Zeph has used up its weekly asks.
+        follow_up_due: Whether the time the User agreed for it has come.
+    """
+
+    journey: Journey
+    step: JourneyStep
+    only_if_they_raise: bool
+    follow_up_due: bool
+
+
+def limits_from(settings: PlatformSettings) -> JourneyLimits:
+    """Read the Journey limits from the platform settings.
+
+    Args:
+        settings: The platform settings.
+
+    Returns:
+        The limits.
+    """
+    return JourneyLimits(
+        active_at_once=settings.get(JOURNEYS_ACTIVE_AT_ONCE),
+        asks_per_week=settings.get(JOURNEY_ASKS_PER_WEEK),
+        pause_after_no=settings.get(JOURNEY_PAUSE_AFTER_NO),
+    )
+
+
+def new_journey(
+    user_id: UUID, formulation_id: UUID | None, stage: JourneyStage, now: datetime
+) -> Journey:
+    """Make a Journey with every step of its stage pending.
+
+    Args:
+        user_id: The User.
+        formulation_id: The Formulation it is about; None for an Act goal
+            with no Formulation.
+        stage: Its stage.
+        now: When it is made.
+
+    Returns:
+        An active Journey, not started yet, with its steps in order.
+    """
+    journey_id = uuid4()
+    return Journey(
+        id=journey_id,
+        user_id=user_id,
+        formulation_id=formulation_id,
+        stage=stage,
+        status=JourneyStatus.ACTIVE,
+        created_at=now,
+        updated_at=now,
+        steps=tuple(
+            JourneyStep(
+                id=uuid4(),
+                journey_id=journey_id,
+                stage=stage,
+                step=name,
+                status=JourneyStepStatus.PENDING,
+                goal=STEP_GOALS[name],
+                updated_at=now,
+            )
+            for name in STEPS_BY_STAGE[stage]
+        ),
+    )
+
+
+def next_step(journey: Journey) -> JourneyStep | None:
+    """Find a Journey's next step.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        Its first step in order that is pending or in progress; None when
+        every step is reached or skipped.
+    """
+    return next(
+        (step for step in journey.steps if step.status in OPEN_STEP_STATUSES), None
+    )
+
+
+def is_started(journey: Journey) -> bool:
+    """Say whether the User has started a Journey.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True once any of its steps is no longer pending.
+    """
+    return any(step.status != JourneyStepStatus.PENDING for step in journey.steps)
+
+
+def with_step(
+    journey: Journey,
+    step_id: UUID,
+    now: datetime,
+    change: Callable[[JourneyStep], JourneyStep],
+) -> Journey:
+    """Change one step of a Journey; the Journey ends once no step is left open.
+
+    Args:
+        journey: The Journey.
+        step_id: The step to change.
+        now: When it changes.
+        change: Gives the step as it should be.
+
+    Returns:
+        The Journey with that step changed and both `updated_at` set.
+    """
+    steps = tuple(
+        replace(change(step), updated_at=now) if step.id == step_id else step
+        for step in journey.steps
+    )
+    changed = replace(journey, steps=steps, updated_at=now)
+    if next_step(changed) is None:
+        return replace(changed, status=JourneyStatus.ENDED)
+    return changed
+
+
+def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+    """Mark a step in progress, as a reply takes it.
+
+    Args:
+        journey: The Journey.
+        step_id: The step.
+        now: When it starts.
+
+    Returns:
+        The Journey with that step in progress.
+    """
+    return with_step(
+        journey,
+        step_id,
+        now,
+        lambda step: replace(step, status=JourneyStepStatus.IN_PROGRESS),
+    )
+
+
+def schedule_step(
+    journey: Journey, step_id: UUID, at: datetime, now: datetime
+) -> Journey:
+    """Store the time the User agreed for a step, for its Follow-up.
+
+    Args:
+        journey: The Journey.
+        step_id: The step.
+        at: The time they agreed.
+        now: When it was agreed.
+
+    Returns:
+        The Journey with that step in progress at that time.
+    """
+    return with_step(
+        journey,
+        step_id,
+        now,
+        lambda step: replace(
+            step, status=JourneyStepStatus.IN_PROGRESS, scheduled_at=at
+        ),
+    )
+
+
+def reach_step(
+    journey: Journey, step_id: UUID, now: datetime, outcome: str | None
+) -> Journey:
+    """Mark a step reached; the User may reach one early, before its turn.
+
+    The next step isn't started: that waits for an opening.
+
+    Args:
+        journey: The Journey.
+        step_id: The step reached.
+        now: When it was reached.
+        outcome: What came of it, in a short line; None for nothing said.
+
+    Returns:
+        The Journey with that step reached, ended if nothing is left open.
+    """
+    return with_step(
+        journey,
+        step_id,
+        now,
+        lambda step: replace(
+            step,
+            status=JourneyStepStatus.REACHED,
+            reached_at=now,
+            scheduled_at=None,
+            outcome=outcome,
+        ),
+    )
+
+
+def skip_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+    """Skip a step, e.g. Origins when the User avoids it.
+
+    Args:
+        journey: The Journey.
+        step_id: The step.
+        now: When it is skipped.
+
+    Returns:
+        The Journey with that step skipped, ended if nothing is left open.
+    """
+    return with_step(
+        journey,
+        step_id,
+        now,
+        lambda step: replace(step, status=JourneyStepStatus.SKIPPED, scheduled_at=None),
+    )
+
+
+def accept_invitation(journey: Journey, now: datetime, at: datetime | None) -> Journey:
+    """Start, or carry on, a Journey the User said yes to.
+
+    Args:
+        journey: The Journey invited, or asked about once more after a
+            pause.
+        now: When they said yes.
+        at: The time they want to start; None for now.
+
+    Returns:
+        The Journey active with no pause, its next step in progress, at that
+        time if they gave one.
+    """
+    active = replace(
+        journey, status=JourneyStatus.ACTIVE, pause_until=None, updated_at=now
+    )
+    step = next_step(active)
+    if step is None:
+        return active
+    if at is not None:
+        return schedule_step(active, step.id, at, now)
+    return start_step(active, step.id, now)
+
+
+def apply_brush_off(journey: Journey, now: datetime) -> Journey:
+    """Count a brush-off; two pause the Journey until the User raises it.
+
+    Args:
+        journey: The Journey.
+        now: When it was brushed off.
+
+    Returns:
+        The Journey with one more brush-off, paused with no end time at two.
+    """
+    brush_offs = journey.brush_offs + 1
+    if brush_offs < FEWEST_BRUSH_OFFS_TO_PAUSE:
+        return replace(journey, brush_offs=brush_offs, updated_at=now)
+    return replace(
+        journey,
+        brush_offs=brush_offs,
+        status=JourneyStatus.PAUSED,
+        pause_until=None,
+        updated_at=now,
+    )
+
+
+def is_paused_by_no(journey: Journey) -> bool:
+    """Say whether a Journey is paused after a first "no".
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True when it is paused with a time the pause ends.
+    """
+    return journey.status == JourneyStatus.PAUSED and journey.pause_until is not None
+
+
+def is_held_by_brush_offs(journey: Journey) -> bool:
+    """Say whether brush-offs pause a Journey until the User raises it.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True when it is paused with no time the pause ends.
+    """
+    return journey.status == JourneyStatus.PAUSED and journey.pause_until is None
+
+
+def apply_user_raised(journey: Journey, now: datetime) -> Journey:
+    """Record that the User raised a Journey's topic themselves.
+
+    Their brush-offs are forgiven and a pause by brush-offs ends; a pause
+    after a "no" stays.
+
+    Args:
+        journey: The Journey.
+        now: When they raised it.
+
+    Returns:
+        The Journey with no brush-offs, active again if brush-offs paused it.
+    """
+    if is_paused_by_no(journey):
+        return journey
+    return replace(journey, brush_offs=0, status=JourneyStatus.ACTIVE, updated_at=now)
+
+
+def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey | None:
+    """Record that the User doesn't want to go on.
+
+    Args:
+        journey: The Journey.
+        now: When they said it.
+        pause_for: The Admin-set pause after a first "no".
+
+    Returns:
+        After a first "no", the Journey paused until the pause ends; after a
+        second, None: the Journey and its steps are to be deleted.
+    """
+    if journey.no_count >= 1:
+        return None
+    return replace(
+        journey,
+        status=JourneyStatus.PAUSED,
+        no_count=1,
+        brush_offs=0,
+        pause_until=now + pause_for,
+        updated_at=now,
+    )
+
+
+def is_due_to_ask_again(journey: Journey, now: datetime) -> bool:
+    """Say whether Zeph should ask once more about a Journey paused by a "no".
+
+    Args:
+        journey: The Journey.
+        now: The current time.
+
+    Returns:
+        True when the pause after a first "no" has ended.
+    """
+    return (
+        is_paused_by_no(journey)
+        and journey.pause_until is not None
+        and journey.pause_until <= now
+    )
+
+
+def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
+    """Say whether a Journey's stage is above the User's Tier.
+
+    Worked out when read, so an upgrade carries it on where it was.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+
+    Returns:
+        True when the Tier doesn't include the Journey's stage.
+    """
+    return not tier.includes(STAGE_TIERS[journey.stage])
+
+
+def counts_toward_active(journey: Journey) -> bool:
+    """Say whether a Journey counts toward the active-at-once limit.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True when it is started and active.
+    """
+    return journey.status == JourneyStatus.ACTIVE and is_started(journey)
+
+
+def may_start_another(journeys: Collection[Journey], active_at_once: int) -> bool:
+    """Say whether a User has room for one more active Journey.
+
+    Args:
+        journeys: The User's Journeys.
+        active_at_once: The Admin-set limit.
+
+    Returns:
+        True while fewer than the limit are started and active.
+    """
+    return sum(counts_toward_active(journey) for journey in journeys) < active_at_once
+
+
+def zeph_asks_this_week(
+    asks: Sequence[JourneyAsk], invitations_raised: Sequence[datetime], now: datetime
+) -> int:
+    """Count the Journey asks Zeph raised on its own in the last 7 days.
+
+    Steps the User raised and agreed Follow-ups don't count.
+
+    Args:
+        asks: The User's recent Journey asks.
+        invitations_raised: When each recent stage invitation was asked.
+        now: The current time.
+
+    Returns:
+        How many count toward the weekly cap.
+    """
+    week_ago = now - WEEK
+    steps = sum(
+        ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
+        for ask in asks
+    )
+    invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
+    return steps + invitations
+
+
+def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:
+    """Say whether Zeph has used up its Journey asks for the week.
+
+    Args:
+        asks_this_week: The asks Zeph raised itself in the last 7 days.
+        asks_per_week: The Admin-set cap.
+
+    Returns:
+        True at or over the cap.
+    """
+    return asks_this_week >= asks_per_week
+
+
+def offered_step_of(
+    journey: Journey, tier: Tier, now: datetime, cap_reached: bool
+) -> OfferedStep | None:
+    """Say whether a reply may take a Journey's next step, and on what terms.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its weekly asks.
+
+    Returns:
+        The offered step; None for a Journey ended, paused after a "no",
+        above the Tier, not started (unless brush-offs pause it), with a
+        next step not wired to prompts yet, or whose agreed time hasn't
+        come.
+    """
+    if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
+        return None
+    if is_paused_by_tier(journey, tier):
+        return None
+    held = is_held_by_brush_offs(journey)
+    if not is_started(journey) and not held:
+        return None
+    step = next_step(journey)
+    if step is None or step.step not in OFFERED_STEPS:
+        return None
+    if step.scheduled_at is not None and step.scheduled_at > now:
+        return None
+    follow_up_due = step.scheduled_at is not None
+    return OfferedStep(
+        journey=journey,
+        step=step,
+        only_if_they_raise=held or (cap_reached and not follow_up_due),
+        follow_up_due=follow_up_due,
+    )
+
+
+def steps_to_offer(
+    journeys: Sequence[Journey],
+    tier: Tier,
+    now: datetime,
+    struggling: bool,
+    cap_reached: bool,
+) -> list[OfferedStep]:
+    """List the Journey steps a reply may take.
+
+    Args:
+        journeys: The User's Journeys.
+        tier: The User's Tier.
+        now: The current time.
+        struggling: Whether the User is struggling: then none is offered.
+        cap_reached: Whether Zeph used up its weekly asks.
+
+    Returns:
+        One offered step per Journey that has one, in the Journeys' order.
+    """
+    if struggling:
+        return []
+    return [
+        offered
+        for journey in journeys
+        if (offered := offered_step_of(journey, tier, now, cap_reached)) is not None
+    ]
+
+
+def order_steps(
+    offered: Sequence[OfferedStep], closeness: Mapping[UUID, float]
+) -> list[OfferedStep]:
+    """Order the offered steps for a reply.
+
+    Args:
+        offered: The offered steps.
+        closeness: How close each step is in meaning to the latest message,
+            by step ID; a step with none counts as not close.
+
+    Returns:
+        Those whose agreed time has come first, then the closest in meaning
+        to the latest message, then the one waiting longest.
+    """
+    return sorted(
+        offered,
+        key=lambda item: (
+            not item.follow_up_due,
+            -closeness.get(item.step.id, 0.0),
+            item.step.updated_at,
+        ),
+    )
+
+
+def raiser_for(offered: OfferedStep, raised_by_user: bool) -> JourneyAskRaiser:
+    """Say who raised a step a reply took, for the weekly cap.
+
+    Args:
+        offered: The step taken.
+        raised_by_user: Whether the User's own latest message raised it.
+
+    Returns:
+        The User if they raised it, else a Follow-up if its agreed time had
+        come, else Zeph.
+    """
+    if raised_by_user:
+        return JourneyAskRaiser.USER
+    if offered.follow_up_due:
+        return JourneyAskRaiser.FOLLOW_UP
+    return JourneyAskRaiser.ZEPH

@@ -163,6 +163,9 @@ export type PlatformContent = {
 export type FormulationStatus =
   "hypothesised" | "exploring" | "supported_and_relevant" | "set_aside";
 
+/** Where a Journey is; code sets it, never a model. */
+export type JourneyStatus = "active" | "paused" | "ended";
+
 /** A User as Admins see them: activity counts, never message text. */
 export type AdminUser = {
   id: string;
@@ -179,6 +182,8 @@ export type AdminUser = {
   observation_count: number;
   pattern_count: number;
   formulation_counts: Record<FormulationStatus, number>;
+  journey_counts: Record<JourneyStatus, number>;
+  journey_steps_reached: number;
   tier: Tier;
 };
 
@@ -708,6 +713,7 @@ export type ModelStep =
   | "patterns"
   | "formulations"
   | "curiosities"
+  | "journey_judging"
   | "move_outcomes"
   | "curiosity_asked_check"
   | "settings_claim_check"

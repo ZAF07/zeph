@@ -1,0 +1,596 @@
+"""Journey judging: how the User answered Zeph about their Journeys.
+
+At Conversation end, one model call judges each Journey item raised in the
+Conversation: a stage invitation asked (now, a time, not now, no, brushed
+off) and each step taken (reached, not reached, brushed off, a time, no).
+Code then applies it with the Journey rules. With no Journey raised it makes
+no call.
+"""
+
+import json
+import logging
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta
+from enum import StrEnum
+from typing import Any
+from uuid import UUID
+from zoneinfo import ZoneInfo
+
+from companion.core.formulation_read import is_whole_number
+from companion.core.journey_rules import (
+    STEP_NAMES,
+    JourneyLimits,
+    accept_invitation,
+    apply_brush_off,
+    apply_no,
+    limits_from,
+    reach_step,
+    schedule_step,
+)
+from companion.core.memory_retrieval import format_local_time
+from companion.core.models import (
+    ChatLine,
+    ChatRole,
+    ConversationMessage,
+    Curiosity,
+    CuriosityAim,
+    CuriosityChanges,
+    CuriosityState,
+    Formulation,
+    Journey,
+    JourneyStep,
+    ModelStep,
+    ThreadReaction,
+    UserSnapshot,
+)
+from companion.core.platform_settings import (
+    JOURNEY_JUDGING_MODEL,
+    JOURNEY_JUDGING_PROMPT,
+    JOURNEY_JUDGING_THINKING,
+    thinking_to_use,
+)
+from companion.core.ports import Clock, Repositories
+from companion.core.timing import local_now
+from companion.core.transcripts import to_transcript_lines
+from companion.core.usage import UsageRecordingChatModel
+
+logger = logging.getLogger(__name__)
+
+TIME_FORMAT = "%Y-%m-%d %H:%M"
+
+
+class JourneyAnswer(StrEnum):
+    """How the User answered a Journey item, judged by meaning."""
+
+    NOW = "now"
+    TIME = "time"
+    NOT_NOW = "not_now"
+    NO = "no"
+    BRUSHED_OFF = "brushed_off"
+    REACHED = "reached"
+    NOT_REACHED = "not_reached"
+
+
+@dataclass(frozen=True)
+class JourneyItem:
+    """One Journey item raised in a Conversation, for the judging call.
+
+    Attributes:
+        journey: The Journey.
+        step: The step it is about: the step taken, or the step an
+            invitation targets.
+        formulation: The Journey's Formulation; None for none.
+        invitation: The invitation Curiosity raised; None for a step taken.
+    """
+
+    journey: Journey
+    step: JourneyStep
+    formulation: Formulation | None
+    invitation: Curiosity | None = None
+
+
+@dataclass(frozen=True)
+class Judgement:
+    """How the judging call judged one Journey item.
+
+    Attributes:
+        answer: How the User answered.
+        time: The time they agreed, in UTC; None unless they gave one.
+        outcome: What they got to in a step, in a short line; None for
+            nothing.
+    """
+
+    answer: JourneyAnswer
+    time: datetime | None = None
+    outcome: str | None = None
+
+
+@dataclass(frozen=True)
+class AppliedJudgement:
+    """What judging one Journey item changes.
+
+    Attributes:
+        journey: The Journey as it should be stored; None to delete it.
+        invitation: The invitation Curiosity as it should now stand; None
+            for a step, or when its Journey is deleted.
+    """
+
+    journey: Journey | None
+    invitation: Curiosity | None = None
+
+
+def list_items_raised(
+    journeys: Sequence[Journey],
+    formulations: Mapping[UUID, Formulation],
+    invitations_raised: Sequence[Curiosity],
+    steps_asked: Sequence[UUID],
+) -> dict[int, JourneyItem]:
+    """List the Journey items raised in a Conversation, numbered.
+
+    Args:
+        journeys: The User's Journeys.
+        formulations: Their Formulations, by ID.
+        invitations_raised: The invitation Curiosities raised in it.
+        steps_asked: The Journey Steps taken in it, by ID.
+
+    Returns:
+        The items by number from 1, a Journey's invitation before its step;
+        an invitation or step whose Journey is gone is left out.
+    """
+    by_step: dict[UUID, Journey] = {
+        step.id: journey for journey in journeys for step in journey.steps
+    }
+    steps = {step.id: step for journey in journeys for step in journey.steps}
+    items: list[JourneyItem] = []
+    for curiosity in invitations_raised:
+        if curiosity.journey_step_id in by_step:
+            journey = by_step[curiosity.journey_step_id]
+            items.append(
+                JourneyItem(
+                    journey=journey,
+                    step=steps[curiosity.journey_step_id],
+                    formulation=formulation_for(journey, formulations),
+                    invitation=curiosity,
+                )
+            )
+    for step_id in dict.fromkeys(steps_asked):
+        if step_id in by_step:
+            journey = by_step[step_id]
+            items.append(
+                JourneyItem(
+                    journey=journey,
+                    step=steps[step_id],
+                    formulation=formulation_for(journey, formulations),
+                )
+            )
+    return dict(enumerate(items, start=1))
+
+
+def formulation_for(
+    journey: Journey, formulations: Mapping[UUID, Formulation]
+) -> Formulation | None:
+    """Find a Journey's Formulation.
+
+    Args:
+        journey: The Journey.
+        formulations: The User's Formulations, by ID.
+
+    Returns:
+        Its Formulation; None for none.
+    """
+    if journey.formulation_id is None:
+        return None
+    return formulations.get(journey.formulation_id)
+
+
+def describe_item(number: int, item: JourneyItem) -> str:
+    """Write one Journey item as the judging call reads it.
+
+    Args:
+        number: Its number.
+        item: The item.
+
+    Returns:
+        E.g. "[1] Stage invitation: start Reflect, on the possible reason:
+        ..." or "[2] Step Meaning of Reflect, on the possible reason: ...
+        Goal: ...".
+    """
+    about = (
+        f", on the possible reason: {item.formulation.hypothesis}"
+        if item.formulation
+        else ""
+    )
+    stage = item.journey.stage.value.capitalize()
+    if item.invitation is not None:
+        kind = (
+            f"asked once more whether they want to go on with {stage}"
+            if item.journey.no_count
+            else f"start {stage}"
+        )
+        return f"[{number}] Stage invitation: {kind}{about}."
+    return (
+        f"[{number}] Step {STEP_NAMES[item.step.step]} of {stage}{about}. "
+        f"Goal: {item.step.goal}"
+    )
+
+
+def describe_items_to_judge(
+    items: Mapping[int, JourneyItem],
+    messages: list[ConversationMessage],
+    snapshot: UserSnapshot,
+    now: datetime,
+) -> str:
+    """Write what the judging call is given.
+
+    Args:
+        items: The Journey items raised, by number.
+        messages: The Conversation's messages, oldest first.
+        snapshot: The User.
+        now: The current time.
+
+    Returns:
+        The time where they are, the items, then the Conversation.
+    """
+    time_zone = snapshot.user.time_zone
+    item_lines = "\n".join(
+        describe_item(number, item) for number, item in items.items()
+    )
+    return (
+        f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"
+        f"Journey items Zeph raised:\n{item_lines}\n\n"
+        f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
+    )
+
+
+def read_time(value: Any, time_zone: str | None) -> datetime | None:
+    """Read a time the judging call gave, in the User's time zone.
+
+    Args:
+        value: E.g. "2026-12-10 19:00".
+        time_zone: The User's IANA time zone; UTC if they have none.
+
+    Returns:
+        That moment, timezone-aware; None if it can't be read.
+    """
+    if not isinstance(value, str):
+        return None
+    try:
+        written = datetime.strptime(value.strip(), TIME_FORMAT)
+    except ValueError:
+        return None
+    return written.replace(tzinfo=ZoneInfo(time_zone or "UTC"))
+
+
+def read_judgements(
+    answer: str, items: Mapping[int, JourneyItem], time_zone: str | None
+) -> dict[int, Judgement] | None:
+    """Read the judging call's JSON answer.
+
+    Args:
+        answer: The answer; text around the JSON object is ignored.
+        items: The items it was shown, by number.
+        time_zone: The User's time zone, for the times it gives.
+
+    Returns:
+        A judgement per item it judged, by number: the first entry for an
+        item counts, an unknown number or answer is skipped, and "time"
+        without a readable time reads as "not_now". None when the answer
+        has no JSON object with a "journeys" list.
+    """
+    start, end = answer.find("{"), answer.rfind("}")
+    if start == -1 or end < start:
+        return None
+    try:
+        parsed = json.loads(answer[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    entries = parsed.get("journeys") if isinstance(parsed, dict) else None
+    if not isinstance(entries, list):
+        return None
+    known = {item.value for item in JourneyAnswer}
+    judgements: dict[int, Judgement] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        number = entry.get("item")
+        written = entry.get("answer")
+        if (
+            not is_whole_number(number)
+            or number not in items
+            or number in judgements
+            or written not in known
+        ):
+            continue
+        answer_given = JourneyAnswer(written)
+        time = read_time(entry.get("time"), time_zone)
+        if answer_given == JourneyAnswer.TIME and time is None:
+            answer_given = JourneyAnswer.NOT_NOW
+        outcome = entry.get("outcome")
+        judgements[number] = Judgement(
+            answer=answer_given,
+            time=time if answer_given == JourneyAnswer.TIME else None,
+            outcome=outcome.strip()
+            if isinstance(outcome, str) and outcome.strip()
+            else None,
+        )
+    return judgements
+
+
+def invitation_after(
+    invitation: Curiosity, closed: bool, ask_again_from: date
+) -> Curiosity:
+    """Say where an invitation Curiosity stands once its answer is applied.
+
+    Args:
+        invitation: The invitation, raised in the Conversation.
+        closed: Whether its job is done.
+        ask_again_from: The first day it may be asked again, when it waits
+            again.
+
+    Returns:
+        It closed, or waiting again from that day.
+    """
+    if closed:
+        return replace(invitation, state=CuriosityState.CLOSED)
+    return replace(invitation, state=CuriosityState.WAITING, not_before=ask_again_from)
+
+
+def apply_to_invitation(
+    journey: Journey,
+    invitation: Curiosity,
+    judgement: Judgement | None,
+    now: datetime,
+    limits: JourneyLimits,
+    ask_again_from: date,
+) -> AppliedJudgement:
+    """Apply the User's answer to a stage invitation.
+
+    Args:
+        journey: The Journey invited.
+        invitation: The invitation Curiosity.
+        judgement: How they answered; None when it wasn't judged.
+        now: The current time.
+        limits: The Admin-set Journey limits.
+        ask_again_from: The first day an invitation not answered yet may be
+            asked again.
+
+    Returns:
+        Yes now or at a time starts the Journey (or carries it on after a
+        pause) and closes the invitation; "no" pauses it, or a second time
+        deletes it; a brush-off counts, and two pause it and close the
+        invitation; "not now" without a time, or no answer, asks again
+        later.
+    """
+    answer = judgement.answer if judgement else None
+    if answer in (JourneyAnswer.NOW, JourneyAnswer.TIME):
+        at = judgement.time if judgement else None
+        return AppliedJudgement(
+            journey=accept_invitation(journey, now, at),
+            invitation=invitation_after(invitation, True, ask_again_from),
+        )
+    if answer == JourneyAnswer.NO:
+        paused = apply_no(journey, now, limits.pause_after_no)
+        if paused is None:
+            return AppliedJudgement(journey=None)
+        return AppliedJudgement(
+            journey=paused,
+            invitation=invitation_after(invitation, True, ask_again_from),
+        )
+    if answer == JourneyAnswer.BRUSHED_OFF:
+        brushed = apply_brush_off(journey, now)
+        return AppliedJudgement(
+            journey=brushed,
+            invitation=invitation_after(
+                invitation, brushed.status != journey.status, ask_again_from
+            ),
+        )
+    return AppliedJudgement(
+        journey=journey,
+        invitation=invitation_after(invitation, False, ask_again_from),
+    )
+
+
+def apply_to_step(
+    journey: Journey,
+    step: JourneyStep,
+    judgement: Judgement | None,
+    now: datetime,
+    limits: JourneyLimits,
+) -> AppliedJudgement:
+    """Apply how the User took a Journey step Zeph raised.
+
+    Args:
+        journey: The Journey.
+        step: The step taken.
+        judgement: How they took it; None when it wasn't judged.
+        now: The current time.
+        limits: The Admin-set Journey limits.
+
+    Returns:
+        Reached marks it reached; a time stores it on the step; a brush-off
+        counts (two pause the Journey); "no" pauses it, or a second time
+        deletes it; anything else leaves it as it is.
+    """
+    answer = judgement.answer if judgement else None
+    if answer == JourneyAnswer.REACHED:
+        return AppliedJudgement(
+            journey=reach_step(
+                journey, step.id, now, judgement.outcome if judgement else None
+            )
+        )
+    if answer == JourneyAnswer.TIME and judgement and judgement.time:
+        return AppliedJudgement(
+            journey=schedule_step(journey, step.id, judgement.time, now)
+        )
+    if answer == JourneyAnswer.BRUSHED_OFF:
+        return AppliedJudgement(journey=apply_brush_off(journey, now))
+    if answer == JourneyAnswer.NO:
+        return AppliedJudgement(journey=apply_no(journey, now, limits.pause_after_no))
+    return AppliedJudgement(journey=journey)
+
+
+def reaction_for(judgement: Judgement | None) -> ThreadReaction:
+    """Say how the User took an invitation, for the Curiosity pace.
+
+    Args:
+        judgement: How they answered; None when it wasn't judged.
+
+    Returns:
+        Brushed off for a brush-off; engaged otherwise.
+    """
+    if judgement is not None and judgement.answer == JourneyAnswer.BRUSHED_OFF:
+        return ThreadReaction.BRUSHED_OFF
+    return ThreadReaction.ENGAGED
+
+
+class JourneyJudge:
+    """Judges the Journeys raised in a Conversation, at its end, and applies it."""
+
+    def __init__(
+        self,
+        repositories: Repositories,
+        chat_model: UsageRecordingChatModel,
+        clock: Clock,
+    ) -> None:
+        """Set up the judge.
+
+        Args:
+            repositories: Where Journeys, Formulations and Curiosities are
+                stored.
+            chat_model: Judges the answers and records the tokens used.
+            clock: Tells the current time.
+        """
+        self._repositories = repositories
+        self._chat_model = chat_model
+        self._clock = clock
+
+    def judge(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        messages: list[ConversationMessage],
+    ) -> None:
+        """Judge and apply the Journey items raised in an ended Conversation.
+
+        No call is made when none was raised. An unreadable answer is asked
+        again once; if it is still unreadable, invitations wait to be asked
+        again and steps stay as they are.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            conversation_id: The ended Conversation.
+            messages: Its messages, oldest first.
+        """
+        repositories = self._repositories
+        user_id = snapshot.user.id
+        invitations = [
+            curiosity
+            for curiosity in repositories.curiosities.list_raised_in(conversation_id)
+            if curiosity.aim == CuriosityAim.JOURNEY_INVITATION
+        ]
+        asked = repositories.journeys.list_asked_in(conversation_id)
+        if not invitations and not asked:
+            return
+        items = list_items_raised(
+            repositories.journeys.list_for_user(user_id),
+            {
+                formulation.id: formulation
+                for formulation in repositories.formulations.list_for_user(user_id)
+            },
+            invitations,
+            [ask.journey_step_id for ask in asked],
+        )
+        if not items:
+            return
+        now = self._clock.now()
+        judgements = self._ask(
+            snapshot, describe_items_to_judge(items, messages, snapshot, now), items
+        )
+        if judgements is None:
+            logger.warning("Journey judging gave no readable answer")
+            judgements = {}
+        self._apply(snapshot, items, judgements, now)
+
+    def _apply(
+        self,
+        snapshot: UserSnapshot,
+        items: Mapping[int, JourneyItem],
+        judgements: Mapping[int, Judgement],
+        now: datetime,
+    ) -> None:
+        """Apply each judgement, a Journey's items in order, and save the result.
+
+        Args:
+            snapshot: The User.
+            items: The items judged, by number.
+            judgements: How each was judged, by number.
+            now: The current time.
+        """
+        limits = limits_from(snapshot.settings)
+        ask_again_from = snapshot.today + timedelta(days=1)
+        current: dict[UUID, Journey | None] = {}
+        invitations: list[Curiosity] = []
+        reactions: dict[UUID, ThreadReaction] = {}
+        for number, item in items.items():
+            journey_id = item.journey.id
+            journey = current.get(journey_id, item.journey)
+            if journey is None:
+                continue
+            judgement = judgements.get(number)
+            if item.invitation is not None:
+                applied = apply_to_invitation(
+                    journey, item.invitation, judgement, now, limits, ask_again_from
+                )
+                if applied.invitation is not None:
+                    invitations.append(applied.invitation)
+                    reactions[applied.invitation.id] = reaction_for(judgement)
+            else:
+                applied = apply_to_step(journey, item.step, judgement, now, limits)
+            current[journey_id] = applied.journey
+        store = self._repositories.journeys
+        if invitations:
+            self._repositories.curiosities.save_changes(
+                CuriosityChanges(
+                    added=[], updated=[], reactions=reactions, judged=invitations
+                )
+            )
+        originals = {item.journey.id: item.journey for item in items.values()}
+        for journey_id, journey in current.items():
+            if journey is None:
+                store.delete_declined(originals[journey_id], now)
+            else:
+                store.save(journey)
+
+    def _ask(
+        self,
+        snapshot: UserSnapshot,
+        description: str,
+        items: Mapping[int, JourneyItem],
+    ) -> dict[int, Judgement] | None:
+        """Ask the model to judge the items, once more if it can't be read.
+
+        Args:
+            snapshot: The User.
+            description: What it is given.
+            items: The items, by number.
+
+        Returns:
+            The judgements, or None if both answers were unreadable.
+        """
+        settings = snapshot.settings
+        for _ in range(2):
+            answer = self._chat_model.generate(
+                snapshot=snapshot,
+                step=ModelStep.JOURNEY_JUDGING,
+                model=settings.get(JOURNEY_JUDGING_MODEL),
+                thinking=thinking_to_use(
+                    settings, JOURNEY_JUDGING_MODEL, JOURNEY_JUDGING_THINKING
+                ),
+                instructions=settings.get(JOURNEY_JUDGING_PROMPT),
+                history=[ChatLine(role=ChatRole.USER, text=description)],
+            )
+            judgements = read_judgements(answer, items, snapshot.user.time_zone)
+            if judgements is not None:
+                return judgements
+        return None
