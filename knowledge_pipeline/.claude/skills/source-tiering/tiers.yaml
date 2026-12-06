@@ -100,6 +100,7 @@ domains:
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
     - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
     - newleftreview.org # New Left Review: editor-run political and cultural journal, not peer-reviewed; essays are an interested reading
+    - adamsmithworks.org # Adam Smith Works: Liberty Fund's site promoting Smith; commentary essays, not peer-reviewed
     - minerva.mic.ul.ie # Minerva: An Internet Journal of Philosophy (ISSN 1393-614X); closed open-access journal, review policy not stated on its site
   "5":
     - wikipedia.org
@@ -143,6 +144,8 @@ domains:
     - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
     - wikisource.org # transcriptions of public-domain editions; tier the edition
     - standardebooks.org # public-domain translations; tier the edition
+    - thetedkarchive.com # unofficial copies of whole books; tier the book, cite the publisher's own page
+    - thelatinlibrary.com # transcriptions of public-domain Latin texts; tier the edition
     - research-portal.uu.nl # Utrecht University repository: tier the deposited item
     - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
     - postprint.nivel.nl # NIVEL (Dutch health research institute) postprint repository: tier the deposited item
@@ -164,9 +167,11 @@ domains:
     - klinikum.uni-heidelberg.de # Heidelberg University Hospital pages: hosts staff author copies of published papers (e.g. Fuchs); tier the item (a journal article = its journal's tier)
     - scielo.br # SciELO Brazil: hosts many open-access journals of mixed standing; tier the journal (e.g. Archai, peer-reviewed = T1)
     - e-revistas.uc3m.es # Universidad Carlos III de Madrid journal hosting; tier the journal (e.g. PEGE/FONS, peer-reviewed = T1)
+    - repository.essex.ac.uk # University of Essex open repository: author copies of papers and theses; tier the item it holds (a journal article = its journal's tier)
     - people.clas.ufl.edu # University of Florida faculty pages: hosts author copies (e.g. B. J. Paris, chapters of his NYU Press / Yale UP Horney books); tier the item (a university-press book = T2)
     - myweb.rollins.edu # Rollins College faculty pages: teaching pages of page-cited quotations; tier the quoted work
     - merton.bellarmine.edu # Thomas Merton Center (Bellarmine University) digital files: scans of published books; tier the item
+    - katjavogt.github.io # Katja Vogt (Columbia philosopher) own site: author copies of published papers and chapters; tier the item (a Brill volume chapter = T2)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:

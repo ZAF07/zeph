@@ -2,9 +2,11 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 9 Contested: 1 Thin: 4 Myth: 2
-- Tier distribution: T1=32 T2=6 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0
+- Solid: 2 Supported: 12 Contested: 1 Thin: 10 Myth: 2
+- Tier distribution: T1=50 T2=9 T3=1 T4=1 T5=0 T6=0 UNKNOWN=0
 - Overall: Enough cleared material for an honest but narrowly scoped item. The definition is now solid: the scale wordings (CDS, CNCEQ) agree, and Beck's own wider wording is confirmed in two Beck texts (a 1970 chapter and DeRubeis & Beck's chapter in an academic handbook) plus an independent practitioner guide, so R-02 no longer rests on a T4 page. Evidence on personalisation *as its own thing* is thin and weak: small correlations with low mood, and in one clinical sample no clear link with depression at all. The stronger evidence is about wider ideas (blaming yourself for bad events, the self-serving bias, inappropriate guilt). The item must say which is which and must not borrow the strength of the attribution research for personalisation.
+- Re-run (2026-12-06, origins): **no origin route survives (0 routes).** The only prospective evidence is the Grych / Harold line on children's self-blame for their parents' conflict (FC-012, FC-019, FC-020). I rule it a related idea, not this pattern, as FC-012 already says: it is blame for one family stressor, measured on a scale that also counts arguments that really are about the child and parents blaming the child (FC-023), so it cannot pick out blame that doesn't fit the facts (FC-001, FC-013), and no study tests carry-over into a wider habit. This matches mind-reading's ruling on neighbouring constructs. No weak route is cleared to reach a count. FC-021 is the green-lit limitation that little is known about how personalisation develops; FC-022 explains one reason. The philosophy pass found nothing; I agree.
+- Follow-up (2026-12-06, owner-requested philosophy search): **still 0 origin routes.** The one candidate line, Nietzsche (Genealogy III.15, III.20, III.28, read by Risse 2001 and Anderson's SEP entry), fails the owner's bar: the texts and Risse describe a history (a priestly type teaching whole peoples to read suffering as guilt for sin), Anderson speaks to why a distressed person finds the idea appealing, not to how the habit forms in a life, and the guilt is about sin and human nature rather than everyday events. Both drafted routes are DO NOT USE (FC-024, FC-025). The 'why it holds' part does pass as a philosopher's account at Thin/theoretical (FC-026: self-blame gives pain a reason and a sense of being able to act, at the cost of more pain), bound to FC-027 (a polemical history, untested). FC-021 still carries `origins`.
 
 ## Claim Ledger
 
@@ -245,6 +247,127 @@
 - Ruling: use with hedge
 - Notes: a look-alike only; the item writer may name it briefly as "a different idea studied in OCD". No diagnosis.
 
+### FC-019 — In one study of 171 US teenagers aged 14–19 measured twice, being drawn into their parents' disagreements (triangulation) went with an increase in blaming themselves for their parents' conflict over time.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: construct. The self-blame measured is blame for parents' conflict, scored on a scale that also counts arguments that really are about the child and parents openly blaming the child (FC-023); it is not the CBT thinking error and no test of carry-over was made. Also one study, two time points, self-report, abstract only, no effect sizes
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1741-3737.2010.00697.x | abstract (read via OpenAlex): 171 adolescents aged 14–19, 2 time points, cross-lagged paths; "triangulation was associated with increased self-blame"; youths with more threat "reported increases in triangulation over time"
+  - T1 | https://doi.org/10.1037/a0016564 | Nigg et al. (2009), author manuscript (PMC2818811): the CPIC triangulation items include "I feel like I have to take sides when my parents argue"; the item "I feel caught in the middle when my parents argue" loaded too weakly and was dropped in that sample
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: offered as an origin route (R-16, "caught in the middle"). Ruled out as a neighbouring idea, consistent with FC-012's note and with how mind-reading ruled hostile attribution bias (its FC-022). Which triangulation and self-blame items Fosco & Grych used was not checked (full text 403); "caught in the middle" is a CPIC item wording (Justice Canada item list, T3) but not confirmed as used here, so the phrase may not be attributed to this study. Shares Grych with FC-012.
+
+### FC-020 — In a three-wave study of 252 Welsh children aged 11–12 at the start, parent-reported conflict between parents in year one was linked to children's self-blame and sense of threat about that conflict in year two, allowing for earlier symptoms; for girls, the effects on later symptoms ran through self-blame and threat.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: construct (self-blame for parents' conflict, a neighbour, see FC-023); very likely the same Welsh cohort as FC-012 (Harold an author on both, ages 11–12, waves from 1999), so it adds little independent weight; abstract only, no effect sizes; it controls for earlier symptoms, not earlier self-blame
+- Sources:
+  - T1 | https://doi.org/10.1177/0272431608317610 | abstract (read via OpenAlex): 252 adolescents aged 11–12 in year 1; "Controlling for initial symptom levels (Time 1)", parent-reported conflict at Time 1 (1999) linked to "children's appraisals of self-blame and threat" at Time 2 (2000); for girls "effects were indirect through their self-blame and threat appraisals"
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: offered as an origin route (R-17). Ruled out for the same reasons as FC-019. The research's R-17 said "allowing for earlier symptoms" correctly; it must not be read as allowing for earlier self-blame. R-15 is not a new claim: it is FC-012 (same paper, S13); see Corrections.
+
+### FC-021 — Little is known about how personalisation develops: no study was found that follows this thinking error from childhood. The closest work, on children's and teenagers' self-blame for their parents' arguments, follows it for one to two years and does not test whether it carries into adult self-blame for other events.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: absence of evidence rests on the researcher's and my searches; the related-idea studies were read as abstracts only
+- Sources:
+  - T1 | https://doi.org/10.1111/1467-8624.00600 | abstract: 298 Welsh children, two time points a year apart; self-blame about interparental conflict only; no adult follow-up
+  - T1 | https://doi.org/10.1177/0272431608317610 | abstract: three waves, 1999–2001; self-blame "relating to marital conflict" only
+  - T1 | https://doi.org/10.1111/j.1741-3737.2010.00697.x | abstract: two time points; self-blame about parents' conflict
+  - T1 | https://doi.org/10.1037/a0016381 | full text (PMC4244839): the CPIC self-blame subscale measures "the degree to which adolescents blame themselves for their parents' conflict"; cross-sectional
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: research R-18. The `origins` field rests on this claim in place of routes. May be said as "researchers don't yet know much about how this habit starts". Do not say childhood has nothing to do with it, and do not suggest a User's parents caused it. The three studies share the Grych / Harold line, hence same-origin; the claim is about what is missing, which they jointly show.
+
+### FC-022 — The one long-term study found of children's thinking errors (859 Chinese teenagers, three waves) treats "negative cognitive error" as a single measure, so it cannot show how personalisation on its own develops.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, abstract only; whether the full text reports a separate personalising score was not checked
+- Sources:
+  - T1 | https://doi.org/10.1016/j.jad.2022.11.080 | abstract (Europe PMC, PMID 36496101): 859 adolescents, mean age 12.7, three waves; cognitive vulnerabilities named as "rejection-sensitivity anxiety and negative cognitive error"; family violence predicted depressive symptoms two years later through these
+  - T1 | https://doi.org/10.1037/0022-006X.54.4.528 | Leitenberg et al. (1986), the children's cognitive-errors questionnaire (CNCEQ), which has a personalising subscale (title and record only; content via FC-003 sources)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: research R-19, reworded from "studies… use a total score" (only one study was found) to "the one study found". Background for FC-021; the family-violence result must not be offered as an origin of personalisation.
+
+### FC-023 — The main questionnaire behind children's "self-blame for parents' conflict" mixes blaming yourself with reports that the arguments really are about you and that parents blame you, so it does not pick out blame that doesn't fit the facts.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: which version of the scale (the 5-item Self-Blame subscale or the wider Self-Blame factor) each origin study used was not checked; abstracts only
+- Sources:
+  - T1 | https://doi.org/10.1037/a0016564 | Nigg et al. (2009), author manuscript (PMC2818811): a 9-item Self-Blame factor "drawn from the original CPIC subscales for child-related content and child-is-to-blame", including "It's usually my fault when my parents argue" and "My parents blame me when they have arguments"
+  - T1 | https://doi.org/10.2307/1131346 | Grych, Seid & Fincham (1992), abstract: the CPIC's three factor scales are Conflict Properties, Threat and Self-Blame
+  - T3 | https://canada.justice.gc.ca/eng/rp-pr/fl-lf/divorce/2002_2/app4.html | item list: Self-Blame items (e.g. "Even if they don't say it, I know I'm to blame when my parents argue", "My parents blame me when they have arguments") and child-related Content items (e.g. "My parents' arguments are usually about something I did")
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: new; not in the research. The main reason FC-012, FC-019 and FC-020 are not cleared as origins: FC-001 and FC-013 make "when you are not, or not mainly" to blame the defining feature, and this scale cannot separate it; it also includes being blamed by parents, which an origin must never imply. Background for the fact-check; the item writer need not use it, and Zeph must never suggest a User's parents blamed them.
+
+### FC-024 — On Nietzsche's view, a person who learns to answer "why do I suffer?" with "it must be my fault" comes to read each new hurt that way, until almost every setback is taken as their own doing.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: scope. The texts and both readings describe a historical process (a priestly type teaching whole peoples, over "a few thousand years", to read suffering as sin); no scholarly reading says this is how the habit forms or deepens in one person's life. That step is the researcher's
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/52319 | Nietzsche, Genealogy of Morals (Samuel tr., 1913; gutenberg is CONTAINER holding a published translation, written T1), read this run: III.15 the sufferer seeks someone to blame and the ascetic priest answers that the sufferer is that someone, while the real cause is "physiological"; III.20 he is told to "search for it in himself, in his guiltiness, in a piece of the past", "never gets out of the circle of lines", then "for a few thousand years we never get away from the sight of this new invalid, of 'a sinner'"
+  - T1 | https://doi.org/10.1111/1468-0378.00130 | Risse (2001), pp. 63–65, read this run: reads III.15 as "the founders of Christianity find oppressed people... looking for a culprit... Christianity names one, claiming that the oppressed themselves are to blame"; the guilt is "not even individually acquired" but comes with "hereditary sin"; "the ever growing guilt of humankind". Collective and religious throughout
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | Anderson, SEP (GM section), read this run: quotes III.15 and III.20; says the story explains how asceticism meets "genuine psychological needs for a certain kind of (distressed) person". This is about why the interpretation appeals, not how a habit forms in a life
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: offered as the origin "Learning to look for the fault in yourself when things hurt" (research R-20, R-21). Fails the owner's bar on two counts. (1) Not about one life: unlike Epictetus 2.18 in emotional-reasoning (FC-032 there), whose subject is one person's repeated assent and whose scholars read it that way, GM III is a history of a culture, Risse reads it as Christianity working on "the oppressed", and Anderson speaks of a type of person's needs, not of a habit growing with use; the same ruling as the Daodejing route in all-or-nothing-thinking (society to one person's upbringing is the researcher's join). (2) Fit: the guilt is sin and one's nature ("hereditary sin", III.20 "Sin"), not taking blame for everyday events that were not mainly yours (FC-001). Also, the route needs a teacher (the priest) as the source, which an origin could only word by pointing at a faith or authority. R-21's "fixes itself firmly... grows like a polyp" is GM II.21 on guilt toward God, quoted by Risse: cut.
+
+### FC-025 — On Nietzsche's view, a stretch of suffering that seems to have no reason (an illness, a loss, a hard few years) can push someone to blame themselves, because a reason, even self-blame, is easier to bear than none.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: it is a "why it holds" (FC-026), not a route; and the texts and readings describe humanity's history, not when this starts in a life
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/52319 | GM III.28, read this run: "Not suffering, but the senselessness of suffering was the curse which till then lay spread over humanity"; the ascetic ideal gave it a meaning, "any meaning is better than no meaning"
+  - T1 | https://doi.org/10.1111/1468-0378.00130 | Risse p. 65: "To understand the meaning of suffering, man has to condemn himself" (said of the Christian story)
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: offered as the origin "Pain that seemed to have no reason" (research R-22, R-20). Neither scholar ties a period of senseless pain in a person's past to the start of a self-blaming habit; the researcher said as much. Folded into the mechanism (FC-026). The "illness, loss, hard few years" examples are the researcher's.
+
+### FC-026 — On Nietzsche's view, blaming yourself for suffering whose cause lies elsewhere can hold on because it gives the pain a reason, and a reason is easier to bear than pointless pain; it also brings back a sense of being able to do something. The cost is that it deepens the pain.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a philosopher's account written about religious guilt for sin, not tested and not about everyday events; the move (cause elsewhere, blame taken on, relief bought with more pain) fits this item, the content only loosely
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/52319 | GM III.15: the real cause is bodily, yet the sufferer is told "it is all the fault of thyself alone"; III.20 "reasons bring relief"; III.28 "senselessness of suffering was the curse"; the explanation "brought in its train new suffering, deeper"; man was "no more like a leaf in the wind, a shuttle-cock of chance"
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | Anderson: interpreting suffering as punishment gives it "an explanation and moral justification"; meets "genuine psychological needs" of "a certain kind of (distressed) person... restoring a sense of efficacy for them" (citing Reginster 2021 and Merrick 2025); and it is "extremely destructive for the agent's sense of self-worth"
+  - T1 | https://doi.org/10.1111/1468-0378.00130 | Risse p. 65: the priest succeeded "in relieving the pain while poisoning the wound"; "the suffering is not meaningless any more, but the price to pay is the bad conscience as a feeling of guilt"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-22, as the item's `mechanism` field (short-term gain, long-term cost), never as an origin. Word as "Nietzsche argued…" or "on Nietzsche's view…", "can", never as a finding or a cause; always give the cost with the gain. Name no faith, church, priest or family; do not quote Samuel's 1913 wording ("shuttle-cock of chance", "sick sheep"): paraphrase. Not to be paired with Janoff-Bulman's "self-blame gives control" as support for "healthy" self-blame (FC-011 stands). Must travel with FC-027. S35 (Migotti's review of Reginster) not used: it reports a reading Anderson already cites (same-origin).
+
+### FC-027 — Nietzsche's account is a polemical history of religious guilt, not a study of people's lives; no study tests it, and applying it to one person's everyday self-blame is an interpretation.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: none beyond the scope of the two readings checked
+- Sources:
+  - T1 | https://doi.org/10.1111/1468-0378.00130 | Risse reads GM II–III as how Christianity turned the indebtedness of "the oppressed" into guilt: a collective, historical story
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | Anderson: Nietzsche's account "places asceticism in an unattractive light", but the ascetic view "is by no means refuted by argument through these considerations"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-23. Binds FC-026: whenever the Nietzsche mechanism appears, say it is a philosopher's idea, not a finding. Never use it to suggest a User's faith shaped their self-blame.
+
 ## Do-Not-Assert List
 
 - Never say personalisation *causes* depression, or that any study showed it does. All personalisation data are cross-sectional self-report (FC-005, FC-006).
@@ -259,6 +382,14 @@
 - Never bring sexual assault into an everyday conversation about self-blame; the R-07/R-08 samples stay in Notes.
 - Never link personalisation to psychosis, delusions or any diagnosis in a User's case.
 - Do not quote the CD-Quest sample size (the paper gives 184 and 84) or a single CNCEQ correlation (the paper gives 0.45 and 0.52).
+- Never offer parents' arguing, being caught in the middle of parents' fights, family violence, a parent's depression or guilt induction as where a User's personalisation came from (FC-019, FC-020, FC-022; research flags). Never word anything as parents causing it.
+- Never attribute "caught in the middle" wording to Fosco & Grych (2010): their items were not checked (FC-019).
+- Do not use Zahn-Waxler et al. (1990), Rakow et al. (2009), Mezulis et al. (2006) or Feiring and colleagues' work: cross-sectional, about guilt or general attributional style, or about trauma (research flags).
+- Do not use Epictetus (Enchiridion 5) or agent-regret as an account of how personalisation develops: no scholarly reading ties them to it.
+- Never offer Nietzsche's Genealogy as how a User's self-blame started or grew (FC-024, FC-025): it is a history of religious guilt, not an account of one life.
+- Never name a faith, church, priest, religious upbringing or family as a source of a User's self-blame, and never use Nietzsche's "ascetic priest" or "sinner" framing with a User (FC-026, FC-027).
+- Do not quote Samuel's 1913 translation of the Genealogy ("sick sheep", "shuttle-cock of chance", "circle of lines"); paraphrase, and say "Nietzsche argued", never "studies show" (FC-026).
+- Do not use the "grows like a polyp" line (GM II.21, guilt toward God), Enchiridion 5, Discourses 3.19, agent-regret or Wolf's "nameless virtue", Buddhist identity view (MN 64), SN 36.21 / AN 3.61, GM II.16 or Ignatius's rules for scruples as accounts of how personalisation develops (see Corrections).
 - Do not use the interpersonal guilt (O'Connor et al. 1997), depersonalisation, Henriques & Leitenberg (2002) or Fenigstein (1984) material: not verified, not ledgered.
 
 ## Corrections to the Research
@@ -275,9 +406,35 @@
 - R-14: Ross & Sicoly dropped as a source (not read). Caruso, Epley & Bazerman (2006, JPSP, T1) added: it supports egocentric responsibility claims, including for bad group outcomes. It also states the couples-over-100% detail, but that detail stays out per the caller's instruction.
 - New: FC-018 (OCD inflated responsibility, Salkovskis et al. abstract read).
 - zenodo.org added to tiers.yaml as CONTAINER (open repository).
+- Re-run (2026-12-06): R-15 is FC-012 (same paper, S13). No new id. FC-012 stays green-lit as a hedged finding, but is not cleared to back `origins`. Its "after accounting for... Time 1... appraisals" detail is confirmed in the abstract.
+- R-16 to FC-019, DO NOT USE: abstract confirmed, but a neighbouring idea. "Caught in the middle" is a CPIC item but was not confirmed as used by Fosco & Grych; and in Nigg et al.'s sample that item was dropped for loading weakly. Same senior author as FC-012.
+- R-17 to FC-020, DO NOT USE: abstract confirmed (controls for earlier symptoms, not earlier self-blame); very likely the same Welsh cohort as FC-012.
+- R-18 to FC-021, use with hedge: reworded to lead with "little is known" and to name the one-to-two-year follow-ups.
+- R-19 to FC-022, use with hedge: only one study was found, so "studies use a total score" became "the one study found"; Europe PMC abstract confirms "negative cognitive error" as one variable; full text not read.
+- New: FC-023 (the CPIC self-blame scale mixes self-blame with child-related content and parents blaming the child), from Nigg et al. (2009, PMC author manuscript) and a Justice Canada item list. This is the deciding reason for the origin ruling.
+- The research's draft origin lines ("Their parents argued often…", "As a teenager they often felt caught in the middle…") are not cleared; the writer leaves `origins` empty and uses FC-021.
+- S31 (Grych et al. 1992) end page: abstract read via OpenAlex; still not opened. justice.gc.ca added to tiers.yaml as T3 (government research reports).
+
+- Follow-up philosophy search (2026-12-06), one-line rulings:
+  - R-20 + R-21 (route "Learning to look for the fault in yourself when things hurt") to FC-024, DO NOT USE: the texts, read this run, are about humanity's history ("for a few thousand years… 'a sinner'"); Risse (pp. 63–65, read this run) reads them as Christianity working on "the oppressed", guilt "not even individually acquired"; Anderson speaks of a distressed type's needs, not of a habit forming in a life. No scholarly reading speaks to this habit in one life (doubt 1 upheld). Content is guilt for sin and nature, not everyday events (doubt 2 upheld).
+  - R-21's "fixes itself firmly… grows like a polyp": GM II.21, guilt toward God, quoted by Risse. Cut.
+  - R-22 as route ("Pain that seemed to have no reason") to FC-025, DO NOT USE: a "why it holds", not a route; the examples are the researcher's.
+  - R-22 as mechanism to FC-026, use with hedge (Thin/theoretical): III.15, III.20, III.28 checked in the text; Anderson and Risse independently state the meaning-giving gain and the deepening cost. Paraphrase only (old Samuel translation; doubt 3); no faith, church, priest or family named.
+  - R-23 to FC-027, use with hedge: binds FC-026. Anderson's "by no means refuted" line added as the second source; S35 (Migotti) not counted (reports Reginster, whom Anderson cites).
+  - Rejected lead, Epictetus Enchiridion 5: agree, not offered; about blaming for one's own distress, and no T1/T2 reading ties the "beginner blames himself" stage to taking blame for outside events (Do-Not-Assert entry stands).
+  - Rejected lead, Epictetus Discourses 3.19 (nurse beating the stone): agree; it is learning to blame others, the opposite pattern.
+  - Rejected lead, Williams's agent-regret and Wolf's "nameless virtue": agree; about whether such feelings fit now, not how a habit forms. Wolf's point that taking on extra responsibility can be fitting is already carried by FC-013; not ledgered (search summaries only).
+  - Rejected lead, Buddhist identity view (sakkāya-diṭṭhi, MN 64): agree; about taking body and mind as self, not taking blame, and present "in a young infant" makes it something everyone has, which fails the bar.
+  - Rejected lead, SN 36.21 / AN 3.61 (not all feeling is caused by past deeds): agree; a neighbouring view, readings are practitioner notes (T4) only, and the karma and victim-blaming work is about blaming others.
+  - Rejected lead, GM II.16 (instincts turned inward): agree; Risse reads that early bad conscience as not yet guilt.
+  - Rejected lead, Ignatius's rules for scruples: agree; a neighbour to inflated responsibility (FC-018), not pursued.
+  - Not opened: Reginster (2011, Cambridge Critical Guide) and Janaway (2007, ch. 8). Not used; neither is needed to rule, and nothing from them is asserted.
+  - S32 (gutenberg.org) is a CONTAINER for Samuel's published translation, written T1 as in emotional-reasoning. No tiers.yaml change.
 
 ## Green-Light
 
 - use: FC-001, FC-003, FC-005, FC-008, FC-013
-- use with hedge: FC-002, FC-004, FC-006, FC-007, FC-009, FC-010, FC-012, FC-015, FC-016, FC-018
+- use with hedge: FC-002, FC-004, FC-006, FC-007, FC-009, FC-010, FC-012, FC-015, FC-016, FC-018, FC-021, FC-022, FC-023, FC-026, FC-027
 - limitation only: FC-011, FC-014, FC-017
+- origins: none (0 routes). No `finding` claim for an origin route is green-lit: both drafted routes (R-16, R-17) are DO NOT USE (see Do-Not-Assert), and R-15 (the paper behind FC-012) is not cleared for origins. Per the owner's 2026-12-06 decision, FC-021 is the green-lit limitation that little is known about how personalisation develops; the item writer uses it in place of origins.
+- Follow-up (2026-12-06): still 0 origin routes: neither Nietzsche route is cleared (see Do-Not-Assert and Corrections). FC-021 backs `origins`. FC-026 (Nietzsche on why self-blame holds, Thin/theoretical) may back the `mechanism` field only, always with FC-027.

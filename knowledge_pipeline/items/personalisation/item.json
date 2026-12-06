@@ -15,7 +15,7 @@
   "version": {
     "definition": "Assuming you caused, or are to blame for, something bad when you are not, or not mainly (\"My friend has been in a bad mood all week, I must have done something\"). It is taking blame the facts don't support, not owning a real share of what went wrong, and not being self-centred.",
     "explanation": "From the inside it doesn't feel like a guess. A friend goes quiet, a project falls through, a partner is short with them, and the mind lands straight on \"it's me\". The person may feel guilty or low before they have checked anything. Zeph could explore what makes them sure it was about them, what else might have been going on for the other person or the group, what share of it they really had, and whether they are blaming something they did or who they are.",
-    "mechanism": "Little research looks at personalisation on its own, so what keeps it going is mostly drawn from wider research on self-blame. Studies of how people explain bad events find that putting them down to yourself, especially to something lasting and wide (\"it's me, I ruin everything\"), is linked with low mood. Most people lean the other way, taking more credit for good outcomes than blame for bad ones, and that lean is much weaker in people with depression. One small older study found that blaming who you are went with low mood more than blaming what you did. These are links, not proof that personalisation causes low mood.",
+    "mechanism": "Little research looks at personalisation on its own, so what keeps it going is mostly drawn from wider research on self-blame. Studies of how people explain bad events find that putting them down to yourself, especially to something lasting and wide (\"it's me, I ruin everything\"), is linked with low mood. Most people lean the other way, taking more credit for good outcomes than blame for bad ones, and that lean is much weaker in people with depression. One small older study found that blaming who you are went with low mood more than blaming what you did. These are links, not proof that personalisation causes low mood. A philosopher's view adds a possible short-term gain and long-term cost: Nietzsche argued that blaming yourself for pain whose cause lies elsewhere can hold on because it gives the pain a reason, which is easier to bear than pain that seems pointless, and brings back a sense of being able to do something. The cost, on his view, is that it deepens the pain. This is an untested idea, not a finding.",
     "components": [
       {
         "name": "Blaming what you did",
@@ -40,6 +40,7 @@
       "When they explain a bad event with \"it's me\" in a way that sounds lasting and wide, rather than about one thing they did."
     ],
     "limitations": [
+      "Little is known about how this develops. No study we know of has followed this habit from childhood. This doesn't mean childhood plays no part; it means no one has shown how. The closest work, on children blaming themselves for their parents' arguments, only follows them for a year or two and does not test whether it carries into adult life. So Zeph never suggests or guesses where the habit came from: never parents' arguments, never being blamed by a parent, and nothing else from the person's past.",
       "Taking blame is only personalisation when it doesn't fit the facts. Sometimes the person did play a real part. Zeph should not tell them \"it's not your fault\"; it can explore what share of the blame fits what actually happened.",
       "Myth: personalisation means being vain or self-centred (\"everything is about me\"). In CBT it mostly shows as taking the blame for bad events, and it goes with low mood, where people usually flatter themselves less, not more.",
       "Myth: people who blame themselves are just seeing the truth others won't. A review of 75 studies found the \"depressed people see more clearly\" effect is very small and depends on how studies were run. That also doesn't mean every self-blaming thought is wrong.",
@@ -47,7 +48,8 @@
       "Evidence on personalisation itself is thin: it is measured as one questionnaire item, and its link with low mood is weak and unstable. The stronger findings about self-blame and how people explain events are about wider ideas. Zeph should not say personalisation causes low mood.",
       "Norms about taking blame differ by culture. In some cultures modesty and taking more of the blame are expected, so this is not a thinking error by itself.",
       "Often confused with mind-reading (\"they think I'm useless\"), which is about what others think of you; personalisation is about what caused something (\"their mood is because of me\"). The two often come together. It is also the reverse of blaming others, and different from feeling responsible for preventing future harm, an idea studied in OCD research.",
-      "A match is a possibility to explore, never a fact about the person. Zeph should not read anything clinical into ordinary self-blame."
+      "A match is a possibility to explore, never a fact about the person. Zeph should not read anything clinical into ordinary self-blame.",
+      "The idea that self-blame holds on because it gives pain a reason comes from Nietzsche's polemical history of religious guilt, not from studies of people's lives, and no study tests it. Applying it to one person is an interpretation. Zeph offers it only as a philosopher's view, never as a finding and never as where the person's self-blame came from."
     ],
     "aliases": [
       "personalization",
@@ -56,8 +58,10 @@
       "blaming yourself for things outside your control",
       "\"it's all my fault\" thinking"
     ],
-    "content": {}
+    "content": {},
+    "origins": []
   },
+  "links": {},
   "sources": [
     {
       "key": "covin-2011",
@@ -350,6 +354,158 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "grych-2003",
+      "title": "A Prospective Investigation of Appraisals as Mediators of the Link Between Interparental Conflict and Child Adjustment",
+      "authors": [
+        "John H. Grych",
+        "Gordon T. Harold",
+        "Claire J. Miles"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1111/1467-8624.00600",
+      "url": "https://doi.org/10.1111/1467-8624.00600",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Development",
+        "volume": "74",
+        "issue": "4",
+        "pages": "1176-1193"
+      }
+    },
+    {
+      "key": "shelton-2008",
+      "title": "Pathways Between Interparental Conflict and Adolescent Psychological Adjustment",
+      "authors": [
+        "Katherine H. Shelton",
+        "Gordon T. Harold"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1177/0272431608317610",
+      "url": "https://doi.org/10.1177/0272431608317610",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Early Adolescence",
+        "volume": "28",
+        "issue": "4",
+        "pages": "555-582"
+      }
+    },
+    {
+      "key": "fosco-2010",
+      "title": "Adolescent Triangulation Into Parental Conflicts: Longitudinal Implications for Appraisals and Adolescent-Parent Relations",
+      "authors": [
+        "Gregory M. Fosco",
+        "John H. Grych"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1741-3737.2010.00697.x",
+      "url": "https://doi.org/10.1111/j.1741-3737.2010.00697.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Marriage and Family",
+        "volume": "72",
+        "issue": "2",
+        "pages": "254-266"
+      }
+    },
+    {
+      "key": "fear-2009",
+      "title": "Parental depression and interparental conflict: Children and adolescents' self-blame and coping responses",
+      "authors": [
+        "Jessica M. Fear",
+        "Jennifer E. Champion",
+        "Kristen L. Reeslund",
+        "Rex Forehand",
+        "Christina Colletti",
+        "Lori Roberts",
+        "Bruce E. Compas"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0016381",
+      "url": "https://doi.org/10.1037/a0016381",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology",
+        "volume": "23",
+        "issue": "5",
+        "pages": "762-766",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244839/"
+      }
+    },
+    {
+      "key": "nietzsche-genealogy-1913",
+      "title": "The Genealogy of Morals (tr. Horace B. Samuel)",
+      "authors": [
+        "Friedrich Nietzsche"
+      ],
+      "publication_year": 1913,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/52319",
+      "publisher": "T. N. Foulis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Horace B. Samuel",
+        "editor": "Oscar Levy",
+        "series": "The Complete Works of Friedrich Nietzsche, vol. 13",
+        "first_published": 1887,
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "sep-nietzsche",
+      "title": "Friedrich Nietzsche",
+      "authors": [
+        "R. Lanier Anderson"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/nietzsche/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": 2017,
+        "entry_updated": "2026-06-25"
+      }
+    },
+    {
+      "key": "risse-2001",
+      "title": "The Second Treatise in On the Genealogy of Morality: Nietzsche on the Origin of the Bad Conscience",
+      "authors": [
+        "Mathias Risse"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1111/1468-0378.00130",
+      "url": "https://doi.org/10.1111/1468-0378.00130",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Philosophy",
+        "volume": "9",
+        "issue": "1",
+        "pages": "55-81",
+        "title_note": "Crossref lists the title as 'In the Genealogy of Morality'; the published article reads 'On the Genealogy of Morality'."
       }
     }
   ],
@@ -667,10 +823,109 @@
           "source_excerpt": "considerable specificity"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Little is known about how personalisation develops. No study was found that follows it from childhood. The closest work, on young people blaming themselves for their parents' arguments, follows them for one to two years and doesn't test whether it carries into adult self-blame for other things.",
+      "scope": "Children and teenagers in studies of parents' arguments, followed for up to two years; no adults followed.",
+      "limitations": [
+        "This rests on what searches did not find, and the related studies were read as abstracts only. It does not mean childhood plays no part, and never suggests that a person's parents caused it."
+      ],
+      "evidence": [
+        {
+          "source": "grych-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Followed 298 Welsh children over two time points a year apart; self-blame was measured only about their parents' conflict, with no adult follow-up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "shelton-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three waves of data on young teenagers; self-blame measured only in relation to their parents' conflict.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fosco-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two time points with teenagers; self-blame measured only about their parents' conflict.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fear-2009",
+          "stance": "supports",
+          "source_locator": "Method (PMC full text)",
+          "evidence_summary": "Cross-sectional study; the self-blame scale measures how far young people blame themselves for their parents' conflict.",
+          "source_excerpt": "the degree to which adolescents blame themselves for their parents' conflict"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Nietzsche's view, blaming yourself for pain whose cause lies elsewhere can hold on because it gives the pain a reason, which is easier to bear than pointless pain, and brings back a sense of being able to act. The cost is that it deepens the pain.",
+      "scope": "A philosopher's account, written about guilt in whole societies rather than everyday events in one life; untested.",
+      "limitations": [
+        "Always say it is a philosopher's idea, and always give the cost with the gain. Never use it to say where a person's self-blame came from."
+      ],
+      "evidence": [
+        {
+          "source": "nietzsche-genealogy-1913",
+          "stance": "supports",
+          "source_locator": "Third essay, sections 15, 20 and 28",
+          "evidence_summary": "The real cause of the suffering lies elsewhere, yet the sufferer is told it is their own fault; having a reason brings relief, but the explanation brings new, deeper suffering.",
+          "source_excerpt": "reasons bring relief"
+        },
+        {
+          "source": "sep-nietzsche",
+          "stance": "supports",
+          "source_locator": "Section 5, on the second and third essays of the Genealogy",
+          "evidence_summary": "Reading suffering as punishment gives it an explanation and meets real needs of a distressed person, restoring a sense of being able to act, but harms their sense of self-worth.",
+          "source_excerpt": "restoring a sense of efficacy for them"
+        },
+        {
+          "source": "risse-2001",
+          "stance": "supports",
+          "source_locator": "p. 65",
+          "evidence_summary": "The suffering stops being meaningless, but the price is a feeling of guilt that worsens the hurt.",
+          "source_excerpt": "relieving the pain while poisoning the wound"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Nietzsche's account is a polemical history of religious guilt, not a study of people's lives. No study tests it, so applying it to one person's everyday self-blame is an interpretation.",
+      "scope": "Applies whenever Nietzsche's view on self-blame is used.",
+      "limitations": [
+        "Never use it to suggest that a person's faith or upbringing shaped their self-blame."
+      ],
+      "evidence": [
+        {
+          "source": "risse-2001",
+          "stance": "supports",
+          "source_locator": "pp. 63-65",
+          "evidence_summary": "Reads the second and third essays as a collective, historical story of how guilt was taught to whole groups of people.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-nietzsche",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Nietzsche's account paints the view in an unattractive light but does not refute it by argument.",
+          "source_excerpt": "is by no means refuted by argument through these considerations"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T02:45:43.019705+00:00"
   }
 }
