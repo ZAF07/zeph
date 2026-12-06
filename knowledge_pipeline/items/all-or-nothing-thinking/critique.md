@@ -1,21 +1,32 @@
-# Critique: all-or-nothing-thinking — round 2
+# Critique: all-or-nothing-thinking — round 3 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
-All five round 1 failures are fixed. `limitations[2]` now says the thinking "is thought to feed perfectionism" and hedges the success point as "One study found… so it is unlikely to be what drives success". It no longer claims a link to catastrophising or labelling. `mechanism` now runs slip → sense of failure → guilt → giving up more likely, which is FC-007's order. `indicators[4]` now shows two-box judging ("after a goal goes mostly well, still calls it a fail because one part fell short"). The FC-003 scope no longer says "Japanese students", and "Canada" and "Australia" are gone from FC-004 and FC-006. The FC-012 evidence summaries and FC-006's statement now use "people in treatment" and explain the terms in plain words. The APA source now has `metadata.entry_updated: "2018-04-19"`, which matches the live entry, so the 2018 year can be traced. I re-checked every field and found no new failures.
+Light re-run, round 3 (last round). Round 2 asked for one fix: remove "mainly" from `origins[0].looked_like`. The writer changed only that text. `./kp lint` passes and `./kp tier --audit` passes (29 claims, 19 usable, 19 green-lit). The rest of the item is the same as round 2, and I re-checked all of it.
 
-On the FC-012 excerpt ("No evidence was found for dichotomous thinking or splitting in BPD"): this is acceptable. `source_excerpt` must be an exact quote, so swapping in plainer words would make it a misquote. The `evidence_summary` beside it already explains both terms in plain words. Zeph says the statement and the summary, not the excerpt.
+The fix is right. `looked_like` now says the survey found the link "in two of the three parts it measured (preferring clear-cut answers and profit-and-loss thinking)". That matches the FC-016 ledger statement word for word, ranks neither part, and keeps "a link, not a cause".
 
 ## Checklist
-1. No overclaiming: PASS — `definition` follows FC-001 and separates this from catastrophising and overgeneralization (FC-015). `mechanism` keeps each hedge: "some researchers think" (FC-014), "In CBT … models" and "is thought to" (FC-005), and "likely but has not been tested" (FC-007), now in the source's order. `limitations[2]` hedges FC-006 as one study. The one Contested point (FC-012) is written as "contested, and studies disagree". There is no "causes" and no effect size.
-2. Claims match the ledger: PASS — all 10 statements say the same as their ledger entries and none is stronger. `fact_check_id`, `type` and `epistemic_status` are copied correctly for each. All ids are green-lit. Each claim cites only sources the ledger lists for it, with at least one `supports`. The scopes now stay inside what the ledger states: FC-003 is one author's scale and one statistical analysis, FC-004 is undergraduates, and FC-006 is clinical, athlete and student groups measured once.
-3. Indicators: PASS — there are 6, each a thing a person says or does, in everyday words, and none names the item. Each is grounded: 1, 3, 5 and 6 in FC-001 (the B+ example, no middle ground); 2 in FC-007; 4 in FC-005 and FC-006. All match raw signs in `research.md`. Indicators 1, 3, 5 and 6 show mixed things squeezed into two boxes. That sets the item apart from perfectionism (high standards), overgeneralization (a "never" about the future) and catastrophising (expecting the worst).
-4. No diagnosis: PASS — no labels on the person and no "symptoms". Borderline personality appears only in a limitation that says never to link a person's thinking to any personality disorder. Eating disorders, depression and suicide risk stay out of the version fields.
-5. Plain English: PASS — none of the banned words. CBT, overgeneralization, perfectionism, catastrophising and labelling are explained where they appear, and the FC-012 summaries are now plain. The verbatim excerpt is acceptable (see above). FC-012's `scope` still says "Tiny patient samples". That phrase describes study groups and does not call the person "the patient", so it passes. I did not flag it in round 1. "Tiny samples of people in treatment (16 to 18 per group)" would match the rest of the item, as an optional tweak.
-6. Limitations: PASS — there are 5. They name the look-alikes (overgeneralization, perfectionism, catastrophising, labelling) and correct four myths: "always/never" words, "always a fault", "hallmark of borderline" (as contested) and "drives success" (hedged). The no-cause warning (FC-013) is there.
-7. Kindness: PASS — nothing judging. "A clear answer can feel safer than a messy 'partly'" and "what they would say to a friend" are gentle. The item warns Zeph not to treat every clear view as a thinking error.
-8. Operational: PASS — `applicability` gives four clear triggers and notes, hedged as "people report", that this thinking shows up more around achievement (FC-004). `explanation` gives four things to explore. `limitations` says what not to assume. The item is narrower than the CBT framework and does not repeat it.
-9. Fit for Zeph: PASS — Zeph could offer one gentle "maybe the B+ landed in the 'failed' box when it's really somewhere in the middle", and then explore the middle ground with the person.
+1. No overclaiming: PASS. Definition, explanation and mechanism are hedged. The relapse loop is "likely but has not been tested". Nothing says this thinking causes low mood, weight regain or relapse. The contested borderline-personality claim is written as contested.
+2. Claims match the ledger: PASS. All 12 claims are green-lit, with type and status copied exactly. Each cites only sources the ledger lists for it, with at least one `supports`. FC-016 and FC-023 match their ledger statements.
+3. Indicators: PASS. 6 everyday says-or-does signs, each grounded in FC-001, FC-005 or FC-007. None names the item or uses jargon. The "B+ is a failure", "I've blown it" and "ruined by one moment" signs set it apart from overgeneralization and catastrophising.
+4. No diagnosis: PASS. No labels or "symptoms". Borderline personality appears only as a "never link" rule.
+5. Plain English: PASS. CBT is explained where it is used; the questionnaire is named and explained. No banned words.
+6. Limitations: PASS. 6 limitations. Look-alikes named (perfectionism, catastrophising, labelling, overgeneralization). Myths corrected ("always/never" words, "drives success", "always a fault").
+7. Kindness: PASS. Nothing judges or blames. The origin and the "little is known" limitation pin the habit on no one.
+8. Operational: PASS. Applicability gives clear triggers in the person's words. Limitations say what not to assume, including where the habit came from. Much narrower than the CBT framework.
+9. Fit for Zeph, by type: PASS. Zeph can offer one gentle "maybe the B+ landed in the 'failed' box" and explore the middle ground.
+10. Right type: PASS. `mechanism` fits: two-box judging is offered as a "why" behind self-criticism and giving up.
+11. origins: PASS. One origin, and the fact-check cleared no more: every other development lead (FC-017, FC-018, FC-020, FC-021, FC-022, FC-024 to FC-027) is DO NOT USE, FC-028 is limitation-only, FC-029 is not green-lit, and FC-019 is barred from `origins`. The required limitation opens with "Little is known about how this develops", rests on green-lit limitation FC-023, and tells Zeph never to guess an origin beyond the one listed (and never trauma or abuse). `origins[0]` rests on FC-016, a green-lit `finding` about earlier life. It is a scene a person could recognise, hedged ("could feel unsafe", "a link, not a cause"), blames no one, and now stays within its claim.
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: n/a
+19. Links: PASS. `"links": {}` is right for a mechanism.
+20. No field of another type: PASS. Only `origins` among per-type fields; `content` is `{}`. Nothing moved to get past lint.
 
 ## Failures to fix
 None.

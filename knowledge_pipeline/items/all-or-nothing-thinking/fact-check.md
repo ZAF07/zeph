@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 5 Contested: 1 Thin: 6 Myth: 1
-- Tier distribution: T1=27 T2=1 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, with a narrow scope. The definition is solid (APA Dictionary, the CDS item text and the DTI are three independent lines). The findings are real but small: almost every one is a single cross-sectional study, often in clinical, dieting or student samples, and many are about eating and weight. The "one slip, so I've blown it" loop is theory, not a tested result for all-or-nothing thinking. The borderline personality link is contested, and the absolutist-words study is group-level and carries an unread corrigendum, so it gives no numbers and no claims about one person.
+- Solid: 2 Supported: 8 Contested: 1 Thin: 17 Myth: 1
+- Tier distribution: T1=46 T2=7 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, with a narrow scope. The definition is solid (APA Dictionary, the CDS item text and the DTI are three independent lines). The findings are real but small: almost every one is a single cross-sectional study, often in clinical, dieting or student samples, and many are about eating and weight. The "one slip, so I've blown it" loop is theory, not a tested result for all-or-nothing thinking. The borderline personality link is contested, and the absolutist-words study is group-level and carries an unread corrigendum, so it gives no numbers and no claims about one person. Re-run (2026-12-06): origins are thin. Only two routes survive as hedged, emerging findings (FC-016 harsh childhood area, FC-019 strict food rules, food-scoped); both are single cross-sectional studies. Three proposed routes were dropped as inferences or as a different construct (FC-017, FC-018, FC-020). This meets the minimum of two, with nothing to spare. Follow-up (2026-12-06, after the critic blocked FC-019 as an origin): **only one origin route survives in total, FC-016. The item is below the minimum of two and cannot pass lint honestly.** FC-019 stays green-lit as a finding but is not a route into the pattern (the critic is right: same-moment correlate, direction unknown). The two targeted searches add nothing usable as an origin. The psychology candidates fail: childhood sexual abuse in one small psychosis sample (FC-021) is out on generalisation and on safety, and lifetime trauma in depressed patients (FC-022) is not earlier in life and may run the other way. The philosophy candidates fail the bad-faith precedent: in each, the step from text to "how this forms in a person" is the researcher's own, not a scholar's (Daodejing, society to person, FC-024; Aristotle II.1 joined to II.8 with no T2 reading, FC-025, FC-026; Aristotle II.9 joined to Sachs on Callicles, FC-027). New usable limitations: no longitudinal study exists (FC-023), and Buddhist "two extremes" texts are not about this (FC-028). Owner decision needed: relax the two-origin minimum for this item, or leave the item without the origins field change.
 
 ## Claim Ledger
 
@@ -201,6 +201,185 @@
 - Ruling: limitation only
 - Notes: belief: "if someone says 'always' or 'never', they are thinking in black and white". Origin: pop coverage of the absolutist-words study and the brief's own framing. Correction: words like "ruined", "failure", "perfect or worthless" fit all-or-nothing thinking; "never" about the future is usually overgeneralization; and word rates are a group marker, not a test of a person.
 
+### FC-016 — In one large Japanese survey (41,284 adults), people who grew up in an area with more crime reported more dichotomous thinking (two of the questionnaire's three parts: preferring clear-cut answers and profit-and-loss thinking, not dichotomous belief), after age was taken into account; the crime level where they live now was not linked.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cross-sectional dataset measured at one time, analysed by the scale's own author; childhood crime level comes from where people grew up, not from what they lived through; held for two of three parts only
+- Sources:
+  - T1 | https://doi.org/10.1177/14747049231218726 | n = 41,284; fixed effects regression "after controlling for age, high-crime environment of the residents' childhood was associated with dichotomous thinking, with the exception of dichotomous belief"; "current environment of crime was not associated" (abstract read via Crossref)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: used for the item's `origins` (growing up somewhere harsh or unsafe). Same study as FC-014, which keeps the "adaptation" reading; this claim states only the measured link. Word it as "is linked to", "one large survey found", never "causes" or "trains". It is the only study found that measures all-or-nothing thinking against childhood conditions. The researcher's "sorting people fast into safe or dangerous helped get through the day" is the authors' theory, not a finding; the writer may say "researchers think it may have helped in a harsh setting" only via FC-014.
+
+### FC-017 — High parental expectations and harsh criticism are linked to perfectionism (two meta-analyses), and dichotomous thinking is linked to distressing perfectionism (one study); so harsh criticism at home may be one root of all-or-nothing thinking.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the link to all-or-nothing thinking is a chain of two separate correlations in different samples and different perfectionism measures; no study here measures parental criticism against dichotomous thinking
+- Sources:
+  - T1 | https://doi.org/10.1037/bul0000347 | Study 1 meta-analyses in college students: "small-to-moderate positive mean weighted effects of parental expectations and parental criticism on self-oriented and other-oriented perfectionism, and large positive mean weighted effects ... on socially prescribed perfectionism" (abstract read on PubMed via E-utilities); says nothing about dichotomous thinking
+  - T1 | https://doi.org/10.1016/j.brat.2007.02.002 | dichotomous thinking "the variable most predictive of negative perfectionism" (see FC-006)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: correlations do not chain: A linked to B and B linked to C does not show A linked to C. Each half is real, but the origin route to all-or-nothing thinking is an inference. Not an origin. The perfectionism link itself stays available through FC-005 and FC-006.
+
+### FC-018 — A review found a small link between emotional maltreatment in childhood and a negative thinking style later in life; physical maltreatment showed no link.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: "negative cognitive style" in this review means hopelessness-style explanations (blaming oneself, expecting bad events to last and spread), not dichotomous thinking; mostly retrospective reports
+- Sources:
+  - T1 | https://doi.org/10.1016/s0272-7358(01)00088-5 | "small but significant relation between childhood emotional maltreatment and cognitive styles"; also a small link for sexual maltreatment "only among relatively older individuals"; "no evidence for a significant relation between childhood physical maltreatment and cognitive styles" (abstract read on PubMed via E-utilities)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: too far from the item: the construct measured is not all-or-nothing thinking. The research left out the sexual-maltreatment result. The researcher also found an unpublished thesis reporting no link between trauma exposure and dichotomous thinking (not cited). Not an origin.
+
+### FC-019 — In one web survey of 241 adults, black-and-white beliefs about food and eating ("good" versus "forbidden" foods) went with stricter, more rigid dieting; which comes first is unknown, and the link is for beliefs about food, not all-or-nothing thinking in general.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cross-sectional, self-report web survey; direction unknown; eating-specific dichotomous beliefs only
+- Sources:
+  - T1 | https://doi.org/10.1177/1359105315573440 | 241 adults; "eating-specific dichotomous thinking (dichotomous beliefs about food and eating) mediates the association between restraint eating and weight regain"; "holding dichotomous beliefs about food and eating may be linked to a rigid dietary restraint" (abstract read via Crossref)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: used for the item's `origins` (strict food or diet rules), worded as "often goes with" / "is linked to", scoped to food. The authors model the beliefs as coming before the dieting, so "diet rules lead to all-or-nothing thinking" is not shown in either direction. Drop the researcher's "a two-box rule that can spread to other parts of life": no source supports spreading, and a 2024 bariatric-surgery study (not cited, abstract summary only) found the effect for eating-specific but not general dichotomous thinking. Same study as FC-009.
+
+### FC-020 — Young children tend to feel and report one emotion at a time, and the ability to feel mixed emotions grows with age; so a child's two-box way of seeing that was not helped to loosen at home may stay into adulthood.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the studies show normal development of mixed emotions in children, not dichotomous thinking in adults and not home climate; the "rarely named at home" part is the researcher's inference
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-9280.2007.01870.x | children aged 5 to 12 watching a bittersweet film scene: "older children were more likely than younger children to report experiencing mixed emotions" (abstract read via Crossref)
+  - T1 | https://doi.org/10.1177/0956797618773357 | N = 143 aged 5 to 25; "an increased tendency to report feeling emotions one at a time explained elevated emotion differentiation in childhood" (abstract read via Crossref)
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: the developmental findings are real and independent, but feeling mixed emotions is not the same as judging things in extremes, and normal development does not explain why some adults think in two boxes more than others. The origin rests on an inference. Not an origin.
+
+### FC-021 — In one study of 85 people in a first episode of psychosis, those who reported sexual abuse in childhood scored higher on the dichotomous-thinking part of a cognitive-bias questionnaire (CBQp), after age, education, symptoms and stress were taken into account; patients and 87 controls did not differ on dichotomous thinking overall.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one small cross-sectional clinical sample (first-episode psychosis); abuse recalled looking back on a questionnaire (CTQ); abstract only, so the effect size, the exact model and whether other abuse types were tested are unknown; the regression appears to be in patients only
+- Sources:
+  - T1 | https://doi.org/10.1016/j.schres.2025.07.004 | Vila-Badia et al. 2025, abstract read this run via PubMed E-utilities (PMID 40645106): "85 FEP patients and 87 healthy controls"; "no significant differences were found in catastrophism and dichotomous thinking" between groups; "childhood sexual abuse was associated with dichotomous thinking, a pattern of 'all-or-nothing' thinking, and emotional reasoning biases, even after adjusting for age, education, psychotic symptoms, and perceived stress"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-21. The abstract says what the research says, so on sourcing alone it could reach Thin/emerging, use with hedge. I rule it out on two grounds. (1) Generalisation: one small psychosis sample, in which patients did not even score higher than controls on dichotomous thinking, says very little about how this habit forms in an ordinary adult. (2) Safety: an `origins` entry is read by Reflect to answer "where did this come from?". Zeph offering childhood sexual abuse as a possible root of a common thinking habit, on this evidence, risks suggesting abuse to someone who has not raised it, pressing for a disclosure in a chat, or leading a person to read their own past through a frame the data cannot carry. The harm if wrong is large and the evidence is one abstract. Not an origin, and not to be mentioned in the item at all.
+
+### FC-022 — In 172 people treated for depression in Barcelona (133 women), those who judged more of their lifetime traumatic events as harmful showed slightly more polarised ratings on a Repertory Grid task (r = .19); the link was absent for events judged positively, and the design was cross-sectional.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: trauma counted across the whole life, not earlier in life; cross-sectional; depressed patients only; small correlation; the link is with how harmful people judged events to be, a judgement that black-and-white thinking itself could colour, so the direction may run the other way
+- Sources:
+  - T1 | https://doi.org/10.1111/papt.12602 | Salla et al. 2025, full text read this run via PMC12617481: "a total of 172 patients (133 women)"; Cumulative Trauma Scale (lifetime events); polarisation is "the percentage of extreme ratings (1 or 7) in the grid data matrix"; Table 3 polarisation × total trauma negative appraisal r = .192, p < .05, positive appraisal r = .075 (n.s.); "This study employs a cross-sectional design"; "causality cannot be inferred"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-22. The research says 171 patients; the paper says 172. It fails the origin bar: lifetime events measured at the same moment as the thinking do not show a route by which the thinking developed, and a person who already sorts things into extremes may simply rate past events as more harmful. Not an origin.
+
+### FC-023 — No study was found that follows all-or-nothing thinking over time or tests how it develops in childhood or adolescence; a 2021 meta-analysis of childhood trauma and thinking biases did not include dichotomous thinking, and the few direct links with earlier life are single cross-sectional studies.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence found in two search passes, not proven; a study in a language or database not searched could exist
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0246948 | Croft et al. 2021, full text checked this run (PMC7906349): biases reviewed were external locus of control, external attribution, source monitoring, jumping to conclusions, top-down processing and bias against disconfirmatory evidence; dichotomous thinking not included; only external locus of control was meta-analysed
+  - T1 | https://doi.org/10.1177/14747049231218726 | Mieda et al. 2023: the one large study of childhood setting and dichotomous thinking is a single cross-sectional survey (see FC-016)
+  - T1 | https://doi.org/10.1016/j.schres.2025.07.004 | cross-sectional, retrospective (see FC-021)
+  - T1 | https://doi.org/10.1111/papt.12602 | "This study employs a cross-sectional design" (see FC-022)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-23. Backs the existing Do-Not-Assert line "never say anything causes or teaches all-or-nothing thinking". The writer may say "little is known about how it develops", not "it is not learned in childhood".
+
+### FC-024 — On the Daodejing's view (ch. 2), knowing one thing as beautiful or skilful brings the idea of ugly or unskilled with it; Chan reads ch. 2–3 as saying that when a society holds some things up as worthy (reputation, being slim), other things are inevitably judged unworthy.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the text and Chan's reading are about how paired ideas arise for everyone and about a society's values, with advice aimed at rulers; neither speaks to how one person comes to judge in extremes; "a home that prized one thing" is the researcher's step
+- Sources:
+  - T1 | https://www.gutenberg.org/cache/epub/216/pg216.txt | Legge's translation (Sacred Books of the East, 1891), ch. 2, read this run: "All in the world know the beauty of the beautiful, and in doing this they have (the idea of) what ugliness is"; "existence and non-existence give birth the one to (the idea of) the other"
+  - T2 | https://plato.stanford.edu/entries/laozi/ | Chan, SEP "Laozi" (revised 22 Oct 2025), read this run: "When certain things or features (e.g., precious stones, reputation, being slim, skin color) are regarded as 'beautiful' or 'worthy'... other things will inevitably be deemed 'ugly' and 'unworthy,' with serious social, economic, and political consequences"; ch. 3 advice to rulers on "not elevating individuals who are deemed 'worthy'"; the entry says nothing about how a person learns to think in pairs
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-24. gutenberg.org is CONTAINER holding Legge's scholarly translation, written T1 as in bad-faith. The text plus T2 reading are sound for what the Daodejing says, but the origin needs the step from a society's values to one person's upbringing, and no scholar makes it; the researcher did. Under the bad-faith precedent, the T2 reading must itself speak to the development point (the IEP's "because each person was once a child" did there). Chan also stresses that the Laozi does not reject all distinctions. Not an origin.
+
+### FC-025 — Aristotle holds that our dispositions are formed by habit "from our very youth" and that the right upbringing teaches us to delight in and be pained by the right things; Sachs reads him as saying "the childish sort of habit clouds our sight" until a counter-habit clears it.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: about character and virtue in general, not about seeing things in opposites; "habits grow from youth" is exactly the generic claim the research's own bar excluded
+- Sources:
+  - T1 | http://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | Ross translation, NE II.1, read this run: "It makes no small difference, then, whether we form habits of one kind or of another from our very youth"; II.3: trained "as both to delight in and to be pained by the things that we ought"
+  - T2 | https://iep.utm.edu/aristotle-ethics/ | Sachs, IEP "Aristotle: Ethics", read this run: "it makes no small difference to be habituated this way or that way straight from childhood"; "The childish sort of habit clouds our sight, but the liberating counter-habit clears that sight"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: research R-25, first half of route 2. classics.mit.edu is CONTAINER holding Ross's Oxford translation, written T1. Accurate as Aristotle, but on its own it is about any habit, so it is not a route into this pattern. Not an origin.
+
+### FC-026 — On Aristotle's view (NE II.8), each extreme is opposed both to the other extreme and to the middle, so the person at one extreme sees the middle as the other extreme ("the brave man is called rash by the coward"), and the extreme we ourselves lean towards seems more opposed to the middle.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: primary text only, no scholarly reading of II.8 found; about where someone stands on one virtue (fear, pleasure), not a general habit of judging in two boxes; joining it to II.1 "from youth" to make a route is the researcher's synthesis
+- Sources:
+  - T1 | http://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | Ross translation, NE II.8, read this run: "the brave man is called rash by the coward"; "the things to which we ourselves more naturally tend seem more contrary to the intermediate"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-26, second half of route 2. Fails twice: the skill needs a T2 reading for a philosophy claim, and the route exists only by joining two passages, which is the researcher's step, not a scholar's. II.8 is a striking description of how an extreme mislabels the middle and could inform a future mechanism claim if a T2 reading is found; it is not about where the pattern comes from. Not an origin.
+
+### FC-027 — Aristotle advises dragging oneself towards the opposite extreme, like straightening bent sticks (NE II.9); Sachs reads a counter-habit taken alone as "no virtue, but only a mindless inhibition", and says Callicles, in Plato's Gorgias, can conceive of no principled alternative to indulgence except "the denial of the body".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: Aristotle recommends this swing as a way to the middle, not as a route into seeing in extremes; Sachs calls the counter-habit "liberating" and says it "clears that sight"; the "only two choices left" step comes from one character in Plato, not from Aristotle or from Sachs's account of habit
+- Sources:
+  - T1 | http://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | Ross translation, NE II.9, read this run: "We must drag ourselves away to the contrary extreme"; "as people do in straightening sticks that are bent"
+  - T2 | https://iep.utm.edu/aristotle-ethics/ | Sachs, read this run: "A habit of yielding to impulse can be counteracted by an equal and opposite habit. This second habit is no virtue, but only a mindless inhibition"; "Nor do the two opposite habits together produce virtue, but rather a state of neutrality"; on Callicles: "the only principled alternative he can conceive is the denial of the body"; "the liberating counter-habit clears that sight"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-27, route 3. Sachs's reading does not say what the route needs. He treats the counter-habit as a step that clears sight, and his "only two options" remark is about Callicles' principled stance, not about someone who swung from overdoing to strict rules. Joining the counter-habit passage to the Callicles passage is the researcher's step. Aristotle himself recommends the swing, so offering it as a cause of the problem misreads him. Not an origin.
+
+### FC-028 — The Buddha's "two extremes" in SN 12.15 ("all exists" / "all does not exist") are views about existence and the self, not everyday good-or-bad judging; and AN 8.6 describes favouring gain and opposing loss as how every untrained mind runs, not how one person's habit forms. Buddhist texts should not be quoted as explaining where all-or-nothing thinking comes from.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Pali texts read in one translation (Sujato); no T2 reading of AN 8.6 or SN 36.6 found
+- Sources:
+  - T1 | https://suttacentral.net/sn12.15/en/sujato | read this run via SuttaCentral's API: "this world mostly relies on the duality of existence and non-existence"; "'All exists': this is one extreme. 'All does not exist': this is the second extreme"
+  - T1 | https://suttacentral.net/an8.6/en/sujato | read this run: the "unlearned ordinary person" does not reflect that gain, loss, praise and blame are "impermanent, suffering, and perishable", so "They favor gain and oppose loss... They favor praise and oppose blame"; said of everyone untrained, with no account of how it forms in a life
+  - T2 | https://plato.stanford.edu/entries/buddha/ | Siderits, SEP "Buddha" (revised 6 Mar 2023), read this run: the Buddha "calls his teachings a 'middle path' between two extreme views"; "The extremes are eternalism... and annihilationism"
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: research R-28. Myth: "Buddhism teaches that black-and-white thinking comes from attachment" (seen only on T6 pages, per the research). Origin of the belief: the phrase "middle way" read as advice about moderate judging. Correction: the middle way in SN 12.15 is between metaphysical views; AN 8.6 describes favouring and opposing in everyone untrained. SN 36.6 (pain met by reaching for pleasure) was also read; it is about feelings, not judging, and has no T2 reading, so it is not cited here.
+
+### FC-029 — The philosophical accounts offered as origins (Daodejing, Aristotle) are not studies: no tradition here observed how all-or-nothing thinking develops in people, so any such account could only ever be offered as "on this view…", never as a cause or a finding about a person.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: moot for this item, since no philosophical origin is green-lit
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/laozi/ | Chan presents ch. 2–3 as a point about value and society, with no account of individual development
+  - T2 | https://iep.utm.edu/aristotle-ethics/ | Sachs presents habituation as Aristotle's account of character, not an observed pattern
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: research R-29. True, but it only qualifies philosophical origins, and none survives (FC-024 to FC-027). Kept as a record and carried into the Do-Not-Assert list as a rule, not given to the writer.
+
 ## Do-Not-Assert List
 
 - Never say all-or-nothing thinking causes depression, weight regain, eating disorders or relapse. Every link is cross-sectional or one small prospective study (FC-006, FC-008, FC-009, FC-010, FC-013).
@@ -211,6 +390,17 @@
 - Never say all-or-nothing thinking is always wrong or always harmful (FC-014).
 - Never say Beck's 1979 list named all-or-nothing thinking; only that Burns's ten, built on Beck's work, includes it (FC-002).
 - Do not cite Veen & Arntz (2000), Neuringer (1961), Curry, Marlatt & Gordon (1987) or the Encyclopedia of Personality and Individual Differences entry; neither the researcher nor I read them.
+- Never say anything causes or "teaches" all-or-nothing thinking: no longitudinal study of how it develops was found (FC-016, FC-019).
+- Never say harsh parental criticism, childhood maltreatment or name-calling is linked to all-or-nothing thinking; no study found measures that (FC-017, FC-018).
+- Never say a food rule "spreads" into all-or-nothing thinking about the rest of life (FC-019).
+- Never say all-or-nothing thinking is a childhood way of seeing that "stayed" because mixed feelings were not named at home (FC-020).
+
+- Never offer childhood sexual abuse, or any abuse or trauma, as a possible origin of all-or-nothing thinking (FC-021, FC-022).
+- Never present strict food or diet rules as a route into all-or-nothing thinking; FC-019 is a same-moment link with direction unknown, usable only as a finding about food beliefs.
+- Never say a home or culture that prized one thing (top marks, being thin) is where all-or-nothing thinking comes from, on the Daodejing's authority or any other (FC-024).
+- Never present Aristotle as explaining where all-or-nothing thinking comes from: not "habits from youth" (FC-025), not "the middle looks like the other extreme" (FC-026), and not "swinging to the opposite extreme" (FC-027), which he actually recommends.
+- Never say Buddhism teaches that black-and-white thinking comes from attachment, or quote the "two extremes" of SN 12.15 as being about good-or-bad judging (FC-028).
+- Any philosopher's account of how a habit forms is "on this view…", never a cause or a finding about a person (FC-029).
 
 ## Corrections to the Research
 
@@ -227,9 +417,24 @@
 - R-15 and the "always/never" myth merged into FC-015 (Myth, limitation only).
 - The myth "all-or-nothing commitment drives success" is not ledgered as a separate claim; FC-006's note carries the correction.
 - UNKNOWN domains: zenodo.org (repository: CONTAINER), springermedizin.de (publisher index: CONTAINER), sbp-journal.com (journal publisher: T1). Also DOI prefixes 10.2224 (Social Behavior and Personality: T1) and 10.1023 (Kluwer/Springer journals: T1) are missing from the map.
+- Re-run R-16: kept as FC-016 (Thin, emerging, use with hedge), stating only the measured link; the adaptation reading stays in FC-014.
+- Re-run R-17: DO NOT USE as an origin (FC-017); it chains two separate correlations.
+- Re-run R-18: DO NOT USE (FC-018); "negative cognitive style" is hopelessness-style thinking, not all-or-nothing thinking. The research also left out the review's small sexual-maltreatment link.
+- Re-run R-19: kept as FC-019 (Thin, emerging, use with hedge), scoped to food beliefs; "spreads to other parts of life" dropped as unsupported.
+- Re-run R-20: DO NOT USE (FC-020); normal development of mixed emotions, and the home-climate part is an inference.
+
+- Follow-up R-21: DO NOT USE (FC-021). Abstract confirmed via PubMed E-utilities, but one small psychosis sample in which patients did not differ from controls on dichotomous thinking; and offering childhood sexual abuse as an origin is a safety risk Zeph should not take on this evidence.
+- Follow-up R-22: DO NOT USE (FC-022). Sample is 172, not 171. Lifetime trauma, cross-sectional, and the link is with negative appraisal only, which polarised thinking may itself colour.
+- Follow-up R-23: kept as FC-023 (Supported, use with hedge). Croft et al. checked: dichotomous thinking not among the biases reviewed.
+- Follow-up R-24: DO NOT USE (FC-024). Text and Chan's reading verified; Chan's point is about a society's values and advice to rulers. "A home that prized one thing" is the researcher's step.
+- Follow-up R-25 and R-26 (route 2): DO NOT USE (FC-025, FC-026). Texts verified. R-25 is generic habituation; R-26 has no T2 reading; the route exists only by joining them.
+- Follow-up R-27 (route 3): DO NOT USE (FC-027). Sachs calls the counter-habit "liberating" and says it "clears that sight"; his "only alternative" remark is about Callicles in Plato. Joining the two is the researcher's step, and Aristotle recommends the swing.
+- Follow-up R-28: kept as FC-028 (Supported, limitation only). SN 12.15, AN 8.6 and SN 36.6 read via SuttaCentral's API; Siderits confirmed (eternalism and annihilationism).
+- Follow-up R-29: ledgered as FC-029 but not green-lit; it only qualifies philosophical origins, none of which survives. Carried into Do-Not-Assert.
+- FC-019 is not rewritten, but per the critic it must not back an `origins` entry (now in Do-Not-Assert).
 
 ## Green-Light
 
 - use: FC-001, FC-002, FC-013
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-014
-- limitation only: FC-015
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-014, FC-016, FC-019, FC-023
+- limitation only: FC-015, FC-028

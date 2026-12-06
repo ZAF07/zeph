@@ -49,7 +49,8 @@
       "Not always a fault: some choices really are two-way (take the job or not), and some researchers think quick two-box sorting can help in risky situations. Zeph should not treat every clear-cut view as a thinking error.",
       "Often confused with perfectionism (high standards with self-worth tied to them), catastrophising (expecting the worst outcome) and labelling (\"I'm a loser\"). All-or-nothing thinking is the two-box judging itself, which is thought to feed perfectionism; it is not the same thing. One study found it went more with the distressing side of high standards than the healthy side, so it is unlikely to be what drives success.",
       "Whether black-and-white thinking marks borderline personality is contested, and studies disagree. Zeph should never link a person's thinking to any personality disorder.",
-      "Most evidence is from questionnaires at one point in time, in students, dieters or people in treatment. It shows links with low mood, perfectionism and weight regain, not causes, so Zeph should not say this thinking caused any of those."
+      "Most evidence is from questionnaires at one point in time, in students, dieters or people in treatment. It shows links with low mood, perfectionism and weight regain, not causes, so Zeph should not say this thinking caused any of those.",
+      "Little is known about how this develops: no study has followed it over time, and the few links with earlier life come from single one-time surveys. Apart from the one route listed under origins, Zeph never suggests or guesses where this habit came from, and never offers trauma or abuse as a possible origin."
     ],
     "aliases": [
       "black-and-white thinking",
@@ -58,8 +59,16 @@
       "polarised thinking",
       "all or nothing thinking"
     ],
+    "origins": [
+      {
+        "route": "Growing up in a high-crime area",
+        "looked_like": "They grew up in a neighbourhood with a lot of crime, where the streets could feel unsafe. One large survey linked this with more two-box thinking later in life, in two of the three parts it measured (preferring clear-cut answers and profit-and-loss thinking), though it shows a link, not a cause.",
+        "fact_check_id": "FC-016"
+      }
+    ],
     "content": {}
   },
+  "links": {},
   "sources": [
     {
       "key": "apa-dichotomous-thinking",
@@ -283,6 +292,30 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Evolutionary Psychology"
+      }
+    },
+    {
+      "key": "croft-2021",
+      "title": "Childhood trauma and cognitive biases associated with psychosis: A systematic review and meta-analysis",
+      "authors": [
+        "Jazz Croft",
+        "David Martin",
+        "Paul Madley-Dowd",
+        "Daniela Strelchuk",
+        "Jonathan Davies",
+        "Jon Heron",
+        "Christoph Teufel",
+        "Stanley Zammit"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pone.0246948",
+      "url": "https://doi.org/10.1371/journal.pone.0246948",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
       }
     }
   ],
@@ -548,10 +581,57 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In one large Japanese survey (41,284 adults), people who grew up in an area with more crime reported more all-or-nothing thinking (two of the questionnaire's three parts), after allowing for age. The crime level where they live now was not linked.",
+      "scope": "Japanese adults, measured once by an online questionnaire.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One survey at one point in time, so it shows a link, not a cause.",
+        "Crime level comes from the area people grew up in, not from what they lived through, and the link did not hold for believing things really are all-or-nothing."
+      ],
+      "evidence": [
+        {
+          "source": "mieda-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After controlling for age, a high-crime childhood area was linked with dichotomous thinking, except for dichotomous belief; the current crime environment was not linked.",
+          "source_excerpt": "current environment of crime was not associated"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Little is known about how all-or-nothing thinking develops. No study was found that follows it over time or tests how it forms in childhood or adolescence, and the few links with earlier life are single one-time surveys.",
+      "scope": "The research on how all-or-nothing thinking develops, as found in two search passes.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence found in searches, not proven; a study in a language or database not searched could exist.",
+        "Means \"little is known\", not that it is not learned in childhood."
+      ],
+      "evidence": [
+        {
+          "source": "croft-2021",
+          "stance": "supports",
+          "source_locator": "Results (cognitive biases reviewed)",
+          "evidence_summary": "A 2021 meta-analysis of childhood trauma and thinking biases reviewed several biases, but dichotomous thinking was not among them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mieda-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The one large study of childhood setting and dichotomous thinking is a single survey measured at one time.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:13:22.398196+00:00"
   }
 }
