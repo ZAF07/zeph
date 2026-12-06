@@ -53,7 +53,7 @@
       "The traditional sense (fairness toward other beings) and the psychology sense (evenness toward one's own experience) are not the same, and research sometimes runs them together. One scholar also notes the texts use the word for mental balance toward whatever arises; that is still a teaching, not the psychology sense. Say which one is meant, and don't use the research to back the teaching or the teaching to back the research. One scholar also notes the same Pali word can mean a neutral feeling tone (neither pleasant nor unpleasant), which is not the quality trained.",
       "The psychology is young. There is no agreed definition, until recently there were no dedicated questionnaires, and the scales split it in different ways. Studies are few and small: in one trial, mindfulness training lowered reacting to unpleasant experience only in those who responded to it, and did not raise acceptance as expected. Questionnaire scores go with less depression, anxiety and stress, but these are one-time self-reports, and one lab's trials tested acceptance training, not equanimity. Never say equanimity causes better well-being, and never promise a feeling will pass faster.",
       "Overlaps with nearby items. On one questionnaire, equanimity scores track non-attachment scores closely (a correlation of .71, where 1 would mean they move in perfect step), and no source draws a tested line between them. As items, non-attachment is about how wants, outcomes and views are held, while only this item covers the traditional fairness toward other beings. Impermanence is the teaching that things change; one discourse (AN 8.6) links seeing that gain, loss, praise and blame don't last with not being taken over by them, though it never uses the word \"equanimity\". Mindfulness can be present without equanimity, and some researchers think the useful part is already covered by \"acceptance\" and \"non-judgment\" (noticing without labelling things good or bad).",
-      "Writer's caution, not a sourced claim: the commentary's idea that \"beings are owners of their deeds\" must never be turned into \"people deserve what happens to them\".",
+      "Never offer the tradition's idea of what supports equanimity as comfort to someone who is hurting. On the Visuddhimagga's account, equanimity rests on seeing that \"beings are owners of their deeds\" (kamma, the idea that actions shape what happens to a person). That is the tradition's view, not a finding, and it is easily heard as \"people deserve what happens to them\". Never say \"it's their karma\" or \"they chose this\".",
       "A match is a hypothesis to explore with the person, never a fact about them. Being shaken by praise, criticism or a strong feeling is ordinary, not a flaw to fix."
     ],
     "aliases": [
@@ -67,7 +67,96 @@
       "staying steady",
       "keeping an even keel"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "When praise or blame, a win or a loss comes your way, how long does it stay with you?",
+        "about": "How far life's ups and downs, like praise, blame, gain and loss, take over the mind."
+      },
+      {
+        "question": "What happens inside you in the gap between feeling something and acting on it?",
+        "about": "Noticing the pull of a feeling without being driven straight into action by it."
+      },
+      {
+        "question": "What would you choose here if comfort were not the thing deciding?",
+        "about": "Letting choices follow values and goals rather than what feels nicest right now."
+      },
+      {
+        "question": "What is it like to let an uncomfortable feeling stay there without pushing it away?",
+        "about": "Being open to unpleasant experience instead of trying to escape or shut it down."
+      },
+      {
+        "question": "Where in this would staying steady help, and where does something call for you to act or speak up?",
+        "about": "Telling apart moments for steadiness from moments that need care, action or speaking up."
+      },
+      {
+        "question": "Who do you find it easiest, and hardest, to wish well in the same way?",
+        "about": "The Buddhist sense: fairness toward all beings, from people you love to people you find hard."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Equanimity means not caring, being unbothered or detached from everything.",
+        "correction": "The Buddhist commentary calls worldly indifference its \"near enemy\", something that looks like it but is not it; scholars and researchers describe equanimity as clear, aware and caring."
+      },
+      {
+        "misreading": "If I get equanimous enough I won't feel strong emotions any more.",
+        "correction": "In the psychology sense, researchers say it does not mean suppressing feelings: strong feelings still come, and the point is not to keep dwelling in them once the moment has passed."
+      },
+      {
+        "misreading": "Staying calm and neutral is always the wise thing to do.",
+        "correction": "In one discourse the Buddha rebukes a monk for just watching while another is harassed; a leading scholar reads this as showing some moments call for compassion and action instead."
+      },
+      {
+        "misreading": "Being even-minded means accepting whatever happens and never trying to change it.",
+        "correction": "On one research group's model, equanimity frees choices from chasing comfort so they can follow values and goals; it is not giving up on acting."
+      },
+      {
+        "misreading": "Equanimity means loving everyone the same, so it's cold toward the people I love.",
+        "correction": "On the Visuddhimagga's account, equanimity is built only after love, compassion and gladness; in that tradition's view the point is quieting resentment and favouritism, not loving anyone less."
+      },
+      {
+        "misreading": "Equanimity is a technique to make painful feelings go away faster.",
+        "correction": "Researchers note it has been confused with emotional control and suppression; it is not a way to get rid of feelings, and no study has shown it makes them pass faster."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone describes ongoing harm, unfair treatment, abuse or danger to them or another person.",
+        "why": "Calm or \"not reacting\" is the wrong lens here; in one discourse (AN 5.166) the Buddha rebukes a monk for just watching while another is harassed, and the scholar Anālayo reads this as showing such moments call for compassion instead. Zeph attends to their safety and what they can do.",
+        "fact_check_id": "FC-010"
+      },
+      {
+        "situation": "Someone says \"I just don't care any more\", or says they feel numb, flat or empty.",
+        "why": "Feeling nothing where a response would be expected is not equanimity, though it can look like it from outside. Never praise it as calm; gently ask how they are, and suggest support if it lasts.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "situation": "Someone is in fresh grief or shock, and strong feeling fits what has just happened.",
+        "why": "Equanimity is not meant to push feelings down, yet offering evenness now can sound like \"don't feel this\". Stay with the feeling they have; the idea can wait until later, if ever.",
+        "fact_check_id": "FC-009"
+      },
+      {
+        "situation": "Someone who meditates says their feelings have gone flat, they feel detached or unreal, or old traumatic memories keep flooding back.",
+        "why": "Meditation can sometimes bring unwanted effects like these, so don't nudge them toward more evenness. Suggest easing off the practice and talking to an experienced teacher or a doctor or therapist.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "Someone uses calm or acceptance talk to steer round a painful problem, like \"I'm just staying neutral\" about a relationship that hurts them.",
+        "why": "Equanimity has been confused with control and suppression, and is not a way round feelings or problems. Gently explore what the calm might be protecting them from, and what might need doing.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "Someone has been hurt or is suffering, and the talk turns to fairness, karma or treating everyone the same.",
+        "why": "The Visuddhimagga's idea that \"beings are owners of their deeds\" is easily heard as blame. Never say \"it's their karma\" or \"they chose this\"; respond to the hurt first.",
+        "fact_check_id": "FC-025"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "experiential-avoidance"
+    ]
   },
   "sources": [
     {
@@ -278,6 +367,69 @@
       "publication_status": "published",
       "metadata": {
         "journal": "PeerJ"
+      }
+    },
+    {
+      "key": "visuddhimagga-nanamoli-edhamma",
+      "title": "The Path of Purification (Visuddhimagga), Chapter IX: The Divine Abidings",
+      "authors": [
+        "Bhadantācariya Buddhaghosa"
+      ],
+      "publication_year": 2011,
+      "type": "book",
+      "doi": null,
+      "url": "https://edhamma.github.io/vism/latex/html/ch-15.html",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bhikkhu Ñāṇamoli",
+        "edition": "HTML mirror of the Ñāṇamoli translation (edhamma.github.io)"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica",
+        "volume": "142",
+        "issue": "5",
+        "pages": "374-393"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science (PLoS)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "pmcid": "PMC5443484"
       }
     }
   ],
@@ -568,10 +720,230 @@
           "source_excerpt": "at times such equanimity may not be the appropriate choice"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Apathy can pass for equanimity from the outside: both look calm and both ignore faults and virtues, which is why researchers say a good measure of equanimity must tell it apart from apathy.",
+      "scope": "The classic commentary's account plus one review's recommendation for research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The point about measures is a recommendation, not a tested result."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §101 (PDF p. 313)",
+          "evidence_summary": "Names worldly indifference as the near enemy, since both ignore faults and virtues.",
+          "source_excerpt": "since both share in ignoring faults and virtues"
+        },
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section on measuring equanimity (PMC4350240)",
+          "evidence_summary": "Says equanimity may be hard to tell from apathy and a good measure should separate them.",
+          "source_excerpt": "Equanimity may be difficult to distinguish from apathy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "definition",
+      "statement": "On the Visuddhimagga's account, equanimity is developed only after loving-kindness, compassion and gladness: the meditator starts with a neutral person, then a dear person, a close friend, a hostile person and themselves, until the barriers between them break down.",
+      "scope": "One classic commentary's meditation method; the tradition's view of how equanimity is cultivated, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The scholarly reading cited supports only that equanimity rests on and is warmed by the other three abidings, not this exact order."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-edhamma",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §88–89",
+          "evidence_summary": "Equanimity is developed after the first three abidings, first toward a neutral person, then dear person, friend, hostile person and oneself.",
+          "source_excerpt": "Therefore he should arouse equanimity towards the neutral person in the way already stated"
+        },
+        {
+          "source": "nyanaponika-1993",
+          "stance": "supports",
+          "source_locator": "Section on equanimity",
+          "evidence_summary": "Calls equanimity the crown of the other three states and says compassion keeps it from turning cold.",
+          "source_excerpt": "Compassion guards equanimity from falling into a cold indifference"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "The Visuddhimagga names seeing that \"beings are owners of their deeds\" (kamma) as what supports equanimity. This is the tradition's view of what supports fairness, and it is easily heard as \"people deserve what happens to them\".",
+      "scope": "One classic commentary, in one translation; the tradition's view, not a finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Primary text only; the risk of it being heard as blame is the fact-checker's judgement, not a source's.",
+        "Never offered to someone who has been hurt or is suffering."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-edhamma",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §96",
+          "evidence_summary": "Gives seeing that beings own their deeds as the proximate cause of equanimity.",
+          "source_excerpt": "Beings are owners of their deeds"
+        },
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §96",
+          "evidence_summary": "The same passage in the same translation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Researchers note that equanimity has been confused with emotional control and emotional suppression, and report the Buddhist view that indifference may even be a subtle form of aversion rather than calm.",
+      "scope": "One review's statement that the confusion exists, plus the classic commentary's near enemy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review gives no measure of how often the confusion happens.",
+        "The \"subtle aversion\" point is a Buddhist-psychology view the review reports, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Sections \"Equanimity in Western Psychology\" and \"Equanimity versus Indifference in Buddhist Psychology\" (PMC4350240)",
+          "evidence_summary": "Says equanimity has been conflated with emotional control and suppression, and reports indifference as a subtle aversion.",
+          "source_excerpt": "Equanimity has also been conflated with emotional control and emotional suppression"
+        },
+        {
+          "source": "visuddhimagga-nanamoli",
+          "stance": "supports",
+          "source_locator": "Chapter IX, §101",
+          "evidence_summary": "Worldly indifference is the near enemy, so looking calm is not the same as equanimity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Feeling nothing where a response would be expected is not equanimity. Researchers say a missing emotional response in such moments is usually seen as a sign that something is wrong, and that mere indifference is very different from equanimity.",
+      "scope": "A review's statement of clinical convention, with a scale study that agrees; not a study comparing equanimity with numbness.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never use clinical or diagnostic words with a person; lasting numbness is a reason to check in and suggest support, not to label."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section on equanimity and the time course of emotion (PMC4350240)",
+          "evidence_summary": "A lack of emotional response where one is normally expected is usually considered a mark of a problem.",
+          "source_excerpt": "A lack of emotional response in circumstances when it is normally expected"
+        },
+        {
+          "source": "rogers-2021",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Equanimity should not be mistaken for indifference or apathy.",
+          "source_excerpt": "should not be mistaken with indifference or apathy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Meditation can sometimes bring unwanted effects, most often anxiety, depression and odd thinking or perception, even in people with no earlier mental health problems. How often this happens varies a lot with how studies are done.",
+      "scope": "A systematic review of 83 studies of meditation in general; it does not look at equanimity.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Harms are poorly reported in meditation studies, so rates are uncertain; give no single rate.",
+        "About meditation in general; never say equanimity causes these effects."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adverse events occurred across meditation studies, far more often in observational than experimental ones; anxiety, depression and cognitive problems were most common.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results, Table 4",
+          "evidence_summary": "Independent interview evidence that challenging effects, including emotional flattening, occur.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "In one study of 60 Western Buddhist meditators chosen because they had had hard meditation experiences, some reported feelings going flat or detached, loss of pleasure and drive, or old traumatic memories coming back; for most, problems eased when they practised less.",
+      "scope": "A deliberately chosen group of meditators with difficulties, interviewed afterwards; the figures are not rates for meditators in general.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The study does not mention equanimity; never say equanimity causes these effects.",
+        "That problems eased with less practice holds within this chosen group; it is not a promise that stopping always helps."
+      ],
+      "evidence": [
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Methods (sampling); Tables 4 and 5",
+          "evidence_summary": "Meditators recruited for challenging experiences reported flattening, loss of pleasure and drive, and returning trauma memories; many improved when practice was reduced.",
+          "source_excerpt": "Re-experiencing of traumatic memories"
+        },
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review finds unwanted effects of meditation are not uncommon.",
+          "source_excerpt": "the occurrence of AEs during or after meditation practices is not uncommon"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "mechanism",
+      "statement": "Researchers present equanimity as relating to experience \"in the absence of habitual defense mechanisms such as avoidance or suppression\", and contrast it with experiential avoidance, efforts to escape and avoid feelings. A second research group's model makes the same contrast.",
+      "scope": "A conceptual contrast in one review, matched by a separate lab's model and its experience-sampling study in a mindfulness course.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast is conceptual; the only data are within-person links from one lab's course.",
+        "Not evidence that equanimity reduces avoidance."
+      ],
+      "evidence": [
+        {
+          "source": "desbordes-2015",
+          "stance": "supports",
+          "source_locator": "Section \"Equanimity: A Relation to One's Perceived Experience\" (PMC4350240)",
+          "evidence_summary": "Equanimity relates to experience without habitual defences such as avoidance or suppression, contrasted with experiential avoidance.",
+          "source_excerpt": "in the absence of habitual defense mechanisms such as avoidance or suppression"
+        },
+        {
+          "source": "hadash-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Equanimity decouples wanting and not wanting from how pleasant or unpleasant experience feels.",
+          "source_excerpt": "the decoupling of desire (wanting and not wanting) from the hedonic tone"
+        },
+        {
+          "source": "shoham-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mindful moments went with less avoidance driven by unpleasantness.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+    "approved_at": "2026-12-06T04:10:28.363816+00:00"
   }
 }

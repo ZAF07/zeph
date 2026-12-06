@@ -14,7 +14,7 @@
   },
   "version": {
     "definition": "Beginner's mind (in Japanese, shoshin) is an attitude from Zen and mindfulness teaching: looking at a familiar person, problem or place as if for the first time, instead of only through what you expect from past experience. It sets aside the feeling of already knowing how something is, never the person's knowledge, skill or view; you keep what you know and look again.",
-    "explanation": "With people and situations we know well, we often stop seeing them and see only our idea of them: \"I know how this conversation will go\", \"he's always like that\", \"this job is the same every day\". Shunryu Suzuki, a Zen teacher, taught that \"in the beginner's mind there are many possibilities, but in the expert's there are few\", and in MBSR (Mindfulness-Based Stress Reduction, an 8-week mindfulness course) Jon Kabat-Zinn suggests trying it with a partner, a child or a co-worker: are you seeing this person freshly, or only your own thoughts about them? It is offered as an extra way of looking, not as a correction of what the person thinks. Zeph could explore what the person already expects to happen, what they might notice if they did not assume it, and whether there is anything about this familiar person or problem they have not looked at in a while.",
+    "explanation": "Kabat-Zinn points out that with people and situations we know well, we can stop seeing them and see only our idea of them: \"I know how this conversation will go\", \"he's always like that\", \"this job is the same every day\". Shunryu Suzuki, a Zen teacher, taught that \"in the beginner's mind there are many possibilities, but in the expert's there are few\", and in MBSR (Mindfulness-Based Stress Reduction, an 8-week mindfulness course) Jon Kabat-Zinn suggests trying it with a partner, a child or a co-worker: are you seeing this person freshly, or only your own thoughts about them? It is offered as an extra way of looking, not as a correction of what the person thinks. Zeph could explore what the person already expects to happen, what they might notice if they did not assume it, and whether there is anything about this familiar person or problem they have not looked at in a while.",
     "mechanism": "How it works is a proposal, not a tested finding. Bishop and colleagues, the psychologists who wrote a widely used working definition of mindfulness, proposed that when attention is not busy piling thought on thought, more of it is left for what is actually here, so people may notice things they did not expect because they bring fewer fixed beliefs about what should be there. Related research on problem solving suggests why fresh looking can matter: in the Einstellung effect (also called the \"set\" effect, where a habit of mind gets set), a familiar first idea blocks a better one, even in experts. No study has tested beginner's mind itself.",
     "components": [
       {
@@ -42,17 +42,19 @@
       "When someone keeps repeating an approach that used to work and is no longer working.",
       "When someone says something familiar (a relationship, a job, a home) has become flat or automatic, and they want to look at it again rather than only enjoy it more.",
       "When someone mentions \"beginner's mind\", \"shoshin\" or \"fresh eyes\", so Zeph can explain what it does and does not mean.",
+      "When someone feels sure what a familiar person thinks or means and says things between them feel stuck, as one more way to look at that person; it fits by the idea itself, not because studies show it helps.",
       "Only as an invitation the person can take or leave, never as a reply to something they know or have lived."
     ],
     "limitations": [
       "It targets the feeling of already knowing, never the person's knowledge, expertise or view. Zeph never uses it to dismiss what someone says, what they have lived, or what a doctor or other expert they trust has told them, least of all about safety, health or money. In MBSR it sits beside trusting your own experience and authority.",
       "Not \"forget what you know and start from a blank slate\" (a common myth from popular \"shoshin\" writing). You keep what you know and look again without assuming it already tells you everything. Related research on chess suggests expertise itself makes people less prone to getting stuck on a familiar idea, not more.",
       "Not proven to make people more creative or flexible (a common myth from popular articles). No study tests beginner's mind itself; the nearest evidence is one small study of mindfulness training on a puzzle. Zeph says \"related research suggests…\", never that beginner's mind works.",
-      "Not only for beginners, a stage you grow out of (a myth from the literal name). Suzuki called keeping it \"the goal of practice\". Dōgen, a 13th-century Japanese Zen teacher of the Sōtō school, taught, in one English translation, that practice is the same \"without choosing between beginner and experienced practicer\".",
+      "Not only for beginners, a stage you grow out of (a myth from the literal name). Suzuki called keeping it \"the goal of practice\".",
       "Not savouring or gratitude practice. Savouring is about enjoying and stretching out good moments, and gratitude about appreciating good things and the people behind them; beginner's mind only asks you to look without assuming, whether what you see is pleasant or not.",
       "Not Ellen Langer's \"mindfulness\", a separate line of psychology research that ran alongside meditation-based mindfulness for over 30 years, with different goals, measures and methods. Reviewers call the two \"creative\" and \"meditative\" mindfulness; beginner's mind belongs to the meditative one.",
       "Not the personality trait openness to experience, nor trait curiosity or intellectual humility (seeing that your beliefs might be wrong). Those are steady tendencies measured by questionnaires; beginner's mind is an attitude you take on purpose, in this moment. Someone low in openness can still try it.",
-      "In Zen it belongs to a whole way of life and lifelong practice, including ethics, not a quick trick for fresh thinking. Modern mindfulness borrows Buddhist terms and can thin them out; here Zeph borrows one small piece of it.",
+      "In Zen, as Suzuki taught it, it belongs to a whole way of life and lifelong practice, including ethics, not a quick trick for fresh thinking. Modern mindfulness borrows Buddhist terms and can thin them out; here Zeph borrows one small piece of it.",
+      "It fits feeling sure what someone else thinks (mind-reading) by the idea itself, not by evidence. No study tests beginner's mind against mind-reading, so Zeph offers it as another way to look at the person, never as something shown to reduce it.",
       "A match is a possibility to explore, never a fact about the person. Someone who says \"I know how this will go\" may be right, because they know that person well, and a fixed view can be a fair reading of a real pattern, such as ongoing harm."
     ],
     "aliases": [
@@ -62,7 +64,95 @@
       "fresh eyes",
       "seeing things as if for the first time"
     ],
+    "reflection_questions": [
+      {
+        "question": "What do you already expect to happen in this talk, before it has even started?",
+        "about": "The expectations from past experience that beginner's mind sets aside for a moment."
+      },
+      {
+        "question": "What might you notice about this person if you were meeting them for the first time today?",
+        "about": "Seeing a familiar person freshly, rather than only through your own thoughts about them."
+      },
+      {
+        "question": "Which way of handling this have you kept going back to, even though it isn't working this time?",
+        "about": "The familiar first idea that can block a better one from coming to mind."
+      },
+      {
+        "question": "Where, if anywhere, might the feeling of already knowing be getting in the way here?",
+        "about": "Suzuki's view that the sense of already knowing, not knowledge itself, is what closes the mind."
+      },
+      {
+        "question": "What does your own experience tell you here, and what are you still curious about?",
+        "about": "Holding fresh looking next to trust in what you know, so it never turns into self-doubt."
+      },
+      {
+        "question": "What would you want to find out about this person, if you didn't already think you knew?",
+        "about": "Curiosity: wanting to find out what is actually here, rather than confirming what you already think."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "It means forgetting everything you know and starting from a blank slate.",
+        "correction": "You keep what you know and look again, without assuming it already tells you everything. Suzuki taught that what closes the mind is the self-satisfied feeling of already knowing, not knowledge."
+      },
+      {
+        "misreading": "It means my experience or opinion doesn't count, so I should just defer to others.",
+        "correction": "In MBSR it sits right beside trust: Kabat-Zinn says it is far better to trust your own intuition and authority than to write off your feelings because others think differently."
+      },
+      {
+        "misreading": "It means pretending you don't know, or acting naive on purpose.",
+        "correction": "You still use your mind; you just hold your view a little more loosely and stay curious. A similar idea in another kind of therapy says the same: not-knowing is not faking ignorance."
+      },
+      {
+        "misreading": "Science shows that having a beginner's mind makes you more creative.",
+        "correction": "No study tests beginner's mind itself. The nearest is one small study of mindfulness training on a puzzle, so it is offered as a way of looking, not a proven boost."
+      },
+      {
+        "misreading": "It's for beginners, and once you are good at something you grow out of it.",
+        "correction": "On Suzuki's view, keeping beginner's mind is \"the goal of practice\", something even very experienced people keep coming back to."
+      },
+      {
+        "misreading": "It's a quick trick for coming up with fresh ideas at work.",
+        "correction": "In Zen, as Suzuki taught it, it belongs to a whole way of life and lifelong practice, including ethics; Zeph borrows only one small piece of it."
+      },
+      {
+        "misreading": "It means seeing everything as wonderful and feeling grateful for it.",
+        "correction": "It only asks you to look without assuming, with curiosity and openness towards whatever is there, pleasant or not. It doesn't ask you to like what you see."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone describes being hurt, controlled or lied to by a person, and looking at that person freshly would mean doubting what they have learned.",
+        "why": "Beginner's mind never means their experience doesn't count, and here it could feel like being told to doubt themselves. Zeph backs what they have lived, never labels the other person, and points to support if they may be unsafe.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "Someone is relying on hard-won knowledge about safety, health or money, such as a warning sign, a known risk or a doctor's advice.",
+        "why": "Beginner's mind is never a reason to set that knowledge aside. Zeph keeps to what they know and only invites curiosity about the parts that are still open.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "Someone is in crisis, very low, talks about suicide, or says things feel unreal or they are losing touch with what is real.",
+        "why": "Mindfulness courses usually leave out people in these states, and a reflection exercise is not the right tool. Zeph stays with them, offers no exercise, and points to urgent or professional help.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Looking closely, as if for the first time, at a feeling or a painful memory brings up panic, flashbacks or feeling unreal.",
+        "why": "Some people find meditation-style close-attention exercises stir up anxiety or low mood, and trauma history is named as a risk. Zeph stops the exercise and suggests talking to a professional before trying it again.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Curiosity about their own pain turns into harsh self-examination, like asking what is wrong with them that they keep seeing it this way.",
+        "why": "On the view of the authors of MBCT (a mindfulness course for depression), awareness without kindness may not help and may even make things worse. Zeph slows down and brings warmth first, or drops the idea.",
+        "fact_check_id": "FC-023"
+      }
+    ],
     "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "mind-reading"
+    ]
   },
   "sources": [
     {
@@ -311,6 +401,143 @@
         "volume": "43",
         "issue": "6",
         "pages": "987-998"
+      }
+    },
+    {
+      "key": "grossman-vandam-2011",
+      "title": "Mindfulness, by any other name…: trials and tribulations of sati in western psychology and science",
+      "authors": [
+        "Paul Grossman",
+        "Nicholas T. Van Dam"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/14639947.2011.564841",
+      "url": "https://doi.org/10.1080/14639947.2011.564841",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Contemporary Buddhism",
+        "volume": "12",
+        "issue": "1",
+        "pages": "219-239",
+        "read_at": "Abstract only"
+      }
+    },
+    {
+      "key": "sweet-2019",
+      "title": "The Sociology of Gaslighting",
+      "authors": [
+        "Paige L. Sweet"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0003122419874843",
+      "url": "https://doi.org/10.1177/0003122419874843",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Sociological Review",
+        "volume": "84",
+        "issue": "5",
+        "pages": "851-875",
+        "read_at": "Abstract only (Crossref)"
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica",
+        "volume": "142",
+        "issue": "5",
+        "pages": "374-393",
+        "read_at": "Abstract only (Europe PMC)",
+        "author_note": "Crossref gives only initials for first names, so initials are kept."
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "volume": "71",
+        "pages": "101-114",
+        "read_at": "Full text (Europe PMC, PMC6575147)"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "volume": "12",
+        "issue": "5",
+        "article": "e0176239"
+      }
+    },
+    {
+      "key": "bateman-fonagy-2013",
+      "title": "Mentalization-Based Treatment",
+      "authors": [
+        "Anthony Bateman",
+        "Peter Fonagy"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/07351690.2013.835170",
+      "url": "https://doi.org/10.1080/07351690.2013.835170",
+      "publisher": "Informa UK Limited",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychoanalytic Inquiry",
+        "volume": "33",
+        "issue": "6",
+        "pages": "595-613",
+        "read_at": "Full text (Europe PMC, PMC4467231)"
       }
     }
   ],
@@ -566,10 +793,319 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Modern mindfulness borrows Buddhist terms and can thin them out. In Zen, as Suzuki taught it, beginner's mind belongs to lifelong practice and ethics (with it, he said, \"the precepts will keep themselves\"), not a quick trick for fresh thinking.",
+      "scope": "Suzuki's teaching, plus a scholarly paper on how Western psychology uses Buddhist mindfulness in general.",
+      "limitations": [
+        "Grossman and Van Dam write about mindfulness in general, not beginner's mind; read in abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "suzuki-zmbm-prologue",
+          "stance": "supports",
+          "source_locator": "Prologue (web text, no page numbers)",
+          "evidence_summary": "Ties keeping one's original mind to the precepts keeping themselves.",
+          "source_excerpt": null
+        },
+        {
+          "source": "grossman-vandam-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Warns of the risk of diluting or distorting Buddhist ideas about mindfulness in Western psychology.",
+          "source_excerpt": "denaturing, distortion, dilution or reification"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: beginner's mind means forgetting what you know and starting from a blank slate. Suzuki's target is the self-satisfied sense of already knowing, Kabat-Zinn pairs it with trusting your own authority, and related chess research suggests expertise helps against getting stuck.",
+      "scope": "A popular misreading seen in self-help and business writing; where it comes from is not documented by research.",
+      "limitations": [
+        "The correction rests on two teachers' books and adjacent chess research, not on a study of the misreading."
+      ],
+      "evidence": [
+        {
+          "source": "suzuki-zmbm-prologue",
+          "stance": "supports",
+          "source_locator": "Prologue (web text, no page numbers)",
+          "evidence_summary": "Warns against saying \"I know what Zen is\", not against knowing things.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 4, Trust",
+          "evidence_summary": "Pairs beginner's mind with trusting your own intuition and authority.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bilalic-2008-cogpsych",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More expert players were less prone to getting stuck on a familiar solution.",
+          "source_excerpt": "the more expert they were, the less prone they were to the effect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: science shows beginner's mind makes you more creative or flexible. No study tests beginner's mind itself; the nearest evidence is one small paper on mindfulness training and a water-jar puzzle.",
+      "scope": "Checked in PubMed only.",
+      "limitations": [
+        "An absence of evidence, not evidence that it doesn't help."
+      ],
+      "evidence": [
+        {
+          "source": "greenberg-2012",
+          "stance": "supports",
+          "source_locator": "Experiments 1 and 2",
+          "evidence_summary": "The one study that names beginner's mind tests mindfulness training, with small samples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lau-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The nearest measure is a mindfulness curiosity subscale, not beginner's mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: beginner's mind is only for beginners, a stage you grow out of. Suzuki taught that keeping it is \"the goal of practice\" and that we should always be beginners.",
+      "scope": "Suzuki's teaching, from a book of his edited talks.",
+      "limitations": [
+        "A teacher's view, from a trade book; the misreading comes from the literal name."
+      ],
+      "evidence": [
+        {
+          "source": "suzuki-zmbm-prologue",
+          "stance": "supports",
+          "source_locator": "Prologue (web text, no page numbers)",
+          "evidence_summary": "Calls keeping beginner's mind the goal of practice.",
+          "source_excerpt": "goal of practice is always to keep our beginner's mind"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "As a caution, not a finding: beginner's mind is never offered to someone hurt, controlled or lied to by a person as a reason to doubt what they learned about them. \"Look at them freshly\" could echo abuse that makes people feel \"crazy\" and doubt their sense of what is real.",
+      "scope": "An applied caution; the sociology source defines gaslighting in abusive relationships and never mentions mindfulness.",
+      "limitations": [
+        "No source reports beginner's mind being used this way.",
+        "Zeph never calls the other person a gaslighter or abuser."
+      ],
+      "evidence": [
+        {
+          "source": "sweet-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines gaslighting as psychological abuse that erodes victims' sense of reality, studied in domestic violence.",
+          "source_excerpt": "aimed at making victims seem or feel 'crazy'"
+        },
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 4, Trust",
+          "evidence_summary": "Urges trusting your own intuition and authority rather than discounting your feelings because others say differently.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "When the idea is practised as a meditation or close-attention exercise, harms are possible. A review of 83 studies found bad experiences \"not uncommon\", most often anxiety, low mood and odd thinking, sometimes in people with no past mental health problems.",
+      "scope": "Studies of meditation and meditation-based courses; applies only when the idea is paired with sustained close attention, not to a single reflective question.",
+      "limitations": [
+        "Harms are reported unevenly across studies.",
+        "About meditation practice, not the attitude of beginner's mind itself; never quoted to a person as their risk figure."
+      ],
+      "evidence": [
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Systematic review of 83 studies with 6,703 people; adverse events most often anxiety, depression and cognitive anomalies.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Sections on harm",
+          "evidence_summary": "Case reports and interview studies of severe symptoms linked to meditation, and harm rates in reviews of mindfulness programmes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Meditation teachers interviewed in one study named a history of mental health problems and of trauma as risks for hard meditation experiences. Mindfulness courses usually leave out people who are suicidal, have psychosis, PTSD, severe depression or a recent crisis, though flexibly.",
+      "scope": "Teachers' opinions in a selected interview sample, plus expert advice for mindfulness courses.",
+      "limitations": [
+        "Exclusion lists are expert agreement, not trial results, and should be \"viewed flexibly\".",
+        "Zeph never screens or diagnoses; it simply offers no close-attention exercise in these moments."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on assessment and exclusion",
+          "evidence_summary": "Reports teacher figures (88% psychiatric history, 54% trauma history) and common exclusion lists, to be viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "60 Western Buddhist practitioners and teachers; psychiatric, medical and trauma history named as influences on hard experiences.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Awareness without kindness may not help. The authors of MBCT (a mindfulness course for depression) hold that more awareness may even be harmful without \"friendliness and compassion\"; studies link attention to your own feelings to worse outcomes when it is judging and ruminative.",
+      "scope": "Segal and colleagues' view as cited in a review, plus mostly cross-sectional self-report studies.",
+      "limitations": [
+        "The studies show links, not causes; worded only as \"may\".",
+        "The \"may even be harmful\" line is Segal and colleagues', quoted by Baer and colleagues."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section 6.1.1",
+          "evidence_summary": "Quotes Segal et al. (2013) that more present-moment awareness may be harmful without friendliness and compassion, and cites studies where judgmental self-focus goes with worse outcomes.",
+          "source_excerpt": "will not be helpful, and may even be harmful"
+        },
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "pp. 232-233",
+          "evidence_summary": "Places beginner's mind inside an orientation of curiosity, openness and acceptance, not curiosity alone.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "A related idea from another kind of therapy: mentalization-based treatment (MBT) asks therapists to hold a \"not-knowing\" stance, since neither person knows the other's mind best, and warns people can act \"as if they are sure\" what the other thinks or feels.",
+      "scope": "Clinical theory written for therapists in one treatment; not tested as an everyday attitude, and not beginner's mind.",
+      "limitations": [
+        "Never used as evidence that beginner's mind reduces mind-reading."
+      ],
+      "evidence": [
+        {
+          "source": "bateman-fonagy-2013",
+          "stance": "supports",
+          "source_locator": "The not-knowing stance",
+          "evidence_summary": "Describes the therapist's not-knowing stance and asking \"what\" questions about experience rather than \"why\" questions.",
+          "source_excerpt": "neither of them has primacy of knowledge about the other"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "In MBT's view, not-knowing is not pretending: it is not \"feigning ignorance\", and the therapist still uses their mind. This parallels the point that beginner's mind does not mean giving up what you know.",
+      "scope": "A parallel from another school of therapy; no source names this misreading of beginner's mind itself.",
+      "limitations": [
+        "Cited only as a similar idea in another therapy, never as the Zen teaching."
+      ],
+      "evidence": [
+        {
+          "source": "bateman-fonagy-2013",
+          "stance": "supports",
+          "source_locator": "The not-knowing stance",
+          "evidence_summary": "Says a not-knowing therapist is not feigning ignorance and keeps using their mind.",
+          "source_excerpt": "The therapist has a mind and is continually demonstrating that he can use it."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Beginner's mind fits mind-reading by the idea itself, not by evidence: Kabat-Zinn applies it to familiar people, seen \"with fresh eyes\" rather than through your thoughts about them, and a neighbouring therapy makes a similar move. No study tests it against mind-reading.",
+      "scope": "A fit by the idea, backed by teaching texts and theory from another school.",
+      "limitations": [
+        "Never worded as \"beginner's mind reduces mind-reading\"."
+      ],
+      "evidence": [
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 3",
+          "evidence_summary": "Suggests trying it with a spouse, children or co-workers: seeing them freshly or only your own thoughts about them.",
+          "source_excerpt": "the reflection of your own thoughts about this person"
+        },
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "p. 233",
+          "evidence_summary": "Describes observing without the filter of beliefs, assumptions, expectations and desires.",
+          "source_excerpt": "the filter of our beliefs, assumptions, expectations, and desires"
+        },
+        {
+          "source": "bateman-fonagy-2013",
+          "stance": "supports",
+          "source_locator": "The not-knowing stance",
+          "evidence_summary": "Warns that people can behave as if sure what the other is thinking or feeling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Beginner's mind is not seeing everything as wonderful or being grateful for it. In Bishop and colleagues' definition it asks only to observe without assuming, with \"curiosity, openness, and acceptance\" towards whatever is there, pleasant or not.",
+      "scope": "What the definitions say and leave out; no source names this misreading.",
+      "limitations": [
+        "Makes no claim about what savouring or gratitude research shows."
+      ],
+      "evidence": [
+        {
+          "source": "bishop-2004",
+          "stance": "supports",
+          "source_locator": "pp. 232-233",
+          "evidence_summary": "Sets beginner's mind inside an orientation of curiosity, openness and acceptance.",
+          "source_excerpt": "curiosity, openness, and acceptance"
+        },
+        {
+          "source": "kabat-zinn-1990",
+          "stance": "supports",
+          "source_locator": "Chapter \"The Foundations of Mindfulness Practice: Attitudes and Commitment\", attitude 3",
+          "evidence_summary": "Describes seeing as if for the first time, with no call to positivity; gratitude is not among his seven attitudes.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+    "approved_at": "2026-12-06T04:10:31.352140+00:00"
   }
 }

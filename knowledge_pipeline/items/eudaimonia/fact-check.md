@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 8 Supported: 8 Contested: 3 Thin: 2 Myth: 4
-- Tier distribution: T1=54 T2=21 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, as long as two things are kept apart. **Aristotle's eudaimonia** (FC-001 to FC-008) is well grounded: every point is checked in the primary text (Rackham's Loeb translation on Perseus) and in a scholarly reading (SEP). **Psychology's "eudaimonic well-being"** (FC-009 to FC-016) is a modern self-report construct that borrows the word. It is not a test of Aristotle's idea, it is measured many different ways, and whether it is really separate from feeling good is contested. The two "findings" (FC-012, FC-013) come from one paper of four small undergraduate studies and are ruled Thin. The safety limit (FC-017) is well supported: "good life" views that rank lives by an outside standard are charged with elitism, Aristotle's own picture excluded slaves and women, and he said luck plays a part. Zeph must never use the idea to judge that someone's life is not good enough.
+- Solid: 9 Supported: 15 Contested: 3 Thin: 4 Myth: 4
+- Tier distribution: T1=68 T2=27 T3=0 T4=2 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, as long as two things are kept apart. **Aristotle's eudaimonia** (FC-001 to FC-008) is well grounded: every point is checked in the primary text (Rackham's Loeb translation on Perseus) and in a scholarly reading (SEP). **Psychology's "eudaimonic well-being"** (FC-009 to FC-016) is a modern self-report construct that borrows the word. It is not a test of Aristotle's idea, it is measured many different ways, and whether it is really separate from feeling good is contested. The two "findings" (FC-012, FC-013) come from one paper of four small undergraduate studies and are ruled Thin. The safety limit (FC-017) is well supported: "good life" views that rank lives by an outside standard are charged with elitism, Aristotle's own picture excluded slaves and women, and he said luck plays a part. Zeph must never use the idea to judge that someone's life is not good enough. Re-run (2026-12-06, concept fields): ten new claims (FC-026 to FC-035). Aristotle's points on honour, wealth, habit, self-love, rule books and leisure are checked in Rackham on Perseus and in SEP, worded as his view (or Kraut's reading). The honour argument has no published reading of 1095b itself, only SEP's general point plus a PhD thesis, so it is hedged. The two psychology analogies (valuing happiness, FC-032; extrinsic goals, FC-034) do not test eudaimonia and are worded that way. `not_when` rests on FC-017 and FC-006 (loss, illness, hardship; harsh self-judgement), FC-032 (already checking whether happy enough) and FC-023 with FC-035 (other cultures and faiths). **The crisis `not_when` is dropped**: its only source (Steger 2008, FC-033) is a student correlation about a different construct; Zeph's global crisis handling covers it.
 
 ## Claim Ledger
 
@@ -359,6 +359,137 @@
 - Ruling: use with hedge
 - Notes: for the item writer's framing; not something Zeph needs to say to Users.
 
+### FC-026 — On Aristotle's view, honour (being respected or recognised) cannot be the highest good, because it "appears to depend on those who confer it more than on him upon whom it is conferred", while the good "must be something proper to its possessor and not easy to be taken away from him". He adds that people seem to pursue honour "to assure themselves of their own merit", which on his view suggests that virtue ranks above honour.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the only reading that speaks directly to the 1095b honour argument is an unpublished PhD thesis (T4); SEP gives only the general point that honour is a good that serves virtuous activity, not the end
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1095b | Rackham (Loeb, 1934), NE I.5, 1095b: all three quotes verified; "men of action" judge "virtue is a greater good than honor"; Aristotle then finds virtue too "incomplete" to be the end, since it can be had asleep or with great misery
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §3.1–3.2: honour is one of the goods desirable in themselves, but Aristotle must show such goods "can be seen as resources that serve the higher goal of virtuous activity"
+  - T4 | https://era.ed.ac.uk/bitstreams/d0c039e8-4dbf-4653-9459-ca34ac36a6ed/download | Ye, "Two Concepts of Honour in Aristotle" (PhD thesis, Edinburgh, 2025), ch. 1 (read): Aristotle "immediately rejects" honour as the end "because happiness should be something of one's own and immune to external factors", honour depending "more on those who bestow it than those who receive it"; the rejection targets conventional, opinion-based honour
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: replaces research R-15 and R-16 (merged; same text). era.ed.ac.uk is a university repository (CONTAINER, added to tiers.yaml); the deposited item is an unpublished PhD thesis, written T4 by the map's precedent, so it adds detail only. For a concept item, worded "On Aristotle's view…", the primary text plus SEP's general point meets the bar; do not present it as settled scholarship on 1095b. Do not say Aristotle thought virtue itself is the good (he rejects that in the same passage). Quote Rackham, not Ross. Main support for the `social-comparison` link.
+
+### FC-027 — On Aristotle's view, money-making cannot be the good itself: wealth "is only good as being useful, a means to something else". Wealth can serve a good life but is not what it is.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Rackham notes the surrounding text "has been suspected" and that "constrained" literally means "violent", so the "constrained life" phrase is weak; the "means to something else" point is not affected
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1096a | Rackham, NE I.5, 1096a: "wealth is not the Good we are in search of, for it is only good as being useful, a means to something else"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §2 and §3.2: wealth is among goods a flourishing life needs, a resource serving virtuous activity; §9: pursuing external goods without limit, "particularly wealth and power", is condemned
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: do not quote "a constrained kind of life" (doubtful text). Pair with FC-006: Aristotle still held some means are needed, so never word this as "money doesn't matter".
+
+### FC-028 — On Aristotle's view, character is built by doing: "we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts". Nature gives the capacity; habit brings it to maturity, and the habits trained from childhood matter a great deal.
+
+- Kind: mechanism
+- Verdict: Solid
+- Epistemic status: well_established
+- Weakest link: this is Aristotle's account of moral development, not a tested psychological finding
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1103a | Rackham, NE II.1, 1103a: virtue is "the product of habit"; "nature gives us the capacity to receive them, and this capacity is brought to maturity by habit"; "We learn an art or craft by doing"
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1103b | Rackham, 1103b: "Similarly we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts"; training "from childhood in one set of habits or another" is "of very great, or rather of supreme, importance"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §4: "during their childhood, they must develop the proper habits"; §5.1: virtue is a disposition "induced by our habits"; §2: "we ourselves share much of the responsibility for acquiring and exercising the virtues"
+- Corroboration: independent
+- Ruling: use
+- Notes: the research cited the quote at 1103a; it is on 1103b in Perseus's paging. Use for "you build a quality by practising it", never to suggest someone's upbringing ruined their character or that they are to blame for how they were raised. Extends FC-005.
+
+### FC-029 — On Kraut's reading, Aristotle is not an egoist: self-love is "an entirely proper emotion—provided it is expressed in the love of virtue", and acting for another's sake "does not in itself demand self-sacrifice". Aristotle himself says the good person should love himself, since he will "both benefit himself by acting nobly and aid his fellows". So on this view seeking one's own flourishing fits with caring for others.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one scholarly reading (Kraut, SEP); whether Aristotle's ethics is at bottom egoistic is a long scholarly debate not surveyed here
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1168b | Rackham, NE IX.8, 1168b: self-love "of the ordinary kind is bad" (taking too large a share of goods); the person who takes "the things that are noblest" is a lover of self in another sense
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1169a | Rackham, 1169a: "the good man ought to be a lover of self, since he will then both benefit himself by acting nobly and aid his fellows"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §9: the quotes above; "There is no reason to attribute this extreme form of egoism to Aristotle"; "to have a friend is to want to benefit someone for that other person's sake"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-19. NE IX.8 now opened on Perseus (the research had not). Word as "On Kraut's reading" for the non-egoism point and "Aristotle says" only for the 1169a quote.
+
+### FC-030 — Kraut says Aristotle offers no decision procedure or rule book for living well: "So far from offering a decision procedure, Aristotle insists that this is something that no ethical theory can do." On Aristotle's view the good person "sees the truth in each kind", through practical wisdom applied to the situation.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Kraut also notes Aristotle holds "some rules are inviolable", so "no rules at all" would overstate it
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1113a | Rackham, NE III.4, 1113a: the good man "sees the truth in each kind, being himself as it were the standard and measure of the noble and pleasant"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §5.2: "sees the truth in each case" (his translation); the decision-procedure quote; "some rules are inviolable"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-20. Rackham's wording is "each kind", SEP's "each case"; quote whichever source is named. Word as "no rule book", not "no rules".
+
+### FC-031 — Aristotle held that "happiness is thought to involve leisure": "we do business in order that we may have leisure, and carry on war in order that we may have peace". So on his view a flourishing life is not ceaseless busyness.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Aristotle's leisure is time for the highest activity (study), not amusement; SEP says relaxation is sought "in order to return to more important activities"
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1177b | Rackham, NE X.7, 1177b: both quotes verified; politics and war "seem to be unleisured"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | Kraut, SEP §10: "Amusements will not be absent from a happy life" but "play a subordinate role, because we seek relaxation in order to return to more important activities"; the political life is "in a certain sense unleisurely"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-21. Keep the correction narrow: "not ceaseless busyness". Never say "rest is the goal" or that Aristotle meant leisure as amusement.
+
+### FC-032 — Not a study of eudaimonia: research on wanting to feel happy suggests that worrying about and judging how happy one is goes with lower well-being. In two small studies of women, valuing happiness more went with less happiness under low stress, and being led to value it dulled the response to a happy film, through disappointment at one's own feelings. A later set of studies (N = 1,815) found it was concern about one's happiness, not simply aspiring to it, that went with lower well-being.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: it measures happiness as a feeling, not eudaimonia, so it applies here only by analogy; Mauss 2011 is women only; Zerwas 2024 is from the same lab and mostly correlational; an independent replication (Hansenne 2021) supported it only partly
+- Sources:
+  - T1 | https://doi.org/10.1037/a0022010 | Mauss et al. 2011, Emotion (abstract read on Europe PMC): Study 1 survey, Study 2 experiment, female participants; effect under low, not high, life stress; mediated by "disappointment at their own feelings". Title carries a "[corrected]" note (erratum, not a retraction)
+  - T1 | https://doi.org/10.1037/emo0001381 | Zerwas, Ford, John & Mauss 2024, Emotion (abstract read in the lab PDF): cross-sectional, daily-diary and longitudinal, student and community samples, N = 1,815; "highly valuing happiness is not inherently problematic; however, concern and judgment about one's happiness can undermine it"
+  - T1 | https://doi.org/10.5334/pb.1036 | Hansenne 2021, Psychologica Belgica (abstract read): replication, N = 683 (75% female), cross-sectional; "Opposite results partly emerged for valuing happiness"
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: research R-22, strengthened with Zerwas 2024 and Hansenne 2021 found this run. Never word as testing eudaimonia, and never say "chasing happiness makes you unhappy" as a flat fact. Backs the `not_when` for someone who already keeps checking whether they are happy or fulfilled enough, and the "deeper feeling" misreading only as "worrying about how happy you are tends not to help".
+
+### FC-033 — In three studies of US undergraduates, searching for meaning in life went with less felt meaning, more rumination and more depression, and the search did not appear to lead to finding meaning.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: correlational, small US student samples, small correlations (r = .31 with rumination, .18 with a depression facet); a different construct (search for meaning), not eudaimonia, and nothing about being asked such questions or about people in crisis
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-6494.2007.00484.x | Steger et al. 2008, Journal of Personality (abstract read on Crossref): "people lacking meaning search for it; the search for meaning did not appear to lead to its presence"; correlates of search
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-23. It cannot carry the crisis `not_when`: it shows that people already lacking meaning search more, not that reflection harms anyone. The crisis entry is dropped from this item; Zeph's global crisis handling covers it. No source was found that tests philosophical reflection in people in crisis.
+
+### FC-034 — In US adult and student samples, rating extrinsic goals (money, an appealing appearance, social recognition) as relatively more central went with lower vitality and self-actualisation and more physical symptoms; intrinsic goals (self-acceptance, relationships, community) showed the opposite. Correlational.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: correlational self-report; one paper read, by self-determination theory authors (interested party, FC-025); it measures goals, not social comparison and not eudaimonia
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167296223006 | Kasser & Ryan 1996, PSPB (abstract read on Crossref): Study 1 adults, Study 2 college sample replicating; extrinsic aspirations "associated with lower vitality and self-actualization and more physical symptoms"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: research R-24. Only a close analogy: never word it as testing eudaimonia or as showing that comparing with others causes harm. Usable only as light psychology context for the `social-comparison` link, always "is linked to", never "causes". Name the interested authors if used.
+
+### FC-035 — A conceptual review argues that Hindu, Buddhist, Taoist, Confucian and Sufi traditions picture happiness and the good life in ways that differ fundamentally from Western philosophy and psychology.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: abstract only (the "six fundamental differences" were not seen; full text paywalled); a single author's conceptual review, not data
+- Sources:
+  - T1 | https://doi.org/10.1007/s10902-013-9431-1 | Joshanloo 2014, Journal of Happiness Studies (abstract read on RePEc): compares Western views with Hinduism, Buddhism, Taoism, Confucianism and Sufism; identifies "Six fundamental differences in western and eastern conceptualizations of the good life"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: research R-25. Use only for "other traditions picture the good life differently"; never name or list the six differences, and never use it to say what any one tradition holds. Pair with FC-023 for the culture `not_when`. Replaces the earlier "do not cite Joshanloo 2014" line for this narrow use only.
+
 ## Do-Not-Assert List
 
 - Never say or imply that someone's life is not good enough, not "flourishing", or less worthy because of their choices, job, pleasures or luck (FC-017, FC-006, FC-016).
@@ -371,6 +502,14 @@
 - Never treat eudaimonic and hedonic well-being as settled separate things, nor as settled the same thing (FC-014).
 - Do not cite Kraut 1979, Crisp's translation, Joshanloo 2014, Fredrickson 2016, or Ryff & Singer's reply to Springer & Hauser: not read.
 - Do not use the Stoic, Maslow or flow look-alikes: not sourced.
+
+- Re-run (2026-12-06): never say Aristotle thought virtue alone is the good, or that honour, money or others' respect are worthless (FC-026, FC-027, FC-006).
+- Never use habit (FC-028) to suggest someone's upbringing ruined their character or that they are to blame for how they were raised.
+- Never say "chasing happiness makes you unhappy" as a flat fact, or present FC-032 or FC-034 as studies of eudaimonia or of social comparison.
+- FC-033: never say searching for meaning, or reflecting on one's life, leads to depression or rumination; never offer eudaimonia reflection to someone in crisis (Zeph's crisis path applies instead).
+- Never list or name Joshanloo's "six differences", or say what any one Eastern tradition holds about the good life (FC-035).
+- Never say Aristotle meant leisure as amusement or that rest is the goal (FC-031); never say Aristotle offers "no rules" at all (FC-030).
+- Do not cite Ye 2025 (PhD thesis) except as the T4 detail inside FC-026; do not cite Ross's translation of 1095b ("assured of their goodness"): not opened.
 
 ## Corrections to the Research
 
@@ -386,8 +525,35 @@
 - S5 (Ryan & Martela): the map gives T1 by Springer prefix, so it is written T1; it is a handbook chapter by interested authors, and no claim rests on it alone.
 - S20–S22 (PNAS, 10.1073): CONTAINER in the map; written T1. Suggest adding "10.1073" (PNAS) to tiers.yaml T1 prefixes. Not edited.
 
+- Re-run (2026-12-06), rulings on research.md "## Re-run" candidates:
+  - R-15 and R-16: merged into FC-026 (Supported, use with hedge). All three Rackham quotes verified at 1095b. No published reading of the 1095b argument itself was found; SEP §3.1–3.2 gives the general point (honour serves virtuous activity), and Ye's 2025 Edinburgh PhD thesis (read, ch. 1, now T4 via the new era.ed.ac.uk CONTAINER entry) speaks to 1095b directly. For a concept worded "On Aristotle's view…" that is enough; hedged because the direct reading is T4. Added: in the same passage Aristotle finds virtue itself "too incomplete" to be the end, so R-16's "points to something deeper (virtue)" is narrowed to "virtue ranks above honour".
+  - R-17: FC-027 (Supported, use with hedge). Rackham footnotes that the passage's text "has been suspected" and "constrained" means "violent"; drop the "constrained kind of life" quote.
+  - R-18: FC-028 (Solid, use). The "just acts... brave acts" quote is on 1103b in Perseus, not 1103a. Rackham's wording is "not of small moment" and "of very great, or rather of supreme, importance", not "matter greatly" (fine as a paraphrase).
+  - R-19: FC-029 (Supported, use with hedge). NE IX.8 now opened on Perseus (1168b, 1169a); 1169a supports Kraut's reading directly.
+  - R-20: FC-030 (Supported, use with hedge). Primary text found at 1113a (III.4): Rackham reads "sees the truth in each kind"; SEP's "each case" is Kraut's own wording. SEP also says "some rules are inviolable"; the misreading correction must say "no rule book", not "no rules".
+  - R-21: FC-031 (Supported, use with hedge), narrowed as the research flagged.
+  - R-22: FC-032 (Supported, limitation only). Strengthened and qualified with two sources found this run: Zerwas et al. 2024 (Emotion, same lab, N = 1,815, longitudinal in part) locates the problem in concern about and judging one's happiness, not valuing it; Hansenne 2021 (independent replication) found the valuing-happiness result only partly. Mauss's title on Europe PMC carries "[corrected]" (erratum, not a retraction). Worded as an analogy, never as a test of eudaimonia.
+  - R-23: FC-033, DO NOT USE. Too weak and off-construct to carry the crisis `not_when`. The crisis `not_when` is dropped; Zeph's global crisis handling covers it.
+  - R-24: FC-034 (Supported, use with hedge). Abstract verified on Crossref. Analogy only; interested authors (FC-025).
+  - R-25: FC-035 (Thin, theoretical, use with hedge). Abstract verified on RePEc only; the six differences are not stated in it.
+  - R-26: not a new claim. Its content is FC-017 with FC-006, already green-lit; the loss and hardship `not_when` points straight at them.
+  - Not when, as the writer should use it: loss, illness, disability or poverty → FC-017, FC-006; already checking whether happy or fulfilled enough → FC-032 (with FC-017); harsh on oneself, perfectionism or shame → FC-017; another culture's or faith's picture of a good life → FC-023, FC-035; crisis or hopelessness → dropped (no cleared source; global crisis rule).
+  - Misreadings: "deeper feeling" → FC-018, FC-003, FC-032 (hedged: "worrying about how happy you are tends not to help", not "chasing happiness backfires"); "giving up fun" → FC-019, FC-004 (FC-012 hedged); "anyone can flourish" → FC-020, FC-006; "money, success, respect" → FC-026, FC-027; "it's about me" → FC-029; "one right way, a rule book" → FC-030, FC-035 (drop "what counts as a virtue varies by culture": not in any source read); "never wasting time" → FC-031; "a score tells you" → FC-016, FC-022, FC-015.
+  - Reflection questions: all eight rest on green-lit claims (FC-001, FC-002, FC-003, FC-028, FC-006, FC-029, FC-026, FC-005, FC-004, FC-031). Keep the "life as a whole" question away from someone in fresh grief (FC-017).
+  - Link support, `social-comparison`: **keep**. Supported by FC-026 (on Aristotle's view the good must be one's own and hard to take away, and honour rests on those who give it) with FC-001 and FC-028; FC-034 adds hedged, correlational context only. No study tests whether reflecting on eudaimonia lessens comparing; the link is a lens that fits by idea, and should be described that way.
+  - S23–S26 metadata confirmed on Crossref. New this run: Zerwas et al. 2024 (10.1037/emo0001381), Hansenne 2021 (10.5334/pb.1036), Ye 2025 thesis (era.ed.ac.uk, added to tiers.yaml as CONTAINER).
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-004, FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-014, FC-015, FC-016, FC-017
-- use with hedge: FC-007, FC-012, FC-013, FC-023, FC-024, FC-025
-- limitation only: FC-018, FC-019, FC-020, FC-021, FC-022
+- use: FC-001, FC-002, FC-003, FC-004, FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-014, FC-015, FC-016, FC-017, FC-028
+- use with hedge: FC-007, FC-012, FC-013, FC-023, FC-024, FC-025, FC-026, FC-027, FC-029, FC-030, FC-031, FC-034, FC-035
+- limitation only: FC-018, FC-019, FC-020, FC-021, FC-022, FC-032
+- not_when (concept): FC-017 and FC-006 (loss, illness, hardship; harsh self-judgement), FC-032 (already checking whether happy enough), FC-023 and FC-035 (another culture's or faith's picture of a good life). The crisis entry is dropped.
+- pairs_with: social-comparison, backed by FC-026 with FC-001 and FC-028.
+
+## Spin-off candidates
+
+- practice: "Practise the quality by doing small acts of it". On Aristotle's view we "become just by doing just acts... brave by doing brave acts" (FC-028; Rackham 1103b; SEP §4). Could `target` people-pleasing, procrastination-as-mood-repair or experiential-avoidance by the idea only. Check overlap with `behavioural-activation` and any values item before proposing; a practice would need its own dose source.
+- concept (lens): "Goods that rest on others versus goods that are your own". On Aristotle's view honour rests on those who confer it, while the good is one's own and hard to take away (FC-026; Rackham 1095b; SEP §3.2). Could `pair_with` social-comparison and people-pleasing. May sit too close to `dichotomy-of-control`; and the only direct reading of 1095b is a PhD thesis, so it would need a stronger T2 reading first.
+- concept (lens): "Leisure as the point of work". On Aristotle's view "we do business in order that we may have leisure" (FC-031; Rackham 1177b; SEP §10). Could pair with perfectionism. Thin: only SEP §10 read, and his leisure means worthwhile activity, not amusement.
+- practice (weak): "Add one growth-seeking act a day" from Huta & Ryan 2010 Study 4 (FC-013; one small study, heavy drop-out, no control). List for the owner to judge only.

@@ -2,65 +2,33 @@
 Verdict: PASS
 Lint: PASS
 
-`./kp lint equanimity` passes. `./kp tier --audit equanimity` passes with one WARN: FC-006 rests on same-origin sources, which the claim already says ("The two papers are from the same lab"). All nine round 1 failures are fixed:
-1. The Rogers and Juneau authors now match Crossref.
-2. The "ignores faults and virtues" quote marks are gone.
-3. The `definition` now says "in the Buddhist divine abidings", and `limitations[3]` adds the hedged FC-003 balance sense, kept apart from the psychology sense.
-4. The FC-007 scope now reads "no study cited tests it".
-5. The components now name the ES-16 and say another questionnaire splits equanimity differently.
-6. `limitations[1]` now describes emotional suppression correctly (hiding the outward signs) and drops "close to the opposite".
-7. Indicator 4 now says the reaching "pulls them away from what they actually want to be doing".
-8. Indicator 5 now leads with not being able to let the feeling be there.
-9. The Visuddhimagga, Anālayo and "non-judgment" are explained where they appear.
-
-A full re-audit found no new failures.
-
-Source checks, rerun this round:
-- **Crossref (all six DOIs):** titles and every author name match. Rogers is "Holly T."; Juneau, Trives and Shankland are spelled as Crossref gives them. No source is retracted or updated.
-- **SuttaCentral:** AN 5.166 is "Nirodhasutta" / "Cessation", 2018. MN 7 and MN 62 are 2018. The excerpts match the segments word for word. "Vatthūpama Sutta" follows the house convention of using traditional sutta names.
-- **No shared suttas:** neither non-attachment nor impermanence cites these suttas, so no URL needs to be identical.
-- **Nyanaponika:** Wheel No. 6, BPS 1993, and both quotes appear on the page.
+`./kp lint equanimity`: PASS (after one Crossref 429 and a 40-second retry). `./kp tier --audit equanimity`: PASS, with one WARN carried over from before: FC-006 rests on same-origin sources, and the claim already says so. All four round 1 failures are fixed:
+- misreadings[5].correction and not_when[4].why now say "has been confused", which matches FC-026.
+- not_when[0].why now credits the point to one discourse (AN 5.166) and Anālayo's reading of it.
+- misreadings[3].correction no longer ends with the unsourced "harm still calls for action".
+- The FC-032 statement now uses the ledger's wording: it quotes Desbordes et al. and says they "contrast it with experiential avoidance".
 
 ## Checklist
-1. No overclaiming: PASS
-   - Buddhist teachings are credited to the texts and the commentary, and called "the tradition's account, not a tested effect".
-   - The decoupling model is "one research group suggests", with its partial support (FC-006, FC-012). FC-007 is "proposed, as an idea still to be tested".
-   - No causal claims about well-being. The FC-014 cortisol and loneliness results are left out.
-   - The definition no longer makes fairness toward beings the only Buddhist meaning.
-   - FC-021 (the unsourced non-attachment boundary) and FC-022 (Stoicism) are absent. The only non-attachment line is the allowed description of the two items, plus the .71 overlap.
-2. Claims match the ledger: PASS
-   - There are 10 claims, all green-lit. Kind and epistemic status are copied exactly.
-   - Every evidence source is one the ledger lists for that claim, and each claim has at least one `supports`.
-   - Statements are no stronger than the ledger. FC-004's "is" is covered by its "proposed definition" limitation.
-   - The scopes stay inside the ledger. FC-010 credits "look on with equanimity" to Anālayo and "just watch" to Sujato.
-3. Indicators: PASS — there are 7, each something a person says or does, in everyday words, with no jargon and none naming the item. Each fits this item better than non-attachment, impermanence or emotional suppression:
-   - **1 (act the moment a feeling hits):** the ES-16 item; not about outcomes, change or hiding.
-   - **2 (one comment makes or wrecks the week):** praise and blame (FC-023, which the ledger allows for everyday signs).
-   - **3 (can't help reacting to rudeness):** automatic reacting (FC-006).
-   - **4 (reaching for something pleasant, away from what they want):** wanting follows comfort rather than values (FC-006, FC-013, FC-015 hedonic independence). Equanimity-specific, not a grip on an outcome.
-   - **5 (can't let a body discomfort just be there):** the acceptance part (FC-006, ES-16). It no longer echoes impermanence's "it will last forever".
-   - **6 (asks how to stay steady without going cold):** FC-008 and FC-009; unique to this item.
-   - **7 (let a strong feeling be, and it eased):** FC-009, as something the person reports, not a promise.
-4. No diagnosis: PASS — no clinical labels and no "symptoms". "Low mood" and "exhaustion" are offered only as other possible readings of numbness.
-5. Plain English: PASS — no banned words. Upekkhā, the divine abidings/brahmavihāras, the Visuddhimagga, Anālayo, decoupling, near enemy, neutral feeling tone, the .71 correlation and non-judgment are each explained where they appear.
-6. Limitations: PASS — there are 8. They cover:
-   - all three myths, corrected (FC-018; FC-019 kept to the psychology sense; FC-020)
-   - apathy and numbness, never treated as equanimity
-   - AN 5.166 and "never standing by while someone is harmed"
-   - the two senses kept apart, with the balance sense hedged
-   - the young evidence, without figures beyond the ledger
-   - overlap with non-attachment, impermanence (the hedged AN 8.6 pointer) and emotional suppression
-   - the writer's caution, labelled as not a sourced claim and backed by the FC-002 Notes
-   - "a match is a hypothesis"
-7. Kindness: PASS — "Being shaken by praise, criticism or a strong feeling is ordinary, not a flaw to fix"; "never an instruction to 'stay calm' or to care less".
-8. Operational: PASS
-   - `applicability` gives clear triggers, the rule to hear feelings first, and clear "not when" exclusions (ongoing harm, numbness).
-   - `explanation` gives concrete things to explore in both senses.
-   - Components are scoped to one scale and one model.
-   - The item is narrower than the mindfulness framework.
-9. Fit for Zeph: PASS — Zeph could offer "maybe the hard part isn't the feeling itself but how fast it tells you to act", and knows when not to.
+1. No overclaiming: PASS. No frequency or cause claims remain. The meditation not_when gives no Lindahl figures and never says equanimity causes those effects. The grief entry makes no research claim about grief. Nothing says equanimity causes better well-being or makes feelings pass faster.
+2. Claims match the ledger: PASS. FC-032 now matches the ledger. Kinds and statuses match for every claim (FC-024 supported, FC-025 theoretical, FC-026 to FC-029 and FC-032 supported). FC-028 and FC-029 give no rates.
+3. Indicators: PASS. There are seven, all everyday things a person says or does, grounded in the ES-16 items and in FC-006 and FC-009. None names the item. "Without shutting their feelings off" separates it from emotional suppression.
+4. No diagnosis: PASS. No clinical words are used. The numbness not_when says "suggest support if it lasts".
+5. Plain English: PASS. Terms are explained where they appear, and no banned words are used.
+6. Limitations: PASS. There are eight. The look-alikes are named, and myths FC-018 to FC-020 are corrected.
+7. Kindness: PASS. Being shaken by a strong feeling is called ordinary, not a flaw.
+8. Operational: PASS. The item says when to use it, what to explore and what not to assume. It is narrower than the mindfulness framework.
+9. Fit for Zeph (concept): PASS. The questions help a person reflect without a lecture, and the two senses are kept apart.
+10. Right type: PASS. It is a lens, and its causal parts are hedged as one group's model and one untested proposal.
+11. origins: n/a
+12. reflection_questions: PASS. There are six, all open, and none leads to an answer. Each covers a different part: ups and downs, the gap before acting, values over comfort, letting a feeling be, steadiness versus action, and fairness toward others.
+13. misreadings: PASS. There are six. Each is a reading listed in research.md, and each correction says what the idea says instead. Views are credited to their source ("On one research group's model", "On the Visuddhimagga's account", "a leading scholar reads").
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: PASS. There are six. Each situation is visible in a chat, each `why` says what Zeph does instead, and each id is a green-lit limitation claim (FC-010, FC-027, FC-009, FC-029, FC-026, FC-025). Every safety point in the ledger is covered. The karma caution uses FC-025 as a limitation only.
+19. Links: PASS. `pairs_with: ["experiential-avoidance"]` rests on FC-032, backed by FC-006 and FC-013, and the research's "Link candidates" supports it. `emotional-reasoning` was dropped on purpose and is absent.
+20. No field of another type: PASS. `content` is `{}`, and no field of another type appears. No spin-off (equanimity meditation across people, monitor-and-accept, eight worldly conditions) has been moved into the item.
 
 ## Failures to fix
 None.
-
-Optional, not a failure: `limitations[3]` uses "One scholar also notes" twice in a row; the second could read "He also notes…".

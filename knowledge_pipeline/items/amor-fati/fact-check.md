@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 5 Supported: 12 Contested: 1 Thin: 5 Myth: 4
-- Tier distribution: T1=59 T2=6 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes two CONTAINER links written T1: Standard Ebooks' Long translations and Gellens' doi.org link with the unmapped prefix 10.31577; the one T4 line is a press release used only as a myth's origin)
-- Overall: Enough cleared material for an honest item, as philosophy, not as psychology. What amor fati is (Nietzsche's phrase, his wording, first published in The Gay Science §276) is solid on primary texts plus two independent scholarly readings (Han-Pile; Gellens). That the attitude of accepting what happens is older and Stoic, and that the phrase is not, is solid. Whether Nietzsche really broke with the Stoics is contested and the item must show both sides (Ure vs Mollison). The limits are now carried by more than Han-Pile: Gellens (a demanding ideal few reach; resignation is not it), Janaway (Nietzsche's rhetoric can glorify suffering; suffering is neither good nor bad in itself) and Mollison (Nietzsche did give pain a value in overcoming). Han-Pile alone still carries the "first person, not others' suffering" reading, so that claim is Thin. The psychology of amor fati is all from studies that include one author (Edward C. Chang), self-report, mostly one-time surveys; every one of those claims is ruled no stronger than Thin, and nothing may say the scale truly measures love of fate.
+- Solid: 5 Supported: 15 Contested: 2 Thin: 7 Myth: 6
+- Tier distribution: T1=73 T2=10 T3=0 T4=3 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes two CONTAINER links written T1: Standard Ebooks' Long translations and Gellens' doi.org link with the unmapped prefix 10.31577; the T4 lines are a press release and the Daily Stoic page, used only as myth origins)
+- Overall: Enough cleared material for an honest item, as philosophy, not as psychology. What amor fati is (Nietzsche's phrase, his wording, first published in The Gay Science §276) is solid on primary texts plus two independent scholarly readings (Han-Pile; Gellens). That the attitude of accepting what happens is older and Stoic, and that the phrase is not, is solid. Whether Nietzsche really broke with the Stoics is contested and the item must show both sides (Ure vs Mollison). The limits are now carried by more than Han-Pile: Gellens (a demanding ideal few reach; resignation is not it), Janaway (Nietzsche's rhetoric can glorify suffering; suffering is neither good nor bad in itself) and Mollison (Nietzsche did give pain a value in overcoming). Han-Pile alone still carries the "first person, not others' suffering" reading, so that claim is Thin. The psychology of amor fati is all from studies that include one author (Edward C. Chang), self-report, mostly one-time surveys; every one of those claims is ruled no stronger than Thin, and nothing may say the scale truly measures love of fate. Re-run (2026-12-06, concept fields): eight new claims (FC-028 to FC-035). All six not_when points rest on green-lit limitation claims; the grief point leans on one 1986 abstract (FC-034, Thin) plus Han-Pile, and the ongoing-harm point on FC-013, FC-015 and FC-019, not on the reframing studies (FC-035, Contested, DO NOT USE: the key replication failed). REBT's Stoic roots clear only as the sources say them (FC-030): Ellis drew on Epictetus' questioning method, not on his acceptance line. The `should-statements` link is kept.
 
 ## Claim Ledger
 
@@ -371,6 +371,114 @@
 - Ruling: use with hedge
 - Notes: Swenson is a DBT trainer writing about his own therapy; Guilford is an academic press (T2). Do not call radical acceptance "a distress tolerance skill" from this source; the excerpt does not say so.
 
+### FC-028 — In The Gay Science §276, right after "Amor fati: let that be my love henceforth!", Nietzsche pairs it with not accusing: "I do not want to accuse; I do not even want to accuse those who accuse. Looking away shall be my only negation." He writes it as his own wish, in the first person.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: translation wording (Kaufmann, via the SEP); the Cambridge edition's text was not opened; "his own wish, not a rule for others" is a reading of the first-person form
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | §3.2.2 (re-opened this run) quotes GS 276: "I do not want to accuse; I do not even want to accuse those who accuse." and "Looking away shall be my only negation."
+  - T1 | https://doi.org/10.1111/j.1468-0378.2009.00380.x | quotes GS §276 in full as the first occurrence of the concept (read in the first run)
+  - T1 | https://doi.org/10.1017/cbo9780511812088 | The Gay Science (Cambridge Texts); §276 (text not opened)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: background only. Never turn "I do not want to accuse" into advice to stop blaming someone who harmed the user (see FC-013, FC-019). Agree with the researcher's choice to drop "Who are you still accusing?" as a reflection question.
+
+### FC-029 — On the SEP's reading, Nietzsche's thought of eternal recurrence (The Gay Science §341, "the greatest weight") works as a test of affirmation: whether one could affirm one's life if it came back in every detail.
+
+- Kind: definition
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one T2 reading; GS §341 itself was not opened; scholars read eternal recurrence in several ways (test, cosmology, ideal)
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | §3.2.2 (re-opened this run): describes eternal recurrence as placing "The greatest weight" on each event; a life is affirmed if, imagining its return in every detail, one can affirm it as it is
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: word as "on one scholarly reading" and as Nietzsche's thought experiment, never as a claim about the world. If used as a reflection question, place it after gentler ones; it can be heavy for someone in a hard stretch of life.
+
+### FC-030 — REBT, the therapy behind the "should statements" idea, describes itself as inspired mainly by the Stoic philosophers. On Still and Dryden's reading, Ellis's first article "shows clear signs of being modelled on Epictetus", in the questioning (dialogue) tradition of Socrates and Epictetus.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: Still and Dryden read at abstract level only (Goldsmiths repository record); both sources come from authors close to REBT; the Epictetus link they name is about method (questioning), not the specific line "wish the things which happen to be as they are"
+- Sources:
+  - T1 | https://doi.org/10.3389/fpsyg.2016.01423 | Turner 2016 (full text read on frontiersin.org): "Inspired primarily by the Stoic philosophers, REBT holds that it is not events that directly cause emotions and behaviors"; preference "I want to be successful but that does not mean I have to be" vs demand "...and therefore I must"; does not name Epictetus
+  - T1 | https://doi.org/10.1023/A:1024181101796 | Still & Dryden 2003 abstract (read on research.gold.ac.uk/id/eprint/1861, a repository record; full text not available): "Ellis's first article shows clear signs of being modelled on Epictetus"; frames it as the dialogic tradition of Socrates and Epictetus, against the medical tradition of method
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: corrects R-19's join. The sources support "REBT drew on the Stoics, Epictetus in particular", not that REBT's idea of shoulds comes from Epictetus' acceptance line. Supports the `should-statements` link as history, worded as "the therapy that named shoulds drew on the Stoics". The Goldsmiths repository (UNKNOWN) is added to tiers.yaml as CONTAINER.
+
+### FC-031 — Turning amor fati into "I should love my fate" misreads it: Nietzsche wrote it as his own wish ("some day I wish to be only a Yes-sayer"), and on two scholarly readings love of fate cannot be willed into being, only grown into over time. Offering it as a standard to meet risks adding one more "should".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the readings are interpretation; Han-Pile notes Ecce Homo's wording can be read as a programme; no study shows people hearing amor fati as a new "should"
+- Sources:
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | GS 276 as a first-person wish: "someday I wish to be only a Yes-sayer"
+  - T1 | https://doi.org/10.1111/j.1468-0378.2009.00380.x | "love cannot be willed into existence"; "even though we may try to prepare for it, we cannot ensure its coming"
+  - T1 | https://doi.org/10.31577/filozofia.2021.76.6.6 | amor fati as "a learning process" that "only few can attain"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "someone already harsh on themselves with 'I should' rules". The last sentence ("risks adding one more should") is a caution drawn from the readings, not a finding; word it as a risk. Also backs the misreading "a rule you must love your fate, starting now", but no source shows people commonly hold that reading: the writer may keep it only worded as an easy way to hear the slogan ("it can sound like a rule"), never as "many people think".
+
+### FC-032 — MYTH: "Amor fati means everything happens for a purpose: it was meant to happen, and you should be glad it did." Correction: on scholarly readings Nietzsche did not rest amor fati on providence or "for the best" (he treats "personal providence" as our own skill at interpretation, GS §277), no justification is offered, the pain is still felt, and suffering is not called good.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: theoretical
+- Weakest link: readings of §277 differ in tone (FC-010); the correction rests on scholarly readings, not the primary text opened directly
+- Sources:
+  - T4 | https://dailystoic.com/amor-fati/ | myth origin only (commercial Stoicism brand): quotes Robert Greene "You feel that everything happens for a purpose" and Ryan Holiday "If it happened, then it was meant to happen, and I am glad that it did when it did"
+  - T1 | https://doi.org/10.1111/j.1468-0378.2009.00380.x | not "the sort of eroticising, providential narrative criticised in GS: §277. No justification or reasons are involved at all: we feel the pain"
+  - T2 | https://plato.stanford.edu/entries/nietzsche/ | GS 277's "personal providence" read as interpretation, not a providence Nietzsche accepts
+  - T1 | https://doi.org/10.1017/9781009417440 | Janaway: suffering "is neither good nor bad in itself"
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: belief: amor fati is believing it was all meant to be. Origin: popular Stoicism writing (Daily Stoic, verified this run), which also blends it with the Stoics (see FC-018). The T4 source shows the reading is real, not what is true. Correction rests on FC-010 and FC-017. Philosophy Break (T6) was not used.
+
+### FC-033 — MYTH: "Amor fati means feeling great about terrible things: put on a brave face and don't let it hurt." Correction: in Nietzsche's own words it is "not merely bear what is necessary, still less conceal it"; on Han-Pile's reading hiding or shrinking the hurt (self-deception) blocks amor fati, and the pain is still felt.
+
+- Kind: limitation
+- Verdict: Myth
+- Epistemic status: theoretical
+- Weakest link: the self-deception block is one scholar's reading (FC-005, Thin); the Ecce Homo wording is solid (FC-001)
+- Sources:
+  - T4 | https://dailystoic.com/amor-fati/ | myth origin only: the author says the aim is "to make you feel GREAT" when terrible things happen
+  - T1 | https://doi.org/10.1111/j.1468-0378.2009.00380.x | quotes EH "Not merely bear what is necessary, still less conceal it ... but love it"; self-deception is one of three things that thwart amor fati; "we feel the pain"
+  - T1 | https://doi.org/10.1093/owc/9780199552566.003.0003 | Ecce Homo, "Why I Am So Clever" §10 (text not opened; wording via Han-Pile)
+- Corroboration: none
+- Ruling: limitation only
+- Notes: correction rests on FC-001 (Solid) and FC-005 (Thin): say "still less conceal it" plainly, and hedge the self-deception part as one reading.
+
+### FC-034 — In one study of 94 bereaved people, giving advice and encouraging recovery were the support most often named as unhelpful; contact with someone who had been through the same and chances to express feelings were most often named as helpful.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one 1986 study, read at abstract level only; people's own reports of what helped, looking back; about support from others in general, not about philosophy or amor fati
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-006X.54.4.438 | Lehman, Ellard & Wortman 1986, J. Consulting and Clinical Psychology; abstract read on the Centre for Suicide Prevention library record (suicideinfo.ca/?p=18913, CONTAINER): "most freqently mentioned as unhelpful support was giving advice & encouraging recovery"; helpful: "contact with a similiar other & opportunities to express feelings"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs the not_when "fresh grief" only as "handing a grieving person advice or a way of seeing often lands badly; listening helps more", and travels with FC-013 (Han-Pile: some fates may seem "impossible (and even indecent)" to love) and FC-016. Do not say this study is about amor fati. The abstract also notes 100 control respondents mostly named helpful kinds of support.
+
+### FC-035 — Reframing a hard situation is not good everywhere: in one study of 170 people, better reappraisal ability went with less depression when stress was uncontrollable but more depression when it was controllable.
+
+- Kind: limitation
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: a preregistered direct replication of the daily-life follow-up (N = 285) found no support; a 2016 corrigendum to the original exists and its content was not read; reappraisal is not amor fati
+- Sources:
+  - T1 | https://doi.org/10.1177/0956797613496434 | Troy, Shallcross & Mauss 2013 abstract (Crossref): N = 170; split by controllability as stated
+  - T1 | https://doi.org/10.1177/0956797616669086 | Haines et al. 2016 abstract (Crossref): n = 74, smartphone reports 10 times a day for a week; strategy-situation fit went with well-being
+  - T1 | https://doi.org/10.1177/09567976251335567 | Willroth et al. 2025 abstract (Crossref): preregistered direct replication of Haines in 285 US adults; "We failed to replicate the original findings and found no evidence for the strategy-situation fit hypothesis"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: the corrigendum (doi 10.1177/0956797615627417, Crossref "correction" to Troy 2013) could not be opened (403). Adjacent research about a different thing (reframing ability), with the key follow-up failing to replicate. The "ongoing harm" not_when rests on FC-013, FC-015 and FC-019 instead.
+
 ## Do-Not-Assert List
 
 - Never say amor fati means enjoying pain, being glad bad things happened, or that suffering was "for the best" (FC-010, FC-017).
@@ -386,6 +494,14 @@
 - Never present Ford et al. (FC-025) as evidence for amor fati.
 - Do not cite Stern 2013, Domino 2012, Hadot's The Inner Citadel, Sanderson & Linehan 1999, Jost & Hunyady 2003 or Chang's scale paper (hum0000388) for content; none was opened.
 - Do not set amor fati against "non-attachment" or "impermanence"; that contrast was not verified.
+
+- Re-run (2026-12-06): never say reframing is harmful when stress is controllable, or cite Troy 2013, Haines 2016 or Willroth 2025 in the item (FC-035).
+- Never say REBT's idea of shoulds comes from Epictetus' "wish the things which happen to be as they are"; only that REBT drew on the Stoics, and Ellis's first article on Epictetus' questioning style (FC-030).
+- Never present Lehman et al. 1986 as being about amor fati or philosophy (FC-034).
+- Never offer amor fati as something the user should do or feel, or as a standard to meet (FC-031).
+- Never use §276's "I do not want to accuse" to suggest a user stop blaming someone who harmed them (FC-028).
+- Never say "many people think amor fati is a rule you must follow"; no source shows that reading is common (FC-031).
+- Do not cite Still & Dryden 2003 beyond its abstract sentence, or its 2016 corrigendum's content for Troy 2013; neither full text was opened.
 
 ## Corrections to the Research
 
@@ -407,8 +523,39 @@
 - Sources added: Gellens 2021 (10.31577/filozofia.2021.76.6.6), Janaway 2026 (10.1017/9781009417440), Chang 2025 J. Positive Psychology (10.1080/17439760.2025.2461540), Swenson 2016 (guilford.com).
 - Sources dropped: S17 psytests.org (T6, not evidence).
 
+- Re-run (2026-12-06), rulings on R-15 to R-22 and the re-run fields:
+  - R-15: cleared as FC-034, Thin/emerging, use with hedge. Abstract re-read on the suicideinfo.ca record and confirmed word for word. One 1986 study about support in general; it backs "don't hand a grieving person advice", nothing about amor fati.
+  - R-16: FC-035, Contested, DO NOT USE. Troy 2013 and Haines 2016 abstracts confirmed; Willroth 2025's abstract confirms the failed preregistered replication; the Troy corrigendum is confirmed on Crossref but returned 403. Reframing is not amor fati. The "ongoing harm" not_when rests on FC-013, FC-015 and FC-019.
+  - R-17: cleared as FC-028, Supported, use with hedge (SEP re-opened; the quotes match). Background only, as the researcher proposed.
+  - R-18: cleared as FC-029, Thin/theoretical, use with hedge. SEP only; GS §341 not opened.
+  - R-19: corrected and cleared as FC-030, Supported, use with hedge. Still & Dryden's abstract was opened this run on the Goldsmiths repository and says "Ellis's first article shows clear signs of being modelled on Epictetus", but frames the debt as Epictetus' questioning (dialogue) method, not his acceptance line. So the link "Ellis modelled on Epictetus, the source of 'wish the things which happen to be as they are'" is a join the sources do not make; keep the two facts apart.
+  - R-20: cleared as FC-031, Supported, use with hedge; rests on the FC-002 and FC-003 sources.
+  - R-21: cleared as FC-032 (Myth, limitation only). Daily Stoic quotes confirmed (they are Greene's and Holiday's words quoted there, not the author's own). "Glad" half overlaps FC-017.
+  - R-22: cleared as FC-033 (Myth, limitation only). "Feel GREAT" confirmed as the Daily Stoic author's words.
+  - Misreadings: the five with a real-use source rest on FC-032, FC-017, FC-033, FC-019 (with FC-004, FC-014) and FC-018 (with FC-006). The "rule you must follow" misreading has no source showing people hold it; FC-031 carries only its correction, and the writer must not present it as a common belief (drop it if the item needs every misreading sourced as real).
+  - Not when: all six points are backed by green-lit limitation claims (see Green-Light). The hopeless/suicidal point's instruction "follow Zeph's safety steps" is product policy, not a sourced claim; the sourced part is that amor fati is not resignation (FC-004) and its research is self-report surveys that show links, not a tested help (FC-023, FC-024).
+  - Reflection questions: the eternal-recurrence question rests on FC-029 (Thin) and should come late or be dropped; the self-pity question rests on FC-005 (Thin) and must be hedged; the "which parts can no longer be changed" question rests on FC-006 and FC-007, not on R-16.
+  - Link support, `should-statements`: KEEP. Backed by FC-001 (wanting nothing different), FC-006 (Epictetus: wish things to be as they are), FC-030 (REBT drew on the Stoics) and, hedged, FC-005 (self-pity assumes one should be treated by merit). Caveat from FC-031: amor fati must never be offered as a new should. Best fit is shoulds about life and the past.
+  - Sources added: Still & Dryden 2003 abstract now read (via research.gold.ac.uk); Lehman 1986, Troy 2013, Haines 2016, Willroth 2025, Daily Stoic (T4). Not used: Philosophy Break (T6).
+  - tiers.yaml: added research.gold.ac.uk (CONTAINER, Goldsmiths repository). The researcher's additions (philosophybreak.com T6, suicideinfo.ca CONTAINER) checked and kept.
+
 ## Green-Light
 
 - use: FC-001, FC-002, FC-004, FC-006, FC-007, FC-008, FC-013, FC-016, FC-023, FC-026
-- use with hedge: FC-003, FC-005, FC-009, FC-010, FC-011, FC-012, FC-014, FC-015, FC-020, FC-021, FC-022, FC-025, FC-027
-- limitation only: FC-017, FC-018, FC-019, FC-024
+- use with hedge: FC-003, FC-005, FC-009, FC-010, FC-011, FC-012, FC-014, FC-015, FC-020, FC-021, FC-022, FC-025, FC-027, FC-028, FC-029, FC-030, FC-031, FC-034
+- limitation only: FC-017, FC-018, FC-019, FC-024, FC-032, FC-033
+
+Type needs (concept): not_when has a green-lit limitation claim for each of the six points:
+- fresh grief: FC-034 (with FC-013, FC-016)
+- ongoing harm, abuse or unfair treatment they could act on: FC-013 (with FC-015, FC-019)
+- hurting over another person's suffering: FC-014 (Thin; "one leading reading")
+- told or telling themselves trauma "made them stronger": FC-012 (with FC-010, FC-017)
+- hopeless or talking of not wanting to live: FC-004 and FC-023 (with FC-024); the safety-steps instruction is product policy
+- already harsh on themselves with "I should" rules: FC-031
+
+Definitions: FC-001, FC-002, FC-006, FC-028, FC-029. Limitations: as above plus FC-026, FC-027. Misreadings: FC-032, FC-017, FC-033, FC-019, FC-018, and FC-031 (correction only). Link `should-statements`: KEEP, on FC-001, FC-006, FC-030 (FC-005 hedged), with FC-031 as the caveat. Every philosopher's account (Nietzsche, the Stoics, Han-Pile, Gellens, the SEP, Still and Dryden) is worded as their view.
+
+## Spin-off candidates
+
+- Lens (concept): eternal recurrence, "the greatest weight": asking whether you could affirm your life if it came back exactly as it was. Source: Nietzsche, Gay Science §341, on the SEP's reading (FC-029; the primary text and a T1 reading still need opening). Would link amor-fati, should-statements, possibly rumination. Word as Nietzsche's thought experiment on one reading. The owner may prefer to keep it inside this item's reflection questions only.
+- Practice: turning musts into preferences (REBT): rewording "I must" as "I want ..., but that does not mean I have to", and "it's difficult, but not unbearable". Source: Turner 2016 (Frontiers in Psychology), describing REBT; would need its own dose and safety sources (trials). Would target should-statements, perfectionism. Neither cognitive-reappraisal nor examining-impressions mentions REBT, so it is not yet covered.

@@ -52,6 +52,7 @@ domains:
     - ndpr.nd.edu # Notre Dame Philosophical Reviews: edited scholarly reviews of philosophy books
     - nice.org.uk
     - who.int
+    - iasp-pain.org # International Association for the Study of Pain: the field's official pain terminology (taxonomy body, guideline-level)
     - guilford.com
     - press.princeton.edu
     - press.uchicago.edu
@@ -62,6 +63,7 @@ domains:
     - routledge.com
     - apa.org
     - bmcr.brynmawr.edu # Bryn Mawr Classical Review, scholarly review journal
+    - dcc.dickinson.edu # Dickinson College Commentaries: peer-reviewed scholarly commentaries on Latin and Greek texts (university)
   "3":
     - nhs.uk
     - nimh.nih.gov

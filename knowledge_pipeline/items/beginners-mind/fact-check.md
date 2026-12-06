@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 0 Supported: 11 Contested: 0 Thin: 5 Myth: 3
-- Tier distribution: T1=34 T2=1 T3=0 T4=14 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes four CONTAINER lines written T1 for the Waddell & Abe Bendōwa translation in The Eastern Buddhist; T4 includes six CONTAINER lines written T4 for Suzuki's trade book on cuke.com)
+- Solid: 0 Supported: 15 Contested: 1 Thin: 12 Myth: 3 (after the 2026-12-06 re-run, FC-020 to FC-031)
+- Tier distribution: T1=54 T2=1 T3=0 T4=18 T5=0 T6=0 UNKNOWN=0 (source lines; T1 includes four CONTAINER lines written T1 for the Waddell & Abe Bendōwa translation in The Eastern Buddhist; T4 includes six CONTAINER lines written T4 for Suzuki's trade book on cuke.com)
 - Overall: Enough cleared material for an honest item, framed as a contemplative teaching, not as a proven technique. What beginner's mind is rests on three independent written sources: Suzuki's book (T4, trade book of talks, so every Suzuki line is said as "Suzuki taught…"), Kabat-Zinn's MBSR chapter (T4, founder's trade book) and Bishop et al. 2004 (T1), which names "beginner's mind" inside psychology's working definition of mindfulness. No study measures or tests beginner's mind itself. Every finding is adjacent and must be said as "related research suggests"; the one mindfulness study that names it (Greenberg 2012) is Thin. The Dōgen background (practice and realisation are one; no line between beginner and experienced) is checked in a scholarly translation and SEP, but the claim that Suzuki's "beginner's mind" or the word shoshin comes from Dōgen's Bendōwa was not verified and is ruled DO NOT USE. The ledger lets the item say plainly that beginner's mind never means "your expertise or view doesn't count" (FC-015, FC-017).
+- Re-run (2026-12-06, issue 02): safety for the concept's `not_when` is now cleared: FC-015 (never doubt what you've lived), FC-021 and FC-022 (meditation harms and who close-attention exercises may not suit; these apply only when the idea is paired with such an exercise) and FC-023 (awareness without kindness may not help, Segal et al.'s view as cited by Baer et al.). The gaslighting caution (FC-020) is Zeph's applied caution, hedged; FC-015 carries the point. Link support is borrowed from other schools: `mind-reading` is kept by the idea itself (FC-029); `emotional-reasoning` is dropped (FC-030, DO NOT USE). The RFQ claim is Contested by an independent critique and psychic equivalence is not supported as worded; both are out.
 
 ## Claim Ledger
 
@@ -266,6 +267,162 @@
 - Ruling: limitation only
 - Notes: belief comes from the literal name.
 
+### FC-020 — Beginner's mind is never offered to someone describing being hurt, controlled or lied to by a person as a reason to doubt what they have learned about that person. "Look at them freshly" could echo gaslighting, which one sociologist defines as psychological abuse "aimed at making victims seem or feel 'crazy'" that erodes their sense of reality.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the step from gaslighting to beginner's mind is an applied inference (the researcher's, accepted here as a caution); Sweet never mentions mindfulness, and no source reports beginner's mind being used this way
+- Sources:
+  - T1 | https://doi.org/10.1177/0003122419874843 | Sweet 2019 abstract (Crossref, read): gaslighting is "a type of psychological abuse aimed at making victims seem or feel 'crazy'"; abusers "manipulate their realities" and "erode their realities"; domestic violence as the case study. Supports the definition of gaslighting only
+  - T4 | https://openlibrary.org/books/OL2205801M | Kabat-Zinn, attitude 4, Trust: "far better to trust in your intuition and your own authority" than to discount your feelings because others "think or say differently"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: ruling on doubt 2: FC-015 alone carries the not_when point. It already rules that beginner's mind never means "your experience doesn't count", which is the core of the point. FC-020 may add the reason ("this could feel like being told to doubt yourself") but never as a research finding, never as "beginner's mind can be gaslighting", and Zeph never calls the other person a gaslighter or abuser (pop-psych drift; Sweet's sense is abuse in power-laden intimate relationships). Kabat-Zinn: Open Library record of the 1990 Delacorte edition, unmapped, classified T4 trade book (see FC-002 Notes).
+
+### FC-021 — When beginner's mind is practised as a meditation or close-attention exercise, harms are possible. A systematic review of 83 studies (6,703 people) found adverse events "not uncommon": 8.3% overall, 3.7% in experimental studies and 33.2% in observational ones, most often anxiety, depression and odd thinking ("cognitive anomalies"), and they "may occur in individuals with no previous history of mental health problems".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: harms are reported unevenly across studies (the review's own spread from 3.7% to 33.2% shows it); the data are about meditation practice, not about the attitude of beginner's mind or a single reflective question
+- Sources:
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020 abstract (Europe PMC, read): 83 studies, 6,703 participants; 8.3% (95% CI 0.05–0.12), 3.7% experimental, 33.2% observational; anxiety (18 studies), depression (15), cognitive anomalies (14); "not uncommon, and may occur in individuals with no previous history of mental health problems"
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019, full text read raw (Europe PMC XML of PMC6575147): case reports and interview studies of severe symptoms linked to meditation (psychosis, depersonalisation, traumatic memories); Table 1 of harm rates in reviews of mindfulness programmes
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: scope rule: applies only when Zeph pairs the idea with an exercise of sustained close attention (e.g. "notice your breath or this feeling as if for the first time for a few minutes"), not to a single reflective question. Don't quote the 8.3% to users as a risk figure; say "some people find meditation-style exercises stir up anxiety or low mood". S25 (Lindahl 2017) is a selected sample of people with hard experiences and gives no prevalence.
+
+### FC-022 — Who it may not suit: Buddhist meditation teachers interviewed by Lindahl et al. named psychiatric history (88%) and trauma history (54%) as risk factors for hard meditation experiences. Recommended exclusion lists for mindfulness programmes generally include substance dependence, suicidality, psychosis, PTSD, severe depression, severe social anxiety and recent bereavement, divorce or other personal crisis, though Baer et al. say these must be "viewed flexibly" because adapted programmes have shown promising results.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the teacher percentages are opinions in a selected interview sample (influencing factors are hypotheses, not shown causes); exclusion lists are expert consensus, not trial results
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019, raw text read: "88% stated that a psychiatric history is a risk factor ... 54% stated that a trauma history is important"; exclusion lists "generally include substance dependence, suicidality, psychosis, PTSD, severe depression, severe social anxiety, and recent bereavement, divorce, or other personal crisis"; advises "assessing psychiatric and trauma history as well as current functioning"; "exclusion criteria must be viewed flexibly"
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017 (the primary study; its figures checked here as reported in Baer et al., read raw): 60 Western Buddhist practitioners and teachers; participant factors included psychiatric, medical and trauma history; 73% reported moderate to severe impairment in at least one area (selected sample)
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs the not_when points on crisis, suicidal talk, losing touch with what is real, and painful memories bringing panic or flashbacks. Zeph never screens or diagnoses; it simply doesn't offer close-attention exercises in those moments and points to professional or urgent help. The teacher figures come from Lindahl, so the two sources are same-origin for that half; the exclusion lists rest on Baer et al. (citing Kuyken et al. 2012 and Santorelli et al. 2017).
+
+### FC-023 — Awareness without kindness may not help. Segal et al. (2013), as cited in Baer et al.'s review, hold that more present-moment awareness "will not be helpful, and may even be harmful", unless "friendliness and compassion" are brought to it. Studies the review cites find that awareness goes with lower depression, rumination and worry only when it is non-judgmental or non-reactive, and that attention to one's own thoughts and feelings is linked to worse outcomes when it is judgmental and ruminative.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the supporting studies are mostly cross-sectional and self-report (moderation, not cause); the "may even be harmful" line is the MBCT authors' view
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019, Section 6.1.1, read raw: "Segal et al. (2013) ... note that increased present-moment awareness will not be helpful, and may even be harmful, unless 'friendliness and compassion can be brought to those elements of present-moment experience to which we attend'"; moderation studies (Desrosiers 2014; Eisenlohr-Moul 2012; Tomfohr 2015); self-focused attention "adaptive when it is nonjudgmental and experiential but maladaptive when it is judgmental and ruminative"; "increases in awareness might lead to unintended increases in symptoms"
+  - T1 | https://doi.org/10.1093/clipsy.bph077 | Bishop et al. 2004: the beginner's-mind quality sits inside an orientation of "curiosity, openness, and acceptance", not curiosity alone
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: correction to R-18: the quote is Segal et al.'s, reported by Baer et al., not "Baer et al.'s reading". Word causally only as "may" (the review's own word). Backs the not_when point: when curiosity about their own pain turns into harsh self-examination, Zeph brings warmth first or drops the idea.
+
+### FC-024 — A neighbouring idea from another school: mentalization-based treatment (MBT), a therapy first built for borderline personality disorder, asks therapists to hold a "not-knowing" stance, since "neither of them has primacy of knowledge about the other", and warns that "both patient and therapist can behave as if they are sure about what the other is thinking or feeling". Its stance asks "what" questions about experience rather than "why" questions.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: clinical theory written for therapists treating borderline personality disorder; not tested as an everyday attitude, and not beginner's mind
+- Sources:
+  - T1 | https://doi.org/10.1080/07351690.2013.835170 | Bateman & Fonagy 2013, full text read raw (Europe PMC XML of PMC4467231): "neither of them has primacy of knowledge about the other or about what occurs between them"; "Both patient and therapist can behave as if they are sure about what the other is thinking or feeling"; therapist stance item 1 "Humility deriving from a sense of not-knowing"; item 4 "asking for detailed descriptions of experience (what questions), rather than explanations (why questions)"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: usable only as "a related idea from another kind of therapy", for the mind-reading link and the "who could you ask, rather than assume" reflection question. Never as evidence that beginner's mind reduces mind-reading.
+
+### FC-025 — In MBT's view, not-knowing is not pretending: "being a not-knowing therapist is [not] equivalent to feigning ignorance ... The therapist has a mind and is continually demonstrating that he can use it." This parallels the correction that beginner's mind does not mean giving up what you know (FC-015, FC-017).
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a parallel from another school; no source names "pretending not to know" as a misreading of beginner's mind itself
+- Sources:
+  - T1 | https://doi.org/10.1080/07351690.2013.835170 | Bateman & Fonagy 2013, read raw: "A common confusion has been that being a not-knowing therapist is equivalent to feigning ignorance. Nothing could be further from the truth. The therapist has a mind and is continually demonstrating that he can use it."
+  - T4 | https://www.mindful.org/can-the-nine-attitudes-of-mindfulness-do-harm/ | Edjlali (founder and CEO of Mindful Leader, a commercial training firm): misapplied beginner's mind means "Discarding valuable skills"; practitioner opinion, no research
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: the misreading "it means acting naive" may be corrected on the beginner's-mind side by FC-015/FC-017; MBT is cited only as "a similar idea in another therapy says the same", never as the Zen teaching.
+
+### FC-026 — On the Reflective Functioning Questionnaire, too much certainty about mental states ("I always know what I feel") reflects "mentalizing beyond the evidence".
+
+- Kind: finding
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: a later independent test of the questionnaire found it is "rather unlikely to capture maladaptive forms of hypermentalizing"
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0158678 | Fonagy et al. 2016, full text read raw (Europe PMC XML of PMC4938585): two factors, certainty (RFQ_C) and uncertainty (RFQ_U); Study 1: 108 patients (BPD and eating disorders) and 295 controls; Study 2: 129 and 281; strong agreement with "I always know what I feel" read as "mentalizing beyond the evidence (hypermentalizing)"
+  - T1 | https://doi.org/10.1080/00223891.2021.1981346 | Müller et al. 2021, Journal of Personality Assessment, abstract read (Europe PMC): across three samples (N = 2,289) the RFQ "may assess a single latent dimension related to hypomentalizing but is rather unlikely to capture maladaptive forms of hypermentalizing"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: correction to R-21. The certainty-as-overreach reading is the developers' theory, disputed by an independent validation. The mind-reading link does not need it. Not usable as link support.
+
+### FC-027 — Beginner's mind is not the same as decentering, though they are related. Decentering is "the ability to observe one's thoughts and feelings as temporary, objective events in the mind, as opposed to reflections of the self that are necessarily true"; its authors call it "complementary to Bishop et al.'s definition of mindfulness, but ... in no way synonymous with it".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a measure-validation paper (self-report, mostly student samples); the contrast with beginner's mind is drawn from the definitions, not tested
+- Sources:
+  - T1 | https://doi.org/10.1016/j.beth.2006.08.003 | Fresco et al. 2007: definition in the abstract (Europe PMC, read); full text read (contextualscience.org PDF, text extracted): "Our definition of decentering is certainly complementary to Bishop et al.'s definition of mindfulness, but it is in no way synonymous with it"
+  - T1 | https://doi.org/10.1093/clipsy.bph077 | Bishop et al. 2004 place decentering and mindfulness within a "general domain of constructs" (as quoted by Fresco et al., p. 235 of Bishop)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: usable as a look-alike line ("a close cousin is decentering, seeing thoughts as events, not facts"). The `decentering` practice item already exists in the knowledge base. Correction to R-22: it is ruled a limitation (look-alike), not a mechanism of beginner's mind.
+
+### FC-028 — In mentalization theory, when this ability is lost people can slip into "psychic equivalence", where what is felt is taken as fact.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: S22 only labels psychic equivalence "(concrete)" in a list of three modes; "experiences are either too real or meaningless" covers all three, and "what is felt is taken as fact" is the researcher's gloss, not in the source
+- Sources:
+  - T1 | https://doi.org/10.1080/07351690.2013.835170 | Bateman & Fonagy 2013, read raw: "Loss of mentalizing leads to prementalistic modes of functioning—psychic equivalence (concrete), pretend mode (dissociated), and teleological ... In these states of mind, experiences are either too real or meaningless"; framed as a summary of mentalizing problems "in patients with BPD"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: correction to R-23. Clinical theory for borderline personality, the gloss is not in the source, and applying it to an everyday person risks a clinical label. Not used as link support.
+
+### FC-029 — Beginner's mind fits mind-reading by the idea itself, not by evidence. Kabat-Zinn's own exercise applies it to familiar people, seeing them "with fresh eyes" rather than through "your own thoughts about this person" (FC-003). Bishop et al. describe observing without "the filter of our beliefs, assumptions, expectations, and desires" (FC-004). A neighbouring therapy (MBT) makes a similar move about other minds (FC-024). No study tests beginner's mind against mind-reading.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the fit is conceptual; all research support is borrowed from mentalization theory, a different school
+- Sources:
+  - T4 | https://openlibrary.org/books/OL2205801M | Kabat-Zinn, attitude 3: try it with "your spouse, your children, your co-workers"; "the reflection of your own thoughts about this person"
+  - T1 | https://doi.org/10.1093/clipsy.bph077 | Bishop et al. 2004 p. 233: "the filter of our beliefs, assumptions, expectations, and desires"
+  - T1 | https://doi.org/10.1080/07351690.2013.835170 | Bateman & Fonagy 2013: "behave as if they are sure about what the other is thinking or feeling" (adjacent school)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: link ruling: `mind-reading` KEEP in pairs_with. Word as "beginner's mind offers another way to look at the person" or "a related idea from therapy", never "beginner's mind reduces mind-reading". Kabat-Zinn: Open Library record of the 1990 Delacorte edition, unmapped, classified T4 trade book (see FC-002 Notes).
+
+### FC-030 — Beginner's mind fits emotional reasoning: looking at a feeling with fresh curiosity loosens the sense that the feeling proves something.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no source ties beginner's mind to feelings as evidence. Bishop's beginner's-mind "filter" names beliefs, assumptions, expectations and desires, not feelings. The curiosity-about-feelings support is a different facet (Bishop's orientation; the TMS Curiosity subscale, which FC-012 rules is not a measure of beginner's mind). Decentering is explicitly "in no way synonymous" with Bishop's mindfulness (FC-027), and psychic equivalence fails (FC-028).
+- Sources:
+  - T1 | https://doi.org/10.1093/clipsy.bph077 | the beginner's-mind passage concerns expectations and preconceptions about what is present, not feelings taken as proof
+  - T1 | https://doi.org/10.1016/j.beth.2006.08.003 | the closest research idea, decentering, is a separate construct by its authors' own statement
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: link ruling on doubt 1: `emotional-reasoning` DROP from pairs_with. Every step of the link rests on a neighbour (curiosity facet, decentering, psychic equivalence), not on beginner's mind. The better pairing for emotional reasoning is the existing `decentering` practice item (owner's call; not in this item's link map).
+
+### FC-031 — Beginner's mind is not seeing everything as wonderful or being grateful for it. In Bishop et al.'s definition it asks only to observe without assuming, within an orientation of "curiosity, openness, and acceptance" towards whatever is there, pleasant or not.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no source names this misreading; the correction rests on what the definitions say and leave out
+- Sources:
+  - T1 | https://doi.org/10.1093/clipsy.bph077 | Bishop et al. 2004 p. 232–233: "curiosity, openness, and acceptance"; "as if for the first time"
+  - T1 | https://doi.org/10.1016/j.beth.2006.08.003 | Fresco et al. 2007 restate Bishop's second facet as "acceptance and curiosity regarding all of one's thoughts, feelings, and sensations"
+  - T4 | https://openlibrary.org/books/OL2205801M | Kabat-Zinn's beginner's mind is seeing "as if for the first time", with no call to positivity; gratitude is not among his seven attitudes
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: word the misreading plainly ("it doesn't ask you to like what you see"), without claiming what savouring or gratitude research shows. Kabat-Zinn: Open Library record of the 1990 Delacorte edition, unmapped, classified T4 trade book (see FC-002 Notes).
+
 ## Do-Not-Assert List
 
 - Never say beginner's mind (or "having a beginner's mind") improves, causes or is proven to boost creativity, flexibility, learning or well-being (FC-010, FC-012, FC-018). Adjacent findings only as "related research suggests".
@@ -276,6 +433,12 @@
 - Never give Greenberg 2012 sample sizes or effects other than as stated in FC-010, and never call it a replicated result.
 - Never say Kabat-Zinn lists "nine attitudes" (seen only in a T4 piece) or quote Suzuki's lines as from a specific edition or page.
 - Never tell a user that self-centredness or ego is why they are stuck (FC-002 is Suzuki's teaching, Thin).
+
+- Re-run (2026-12-06): never word mentalization (MBT), the RFQ or decentering as evidence that beginner's mind reduces mind-reading or emotional reasoning (FC-024, FC-026, FC-027, FC-029, FC-030).
+- Never offer beginner's mind as a link or answer for emotional reasoning (FC-030), and never use "psychic equivalence" or the RFQ's "hypermentalizing" with a user (FC-026, FC-028).
+- Never call the person who hurt the user a gaslighter or abuser, and never say beginner's mind can be gaslighting; the caution is Zeph's, not a research finding (FC-020).
+- Never quote the 8.3% adverse-event figure as a user's risk, and never pair beginner's mind with a close-attention exercise when someone is in crisis, talks of suicide, feels unreal, or is flooded by painful memories (FC-021, FC-022).
+- Never attribute "will not be helpful, and may even be harmful" to Baer et al.; it is Segal et al.'s (2013), as cited by Baer et al. (FC-023).
 
 ## Corrections to the Research
 
@@ -296,9 +459,43 @@
 - Look-alikes: savouring and gratitude contrasts rest on other items, not re-verified here; acceptance/non-judging kept separate per Kabat-Zinn (FC-003).
 - Everyday signs: "must be the expert and cannot say I don't know" rests on FC-002 (Thin); hedge it. The CAUTION sign rests on FC-015.
 - Sources not used as evidence: Warwick quotation compilation (S14, T4 container), ne.jp personal site, Wikipedia.
+- Re-run (2026-12-06, issue 02), R-15 to R-23 and S22 to S28:
+- R-15: kept as FC-020, Thin, use with hedge. FC-015 alone carries the gaslighting not_when point; FC-020 may add the reason, never as a finding. S28 supports only the definition of gaslighting (abstract read via Crossref).
+- R-16: confirmed from the Farias et al. abstract (Europe PMC) (FC-021). Scope narrowed: applies only when the idea is paired with a close-attention exercise.
+- R-17: confirmed against Baer et al.'s raw text (Europe PMC XML of PMC6575147): teacher figures (88% psychiatric, 54% trauma history), the full exclusion list (adds substance dependence, severe social anxiety and recent bereavement, divorce or crisis to the research's list) and "exclusion criteria must be viewed flexibly" (FC-022).
+- R-18: attribution corrected. "will not be helpful, and may even be harmful" is Segal et al. (2013), quoted by Baer et al. in Section 6.1.1, not Baer et al.'s reading. The supporting moderation studies are mostly cross-sectional; the wording is "may" and "linked" (FC-023).
+- R-19: quotes confirmed raw in Bateman & Fonagy (Europe PMC XML of PMC4467231) (FC-024). Thin, theoretical, adjacent school.
+- R-20: quote confirmed raw (FC-025). Thin, a parallel only.
+- R-21: Contested and DO NOT USE (FC-026). Samples confirmed raw (PMC4938585), but Müller et al. 2021 (N = 2,289, doi 10.1080/00223891.2021.1981346) find the RFQ "rather unlikely to capture maladaptive forms of hypermentalizing". The researcher missed this critique.
+- R-22: definition confirmed (abstract) and the "complementary ... in no way synonymous" line confirmed in the full-text PDF; recast as a look-alike limitation (FC-027).
+- R-23: DO NOT USE (FC-028). S22 calls psychic equivalence only "(concrete)"; "too real or meaningless" describes three modes together, and "what is felt is taken as fact" is not in the source.
+- S24 issue number: 3 (Crossref). S26: the abstract's conclusion continues "...no previous history of mental health problems".
+- Link rulings: `mind-reading` KEEP with hedge (FC-029); `emotional-reasoning` DROP (FC-030).
+- Reflection questions: all rest on cleared claims (FC-002 hedged, FC-003, FC-004, FC-009, FC-010, FC-012, FC-015, FC-024). The TMS-based question about feelings stays worded as curiosity about a feeling, not as a way to test whether a feeling is true.
+- Misreadings: "pretending not to know" rests on FC-015/FC-017, with FC-025 as a parallel only; "seeing everything as wonderful" now rests on FC-031.
+- DOIs: the seven new DOIs and Müller et al. 2021 checked by hand on Crossref (titles, journals and authors match; no update-to, no notices pointing at them). `./kp tier --dois beginners-mind` reads the ledger and also passed all 23 DOIs, including these eight.
 
 ## Green-Light
 
+Amended 2026-12-06 (issue 02 re-run). This is the single binding list.
+
 - use: FC-003, FC-004, FC-012, FC-013, FC-015
-- use with hedge: FC-001, FC-002, FC-005, FC-007, FC-008, FC-009, FC-010, FC-011, FC-014, FC-016
+- use with hedge: FC-001, FC-002, FC-005, FC-007, FC-008, FC-009, FC-010, FC-011, FC-014, FC-016, FC-020, FC-021, FC-022, FC-023, FC-024, FC-025, FC-027, FC-029, FC-031
 - limitation only: FC-017, FC-018, FC-019
+
+Type needs (concept): definition FC-001, FC-003, FC-004; `not_when` limitations:
+- hurt, controlled or lied to by someone: FC-015 (binding), with FC-020 as the hedged reason
+- relying on hard-won knowledge for safety, health or money: FC-015
+- crisis, suicidal talk, losing touch with what is real: FC-022
+- close attention to painful memories brings panic, flashbacks or feeling unreal: FC-022, FC-021
+- curiosity turns into harsh self-examination: FC-023
+
+Links (pairs_with): `mind-reading` kept, backed by FC-029 (with FC-003, FC-004, FC-024). `emotional-reasoning` dropped (see Corrections).
+
+Misreadings: FC-015, FC-016, FC-017, FC-018, FC-019, FC-025, FC-031.
+
+## Spin-off candidates
+
+- Practice: "Ask, don't assume". When sure what someone thinks or feels, ask them, using "what" questions rather than "why" questions. Source: Bateman & Fonagy 2013 (MBT therapist stance, a clinical view for therapists). Would target `mind-reading` (maybe `rejection-sensitivity`). Needs its own research as a self-help practice, including dose and safety.
+- Practice: "Fresh eyes on a familiar person". Kabat-Zinn's suggestion to look at a spouse, child or co-worker and see them as they are, not through your thoughts about them (his view, Full Catastrophe Living). Would target `mind-reading`. May overlap with this item's reflection questions; owner decides.
+- Lens: "thoughts aren't facts" (decentering). Source: Fresco et al. 2007. Already covered by the existing `decentering` practice item; the owner may want to link it with `emotional-reasoning` instead of this item.

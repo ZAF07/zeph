@@ -45,8 +45,9 @@
     "applicability": [
       "When someone asks what the point of it all is, or what a good life would be for them, especially after getting things they thought would make them happy.",
       "When they are torn between what is easy or pleasant now and what feels more worthwhile, and want help thinking it through, not a verdict.",
-      "When they judge their whole life by one setback, loss or bad year: Aristotle looked at a whole life and admitted luck plays a part.",
+      "When they judge their whole life by one setback, loss or bad year: Aristotle looked at a whole life and admitted luck plays a part. Offer the whole-life view only when they are reflecting on what happened, not when they are judging their own worth or character.",
       "When they feel guilty about rest or enjoyment: Aristotle did not set pleasure against a good life.",
+      "When someone measures how they are doing by other people's approval or by how they compare with others: on Aristotle's view the good must be a person's own and hard to take away, and honour rests on those who give it.",
       "Only when the person is reflecting on their own life and values. Zeph offers it as a question they can ask themselves, never as a measure it applies to them."
     ],
     "limitations": [
@@ -67,7 +68,94 @@
       "living well",
       "doing well"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What do you go after for its own sake, and not as a step to something else?",
+        "about": "Aristotle's test that the highest good is chosen for its own sake."
+      },
+      {
+        "question": "What would you want to be true of your life looked at as a whole, rather than this week or this year?",
+        "about": "Aristotle's view that a good life is judged over a whole life, not one good or bad year."
+      },
+      {
+        "question": "Which qualities would you like to grow in yourself, and what small acts would practise them?",
+        "about": "Aristotle's view that character is built by doing, one act at a time."
+      },
+      {
+        "question": "Who are the people who help your life go well, and how do you show up for them?",
+        "about": "Aristotle's view that friends are an outside good, and that caring for others is part of living well."
+      },
+      {
+        "question": "How much of what you are working towards depends on what other people think of you?",
+        "about": "Aristotle's view that honour rests on those who give it, not on you."
+      },
+      {
+        "question": "Which parts of a good life are down to luck, and which parts are yours to shape?",
+        "about": "Aristotle's view that luck and outside goods matter alongside practice and effort."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Eudaimonia is just a deeper, longer-lasting feeling of happiness.",
+        "correction": "On Aristotle's view it is how a whole life is lived, a way of acting; good feelings tend to come with it but are not what it is. Separate research on feeling happy, not on eudaimonia, suggests that worrying about how happy you are tends not to help."
+      },
+      {
+        "misreading": "Living a good life means giving up fun and pleasure for duty.",
+        "correction": "Aristotle called the life of active virtue \"essentially pleasant\" and held that pleasure comes with acting well, not against it."
+      },
+      {
+        "misreading": "With the right mindset, anyone can flourish whatever happens to them.",
+        "correction": "Aristotle held that a good life also needs some outside goods, like friends and some money, and that great misfortune can damage it. On his view it is partly out of a person's hands."
+      },
+      {
+        "misreading": "A good life means making money, being successful and being respected.",
+        "correction": "On Aristotle's view wealth is only good as a means to something else, and honour depends on the people who give it, so neither is the good itself. He still thought some means are needed; they serve a good life but are not it."
+      },
+      {
+        "misreading": "Flourishing is all about me: my growth, my fulfilment, my self-care.",
+        "correction": "On Kraut's reading Aristotle was not selfish in this way: proper self-love is love of acting well, and Aristotle says the good person both benefits himself and helps others. On this reading, caring for others is part of living well."
+      },
+      {
+        "misreading": "There is one right way to live, and the theory tells you exactly what to do.",
+        "correction": "Kraut says Aristotle offers no rule book or step-by-step method for living well; on his view a wise person sees what is right in each situation. A review also argues that Hindu, Buddhist, Taoist, Confucian and Sufi traditions picture the good life differently from Western views."
+      },
+      {
+        "misreading": "Flourishing means always improving yourself and never wasting a minute.",
+        "correction": "Aristotle held that happiness involves leisure: \"we do business in order that we may have leisure\". On his view a flourishing life is not endless busyness, though by leisure he meant time for worthwhile activity, not only amusement."
+      },
+      {
+        "misreading": "A well-being or flourishing score tells you whether your life is going well.",
+        "correction": "Psychology's well-being scales are people's own ratings, measured in many different ways, while Aristotle meant a judgement of how a whole life goes. A score is never a verdict on a life."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone has just lost a person, a job, their health or a home, or lives with lasting illness, disability or poverty.",
+        "why": "Holding up a good life as a yardstick could tell them their life falls short, and on Aristotle's own view luck and outside goods shape it. Zeph listens and supports first, and never judges whether their life is good.",
+        "fact_check_id": "FC-006"
+      },
+      {
+        "situation": "Someone already keeps checking whether they are happy or fulfilled enough.",
+        "why": "Flourishing could become one more standard to fall short of; research on wanting to feel happy, not on eudaimonia, links worrying about one's happiness with lower well-being. Zeph eases the pressure and talks about what they do, not how they rate their life.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "situation": "Someone says that they themselves, or their character, are not good enough, or sounds ashamed of who they are.",
+        "why": "They may hear the idea as \"a good person would be flourishing by now\". Zeph must never imply their life or character falls short; it offers kindness first and leaves this lens aside.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "situation": "Someone describes a good life through their own culture's or faith's picture, which differs from Aristotle's.",
+        "why": "Aristotle's picture is Western, most of the psychology on it comes from US samples, and a review argues other traditions picture the good life differently. Zeph uses the person's own words for a good life, or a different lens.",
+        "fact_check_id": "FC-023"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "social-comparison"
+    ]
   },
   "sources": [
     {
@@ -405,6 +493,221 @@
       "type": "journal_article",
       "doi": "10.1007/s10902-009-9171-4",
       "url": "https://doi.org/10.1007/s10902-009-9171-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "aristotle-ne-1095b",
+      "title": "Nicomachean Ethics, 1095b (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1095b",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1095b",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1096a",
+      "title": "Nicomachean Ethics, 1096a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1096a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1096a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1103a",
+      "title": "Nicomachean Ethics, 1103a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1103a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1103a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1103b",
+      "title": "Nicomachean Ethics, 1103b (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1103b",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1103b",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1113a",
+      "title": "Nicomachean Ethics, 1113a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1113a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1113a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1169a",
+      "title": "Nicomachean Ethics, 1169a (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1169a",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1169a",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "aristotle-ne-1177b",
+      "title": "Nicomachean Ethics, 1177b (trans. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1177b",
+      "publisher": "Harvard University Press; William Heinemann",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "edition": "Aristotle in 23 Volumes, vol. 19, Loeb Classical Library",
+        "bekker_page": "1177b",
+        "read_on": "Perseus Digital Library"
+      }
+    },
+    {
+      "key": "mauss-2011",
+      "title": "Can seeking happiness make people unhappy? Paradoxical effects of valuing happiness.",
+      "authors": [
+        "Iris B. Mauss",
+        "Maya Tamir",
+        "Craig L. Anderson",
+        "Nicole S. Savino"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022010",
+      "url": "https://doi.org/10.1037/a0022010",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion",
+        "note": "Erratum published; not retracted."
+      }
+    },
+    {
+      "key": "zerwas-2024",
+      "title": "Unpacking the pursuit of happiness: Being concerned about happiness but not aspiring to happiness is linked with negative meta-emotions and worse well-being.",
+      "authors": [
+        "Felicia K. Zerwas",
+        "Brett Q. Ford",
+        "Oliver P. John",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1037/emo0001381",
+      "url": "https://doi.org/10.1037/emo0001381",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "hansenne-2021",
+      "title": "Valuing Happiness is Not a Good Way of Pursuing Happiness, but Prioritizing Positivity is: A Replication Study",
+      "authors": [
+        "Michel Hansenne"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.5334/pb.1036",
+      "url": "https://doi.org/10.5334/pb.1036",
+      "publisher": "Ubiquity Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychologica Belgica"
+      }
+    },
+    {
+      "key": "joshanloo-2014",
+      "title": "Eastern Conceptualizations of Happiness: Fundamental Differences with Western Views",
+      "authors": [
+        "Mohsen Joshanloo"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-013-9431-1",
+      "url": "https://doi.org/10.1007/s10902-013-9431-1",
       "publisher": "Springer",
       "access_level": "paywalled",
       "publication_status": "published",
@@ -841,10 +1144,246 @@
           "source_excerpt": "Happenstance can rob even the most excellent human beings of happiness"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Most of the psychology evidence on eudaimonic well-being comes from US students or US surveys; the sources read do not show whether it holds elsewhere.",
+      "scope": "The psychology studies of eudaimonic well-being read for this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An observation about the sources read here, not a systematic review; one large study did use an international sample."
+      ],
+      "evidence": [
+        {
+          "source": "huta-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The samples were undergraduates, mostly female and White, and the authors call for studies of other groups.",
+          "source_excerpt": "it will be important to study different populations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "On Aristotle's view, honour cannot be the highest good: it \"appears to depend on those who confer it\", while the good must be \"proper to its possessor and not easy to be taken away\". People seem to seek honour \"to assure themselves of their own merit\".",
+      "scope": "Aristotle's view in the Nicomachean Ethics, Book I; a philosopher's argument, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "On his view this ranks virtue above honour; it does not make honour or respect worthless, and he does not say virtue alone is the good.",
+        "Scholarly readings of this exact passage are few; it is offered as his view, not settled scholarship."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1095b",
+          "stance": "supports",
+          "source_locator": "NE I.5, 1095b",
+          "evidence_summary": "Aristotle rejects honour as the good because it rests on those who give it, while the good is one's own.",
+          "source_excerpt": "appears to depend on those who confer it more than on him upon whom it is conferred"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 3.1 and 3.2",
+          "evidence_summary": "Honour is a good, but one that serves virtuous activity rather than being the highest end.",
+          "source_excerpt": "can be seen as resources that serve the higher goal of virtuous activity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "On Aristotle's view, wealth cannot be the good itself: it \"is only good as being useful, a means to something else\". Money can serve a good life but is not what it is.",
+      "scope": "Aristotle's view in the Nicomachean Ethics, Book I; a philosopher's argument, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Aristotle still held that a good life needs some means (FC-006), so this never means money does not matter."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1096a",
+          "stance": "supports",
+          "source_locator": "NE I.5, 1096a",
+          "evidence_summary": "Wealth is not the good being sought, because it is only useful as a means.",
+          "source_excerpt": "it is only good as being useful, a means to something else"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 2 and 3.2",
+          "evidence_summary": "Wealth is among the resources a flourishing life needs, serving virtuous activity rather than being the end.",
+          "source_excerpt": "can be seen as resources that serve the higher goal of virtuous activity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "mechanism",
+      "statement": "On Aristotle's view, character is built by doing: \"we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts\". Nature gives the capacity, and habit brings it to maturity.",
+      "scope": "Aristotle's account of how character develops; a philosopher's view, not a tested psychological finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Never use this to suggest someone's upbringing ruined their character or that they are to blame for how they were raised."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1103a",
+          "stance": "supports",
+          "source_locator": "NE II.1, 1103a",
+          "evidence_summary": "Virtue of character comes from habit; nature gives only the capacity.",
+          "source_excerpt": "the product of habit"
+        },
+        {
+          "source": "aristotle-ne-1103b",
+          "stance": "supports",
+          "source_locator": "NE II.1, 1103b",
+          "evidence_summary": "We build each virtue by doing its acts, and habits trained from childhood matter a great deal.",
+          "source_excerpt": "we become just by doing just acts"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 4 and 5.1",
+          "evidence_summary": "Good habits must be formed in childhood, and virtue is a disposition shaped by habit.",
+          "source_excerpt": "during their childhood, they must develop the proper habits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "On Kraut's reading, Aristotle is not an egoist (someone who cares only about their own good): proper self-love is love of virtue. Aristotle says the good person should love himself, since he will \"both benefit himself by acting nobly and aid his fellows\".",
+      "scope": "One scholar's reading of Aristotle's Nicomachean Ethics, Book IX; a philosophical view, not a finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Whether Aristotle's ethics is at bottom self-centred is a long scholarly debate not surveyed here."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1169a",
+          "stance": "supports",
+          "source_locator": "NE IX.8, 1169a",
+          "evidence_summary": "The good person should love himself, because acting nobly benefits both himself and others.",
+          "source_excerpt": "both benefit himself by acting nobly and aid his fellows"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9",
+          "evidence_summary": "Kraut argues Aristotle should not be read as an extreme egoist; friends want good for each other's sake.",
+          "source_excerpt": "There is no reason to attribute this extreme form of egoism to Aristotle"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Kraut says Aristotle offers no decision procedure or rule book for living well. On Aristotle's view the good person \"sees the truth in each kind\", through practical wisdom applied to the situation.",
+      "scope": "One scholar's reading of Aristotle, with the primary text; a philosophical view, not a finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Kraut also notes Aristotle holds some rules are never to be broken, so never say he offers no rules at all."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1113a",
+          "stance": "supports",
+          "source_locator": "NE III.4, 1113a",
+          "evidence_summary": "The good person judges each kind of case rightly and is a measure of what is noble.",
+          "source_excerpt": "sees the truth in each kind"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "Aristotle does not give a decision procedure; no ethical theory can.",
+          "source_excerpt": "So far from offering a decision procedure, Aristotle insists that this is something that no ethical theory can do."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Aristotle held that \"happiness is thought to involve leisure\": \"we do business in order that we may have leisure\". So on his view a flourishing life is not ceaseless busyness.",
+      "scope": "Aristotle's view in the Nicomachean Ethics, Book X; a philosopher's view, not a finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "His leisure means time for worthwhile activity, above all study, not amusement; never say rest is the goal."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1177b",
+          "stance": "supports",
+          "source_locator": "NE X.7, 1177b",
+          "evidence_summary": "Happiness involves leisure, and work is done for the sake of leisure.",
+          "source_excerpt": "we do business in order that we may have leisure"
+        },
+        {
+          "source": "sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 10",
+          "evidence_summary": "Amusements have a place in a happy life, but a lesser one; relaxation serves a return to more important activity.",
+          "source_excerpt": "Amusements will not be absent from a happy life"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Not a study of eudaimonia: research on wanting to feel happy suggests that worrying about and judging how happy one is goes with lower well-being, while simply aspiring to be happy did not.",
+      "scope": "Studies of happiness as a feeling, in women (two small studies) and in student and community samples (N = 1,815), mostly from one lab; applies here only by analogy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It measures happiness as a feeling, not eudaimonia, so it applies here only by analogy.",
+        "Never say chasing happiness makes people unhappy as a flat fact; an independent replication supported the original result only partly."
+      ],
+      "evidence": [
+        {
+          "source": "mauss-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two studies of women, valuing happiness more went with less happiness under low stress, through disappointment at one's own feelings.",
+          "source_excerpt": "disappointment at their own feelings"
+        },
+        {
+          "source": "zerwas-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Concern about and judging one's happiness, not valuing it, went with lower well-being.",
+          "source_excerpt": "concern and judgment about one's happiness can undermine it"
+        },
+        {
+          "source": "hansenne-2021",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent replication supported the valuing-happiness result only partly.",
+          "source_excerpt": "Opposite results partly emerged for valuing happiness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "A conceptual review argues that Hindu, Buddhist, Taoist, Confucian and Sufi traditions picture happiness and the good life in ways that differ fundamentally from Western philosophy and psychology.",
+      "scope": "One author's conceptual review, read as an abstract only; not data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Use only to say other traditions picture the good life differently; never say what any one tradition holds."
+      ],
+      "evidence": [
+        {
+          "source": "joshanloo-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Compares Western views of happiness with five Eastern traditions and finds fundamental differences.",
+          "source_excerpt": "Six fundamental differences in western and eastern conceptualizations of the good life"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+    "approved_at": "2026-12-06T04:10:29.696996+00:00"
   }
 }

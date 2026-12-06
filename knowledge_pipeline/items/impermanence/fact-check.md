@@ -4,6 +4,8 @@
 
 - Solid: 3 Supported: 11 Contested: 2 Thin: 5 Myth: 2
 - Tier distribution: T1=39 T2=11 T3=1 T4=0 T5=1 T6=0 UNKNOWN=0 (counted per source line; T1 includes Anālayo 2019 and Fernández-Campos 2021 read through containers, tiered as the Springer journal articles they hold)
+- Re-run (2026-12-06, issue 02), FC-024 to FC-035: Solid 1, Supported 5, Contested 1, Thin 5 (two DO NOT USE: FC-030 Cozzolino, FC-033 spiritual bypass). Totals now: Solid 4, Supported 16, Contested 3, Thin 10, Myth 2. New source lines: T1=19, T2=5 (one T1 is Many Labs 4 via the doi.org CONTAINER, prefix 10.1525, a Collabra journal article; one T2 is Anālayo 2013 via the Hamburg CONTAINER); totals T1=58 T2=16 T3=1 T5=1.
+- Re-run overall: the concept fields can be built. All five not_when entries rest on green-lit limitations, but two (hopelessness FC-028, fear of death or illness FC-031) are Thin cautions joined from a T1 finding and a cleared teaching point, worded as "may not suit", never as results. Cozzolino and the spiritual-bypass label do not clear. Link `rumination` supported (FC-032, FC-010); link `intolerance-of-uncertainty` dropped (FC-034).
 - Overall: Enough cleared material for an honest item, as a **contemplative concept**, not as tested advice. The early Buddhist teaching is well grounded: definitions and the core reasoning were checked line by line against the Pali texts (Access to Insight, SuttaCentral) and two independent scholarly readings (SEP: Siderits, Ronkin; IEP: Velez). The psychology is parallel only. No study tests the Buddhist claim itself. IMAAS is one lab's new self-report scale (abstract only). Kurtz 2008 is one study. The forecasting bias is contested. Grief is the main limit and is binding: the bereavement research (Bonanno 2002, Wortman & Silver 1989, a 2025 scoping review) says there is no set timetable and that pushing people towards recovery is unhelpful. So a recent loss is a "don't use yet" sign, never a use case. Dropped: Lehman 1986 (the detail could not be checked on any T1 page), Fung & Carstensen 2006 (not read), Goss & Klass 1997 (not read; Tibetan practice, not the Pali Canon). No T2 reading of AN 5.57 itself was found (Harvey's CUP book could not be opened; Anālayo's "Memento Mori" does not discuss it). FC-004 therefore carries a hedge.
 
 ## Claim Ledger
@@ -313,6 +315,162 @@
 - Ruling: DO NOT USE
 - Notes: Wrong tradition for this item and unread.
 
+### FC-024 — In SN 22.59 the teaching is given as a dialogue of questions: is form (and each of the other aggregates) "permanent or impermanent?"; is what is impermanent "pleasant or painful?"; is it "fit to be regarded thus: 'This is mine, this is I, this is my self'?" On the tradition's view, this questioning is itself the way to reflect on impermanence.
+
+- Kind: definition
+- Verdict: Solid
+- Epistemic status: well_established
+- Weakest link: "the tradition's own method of reflection" is a fair reading of the dialogue form, not a quote; SEP gives the argument (S III.66–8 = SN 22.59) in prose rather than as questions
+- Sources:
+  - T1 | https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.nymo.html | SN 22.59 (Ñāṇamoli): "is form permanent or impermanent?" "Impermanent, venerable sir." "Now is what is impermanent pleasant or painful?" "Painful"; "fit to be regarded thus: 'This is mine, this is I, this is my self'?" "No"; repeated for feeling, perception, formations, consciousness
+  - T2 | https://plato.stanford.edu/entries/buddha/ | Siderits (SEP): the "argument from impermanence" at S III.66–8, run through each of the five aggregates
+- Corroboration: independent
+- Ruling: use
+- Notes: Re-run 2026-12-06 (R-15). Grounds the reflection questions that ask what someone is trying to keep fixed and how their sense of self has changed. Word the questions as an invitation, not as the Buddha's verdict on the User.
+
+### FC-025 — In the Satipaṭṭhāna Sutta (MN 10), on the tradition's view, part of mindfulness of feelings is to note a feeling as pleasant, painful or neutral and to stay "focused on the phenomenon of origination… [and] passing away with regard to feelings", "unsustained by (not clinging to) anything in the world".
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the scholarly reading (Anālayo 2013) covers the feelings section (sorting feelings into pleasant, unpleasant and neutral, "bare awareness") and the place of impermanence in the practice, but does not discuss the arising-and-passing refrain for feelings line by line
+- Sources:
+  - T1 | https://www.accesstoinsight.org/tipitaka/mn/mn.010.than.html | MN 10 (Thanissaro), section B: "he remains focused on the phenomenon of origination with regard to feelings, on the phenomenon of passing away with regard to feelings, or on the phenomenon of origination & passing away with regard to feelings"; refrain: "he remains independent, unsustained by (not clinging to) anything in the world"
+  - T2 | https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/mindfulnessinearlybuddhism.pdf | Anālayo, "Mindfulness in Early Buddhism", Journal of Buddhist Studies (Centre for Buddhist Studies, Sri Lanka) XI, 2013, off-print via CONTAINER (Hamburg Numata Center), tiered T2 as a scholarly journal article whose peer review could not be confirmed: in all parallel versions the second satipaṭṭhāna "requires distinguishing feelings according to their affective quality into pleasant, unpleasant and neutral types", "predominantly one of bare awareness"; in the breath scheme, contemplation of dharmas "is then implemented by giving attention to impermanence"
+  - T2 | https://iep.utm.edu/buddha/ | Velez (IEP): the aggregates, feeling among them, are "unsubstantial and impermanent"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-16). Word it as the text's instruction ("one early text asks meditators to watch feelings arise and pass"), not as a technique Zeph teaches. "Feeling" (vedanā) is the pleasant, painful or neutral tone, not a full emotion (FC-002). Backs the reflection question on how a feeling has shifted across the day, alongside FC-002 and FC-010.
+
+### FC-026 — Researchers who study non-attachment (a construct drawn from Buddhist ideas) say that letting go of mental fixations "does not mean lack of connectedness to others or avoidance of closeness with others", and is "not the same as detachment or dissociation". In their reading, Buddhist psychology and attachment theory both value "giving and receiving love" while minimising "anxious clinging or avoidant aloofness".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: both sources come from the same researcher (Sahdra); the closeness quote is about non-attachment to personal beliefs, a related construct, not about impermanence; the 2013 paper was read as an abstract only; the early texts themselves do link what is dear with sorrow (Ud 8.8, FC-005), so this is a modern scholarly reading, not what every text says
+- Sources:
+  - T1 | https://doi.org/10.3389/fpsyg.2015.00263 | Sahdra et al. 2015, Frontiers in Psychology (full text, frontiersin.org): "lack of fixation on personal beliefs implied by nonattachment does not mean lack of connectedness to others or avoidance of closeness with others"; "Nonattachment is also not the same as detachment or dissociation from one's own thoughts or feelings"; ancient sources describe non-attachment as a remedy for being stuck on "the interdependent and ever-changing nature of self and others"
+  - T1 | https://doi.org/10.1080/10508619.2013.795821 | Sahdra & Shaver 2013, International Journal for the Psychology of Religion, abstract (OpenAlex): "Both systems highlight the importance of giving and receiving love and of minimizing anxious clinging or avoidant aloofness"; Buddhist security is "freedom from static or rigid views of self and others"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-17). Settles doubt 3. Backs the misreading "so I shouldn't get attached to people, because they'll leave anyway", together with FC-009 (when time feels short, people turn towards close ties). Word the correction as the researchers' reading ("researchers who study non-attachment say…"), never as "the Buddha taught that love is fine". Do not say "the texts warn against clinging, not against love": Ud 8.8 says "those who have no dear ones have no sufferings", and no T2 reading was opened that squares this. The honest line: on these researchers' reading, letting go of clinging is not pulling away from people.
+
+### FC-027 — A meta-analysis of longitudinal studies (1971–2014) found that hopelessness and depression predict later suicidal thoughts, attempts and death, but more weakly than expected (mean odds ratios 1.96, 1.63 and 1.33), and weaker still after adjusting for publication bias. The effects held across sample severity, age and follow-up length.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one meta-analysis, abstract read; it pools depression and hopelessness variables and stresses methodological limits; small odds ratios mean poor prediction for any one person
+- Sources:
+  - T1 | https://doi.org/10.1192/bjp.2018.27 | Ribeiro et al. 2018, British Journal of Psychiatry, abstract (PubMed via E-utilities): "Overall prediction was weaker than anticipated, with weighted mean odds ratios of 1.96 (1.81-2.13) for ideation, 1.63 (1.55-1.72) for attempt and 1.33 (1.18-1.49) for death. Adjusting for publication bias further reduced estimates. Effects generally persisted regardless of sample severity, sample age or follow-up length."
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-18). Supports "hopelessness is worth taking seriously and checking on", never "this person is at risk" and never "a strong predictor". Do not quote odds ratios to a User. Only a support for FC-028.
+
+### FC-028 — When someone says nothing matters, nothing will ever get better, or talks about not wanting to be here, impermanence is not the response. Hopelessness is a real, if modest, risk marker for later suicidal thoughts, so safety comes first; and on the texts' own view impermanence is no reason to give up. No study tests how impermanence talk lands with someone who feels hopeless.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a join of a T1 risk finding (FC-027) to a cleared point about the teaching (FC-017); nothing tests whether "nothing lasts" feeds hopelessness, so the item must not claim it does
+- Sources:
+  - T1 | https://doi.org/10.1192/bjp.2018.27 | hopelessness and depression predict later suicidal thoughts, attempts and death, modestly
+  - T1 | https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html | DN 16, 6 §8: change is paired with "Strive with earnestness!", not resignation
+  - T2 | https://plato.stanford.edu/entries/buddha/ | SEP: the middle path "is said to avoid nihilisms"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-19). Settles doubt 1 (hopelessness half). Cleared only in this cautious form: the not_when says what to do (check on safety, point to support, leave the lens aside), not that the lens harms. Drop the researcher's "can feed hopelessness" and "can be heard as nihilism" as stated effects; the writer may say "may sound like 'nothing matters'" only as a caution, not as a finding.
+
+### FC-029 — One review argues that death anxiety may be a basic fear underlying several conditions, including health anxiety (hypochondriasis), panic and anxiety and depressive disorders, and calls for large controlled trials.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: a narrative review framed by terror management theory, abstract read; "a basic fear at the core of" is the authors' framing, and terror-management experiments have had replication trouble (FC-030)
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2014.09.002 | Iverach et al. 2014, Clinical Psychology Review, abstract (PubMed via E-utilities): "Death anxiety is considered to be a basic fear underlying the development and maintenance of numerous psychological conditions"; "death anxiety appears to be a basic fear at the core of a range of mental disorders, including hypochondriasis, panic disorder, and anxiety and depressive disorders"; "Large-scale, controlled studies… are warranted"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-20). Word as "one review argues" or "is linked to". Never name a disorder to a User. Only a support for FC-031.
+
+### FC-030 — A brief reminder of death (mortality salience) made highly materialistic participants greedier, while a longer "death reflection" led to more unselfish behaviour, so how death is brought to mind changes the effect.
+
+- Kind: finding
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: one lab, student samples and greed tasks, abstract only; its contrast condition is the mortality-salience paradigm, whose classic effect a 17-lab preregistered replication could not reproduce "under any conditions"
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167203260716 | Cozzolino et al. 2004, PSPB, abstract (PubMed via E-utilities): "mortality salience led highly extrinsic participants to manifest greed, whereas death reflection again generated intrinsic, unselfish behavior"
+  - T1 | https://doi.org/10.1525/collabra.35271 | Klein et al. 2022, Many Labs 4, Collabra: Psychology (via CONTAINER doi.org, prefix 10.1525 unmapped; tiered T1 as a peer-reviewed journal article), abstract (OpenAlex): 17 labs, 1,550 participants; "we were unable to replicate the finding under any conditions", the original "either a false positive or the conditions necessary to obtain it are not fully understood or no longer exist"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: Re-run 2026-12-06 (R-21). Settles doubt 1 (Cozzolino half). Many Labs 4 tested a different outcome (worldview defence, Greenberg et al. 1994), not greed, so it does not refute Cozzolino directly; but it removes confidence in the mortality-salience arm the "backfire" claim rests on. "Brief death reminders can backfire" must not appear in the item.
+
+### FC-031 — The ageing-illness-death side of the teaching (AN 5.57's "I am subject to illness… death") may not suit someone with a strong fear of dying or of illness, or a recent serious diagnosis. One review links death anxiety with health anxiety and panic, and the tradition itself shows an impermanence teaching filling hearers with fear. No study tests this directly.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a join of a theory-led review (FC-029) and a contemplative text (FC-015) to the AN 5.57 reflection (FC-004); no study of impermanence reflection in people with health anxiety was found
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2014.09.002 | death anxiety "appears to be a basic fear at the core of" disorders including hypochondriasis and panic disorder (review, abstract)
+  - T1 | https://doi.org/10.1007/s12671-019-01198-4 | Anālayo 2019: SN 22.78 shows "a teaching on impermanence to cause the arising of fear"; adverse effects of practice are real for some
+  - T1 | https://www.accesstoinsight.org/tipitaka/an/an05/an05.057.than.html | AN 5.57: the reflections are "I am subject to aging… illness… death"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-22). Cleared only without Cozzolino (FC-030 is DO NOT USE): the "brief death reminders can backfire" clause is cut. Word as "may not suit", never "will make worse". The writer's entry should say: leave the ageing-and-death side alone and stay with what they need now. Never name health anxiety or panic disorder to a User.
+
+### FC-032 — In Nolen-Hoeksema's account, supported by lab and field studies, ruminative responses to low mood (focusing on symptoms and their causes and consequences) keep it going longer than distraction does, partly by biasing thinking and getting in the way of problem-solving. Separately, how much people dwelt on an event explained part of how long their emotions lasted.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the 1991 paper is a theory-and-review article (abstract read); depressed mood, not every feeling; the second source is one retrospective-recall study in teenagers
+- Sources:
+  - T1 | https://doi.org/10.1037/0021-843x.100.4.569 | Nolen-Hoeksema 1991, Journal of Abnormal Psychology, abstract (PubMed via E-utilities): people "who engage in ruminative responses to depression… will show longer depressions than people who take action to distract themselves"; rumination lets "the depressed mood to negatively bias thinking and interfere with instrumental behavior and problem-solving"; "Laboratory and field studies directly testing this theory have supported its predictions"
+  - T1 | https://doi.org/10.1007/s11031-014-9445-y | Verduyn & Lavrijsen 2015 (FC-010): event importance and rumination "accounted for almost half of the variability" in emotion duration
+- Corroboration: independent
+- Ruling: use
+- Notes: Re-run 2026-12-06 (R-23). Backs the `rumination` link with FC-010. Keep the pairing a parallel (FC-022): psychology finds dwelling keeps feelings going; the teaching holds that feelings arise and pass. Never "impermanence cures rumination".
+
+### FC-033 — "Spiritual bypass" (using spiritual ideas to avoid painful feelings or problems that need facing) has early evidence from one college-student survey.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the cited study did not measure spiritual bypass; its own abstract says the idea "has not been subjected to empirical inquiry" and it measured proxies (spirituality, mindfulness, alexithymia, narcissism)
+- Sources:
+  - T1 | https://doi.org/10.1002/j.2161-007x.2010.tb00014.x | Cashwell et al. 2010, abstract (OpenAlex, re-read this run): spiritual bypass "has not been subjected to empirical inquiry"; examines "how spirituality, mindfulness, alexithymia (emotional restrictiveness), and narcissism work together to influence depression and anxiety among college students"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Re-run 2026-12-06 (R-24). Settles doubt 4, same ruling as the equanimity ledger (its FC-031). The label "spiritual bypass" must not appear in the item. The caution behind it survives without the label as FC-035.
+
+### FC-034 — No study tests the impermanence teaching against intolerance of uncertainty. In a meta-analysis of mindfulness- and acceptance-based programmes, affect intolerance and sensitivity fell modestly (g = −0.37, 22 studies pooled), but there were "too few studies" to estimate an effect for intolerance of uncertainty.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence of evidence; the meta-analysis is about mindfulness and acceptance programmes, not impermanence
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2020.103746 | Kraemer et al. 2020, Behaviour Research and Therapy (full text, PMC7943058): "Hedges' g = −.37, 95% CI = −.52 to −.23"; "there were too few studies to estimate domain-specific effect sizes for other affect intolerance/sensitivity constructs (e.g., intolerance of uncertainty, fear of emotions)"
+- Corroboration: none
+- Ruling: use
+- Notes: Re-run 2026-12-06 (R-25). Settles doubt 2: with FC-003 as the only conceptual bridge and FC-015 pointing the other way (seeing impermanence can unsettle), the `intolerance-of-uncertainty` link does not hold. Drop it. This claim backs no field in the item; it records why the link is dropped.
+
+### FC-035 — On the texts' view, impermanence is no reason to sit out harm: they pair it with effort ("Strive with earnestness!") and with owning one's actions. So "it will pass" is not a response to ongoing harm, such as abuse, an unsafe home or job, or a health problem left unchecked.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: an application of the texts to a modern situation; no study of people using "it will pass" to tolerate harm was found
+- Sources:
+  - T1 | https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html | DN 16, 6 §8: "All compounded things are subject to vanish. Strive with earnestness!"
+  - T1 | https://www.accesstoinsight.org/tipitaka/an/an05/an05.057.than.html | AN 5.57: "I am the owner of my actions"
+  - T2 | https://plato.stanford.edu/entries/buddha/ | SEP: the middle path "is said to avoid nihilisms (such as annihilationism)"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Added by the fact-checker (re-run 2026-12-06) to carry the fifth not_when without the spiritual-bypass label (FC-033). Word as "the texts pair change with effort", and point the User to what they can do and to safety. Keeps company with FC-017 and FC-018 ("this too shall pass" is not a wait-it-out formula).
+
 ## Do-Not-Assert List
 
 - Never present impermanence as a reason to stop grieving, grieve faster or "move on". A recent death, breakup, diagnosis or loss is a "don't use yet" sign (FC-012, FC-013, FC-019).
@@ -327,6 +485,11 @@
 - Never claim bereaved people rated "encouraging recovery" least helpful (Lehman 1986 unverified, dropped).
 - Never name "chronic grief" or any diagnosis to a User (FC-012).
 - Never cite Fung & Carstensen (SARS, 9/11) or Goss & Klass (FC-023).
+- Re-run (2026-12-06): never say "brief death reminders can backfire" or cite Cozzolino 2004 (FC-030); never use the label "spiritual bypass" (FC-033).
+- Never say impermanence talk feeds hopelessness or harms someone with death anxiety as a finding; those not_when entries are cautions, not results (FC-028, FC-031).
+- Never call hopelessness a strong predictor, quote odds ratios, or tell a User they are "at risk" (FC-027). Never name hypochondriasis, health anxiety or panic disorder to a User (FC-029).
+- Never say "the texts warn against clinging, not against love" or "the Buddha said love is fine"; word the attachment correction as non-attachment researchers' reading (FC-026).
+- Never present impermanence as help for intolerance of uncertainty; no study tests it (FC-034).
 
 ## Corrections to the Research
 
@@ -342,9 +505,31 @@
 - R-14: kept with the purposive-sample caveat. SN 22.78 checked in the primary text (SuttaCentral), not only through Anālayo.
 - Added: FC-016 (Siderits, enjoyment can be undercut; Contested), FC-017 (not nihilism), FC-020 (mustard seed is commentary), FC-022 (no direct test).
 - Everyday signs: the "always going to feel like this" sign should rest on FC-002 and FC-010, not FC-011 alone (contested). The "things are going too well" sign may cite FC-003 and FC-008 (hedged) but should mention FC-016. The CAUTION sign stands and is binding (FC-012, FC-013, FC-019).
+- Re-run (2026-12-06, issue 02), R-15 to R-25:
+- R-15 → FC-024: verified live at Access to Insight; SEP cites the same passage (S III.66–8). Solid.
+- R-16 → FC-025: MN 10 quote verified (section B, feelings). Added a scholarly reading the research lacked: Anālayo, "Mindfulness in Early Buddhism" (JBS XI, 2013; Hamburg off-print), which covers the feelings section across the parallels but not the arising-and-passing refrain line by line. Use with hedge, worded as the text's instruction.
+- R-17 → FC-026: both quotes verified in the Frontiers full text. Note the closeness quote concerns non-attachment to personal beliefs. Added Sahdra & Shaver 2013 (abstract, same author) for the "giving and receiving love" reading. The misreading's first half ("the texts warn against clinging, not love or closeness") is cut: Ud 8.8 ("those who have no dear ones have no sufferings") cuts against it and no T2 reading was opened. The correction rests on FC-026 (as researchers' reading) and FC-009.
+- R-18 → FC-027: abstract verified; added "weaker still after adjusting for publication bias" and follow-up length.
+- R-19 → FC-028: cleared only as a cautious safety limitation (Thin, theoretical). The stated effects ("can feed hopelessness", "can be heard as nihilism") are dropped as unsupported.
+- R-20 → FC-029: verified; the abstract says "considered to be a basic fear underlying" as well as "appears to be a basic fear at the core of". Thin, emerging; theory-led.
+- R-21 → FC-030: DO NOT USE. Abstract verified; the research's "brief" vs "longer, concrete" wording is not in the abstract. Many Labs 4 (Klein et al. 2022, Collabra: Psychology) opened at abstract level: the classic mortality-salience effect did not replicate in 17 labs. The research dated Many Labs 4 correctly (2022) but had not opened it.
+- R-22 → FC-031: cleared as a cautious limitation without the Cozzolino clause; rests on FC-029, FC-015 (Anālayo, SN 22.78) and FC-004.
+- R-23 → FC-032: verified; corroborated independently by Verduyn & Lavrijsen (FC-010). Link `rumination`: KEEP.
+- R-24 → FC-033: DO NOT USE, as in the equanimity ledger. Cashwell 2010 re-read this run (OpenAlex): it says the idea "has not been subjected to empirical inquiry" and measures proxies only. The fifth not_when is kept on a new claim, FC-035 (texts pair change with effort and owning one's actions), without the label.
+- R-25 → FC-034: full text verified (g = −.37; IU "too few studies"). Link `intolerance-of-uncertainty`: DROP. Only a conceptual bridge (FC-003), no study, and FC-015 suggests the idea can unsettle someone who already fears an open future.
+- Reflection questions: Q1 rests on FC-002, FC-025 and FC-010 (trim its yes-or-no tail); Q2 and Q3 on FC-003 and FC-024; Q4 on FC-004, FC-008, FC-009 with FC-016; Q5 on FC-002 and FC-016; Q6 on FC-004 and FC-017; Q7 leans on FC-011 (Contested), keep it hedged or drop it.
+- Misreadings: all seven are backed by cleared claims (FC-018, FC-010; FC-017; FC-005, FC-012, FC-019; FC-026, FC-009; FC-006; FC-015; FC-002, FC-017). The attachment one must use the reworded correction above.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-006, FC-012, FC-013, FC-015, FC-022
-- use with hedge: FC-004, FC-005, FC-007, FC-008, FC-009, FC-010, FC-011, FC-014, FC-016, FC-017, FC-021
+- use: FC-001, FC-002, FC-003, FC-006, FC-012, FC-013, FC-015, FC-022, FC-024, FC-032, FC-034
+- use with hedge: FC-004, FC-005, FC-007, FC-008, FC-009, FC-010, FC-011, FC-014, FC-016, FC-017, FC-021, FC-025, FC-026, FC-027, FC-028, FC-029, FC-031, FC-035
 - limitation only: FC-018, FC-019, FC-020
+
+Type needs (concept, re-run 2026-12-06): definitions FC-001, FC-002, FC-024, FC-025. Limitations backing each not_when entry: fresh death, breakup, diagnosis or loss, or told to "move on", FC-012 with FC-013 and FC-019; says nothing matters, nothing will change, or not wanting to be here, FC-028 (with FC-027 and FC-017); strong fear of dying or illness, or a recent serious diagnosis, FC-031 (with FC-029, FC-015 and FC-004); meditation on arising and passing has become frightening, FC-015; "it will pass" used to put up with ongoing harm, FC-035 (with FC-017 and FC-018), with no "spiritual bypass" label. Misreading on not getting attached to people: FC-026 with FC-009. Link `rumination`: FC-032 with FC-010 (a parallel, per FC-022). Link `intolerance-of-uncertainty`: no green-lit support; drop (FC-034 records why).
+
+## Spin-off candidates
+
+- Practice: the five daily recollections (AN 5.57; FC-004), on the sutta's account. No T2 reading of AN 5.57 found yet; overlaps `negative-visualisation`. Safety would need FC-031 and FC-012; dose not checked. Owner to judge whether it is distinct.
+- Practice: watching feelings arise and pass, on MN 10's account (FC-025), with Anālayo 2013 as a partial scholarly reading. Would link `rumination` and `experiential-avoidance` by the idea only; overlaps `urge-surfing`, `body-scan` and `breathing-space`. Needs its own dose and safety sources.
+- Lens (lead only): mental proliferation (papañca, MN 18) as a view on `rumination`. No source opened.
