@@ -158,6 +158,7 @@ domains:
     - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
     - wikisource.org # transcriptions of public-domain editions; tier the edition
     - standardebooks.org # public-domain translations; tier the edition
+    - psykologtidsskriftet.no # Norwegian psychology journal site; also hosts reprints of APA articles by permission; tier the item it holds
     - thetedkarchive.com # unofficial copies of whole books; tier the book, cite the publisher's own page
     - thelatinlibrary.com # transcriptions of public-domain Latin texts; tier the edition
     - penelope.uchicago.edu # LacusCurtius (Bill Thayer): transcriptions of public-domain Loeb editions; tier the edition
