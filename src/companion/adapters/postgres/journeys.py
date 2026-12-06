@@ -593,6 +593,7 @@ class PostgresJourneyRepository:
             ).one_or_none()
         return follow_up_from_row(row) if row is not None else None
 
+
 def reflection_from_row(row: Any) -> Reflection:
     """Read one Reflection from its row.
 
