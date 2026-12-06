@@ -137,6 +137,8 @@ AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
         CuriosityAim.JOURNEY_INVITATION,
     }
 )
+AIMS_LAST_IN_THEIR_GROUP = frozenset({CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP})
+AIMS_WEIGHED_WITH_GUESSES = FORMULATION_AIMS | {CuriosityAim.JOURNEY_INVITATION}
 AIMS_JUDGED_BY_JOURNEY_JUDGING = frozenset({CuriosityAim.JOURNEY_INVITATION})
 AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING = (
     FORMULATION_AIMS | AIMS_JUDGED_BY_JOURNEY_JUDGING
@@ -409,17 +411,17 @@ def due_curiosity_sort_key(
         group, since they wait for an opening or a calm pause), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
         today, then tomorrow, then guesses and Curiosities that share or
-        explore a Formulation, then the rest.
+        explore a Formulation or invite to a Journey stage, then the rest.
     """
     if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
         group = (curiosity.not_after - today).days
-    elif curiosity.guess or curiosity.aim in FORMULATION_AIMS:
+    elif curiosity.guess or curiosity.aim in AIMS_WEIGHED_WITH_GUESSES:
         group = 2
     else:
         group = 3
     return (
         group,
-        curiosity.aim in AIMS_NEVER_ASKED_IN_A_CHECK_IN,
+        curiosity.aim in AIMS_LAST_IN_THEIR_GROUP,
         curiosity.created_at,
     )
 
