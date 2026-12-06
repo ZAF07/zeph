@@ -311,3 +311,10 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `shades-of-grey` round-1 fixes done (alias 'both/and thinking' removed — it names the DBT spin-off) → critic round 2.
 - `shades-of-grey` critic round 2 PASS → owner review.
 - Owner approved and `./kp approve`d `shades-of-grey` ("Seeing the shades of grey", v1, new; targets all-or-nothing-thinking and perfectionism, both hedged). all-or-nothing gap closed. Practices done: 19/22.
+- `musts-to-preferences` written ("Wanting without demanding", 48 claims, 9 labelled steps, targets should-statements hedged), lint PASS → critic round 1.
+- `musts-to-preferences` critic round 1 REVISE (dose time vs steps, 'common belief' wording, plain words) → writer. Spin-offs batch file being gathered (`knowledge_pipeline/batches/2026-12-06-spin-offs.md`).
+- Spin-offs batch written: `knowledge_pipeline/batches/2026-12-06-spin-offs.md` (61 concepts, 73 practices, merged and overlap-checked; placeholders for decentering and tuning-your-feed).
+- `musts-to-preferences` round-1 fixes done (+ I reworded the FC-008 limitation's "common belief") → critic round 2.
+- `decentering` fact-check done (55 claims; independent Buddhist readings added; chatbot trial null), gates pass (I ran them). rumination keep hedged; catastrophising and emotional-reasoning keep hedged by the idea; intolerance-of-uncertainty drop. Dose FC-033 (studies used… no best dose). "Real unfairness is just a thought" caution has no source (FC-049 DO NOT USE) — left out; FC-022 covers real problems in general. → writer.
+- `musts-to-preferences` critic round 2 PASS → owner review.
+- Owner approved and `./kp approve`d `musts-to-preferences` ("Wanting without demanding", v1, new; targets should-statements hedged). should-statements gap closed. Practices done: 20/22.
