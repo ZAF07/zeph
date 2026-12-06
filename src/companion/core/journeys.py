@@ -25,6 +25,7 @@ from companion.core.journey_rules import (
     JourneyLimits,
     OfferedStep,
     apply_user_raised,
+    formulation_of,
     is_due_to_ask_again,
     is_paused_by_tier,
     limits_from,
@@ -118,23 +119,6 @@ class JourneySteps:
 
 
 NO_JOURNEY_STEPS = JourneySteps()
-
-
-def formulation_of(
-    journey: Journey, formulations: Mapping[UUID, Formulation]
-) -> Formulation | None:
-    """Find a Journey's Formulation.
-
-    Args:
-        journey: The Journey.
-        formulations: The User's Formulations, by ID.
-
-    Returns:
-        Its Formulation; None for a Journey with none, or one gone.
-    """
-    if journey.formulation_id is None:
-        return None
-    return formulations.get(journey.formulation_id)
 
 
 def invitation_curiosity(
@@ -564,7 +548,9 @@ def journey_cap_reached(
     return weekly_cap_reached(
         zeph_asks_this_week(
             store.list_asks_since(snapshot.user.id, since),
-            store.list_invitations_raised_since(snapshot.user.id, since),
+            repositories.curiosities.list_invitations_raised_since(
+                snapshot.user.id, since
+            ),
             now,
         ),
         limits_from(snapshot.settings).asks_per_week,
@@ -630,12 +616,13 @@ class JourneySteering:
         journeys = self._repositories.journeys.list_for_user(user_id)
         if not journeys:
             return NO_JOURNEY_STEPS
+        now = self._clock.now()
         offered = steps_to_offer(
             journeys,
             snapshot.tier,
-            self._clock.now(),
+            now,
             struggling,
-            journey_cap_reached(self._repositories, snapshot, self._clock.now()),
+            journey_cap_reached(self._repositories, snapshot, now),
         )
         if not offered:
             return NO_JOURNEY_STEPS

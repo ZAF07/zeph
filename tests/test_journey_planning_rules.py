@@ -315,3 +315,26 @@ def test_a_step_offered_only_if_they_raise_it_is_dropped_when_zeph_raises_it() -
 
     assert form.journey_step is None
     assert form.learning_aim is None
+
+
+def test_a_second_brush_off_on_an_ask_once_more_invitation_closes_it() -> None:
+    paused = apply_no(a_journey(), NOW, LIMITS.pause_after_no)
+    assert paused is not None
+    once = apply_brush_off(paused, NOW)
+    invitation = invitation_curiosity(once, supported(), NOW, ask_again=True)
+    assert invitation is not None
+
+    applied = apply_to_invitation(
+        once,
+        invitation,
+        Judgement(JourneyAnswer.BRUSHED_OFF),
+        NOW,
+        LIMITS,
+        TODAY + timedelta(days=1),
+    )
+
+    assert applied.journey is not None
+    assert applied.journey.status == JourneyStatus.PAUSED
+    assert applied.journey.pause_until is None
+    assert applied.invitation is not None
+    assert applied.invitation.state == CuriosityState.CLOSED

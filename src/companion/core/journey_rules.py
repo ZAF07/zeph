@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.models import (
+    Formulation,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
@@ -117,6 +118,23 @@ class OfferedStep:
     step: JourneyStep
     only_if_they_raise: bool
     follow_up_due: bool
+
+
+def formulation_of(
+    journey: Journey, formulations: Mapping[UUID, Formulation]
+) -> Formulation | None:
+    """Find a Journey's Formulation.
+
+    Args:
+        journey: The Journey.
+        formulations: The User's Formulations, by ID.
+
+    Returns:
+        Its Formulation; None for a Journey with none, or one gone.
+    """
+    if journey.formulation_id is None:
+        return None
+    return formulations.get(journey.formulation_id)
 
 
 def limits_from(settings: PlatformSettings) -> JourneyLimits:
@@ -229,7 +247,7 @@ def with_step(
 
 
 def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
-    """Mark a step in progress, as a reply takes it.
+    """Mark a step in progress, as a reply takes it; an agreed time is used up.
 
     Args:
         journey: The Journey.
@@ -237,13 +255,15 @@ def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
         now: When it starts.
 
     Returns:
-        The Journey with that step in progress.
+        The Journey with that step in progress and no agreed time left.
     """
     return with_step(
         journey,
         step_id,
         now,
-        lambda step: replace(step, status=JourneyStepStatus.IN_PROGRESS),
+        lambda step: replace(
+            step, status=JourneyStepStatus.IN_PROGRESS, scheduled_at=None
+        ),
     )
 
 
@@ -285,9 +305,10 @@ def reach_step(
         outcome: What came of it, in a short line; None for nothing said.
 
     Returns:
-        The Journey with that step reached, ended if nothing is left open.
+        The Journey with that step reached and its brush-offs cleared (they
+        count per step), ended if nothing is left open.
     """
-    return with_step(
+    reached = with_step(
         journey,
         step_id,
         now,
@@ -299,6 +320,7 @@ def reach_step(
             outcome=outcome,
         ),
     )
+    return replace(reached, brush_offs=0)
 
 
 def skip_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:

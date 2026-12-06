@@ -3711,6 +3711,30 @@ class PostgresCuriosityRepository:
             ).all()
         return [_to_curiosity(row) for row in rows]
 
+    def list_invitations_raised_since(
+        self, user_id: UUID, since: datetime
+    ) -> list[datetime]:
+        """List when a User's stage invitation Curiosities were asked since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            When each was raised, oldest first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities.c.raised_at)
+                .where(
+                    curiosities.c.user_id == user_id,
+                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION.value,
+                    curiosities.c.raised_at >= since,
+                )
+                .order_by(curiosities.c.raised_at)
+            ).all()
+        return [row.raised_at for row in rows]
+
     def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
         """List every one of a User's Journey invitation Curiosities.
 

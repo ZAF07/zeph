@@ -401,3 +401,23 @@ def test_who_raised_a_step_decides_whether_it_counts_toward_the_cap(
     offered = replace(offered_step(0), follow_up_due=follow_up_due)
 
     assert raiser_for(offered, raised_by_user) == expected
+
+
+def test_taking_a_step_at_its_agreed_time_uses_the_time_up() -> None:
+    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+
+    taken = start_step(due, due.steps[0].id, NOW)
+
+    assert taken.steps[0].scheduled_at is None
+    [offered] = offer([taken], cap_reached=True)
+    assert not offered.follow_up_due
+    assert offered.only_if_they_raise
+
+
+def test_brush_offs_count_per_step_and_clear_when_a_step_is_reached() -> None:
+    once = apply_brush_off(started(), NOW)
+
+    reached = reach_step(once, once.steps[0].id, NOW, None)
+
+    assert reached.brush_offs == 0
+    assert apply_brush_off(reached, NOW).status == JourneyStatus.ACTIVE

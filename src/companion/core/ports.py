@@ -1364,7 +1364,9 @@ class JourneyRepository(Protocol):
         """
         ...
 
-    def delete_declined(self, journey: Journey, declined_at: datetime) -> None:
+    def delete_and_remember_decline(
+        self, journey: Journey, declined_at: datetime
+    ) -> None:
         """Delete a Journey the User said a second "no" to, and remember the "no".
 
         Its steps and any Curiosity about them go with it. Its Formulation
@@ -1418,20 +1420,6 @@ class JourneyRepository(Protocol):
 
         Returns:
             Its asks, oldest first.
-        """
-        ...
-
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
         """
         ...
 
@@ -1834,6 +1822,20 @@ class CuriosityRepository(Protocol):
 
         Returns:
             The Curiosities, whatever their state, the first made first.
+        """
+        ...
+
+    def list_invitations_raised_since(
+        self, user_id: UUID, since: datetime
+    ) -> list[datetime]:
+        """List when a User's stage invitation Curiosities were asked since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            When each was raised, oldest first.
         """
         ...
 

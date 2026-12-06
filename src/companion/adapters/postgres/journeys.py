@@ -7,14 +7,12 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from companion.adapters.postgres.tables import (
-    curiosities,
     declined_journeys,
     journey_asks,
     journey_steps,
     journeys,
 )
 from companion.core.models import (
-    CuriosityAim,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
@@ -194,7 +192,9 @@ class PostgresJourneyRepository:
                     )
                 )
 
-    def delete_declined(self, journey: Journey, declined_at: datetime) -> None:
+    def delete_and_remember_decline(
+        self, journey: Journey, declined_at: datetime
+    ) -> None:
         """Delete a Journey the User said a second "no" to, and remember the "no".
 
         Its steps and any Curiosity about them go with it. Its Formulation
@@ -292,30 +292,6 @@ class PostgresJourneyRepository:
                 .order_by(journey_asks.c.asked_at)
             ).all()
         return [ask_from_row(row) for row in rows]
-
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities.c.raised_at)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION.value,
-                    curiosities.c.raised_at >= since,
-                )
-                .order_by(curiosities.c.raised_at)
-            ).all()
-        return [row.raised_at for row in rows]
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete all of a User's Journeys.

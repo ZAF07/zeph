@@ -13,7 +13,6 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from enum import StrEnum
-from typing import Any
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
@@ -24,6 +23,8 @@ from companion.core.journey_rules import (
     accept_invitation,
     apply_brush_off,
     apply_no,
+    formulation_of,
+    is_held_by_brush_offs,
     limits_from,
     reach_step,
     schedule_step,
@@ -150,7 +151,7 @@ def list_items_raised(
                 JourneyItem(
                     journey=journey,
                     step=steps[curiosity.journey_step_id],
-                    formulation=formulation_for(journey, formulations),
+                    formulation=formulation_of(journey, formulations),
                     invitation=curiosity,
                 )
             )
@@ -161,27 +162,10 @@ def list_items_raised(
                 JourneyItem(
                     journey=journey,
                     step=steps[step_id],
-                    formulation=formulation_for(journey, formulations),
+                    formulation=formulation_of(journey, formulations),
                 )
             )
     return dict(enumerate(items, start=1))
-
-
-def formulation_for(
-    journey: Journey, formulations: Mapping[UUID, Formulation]
-) -> Formulation | None:
-    """Find a Journey's Formulation.
-
-    Args:
-        journey: The Journey.
-        formulations: The User's Formulations, by ID.
-
-    Returns:
-        Its Formulation; None for none.
-    """
-    if journey.formulation_id is None:
-        return None
-    return formulations.get(journey.formulation_id)
 
 
 def describe_item(number: int, item: JourneyItem) -> str:
@@ -243,7 +227,7 @@ def describe_items_to_judge(
     )
 
 
-def read_time(value: Any, time_zone: str | None) -> datetime | None:
+def read_time(value: object, time_zone: str | None) -> datetime | None:
     """Read a time the judging call gave, in the User's time zone.
 
     Args:
@@ -382,7 +366,7 @@ def apply_to_invitation(
         return AppliedJudgement(
             journey=brushed,
             invitation=invitation_after(
-                invitation, brushed.status != journey.status, ask_again_from
+                invitation, is_held_by_brush_offs(brushed), ask_again_from
             ),
         )
     return AppliedJudgement(
@@ -558,7 +542,7 @@ class JourneyJudge:
         originals = {item.journey.id: item.journey for item in items.values()}
         for journey_id, journey in current.items():
             if journey is None:
-                store.delete_declined(originals[journey_id], now)
+                store.delete_and_remember_decline(originals[journey_id], now)
             else:
                 store.save(journey)
 
