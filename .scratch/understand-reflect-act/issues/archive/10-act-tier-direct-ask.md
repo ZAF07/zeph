@@ -1,6 +1,6 @@
 # 10 — An Act Tier User asks for help directly
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: 08
 
@@ -31,13 +31,27 @@ The User's choice:
 
 ## Acceptance criteria
 
-- [ ] An Act User with no Formulation asking for help gets the "no Formulation" lines in the Reply Plan input; an Understand User asking the same doesn't (test)
-- [ ] "Start now" stores an Observation at once and a Formulation tied to it with no Pattern, Exploring, linking only a construct or mechanism; recognised is not set (webhook test)
-- [ ] None fits: no Formulation; the reply input says to say so and offer practices (test)
-- [ ] "Another time, Saturday morning" stores a Follow-up that 08 sends (test)
-- [ ] "Practices now" starts an Act Journey at pick a practice (test; or Comments explaining the wait for 09)
-- [ ] `/run`: as an Act User, ask "what can I do about always saying yes to everyone?", choose start now, and the database shows the Observation and an Exploring Formulation linked to a construct or mechanism; the reply shares it
-- [ ] All checks pass (paste output)
+- [x] An Act User with no Formulation asking for help gets the "no Formulation" lines in the Reply Plan input; an Understand User asking the same doesn't (test)
+  - Tests: `test_act_tier_direct_ask.py::test_an_act_user_asking_for_help_is_shown_the_no_formulation_lines`, `::test_an_understand_user_asking_the_same_is_not_shown_them`, `::test_an_understand_users_act_ask_is_ignored`, `::test_a_struggling_act_user_is_not_shown_them`, `::test_the_first_ask_offers_the_choice_in_the_spirit_of_the_lines`.
+  - `/run` (worktree stack, real models, 6 Dec 2026): Act User's 2 Reply Plan inputs both held "you have no possible reason on this topic" and the line "There are a few things I could suggest you try right now"; the Understand User's 1 held neither (`model_calls` content). The Act reply offered the choice ("Want those now? Or would you rather look at why the yes comes so fast…"); the Understand User got a plain helpful answer, no upsell.
+- [x] "Start now" stores an Observation at once and a Formulation tied to it with no Pattern, Exploring, linking only a construct or mechanism; recognised is not set (webhook test)
+  - Tests: `::test_start_now_keeps_an_observation_and_an_exploring_formulation_at_once` (a close practice is never shown to the call), `::test_this_is_me_before_it_was_told_is_not_read_as_recognised`, `::test_a_link_to_knowledge_not_shown_is_refused`, `::test_words_kept_at_once_count_as_this_conversations_never_earlier`, `::test_at_conversation_end_the_kept_words_never_give_a_second_observation`; rules in `test_act_ask_rules.py`.
+- [x] None fits: no Formulation; the reply input says to say so and offer practices (test)
+  - Test: `::test_none_fits_makes_no_formulation_and_says_so`.
+  - `/run`: with `formulation_knowledge_entries` set to 0 for one try (restored after), the "Formulation made at once" call was shown "Knowledge entries you may link (only these): None." and answered `{"formulation": null}`; no Formulation was stored, the Observation was, and the reply's instructions held "no idea you know fits what they described". The reply model asked questions instead of saying it plainly, so the line was made "part of the plan, not an extra to leave out".
+- [x] "Another time, Saturday morning" stores a Follow-up that 08 sends (test)
+  - Tests: `::test_another_time_saturday_morning_stores_a_follow_up_that_is_sent`, `::test_saying_yes_to_the_follow_up_makes_the_formulation_from_the_kept_words`, `::test_a_yes_to_the_follow_up_that_fails_keeps_the_understand_journey`, `::test_another_time_said_twice_makes_one_understand_journey`, `::test_another_time_with_a_quote_not_in_their_texts_keeps_nothing`, `::test_home_shows_an_understand_journey_with_what_they_asked_help_with`; `test_direct_ask_journey_rules.py`.
+  - `/run`: "I'd like to look at why, but not today. saturday morning, 9am?" → an Understand Journey (step Start understanding in progress, its Observation linked, a Journey ask raised by the User); at Conversation end Journey judging answered `"time": "2026-12-12 09:00"` and the step stored Sat 12 Dec 09:00 Singapore; with that time moved to now, the job sent the Follow-up (`journey_follow_ups.covered` "Understand, step Start understanding"). "yeah let's do it now" then made an Exploring Formulation from the Journey's Observation (people-pleasing, a construct), the reply told it, the step was reached and the Journey ended; no second Observation, no Pattern.
+- [x] "Practices now" starts an Act Journey at pick a practice (test; or Comments explaining the wait for 09)
+  - Test: `::test_practices_now_starts_an_act_journey_at_pick_a_practice`; rules in `test_direct_ask_journey_rules.py`. Comments ("Notes for later issues") say how 09 connects it.
+  - `/run`: "just the practical stuff please, practices now" → the reply gave three practices; an Act Journey with no Formulation: choose a change skipped, pick a practice in progress, the rest pending.
+- [x] `/run`: as an Act User, ask "what can I do about always saying yes to everyone?", choose start now, and the database shows the Observation and an Exploring Formulation linked to a construct or mechanism; the reply shares it
+  - Worktree stack with the logging chat channel and real models (deepseek-v4.1-flash), 6 Dec 2026. Reply Plan 2's `act_ask`: `understand: "now"`, quote "what can I do about always saying yes to everyone?". Database: an Observation (behaviour, that quote, `message_id` = that message); a Formulation `exploring`, no Pattern, `observation_id` = it, shared, `recognised_at` empty, linked to `people-pleasing` (construct), its Observation as supporting evidence. The "Formulation made at once" call (4.8 s) was shown only constructs and mechanisms (People-pleasing, "Should" statements, Rejection sensitivity, Safety behaviours, Emotional reasoning). The reply said: "A lot of the time saying yes isn't really about the other person — it's that a no feels like it leaves someone unhappy with you… How does that sit with you?"
+  - Found and fixed in `/run`: words kept mid-Conversation counted as an earlier Observation, so one Conversation started a Pattern; the Reply Plan sometimes missed the answer to the choice (later Reply Plans now see the choice offered). After the rebase on 07, a fresh database (migration 0147) ran ask → another time → later replies with the Understand step offered, no errors.
+- [x] All checks pass (paste output)
+  - `uv run pytest`: 2840 passed, 1 failed (`test_reflections_migration`: issue 07's prompt fixture had moved with my migration renumber); fixed, then `test_reflections_migration.py` + `test_act_tier_direct_ask_migration.py`: 9 passed.
+  - `uv run ruff check src tests`: All checks passed! · `uv run ruff format --check src tests`: 541 files already formatted · `uv run mypy src`: Success: no issues found in 319 source files.
+  - `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`: exit 0, Test Files 134 passed, Tests 926 passed. No page changed (pixel test not needed; Home's new Copy keys aren't in a design reference).
 
 ## Notes
 
