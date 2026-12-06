@@ -96,4 +96,4 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <to be filled in>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed (`4b17b1f2..95e48548`). Code: `491bd9de` (Reflect steps, lens, Origins route and claim, Reflections, Home cards, Journey judging Eval, docs; the branch was squashed into this one commit to rebase on issue 08), `45e5fa13` (migration renumbered 0146, deploy guide entry), `eb98f7e9` (format), `95e48548` (after the rebase: 08's seed prompt copies restored, Origins Follow-ups due; bugs 12 and 13 filed).
