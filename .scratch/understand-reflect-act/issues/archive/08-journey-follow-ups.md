@@ -75,4 +75,4 @@ Blocked by: 06
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <filled in after merge>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed. Code: `87fc8263` (Follow-up job, rules, own table, Check-in skip window and listing, steering notes, moved times, judging and Reply Plan prompt fixes found in /run, settings, Dashboard), `d69d7520` (code review fixes: no double send when a reply is planned, a Check-in Pause holds a time come mid-Conversation, cleanups; open issues told to build prompts on prod's text). Close-out: `ebf9398b` (evidence, criteria ticked, issue archived), `36477749` (ADR-0043 consequences).
