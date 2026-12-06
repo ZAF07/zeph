@@ -250,3 +250,8 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - tiers.yaml suggestions not applied (each needs care): 10.1525 (UC Press) as T1; accesstoinsight.org author books as T2; OUP chapter sub-prefixes as T2.
 - `evening-review` critic round 2 PASS → owner review. Started `mastery-experiences` research.
 - Owner approved and `./kp approve`d `evening-review` (v2, targets shame-and-guilt hedged). Practices done: 8/17.
+- `examining-impressions` written, lint PASS → critic round 1. `gratitude-practice` written (targets empty), lint PASS → critic round 1. `behavioural-experiments` round-1 fixes done → critic round 2.
+- Rule learned: tell every agent to write scratch files ONLY in the session scratchpad (two writers left scratch scripts in knowledge_pipeline/; I moved them).
+- `behavioural-experiments` critic round 2: one phrase (FC-020 "in treatment" → "clinical-level low mood"); I fixed it, lint PASS → owner review. Started the all-or-nothing-thinking + should-statements gap searches.
+- `gratitude-practice` critic round 1 REVISE (dose 5-min wording, step 7 as suggestion, plain words) → writer. `examining-impressions` critic round 1 REVISE (add FC-031 claim behind steps 1 and 6) → writer.
+- Owner approved and `./kp approve`d `behavioural-experiments` (v1, new; targets safety-behaviours, catastrophising, mind-reading). Practices done: 9/17. `closeness-conversation` written, lint PASS → critic round 1.
