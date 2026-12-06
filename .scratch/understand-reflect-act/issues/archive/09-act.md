@@ -103,4 +103,4 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <filled in after the merge>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed (`fa633ff8..c0cffdff`). Code: `ca37371f` (start Act invitation, every Act step with its own knowledge fields, Change Plans, Act judging and Reviews by meaning, Follow-ups for each try and the Review, issue 10's practices-now Journey gets a Change Plan, Home "Your change plans", Eval cases, migration 0148, docs), `786e543e` (code review fixes: missed last try, part of life ends the Journey, Review only "reached", start Act lines while struggling, React keys), `469294d2` (found in /run: invitation Aim fits both stages), `9373dc3a` (found in /run: practices found by meaning and by words). Close-out: `c0cffdff` (evidence, criteria ticked, issue archived; CONTEXT).
