@@ -1,0 +1,1389 @@
+{
+  "framework": {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  "item": {
+    "slug": "akrasia",
+    "name": "Akrasia (acting against your own better judgement)",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "In philosophy, akrasia (often called weakness of will) is freely and knowingly doing one thing while judging that another option, open to you at the time, would be better. It is narrower than any gap between plans and actions: the clash is with your own judgement in that moment, not forgetting, a lack of time or means, or a plan that was never clear.",
+    "explanation": "From the inside it often sounds like \"I knew I shouldn't, but I did it anyway\": the extra drink, the late night, the sharp text, while part of them was saying no. On Aristotle's view, the akratic person (someone acting this way) has good aims: they act against their own choice because of a strong feeling, usually regret it, and can change, so it is not the same as not caring or being a bad person. Philosophers still disagree about what is going on, and Socrates, as Plato tells it, held that it cannot really happen at all. This is a lens to reflect with, not a measured trait or a treatment. Zeph could explore what the person judged was best and whose standard that was, what pulled them the other way, whether they thought it through or acted before thinking, and how real the knowing felt in the moment.",
+    "mechanism": "How it happens is a matter of views, not findings. On Aristotle's view, a feeling or appetite pulls against reasoned choice, and the person \"knows\" only in a way, like someone half asleep or drunk: their general knowledge is not active in that moment, and their words can be like an actor's lines. He described two kinds: weakness, where someone thinks it through and then fails to stand by it, and impetuosity, where feeling leads before they think; he added that people who see it coming are not carried off. Psychology offers parallels, not tests of akrasia: changing what people intend changes what they do only partly, and in one week-long study of everyday desires, the situation mattered relatively more at the point of resisting and acting.",
+    "components": [
+      {
+        "name": "The better judgement",
+        "description": "What the person themselves judged was best at the time, with that option really open to them."
+      },
+      {
+        "name": "The pull",
+        "description": "On Aristotle's view, a feeling or appetite in the moment that works against the reasoned choice."
+      },
+      {
+        "name": "Weakness",
+        "description": "Aristotle's first kind: thinking it through and deciding, then, because of feeling, not standing by the decision."
+      },
+      {
+        "name": "Impetuosity",
+        "description": "Aristotle's second kind: being led by feeling before there is any thinking it through."
+      },
+      {
+        "name": "Knowing only in a way",
+        "description": "On Aristotle's view, the knowledge is there but not active in the moment, like the words of someone half asleep."
+      }
+    ],
+    "indicators": [
+      "says \"I knew I shouldn't, but I did it anyway\" about a specific choice, like a drink, a text to an ex, staying up late or skipping the gym",
+      "describes making a clear plan the night before, then doing the other thing in the moment and regretting it",
+      "says \"I didn't even stop to think, I just did it\" after snapping at someone or buying something",
+      "says \"I knew it in my head, but it didn't feel real at the time\"",
+      "asks \"why do I keep doing what I know is bad for me?\"",
+      "keeps breaking the same resolution, like bed by eleven, and says each time \"I knew right then I should stop\"",
+      "calls themselves weak, lazy or hopeless after not doing what they had judged was best",
+      "puts off a task they had decided to start, while saying they know the delay is making things worse"
+    ],
+    "applicability": [
+      "When a person describes a specific moment where they did one thing while judging another was better, and is puzzled or hard on themselves about it.",
+      "When they call themselves weak, lazy or a bad person for not following their own judgement, and a kinder, more curious way of seeing it might help.",
+      "When they keep breaking the same resolution and want to understand the moment it breaks, not just try harder.",
+      "When they put off something they had clearly judged they should start, as a lens on that moment only: on Stroud's view, procrastination is not simply akrasia, so Zeph never says it is."
+    ],
+    "limitations": [
+      "A philosophical idea, not a measured trait or a tested method: no study was found that tests whether reflecting on akrasia helps people. The psychology on the gap between intending and doing, and on everyday temptations, is a parallel only; Zeph never says \"studies show akrasia\".",
+      "Myth: \"akrasia means I'm weak, lazy or a bad person\". On Aristotle's view the akratic person has good aims, regrets the act and can change, unlike someone who acts badly by choice; and Henden argues the loss of control in addiction is not a weak will. The very name \"weakness of will\" and old moral talk about idleness feed the myth.",
+      "Not every lapse is akrasia. Many gaps between intending and doing come from forgetting, missed chances, vague plans, hard goals, or too little time, money or help, with no clash with a present judgement. On Holton's view, as SEP describes it, everyday \"weakness of will\" is breaking a resolution over time, which differs from akrasia.",
+      "Often confused with procrastination. On Stroud's view, procrastination is not simply akrasia: it unfolds over time and often involves vague or missing plans; Arpaly doubts this where a very specific plan was made. Zeph never says procrastination is akrasia or that Aristotle explains it.",
+      "The idea that willpower is a fuel tank that runs out is contested: it did not hold up in a large replication across 23 labs, and SEP says it has increasingly come under question, though defenders say other methods still show effects. Zeph should not tell people they simply need more willpower.",
+      "\"If I really knew it was bad, I wouldn't do it, so I must not care\" follows Socrates' view, one side of an old debate. Aristotle and many later philosophers hold that you can know and still act otherwise; Zeph never says the person does not care.",
+      "Going against your judgement is not always wrong, on some philosophers' views: as SEP describes it, Arpaly and McIntyre argue the judgement itself can be wrong, while Davidson held such acts are always irrational. A famous example in the debate is Huck Finn, who did not turn in his friend Jim despite his conscience. This is contested.",
+      "Not the same as addiction or compulsions. Whether addiction is a form of akrasia is disputed (Heather argues it is an extreme form; Henden argues the weak-will reading is mistaken), and compulsions are acts done to get rid of anxiety. Both need different help (see not_when)."
+    ],
+    "aliases": [
+      "weakness of will",
+      "weakness of the will",
+      "incontinence (Aristotle's word in English translations)",
+      "acting against your better judgement",
+      "acting against your better judgment",
+      "akratic action"
+    ],
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What did you judge was the better thing to do, and when did you decide it?",
+        "about": "The better judgement: what the person themselves thought was best, and whether it was settled before the moment."
+      },
+      {
+        "question": "What was pulling you the other way at that moment?",
+        "about": "The feeling or desire that, on Aristotle's view, wins out against the reasoned choice."
+      },
+      {
+        "question": "Which fits that moment better: thinking it through and then not following it, or acting before there was time to think?",
+        "about": "Aristotle's two kinds of akrasia, weakness and impetuosity, without pushing either one."
+      },
+      {
+        "question": "How real did that knowing feel in the moment itself, compared with afterwards?",
+        "about": "Aristotle's view that the knowledge is there only in a way, not active in the moment."
+      },
+      {
+        "question": "Who set the standard you feel you went against?",
+        "about": "Whether the judgement is really their own and fair, since some philosophers hold it can be wrong."
+      },
+      {
+        "question": "When does this gap tend to show up: which places, people or feelings?",
+        "about": "The part the situation plays, as a parallel from research on everyday temptations."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "It means I'm weak, lazy or just a bad person.",
+        "correction": "On Aristotle's view the akratic person has good aims, regrets the act and can change; he sets them apart from people who act badly by choice."
+      },
+      {
+        "misreading": "If I really knew it was bad, I wouldn't do it, so deep down I must not care.",
+        "correction": "That is Socrates' view, one side of an old debate; Aristotle and many later philosophers hold you can know and still act otherwise, because the knowing may not be active in the moment."
+      },
+      {
+        "misreading": "I just need more willpower, and willpower runs out like fuel.",
+        "correction": "The fuel-tank idea did not hold up in a large replication, though some still defend it. On Aristotle's view, people who see the moment coming are less often carried off by feeling before they think."
+      },
+      {
+        "misreading": "Every time I don't follow through on something, that's akrasia.",
+        "correction": "Many gaps come from forgetting, vague plans, hard tasks or too little time and money, not from acting against a clear judgement in the moment; on Stroud's view, procrastination is not simply akrasia either."
+      },
+      {
+        "misreading": "Acting against my better judgement is always the wrong thing to do.",
+        "correction": "Some philosophers argue the judgement itself can be wrong or borrowed; a famous example in the debate is Huck Finn, who did not turn in his friend Jim. Others, like Davidson as SEP describes him, disagree."
+      },
+      {
+        "misreading": "The goal is to force myself to obey my judgement every time.",
+        "correction": "On Aristotle's view, forcing yourself beats giving in but is not the ideal; the ideal is coming to want what you judge best, so feeling and reason agree."
+      },
+      {
+        "misreading": "Akrasia, addiction and compulsions are all the same thing.",
+        "correction": "Whether addiction is akrasia is disputed, and compulsions are acts people feel driven to do to get rid of anxiety; each needs different help."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person describes drinking, drugs, gambling or another habit they cannot stop despite trying hard, and it is harming their health, money or relationships.",
+        "why": "A weakness-of-will frame could add blame here, and blame can leave people feeling ashamed and make change harder; whether this even counts as akrasia is disputed. Set the lens aside, stay warm, and gently suggest a professional or a support service.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "The person describes checking, washing, counting or mental rituals they feel driven to do to calm anxiety, and says they know it is too much.",
+        "why": "This can look like akrasia, but the lens may not suit acts done to get rid of an anxious urge, and calling it weak will could add blame. Help that works exists and people often wait a long time to seek it, so gently suggest talking to a professional.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "The person sounds low for a long time, has lost interest in things they used to enjoy, can't get going and is very hard on themselves.",
+        "why": "Losing drive can be part of feeling low for a long time, and a weakness-of-will frame could add to harsh self-blame, which is hard to shift and can put people off seeking help. Respond warmly, set the lens aside and gently suggest a professional.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "The person describes trouble starting, finishing or keeping track of tasks in every part of life, for as long as they can remember.",
+        "why": "This may be more than akrasia, and a weakness frame may not suit it: wrong ideas about attention difficulties add stigma and can delay help. Never guess a cause; avoid the weakness frame and, if it fits, gently suggest a professional.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "The better judgement they say they went against sounds like a harsh rule or someone else's demand, like eat less, work every evening or never say no.",
+        "why": "Treating that rule as the standard could make it stronger, and some philosophers hold the judgement itself can be wrong. First explore whose standard it is and whether it is fair, before using the lens.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "They did not follow through because of too little time, money, energy or help, illness, or a plan that was never clear.",
+        "why": "That is not acting against their judgement, so the lens could blame them for a real limit. Help with the practical problem instead.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "The person wants proof that thinking about akrasia works, or asks for it as a treatment or a fix.",
+        "why": "No study was found that tests whether reflecting on akrasia helps, so it may not suit what they want. Offer it only as one way of seeing, and be honest that it is a view, not a tested method.",
+        "fact_check_id": "FC-024"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "procrastination-as-mood-repair"
+    ]
+  },
+  "sources": [
+    {
+      "key": "aristotle-ne-7-ross",
+      "title": "Nicomachean Ethics, Book VII (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.7.vii.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908. Ross translates akrasia as \"incontinence\"."
+      }
+    },
+    {
+      "key": "plato-protagoras-352c-lamb",
+      "title": "Protagoras, section 352c (tr. W. R. M. Lamb)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1967,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0178:text=Prot.:section=352c",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. R. M. Lamb",
+        "note": "Loeb Classical Library, 1967."
+      }
+    },
+    {
+      "key": "plato-protagoras-358c-lamb",
+      "title": "Protagoras, section 358c (tr. W. R. M. Lamb)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1967,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0178:text=Prot.:section=358c",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. R. M. Lamb",
+        "note": "Loeb Classical Library, 1967."
+      }
+    },
+    {
+      "key": "stroud-svirsky-sep-weakness-will",
+      "title": "Weakness of Will",
+      "authors": [
+        "Sarah Stroud",
+        "Larisa Svirsky"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/weakness-will/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 14 May 2008, substantive revision 18 Sept 2025."
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2001, revised 11 Aug 2026. Section 7, Akrasia."
+      }
+    },
+    {
+      "key": "may-holton-2012",
+      "title": "What in the world is weakness of will?",
+      "authors": [
+        "Joshua May",
+        "Richard Holton"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s11098-010-9651-8",
+      "url": "https://doi.org/10.1007/s11098-010-9651-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Philosophical Studies",
+        "note": "Online 2010; in print 2012, volume 157."
+      }
+    },
+    {
+      "key": "webb-sheeran-2006",
+      "title": "Does changing behavioral intentions engender behavior change? A meta-analysis of the experimental evidence",
+      "authors": [
+        "Thomas L. Webb",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2006,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.132.2.249",
+      "url": "https://doi.org/10.1037/0033-2909.132.2.249",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "sheeran-webb-2016",
+      "title": "The intention-behavior gap",
+      "authors": [
+        "Paschal Sheeran",
+        "Thomas L. Webb"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1111/spc3.12265",
+      "url": "https://doi.org/10.1111/spc3.12265",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social and Personality Psychology Compass",
+        "note": "Author copy read: https://eprints.whiterose.ac.uk/id/eprint/107519/3/The%20Intention-Behavior%20Gap%20R1.pdf"
+      }
+    },
+    {
+      "key": "hofmann-2012",
+      "title": "Everyday temptations: An experience sampling study of desire, conflict, and self-control",
+      "authors": [
+        "Wilhelm Hofmann",
+        "Roy F. Baumeister",
+        "Georg Förster",
+        "Kathleen D. Vohs"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0026545",
+      "url": "https://doi.org/10.1037/a0026545",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "stroud-2010",
+      "title": "Is procrastination weakness of will?",
+      "authors": [
+        "Sarah Stroud"
+      ],
+      "publication_year": 2010,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780195376685.003.0003",
+      "url": "https://doi.org/10.1093/acprof:oso/9780195376685.003.0003",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Thief of Time: Philosophical Essays on Procrastination",
+        "editors": "Chrisoula Andreou and Mark D. White"
+      }
+    },
+    {
+      "key": "arpaly-2010",
+      "title": "The Thief of Time: Philosophical Essays on Procrastination (review)",
+      "authors": [
+        "Nomy Arpaly"
+      ],
+      "publication_year": 2010,
+      "type": "website",
+      "doi": null,
+      "url": "https://ndpr.nd.edu/news/the-thief-of-time-philosophical-essays-on-procrastination/",
+      "publisher": "Notre Dame Philosophical Reviews, University of Notre Dame",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Notre Dame Philosophical Reviews"
+      }
+    },
+    {
+      "key": "hagger-2016",
+      "title": "A multilab preregistered replication of the ego-depletion effect",
+      "authors": [
+        "M. S. Hagger",
+        "N. L. D. Chatzisarantis",
+        "H. Alberts"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/1745691616652873",
+      "url": "https://doi.org/10.1177/1745691616652873",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science",
+        "author_note": "Crossref gives only initials for first names, so initials are kept. First 3 of 64 authors listed."
+      }
+    },
+    {
+      "key": "henden-2016",
+      "title": "Addiction, compulsion, and weakness of the will",
+      "authors": [
+        "Edmund Henden"
+      ],
+      "publication_year": 2016,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780198727224.003.0007",
+      "url": "https://doi.org/10.1093/acprof:oso/9780198727224.003.0007",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Addiction and Choice",
+        "editors": "Nick Heather and Gabriel Segal"
+      }
+    },
+    {
+      "key": "steel-2007",
+      "title": "The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure",
+      "authors": [
+        "Piers Steel"
+      ],
+      "publication_year": 2007,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.133.1.65",
+      "url": "https://doi.org/10.1037/0033-2909.133.1.65",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "sirois-2014",
+      "title": "Procrastination and stress: Exploring the role of self-compassion",
+      "authors": [
+        "Fuschia M. Sirois"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2013.763404",
+      "url": "https://doi.org/10.1080/15298868.2013.763404",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "wohl-2010",
+      "title": "I forgive myself, now I can study: How self-forgiveness for procrastinating can reduce future procrastination",
+      "authors": [
+        "Michael J. A. Wohl",
+        "Timothy A. Pychyl",
+        "Shannon H. Bennett"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2010.01.029",
+      "url": "https://doi.org/10.1016/j.paid.2010.01.029",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "heather-2020",
+      "title": "The concept of akrasia as the foundation for a dual systems theory of addiction",
+      "authors": [
+        "Nick Heather"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1016/j.bbr.2020.112666",
+      "url": "https://doi.org/10.1016/j.bbr.2020.112666",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural Brain Research"
+      }
+    },
+    {
+      "key": "kelly-westerhoff-2010",
+      "title": "Does it matter how we refer to individuals with substance-related conditions? A randomized study of two commonly used terms",
+      "authors": [
+        "John F. Kelly",
+        "Cassandra M. Westerhoff"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.drugpo.2009.10.010",
+      "url": "https://doi.org/10.1016/j.drugpo.2009.10.010",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Drug Policy"
+      }
+    },
+    {
+      "key": "pickard-2017",
+      "title": "Responsibility without blame for addiction",
+      "authors": [
+        "Hanna Pickard"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s12152-016-9295-2",
+      "url": "https://doi.org/10.1007/s12152-016-9295-2",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroethics"
+      }
+    },
+    {
+      "key": "stein-2019",
+      "title": "Obsessive-compulsive disorder",
+      "authors": [
+        "Dan J. Stein",
+        "Daniel L. C. Costa",
+        "Christine Lochner",
+        "Euripedes C. Miguel",
+        "Y. C. Janardhan Reddy",
+        "Roseli G. Shavitt",
+        "Odile A. van den Heuvel",
+        "H. Blair Simpson"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1038/s41572-019-0102-3",
+      "url": "https://doi.org/10.1038/s41572-019-0102-3",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Reviews Disease Primers"
+      }
+    },
+    {
+      "key": "treadway-zald-2011",
+      "title": "Reconsidering anhedonia in depression: Lessons from translational neuroscience",
+      "authors": [
+        "Michael T. Treadway",
+        "David H. Zald"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1016/j.neubiorev.2010.06.006",
+      "url": "https://doi.org/10.1016/j.neubiorev.2010.06.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews"
+      }
+    },
+    {
+      "key": "werner-2019",
+      "title": "The clinical trait self-criticism and its relation to psychopathology: A systematic review - Update",
+      "authors": [
+        "Antonia M. Werner",
+        "Ana N. Tibubos",
+        "Sonja Rohrmann",
+        "Neele Reiss"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.jad.2018.12.069",
+      "url": "https://doi.org/10.1016/j.jad.2018.12.069",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "clement-2015",
+      "title": "What is the impact of mental health-related stigma on help-seeking? A systematic review of quantitative and qualitative studies",
+      "authors": [
+        "S. Clement",
+        "O. Schauman",
+        "T. Graham"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1017/S0033291714000129",
+      "url": "https://doi.org/10.1017/S0033291714000129",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine",
+        "author_note": "Crossref gives only initials for first names, so initials are kept. First 3 of 10 authors listed."
+      }
+    },
+    {
+      "key": "faraone-2021",
+      "title": "The World Federation of ADHD International Consensus Statement: 208 Evidence-based conclusions about the disorder",
+      "authors": [
+        "Stephen V. Faraone",
+        "Tobias Banaschewski",
+        "David Coghill"
+      ],
+      "publication_year": 2021,
+      "type": "guideline",
+      "doi": "10.1016/j.neubiorev.2021.01.022",
+      "url": "https://doi.org/10.1016/j.neubiorev.2021.01.022",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Neuroscience & Biobehavioral Reviews",
+        "author_note": "First 3 of 80 authors listed."
+      }
+    },
+    {
+      "key": "mueller-2012",
+      "title": "Stigma in attention deficit hyperactivity disorder",
+      "authors": [
+        "Anna K. Mueller",
+        "Anselm B. M. Fuermaier",
+        "Janneke Koerts",
+        "Lara Tucha"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1007/s12402-012-0085-3",
+      "url": "https://doi.org/10.1007/s12402-012-0085-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "ADHD Attention Deficit and Hyperactivity Disorders"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In philosophy, akrasia (often called weakness of will) is acting freely and on purpose against your own better judgement: doing one thing while judging that another option, open to you, would be better.",
+      "scope": "The standard definition in philosophy. A concept, not a tested finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The details are disputed: Socrates denies it can happen, and Holton uses \"weakness of will\" for something a little different."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Introduction; section 2",
+          "evidence_summary": "Defines weak-willed action as free, intentional action against one's better judgement, with the better option open to the person.",
+          "source_excerpt": "freely and intentionally, contrary to his better judgment"
+        },
+        {
+          "source": "may-holton-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes that philosophers have tended to identify weakness of will with akrasia, acting against one's judgement of what is best.",
+          "source_excerpt": "acting, or having a disposition to act, contrary to one's judgments about what is best for one to do"
+        },
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 1",
+          "evidence_summary": "Describes the incontinent (akratic) person as knowing what they do is bad and doing it from passion.",
+          "source_excerpt": "knowing that what he does is bad, does it as a result of passion"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "On Aristotle's view, the akratic person knows what they do is bad and does it because of feeling, against their own reasoned choice; the self-controlled person feels the same pull but follows their reasoning.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics, read in translation and by a modern scholar. A view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is Aristotle's view of how people act, not a tested account of the mind."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 1 and 8",
+          "evidence_summary": "The incontinent person acts from passion while knowing it is bad, and acts against their own choice.",
+          "source_excerpt": "incontinence is contrary to choice"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "Reads the akratic as going against reason because of a passion, and the self-controlled (enkratic) person as feeling conflicting passions but acting with reason.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Aristotle names two kinds: weakness, where someone thinks it through but, because of feeling, fails to stand by the conclusion, and impetuosity, where feeling leads before they think. He says people who see it coming are not carried off.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics. A view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "His remark about seeing it coming is about impetuosity, and is his view only.",
+        "Aristotle describes lasting patterns of character; single moments are only where the idea may fit, never a judgement of someone's character."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 7",
+          "evidence_summary": "Names impetuosity and weakness as the two kinds, and says the impetuous are not carried away if they see it coming.",
+          "source_excerpt": "Of incontinence one kind is impetuosity, another weakness"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "Impetuosity acts on passion without deliberating; weakness deliberates and chooses, then acts on passion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "On Socrates' view in Plato's Protagoras, nobody willingly goes after what they think is worse; \"being overcome by pleasure\" is really ignorance, so true akrasia does not exist.",
+      "scope": "Socrates' view as Plato presents it. Aristotle and many later philosophers reject it.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is one side of an old debate, not a fact about people."
+      ],
+      "evidence": [
+        {
+          "source": "plato-protagoras-352c-lamb",
+          "stance": "supports",
+          "source_locator": "Protagoras 352c",
+          "evidence_summary": "Socrates holds that knowledge rules a person, so someone who knows good and bad will act as knowledge bids.",
+          "source_excerpt": "will never be swayed by anything to act otherwise than as knowledge bids"
+        },
+        {
+          "source": "plato-protagoras-358c-lamb",
+          "stance": "supports",
+          "source_locator": "Protagoras 358c",
+          "evidence_summary": "Socrates calls giving in to oneself ignorance and says no one willingly goes after what they think is bad.",
+          "source_excerpt": "no one willingly goes after evil or what he thinks to be evil"
+        },
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 2",
+          "evidence_summary": "Aristotle reports Socrates' view that there is no such thing as incontinence.",
+          "source_excerpt": "there is no such thing as incontinence"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "Describes Socrates' view that there is no akrasia, which Aristotle otherwise rejects.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "On Aristotle's view, the akratic person \"knows\" only in a way, like someone asleep or drunk: their general knowledge is not active in the moment while appetite pulls, and their words can be like an actor's lines.",
+      "scope": "Aristotle's account of how akrasia happens. One of the most debated passages in his ethics.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The gist (knowing \"in a way\") is agreed; what exactly Aristotle meant is not.",
+        "It is his view of how it happens, not how the mind is shown to work."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 3",
+          "evidence_summary": "Compares the incontinent to people asleep, mad or drunk, whose words are like actors' lines.",
+          "source_excerpt": "in a similar condition to men asleep, mad, or drunk"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "Reads Aristotle as holding that the akratic in a way has knowledge and in a way does not, so Socrates was in a way right.",
+          "source_excerpt": "in a way has knowledge, but in a way does not"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "On Aristotle's view, the akratic person is not bad without qualification: they act against their own choice, tend to regret it, have good aims and can change, unlike someone who acts badly by choice.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics. A view, not a finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "That akratic people can change rests on Aristotle's text alone; the scholar's reading confirms only the regret."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 8 and 10",
+          "evidence_summary": "The incontinent person is likely to repent, can be cured, is not bad without qualification, and has a good purpose.",
+          "source_excerpt": "not bad without qualification"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "Notes that the impetuous person regrets the act once it is done.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "definition",
+      "statement": "On Richard Holton's view, as SEP describes it, everyday \"weakness of will\" is failing to stick to a resolution over time, which differs from akrasia. Experiments by May and Holton suggest the everyday idea is a loose cluster shaped by several factors.",
+      "scope": "Philosophers' accounts; the experiments asked ordinary people how they use the term.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Holton's own paper was not read; his view is taken from SEP. The experiments are known from their abstract."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.3",
+          "evidence_summary": "Sets out Holton's view that weakness of will is a failure to stick to one's resolutions.",
+          "source_excerpt": "a certain kind of failure to stick to one's plans"
+        },
+        {
+          "source": "may-holton-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Experiments suggest the ordinary notion is a cluster concept affected by several factors.",
+          "source_excerpt": "more like a prototype or cluster concept whose application is affected by a variety of factors"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Some philosophers argue that acting against your best judgement is not always irrational, because the judgement can be wrong; as SEP describes it, Arpaly and McIntyre hold such views, while Davidson held it is always irrational. A famous example in the debate is Huck Finn.",
+      "scope": "A live debate in philosophy. Views, not findings.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Arpaly's and McIntyre's own work was not read; their views are taken from SEP.",
+        "Huck Finn is a famous example in the debate, not tied to Arpaly by name in SEP."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Describes Huck Finn, who akratically fails to turn in Jim, and reports Arpaly's and McIntyre's views that the akratic agent can be acting well.",
+          "source_excerpt": "the akratic agent may be wiser than her own better judgment"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "qualifies",
+          "source_locator": "Section 2",
+          "evidence_summary": "Sets out Davidson's opposite view that akratic action, though possible, is always irrational.",
+          "source_excerpt": "necessarily irrational"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "A parallel in psychology, not a test of akrasia: across 47 experiments, a medium-to-large change in what people intended led to only a small-to-medium change in what they did.",
+      "scope": "Experiments on mixed health and social behaviours. Measures any gap between intending and doing, not acting against a present judgement.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither paper uses the word akrasia; it is a parallel only."
+      ],
+      "evidence": [
+        {
+          "source": "webb-sheeran-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A meta-analysis of 47 experimental tests found intention changes (d = 0.66) led to smaller behaviour changes (d = 0.36).",
+          "source_excerpt": "a medium-to-large change in intention (d = 0.66) leads to a small-to-medium change in behavior (d = 0.36)"
+        },
+        {
+          "source": "sheeran-webb-2016",
+          "stance": "supports",
+          "source_locator": "The intention-behavior gap",
+          "evidence_summary": "People who intend but do not act are mainly responsible for the gap.",
+          "source_excerpt": "mainly responsible for the intention-behavior gap"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The gap between intending and doing is broader than akrasia: many lapses come from forgetting, missed chances, unclear plans, hard goals or fewer resources, with no clash with a present judgement.",
+      "scope": "Psychology research on why intentions are not acted on, plus the philosophical definition.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sheeran-webb-2016",
+          "stance": "supports",
+          "source_locator": "Problems getting started; goal difficulty",
+          "evidence_summary": "Lists forgetting, missed chances and failing to prepare as problems, and ties goal difficulty to resources, skills and time.",
+          "source_excerpt": "forgetting to act, missing opportunities to act, and failing to engage in preparatory behaviors"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "The definition needs the better option to be open to the person, so where it is not, the act is not akrasia.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "A parallel in psychology, not a test of akrasia: in one week-long study of 205 adults, everyday desires were frequent and mostly harmless; those that clashed with other goals were usually resisted, with uneven success, and the situation mattered more at the point of acting.",
+      "scope": "One sample of adults reporting on a beeper for a week. About desires and goals, not judgements of what is best.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-reports from one sample over one week."
+      ],
+      "evidence": [
+        {
+          "source": "hofmann-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "205 adults gave 7,827 reports; desires were largely unproblematic, conflicting ones met resistance with uneven success, and the situation mattered more later in the process.",
+          "source_excerpt": "situational factors showed relatively more influence on components later in the process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "On Sarah Stroud's view, procrastination is not simply akrasia: akrasia happens at a moment, while procrastination unfolds over time and often involves vague or missing plans. Arpaly doubts this where a very specific plan was made.",
+      "scope": "One philosopher's argument and a reviewer's response. Views, not findings.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Never say procrastination is akrasia, and never say Aristotle explains procrastination."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-2010",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Argues akrasia is a purely in-the-moment thing, while procrastination is poor management of one's agency over time.",
+          "source_excerpt": "a purely synchronic phenomenon"
+        },
+        {
+          "source": "arpaly-2010",
+          "stance": "qualifies",
+          "source_locator": "Review, discussion of Stroud's chapter",
+          "evidence_summary": "Summarises Stroud's conclusion that procrastination is not akrasia, and notes it may clash with cases where a very specific plan was made.",
+          "source_excerpt": "might conflict with intuitions about cases"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Some studies found willpower runs down like fuel, but a 23-lab preregistered replication (2,141 people) found that effect close to zero, and SEP says the model has increasingly come under question; defenders say other methods still show effects.",
+      "scope": "Lab studies of self-control, mostly with students. The replication tested one method.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Not proof the model is false; it did not hold up in a large replication."
+      ],
+      "evidence": [
+        {
+          "source": "hagger-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 23 labs and 2,141 people, the ego-depletion effect was close to zero (d = 0.04).",
+          "source_excerpt": "d = 0.04, 95% CI [-0.07, 0.15]"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.4.2",
+          "evidence_summary": "Says the ego-depletion model has come under question, and newer views treat self-control as a skill.",
+          "source_excerpt": "the older 'ego depletion' model of willpower has increasingly come under question in recent years"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Myth: \"akrasia means I'm weak, lazy or a bad person.\" On Aristotle's view the akratic person has good aims, regrets the act and can change; and Henden argues that the loss of control in addiction is not a weak will.",
+      "scope": "A correction resting on philosophical views, not data.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Henden's chapter is known from its abstract and SEP's report.",
+        "The myth is fed by the very name \"weakness of will\" and old moral talk about idleness."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 8 and 10",
+          "evidence_summary": "The incontinent person is not bad without qualification, is likely to repent, and has a good purpose.",
+          "source_excerpt": "likely to repent"
+        },
+        {
+          "source": "henden-2016",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Argues that reading addicts' loss of control as lost free will or as a weak will are both mistaken.",
+          "source_excerpt": "both interpretations are mistaken"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.4.3",
+          "evidence_summary": "Reports Henden's view on addiction.",
+          "source_excerpt": "Addicts do not lack strength of will"
+        },
+        {
+          "source": "steel-2007",
+          "stance": "qualifies",
+          "source_locator": "Historical overview",
+          "evidence_summary": "Shows the old moral language around delay, quoting Chesterfield; a source for where the myth comes from, not about akrasia.",
+          "source_excerpt": "No idleness, no laziness, no procrastination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "A parallel about procrastination, not akrasia: in one study, students who forgave themselves more for putting off study before one exam put it off less before the next; in other samples, more procrastination went with less self-compassion and more stress.",
+      "scope": "Mostly students, self-report, correlational. About procrastination, never evidence about akrasia.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Correlational: kindness, not blame, may go with doing better next time, but this does not show forgiving yourself reduces procrastination.",
+        "The self-forgiveness study is known from Sirois's summary; its sample size is unclear."
+      ],
+      "evidence": [
+        {
+          "source": "sirois-2014",
+          "stance": "supports",
+          "source_locator": "Introduction; Studies 1-4",
+          "evidence_summary": "In four samples, procrastination went with lower self-compassion and higher stress; summarises the self-forgiveness study and its link through less negative mood.",
+          "source_excerpt": "decreased negative mood explained the link"
+        },
+        {
+          "source": "wohl-2010",
+          "stance": "supports",
+          "source_locator": "Title and study as summarised by Sirois (2014)",
+          "evidence_summary": "The self-forgiveness study across two exams that Sirois summarises.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Whether addiction is a form of akrasia is disputed: Heather argues it is an extreme form; Henden argues that both the \"lost free will\" and the \"weak will\" readings of addiction are mistaken.",
+      "scope": "Philosophical positions, not findings.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Both sides are known from abstracts and SEP's summary."
+      ],
+      "evidence": [
+        {
+          "source": "heather-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues addiction can be seen as an extreme form of akrasia.",
+          "source_excerpt": "addiction being seen as an extreme form of akrasia"
+        },
+        {
+          "source": "henden-2016",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Argues the weak-will reading of addiction is mistaken.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.4.3",
+          "evidence_summary": "Summarises both Heather's and Henden's positions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Where someone describes a habit they cannot stop despite trying hard, a weakness-of-will frame could add blame: clinicians judged a \"substance abuser\" as more to blame than someone with a \"disorder\", and one philosopher argues blame can undermine change.",
+      "scope": "A vignette study of clinicians and a philosophical argument from clinical practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step to a weakness-of-will frame is an inference; it is not proven to harm.",
+        "The vignette study measured clinicians' judgements, not effects on people with addictions."
+      ],
+      "evidence": [
+        {
+          "source": "kelly-westerhoff-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a randomised vignette study of 516 clinicians, the \"substance abuser\" label led to more agreement that the person was to blame and should be punished.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pickard-2017",
+          "stance": "supports",
+          "source_locator": "Responsibility without blame",
+          "evidence_summary": "Argues that blame can leave people feeling worthless and ashamed and can undermine change.",
+          "source_excerpt": "rejected, worthless, ashamed and uncared for"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Compulsions are repeated acts or mental rituals people feel driven to do to reduce anxiety, and most know they are excessive, so they can look like akrasia; philosophers separate acting to get rid of an urge from acting on a desire. Effective treatments exist.",
+      "scope": "A clinical review and philosophers' accounts.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step that the akrasia lens may not suit is an inference; some philosophers do link these with a kind of akrasia about belief."
+      ],
+      "evidence": [
+        {
+          "source": "stein-2019",
+          "stance": "supports",
+          "source_locator": "Introduction; Management",
+          "evidence_summary": "Compulsions are repetitive acts people feel driven to perform to reduce anxiety; most people know they are excessive; effective treatments exist; help is often sought late.",
+          "source_excerpt": "repetitive behaviours or mental acts that the individual feels driven to perform"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.4.3",
+          "evidence_summary": "Reports that compulsive agents act to get rid of a desire rather than to satisfy it.",
+          "source_excerpt": "act merely to eliminate the desire, not to satisfy it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Where someone sounds low for a long time and is very hard on themselves, a weakness-of-will frame could add blame: loss of drive can be part of long-lasting low mood, harsh self-criticism is hard to shift, and stigma deters seeking help.",
+      "scope": "Clinical reviews; none is about the akrasia frame itself.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step to this frame is an inference. Zeph never says the person is depressed."
+      ],
+      "evidence": [
+        {
+          "source": "treadway-zald-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Anhedonia, including loss of motivation, is a core symptom of depression.",
+          "source_excerpt": "Anhedonia is a core symptom of major depressive disorder"
+        },
+        {
+          "source": "werner-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-criticism goes with depressive symptoms, and harsh forms are persistent and hard to change.",
+          "source_excerpt": "harsh forms of self-criticism were more persistent and difficult to change"
+        },
+        {
+          "source": "clement-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 144 studies, mental-health stigma had a small-to-moderate negative effect on seeking help.",
+          "source_excerpt": "Stigma has a small- to moderate-sized negative effect on help-seeking"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Lifelong trouble starting, finishing or keeping track of tasks may be more than akrasia; an international consensus says wrong ideas about attention difficulties (ADHD) stigmatise people and delay help, so a weakness frame may not suit.",
+      "scope": "A consensus statement and a review of stigma; neither is about akrasia.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step to this frame is an inference. Zeph never names or guesses a condition."
+      ],
+      "evidence": [
+        {
+          "source": "faraone-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Misconceptions about ADHD stigmatise people and prevent or delay treatment.",
+          "source_excerpt": "Misconceptions about ADHD stigmatize affected people, reduce credibility of providers, and prevent/delay treatment"
+        },
+        {
+          "source": "mueller-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls stigma an underestimated risk factor that affects treatment.",
+          "source_excerpt": "an underestimated risk factor"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "The \"better judgement\" someone feels they went against may be a harsh rule or someone else's demand. Some philosophers hold the judgement can be wrong, and harsh self-criticism is hard to shift, so treating such a rule as the standard could strengthen it.",
+      "scope": "A caution built from a contested philosophical view and a clinical review; no study tests it.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A caution, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Reports the view that the akratic agent may be wiser than her own better judgement, with Huck Finn as an example.",
+          "source_excerpt": "the akratic agent may be wiser than her own better judgment"
+        },
+        {
+          "source": "werner-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Harsh forms of self-criticism are persistent and hard to change.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Not following through because of too little time, money, energy or help, illness, or a plan that was never clear is not acting against your judgement; treating it as akrasia could blame someone for a real limit.",
+      "scope": "Psychology research on goal difficulty and the philosophical definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"could blame\" step is an inference."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-webb-2016",
+          "stance": "supports",
+          "source_locator": "Goal difficulty; moderators",
+          "evidence_summary": "Goal difficulty depends on resources, ability, co-operation, chances, time and effort; social and economic standing changes the link.",
+          "source_excerpt": "resources, ability, skills, co-operation, opportunities, and time and effort"
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Akrasia needs the better option to be open to the person.",
+          "source_excerpt": null
+        },
+        {
+          "source": "arpaly-2010",
+          "stance": "supports",
+          "source_locator": "Review, discussion of Stroud's chapter",
+          "evidence_summary": "Missing or vague intentions are a different failing from akrasia, on Stroud's view.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Akrasia is a philosophical idea, not a measured trait or a tested method: no study was found that tests whether reflecting on it helps people, so it is offered as one way of seeing, not as advice or treatment.",
+      "scope": "What two searches found; absence of evidence, not proof none exists.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "None was found; that does not mean none exists."
+      ],
+      "evidence": [
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Whole entry; section 3.4.2",
+          "evidence_summary": "A philosophical survey; its research section covers self-control studies, not reflecting on akrasia as a help.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Whole entry",
+          "evidence_summary": "A reading of Aristotle's ethics with no tests of the idea as a help.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "definition",
+      "statement": "On Aristotle's view, self-control is better than akrasia but below virtue: the self-controlled person still has bad appetites and must override them, while in the virtuous person feeling and reason agree.",
+      "scope": "What Aristotle argued in the Nicomachean Ethics. A view, not a finding.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 2 and 10",
+          "evidence_summary": "The continent person has strong bad appetites to master; the temperate person does not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 7, Akrasia",
+          "evidence_summary": "The self-controlled person feels conflicting passions and is not virtuous, though they generally do what the virtuous person does.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "\"If I really knew it was bad, I wouldn't do it, so I must not care\" follows Socrates' view, one side of an old debate. Aristotle and many later philosophers, including Davidson as SEP describes him, hold that you can know and still act otherwise.",
+      "scope": "A live philosophical debate.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The debate is open; what is wrong is the leap to \"so I must not care\"."
+      ],
+      "evidence": [
+        {
+          "source": "plato-protagoras-358c-lamb",
+          "stance": "supports",
+          "source_locator": "Protagoras 358c",
+          "evidence_summary": "Socrates' view that no one willingly goes after what they think is bad.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aristotle-ne-7-ross",
+          "stance": "supports",
+          "source_locator": "Book VII, ch. 2-3",
+          "evidence_summary": "Aristotle rejects Socrates' denial and explains knowledge held only in a way.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stroud-svirsky-sep-weakness-will",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "On Davidson's account, as SEP sets it out, akratic action is possible.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "statement": "In research, procrastination is putting off something you intended to do while expecting to be worse off for the delay. That shares akrasia's core, choosing what you yourself expect to be worse, but philosophers dispute whether procrastination is akrasia.",
+      "scope": "A comparison of definitions; the research definition does not use the word akrasia.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Always travels with Stroud's view that procrastination is not simply akrasia; the lens fits only moments where the person did judge they should start."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Definition",
+          "evidence_summary": "Defines procrastination as voluntarily delaying an intended action despite expecting to be worse off.",
+          "source_excerpt": "to voluntarily delay an intended course of action despite expecting to be worse off for the delay"
+        },
+        {
+          "source": "sheeran-webb-2016",
+          "stance": "supports",
+          "source_locator": "Missing opportunities to act",
+          "evidence_summary": "Lists procrastination among the causes of missed chances to act on an intention.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stroud-2010",
+          "stance": "qualifies",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Treats whether procrastination is weakness of will as an open question, answering \"not simply\".",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:14:02.283112+00:00"
+  }
+}

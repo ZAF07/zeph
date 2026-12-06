@@ -84,6 +84,7 @@ domains:
     - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
     - warrington.ufl.edu # University of Florida Warrington College of Business news office press releases; context only
   "4":
+    - clinicaltrials.gov # trial registry: the investigators' own description of a planned or finished study, not peer-reviewed; detail only
     - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
     - selfdeterminationtheory.org # Center for Self-Determination Theory: the theory's founders' own site (scales, author copies); tier a hosted journal paper by its journal
     - self-compassion.org
@@ -210,6 +211,7 @@ domains:
     - so03.tci-thaijo.org # Thai Journals Online (ThaiJO): hosts many Thai journals of mixed standing; tier the journal (e.g. Journal of International Buddhist Studies College, a university journal; check its review status)
     - norma.ncirl.ie # National College of Ireland repository: student theses (unpublished = T4) and staff papers; tier the item it holds
     - labs.psych.ucsb.edu # UC Santa Barbara psychology lab pages: author copies of published papers (e.g. Feeney & Collins 2001, JPSP); tier the item it holds
+    - escholarship.org # University of California open-access repository: author copies and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:

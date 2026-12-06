@@ -1,0 +1,2101 @@
+{
+  "framework": {
+    "slug": "stoicism",
+    "name": "Stoicism",
+    "domain": "philosophy",
+    "description": "An ancient Greek and Roman philosophy holding that distress comes less from events than from our judgements about them, and that a good life comes from acting well, with reason and virtue, while accepting what is not in our control.",
+    "purpose": "Help a person separate what is up to them from what is not, examine the judgements behind their distress, and find steadier ways to meet difficulty, loss and other people's behaviour.",
+    "limitations": "Not a psychological treatment, and its claims are philosophical, not tested. Often misread as suppressing feelings or not caring, which the Stoics did not mean. Some distress is a fitting response to real harm or injustice, and 'it's outside your control' must not be used to dismiss a problem a person can or should act on."
+  },
+  "item": {
+    "slug": "dichotomy-of-control",
+    "name": "Dichotomy of control",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On Epictetus's view, some things are \"up to us\" (our own judgements, aims, choices and actions) and some are not (our body, our reputation, what other people decide, and how things turn out). As a lens, the dichotomy of control asks a person to judge how they did only by the first: like an archer, by how well they aimed, not by whether the arrow hit. It is a measure to reflect with, not an account of why distress happens.",
+    "explanation": "From the inside, a person often grades themselves on things that were never theirs: the job offer, the exam mark, whether a partner stayed calm, what someone thought of them. They did their part well and still call it a failure, or they hang their peace on a reply someone else will send. On the Stoic view, as Cicero reports it, the archer's goal is to aim as well as they can, and hitting the mark is welcome but not the measure; this lens borrows that measure for everyday life, while caring about the result and working hard for it stays fully allowed. Zeph could explore which parts of a situation were really theirs, what doing their part well would have looked like whatever the result, what they are hoping someone else will decide, and what is still theirs to do now.",
+    "mechanism": "This is a Stoic view, not a tested finding. On the Stoic view, as Cicero reports it, an archer's end is to do all they can to aim straight; hitting the mark is \"to be chosen\" but not \"to be desired\". Epictetus's picture is a ball game: good players care about throwing and catching well, not about the ball, so they can give full effort while their steadiness rests on their own play. On his view, outside things are neither good nor bad in themselves, but how we use them matters, so a person's measure is their own use of what happens. No study tests this lens itself. The nearest modern echo is a parallel only, from sport performance, not distress: goals about one's own technique help performance more than goals about the result.",
+    "components": [
+      {
+        "name": "The sort",
+        "description": "Telling apart what is up to you (your judgements, aims, choices and actions) from what is not (your body, reputation, other people's choices and how things turn out)."
+      },
+      {
+        "name": "The measure",
+        "description": "Judging how you did by how well you aimed and played your part, not by whether the result came."
+      },
+      {
+        "name": "Care kept",
+        "description": "Still wanting a good result and working for it; on Epictetus's view, how we use outside things is not indifferent, and what you owe others in your roles stays yours."
+      },
+      {
+        "name": "The mixed case",
+        "description": "Splitting a situation that is partly up to you into your part (aim, effort, choices) and the part that isn't (the result)."
+      }
+    ],
+    "indicators": [
+      "says they did everything they could and still calls themselves a failure because the result went the other way, like a job, an exam or a match",
+      "judges how a day went by praise, likes or what someone else decided, not by what they actually did",
+      "keeps trying to change someone's mind, mood or feelings about them, and feels they have failed when they can't",
+      "says it's their fault a friend or partner is in a bad mood when they did nothing to cause it",
+      "keeps checking for news while waiting on a decision someone else will make, like test results, a hiring choice or a reply",
+      "asks what they could have done differently and wants a fair way to judge themselves"
+    ],
+    "applicability": [
+      "When someone grades themselves on an outcome they could not decide (a result, a verdict, another person's reaction) and is calm enough to reflect.",
+      "When someone keeps measuring their worth by what others think or decide, and wonders what a fairer measure would be.",
+      "When a situation is partly in their hands and they are stuck between \"it's all on me\" and \"there's nothing I can do\"; the lens helps sort their part from the rest.",
+      "When someone feels guilty about another person's choices or moods, as one way to sort what was theirs, while keeping their real share as theirs.",
+      "When someone shows interest in Stoic ideas, or asks how to care about a result without staking everything on it.",
+      "Only as one way of seeing that the person can take or leave, and always naming what is still theirs to do, never only what is not; with someone who feels stuck or that nothing they do matters, use it only to find what is still theirs to do, never to say \"that's not up to you\"."
+    ],
+    "limitations": [
+      "This is a Stoic view, not a tested finding. No study tests the dichotomy lens itself; Stoic-attitude studies are correlational and the few training studies are small. Founders of two talking therapies, REBT (rational emotive behaviour therapy) and CBT (cognitive behavioural therapy), named Epictetus as a forerunner, but that is history, not evidence (a common myth says science has proven it). The therapy that named \"should statements\" drew on the Stoics; that is history too, and Zeph never says shoulds come from a Stoic text. Psychology findings named here are parallels only.",
+      "Not \"if you can't control it, don't care\" (a common myth from reading the last line of section 1 of Epictetus's short handbook, the Enchiridion, alone, or from the slogan \"focus on what you can control\"). On Epictetus's view the use of outside things matters, good players play with care, and duties to others stay yours.",
+      "Not \"just accept bad things\" (a common myth). On Epictetus's view your own actions are up to you, and in psychology (a parallel, not a test of the lens) acting to change what can be changed usually helps most. Zeph never says the Stoics taught people to fight injustice, or to accept it quietly.",
+      "Not an external locus of control, the belief that outside forces run your life, which research links with depression. The lens puts outcomes outside a person but keeps their choices, effort and duties inside, so Zeph never offers only the \"not up to you\" half.",
+      "Not \"my feelings are up to me, so being upset means I failed\" (a common myth from Epictetus's handbook, the Enchiridion, listing desire as up to us). On the Stoic view first feelings come unbidden and even the wise may tremble. Acceptance and Commitment Therapy (ACT) goes further and treats trying to control feelings as part of the problem; the lens is about what you do and where you stake your peace, not switching feelings off.",
+      "Not hiding feelings and coping alone, which is the everyday word \"stoic\" (a common myth). Everyday small-s stoicism is linked to lower well-being and less willingness to seek help; asking for help is itself something up to you.",
+      "Not the mechanism trying-to-control-the-uncontrollable, which offers a why (distress from putting effort and hope into what isn't yours); this concept is only the measure. Not the practice examining-impressions, a step-by-step check in the moment; this lens is for reflecting afterwards on what to judge yourself by. Not assent, which asks \"what am I agreeing is true?\"; this asks \"what is mine to answer for?\".",
+      "Not amor-fati, Nietzsche's love of one's whole fate: this lens asks no love of what happens, only that a person stop staking their worth on it. Not Buddhist non-attachment, which holds outcomes loosely but has no up-to-us sort and no \"judge yourself by your part\" measure.",
+      "To \"most things are only partly up to me, so the split doesn't fit\": on the Stoic archer picture, a mixed case splits into your part (aim and effort) and the part that isn't yours (the result). Whether that handles every case is an open question.",
+      "On the Stoic view, how you come across is not up to you. The lens can help someone reflect afterwards on judging themselves by their part, but it is never a phrase to repeat in a feared moment, and never a claim that it helps them drop safety habits.",
+      "Parallel only: one anxiety programme starts by sorting worries about real current problems from \"what if\" worries. The lens does not remove uncertainty, and \"what if\" worries in that programme are met another way.",
+      "A match is a guess about the moment, not a fact about the person. Someone grading themselves on results may be facing a real loss, and some distress is a fitting response to what happened."
+    ],
+    "aliases": [
+      "the Stoic dichotomy of control",
+      "what is up to us",
+      "eph' hēmin",
+      "focus on what you can control",
+      "circle of control",
+      "the Serenity Prayer idea",
+      "dichotomy of dependence"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What part of this was actually yours to decide?",
+        "about": "Sorting what depended on your own choices from what depended on others or on events."
+      },
+      {
+        "question": "What would doing your part well have looked like here, whatever the result?",
+        "about": "Judging yourself by your aim and effort, like the archer, not by whether the arrow hit."
+      },
+      {
+        "question": "What are you hoping for that someone else gets to decide?",
+        "about": "Noticing where your hope and your sense of worth have been placed in other people's hands."
+      },
+      {
+        "question": "What is still yours to do with what has happened?",
+        "about": "On Epictetus's view, your good lies in how you use what happens, not how it turns out."
+      },
+      {
+        "question": "Which part of this was yours, and which part was the result?",
+        "about": "On the archer picture, splitting a mixed situation into your own aim and effort and the outcome."
+      },
+      {
+        "question": "Where might you be calling something out of your hands that you could still act on?",
+        "about": "The opposite mistake: giving up on a part that is still yours to do."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "If I can't control it, I shouldn't care about it.",
+        "correction": "You can still care and work hard for a result; on Epictetus's view, how you use outside things matters, and the lens only changes what you judge yourself by."
+      },
+      {
+        "misreading": "It means I should just accept bad things and stop trying to change them.",
+        "correction": "On Epictetus's view, your own actions are up to you, so doing your part, including acting to change things or getting help, is the point, not giving up."
+      },
+      {
+        "misreading": "My reactions are up to me, so being upset means I've failed.",
+        "correction": "On the Stoic view first feelings come unbidden and are no fault; the lens is about what you do and where you stake your peace, not switching feelings off."
+      },
+      {
+        "misreading": "It's all my fault then, because only my choices count.",
+        "correction": "On Epictetus's own account, blaming yourself is a beginner's stage and the aim is blaming neither others nor yourself; the lens shows where to look, not a reason to look more harshly."
+      },
+      {
+        "misreading": "Most things are partly in my control, so this black-and-white idea doesn't fit real life.",
+        "correction": "On the Stoic archer picture, a mixed case splits into your part, the aim and effort, and the part that isn't yours, the result."
+      },
+      {
+        "misreading": "Being Stoic means keeping a stiff upper lip and dealing with it alone.",
+        "correction": "That is the everyday word stoic, which is linked to less willingness to seek help; the Stoics examined their judgements, and asking for help is itself up to you."
+      },
+      {
+        "misreading": "Science has proven that this way of thinking works.",
+        "correction": "No study tests this lens itself; it is an ancient view, and the psychology that sounds like it is only a parallel."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone describes ongoing harm, abuse, bullying or unfair treatment that they could act on or may need help to leave.",
+        "why": "\"It's not up to you\" can sound like \"put up with it\". Take the harm seriously, focus on their safety and what they can do, and point them to support; leave the lens aside.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "Someone sounds helpless or hopeless, saying things like \"nothing I do matters\" or \"why bother\".",
+        "why": "The \"not up to you\" half can confirm giving up. Skip it, help them find one small thing that is still theirs, and follow Zeph's safety steps if they seem very low.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "situation": "Someone is in crisis, very low, or talks about suicide or not wanting to live.",
+        "why": "A reflection lens is not a crisis tool. Follow Zeph's safety steps and offer no philosophy at all.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "situation": "Someone has just lost a person or something big, or is frightened for someone they love, like a sick child.",
+        "why": "Stoic lines about loss can sound cold, and in one study bereaved people most often named advice as unhelpful. Listen and let them feel it; the lens can wait.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "situation": "Someone describes torture, assault or another overwhelming harm, or blames themselves for how they reacted during it.",
+        "why": "Stoic talk of staying unbeaten can sound like they failed. Never imply they should have stayed calm; stay with them and suggest professional support.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "Someone is already very hard on themselves and would hear \"judge yourself on your choices\" as one more thing to fail at.",
+        "why": "The lens is about where to look, not about looking more harshly. Bring warmth first, or leave the lens out.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "situation": "Someone already toughs things out alone, says little about how they feel, or avoids getting help.",
+        "why": "\"Judge yourself only on what's yours\" can be heard as \"cope alone\". Encourage talking to people and getting help first.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "Someone wants to use the idea to stop feeling or push a feeling down, saying \"I just need to not care\".",
+        "why": "Habitually pushing feelings down is linked to more bad feelings and worse relationships. Say gently that the lens leaves feelings alone.",
+        "fact_check_id": "FC-031"
+      },
+      {
+        "situation": "Someone wants a line to repeat to themselves to get through a feared moment, like a party, a talk or a date.",
+        "why": "Repeating \"it's not up to me\" to calm down or stop the feared thing can work like reassurance; keep the lens for thinking back afterwards, not as a phrase for the moment.",
+        "fact_check_id": "FC-034"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "trying-to-control-the-uncontrollable",
+      "should-statements",
+      "perfectionism",
+      "personalisation",
+      "intolerance-of-uncertainty",
+      "learned-helplessness",
+      "safety-behaviours"
+    ]
+  },
+  "sources": [
+    {
+      "key": "epictetus-enchiridion",
+      "title": "The Enchiridion (tr. Thomas Wentworth Higginson)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/45109",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson",
+        "read_via": "Project Gutenberg; sections 1, 2, 5 and 8 read"
+      }
+    },
+    {
+      "key": "epictetus-discourses-1-1",
+      "title": "Discourses 1.1: Of the things which are in our power and not in our power (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Epictetus/discourses.1.one.html",
+      "publisher": "The Internet Classics Archive",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-5",
+      "title": "Discourses 2.5: How magnanimity is consistent with care (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=5",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "cicero-de-finibus-3",
+      "title": "De Finibus Bonorum et Malorum, Book III (tr. H. Rackham)",
+      "authors": [
+        "Cicero",
+        "H. Rackham (translator)"
+      ],
+      "publication_year": 1931,
+      "type": "book",
+      "doi": null,
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/3*.html",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "LacusCurtius transcription",
+        "translator": "H. Rackham",
+        "edition": "Loeb Classical Library, volume XVII"
+      }
+    },
+    {
+      "key": "seneca-letter-63-gummere-1917",
+      "title": "Moral Letters to Lucilius, Letter 63: On grief for lost friends",
+      "authors": [
+        "Seneca",
+        "Richard M. Gummere (translator)"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_63",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "R. M. Gummere",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "seddon-iep-epictetus",
+      "title": "Epictetus (55-135 C.E.)",
+      "authors": [
+        "Keith H. Seddon"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/epictetu/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "first_published": "2005-07-11",
+        "entry_updated": "2025-09-13",
+        "dates_from": "IEP WordPress API (date and modified); the author's full name is from the entry page itself"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "durand-sep-stoicism",
+      "title": "Stoicism",
+      "authors": [
+        "Marion Durand",
+        "Simon Shogry",
+        "Dirk Baltzly"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "tremblay-modern-stoicism",
+      "title": "What Many People Misunderstand about the Stoic Dichotomy of Control",
+      "authors": [
+        "Michael Tremblay"
+      ],
+      "publication_year": 2021,
+      "type": "website",
+      "doi": null,
+      "url": "https://modernstoicism.com/?p=14698",
+      "publisher": "Modern Stoicism",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Modern Stoicism",
+        "interest": "Modern Stoicism is an organisation that promotes Stoic practice; the author wrote a 2021 Queen's University PhD on Epictetus.",
+        "dates_from": "Modern Stoicism WordPress API: published 2021-01-30; author name from the post title."
+      }
+    },
+    {
+      "key": "long-2002-ch8",
+      "title": "From Theology to Ethics",
+      "authors": [
+        "A. A. Long"
+      ],
+      "publication_year": 2002,
+      "type": "book_chapter",
+      "doi": "10.1093/0199245568.003.0008",
+      "url": "https://doi.org/10.1093/0199245568.003.0008",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Epictetus: A Stoic and Socratic Guide to Life"
+      }
+    },
+    {
+      "key": "long-2002-ch9",
+      "title": "Autonomy and Integrity",
+      "authors": [
+        "A. A. Long"
+      ],
+      "publication_year": 2002,
+      "type": "book_chapter",
+      "doi": "10.1093/0199245568.003.0009",
+      "url": "https://doi.org/10.1093/0199245568.003.0009",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Epictetus: A Stoic and Socratic Guide to Life"
+      }
+    },
+    {
+      "key": "long-2002-ch10",
+      "title": "Appropriate Actions and Feelings",
+      "authors": [
+        "A. A. Long"
+      ],
+      "publication_year": 2002,
+      "type": "book_chapter",
+      "doi": "10.1093/0199245568.003.0010",
+      "url": "https://doi.org/10.1093/0199245568.003.0010",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Epictetus: A Stoic and Socratic Guide to Life"
+      }
+    },
+    {
+      "key": "graver-2007",
+      "title": "Stoicism and Emotion",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2007,
+      "type": "book",
+      "doi": "10.7208/chicago/9780226305202.001.0001",
+      "url": "https://doi.org/10.7208/chicago/9780226305202.001.0001",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "cheng-2013",
+      "title": "Cultural meaning of perceived control: A meta-analysis of locus of control and psychological symptoms across 18 cultural regions",
+      "authors": [
+        "Cecilia Cheng",
+        "Shu Fai Cheung",
+        "Jasmine Hin-man Chio",
+        "Man-Pui Sally Chan"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0028596",
+      "url": "https://doi.org/10.1037/a0028596",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "139",
+        "issue": "1",
+        "pages": "152-188"
+      }
+    },
+    {
+      "key": "rothbaum-1982",
+      "title": "Changing the world and changing the self: A two-process model of perceived control",
+      "authors": [
+        "Fred Rothbaum",
+        "John R. Weisz",
+        "Samuel S. Snyder"
+      ],
+      "publication_year": 1982,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.42.1.5",
+      "url": "https://doi.org/10.1037/0022-3514.42.1.5",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "42",
+        "pages": "5-37"
+      }
+    },
+    {
+      "key": "heckhausen-schulz-1995",
+      "title": "A life-span theory of control",
+      "authors": [
+        "Jutta Heckhausen",
+        "Richard Schulz"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.102.2.284",
+      "url": "https://doi.org/10.1037/0033-295x.102.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "thompson-1996",
+      "title": "On fighting versus accepting stressful circumstances: Primary and secondary control among HIV-positive men in prison",
+      "authors": [
+        "Suzanne C. Thompson",
+        "Mary A. Collins",
+        "Michael D. Newcomb",
+        "William Hunt"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1307",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1307",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "williamson-2022",
+      "title": "The performance and psychological effects of goal setting in sport: A systematic review and meta-analysis",
+      "authors": [
+        "Ollie Williamson",
+        "Christian Swann",
+        "Kyle J.M. Bennett",
+        "Matthew D. Bird",
+        "Scott G. Goddard",
+        "Matthew J. Schweickle",
+        "Patricia C. Jackman"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1080/1750984x.2022.2116723",
+      "url": "https://doi.org/10.1080/1750984x.2022.2116723",
+      "publisher": "Informa UK Limited (Taylor & Francis)",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Review of Sport and Exercise Psychology",
+        "volume": "17",
+        "pages": "1050-1078"
+      }
+    },
+    {
+      "key": "dugas-2010",
+      "title": "A randomized clinical trial of cognitive-behavioral therapy and applied relaxation for adults with generalized anxiety disorder",
+      "authors": [
+        "Michel J. Dugas",
+        "Pascale Brillon",
+        "Pierre Savard",
+        "Julie Turcotte",
+        "Adrienne Gaudet",
+        "Robert Ladouceur",
+        "Renée Leblanc",
+        "Nicole J. Gervais"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2008.12.004",
+      "url": "https://doi.org/10.1016/j.beth.2008.12.004",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "volume": "41",
+        "pages": "46-58",
+        "pmcid": "PMC2896392"
+      }
+    },
+    {
+      "key": "hayes-2006",
+      "title": "Acceptance and Commitment Therapy: Model, processes and outcomes",
+      "authors": [
+        "Steven C. Hayes",
+        "Jason B. Luoma",
+        "Frank W. Bond",
+        "Akihiko Masuda",
+        "Jason Lillis"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1016/j.brat.2005.06.006",
+      "url": "https://doi.org/10.1016/j.brat.2005.06.006",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy",
+        "volume": "44",
+        "pages": "1-25"
+      }
+    },
+    {
+      "key": "karl-lebon-2026",
+      "title": "Stoicism, well-being, and character strengths: evidence from a large sample using the Stoic Attitudes and Behaviours Scale (SABS)",
+      "authors": [
+        "Johannes A. Karl",
+        "Tim LeBon"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2026.2704805",
+      "url": "https://doi.org/10.1080/17439760.2026.2704805",
+      "publisher": "Informa UK Limited (Taylor & Francis)",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "interest": "Tim LeBon co-developed the SABS and is active in Modern Stoicism."
+      }
+    },
+    {
+      "key": "brown-2022",
+      "title": "Can stoic training develop medical student empathy and resilience? A mixed-methods study",
+      "authors": [
+        "Megan E. L. Brown",
+        "Alexander MacLellan",
+        "William Laughey",
+        "Usmaan Omer",
+        "Ghita Himmi",
+        "Tim LeBon",
+        "Gabrielle M. Finn"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1186/s12909-022-03391-x",
+      "url": "https://doi.org/10.1186/s12909-022-03391-x",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Medical Education"
+      }
+    },
+    {
+      "key": "boostani-2025-review",
+      "title": "Application of Stoic Philosophy Teachings in Nursing and Allied Health: A Scoping Review",
+      "authors": [
+        "Amirhossein Boostani",
+        "Seyed Amirhossein Vahhabzadeh Mousavi",
+        "Khalil Momeni",
+        "Morteza Arab-Zozani"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1177/23779608251408240",
+      "url": "https://doi.org/10.1177/23779608251408240",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "SAGE Open Nursing"
+      }
+    },
+    {
+      "key": "stanko-kaczmarek-2024",
+      "title": "“Live the Present Moment!”—Developing the 100-I-K Scale to Examine the Relationship Between Mindfulness and Stoic Attitude",
+      "authors": [
+        "Maja Stańko-Kaczmarek",
+        "Paweł Kleka",
+        "Wojciech Zięba",
+        "Agata Szczepankiewicz"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-024-02468-6",
+      "url": "https://doi.org/10.1007/s12671-024-02468-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness"
+      }
+    },
+    {
+      "key": "pathak-2017",
+      "title": "Stoic beliefs and health: development and preliminary validation of the Pathak-Wieten Stoicism Ideology Scale",
+      "authors": [
+        "Elizabeth B. Pathak",
+        "Sarah E. Wieten",
+        "Christopher W. Wheldon"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1136/bmjopen-2016-015137",
+      "url": "https://doi.org/10.1136/bmjopen-2016-015137",
+      "publisher": "BMJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMJ Open",
+        "volume": "7",
+        "issue": "11",
+        "article": "e015137"
+      }
+    },
+    {
+      "key": "kaukiainen-kolves-2020",
+      "title": "Too tough to ask for help? Stoicism and attitudes to mental health professionals in rural Australia",
+      "authors": [
+        "Amy Kaukiainen",
+        "Kairi Kõlves"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.22605/rrh5399",
+      "url": "https://doi.org/10.22605/RRH5399",
+      "publisher": "Rural and Remote Health",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Rural and Remote Health"
+      }
+    },
+    {
+      "key": "karl-2022",
+      "title": "Misunderstood Stoicism: The negative association between Stoic ideology and well-being",
+      "authors": [
+        "Johannes Alfons Karl",
+        "Paul Verhaeghen",
+        "Shelley N. Aikman",
+        "Stian Solem",
+        "Espen R. Lassen",
+        "Ronald Fischer"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-022-00563-w",
+      "url": "https://doi.org/10.1007/s10902-022-00563-w",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "turner-2016",
+      "title": "Rational Emotive Behavior Therapy (REBT), Irrational and Rational Beliefs, and the Mental Health of Athletes",
+      "authors": [
+        "Martin J. Turner"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2016.01423",
+      "url": "https://doi.org/10.3389/fpsyg.2016.01423",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "volume": "7"
+      }
+    },
+    {
+      "key": "still-dryden-2003",
+      "title": "Ellis and Epictetus: Dialogue vs. Method in Psychotherapy",
+      "authors": [
+        "Arthur Still",
+        "Windy Dryden"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1023/a:1024181101796",
+      "url": "https://doi.org/10.1023/A:1024181101796",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive and Cognitive-Behavior Therapy",
+        "volume": "21",
+        "issue": "1",
+        "pages": "37-55",
+        "read_at": "Abstract on the Goldsmiths research repository record"
+      }
+    },
+    {
+      "key": "maier-seligman-2016",
+      "title": "Learned helplessness at fifty: Insights from neuroscience",
+      "authors": [
+        "Steven F. Maier",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1037/rev0000033",
+      "url": "https://doi.org/10.1037/rev0000033",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/"
+      }
+    },
+    {
+      "key": "barlow-2020",
+      "title": "Goal adjustment capacities and quality of life: A meta-analytic review",
+      "authors": [
+        "Meaghan A. Barlow",
+        "Carsten Wrosch",
+        "Jennifer J. McGrath"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1111/jopy.12492",
+      "url": "https://doi.org/10.1111/jopy.12492",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "lehman-1986",
+      "title": "Social support for the bereaved: Recipients' and providers' perspectives on what is helpful.",
+      "authors": [
+        "Darrin R. Lehman",
+        "John H. Ellard",
+        "Camille B. Wortman"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.54.4.438",
+      "url": "https://doi.org/10.1037/0022-006X.54.4.438",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "volume": "54",
+        "issue": "4",
+        "pages": "438-446"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "volume": "71",
+        "pages": "101-114",
+        "read_at": "Full text (Europe PMC, PMC6575147)"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science (PLoS)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE",
+        "pmcid": "PMC5443484"
+      }
+    },
+    {
+      "key": "sherman-2018",
+      "title": "Stoic Equanimity in the Face of Torture",
+      "authors": [
+        "Nancy Sherman"
+      ],
+      "publication_year": 2018,
+      "type": "book_chapter",
+      "doi": "10.7208/chicago/9780226529554.003.0004",
+      "url": "https://doi.org/10.7208/chicago/9780226529554.003.0004",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Confronting Torture",
+        "pages": "69-86",
+        "read_at": "Abstract (OpenAlex)"
+      }
+    },
+    {
+      "key": "shafran-2002",
+      "title": "Clinical perfectionism: a cognitive-behavioural analysis",
+      "authors": [
+        "Roz Shafran",
+        "Zafra Cooper",
+        "Christopher G. Fairburn"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/S0005-7967(01)00059-6",
+      "url": "https://doi.org/10.1016/S0005-7967(01)00059-6",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "gross-john-2003",
+      "title": "Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being",
+      "authors": [
+        "James J. Gross",
+        "Oliver P. John"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.2.348",
+      "url": "https://doi.org/10.1037/0022-3514.85.2.348",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "webb-2012",
+      "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+      "authors": [
+        "Thomas L. Webb",
+        "Eleanor Miles",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0027600",
+      "url": "https://doi.org/10.1037/a0027600",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "blakey-abramowitz-2016",
+      "title": "The effects of safety behaviors during exposure therapy for anxiety: Critical analysis from an inhibitory learning perspective",
+      "authors": [
+        "Shannon M. Blakey",
+        "Jonathan S. Abramowitz"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2016.07.002",
+      "url": "https://doi.org/10.1016/j.cpr.2016.07.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "gray-2019",
+      "title": "Sub-types of safety behaviours and their effects on social anxiety disorder",
+      "authors": [
+        "Emily Gray",
+        "Esther T. Beierl",
+        "David M. Clark"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0223165",
+      "url": "https://doi.org/10.1371/journal.pone.0223165",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "taylor-alden-2010",
+      "title": "Safety behaviors and judgmental biases in social anxiety disorder",
+      "authors": [
+        "Charles T. Taylor",
+        "Lynn E. Alden"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2009.11.005",
+      "url": "https://doi.org/10.1016/j.brat.2009.11.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "thwaites-freeston-2005",
+      "title": "Safety-seeking behaviours: Fact or function? How can we clinically differentiate between safety behaviours and adaptive coping strategies across anxiety disorders?",
+      "authors": [
+        "Richard Thwaites",
+        "Mark H. Freeston"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1017/s1352465804001985",
+      "url": "https://doi.org/10.1017/s1352465804001985",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioural and Cognitive Psychotherapy"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "On Epictetus's view, some things are up to us (our opinions, aims, desires and aversions: what is our own doing) and some are not (body, property, reputation, office). As a lens, it asks a person to judge how they did by the first, not the second.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Solid as a statement of Epictetus's view, not as a fact about people.",
+        "The step to 'judge yourself by the first' is the Stoic reading (the archer), not Epictetus's own wording in Enchiridion 1."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Lists what is within our power and what is beyond it.",
+          "source_excerpt": "Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own."
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on Handbook 1 and the archer",
+          "evidence_summary": "Quotes Handbook 1.1 and says the Stoic measures success by having shot well, not by hitting the target.",
+          "source_excerpt": "the Stoic views their success in terms of having shot well"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.3-4.4",
+          "evidence_summary": "Externals such as body, possessions, relationships and reputation lie outside the sphere of choice.",
+          "source_excerpt": "the various circumstances of our lives are merely what the volition has to work with"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Epictetus's Greek phrase eph' hēmin means \"up to us\" or \"in our power\". \"Dichotomy of control\" is a modern English label; one writer on Epictetus argues \"control\" misleads, since the test is whether anything outside a person can stop it.",
+      "scope": "The meaning of the Greek term in Epictetus, and one writer's view of the modern label.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The point that \"control\" misleads is one writer's view, published by Modern Stoicism, an organisation that promotes Stoic practice.",
+        "Who first used the English label was not checked."
+      ],
+      "evidence": [
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on what is in our power",
+          "evidence_summary": "Gives eph' hêmin as 'in our power' or 'up to us'.",
+          "source_excerpt": "we must understand what is eph' hêmin ('in our power' or 'up to us'"
+        },
+        {
+          "source": "tremblay-modern-stoicism",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Argues the phrase means 'to depend upon', so it is a dichotomy of dependence, not of control.",
+          "source_excerpt": "not a Dichotomy of Control, but a dichotomy of cause or dependence"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "On the Stoic view, outside things are neither good nor bad in themselves, but the use we make of them is not indifferent. So, on Epictetus's view, a person's good lies in how they use what happens, through their own will, not in how it turns out.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A philosophical view, not data.",
+        "Read in George Long's 1890 translation."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-5",
+          "stance": "supports",
+          "source_locator": "Discourses 2.5",
+          "evidence_summary": "Epictetus says things are indifferent but their use is not.",
+          "source_excerpt": "Things themselves are indifferent; but the use of them is not indifferent"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.4",
+          "evidence_summary": "Graver quotes the same line from Discourses 2.5.1.",
+          "source_excerpt": "The materials of action are indifferent, but the use we make of them is not indifferent"
+        },
+        {
+          "source": "long-2002-ch8",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Long reads Epictetus as treating living well as skilful use of every circumstance.",
+          "source_excerpt": "making the most skilful use of every circumstance"
+        },
+        {
+          "source": "long-2002-ch9",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Long explains prohairesis, translated as volition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "In Cicero's account of Stoic ethics, an archer's end is \"to do all he could to aim straight\"; hitting the mark is \"to be chosen\" but not \"to be desired\". On this Stoic view, the aim and effort are yours, the result is not, and success is shooting well.",
+      "scope": "The Stoic view as Cicero reports it, with a modern scholarly reading; a view, not a finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Cicero reports the Stoic view through the speaker Cato rather than a Stoic writing it.",
+        "Read in Rackham's 1931 Loeb translation."
+      ],
+      "evidence": [
+        {
+          "source": "cicero-de-finibus-3",
+          "stance": "supports",
+          "source_locator": "De Finibus III.22",
+          "evidence_summary": "The archer's ultimate end is to do all he can to aim straight; hitting is to be chosen, not desired.",
+          "source_excerpt": "his ultimate end ... would be to do all he could to aim straight"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the archer",
+          "evidence_summary": "The excellent archer does all within her power to shoot well and is not disappointed if she misses.",
+          "source_excerpt": "The excellent archer does all within her power to shoot well"
+        },
+        {
+          "source": "durand-sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.3",
+          "evidence_summary": "Virtuous selection does not need the outside object to count as successful.",
+          "source_excerpt": "virtuous selection of indifferents does not require the acquisition of any object external to the agent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Epictetus compares life to a ball game: skilled players care about throwing and catching well, not about the ball. On his view, a person can be careful and give full effort while keeping \"firmness and tranquillity\", because their peace is not staked on the result.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A philosophical picture, not data.",
+        "Read in George Long's 1890 translation."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-5",
+          "stance": "supports",
+          "source_locator": "Discourses 2.5",
+          "evidence_summary": "Players care about throwing and catching, not about the ball being good or bad.",
+          "source_excerpt": "No one cares about the ball being good or bad, but about throwing and catching it"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.4",
+          "evidence_summary": "Ball players exert full energy because they value playing the game properly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "On Discourses 2.5.15-20",
+          "evidence_summary": "What matters is throwing and catching with skill.",
+          "source_excerpt": "can throw and catch it with the appropriate skill"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "The lens is not \"don't care\". On Epictetus's view, a person's duties in their roles stay theirs whatever others do (\"act well the given part\"; with an unjust brother, \"preserve your own just relation toward him\"), and we must make the best use of what is in our power.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Reading Epictetus as a role ethics is Long's and Seddon's reading.",
+        "Never taken to mean the Stoics taught people to fight injustice, or to accept it quietly."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 17 and 30",
+          "evidence_summary": "Our part is to act well the role given; duties are measured by relations.",
+          "source_excerpt": "Is a brother unjust? Well, preserve your own just relation toward him"
+        },
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "We must make the best use of what is in our power.",
+          "source_excerpt": "We must make the best use that we can of the things which are in our power"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "On Handbook 30 and Discourses 3.2.4",
+          "evidence_summary": "Epictetus wants to keep his relations as son, brother, father and citizen.",
+          "source_excerpt": "I should not be unfeeling like a statue"
+        },
+        {
+          "source": "long-2002-ch10",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Long reads moral action in Epictetus in relation to identity and social roles.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "In the Enchiridion, Epictetus describes the untrained person blaming others, the beginner blaming himself, and the fully trained person blaming \"neither others nor himself\". On his account, blaming yourself is a stage on the way, not the goal.",
+      "scope": "What the Enchiridion says, read on the primary text alone.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No scholarly reading of this passage as about self-blame was found.",
+        "Elsewhere (Enchiridion 48) Epictetus does not reject close self-scrutiny for someone making progress.",
+        "Never an account of where self-blame or personalisation comes from."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 5",
+          "evidence_summary": "Ranks blaming others, then oneself, then neither.",
+          "source_excerpt": "one perfectly instructed, to reproach neither others nor himself"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Quoting Handbook 48",
+          "evidence_summary": "Quotes the progress passage without a reading.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "The lens is not an external locus of control (the belief that outside forces run your life). It puts outcomes outside a person but keeps their choices, effort and duties inside; told only \"it's out of your hands\", a person may hear the stance research links with depression.",
+      "scope": "A contrast drawn from Stoic texts and correlational studies of adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No source compares the two directly; the contrast joins two literatures.",
+        "A caution about how to say it, never \"the lens harms people\"."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Opinion, aim, desire and aversion are within our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Make the best use of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the archer",
+          "evidence_summary": "The outcome is not wholly in our power, but our inclination to act is.",
+          "source_excerpt": "The outcome of our actions is not wholly in our power"
+        },
+        {
+          "source": "cheng-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An external locus of control went with more depression and anxiety across 152 samples (correlational).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Parallel only: psychology separates primary control (changing the world to fit what you want) from secondary control (adjusting yourself). Research finds acting to change things usually helps most; accepting helped mainly when people had little real control.",
+      "scope": "Adults, including clinical samples (HIV-positive men in prison); correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A parallel, not a test of Epictetus.",
+        "The 'secondary control' label is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "rothbaum-1982",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines primary control as bringing the world into line with one's wishes and secondary control as bringing oneself into line.",
+          "source_excerpt": "bringing the environment into line with their wishes"
+        },
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Theory",
+          "evidence_summary": "Argues primary control has functional primacy.",
+          "source_excerpt": "Primary control has functional primacy over secondary control"
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Primary control had greater adaptive value.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Parallel only, the nearest modern echo of the archer: in a meta-analysis of 27 sport studies, goals about one's own technique helped performance far more than goals about the result; conclusions about psychological effects were rarely possible.",
+      "scope": "Athletes' performance in sport studies; one meta-analysis.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Sport performance only; never evidence that the lens lowers distress or perfectionism.",
+        "Quote no numbers to people."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Process goals had a far larger effect on performance than outcome goals; psychological effects were inconclusive.",
+          "source_excerpt": "It was rarely possible to draw conclusions regarding the effects of goal setting on psychological/psychophysiological outcomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Parallel only: one CBT programme for generalised anxiety, built on intolerance of uncertainty, first teaches people to tell worries about current problems from worries about hypothetical situations, then gives problem-solving for the first and exposure for the second.",
+      "scope": "One randomised trial of a 12-session package in 65 adults with generalised anxiety.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The sorting step was never tested on its own.",
+        "Hypothetical worries get exposure, not a lens; the lens does not remove uncertainty."
+      ],
+      "evidence": [
+        {
+          "source": "dugas-2010",
+          "stance": "supports",
+          "source_locator": "Method, treatment description",
+          "evidence_summary": "Patients learned to tell current-problem worries from hypothetical ones, with problem-solving for the first and imaginal exposure for the second.",
+          "source_excerpt": "worries about current problems (e.g., meeting deadlines at work)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "The Stoic and modern views differ on feelings: Epictetus counts desire and aversion as up to us, while Acceptance and Commitment Therapy treats efforts to control one's feelings as part of the problem. The lens is about what you do and where you stake your peace, not switching feelings off.",
+      "scope": "Two traditions compared; the tension is stated here, not by one source comparing them.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never tell a person their feelings are fully under their control."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Desire and aversion are listed as within our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Even the wisest person may tremble or grow pale at a sudden danger.",
+          "source_excerpt": "Even the wisest person may tremble or grow pale at some sudden danger"
+        },
+        {
+          "source": "hayes-2006",
+          "stance": "supports",
+          "source_locator": "Model section",
+          "evidence_summary": "Acceptance is embracing private events without needless attempts to change them.",
+          "source_excerpt": "without unnecessary attempts to change their frequency or form"
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book",
+          "evidence_summary": "The Stoics dealt with involuntary feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "No study tests the dichotomy lens itself. One large survey linked a Stoic attitudes scale with well-being, by a team including the scale's co-developer; one study of Stoic training had 24 students and no control group; intervention studies are few and the scales are young.",
+      "scope": "Judged from searches of the Stoic-intervention and Stoic-attitude literature.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The survey score is for Stoicism overall, not the dichotomy.",
+        "An absence of direct tests, judged from searches."
+      ],
+      "evidence": [
+        {
+          "source": "karl-lebon-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cross-sectional survey of 11,726 adults; Stoicism went with well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "brown-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "24 medical students, 12-day online training, pre-post, no control group.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Few included studies were interventions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stanko-kaczmarek-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The Stoic questionnaire needs further development.",
+          "source_excerpt": "The 100-I-K questionnaire needs further development"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "To \"most things are only partly up to me, so the split doesn't fit\": on the Stoic archer picture, the outcome is not wholly in our power but our aiming and effort are, so a mixed case splits into your part and the part that isn't yours.",
+      "scope": "An interpretation of the Stoic view; a view, not a finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Whether the split handles every mixed case is an open philosophical question."
+      ],
+      "evidence": [
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the archer",
+          "evidence_summary": "The outcome is not wholly in our power, but our inclination to act is.",
+          "source_excerpt": "The outcome of our actions is not wholly in our power"
+        },
+        {
+          "source": "cicero-de-finibus-3",
+          "stance": "supports",
+          "source_locator": "De Finibus III.22",
+          "evidence_summary": "The end is to aim straight; hitting is to be chosen, not desired.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-discourses-2-5",
+          "stance": "supports",
+          "source_locator": "Discourses 2.5",
+          "evidence_summary": "The cast of the dice is not mine; using it with care is.",
+          "source_excerpt": "to use carefully and dexterously the cast of the dice, this is my business"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Myth: \"If you can't control it, you shouldn't care about it.\" It comes from reading the last line of Enchiridion 1 alone, and from the slogan \"focus on what you can control\". On Epictetus's view the use of outside things matters, players play with care, and duties stay.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Where the slogan came from is the researcher's reading."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1, closing line; Enchiridion 30",
+          "evidence_summary": "The line that is read alone, and duties measured by relations.",
+          "source_excerpt": "be prepared to say that it is nothing to you"
+        },
+        {
+          "source": "epictetus-discourses-2-5",
+          "stance": "supports",
+          "source_locator": "Discourses 2.5",
+          "evidence_summary": "Magnanimity is consistent with care.",
+          "source_excerpt": "the use of them is not indifferent"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.4",
+          "evidence_summary": "Externals must be used with care.",
+          "source_excerpt": "Externals must be used with care"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Myth: \"It means accepting bad things as they are and not trying to change them.\" On Epictetus's view your own actions are up to you and you should make the best use of what is in your power; in psychology, acting to change what can be changed usually helps most.",
+      "scope": "Stoic texts, plus correlational and clinical-sample studies of adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The psychology half rests on correlational and clinical-sample studies."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Make the best use of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 30",
+          "evidence_summary": "Consider not what the other does, but what you are to do.",
+          "source_excerpt": "consider not what he does, but what you are to do"
+        },
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Theory",
+          "evidence_summary": "Primary control has functional primacy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Primary control had greater adaptive value.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Myth: \"My feelings are up to me, so I should just choose not to be upset.\" On the Stoic view even the wise may tremble at a sudden danger, Epictetus did not want people \"unfeeling like a statue\", and first feelings come unbidden.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An interpretation of the Stoic view."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Desire and aversion are listed as within our power (where the myth starts).",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Not unfeeling like a statue; the wise may tremble or grow pale.",
+          "source_excerpt": "unfeeling like a statue"
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book",
+          "evidence_summary": "The Stoics did not advocate across-the-board suppression of feeling.",
+          "source_excerpt": "did not simply advocate an across-the-board suppression of feeling"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Everyday small-s \"stoicism\" (unmoved by strong feeling, saying little, relying only on yourself) is linked to lower well-being and lower intentions to seek help. It is not the Stoic lens, but \"judge yourself only on what's yours\" can be heard as \"cope alone\".",
+      "scope": "Adults in cross-sectional surveys in several countries.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small-s stoicism is a different idea from the philosophy.",
+        "Help-seeking was measured as intentions; 'linked to', never 'causes'."
+      ],
+      "evidence": [
+        {
+          "source": "pathak-2017",
+          "stance": "supports",
+          "source_locator": "Scale development",
+          "evidence_summary": "Names the domains of everyday stoic ideology.",
+          "source_excerpt": "imperviousness to strong emotions, indifference to death, taciturnity and self-sufficiency"
+        },
+        {
+          "source": "kaukiainen-kolves-2020",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Stoicism went with lower help-seeking intentions in 471 rural Australian adults.",
+          "source_excerpt": null
+        },
+        {
+          "source": "karl-2022",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Everyday Stoic ideology was negatively related to well-being in three countries.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Myth: \"Being stoic means hiding feelings and coping alone.\" That is the everyday word \"stoic\". The Stoics examined the judgements behind emotions rather than suppressing feeling, and asking for help is itself something up to you.",
+      "scope": "What Epictetus and the Stoics held, read in primary texts and scholarly reference works; a view, not a finding about people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "'Asking for help is up to you' applies Enchiridion 1 here; it is not a quoted Stoic line."
+      ],
+      "evidence": [
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book",
+          "evidence_summary": "Stoicism did not mean the across-the-board suppression that 'stoic' implies today.",
+          "source_excerpt": "as stoicism implies in today's English"
+        },
+        {
+          "source": "karl-2022",
+          "stance": "supports",
+          "source_locator": "Title and abstract",
+          "evidence_summary": "Calls everyday stoic ideology a misinterpretation of Stoic philosophy.",
+          "source_excerpt": "a misinterpretation of stoic philosophy"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Not unfeeling like a statue.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Myth: \"Science shows the dichotomy works; CBT came from it.\" The founders of REBT and CBT named Epictetus as a forerunner, but history is not evidence; no study tests the lens, and Stoic-attitude studies are correlational.",
+      "scope": "History of therapy and the state of Stoic research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The lineage sources are close to REBT."
+      ],
+      "evidence": [
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "REBT describes itself as inspired mainly by the Stoics.",
+          "source_excerpt": "Inspired primarily by the Stoic philosophers"
+        },
+        {
+          "source": "still-dryden-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ellis's first article shows signs of being modelled on Epictetus.",
+          "source_excerpt": null
+        },
+        {
+          "source": "karl-lebon-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A cross-sectional survey.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boostani-2025-review",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Few intervention studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Never use the lens on ongoing harm, abuse or unfair treatment the person could act on or may need help to leave. Epictetus counted a person's own actions and duties as up to them, and research finds acting to change what can be changed usually helps most.",
+      "scope": "A safety rule built on Stoic texts and general findings on control; no source speaks to abuse directly.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph never claims the Stoics taught people to fight injustice, or to accept it quietly."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Make the best use of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 30",
+          "evidence_summary": "Duties stay what you are to do whatever the other does.",
+          "source_excerpt": null
+        },
+        {
+          "source": "heckhausen-schulz-1995",
+          "stance": "supports",
+          "source_locator": "Theory",
+          "evidence_summary": "Primary control has functional primacy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Secondary control did not work as a backup.",
+          "source_excerpt": "did not function as a backup"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "When someone sounds helpless, \"that's not up to you\" can echo giving up. Researchers now hold that passivity after long uncontrollable stress can be overcome by learning control; an external locus is linked to depression; letting go of goals went with slightly more depression in at-risk samples.",
+      "scope": "Animal research on helplessness, plus correlational studies of adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The helplessness evidence is from animals; never cite it as fact about people.",
+        "None of these tests the lens."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Passivity is the default response to prolonged aversive events and can be overcome by learning control.",
+          "source_excerpt": "can be overcome by learning control"
+        },
+        {
+          "source": "cheng-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "External locus of control linked with depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "barlow-2020",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The disengagement-depression link reversed in at-risk samples.",
+          "source_excerpt": "was reversed in samples at-risk for depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Fresh grief or fear for a loved one is not the time for this lens. Epictetus's advice to speak of a lost child as given back, not lost, can sound cold; Seneca allowed tears; bereaved people in one study most often named advice and being urged to recover as unhelpful.",
+      "scope": "Stoic texts and one 1986 study of bereaved adults looking back.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No source shows Stoic ideas harm grieving people; 'sounds cold' is a reading of tone.",
+        "Seneca also condemned his own heavy weeping."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 11",
+          "evidence_summary": "Advises saying 'I have restored it', never 'I have lost it'.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seneca-letter-63-gummere-1917",
+          "stance": "supports",
+          "source_locator": "Letter 63",
+          "evidence_summary": "Seneca allows weeping but not wailing.",
+          "source_excerpt": "We may weep, but we must not wail"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "Grief traced to the belief that happiness lies outside oneself.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lehman-1986",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Advice and encouraging recovery were most often named unhelpful.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Reflective exercises are often kept from people in crisis: exclusion lists for mindfulness programmes generally include suicidal thinking, severe depression and recent personal crisis, though the review says they must be \"viewed flexibly\". This is a neighbouring field.",
+      "scope": "Expert guidance on mindfulness programmes, a neighbouring field.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About mindfulness programmes, not a single reflective lens.",
+        "Exclusion lists are expert consensus."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "Exclusion lists generally include suicidality, severe depression and recent personal crisis.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Teachers named psychiatric and trauma history as risk factors.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "After torture or other overwhelming harm, the Stoic promise of being \"unconquerable\" can wound. Sherman, drawing on survivors' accounts, argues Stoicism does not typically make torture victims proof against giving way, though it may guide survivors toward self-acceptance afterwards.",
+      "scope": "One philosopher's view, about torture and wartime captivity; extending it to assault rests on trauma being a common exclusion for reflective programmes.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Sherman's chapter was read at abstract level.",
+        "A view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "sherman-2018",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Torture's effect is often beyond what Stoic training can protect against; survivors may reach a self-acceptance.",
+          "source_excerpt": "does not typically provide its victims of torture invulnerability against capitulating"
+        },
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 19",
+          "evidence_summary": "The promise of being unconquerable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Section on exclusion criteria",
+          "evidence_summary": "PTSD is on recommended exclusion lists for reflective programmes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "For someone already hard on themselves, \"judge yourself only on your own choices\" can become one more standard to fail. In one clinical model, people whose worth rests on their standards meet a miss with self-criticism; on Epictetus's account, self-blame is a beginner's stage.",
+      "scope": "A caution from one clinical model and the Enchiridion; not tested on self-critical people.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source tests the lens on self-critical people.",
+        "The lens is about where to look, not about looking more harshly."
+      ],
+      "evidence": [
+        {
+          "source": "shafran-2002",
+          "stance": "supports",
+          "source_locator": "Model",
+          "evidence_summary": "People with perfectionism react to missing their standards with self-criticism.",
+          "source_excerpt": "react to failure to meet their standards with self-criticism"
+        },
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 5",
+          "evidence_summary": "The fully trained person reproaches neither others nor himself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "The lens is not pushing feelings down. On the Stoic view first feelings come unbidden and are no fault; in psychology, people who habitually suppress feelings report more negative emotion and worse relationships.",
+      "scope": "Adults in self-report studies, and the Stoic view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-report and correlational; 'linked to', not 'causes'."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Habitual suppressors experience more negative emotion and worse social functioning.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Suppressing the experience of emotion did not reduce it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-2007",
+          "stance": "supports",
+          "source_locator": "Book",
+          "evidence_summary": "Involuntary feelings in Stoic thought.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.5",
+          "evidence_summary": "The wise may still tremble or grow pale.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "mechanism",
+      "statement": "History, not evidence: REBT, the therapy behind the idea of \"should statements\", says it was inspired mainly by the Stoics. Epictetus wrote: \"Demand not that events should happen as you wish; but wish them to happen as they do happen.\"",
+      "scope": "The history of REBT and a line from Epictetus.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The lineage sources are close to REBT and tie it to Epictetus's method, not to this line specifically."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 8",
+          "evidence_summary": "Epictetus on not demanding that events go as you wish.",
+          "source_excerpt": "Demand not that events should happen as you wish"
+        },
+        {
+          "source": "turner-2016",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "REBT is inspired primarily by the Stoic philosophers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "still-dryden-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ellis's first article shows signs of being modelled on Epictetus.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "mechanism",
+      "statement": "A fit by idea: on Epictetus's view your body and reputation are not up to you, while your aims and actions are. Many social safety behaviours try to secure just those outcomes (hiding blushing, checking how you come across); the lens offers judging yourself by your part instead.",
+      "scope": "A join between Stoic texts and research on safety behaviours, made by the fact-check; untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No source ties the lens to safety behaviours; never say it helps a person drop them.",
+        "Never offered as a phrase to repeat in the feared moment."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 1",
+          "evidence_summary": "Body and reputation are beyond our power.",
+          "source_excerpt": "Beyond our power are body, property, reputation, office"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the archer",
+          "evidence_summary": "Success is having shot well, not hitting the target.",
+          "source_excerpt": null
+        },
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Definition",
+          "evidence_summary": "Safety behaviours are actions to prevent, escape or minimise a feared catastrophe.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gray-2019",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Checking how you're coming across was one manipulated safety behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "The lens can itself become a safety behaviour. Acts done in your head count, and it is the purpose that makes one: repeating \"it's not up to me\" in a feared moment to calm yourself or stop the feared outcome can work like reassurance.",
+      "scope": "An inference from research definitions of safety behaviours.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study looks at a philosophical lens used this way."
+      ],
+      "evidence": [
+        {
+          "source": "blakey-abramowitz-2016",
+          "stance": "supports",
+          "source_locator": "Definition",
+          "evidence_summary": "Safety behaviours can be overt or covert, and differ from coping by function.",
+          "source_excerpt": "functionally distinct from adaptive coping"
+        },
+        {
+          "source": "taylor-alden-2010",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Covert and overt actions to prevent feared outcomes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thwaites-freeston-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Safety behaviours and coping are told apart only by the person's intention and the act's function.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "mechanism",
+      "statement": "A fit by idea, framed as finding what is still yours to do: on Epictetus's view your own choices, efforts and duties stay up to you whatever happens. Learned-helplessness researchers now say passivity is the default response to long uncontrollable stress and what is learned is control.",
+      "scope": "A join between Stoic texts and animal research, made by the fact-check; untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The helplessness evidence is from rats; never cite it as fact about people.",
+        "The lens only points to what is still yours; it does not treat helplessness."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-1",
+          "stance": "supports",
+          "source_locator": "Discourses 1.1",
+          "evidence_summary": "Make the best use of what is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epictetus-enchiridion",
+          "stance": "supports",
+          "source_locator": "Enchiridion 10",
+          "evidence_summary": "On every event, turn to yourself and ask what faculty you have for its use.",
+          "source_excerpt": "inquire what faculty you have for its use"
+        },
+        {
+          "source": "seddon-iep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section on the archer",
+          "evidence_summary": "Our inclination to act is in our power.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The original theory got it backwards; passivity can be overcome by learning control.",
+          "source_excerpt": "the original theory got it backwards"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:14:06.396645+00:00"
+  }
+}

@@ -1,0 +1,1611 @@
+{
+  "framework": {
+    "slug": "rousseau",
+    "name": "Rousseau's moral psychology",
+    "domain": "philosophy",
+    "description": "Jean-Jacques Rousseau's account of human nature and society, which holds that people's sense of self is shaped by living among others. It contrasts a natural, healthy self-regard with an inflamed one (amour-propre) that needs to be seen as better than others, and asks how upbringing and society turn one into the other.",
+    "purpose": "Help a person look at what kind of regard they are after from others: to be seen as worthy among equals, or to be seen as above others. Explore where comparison helps them and where it keeps them chasing.",
+    "limitations": "An 18th-century philosophical theory, not a tested psychological account, and scholars disagree about how Rousseau thought healthy self-regard turns harmful. His views on education and on women are dated. Zeph should offer it as one way of seeing things, never treat wanting to be valued as a fault, and never blame a person's upbringing."
+  },
+  "item": {
+    "slug": "amour-propre",
+    "name": "Amour-propre (healthy and inflamed self-regard)",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On Rousseau's view, amour-propre is the self-love that lives among others: the wish to be regarded and respected by other people, which works by comparing yourself with them, unlike amour de soi, a natural care for your own life and needs that asks for no one's opinion. Scholars such as Dent and Neuhouser read it as able to be healthy or \"inflamed\" (restless, never content, living by others' opinion), though scholars disagree about this reading and about where the line falls.",
+    "explanation": "From the inside it is the ordinary wish to matter to people: to be taken seriously, respected, loved. On Neuhouser's reading of Rousseau this need for recognition is basic and part of much that makes life good, and trouble comes only when it becomes inflamed: a friend's success spoils your own news, a win only counts if you came out on top, or your sense of worth rises and falls with what others think. One common reading draws the line between wanting to be seen as worthy among equals and needing to be seen as better, but scholars disagree, and on Neuhouser's reading wanting to excel is not on its own the inflamed kind. Zeph could explore whose regard the person is after, what kind of regard they hope for, where they already get the respect they need, and how much of their effort goes into being something rather than seeming it.",
+    "mechanism": "This is Rousseau's view and his scholars' readings, not a tested finding, and no study measures amour-propre. On Rousseau's view, the inflamed kind can never be satisfied: it wants others to prefer us to themselves, which he called impossible. He held that it makes people live in the opinion of others, taking their sense of worth from others' judgement, so that seeming worthy comes apart from being so. On his view, and on Neuhouser's and Kolodny's readings, it becomes inflamed through conditions such as rivalry, inequality, an upbringing that sows comparison, or a need for respect that goes unmet, not because wanting regard is a flaw. On Neuhouser's reading, the remedy is to cultivate the wish for recognition through fairer relations and education, not to suppress it.",
+    "components": [
+      {
+        "name": "Amour de soi",
+        "description": "Natural care for your own life and real needs, which on Rousseau's view needs no audience and is always good."
+      },
+      {
+        "name": "The wish for regard",
+        "description": "Amour-propre itself: wanting to be recognised by others as having value and to be treated with respect."
+      },
+      {
+        "name": "Comparing",
+        "description": "Measuring how you stand in other people's eyes, which on Rousseau's view is how amour-propre works and where it starts."
+      },
+      {
+        "name": "The inflamed kind",
+        "description": "On these readings, a wish for regard that is never content: needing to be ranked above others, living by their opinion, or prizing seeming worthy over being so."
+      },
+      {
+        "name": "The healthy kind",
+        "description": "On Dent's and Neuhouser's readings, recognition sought on fair terms, such as respect as an equal; scholars disagree about its exact shape."
+      }
+    ],
+    "indicators": [
+      "says a friend's or colleague's success spoils their own good news, or that a win only counts if they came out on top",
+      "keeps checking how a post, a talk or an outfit landed, and their mood rises and falls with the response",
+      "hits a goal and straight away feels it isn't enough because someone else has more",
+      "says they can't relax until they are \"the best\" in the team, the class or the friend group",
+      "works hard at looking successful (the job title, the photos, the house) and says it doesn't feel like theirs",
+      "asks whether wanting praise or respect makes them \"needy\" or \"vain\""
+    ],
+    "applicability": [
+      "When someone notices their mood or sense of worth rising and falling with other people's opinion, praise or ranking, and is calm enough to reflect on it.",
+      "When comparing with friends, colleagues or siblings keeps spoiling their own good news, and they want to understand what they are really after.",
+      "When someone worries that wanting recognition makes them needy or vain; on Neuhouser's reading of Rousseau the wish itself is basic and not a fault.",
+      "When someone is curious about Rousseau, or asks why being admired never seems to feel like enough.",
+      "Only as one way of seeing that the person can take or leave, never when they are being treated unfairly and want basic respect."
+    ],
+    "limitations": [
+      "This is an 18th-century philosophical view (Rousseau's) and his scholars' readings, not a tested theory; no study measures amour-propre. Zeph offers it as one way of seeing, never as something shown to help.",
+      "\"Worthy versus better\" is one common reading, not Rousseau's own definition and not settled. Scholars disagree: the older reading (Charvet) stresses it is always comparing, Dent and Neuhouser read it as able to be healthy, and McLendon pushes back on those readings. Neuhouser holds that the inflamed kind goes far beyond wanting to be superior, and that a healthy form may include seeking recognition as the best in a field.",
+      "Psychology has similar splits (worth staked on approval or winning, insecure striving versus feeling valued whether or not you succeed, narcissism versus self-esteem), but none was built to test Rousseau or measures amour-propre. They show similar ideas exist, not that Rousseau was right.",
+      "Often confused with social comparison, the act of measuring yourself against others. On Rousseau's view amour-propre is the wish for regard behind the comparing, and it can be healthy or inflamed.",
+      "Not narcissism, a personality trait studied with its own measures and origins. The lens is for looking at your own wish for regard, never a test or a label for someone else.",
+      "English translations differ: Foxley's 1911 Emile renders amour-propre as \"selfishness\", others as \"pride\" or \"vanity\". Zeph says \"amour-propre\" or \"the wish for regard\" and never calls the wish selfish. Rousseau's account of women is dated, so Zeph does not lean on it.",
+      "A well-known passage in Emile is about young love, where Rousseau says comparing begins (to be preferred, one must make oneself more lovable than anyone else, at least in the beloved's eyes). It is not Rousseau naming a healthy and an inflamed kind.",
+      "On Rousseau's view, inflaming comes from conditions in general. Zeph never says a person's parent, teacher or upbringing caused it.",
+      "Myth: wanting recognition is shameful, needy or vain. Correction: on Neuhouser's reading Rousseau held the need for recognition to be basic and to be cultivated, not removed, and psychology reviews find the need to belong and the wish for respect to be fundamental human motives.",
+      "Myth: Rousseau taught that self-love is bad. Correction: he called natural self-love (amour de soi) always good, and on one scholarly reading (the Stanford Encyclopedia of Philosophy) even amour-propre is both the source of much harm and the hope of putting it right.",
+      "Myth: Rousseau's answer is to stop caring what anyone thinks and need no one. Correction: he wrote that people cannot always live alone, and on Neuhouser's reading the remedy is to reshape the wish for regard through fair relations and education, not cut it out.",
+      "Myth: healthy self-regard means never wanting to win or be the best. Correction: on Neuhouser's reading (as Martin reports it) healthy amour-propre can include seeking recognition as the best in a field under fair conditions; scholars disagree, so a wish to excel is not on its own the inflamed kind.",
+      "Myth: amour-propre just means selfishness or vanity. Correction: those are translators' and moralists' words; in Rousseau, pride and vanity are what amour-propre becomes when corrupted, while the wish to be regarded can, on Dent's and Neuhouser's readings, be healthy."
+    ],
+    "aliases": [
+      "amour propre",
+      "self-regard",
+      "inflamed amour-propre",
+      "healthy amour-propre",
+      "the need for recognition",
+      "the wish to be regarded",
+      "Rousseau's self-love"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What kind of regard are you hoping for from them?",
+        "about": "The kind of recognition sought; one common reading separates standing as worthy among equals from needing to be ranked above others."
+      },
+      {
+        "question": "Who do you most want to think well of you, and what would tell you they do?",
+        "about": "On Rousseau's view amour-propre is relative: what it wants lives in other people's eyes."
+      },
+      {
+        "question": "What would it look like to be respected here as an equal?",
+        "about": "Respect as an equal, which on Neuhouser's reading of Rousseau is a basic and healthy need."
+      },
+      {
+        "question": "Where in your life do you get the respect you need, and where is it missing?",
+        "about": "On Neuhouser's reading, a need for recognition that goes unmet is what tends to inflame it."
+      },
+      {
+        "question": "How much of your effort goes into being what you want to be, and how much into seeming it?",
+        "about": "Rousseau's view that living in others' opinion pulls seeming worthy apart from being so."
+      },
+      {
+        "question": "Which parts of how you see yourself feel steady whether or not anyone notices?",
+        "about": "Care for your own life and needs that asks for no audience (amour de soi)."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Wanting to be valued or recognised is vain, needy or something to be ashamed of.",
+        "correction": "On Neuhouser's reading of Rousseau the need for recognition is basic and is to be cultivated, not removed; only its inflamed forms cause trouble."
+      },
+      {
+        "misreading": "Amour-propre is just a fancy word for selfishness or vanity.",
+        "correction": "Those are translators' and moralists' words; in Rousseau, pride and vanity are what it becomes when corrupted, and the wish to be regarded itself can, on some readings, be healthy."
+      },
+      {
+        "misreading": "The fix is to stop caring what anyone thinks and need nobody.",
+        "correction": "Rousseau wrote that people cannot always live alone; on Neuhouser's reading the aim is to reshape the wish for regard through fair relations, not cut it out."
+      },
+      {
+        "misreading": "Rousseau thought loving yourself is a bad thing.",
+        "correction": "He called natural self-love (amour de soi) always good, and on one scholarly reading (the Stanford Encyclopedia of Philosophy) even amour-propre is both the source of much harm and the hope of putting it right."
+      },
+      {
+        "misreading": "Wanting to win or be the best is always the inflamed kind.",
+        "correction": "Scholars disagree; on Neuhouser's reading seeking recognition as the best in a field can be healthy under fair conditions. What matters is what the wish needs, not whether it exists."
+      },
+      {
+        "misreading": "If my wish for regard is inflamed, it shows something is wrong with my character.",
+        "correction": "On Rousseau's view and Neuhouser's and Kolodny's readings, it becomes inflamed through conditions like rivalry, inequality or unmet respect, not because wanting regard is a flaw."
+      },
+      {
+        "misreading": "This is a scientific theory of self-esteem that research has proved.",
+        "correction": "It is an 18th-century philosophical view that no study measures; psychology has similar ideas, but they were not built to test Rousseau."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person describes being put down, excluded, underpaid or treated unfairly, and wants basic respect.",
+        "why": "Asking what kind of regard they are after could make a fair claim look vain; on Neuhouser's reading, respect as an equal is basic. Back their claim and help with the situation instead.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "situation": "The person is already very hard on themselves, deeply ashamed, or says they are worthless.",
+        "why": "A lens about \"inflamed\" motives could become one more stick to beat themselves with. Set it aside and respond with warmth and kindness instead.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "The person is in crisis or very low, or speaks of hopelessness, not wanting to live, or harming themselves.",
+        "why": "A reflection lens is not a crisis tool. Follow Zeph's safety steps, point them to a professional or a crisis line, and offer no philosophy.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "The person asks Zeph to say whether a partner, parent or boss is vain or \"a narcissist\".",
+        "why": "The lens is for looking at one's own wish for regard, not a test of others, and narcissism is a trait with its own measures. Turn to how the person feels, without labelling anyone.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "The person wants proof that the idea is true, or wants it as a treatment for how they feel.",
+        "why": "It is an 18th-century philosophical view that no study measures, and the psychology parallels do not test it. Offer it only as one way of seeing, and suggest a professional if they want treatment.",
+        "fact_check_id": "FC-010"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "social-comparison",
+      "people-pleasing",
+      "perfectionism"
+    ]
+  },
+  "sources": [
+    {
+      "key": "rousseau-emile-french",
+      "title": "Émile, ou De l'éducation, Livre IV (Œuvres complètes, édition 1852)",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1852,
+      "type": "book",
+      "doi": null,
+      "url": "https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1852/Livre_IV",
+      "publisher": "Wikisource (transcription of a published 1852 edition)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "original_year": "1762",
+        "language": "French",
+        "read_via": "Wikisource"
+      }
+    },
+    {
+      "key": "rousseau-emile",
+      "title": "Emile, or Education (tr. Barbara Foxley)",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1911,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/5427",
+      "publisher": "J. M. Dent & Sons (Everyman)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Barbara Foxley",
+        "original_year": "1762",
+        "read_via": "Project Gutenberg",
+        "translation_note": "Foxley renders amour-propre as 'selfishness' in Book IV; checked against the French."
+      }
+    },
+    {
+      "key": "rousseau-discourse-inequality",
+      "title": "A Discourse Upon the Origin and the Foundation of the Inequality Among Mankind",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1761,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/11136",
+      "publisher": "R. and J. Dodsley (anonymous English translation)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "original_year": "1755",
+        "translator": "anonymous",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "bertram-sep-rousseau",
+      "title": "Jean Jacques Rousseau",
+      "authors": [
+        "Christopher Bertram"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/rousseau/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2010-09-27",
+        "entry_updated": "2023-04-21"
+      }
+    },
+    {
+      "key": "delaney-iep-rousseau",
+      "title": "Rousseau, Jean-Jacques",
+      "authors": [
+        "James J. Delaney"
+      ],
+      "publication_year": 2005,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/rousseau/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "neuhouser-2008",
+      "title": "Rousseau's Theodicy of Self-Love: Evil, Rationality, and the Drive for Recognition",
+      "authors": [
+        "Frederick Neuhouser"
+      ],
+      "publication_year": 2008,
+      "type": "book",
+      "doi": "10.1093/acprof:oso/9780199542673.001.0001",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199542673.001.0001",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "read_via": "book abstract via Crossref"
+      }
+    },
+    {
+      "key": "neuhouser-2008-ch2",
+      "title": "The Nature of Amour-Propre",
+      "authors": [
+        "Frederick Neuhouser"
+      ],
+      "publication_year": 2008,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780199542673.003.0002",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199542673.003.0002",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Rousseau's Theodicy of Self-Love: Evil, Rationality, and the Drive for Recognition",
+        "pages": "29-54",
+        "read_via": "chapter abstract via Crossref"
+      }
+    },
+    {
+      "key": "neuhouser-2008-ch4",
+      "title": "The Varieties of Inflamed Amour-Propre",
+      "authors": [
+        "Frederick Neuhouser"
+      ],
+      "publication_year": 2008,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780199542673.003.0004",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199542673.003.0004",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Rousseau's Theodicy of Self-Love: Evil, Rationality, and the Drive for Recognition",
+        "pages": "90-116",
+        "read_via": "chapter abstract via Crossref"
+      }
+    },
+    {
+      "key": "neuhouser-2008-ch5",
+      "title": "Why Inflamed Amour-Propre is So Common",
+      "authors": [
+        "Frederick Neuhouser"
+      ],
+      "publication_year": 2008,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780199542673.003.0005",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199542673.003.0005",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Rousseau's Theodicy of Self-Love: Evil, Rationality, and the Drive for Recognition",
+        "pages": "117-152",
+        "read_via": "chapter abstract via Crossref"
+      }
+    },
+    {
+      "key": "martin-ndpr-2009",
+      "title": "Review of Frederick Neuhouser, Rousseau's Theodicy of Self-Love: Evil, Rationality, and the Drive for Recognition",
+      "authors": [
+        "Wayne M. Martin"
+      ],
+      "publication_year": 2009,
+      "type": "website",
+      "doi": null,
+      "url": "https://ndpr.nd.edu/reviews/rousseau-s-theodicy-of-self-love-evil-rationality-and-the-drive-for-recognition/",
+      "publisher": "University of Notre Dame",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Notre Dame Philosophical Reviews",
+        "review_id": "2009.08.27"
+      }
+    },
+    {
+      "key": "kolodny-2010",
+      "title": "The Explanation of Amour-Propre",
+      "authors": [
+        "Niko Kolodny"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1215/00318108-2009-036",
+      "url": "https://doi.org/10.1215/00318108-2009-036",
+      "publisher": "Duke University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Philosophical Review",
+        "volume": "119",
+        "pages": "165-200",
+        "read_via": "abstract via Crossref"
+      }
+    },
+    {
+      "key": "paiva-lima-2023",
+      "title": "O jogo na Pedagogia de Rousseau: uma leitura do episódio dos doces",
+      "authors": [
+        "Wilson Alves de Paiva",
+        "Wanderson Pereira Lima"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1590/1980-6248-2021-0120",
+      "url": "https://doi.org/10.1590/1980-6248-2021-0120",
+      "publisher": "FapUNIFESP (SciELO)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Pro-Posições",
+        "volume": "34"
+      }
+    },
+    {
+      "key": "crocker-wolfe-2001",
+      "title": "Contingencies of self-worth",
+      "authors": [
+        "Jennifer Crocker",
+        "Connie T. Wolfe"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.108.3.593",
+      "url": "https://doi.org/10.1037/0033-295x.108.3.593",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review",
+        "volume": "108",
+        "issue": "3",
+        "pages": "593-623"
+      }
+    },
+    {
+      "key": "crocker-2003",
+      "title": "Contingencies of self-worth in college students: Theory and measurement",
+      "authors": [
+        "Jennifer Crocker",
+        "Riia K. Luhtanen",
+        "M. Lynne Cooper",
+        "Alexandra Bouvrette"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.5.894",
+      "url": "https://doi.org/10.1037/0022-3514.85.5.894",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "85",
+        "issue": "5",
+        "pages": "894-908"
+      }
+    },
+    {
+      "key": "gilbert-2007",
+      "title": "Development of a striving to avoid inferiority scale",
+      "authors": [
+        "Paul Gilbert",
+        "Claire Broomhead",
+        "Chris Irons",
+        "Kirsten McEwan",
+        "Rebecca Bellew",
+        "Alison Mills",
+        "Corinne Gale",
+        "Rebecca Knibb"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1348/014466606x157789",
+      "url": "https://doi.org/10.1348/014466606x157789",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Social Psychology",
+        "volume": "46",
+        "issue": "3",
+        "pages": "633-648"
+      }
+    },
+    {
+      "key": "gilbert-2009",
+      "title": "The dark side of competition: How competitive behaviour and striving to avoid inferiority are linked to depression, anxiety, stress and self-harm",
+      "authors": [
+        "Paul Gilbert",
+        "Kirsten McEwan",
+        "Rebecca Bellew",
+        "Alison Mills",
+        "Corinne Gale"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1348/147608308x379806",
+      "url": "https://doi.org/10.1348/147608308x379806",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Psychotherapy: Theory, Research and Practice",
+        "volume": "82",
+        "issue": "2",
+        "pages": "123-136"
+      }
+    },
+    {
+      "key": "brummelman-2016",
+      "title": "Separating narcissism from self-esteem",
+      "authors": [
+        "Eddie Brummelman",
+        "Sander Thomaes",
+        "Constantine Sedikides"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1177/0963721415619737",
+      "url": "https://doi.org/10.1177/0963721415619737",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science",
+        "volume": "25",
+        "issue": "1",
+        "pages": "8-13"
+      }
+    },
+    {
+      "key": "brummelman-2015",
+      "title": "Origins of narcissism in children",
+      "authors": [
+        "Eddie Brummelman",
+        "Sander Thomaes",
+        "Stefanie A. Nelemans",
+        "Bram Orobio de Castro",
+        "Geertjan Overbeek",
+        "Brad J. Bushman"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.1420870112",
+      "url": "https://doi.org/10.1073/pnas.1420870112",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "112",
+        "issue": "12",
+        "pages": "3659-3662"
+      }
+    },
+    {
+      "key": "baumeister-leary-1995",
+      "title": "The need to belong: Desire for interpersonal attachments as a fundamental human motivation",
+      "authors": [
+        "Roy F. Baumeister",
+        "Mark R. Leary"
+      ],
+      "publication_year": 1995,
+      "type": "review",
+      "doi": "10.1037/0033-2909.117.3.497",
+      "url": "https://doi.org/10.1037/0033-2909.117.3.497",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "117",
+        "issue": "3",
+        "pages": "497-529"
+      }
+    },
+    {
+      "key": "anderson-2015",
+      "title": "Is the desire for status a fundamental human motive? A review of the empirical literature",
+      "authors": [
+        "Cameron Anderson",
+        "John Angus D. Hildreth",
+        "Laura Howland"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1037/a0038781",
+      "url": "https://doi.org/10.1037/a0038781",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "141",
+        "issue": "3",
+        "pages": "574-601"
+      }
+    },
+    {
+      "key": "werner-2019",
+      "title": "The clinical trait self-criticism and its relation to psychopathology: A systematic review – Update",
+      "authors": [
+        "Antonia M. Werner",
+        "Ana N. Tibubos",
+        "Sonja Rohrmann",
+        "Neele Reiss"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.jad.2018.12.069",
+      "url": "https://doi.org/10.1016/j.jad.2018.12.069",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders",
+        "volume": "246",
+        "pages": "530-547"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "volume": "71",
+        "pages": "101-114"
+      }
+    },
+    {
+      "key": "curran-hill-2019",
+      "title": "Perfectionism is increasing over time: A meta-analysis of birth cohort differences from 1989 to 2016",
+      "authors": [
+        "Thomas Curran",
+        "Andrew P. Hill"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000138",
+      "url": "https://doi.org/10.1037/bul0000138",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "145",
+        "issue": "4",
+        "pages": "410-429"
+      }
+    },
+    {
+      "key": "soenens-vansteenkiste-2019",
+      "title": "Are parents responsible for the rise of perfectionism? Comment on Curran and Hill (2019)",
+      "authors": [
+        "Bart Soenens",
+        "Maarten Vansteenkiste"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/bul0000167",
+      "url": "https://doi.org/10.1037/bul0000167",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "145",
+        "issue": "4",
+        "pages": "430-432"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "On Rousseau's view, amour de soi (natural self-love) is a care for your own life and real needs that does not depend on anyone else's opinion. He called it always good, and said it is content when our true needs are met.",
+      "scope": "What Rousseau wrote in Emile, checked in the French, with two scholarly reference works.",
+      "limitations": [
+        "Well attested as Rousseau's view; it is a philosophical account, not a finding about people.",
+        "Amour de soi is not the same as self-esteem in psychology."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Rousseau says natural self-love is always good and is content when our true needs are met.",
+          "source_excerpt": "L'amour de soi-même est toujours bon, et toujours conforme à l'ordre"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book IV",
+          "evidence_summary": "Foxley's translation: natural self-love is always good and in keeping with nature.",
+          "source_excerpt": "Self-love is always good, always in accordance with the order of nature"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Amour de soi first directs us to our basic needs.",
+          "source_excerpt": "Amour de soi directs us first to attend to our most basic biological needs"
+        },
+        {
+          "source": "delaney-iep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5b",
+          "evidence_summary": "Amour de soi is natural because it does not depend on others.",
+          "source_excerpt": "does not depend on others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "On Rousseau's view, amour-propre is the self-love that lives among others: it compares you with others and cares how highly you are regarded. The Stanford Encyclopedia of Philosophy sums it up as the need to be recognised by others as having value and to be treated with respect.",
+      "scope": "Rousseau's Emile, checked in the French, with the SEP, IEP and Neuhouser's reading.",
+      "limitations": [
+        "Rousseau never defines it in one place; the gloss is the scholars' summary."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Amour-propre compares, prefers us to others and demands that others prefer us.",
+          "source_excerpt": "l'amour-propre, qui se compare"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Glosses amour-propre as the need to be recognised as having value and treated with respect.",
+          "source_excerpt": "the need to be recognized by others as having value and to be treated with respect"
+        },
+        {
+          "source": "delaney-iep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5b",
+          "evidence_summary": "Calls amour-propre a self-love that is essentially relational.",
+          "source_excerpt": "essentially relational"
+        },
+        {
+          "source": "neuhouser-2008-ch2",
+          "stance": "supports",
+          "source_locator": "Chapter 2 abstract",
+          "evidence_summary": "Amour-propre is concerned with merit, honour and how highly one is regarded, and is relative.",
+          "source_excerpt": "is concerned with judgments of merit and honour"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "On Neuhouser's reading, amour-propre is the drive to seek the esteem, approval, admiration or love of other people. Pride and vanity are its corrupted forms, and the need for recognition is a condition of much that makes human life valuable.",
+      "scope": "One leading scholar's reading of Rousseau, known through the book's abstract and one review.",
+      "limitations": [
+        "Neuhouser's book was read only through its abstract and Martin's review."
+      ],
+      "evidence": [
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "Amour-propre drives people to seek the recognition of others; pride and vanity are its corrupted forms; recognition underpins much of what makes life valuable.",
+          "source_excerpt": "the esteem, approval, admiration, or love — the recognition — of their fellow beings"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "The aim of amour-propre, recognition from others, is social in character.",
+          "source_excerpt": "inherently social in character"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "One common reading of Rousseau: healthy amour-propre wants standing as worthy among others, as an equal, while the inflamed kind needs to be ranked above them. Neuhouser calls this the prevailing view and argues it is too narrow.",
+      "scope": "A scholars' reading of Rousseau, not his own two-part definition.",
+      "limitations": [
+        "Rousseau does not draw the line in these words.",
+        "Always given together with the scholarly disagreement (FC-009)."
+      ],
+      "evidence": [
+        {
+          "source": "delaney-iep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5b",
+          "evidence_summary": "In its corrupted form people base their self-worth on feeling superior; the drive can also support freedom and virtue.",
+          "source_excerpt": "basing their own self worth on their feeling of superiority over others"
+        },
+        {
+          "source": "kolodny-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "On Rousseau's view our social conditions instil a restless craving for superiority.",
+          "source_excerpt": "a restless craving for superiority"
+        },
+        {
+          "source": "neuhouser-2008-ch4",
+          "stance": "supports",
+          "source_locator": "Chapter 4 abstract",
+          "evidence_summary": "Names the prevailing view that equates inflamed with inegalitarian amour-propre, and goes far beyond it.",
+          "source_excerpt": "the so-called prevailing view"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "The tutor aims for amour-propre established on a non-competitive basis.",
+          "source_excerpt": "established on a non-competitive basis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, the comparing kind of self-love is never content and never can be: it prefers us to others and demands that others prefer us to themselves, which he called impossible. Kolodny glosses the worry as a restless craving for superiority.",
+      "scope": "A philosopher's view (1755-1762) and scholars' readings of it; a way of seeing, not a finding.",
+      "limitations": [
+        "Rousseau's view of the inflamed kind, never a fact about a person."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Amour-propre, which compares, is never content, because it demands that others prefer us to themselves.",
+          "source_excerpt": "l'amour-propre, qui se compare, n'est jamais content et ne saurait l'être"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book IV",
+          "evidence_summary": "Foxley's English of the same passage (he writes 'selfishness' for amour-propre).",
+          "source_excerpt": "which prefers ourselves to others, requires that they should prefer us to themselves, which is impossible"
+        },
+        {
+          "source": "kolodny-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Glosses the worry as a restless craving for superiority.",
+          "source_excerpt": "a restless craving for superiority"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Historically amour-propre has tended to take toxic, self-defeating forms.",
+          "source_excerpt": "toxic and self-defeating"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, inflamed amour-propre makes people live in the opinion of others, taking their sense of worth, even of their own existence, from others' judgement, so that seeming worthy can come apart from being so.",
+      "scope": "A philosopher's view (1755-1762) and scholars' readings of it; a way of seeing, not a finding.",
+      "limitations": [
+        "The Second Discourse was read in an old anonymous translation, so it is paraphrased here."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-discourse-inequality",
+          "stance": "supports",
+          "source_locator": "Part II",
+          "evidence_summary": "Rousseau contrasts the savage who lives within himself with the citizen who lives in others' opinion, and says being and seeming became different things.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "What makes a person bad is having many needs and leaning heavily on opinion.",
+          "source_excerpt": "tenir beaucoup à l'opinion"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "In society people get their sense of identity and value from others' opinion.",
+          "source_excerpt": "get their very sense of their identity and value from the opinion of others"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Among Neuhouser's inflamed forms, the appearance of worth is valued over actual worth.",
+          "source_excerpt": "The appearance of worth is valued over actual worth"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, and on Neuhouser's and Kolodny's readings, amour-propre becomes inflamed through conditions (rivalry, inequality, an upbringing that sows comparison, a need for recognition unmet or met badly), not because wanting regard is a flaw.",
+      "scope": "A philosopher's view (1755-1762) and scholars' readings of it; a way of seeing, not a finding.",
+      "limitations": [
+        "Scholars disagree about how amour-propre arises and turns harmful.",
+        "A general account of conditions; never point to a named parent or teacher."
+      ],
+      "evidence": [
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Where the need for recognition is unmet or met badly, the desire becomes inflamed.",
+          "source_excerpt": "Where that need is not satisfied (or is satisfied inappropriately) the desire becomes enflamed"
+        },
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "These passions have no germ in the child's heart; we put them there.",
+          "source_excerpt": "c'est nous seuls qui l'y portons"
+        },
+        {
+          "source": "kolodny-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Present social conditions instil the craving; people would be good under other conditions.",
+          "source_excerpt": "our present social conditions instill in us"
+        },
+        {
+          "source": "neuhouser-2008-ch5",
+          "stance": "supports",
+          "source_locator": "Chapter 5 abstract",
+          "evidence_summary": "Discusses the social origins of amour-propre and the psychological origins of the inflamed kind.",
+          "source_excerpt": "the psychological origins of inflamed amour-propre"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "On Neuhouser's reading, Rousseau's remedy lies in cultivating the drive for recognition, not suppressing it. On one scholarly reading (the Stanford Encyclopedia of Philosophy), amour-propre is for Rousseau both the source of much harm and the hope of putting it right.",
+      "scope": "Scholars' readings of Rousseau; about society and education, not a self-help step.",
+      "limitations": [
+        "Disputed by the older reading and by McLendon (FC-009).",
+        "Martin calls Neuhouser's position openly utopian."
+      ],
+      "evidence": [
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "Solving the problems depends on cultivating the drive for recognition, not suppressing it.",
+          "source_excerpt": "not on suppressing or overcoming the drive for recognition but on cultivating it"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Amour-propre is both the cause of the fall and the promise of redemption.",
+          "source_excerpt": "both the cause of humanity's fall as well as the promise of its redemption"
+        },
+        {
+          "source": "delaney-iep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5b",
+          "evidence_summary": "Amour-propre can contribute to freedom and virtue.",
+          "source_excerpt": "can contribute positively to human freedom and even virtue"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "With a well-ordered society and reformed education the desire can be met without its usual vice.",
+          "source_excerpt": "if society is suitably ordered and educational practices suitably reformed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "In Emile IV, Rousseau places the first comparisons in young love: to be loved, one must make oneself lovable; to be preferred, more lovable than anyone else, at least in the beloved's eyes. From there, on his view, come trying to outdo others, rivalry and jealousy.",
+      "scope": "One passage of Emile, about romantic preference and how comparing begins.",
+      "limitations": [
+        "Not a statement of healthy versus inflamed amour-propre; the 1911 English renders it loosely."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "To be preferred one must make oneself more lovable than all others, and from there come the first comparisons.",
+          "source_excerpt": "De là les premiers regards sur ses semblables ; de là les premières comparaisons avec eux"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book IV",
+          "evidence_summary": "Foxley's English: from this, comparing, emulation, rivalry and jealousy begin.",
+          "source_excerpt": "there is emulation, rivalry, and jealousy"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "In Emile the adolescent starts to see himself as having rivals.",
+          "source_excerpt": "starts to think of himself as a sexual being with rivals"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, amour-propre is the comparing kind of self-love: comparing is where it starts and how the inflamed kind shows itself, and an education built on rivalry can inflame it. The lens gives a person a question to bring to a comparison.",
+      "scope": "A philosopher's view (1755-1762) and scholars' readings of it; a way of seeing, not a finding.",
+      "limitations": [
+        "Psychology findings on comparing do not confirm Rousseau."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Amour-propre compares; comparing oneself little with others helps keep a person good.",
+          "source_excerpt": "l'amour-propre, qui se compare"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book III and Book IV",
+          "evidence_summary": "The first feeling comparison stirs is the wish to be first; the tutor wants no rivalry or competition with other children.",
+          "source_excerpt": "the first feeling excited by this comparison is the desire to be first"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Sections 2 and 5",
+          "evidence_summary": "Amour-propre concerns comparative standing; the tutor seeks a non-competitive basis.",
+          "source_excerpt": "concerned with comparative success or failure as a social being"
+        },
+        {
+          "source": "delaney-iep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5b",
+          "evidence_summary": "Amour-propre arises in how people see themselves compared with others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, people go wrong by leaning heavily on others' opinion, until they take their sense of worth from others' judgement. On Neuhouser's reading, inflamed amour-propre includes valuing the look of worth over real worth and giving up freedom for standing.",
+      "scope": "A philosopher's view (1755-1762) and scholars' readings of it; a way of seeing, not a finding.",
+      "limitations": [
+        "No scholar joins amour-propre to people-pleasing by name; the fit rests on living in others' opinion, not on wanting to be better."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Leaning heavily on opinion makes a person bad; some mortals found their existence on others' judgements.",
+          "source_excerpt": "ne fonder leur propre existence que sur les jugements d'autrui"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "People get their sense of identity and value from others' opinion.",
+          "source_excerpt": "get their very sense of their identity and value from the opinion of others"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Inflamed forms include valuing the appearance of worth over actual worth and sacrificing freedom for status.",
+          "source_excerpt": "The appearance of worth is valued over actual worth"
+        },
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "Corrupted amour-propre is a source of enslavement and self-estrangement.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "By idea only: on Rousseau's view the comparing self-love is never content and leans on others' opinion, much like feeling others demand perfection of you. Perfectionism rose in UK, US and Canadian students from 1989 to 2016; why it rose is not shown.",
+      "scope": "A fit by idea, not a scholarly join; the trend data are from college student samples.",
+      "limitations": [
+        "Never say Rousseau wrote about perfectionism or that the trend confirms him.",
+        "Curran and Hill link the rise to competitive culture; that is their framing, and a published comment disputes another of their explanations."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "The comparing self-love is never content; leaning on opinion makes a person bad.",
+          "source_excerpt": "n'est jamais content et ne saurait l'être"
+        },
+        {
+          "source": "curran-hill-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "164 samples, 41,641 students: all three kinds of perfectionism rose; the authors set this against competitive individualism.",
+          "source_excerpt": "recent generations of young people perceive that others are more demanding of them"
+        },
+        {
+          "source": "soenens-vansteenkiste-2019",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Disputes the parental-control explanation and calls for better study designs.",
+          "source_excerpt": "premature to hold parents responsible"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Parallel only: Crocker's model holds that self-esteem rises and falls with success and failure in the areas a person stakes their worth on; her scale for college students covers seven areas, including approval from others and competition.",
+      "scope": "Mostly US college students, self-report; one lab.",
+      "limitations": [
+        "A psychology parallel, not evidence for Rousseau (FC-016)."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem rises and falls with successes and failures in areas where worth is staked.",
+          "source_excerpt": "rises and falls around its typical level"
+        },
+        {
+          "source": "crocker-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Seven sources of self-worth, including approval from others and competition, in 1,418 college students.",
+          "source_excerpt": "approval from others, competition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "Parallel only: Gilbert's team separates insecure striving (fear of rejection for not keeping up) from secure non-striving (feeling valued whether or not you succeed). In 207 students, insecure striving went with need for validation, feeling inferior and stress.",
+      "scope": "One cross-sectional questionnaire study of 207 UK undergraduates; links, not causes.",
+      "limitations": [
+        "A psychology parallel from social rank theory, not evidence for Rousseau (FC-016)."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The two factors relate, in opposite ways, to fears of rejection, need for validation, feeling inferior and signs of stress, anxiety and depression.",
+          "source_excerpt": "need for validation, hypercompetitive attitudes, feeling inferior to others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Parallel only: psychologists argue narcissism (a trait of feeling superior and wanting admiration) is not simply high self-esteem. In 565 children followed over four six-month waves, narcissism was predicted by parents' overvaluation, self-esteem by parents' warmth.",
+      "scope": "One lab; one cohort of 7 to 12 year olds in the Netherlands; parent and child reports.",
+      "limitations": [
+        "A psychology parallel, not evidence for Rousseau (FC-016).",
+        "Never used to describe a named person."
+      ],
+      "evidence": [
+        {
+          "source": "brummelman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Narcissism differs markedly from self-esteem in how it shows, its effects and its origins.",
+          "source_excerpt": "differs markedly from self-esteem"
+        },
+        {
+          "source": "brummelman-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Narcissism was predicted by parental overvaluation; self-esteem by parental warmth.",
+          "source_excerpt": "Narcissism was predicted by parental overvaluation, not by lack of parental warmth"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Reviews conclude that the need to belong and the desire for status (respect and admiration from others) are both fundamental human motives, and that people's well-being and health appear to depend partly on the standing others give them.",
+      "scope": "Narrative reviews across many studies; much of the status evidence is correlational.",
+      "limitations": [
+        "A separate tradition reaching a similar point; not evidence for Rousseau."
+      ],
+      "evidence": [
+        {
+          "source": "baumeister-leary-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The need to belong is a powerful, fundamental motive; lacking attachments is linked to ill effects on health and well-being.",
+          "source_excerpt": "a powerful, fundamental, and extremely pervasive motivation"
+        },
+        {
+          "source": "anderson-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Well-being, self-esteem and health appear to depend on the status people are given.",
+          "source_excerpt": "appear to depend on the level of status they are accorded"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The psychology parallels (worth staked on outcomes, insecure striving, narcissism versus self-esteem) were not built to test Rousseau, and none measures amour-propre. They show that similar ideas exist in research, not that Rousseau was right.",
+      "scope": "Applies to every psychology study cited in this item.",
+      "limitations": [
+        "Rests on what the sources do and do not say."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Builds on William James, not Rousseau.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gilbert-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Works from social rank theory.",
+          "source_excerpt": null
+        },
+        {
+          "source": "brummelman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Works from developmental and social learning theory.",
+          "source_excerpt": null
+        },
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "A philosophical reconstruction of Rousseau with no empirical test.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Amour-propre is an 18th-century philosophical view, not a tested theory, and no study measures it. Translations differ: Foxley's 1911 Emile renders it 'selfishness', others 'pride' or 'vanity'. Rousseau's account of women is judged dated.",
+      "scope": "Applies to every Rousseau claim in this item.",
+      "limitations": [
+        "'No study measures it' is an absence: none was found."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book IV",
+          "evidence_summary": "Foxley renders the comparing self-love as 'selfishness'.",
+          "source_excerpt": "always comparing self with others"
+        },
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "The French has 'l'amour-propre' where Foxley has 'selfishness'.",
+          "source_excerpt": "l'amour-propre, qui se compare"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 3.4",
+          "evidence_summary": "Rousseau sometimes casts women as fated to live in a world of appearance.",
+          "source_excerpt": "fated to live in a world of appearance and deception"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "When someone wants basic respect after being put down, excluded, underpaid or treated unfairly, asking what kind of regard they are after can make a fair claim look vain. On Neuhouser's reading the need for recognition is as basic as food and shelter.",
+      "scope": "A caution drawn from the theory and one psychology review; not tested.",
+      "limitations": [
+        "No source tests offering this lens to someone treated unfairly."
+      ],
+      "evidence": [
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Recognition is as basic as food and shelter; equal respect is crucial.",
+          "source_excerpt": "every bit as basic as the need for food and shelter"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Amour-propre is the need to be recognised as having value and treated with respect.",
+          "source_excerpt": "to be treated with respect"
+        },
+        {
+          "source": "anderson-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Well-being and health appear to depend on the standing others give.",
+          "source_excerpt": "appear to depend on the level of status they are accorded by others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "For someone already very hard on themselves or deeply ashamed, a lens about 'inflamed' motives could become one more stick. Harsh self-criticism is linked to depression and is hard to change; in one small study, shame carried a link from striving to depression.",
+      "scope": "A systematic review of 48 studies and one small clinical study (62 people); neither tests a philosophy lens.",
+      "limitations": [
+        "Does not show the lens itself harms; it is a caution."
+      ],
+      "evidence": [
+        {
+          "source": "werner-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-criticism relates to depression and other problems; harsh forms are persistent and hard to change; compassion-focused work reduced it.",
+          "source_excerpt": "harsh forms of self-criticism were more persistent and difficult to change"
+        },
+        {
+          "source": "gilbert-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 62 people with depression, external shame carried the link between striving to avoid inferiority and depression.",
+          "source_excerpt": "mediated by the social rank variable of external shame"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "A reflection lens is not a crisis tool. Recommended exclusion lists for reflective, close-attention programmes generally include suicidality, severe depression and recent personal crisis, though the review says they must be viewed flexibly.",
+      "scope": "Expert guidance from mindfulness programmes, borrowed for a philosophy lens.",
+      "limitations": [
+        "Not a trial result; never word it as 'studies show this lens harms people in crisis'."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Exclusion criteria section",
+          "evidence_summary": "Exclusion lists generally include suicidality, severe depression and recent personal crisis, viewed flexibly.",
+          "source_excerpt": "exclusion criteria must be viewed flexibly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Rousseau's idea is a lens for looking at one's own wish for regard, not a test of other people. Narcissism is a trait with its own measures and origins, so the lens should not be used to label a partner, parent or boss as vain or a narcissist.",
+      "scope": "A caution drawn from the sources and the rule of no diagnoses.",
+      "limitations": [
+        "No source says this in so many words."
+      ],
+      "evidence": [
+        {
+          "source": "brummelman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Narcissism is a personality trait with its own development and origins.",
+          "source_excerpt": "a personality trait"
+        },
+        {
+          "source": "brummelman-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Narcissism was measured over four waves with identified predictors.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Amour-propre is a form self-love takes in every social human, not a type of person.",
+          "source_excerpt": "a form that amour de soi takes in a social environment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: wanting recognition is shameful, needy or vain. Correction: on Neuhouser's reading Rousseau held the need for recognition to be basic and to be cultivated, not removed; psychology reviews find belonging and respect to be fundamental motives.",
+      "scope": "A correction resting on a reading of Rousseau and a separate psychology tradition.",
+      "limitations": [
+        "The two halves come from different traditions and do not confirm each other."
+      ],
+      "evidence": [
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "The drive for recognition is to be cultivated, not suppressed.",
+          "source_excerpt": "not on suppressing or overcoming the drive for recognition but on cultivating it"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Recognition is as basic as food and shelter.",
+          "source_excerpt": "every bit as basic as the need for food and shelter"
+        },
+        {
+          "source": "anderson-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The desire for status is fundamental.",
+          "source_excerpt": "is indeed fundamental"
+        },
+        {
+          "source": "baumeister-leary-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The need to belong is fundamental.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: Rousseau taught that self-love is bad. Correction: he called natural self-love (amour de soi) always good, and on one scholarly reading (the Stanford Encyclopedia of Philosophy) even amour-propre is both the source of much harm and the hope of putting it right.",
+      "scope": "What Rousseau wrote, checked in the French, with the SEP.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Natural self-love is always good.",
+          "source_excerpt": "L'amour de soi-même est toujours bon"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Amour-propre is cause of the fall and promise of redemption.",
+          "source_excerpt": "both the cause of humanity's fall as well as the promise of its redemption"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: Rousseau's answer is to stop caring what anyone thinks and need no one. Correction: he wrote that people cannot always live alone, and on Neuhouser's reading the remedy is to reshape the wish for regard through fair relations and education.",
+      "scope": "Rousseau's text with a scholarly reading.",
+      "limitations": [
+        "Rousseau does praise the 'savage' who lives within himself, which is where the myth comes from."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "People cannot always live alone.",
+          "source_excerpt": "ne pouvant vivre toujours seuls"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book IV",
+          "evidence_summary": "Foxley: man cannot always live alone.",
+          "source_excerpt": "True, man cannot always live alone"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "The desire can be met well if society and education are reformed.",
+          "source_excerpt": "if society is suitably ordered and educational practices suitably reformed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: healthy self-regard means never wanting to win or be the best. Correction: on Neuhouser's reading, as Martin reports it, healthy amour-propre can include seeking recognition as the best in a field under fair institutions. Scholars disagree.",
+      "scope": "Scholars' readings; contested (FC-009).",
+      "limitations": [
+        "Rousseau elsewhere wanted no rivalry and no competition for his pupil, so this correction is itself disputed."
+      ],
+      "evidence": [
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Healthy amour-propre may involve being recognised as the best in a certain domain.",
+          "source_excerpt": "being recognized as the best in a certain domain"
+        },
+        {
+          "source": "paiva-lima-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Well handled, competition and games can educate amour-propre.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Myth: amour-propre just means selfishness or vanity. Correction: those are translators' and moralists' words. In Rousseau, pride and vanity are what amour-propre becomes when corrupted; on Dent's and Neuhouser's readings the wish to be regarded can be healthy.",
+      "scope": "Rousseau's text with scholarly readings.",
+      "limitations": [
+        "The 'can be healthy' half is the contested balanced reading (FC-009)."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile-french",
+          "stance": "supports",
+          "source_locator": "Livre IV",
+          "evidence_summary": "Self-love that compares becomes pride in great souls and vanity in small ones.",
+          "source_excerpt": "devient orgueil dans les grandes âmes, vanité dans les petites"
+        },
+        {
+          "source": "neuhouser-2008",
+          "stance": "supports",
+          "source_locator": "Book abstract",
+          "evidence_summary": "Pride and vanity are amour-propre's corrupted forms.",
+          "source_excerpt": "amour-propre in its corrupted, manifestations — pride or vanity"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Dent and Neuhouser give a more balanced view.",
+          "source_excerpt": "a more balanced view"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Scholars disagree. Charvet stresses that amour-propre is always comparing; Dent and Neuhouser read it as able to be healthy; McLendon pushes back. Neuhouser says the inflamed kind goes far beyond wanting superiority, and allows healthy pursuit of being best in a field.",
+      "scope": "A live scholarly debate, known partly through encyclopedia summaries.",
+      "limitations": [
+        "McLendon and Dent are known only through the SEP's summaries; nothing more is said of their arguments."
+      ],
+      "evidence": [
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Charvet stresses the comparative aspect; Dent and Neuhouser give a more balanced view; McLendon pushes back.",
+          "source_excerpt": "the need for recognition always has a comparative aspect"
+        },
+        {
+          "source": "neuhouser-2008-ch4",
+          "stance": "supports",
+          "source_locator": "Chapter 4 abstract",
+          "evidence_summary": "A greatly expanded account of inflamed amour-propre, far beyond the prevailing view.",
+          "source_excerpt": "a greatly expanded characterization of inflamed amour-propre"
+        },
+        {
+          "source": "martin-ndpr-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Lists inflamed forms beyond wanting to be better off, and allows healthy recognition as the best in a domain.",
+          "source_excerpt": "Recognition is pursued through a strategy of domination"
+        },
+        {
+          "source": "paiva-lima-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Badly handled competition can harm amour-propre; well handled, games can educate it.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:13:53.057379+00:00"
+  }
+}
