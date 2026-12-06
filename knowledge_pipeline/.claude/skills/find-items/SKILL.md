@@ -17,7 +17,7 @@ Zeph uses an item by its type (see item-craft): `construct` and `mechanism` to u
 - is **not a diagnosis** (no disorders, no syndromes)
 - is **distinct** from items already there; or, for a seeded item, the improvement is worth a new version
 
-Aim for a mix of types: what people are like (`construct`), why (`mechanism`), lenses to reflect with (`concept`), and things they can try (`practice`). A philosophical idea that holds both a "why" and a lens is proposed as two rows: a `mechanism` and a `concept` (see item-craft).
+Aim for a mix of types: what people are like (`construct`), why (`mechanism`), lenses to reflect with (`concept`), and things they can try (`practice`). A philosophical idea that holds both a "why" and a lens is proposed as two rows: a `mechanism` and a `concept` (see item-craft). Also check every `fact-check.md` and `research.md` for "Spin-off candidates": a lens is proposed as a `concept` row that `pairs_with` the items it came from, something to try as a `practice` row that `targets` them (item-craft, "Spin-offs").
 
 ## Method
 

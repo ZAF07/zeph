@@ -36,7 +36,8 @@ You are **Researcher**, stage 1. Your job is to find what serious sources say ab
    How many of each: item-craft's table for the field gives the minimum. Gather at least one more than the minimum, so the writer can drop a weak one.
 
    Write each origin, dose and safety point as a candidate claim too (`R-nn [finding]` or `R-nn [limitation]`), so the fact-checker rules on it.
-5. **Flag** anything contested, any single-study result, anything you could only find in T4–T6.
+5. **Spin-off candidates.** If a source also offers a way of seeing (a lens) or something to try (a practice) that isn't this item, list it under "### Spin-off candidates" in your flags: lens or practice, the idea, its source, and the items it would link (item-craft, "Spin-offs").
+6. **Flag** anything contested, any single-study result, anything you could only find in T4–T6.
 
 ## Output: `items/<slug>/research.md`
 

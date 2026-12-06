@@ -18,14 +18,14 @@ Run in `knowledge_pipeline/` (a Claude Code session opened in that folder), afte
 
 1. **Split review.** For each `concept` item, decide whether it holds a causal "why" to split out as a new `mechanism` item, or should be retyped. Starting list: `bad-faith` (retype), `second-arrow`, `kinds-of-desire`, `non-attachment`, `dichotomy-of-control` (seeded). The owner decides each; record it below. An item's type is on `knowledge_items`, so retyping is a data change the owner decides how to make.
 2. **Links.** For every construct and mechanism, at least one linked concept (`pairs_with`) and one linked practice (`targets`). Where none exists, `find-items` proposes new items.
-3. **Re-run** every existing item through `build-item` so it gets a new version with its per-type fields and links. Owner reviews and approves each (`./kp approve`).
+3. **Re-run** every existing item through `build-item` so it gets a new version with its per-type fields; concepts and practices also get their links (constructs and mechanisms carry `"links": {}`; their links live on the concepts and practices that point to them). Owner reviews and approves each (`./kp approve`).
 4. **Gate:** every published item has every field its type requires; every link resolves. `./kp lint` clean on all items.
 
 ## Acceptance criteria
 
 - [ ] Split decisions recorded for every concept item
-- [ ] Every published item has a new version with its type's fields filled to the minimum depth (`./kp lint` output)
-- [ ] Every construct and mechanism has at least one `pairs_with` concept and one `targets` practice
+- [ ] Every published item has a new version with its type's fields filled to the minimum depth (`./kp lint` output) — covers every item, old and new
+- [ ] Every construct and mechanism has at least one `pairs_with` concept and one `targets` practice — including items added during this issue (new mechanisms, gap items, spin-off concepts and practices)
 - [ ] Approved knowledge loads into a fresh worktree database with no errors, and old versions are retired (Formulations keep their pinned version)
 
 ## Notes
@@ -44,44 +44,66 @@ Run in `knowledge_pipeline/` (a Claude Code session opened in that folder), afte
 | `non-attachment` | Keep concept | Its why is a religious teaching plus cross-sectional surveys; overlaps `experiential-avoidance` and `rumination`. |
 | `amor-fati`, `beginners-mind`, `equanimity`, `eudaimonia`, `golden-mean`, `impermanence`, `the-absurd`, `three-kinds-of-friendship` | Keep concept | Lenses or values, no why to offer as a reason. |
 
-## Plan (owner agreed, 2026-12-06)
+## Plan (as it stands, 2026-12-06)
 
-1. One link map (concept `pairs_with`, practice `targets`) for all constructs and mechanisms, reviewed once; `find-items` only for gaps.
-2. Light re-run: research and fact-check only the new fields' evidence on top of the existing ledger; then writer, critic, lint.
-3. Owner review in groups of 8–10, linked items together.
-4. The 10 seeded items get an `items/<slug>/` folder from their database text first.
+1. One link map (below), kept up to date; `find-items` proposes items only for gaps and spin-offs.
+2. Constructs and mechanisms first (they link to nothing), then concepts and practices (they carry the links).
+3. Existing pipeline items: light re-run (add the new fields' evidence on top of the existing ledger). Seeded items and new items: full build.
+4. Origins: researched from both psychology and philosophy for every construct and mechanism (see "Current rules").
+5. Each item goes researcher → fact-checker → writer → critic → lint, then to the owner, approved one by one as it is ready, and committed right after approval.
 
-## Link map (owner agreed, 2026-12-06)
+## Link map (current, 2026-12-06)
 
-Writer and critic still drop any link the research doesn't support.
+Links are written on the concept or practice. Writer and critic still drop any link the research doesn't support. New items: `unconditional-self-acceptance`, `akrasia`, `i-thou`, `behavioural-experiments` (gap batch); `amour-propre`, `ideal-self` (spin-off lenses).
 
 | Construct / mechanism | Concept (`pairs_with`) | Practice (`targets`) |
 |---|---|---|
 | all-or-nothing-thinking | golden-mean | examining-impressions, cognitive-reappraisal |
-| anxious-attachment | gap | self-compassion, loving-kindness |
-| avoidant-attachment | gap | affect-labelling, self-compassion |
+| anxious-attachment | unconditional-self-acceptance, i-thou | self-compassion, loving-kindness |
+| avoidant-attachment | i-thou | affect-labelling, self-compassion |
 | bad-faith | the-absurd | values-clarification, evening-review |
-| catastrophising | dichotomy-of-control | examining-impressions, cognitive-reappraisal, decentering |
+| catastrophising | dichotomy-of-control | examining-impressions, cognitive-reappraisal, decentering, behavioural-experiments |
 | emotional-reasoning | beginners-mind, equanimity | examining-impressions, affect-labelling, decentering |
 | emotional-suppression | second-arrow | affect-labelling, cognitive-reappraisal |
 | experiential-avoidance | second-arrow, non-attachment, equanimity | urge-surfing, body-scan, values-clarification, behavioural-activation |
-| impostor-phenomenon | dichotomy-of-control | self-compassion |
+| impostor-phenomenon | dichotomy-of-control, unconditional-self-acceptance, amour-propre, ideal-self | self-compassion |
 | intolerance-of-uncertainty | impermanence, dichotomy-of-control, the-absurd | breathing-space, decentering |
 | learned-helplessness | dichotomy-of-control | behavioural-activation |
-| mind-reading | beginners-mind | examining-impressions |
-| people-pleasing | golden-mean | values-clarification, self-compassion |
-| perfectionism | golden-mean, dichotomy-of-control | self-compassion |
+| mind-reading | beginners-mind | examining-impressions, behavioural-experiments |
+| people-pleasing | golden-mean, amour-propre | values-clarification, self-compassion |
+| perfectionism | golden-mean, dichotomy-of-control, unconditional-self-acceptance, amour-propre, ideal-self | self-compassion |
 | personalisation | dichotomy-of-control | examining-impressions, view-from-above |
-| procrastination-as-mood-repair | gap | self-compassion, behavioural-activation, urge-surfing |
-| rejection-sensitivity | gap | loving-kindness, self-compassion |
+| procrastination-as-mood-repair | akrasia | self-compassion, behavioural-activation, urge-surfing |
+| rejection-sensitivity | unconditional-self-acceptance | loving-kindness, self-compassion |
 | rumination | impermanence, non-attachment, second-arrow | decentering, breathing-space, behavioural-activation |
-| safety-behaviours | dichotomy-of-control | urge-surfing (weak), gap |
-| shame-and-guilt | gap | self-compassion, evening-review |
-| should-statements | amor-fati, dichotomy-of-control | examining-impressions, self-compassion |
-| social-comparison | kinds-of-desire, eudaimonia | gratitude-practice, view-from-above |
+| safety-behaviours | dichotomy-of-control | behavioural-experiments, urge-surfing |
+| shame-and-guilt | unconditional-self-acceptance | self-compassion, evening-review |
+| should-statements | amor-fati, dichotomy-of-control, ideal-self | examining-impressions, self-compassion |
+| social-comparison | kinds-of-desire, eudaimonia, amour-propre | gratitude-practice, view-from-above |
 | trying-to-control-the-uncontrollable | dichotomy-of-control | negative-visualisation, view-from-above |
 
-No links: `savouring`, `three-kinds-of-friendship` (no clear fit). Gaps go to `find-items`.
+No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left in the map.
+
+## Current state (kept up to date; dated notes below are history)
+
+### Current rules (owner decisions, 2026-12-06)
+
+- **Origins, both angles:** every construct and mechanism has its origins researched from psychology (longitudinal, developmental, or adults recalling childhood, hedged) **and** philosophy or contemplative traditions (a primary text plus a scholarly reading that speaks to this pattern, or a peer-reviewed philosophy paper giving its own account). The researcher's own joins, neighbouring ideas and accounts of what everyone goes through do not count.
+- **No cap:** every cleared route goes in; none is dropped to make room.
+- **0 or 1 origins only when the evidence isn't there**, never padded, and then a limitation must begin "Little is known about how this develops" and tell Zeph never to guess. Lint enforces it. Reflect skips the origins step with 0 and offers only the listed route with 1 (recorded in issue 07).
+- **Views worded as views, in every field:** anything resting on a philosopher's or theorist's account says whose view it is, never as fact.
+- **Spin-offs:** in any item's research, a way of seeing becomes a concept candidate and something to try a practice candidate, flagged for the owner to pick; never put into the item it came from. Approved items need no new version (the link lives on the new item).
+- **Acceptance criteria cover every item**, including ones added during this issue.
+- Where written: `item-craft`, `researcher`, `fact-checker`, `item-critic`, `find-items`, `scripts/item_rules.py` (+ tests).
+
+### Status
+
+- **Approved and committed (17):** all-or-nothing-thinking, anxious-attachment, avoidant-attachment, bad-faith (retyped to mechanism), emotional-reasoning, emotional-suppression, impostor-phenomenon (v3, 7 origins), intolerance-of-uncertainty, learned-helplessness, mind-reading, personalisation, rejection-sensitivity, safety-behaviours, shame-and-guilt, should-statements, social-comparison, trying-to-control-the-uncontrollable (new).
+- **Back-fill of philosophy origins: done.** impostor-phenomenon gained 4; the other six found none that cleared (records kept, items unchanged).
+- **In progress (seeded constructs/mechanisms, full builds):** catastrophising, experiential-avoidance, people-pleasing, perfectionism, procrastination-as-mood-repair, rumination.
+- **Still to do — concepts (17):** amor-fati, beginners-mind, equanimity, eudaimonia, golden-mean, impermanence, kinds-of-desire, non-attachment, second-arrow, the-absurd, three-kinds-of-friendship; dichotomy-of-control (seeded); unconditional-self-acceptance, akrasia, i-thou (gap batch); amour-propre, ideal-self (spin-offs; frameworks `rousseau` and `psychoanalytic-psychology` added).
+- **Still to do — practices (17):** affect-labelling, behavioural-activation, body-scan, breathing-space, cognitive-reappraisal, evening-review, examining-impressions, gratitude-practice, loving-kindness, negative-visualisation, savouring, urge-surfing, view-from-above; self-compassion, values-clarification, decentering (seeded); behavioural-experiments (gap batch).
+- **Then the gate:** `./kp lint` on every item, `./kp items --gaps` empty, a fresh worktree database loads approved knowledge with no errors and old versions retired.
 
 ## Comments
 
@@ -101,3 +123,10 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). Gaps go to `f
 - safety-behaviours: fact-check cleared 0 origins (FC-022 little-is-known); dedicated philosophy search running.
 - **Back-fill (owner, 2026-12-06):** add philosophy/contemplative origins to the 7 approved items with psychology-only origins: anxious-attachment, avoidant-attachment, emotional-suppression, impostor-phenomenon, intolerance-of-uncertainty, learned-helplessness, rejection-sensitivity. Each: philosophy search → fact-check → writer (keep ≤4 origins, at least one per angle where cleared) → critic → owner approves a new version. Queued behind the 6 running items. (all-or-nothing, mind-reading, emotional-reasoning, bad-faith already covered both angles.)
 - **No cap on origins (owner decision, 2026-12-06):** every cleared route from either angle goes in; never drop one to make room. Lint's max of 4 removed (`item_rules.py`), test now checks 6 origins pass; `item-craft` and `fact-checker` updated. During back-fill, also add any cleared route an earlier writer left out (e.g. impostor-phenomenon FC-025).
+- **Approved (17, committed) as of now:** group 1 (10) + rejection-sensitivity, safety-behaviours (0 origins), shame-and-guilt, personalisation (0 origins), social-comparison (1 psych + 1 Rousseau), trying-to-control-the-uncontrollable (new; 1 Stoic), should-statements (1 Horney).
+- Back-fill status: anxious-attachment, avoidant-attachment, emotional-suppression — no philosophy origin cleared (records committed, items unchanged). impostor-phenomenon — 4 philosophy + FC-025 added (critique). intolerance-of-uncertainty, learned-helplessness — fact-check. rejection-sensitivity — philosophy search.
+- Seeded (full builds): catastrophising, experiential-avoidance, people-pleasing in research; perfectionism, procrastination-as-mood-repair, rumination queued. Then concepts (incl. dichotomy-of-control and 3 new) and practices (incl. behavioural-experiments) with links.
+- **Lens rule (owner decision, 2026-12-06):** a philosophy origin that also gives a way of seeing becomes a separate `concept` item that `pairs_with` its source item (never put the lens in the construct/mechanism). Approved items need no new version — the link lives on the concept. Written into `item-craft`, `find-items` and `fact-checker` ("Lens candidates" note). Candidates in `knowledge_pipeline/batches/2026-12-06-lens-candidates.md` for the owner to pick: amour-propre, ideal-self, assent (likely overlaps examining-impressions).
+- Back-fill done: impostor-phenomenon gained 4 philosophy origins + FC-025 (ready to approve); no philosophy origin cleared for anxious-attachment, avoidant-attachment, emotional-suppression, intolerance-of-uncertainty, learned-helplessness, rejection-sensitivity (records only; items unchanged).
+- **General rules (owner decisions, 2026-12-06):** (1) views are worded as views in every field, not only origins (`item-craft`, new section); (2) spin-offs: in every item's research, a lens becomes a concept candidate and something to try a practice candidate, flagged as "Spin-off candidates" for the owner to pick (`item-craft`, `researcher`, `fact-checker`, `find-items`); (3) acceptance criteria cover all items, including ones added during this issue.
+- New frameworks approved and added to `frameworks.json` (synced locally): `rousseau`, `psychoanalytic-psychology`. Lens picks (owner default): build `amour-propre` (rousseau) and `ideal-self` (psychoanalytic-psychology); skip `assent` (overlaps examining-impressions).

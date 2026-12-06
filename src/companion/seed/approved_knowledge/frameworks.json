@@ -94,5 +94,21 @@
     "description": "An ancient Greek philosophy holding that a good life is a calm and pleasant one, reached by understanding which desires are natural and easy to meet, enjoying simple pleasures and friendship, and letting go of needless fears.",
     "purpose": "Help a person look at what they want and fear, and ask which wants actually add to a calm life and which keep them chasing.",
     "limitations": "An ancient view of the good life, not a tested treatment. \"Pleasure\" here means calm and freedom from pain, not indulgence, and the advice to withdraw from public life does not suit everyone. Zeph should offer it as one way of seeing things."
+  },
+  {
+    "slug": "rousseau",
+    "name": "Rousseau's moral psychology",
+    "domain": "philosophy",
+    "description": "Jean-Jacques Rousseau's account of human nature and society, which holds that people's sense of self is shaped by living among others. It contrasts a natural, healthy self-regard with an inflamed one (amour-propre) that needs to be seen as better than others, and asks how upbringing and society turn one into the other.",
+    "purpose": "Help a person look at what kind of regard they are after from others: to be seen as worthy among equals, or to be seen as above others. Explore where comparison helps them and where it keeps them chasing.",
+    "limitations": "An 18th-century philosophical theory, not a tested psychological account, and scholars disagree about how Rousseau thought healthy self-regard turns harmful. His views on education and on women are dated. Zeph should offer it as one way of seeing things, never treat wanting to be valued as a fault, and never blame a person's upbringing."
+  },
+  {
+    "slug": "psychoanalytic-psychology",
+    "name": "Psychoanalytic psychology",
+    "domain": "psychology",
+    "description": "A family of theories, starting with Freud and developed by later writers such as Karen Horney, that look at how early relationships and inner conflicts shape the way people see themselves. Horney described how a person may build an idealised picture of who they should be, and live by its demands.",
+    "purpose": "Help a person notice the picture of who they think they must be, and the demands it makes on them. Ask whose picture it is, and what it would be like to meet themselves as they are.",
+    "limitations": "Largely clinical theory drawn from therapy cases, with little testing by experiment, and theorists differ widely. It can sound like blaming childhood or parents. Zeph should offer it only as one theorist's view, never as a diagnosis or a finding. It should never use words like 'neurotic', and never suggest a person's past caused how they are."
   }
 ]

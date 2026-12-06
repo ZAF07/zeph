@@ -77,6 +77,10 @@ The same three questions run through every level: **when to use it**, **what to 
 | `scope` | Who and what situations it holds for, so Zeph knows how far to trust it for this person. |
 | `limitations` | Caveats specific to this claim that Zeph should keep in mind. |
 
+## Views are worded as views, in every field (owner's decision, 2026-12-06)
+
+Anything that rests on a philosopher's, a tradition's or a theorist's account, not on tested evidence, is worded as their view, in **every** field: `definition`, `mechanism`, `explanation`, `applicability`, `origins`, `limitations`, the per-type fields and each claim's `statement`. Say whose view it is ("On Seneca's view…", "Horney argued…", "The early Buddhist texts teach…"), never state it as fact, and keep its claim at the epistemic status the ledger gives (usually `theoretical`). A limitation says it is a view, not a finding. Tested findings keep the evidence wording rules in "Claims".
+
 ## Plain English
 
 - Write for a bright 15-year-old. Any term you can't avoid is explained in the same sentence.
@@ -104,6 +108,8 @@ The type follows **what Zeph uses the item for**, not which school it comes from
 | The second arrow | Suffering is added by how we react to pain, not only by the pain | Notice the second arrow and let it pass |
 
 When the idea is only a "why" (e.g. bad faith: lying to yourself to escape a choice), it is just a `mechanism`.
+
+**Spin-offs: a lens becomes a concept, something to try becomes a practice (owner's decision, 2026-12-06).** This applies to every item's research, whatever its type. When a source behind an item also offers a way of seeing (a lens, not a cause), that lens is **not** put in the item: it becomes a separate `concept` that `pairs_with` the constructs and mechanisms it helps reflect on. When a source offers something to try (a technique, exercise or habit), it becomes a separate `practice` that `targets` them. The researcher and fact-checker flag these as "Spin-off candidates" (lens or practice, source, the items it would link); they go to the owner in a batch (`find-items`) and are never built without the owner's pick. Example: Rousseau's account of how comparing takes hold is an origin of `social-comparison`; his idea of amour-propre is a concept that pairs with it. Approved items need no new version: the link lives on the new concept or practice.
 
 **`framework`**: copy the block for your framework from `../src/companion/seed/approved_knowledge/frameworks.json` **exactly**. Lint fails on any difference.
 

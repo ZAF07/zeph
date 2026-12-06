@@ -55,6 +55,8 @@ Exactly the shape in `templates/fact-check.example.md`:
 | `concept` | at least 1 `limitation` claim for `not_when` |
 | `practice` | 1 `finding` claim for the dose, and at least 1 `limitation` claim for `not_when` |
 
+**Spin-off candidates.** When any source you checked also offers a way of seeing (a lens) or something to try (a practice), add a short "## Spin-off candidates" note after the Green-Light: lens or practice, the idea, its source, and the items it would link. Never put it in the item itself (item-craft, "Spin-offs"). Word anything resting on a philosopher's or theorist's account as their view, in every claim (item-craft, "Views are worded as views").
+
 If one is missing, say so loudly and stop: the item can't pass lint without it.
 
 If the evidence is too thin for an honest item, **say so loudly and stop**. That is a valid outcome and much cheaper here than after Zeph repeats it.

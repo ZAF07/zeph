@@ -77,6 +77,7 @@ domains:
     - news.ku.edu # University of Kansas news office press releases; context only
     - news.cornell.edu # Cornell Chronicle news office press releases; context only
     - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
+    - warrington.ufl.edu # University of Florida Warrington College of Business news office press releases; context only
   "4":
     - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
     - selfdeterminationtheory.org # Center for Self-Determination Theory: the theory's founders' own site (scales, author copies); tier a hosted journal paper by its journal
@@ -98,6 +99,7 @@ domains:
     - viacharacter.org # VIA Institute on Character: sells the VIA strengths survey; hosts its staff's papers
     - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
+    - tricycle.org # Tricycle: Buddhist popular magazine; essays by practitioners and clinicians, not peer-reviewed
     - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
     - newleftreview.org # New Left Review: editor-run political and cultural journal, not peer-reviewed; essays are an interested reading
     - adamsmithworks.org # Adam Smith Works: Liberty Fund's site promoting Smith; commentary essays, not peer-reviewed
@@ -142,6 +144,7 @@ domains:
     - experts.umn.edu
     - cris.huji.ac.il
     - cmu.edu # university research pages (e.g. measure listings); tier the item they hold
+    - emerge.ucsd.edu # UC San Diego EMERGE measures repository: reposts published scales; tier the source article
     - classics.mit.edu # Internet Classics Archive: hosts public-domain translations
     - wikisource.org # transcriptions of public-domain editions; tier the edition
     - standardebooks.org # public-domain translations; tier the edition
@@ -162,6 +165,8 @@ domains:
     - cuke.com # Suzuki Roshi archive run by his biographer: hosts Zen Mind, Beginner's Mind text and talk transcripts; tier the item (the trade book = T4)
     - otani.repo.nii.ac.jp # Otani University repository: hosts The Eastern Buddhist journal PDFs; tier the item (a journal translation = T1)
     - warwick.ac.uk # University of Warwick pages: tier the item (e.g. a teaching compilation of quotations = tier of the quoted work)
+    - mtia.org.au # Mindfulness Training Institute Australia: course folder hosting publisher PDFs of journal papers (e.g. Contemporary Buddhism); tier the item
+    - loyola.edu # Loyola University Maryland pages: e.g. a counselling-centre copy of a published questionnaire; tier the item (the scale's development paper)
     - muse.jhu.edu # Project MUSE: hosts university-press books and journals; tier the item (a scholarly translation of a primary text = T1, a university-press book = T2)
     - so06.tci-thaijo.org # ThaiJO journal hosting (Thai Journals Online): many Thai journals of mixed standing; tier the journal (e.g. International Journal of Behavioral Science, peer-reviewed = T1)
     - opus.lib.uts.edu.au # University of Technology Sydney repository: hosts author copies; tier the deposited item (a journal article = its journal's tier)
@@ -178,6 +183,7 @@ domains:
     - katjavogt.github.io # Katja Vogt (Columbia philosopher) own site: author copies of published papers and chapters; tier the item (a Brill volume chapter = T2)
     - research-repository.st-andrews.ac.uk # University of St Andrews repository: author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - asset.library.wisc.edu # University of Wisconsin-Madison library assets: hosts PhD dissertations; tier the item (an unpublished dissertation = T4; a chapter later published in a journal = that journal's tier)
+    - kar.kent.ac.uk # Kent Academic Repository (University of Kent): author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - web.ics.purdue.edu # Purdue University personal and course pages: hosts copies of papers; tier the item it holds
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
