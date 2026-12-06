@@ -133,7 +133,8 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left 
 
 ### 2026-12-06 — resume point (before context compact)
 
-- In flight when compacted (background agents; their results land in the item folders): fact-check `experiential-avoidance`, fact-check `catastrophising`, research `perfectionism`, `procrastination-as-mood-repair`, `rumination`.
+- In flight when compacted (background agents; their results land in the item folders): fact-check `experiential-avoidance`, fact-check `catastrophising`, research `procrastination-as-mood-repair`, `rumination`.
+- `perfectionism` research done → needs fact-check (doubts: Frost scale's parental-expectations/criticism subscales may overlap the parent measures in Curran & Hill 2022 / Damian 2013 — check methods; origins explain concerns, not strivings; genes and generational-rise routes borderline; Horney 1939 ch. XIII + Paris 1997 as the philosophy route; depression link and "healthy strivings" contested).
 - Ready for its next stage: `people-pleasing` research done → needs fact-check (doubts: two Thin recalled-childhood psychology routes, one Rousseau/Wollstonecraft route with only general SEP readings; codependency claim lacks a T1/T2 source; fawning is "little tested", not "false").
 - For every seeded item: after research → fact-check (check gates myself: `./kp tier --audit` and `--dois`) → writer → critic (≤3 rounds) → `./kp lint` → owner approves → `./kp approve` → commit item folder + seed file (+ tiers.yaml).
 - Then concepts and practices per "Current state" and the link map; build `amour-propre` and `ideal-self` with the new frameworks.
