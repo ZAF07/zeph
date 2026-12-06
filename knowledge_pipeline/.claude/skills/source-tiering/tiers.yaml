@@ -38,6 +38,7 @@ domains:
     - thelancet.com
     - jamanetwork.com
     - annualreviews.org
+    - actaphilosophica.it # Acta Philosophica: peer-reviewed philosophy journal (Pontifical University of the Holy Cross, Rome)
     - mdpi.com
     - jstor.org
     - perseus.tufts.edu
@@ -125,6 +126,7 @@ domains:
     - positivepsychology.com # commercial blog selling therapist courses and worksheets; leads and myths only
     - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
     - ethicalpolitics.org # Andy Blunden's personal site: unreviewed commentaries on philosophers; leads only
+    - philosophybreak.com # one writer's popular philosophy site and newsletter; leads and myths only
   CONTAINER:
     - doi.org
     - archive.org
@@ -157,6 +159,7 @@ domains:
     - postprint.nivel.nl # NIVEL (Dutch health research institute) postprint repository: tier the deposited item
     - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
     - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
+    - suicideinfo.ca # Centre for Suicide Prevention library: abstract records of published papers; tier the paper
     - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
     - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
     - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
@@ -171,6 +174,7 @@ domains:
     - muse.jhu.edu # Project MUSE: hosts university-press books and journals; tier the item (a scholarly translation of a primary text = T1, a university-press book = T2)
     - so06.tci-thaijo.org # ThaiJO journal hosting (Thai Journals Online): many Thai journals of mixed standing; tier the journal (e.g. International Journal of Behavioral Science, peer-reviewed = T1)
     - opus.lib.uts.edu.au # University of Technology Sydney repository: hosts author copies; tier the deposited item (a journal article = its journal's tier)
+    - edhamma.github.io # volunteer HTML mirror of published texts (e.g. Ñāṇamoli's BPS Visuddhimagga translation); tier the text it holds
     - econlib.org # Liberty Fund's Library of Economics and Liberty: hosts transcriptions of classic editions (e.g. Smith's Theory of Moral Sentiments, 6th ed. 1790); tier the edition
     - klinikum.uni-heidelberg.de # Heidelberg University Hospital pages: hosts staff author copies of published papers (e.g. Fuchs); tier the item (a journal article = its journal's tier)
     - scielo.br # SciELO Brazil: hosts many open-access journals of mixed standing; tier the journal (e.g. Archai, peer-reviewed = T1)
