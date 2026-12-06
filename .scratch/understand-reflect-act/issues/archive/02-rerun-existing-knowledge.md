@@ -1,6 +1,6 @@
 # 02 — Re-run existing knowledge with the new fields (release gate)
 
-Status: claimed
+Status: completed
 Track: owner (with a pipeline agent)
 Blocked by: 01
 
@@ -25,11 +25,11 @@ Run in `knowledge_pipeline/` (a Claude Code session opened in that folder), afte
 
 ## Acceptance criteria
 
-- [ ] Split decisions recorded for every concept item
-- [ ] Every published item has a new version with its type's fields filled to the minimum depth (`./kp lint` output) — covers every item, old and new
-- [ ] Every construct and mechanism has at least one `pairs_with` concept and one `targets` practice — including items added during this issue (new mechanisms, gap items, spin-off concepts and practices)
-- [ ] Across all items, every claim from a philosophical or contemplative source says who proposed it and is worded as a proposal, not proof; every lens or practice found inside another item's research has its own linked item (item-critic checklist ticked)
-- [ ] Approved knowledge loads into a fresh worktree database with no errors, and old versions are retired (Formulations keep their pinned version)
+- [x] Split decisions recorded for every concept item — evidence: Split decisions table covers all 18 concepts in the approved seed folder.
+- [x] Every published item has a new version with its type's fields filled to the minimum depth (`./kp lint` output) — covers every item, old and new — evidence: 63 seed files all approved 2026-12-06; `./kp lint` on all 63: 63 PASS, exit 0 (10 Crossref WARN only).
+- [x] Every construct and mechanism has at least one `pairs_with` concept and one `targets` practice — including items added during this issue (new mechanisms, gap items, spin-off concepts and practices) — evidence: checked over all 63 seed files: all 23 have a concept; 21 of 23 have a practice. **Owner-accepted exceptions:** `personalisation` and `intolerance-of-uncertainty` (no practice cleared); carried to issue 17.
+- [x] Across all items, every claim from a philosophical or contemplative source says who proposed it and is worded as a proposal, not proof; every lens or practice found inside another item's research has its own linked item (item-critic checklist ticked) — evidence: (a) wording: item-craft "Views are worded as views, in every field" with item-critic checking it on every item (each critique.md). (b) **Owner decision (2026-12-06):** building the found lenses and practices is deferred to issue 17; they are collected in `knowledge_pipeline/batches/2026-12-06-spin-offs.md`. Lenses already built here: amour-propre, ideal-self, assent.
+- [x] Approved knowledge loads into a fresh worktree database with no errors, and old versions are retired (Formulations keep their pinned version) — evidence: empty DB: 63 added, 0 errors, 77 links; on a copy of main's DB: all 50 old versions retired, 63 published; a test Formulation pinned to rumination v1 still pointed at v1 (now retired) after the load, with v2 published.
 
 ## Notes
 
@@ -46,6 +46,7 @@ Run in `knowledge_pipeline/` (a Claude Code session opened in that folder), afte
 | `kinds-of-desire` | Keep concept | Its why rests on Epicurus alone, too thin to offer as a reason. |
 | `non-attachment` | Keep concept | Its why is a religious teaching plus cross-sectional surveys; overlaps `experiential-avoidance` and `rumination`. |
 | `amor-fati`, `beginners-mind`, `equanimity`, `eudaimonia`, `golden-mean`, `impermanence`, `the-absurd`, `three-kinds-of-friendship` | Keep concept | Lenses or values, no why to offer as a reason. |
+| `assent`, `unconditional-self-acceptance`, `akrasia`, `i-thou`, `amour-propre`, `ideal-self` (new in this issue) | Built as concepts | Owner picked them as concepts (gap batch; lens picks under the lens rule), so there was no why to split out. |
 
 ## Plan (as it stands, 2026-12-06)
 
@@ -387,3 +388,8 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
   - Load on top of a copy of the main stack's DB (50 published, 12 retired before): added 63; after: 63 published, 62 retired (all 50 old versions retired), 77 links; second run unchanged. Throwaway DBs dropped.
   - `./kp items --gaps`: personalisation and intolerance-of-uncertainty only (both accepted, see above).
 
+## Completion
+
+- Completed: 2026-12-06
+- Issue 07's 0-origins note from this branch was dropped in the merge with main; main's archived 07 rule holds (owner, 2026-12-06): with no close route, Zeph asks openly without suggesting a cause.
+- Commit: <to be filled in manually>
