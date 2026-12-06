@@ -68,7 +68,7 @@ Links are written on the concept or practice. Writer and critic still drop any l
 | experiential-avoidance | second-arrow, non-attachment, equanimity | urge-surfing, body-scan, values-clarification, behavioural-activation |
 | impostor-phenomenon | dichotomy-of-control, unconditional-self-acceptance, amour-propre, ideal-self | self-compassion |
 | intolerance-of-uncertainty | impermanence, dichotomy-of-control, the-absurd | breathing-space, decentering |
-| learned-helplessness | dichotomy-of-control | behavioural-activation |
+| learned-helplessness | dichotomy-of-control | ~~behavioural-activation~~ (dropped at fact-check), behavioural-experiments (owner, 2026-12-06) |
 | mind-reading | beginners-mind | examining-impressions, behavioural-experiments |
 | people-pleasing | golden-mean, amour-propre | values-clarification, self-compassion |
 | perfectionism | golden-mean, dichotomy-of-control, unconditional-self-acceptance, amour-propre, ideal-self | self-compassion |
@@ -202,3 +202,15 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - Checked: git status matches the handoff; all four practice research files are complete; `affect-labelling` lint PASS, waiting for owner approval.
 - Running: fact-checks for `behavioural-activation`, `loving-kindness`, `self-compassion`, `cognitive-reappraisal`; research re-runs for `body-scan`, `breathing-space`.
 - Owner approved and `./kp approve`d `affect-labelling` (v2, targets emotional-reasoning). First practice done (1/17).
+- `loving-kindness` fact-check done, both gates pass (I ran them). Both targets dropped (rejection-sensitivity: Keng & Tan 2018 no effect; anxious-attachment: West 2022 argues against). targets = []. Dose FC-028 (one 2008 trial protocol) + FC-049. "Someone hurting you now" kept as hedged Thin advice (FC-034). → writer. rejection-sensitivity and anxious-attachment now depend on self-compassion for a practice.
+- `behavioural-activation` fact-check done, gates pass (I ran them; DOI check retried after Crossref 429). Targets: rumination keep; experiential-avoidance and procrastination keep hedged; learned-helplessness DROPPED (FC-041 DO NOT USE). Dose FC-033 Thin (one 52-person app pilot + digital BA meta-analysis). → writer. ⚠️ Gap confirmed: learned-helplessness has no practice now — raised with owner.
+- `cognitive-reappraisal` fact-check done, gates pass. Targets: emotional-suppression keep hedged ("tested alternative in the moment" only), catastrophising keep hedged, all-or-nothing-thinking dropped. Dose FC-024 (ReApp trial) + FC-025, no minutes (FC-042 DO NOT USE). → writer.
+- `body-scan` research done (R-15 to R-26) → fact-check. `tiers.yaml`: added T1 prefixes 10.2196 (JMIR) and 10.21500.
+- **Owner decision (2026-12-06):** learned-helplessness gap → added as a link candidate for `behavioural-experiments` (brief and link map updated). If its research can't support it, raise the gap again.
+- `breathing-space` research done (R-15 to R-34): rumination keep hedged, intolerance-of-uncertainty drop; dose only an MBCT protocol (Crane 2014) → fact-check. Extra experiential-avoidance link not considered (owner: no extra links in issue 02).
+- `self-compassion` fact-check done (41 claims), audit passes; DOI gate retrying after Crossref 429. Targets: perfectionism keep hedged, shame-and-guilt keep, impostor-phenomenon KEEP hedged (Liu, Wei & Russell 2023 RCT, missed by research — so no impostor gap), procrastination, anxious-attachment (correlational only), rejection-sensitivity (one experiment) keep hedged; avoidant-attachment, people-pleasing, should-statements drop. Dose FC-013 (Albertson trial, Thin). Asked owner about anxious-attachment (correlation only; would be its only practice).
+- `loving-kindness` critic round 1: REVISE (4 wording fixes) → back to writer. `behavioural-activation` written, lint PASS → critic round 1.
+- **Owner decisions (2026-12-06):** anxious-attachment keeps its hedged self-compassion link; avoidant-attachment gap → one targeted practice search (running, writes `items/avoidant-attachment/practice-gap-search.md`).
+- `cognitive-reappraisal` written, lint PASS → critic round 1. `loving-kindness` round-1 fixes done → critic round 2.
+- `self-compassion` DOI gate PASS on retry (36 DOIs) → writer when a slot frees. `behavioural-activation` critic round 1: REVISE (2 missing sources, FC-040/FC-047) → back to writer.
+- Owner approved and `./kp approve`d `loving-kindness` (v2, no targets). Practices done: 2/17.

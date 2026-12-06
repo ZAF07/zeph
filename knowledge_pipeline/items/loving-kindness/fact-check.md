@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 12 Contested: 1 Thin: 8 Myth: 4
-- Tier distribution: T1=58 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Solid: 2 Supported: 24 Contested: 1 Thin: 18 Myth: 4
+- Tier distribution: T1=97 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
 - Overall: Enough cleared material for an honest item, with firm hedges. What loving-kindness is, and what the Buddhist texts say about it, are well sourced (primary texts plus Anālayo's scholarly reading). Meta-analyses agree on small-to-medium short-term gains in daily positive emotions and in self-reported depression **against waitlists**; against active controls (relaxation, light exercise, other meditation) the gain is unclear or absent, studies are small and quality is low to moderate. The "upward spiral" health claim (loving-kindness builds vagal tone and so physical health) is contested: one trial from the originating lab, an independent reanalysis (read in full) found no significant effect on the vagal measure, the authors defend their model, and nobody has replicated it. The practice is not always calm or pleasant; the "backdraft" idea comes from self-compassion therapy writing, not from loving-kindness trials, and has no rates. No study tests loving-kindness suggested by an AI companion in chat.
+- Re-run (2026-12-06, practice fields): the dose rests on trial protocols only (2008 trial: 15–22-minute guided sittings at least 5 days a week, with six weekly classes over about 7 weeks); no daily-life dose has been tested. Steps rest on two published protocols and the classic order; per-step timings are suggestions. Safety points rest on trial exclusions and neighbouring meditation-harm research, worded as "may not suit". Both proposed links (rejection-sensitivity, anxious-attachment) are dropped: the only direct evidence goes against them.
 
 ## Claim Ledger
 
@@ -363,6 +364,287 @@
 - Ruling: use
 - Notes: also: most samples are Western adults (Fredrickson 2008 "predominantly White, educated, and motivated for self-change"), and secular LKM drops the ethical and religious setting of the tradition.
 
+### FC-028 — The 2008 trial taught loving-kindness in six weekly 60-minute group sessions (spread over 7 weeks) and asked people to practise at home at least 5 days a week with guided recordings that grew from 15 minutes (first week) to 22 minutes (last week). People averaged about 80 minutes a week, and daily positive emotions rose only from week 3. This is the dose the trial used; no study has tested a dose for everyday self-practice.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one trial's protocol (139 completers, mostly White, educated workers, waitlist control); no study compared doses
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008 (full text, PMC3156028, read this run): "six 60-minute group sessions (held over 7 weeks, because of religious holidays)"; "practice LKM at home, at least 5 days per week, with the guided recordings"; "The first meditation lasted 15 min, and the final one lasted 22 min"; LKM group "averaging about 80 min/week, although this dropped to about 60 min/week after the workshop ended"; "positive emotions did not significantly increase until Week 3"
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011 (full text, PMC3176989): "The LKM training period in the other studies with nonclinical populations consisted of six 60-minute weekly sessions"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs the item's `dose`. Word it as "the 2008 trial used 15–22-minute guided sittings at least 5 days a week, alongside six weekly group classes over about 7 weeks", plus "no daily-life dose has been tested". Hofmann describes the same trial, so same-origin. The weekly teacher-led group was part of the package; self-practice alone was not tested. Do not call it a recommended or proven dose. Week 3 is a group average, not a promise.
+
+### FC-029 — A heavier, clinical version: in the 2021 veterans trial, loving-kindness was given as 12 weekly 90-minute group sessions co-led by two community meditation teachers, with 30 minutes of home practice 6 days a week and informal loving-kindness practice in daily life, silently repeating phrases such as "may you be safe", "may you be happy", "may you be healthy".
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one clinical trial (veterans with PTSD); the informal daily practice was part of the package and was never tested on its own
+- Sources:
+  - T1 | https://doi.org/10.1001/jamanetworkopen.2021.6604 | Kearney et al. 2021 (full text, PMC8052593, read this run): "12 weekly 90-minute group sessions"; "co-led by 2 community meditation teachers"; "Homework consisted of 30 minutes of meditation 6 days per week"; "informal loving-kindness meditation practices in daily life"; phrases "may you be safe," "may you be happy," "may you be healthy"
+  - T1 | https://doi.org/10.1002/jts.21832 | Kearney et al. 2013 pilot (abstract): a 12-week loving-kindness course for veterans with PTSD; 74% attended 9–12 classes
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: not the default dose for Zeph; say it was a teacher-led clinical programme. Backs the phrases in the steps and the short informal "wish a passer-by well" step only as "the trial also used informal practice in daily life", never as a tested effect of that step. Both sources are Kearney's team.
+
+### FC-030 — A single short session can lift warmth towards a stranger straight afterwards: in a lab study of 93 adults, about 7 minutes (4 minutes imagining two loved ones beside you sending you love, then directing that love and a series of phrases to a stranger's photo) raised feelings of connection and positivity towards the stranger, compared with a matched imagery task. Nothing shows it lasts.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab study, immediate ratings of photographed strangers, no follow-up
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013237 | Hutcherson et al. 2008 (abstract): "even just a few minutes of loving-kindness meditation increased feelings of social connection and positivity toward novel individuals"
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011 (full text) describing Hutcherson: "recruited 93 participants" (45 LKM, 48 imagery); "imagine two loved ones standing to either side of the participant and sending their love. After four minutes ... redirect these feelings of love toward the photograph of a stranger"; "Instructions of both conditions lasted for about seven minutes"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: Hofmann summarises the same study, so same-origin. Supports a "try a few minutes once" option and the warm-up step, as a short-lived effect only. Updates FC-009: the sample size is now verified (n = 93).
+
+### FC-031 — One published way to do it (Carson et al. 2005, as described in a review): recall a time you felt a warm connection with a loved one, let the details of the memory go and stay with the feeling, silently send phrases to that person ("may this person be at ease / content / happy / safe and secure"), then to yourself; over the weeks add a neutral person (a postman or shop clerk), then someone who hurt you in the past whom you feel you could forgive a little, then all beings; in the last minutes, rest with any feeling of love that remains. The 2008 trial began the same way: attention on the heart region, a person you already feel warm towards, then yourself, then a widening circle.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: protocols differ in detail; Carson's was for chronic back pain patients and is known only through Hofmann's description
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011 (full text) on Carson et al. 2005: "recalling a time when they felt a very positive feeling of connection with a loved one"; "letting go of the content of this memory while remaining focused on the actual feelings of love and kindness"; phrases "may this person be at ease/content/happy/safe and secure", then toward themselves; then "a neutral person (e.g., postman, store clerk)"; then "a person who harmed the patient or was a source of difficulty for them in the past", someone they felt they could forgive to some extent; then all living beings; final minutes: rest with "any feeling of love that remained"
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008 (full text): "first asked to focus on their heart region and contemplate a person for whom they already feel warm and tender feelings"; "then asked to extend these warm feelings first to themselves and then to an ever-widening circle of others"; week 1 directed at themselves, week 2 added loved ones, then "acquaintances, to strangers, and finally, to all living beings"
+- Corroboration: independent
+- Ruling: use
+- Notes: backs steps 2–8 (warm-up with an easy person, phrases, self, neutral, difficult, everyone, resting). Carson was not opened directly; cite as "one published protocol". Note the 2008 trial began with the self in week 1, Carson with a loved one: the order varies (FC-032).
+
+### FC-032 — The classic order runs from easier to harder: oneself, a good friend, a neutral person, a "difficult" person, then all of them equally, then everyone. A review notes that the order can be changed to suit the person, and that the practice is not meant as mechanical repetition of phrases; the Visuddhimagga says not to begin with a hostile person.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: modern order differs from the Visuddhimagga's (which adds a respected teacher, FC-003)
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011 (full text): practitioners move "from easier to more challenging types of contemplation": self, good friend, neutral person, "difficult" person, all four equally, "the entire universe"; "the order can be changed to accommodate individual preferences"; "should not be seen as mere mechanical repetitions of images or phrases"
+  - T1 | https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf | Vism IX.4–5 (book p. 291): loving-kindness should not be developed "at first" towards a hostile person, because "anger springs up"
+- Corroboration: independent
+- Ruling: use
+- Notes: backs the order of the steps, "the order can change" and "start with someone easy". Pair with FC-003 and FC-022 so the self is not presented as a required first step.
+
+### FC-033 — No source gives a time for each step. The sources give only the total length of a sitting (15–22-minute recordings in the 2008 trial), a 4-minute opening with loved ones in one lab study, and a closing rest "in the final minutes" in one protocol. Any per-step timing is a suggestion, not something a trial used.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: absence of evidence; the guided scripts of the 2008 trial were never published
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008: first meditation 15 min, final 22 min; "The text of the guided meditations and week-by-week content outlines are available by request"
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011: Hutcherson's four-minute opening; Carson's closing rest in "the final minutes"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: the researcher's split (1–2, 3–4, 3, 2–3, 2, 2, 1–2, 1–2 minutes) is an estimate. The writer may give rough times ("a minute or two") so the steps are followable, but must not attribute them to a study, and should keep the whole sitting near 15–20 minutes (FC-028).
+
+### FC-034 — For the "difficult person" step, the published protocol used someone who hurt the person in the past and whom they felt they could forgive a little, and the Visuddhimagga says not to start with a hostile person. No study has tested loving-kindness aimed at someone who is hurting the person now. So steering away from a current abuser, and never pressing anyone to do this step, is a safety default, not a tested rule.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no study looks at this situation; the default rests on a protocol's choice, a traditional text and a no-coercion principle borrowed from therapy
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2011.07.003 | Hofmann et al. 2011 on Carson: "a person who harmed the patient or was a source of difficulty for them in the past", whom they felt they could forgive to some extent
+  - T1 | https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf | Vism IX.4–5: not "at first" towards a hostile person; IX.14: if resentment arises, go back to an easier person
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019 (full text, PMC6575147): drawing on psychotherapy, recommends "never coercing a client to engage in the procedure", encouraging people to "make their own decisions about participating"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs step 6 ("someone from the past you could forgive a little; never someone hurting you now") and the not_when entry about a current abuser. Word as Zeph's safety default: "may not suit", "could add pressure or blame", never "proven to harm". If the person describes current danger or abuse, Zeph's safety path comes first, not a practice. The researcher's flag is settled: the protocol's "in the past" wording plus the no-coercion principle are enough for a hedged default.
+
+### FC-035 — In the 2008 trial (self-report, against a waitlist), the positive emotions that rose included love, joy, gratitude, contentment, hope, pride, interest, amusement and awe, and these gains went with growth in self-acceptance, positive relations with others, social support received and purpose in life.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one trial from the theory's own lab; self-report; waitlist control; the resource gains rest on a mediation model
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008 (full text): "shifts in people's daily experiences of a wide range of positive emotions, including love, joy, gratitude, contentment, hope, pride, interest, amusement, and awe"; build effects grouped as "a loving attitude toward oneself and others and includes self-acceptance, social support received, and positive relations with others" and competence resources including "purpose in life"
+  - T1 | https://doi.org/10.3389/fpsyg.2015.01693 | Zeng et al. 2015: across 24 studies, medium short-term effects on daily positive emotions (independent support for the emotion part only)
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs `signs_its_working` (more small moments of warmth, gladness or gratitude, often after a few weeks; feeling easier with oneself; noticing support from others), worded as "people in one trial reported…". Zeng corroborates positive emotions only; the resource gains are same-origin, so verdict Thin. Do not include "fewer illness symptoms" (FC-005 notes).
+
+### FC-036 — Self-compassion tends to rise after kindness-based meditation: a meta-analysis found a gain against passive controls (g = 0.45), and an uncontrolled pilot with veterans found large gains.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: against passive controls only; the pilot had no control group and people were getting other treatment
+- Sources:
+  - T1 | https://doi.org/10.1037/a0037249 | Galante et al. 2014 (abstract): self-compassion g = 0.45 [0.15, 0.75] against passive controls
+  - T1 | https://doi.org/10.1002/jts.21832 | Kearney et al. 2013 (abstract): "Self-compassion increased with large effect sizes"; changes may be due to "other influences, including concurrent receipt of other treatments"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the sign "they talk to themselves more kindly after a mistake". Word as "studies suggest", "against no practice".
+
+### FC-037 — In a randomised study of 138 midlife adults, people given loving-kindness training reported fewer social avoidance goals (trying to avoid conflict, embarrassment and rejection) at week 3 than a waitlist group.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one self-report measure taken once (week 3), added as a secondary outcome; same lab as the 2008 trial; authors name demand effects as a limitation
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-020-01517-0 | Don et al. 2020 (abstract and full text, PMC9629804): "loving-kindness training was directly associated with lower social avoidance goals"; goals "assessed during week 3 of the intervention"; the measure "was added to the larger study ... initially as one of several secondary outcome measures"; "our outcome variable was a one-time assessment"; demand characteristics "possible"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: may back the sign "worry a bit less about avoiding conflict or embarrassment", worded as one study. Social avoidance goals are not rejection sensitivity; the paper only cites that they are linked to "greater fears of rejection". Does not support a link to `rejection-sensitivity` (see FC-040). Drawn from a "larger study" in Fredrickson's lab, probably the same parent trial as West et al. 2022 (FC-038); treat as same-origin.
+
+### FC-038 — In the one trial that looked at attachment, among 113 midlife adults raised in low-income homes, people higher in attachment anxiety gained in positive emotions over 6 weeks if they were given mindfulness, not loving-kindness; on any one day, more minutes of either practice went with better same-day emotions, most consistently for them. There was no no-practice control group.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one trial, not preregistered, no inactive control; the same-day link is correlational within the trial
+- Sources:
+  - T1 | https://doi.org/10.1037/emo0001049 | West, Don & Fredrickson 2022 (abstract via Europe PMC; full text PMC9399318 read this run): N = 113, 87.5% female; "individuals with greater attachment anxiety and randomized to mindfulness meditation reported significant increases over time in positive emotions alongside decreases in negative emotions"; within-person "dose-response relations between the duration of either meditation practice and same-day" emotions; discussion: loving-kindness "may be less beneficial over time for these individuals compared to mindfulness meditation"; limitations: "not preregistered", "did not have a no-intervention control group"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: cuts against an `anxious-attachment` link rather than for it. If the item mentions attachment at all, say only this. Same lab as FC-028, FC-035, FC-037.
+
+### FC-039 — Research on meditation and adult attachment is very young: a 2025 systematic map found only five experiments, all in Western countries, mostly with women, and only one included loving-kindness.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a map, not a meta-analysis; it counts studies and does not judge effects
+- Sources:
+  - T1 | https://doi.org/10.3390/bs15020119 | Gazder et al. 2025 (abstract; full text PMC11851651): "the literature on meditation interventions and attachment is nascent"; "five studies in total"; "one included a loving-kindness meditation intervention"; "All studies were conducted in Western cultures"; table: samples 78–100% female; the loving-kindness study is West et al. (2022)
+  - T1 | https://doi.org/10.1037/emo0001049 | West et al. 2022: the single loving-kindness study, which found the over-time gain for anxiously attached people in the mindfulness arm (FC-038)
+- Corroboration: same-origin
+- Ruling: use
+- Notes: the map's one loving-kindness study is FC-038's, so the two are not independent for anything about loving-kindness.
+
+### FC-040 — In the only direct test with rejection, 118 adults with high borderline traits did 10 minutes of mindful breathing, loving-kindness or nothing before a staged social rejection. Mindful breathing sped recovery compared with doing nothing, and sped recovery of negative feelings compared with loving-kindness; loving-kindness did not beat doing nothing. The authors note the "limited utility of brief LKM practice in buffering the effects of social rejection".
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one brief, single-session lab study in a high-borderline-trait sample in Singapore; says nothing about weeks of practice
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2017.11.005 | Keng & Tan 2018 (abstract via Europe PMC): 118 participants, "10 min of mindful breathing practice, LKM, or a no-instruction control"; "mindfulness group demonstrated significantly quicker recovery in negative affect and feelings of rejection" vs control, and "quicker recovery in negative affect compared to the LKM group"; "groups did not differ in immediate emotional reactivity or aggressive behavior"; "limited utility of brief LKM practice in buffering the effects of social rejection"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the main evidence against a `rejection-sensitivity` link. Not evidence that loving-kindness is harmful after rejection. Do not describe the sample in diagnostic terms in the item.
+
+### FC-041 — Attachment researchers propose that calling to mind loving, supportive people ("security priming") calms stress responses, and liken loving-kindness towards oneself to taking in both sides of a loving relationship.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a theoretical commentary; the loving-kindness parallel rests on a quote from a trade book, and the supporting data are about mindfulness, not loving-kindness
+- Sources:
+  - T1 | https://doi.org/10.1080/10478400701598389 | Shaver et al. 2007, Psychological Inquiry commentary (read by the researcher via the authors' lab site; not re-opened by me): security-priming theory and the comparison to loving-kindness
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: too indirect to support an `anxious-attachment` link or a mechanism for this item. Kept as the source of a spin-off lead (security priming as its own practice), which needs its own research on the original experiments.
+
+### FC-042 — Loving-kindness trials left out people at high risk of suicide, with severe psychiatric illness, or with drug dependence (other than alcohol) or risky drinking, so there is no trial evidence that it helps or is safe for people in those situations.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: exclusions are checked in one trial's text; "severe psychiatric illness" is defined only in its supplement (not opened)
+- Sources:
+  - T1 | https://doi.org/10.1001/jamanetworkopen.2021.6604 | Kearney et al. 2021 (full text): excluded "high risk of suicide", "severe psychiatric illness", "substance use dependence disorder other than alcohol", and alcohol use posing a safety concern
+- Corroboration: none
+- Ruling: use
+- Notes: backs the crisis not_when entry: thoughts of suicide, a mental health crisis or heavy drug or alcohol use is not a moment for a practice; Zeph follows its safety path. The researcher's second source (Galante 2016, 82% dropout) does not speak to exclusions and is dropped here. "Hearing voices" is not named in the trial text; the writer may keep it as a crisis sign that routes to the safety path, but must not say trials excluded it by name.
+
+### FC-043 — A review of harm in mindfulness programmes says harm is under-studied and that practice can be unpleasant and challenging without being harmful; when problems do arise, preventing harm may mean changing how someone practises, stopping, or referral to other help. Drawing on psychotherapy, it advises never pushing anyone into an exercise.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: about mindfulness-based programmes, not loving-kindness; the evidence base is "too small for a systematic review"
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019 (full text, PMC6575147): "the potential for harm has not been comprehensively studied"; "Mindfulness practice can be unpleasant and challenging without causing harm"; "prevention of harm may require adjustments in the participant's practice, discontinuing the program, or referral to other services"; "never coercing a client to engage in the procedure"
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020: independent review finding adverse events "not uncommon" and poorly reported (FC-044)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "stop, steady yourself, and seek help" guidance and the "never press anyone" stance. Neighbouring research: word as "may not suit", never "proven to harm".
+
+### FC-044 — Meditation in general can sometimes bring unwanted effects such as anxiety, low mood or odd thinking or perception, including in people with no earlier mental health problems; a systematic review called such events "not uncommon", with rates that vary widely by study design.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: harms are poorly and unevenly reported; not specific to loving-kindness
+- Sources:
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020 (as cleared in equanimity FC-028): "the occurrence of AEs during or after meditation practices is not uncommon"; anxiety, depression and cognitive anomalies most common; "may occur in individuals with no previous history of mental health problems"
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017: independent qualitative evidence that such challenges occur (FC-045)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: reuses equanimity FC-028. Give no rate. Never say loving-kindness causes these.
+
+### FC-045 — In meditators chosen because they had had hard experiences, some reported fear, emotional flattening or old traumatic memories coming back; for many, problems eased when they practised less. In this selected group, difficulties most often began during or after a retreat, sometimes with daily practice. These are not rates for meditators in general.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: deliberately selected ("outlier") sample, retrospective interviews, no base rates; not about loving-kindness
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017 (as cleared in equanimity FC-029 and impermanence FC-015): deviant-case sampling; fear, affective flattening and re-experiencing of traumatic memories among reported challenges; problems decreased when practice was reduced for many
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019 summarising Lindahl: difficulties began during or shortly after a retreat for most, and with daily practice for the rest; "this study provides no information about base rates"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: never quote Lindahl's percentages, in any form, as how often this happens. Backs the not_when entries on trauma memories flooding in and on scaling up to retreats.
+
+### FC-046 — Intensive practice, such as long solo sittings or retreats, is where the most serious reported difficulties tend to cluster, though this is a pattern in selected reports, not a tested risk. One study quoted in a review found the most severe episodes "did not occur in relation to more conventional practices like mindfulness or loving-kindness meditation", but arose when beginners tried advanced practice without a teacher. That does not make loving-kindness risk-free.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: selected samples and a second-hand quote (Lomas et al. 2015, not opened); Baer lists practice intensity as a factor to study, not a proven cause
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | Baer et al. 2019: practice factors "included the amount, intensity, consistency, type, and stage of practice"; harmful outcomes "often occurred in the context of intensive retreats"; quotes Lomas et al.: "these episodes did not occur in relation to more conventional practices like mindfulness or loving-kindness meditation" but when "attempting advanced meditation practices while still being a relative beginner" without "an experienced teacher"
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017: difficulties in the selected sample mostly began around retreats (FC-045)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the not_when "wants to scale up to hours a day or a solo retreat": suggest staying with short sittings or finding an experienced teacher; "may not suit", not "will harm". Do not cite Lomas directly; it was not opened.
+
+### FC-047 — Starting can feel harder than expected. In the 2008 trial, the meditation group's positive emotions began lower than the waitlist's; the authors guessed that starting a practice "may similarly involve a period of doing something unfamiliar, difficult, and draining without immediate rewards", and gains showed only from week 3. In an online, unsupervised loving-kindness course, 82% of people dropped out.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the "unfamiliar, difficult, draining" line is the authors' speculation about an early dip, not a measured cause of dropout; the 82% comes from one online trial
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008 (full text): "A final puzzling finding was the initially lower level of positive emotions in the meditation group. We speculate that this difference reflects the difficulties of initiating any self-change effort"; "doing something unfamiliar, difficult, and draining without immediate rewards"; attrition "affected the LKM and waitlist groups equally"
+  - T1 | https://doi.org/10.1111/aphw.12074 | Galante et al. 2016 (abstract): "Attrition was high (82%)"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the obstacle "giving up early" and "judge it after a few weeks". Corrects R-31: the 2008 paper does not say nearly all dropout came in the first weeks, and its quote is about an early dip in positive emotions, not dropout. Never present 82% as a dropout rate for loving-kindness in general.
+
+### FC-048 — In the veterans trial, symptoms got clearly worse for a few people in each arm (PTSD: 4 in loving-kindness vs 3 in trauma therapy; depression: 7 vs 15), and no serious adverse event was judged study-related.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one clinical trial; small counts; not rates for anyone outside it
+- Sources:
+  - T1 | https://doi.org/10.1001/jamanetworkopen.2021.6604 | Kearney et al. 2021 (full text): worsening defined as "at least a 20-point increase in CAPS-5 PTSD score or an increase of 2 categories in depression severity"; LKM 4 (PTSD) and 7 (depression), CPT 3 and 15; "No serious adverse events were deemed study related"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: use only to say "some people got worse in both treatments, in a clinical trial", supporting the PTSD not_when entry (alongside professional care). Do not present the counts as risks.
+
+### FC-049 — No study has compared doses of loving-kindness or tested a dose for everyday self-practice. Within trials, people who meditated more minutes tended to report more positive emotions, but they chose how much to practise, so this is a link, not proof that more is better.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: absence of evidence; the dose-response data are correlational within trials, from one lab
+- Sources:
+  - T1 | https://doi.org/10.1037/a0013262 | Fredrickson et al. 2008: "time spent in meditative activity predicted positive emotions" from the first week of instruction (within-trial, self-chosen amounts)
+  - T1 | https://doi.org/10.1007/s12671-017-0735-9 | Fredrickson et al. 2017: dose-response between practice time and daily positive emotions, for both mindfulness and loving-kindness, no inactive control
+- Corroboration: same-origin
+- Ruling: use
+- Notes: pairs with FC-028 so the writer says "the trial used…" and "no daily-life dose has been tested". Do not say "more practice works better".
+
 ## Do-Not-Assert List
 
 - Never say loving-kindness improves physical health, heart health or vagal tone, or "tones the vagus nerve" (FC-013, FC-014).
@@ -378,6 +660,15 @@
 - Never say compassion practice raises positive emotions less than loving-kindness (FC-025, FC-006).
 - Never say you must love yourself first, or must start with yourself (FC-022).
 - Do not cite Cai (2024), Boellinghaus et al. (2013), Zeng et al. (2019, S29) or Shonin et al. (2015, S30); none was read.
+- Re-run (2026-12-06): never present trial minutes as a proven or recommended dose; say "the 2008 trial used…" and "no daily-life dose has been tested" (FC-028, FC-049). Never say "more practice works better" (FC-049).
+- Never attribute per-step timings to a study (FC-033).
+- Never say loving-kindness helps with rejection sensitivity, softens the sting of rejection, or helps anxious attachment (FC-038, FC-040). Never use the security-priming parallel (FC-041).
+- Never say loving-kindness towards someone who is hurting you now is proven to harm; word the caution as "may not suit" or "could add pressure or blame" (FC-034).
+- Never quote Lindahl's percentages or Farias's rates as how often loving-kindness causes problems (FC-044, FC-045), and never give 82% as a general dropout rate (FC-047) or the veterans-trial worsening counts as risks (FC-048).
+- Never say loving-kindness is risk-free or that serious difficulties never happen with it (FC-046).
+- Never say most people quit in the first weeks; the 2008 paper does not report that (FC-047).
+- Do not use the label "spiritual bypass"; no source here supports it. Keep the caution (do not use the practice to steer round a real problem) only as Zeph's advice.
+- Do not cite Rockliff et al. 2011, Trew & Alden 2015, Keng & Tan 2017, Mikulincer & Shaver 2007, Lomas et al. 2015 or the 2019 conference poster; none was read for this item.
 
 ## Corrections to the Research
 
@@ -397,9 +688,45 @@
 - New claims: FC-019 (when to slow down), FC-020 (unpleasant meditation experiences), FC-026 (proposed uses), FC-027 (no chat-based evidence).
 - S16 (corrigendum) wording confirmed via Retraction Watch's quotation of the notice; cited by its DOI only.
 - S2 page numbers: §§1–14 are book pp. 291–293; §§93–98 are book pp. 311–313 (PDF pp. 349–351 and 369–371).
+- Re-run (2026-12-06), R-15: confirmed in full text, with detail: recordings ran 15 minutes (first) to 22 minutes (last), the six classes were spread over 7 weeks, practice fell to about 60 min/week after classes ended. Ruled as the trial's protocol (FC-028), with FC-049 for "no dose tested". Same-lab dependence noted: R-15, R-20, R-22, R-23 all come from Fredrickson's lab (FC-028, FC-035, FC-037, FC-038); Don 2020 says it draws on a "larger study", probably the same parent trial as West 2022.
+- R-16: confirmed (FC-029); added that groups were co-led by two community meditation teachers.
+- R-17: Hutcherson's sample size is now verified via Hofmann's full text (n = 93: 45 loving-kindness, 48 imagery); this also settles FC-009's "sample size not verified" (FC-030).
+- R-18, R-19: confirmed (FC-031, FC-032). Carson's difficult person is "a person who harmed the patient ... in the past"; this, with Vism IX.4–5 and Baer's no-coercion line, backs "never someone hurting you now" as a hedged safety default (FC-034).
+- R-20: "fewer illness symptoms" dropped (not checked independently, per FC-005 notes); rest kept as Thin (FC-035).
+- R-21: confirmed (FC-036).
+- R-22: added that the outcome was measured once, at week 3, as a secondary outcome, and that the authors name demand effects (FC-037).
+- R-23: confirmed; the discussion says loving-kindness "may be less beneficial over time" for people high in attachment anxiety than mindfulness. Ruled a limitation (FC-038), not support for the link.
+- R-24: the map's one loving-kindness study is West 2022 itself, so FC-039 and FC-038 are same-origin.
+- R-25: confirmed; added that loving-kindness did not beat the no-instruction control (FC-040).
+- R-26: ruled DO NOT USE (FC-041): theory, the loving-kindness parallel rests on a trade-book quote.
+- R-27: S9 dropped as a source (it does not speak to exclusions); added the alcohol safety exclusion (FC-042).
+- R-28: confirmed; the no-coercion line comes from Baer's summary of psychotherapy recommendations, applied by analogy (FC-043).
+- R-29, R-30: reused equanimity FC-028/FC-029 and impermanence FC-015 wording, without any rates (FC-044, FC-045).
+- R-31: corrected. The 2008 paper does not say nearly all dropout came in the first weeks; the "unfamiliar, difficult, and draining" quote is the authors' speculation about why the meditation group's positive emotions started lower, and attrition was equal across arms (FC-047).
+- R-32: confirmed with the trial's definition of worsening (FC-048).
+- Not_when "hearing voices": the trial text names "severe psychiatric illness", not voices; keep only as a crisis sign routed to Zeph's safety path (FC-042).
+- Not_when "intensive practice" (Thin): kept as a hedged caution (FC-046); the Lomas quote is second-hand via Baer.
+- Links: rejection-sensitivity and anxious-attachment both dropped (see Green-Light).
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-008, FC-011, FC-012, FC-016, FC-024, FC-025, FC-027
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-009, FC-010, FC-013, FC-017, FC-018, FC-019, FC-020, FC-026
+- use: FC-001, FC-002, FC-008, FC-011, FC-012, FC-016, FC-024, FC-025, FC-027, FC-031, FC-032, FC-039, FC-042, FC-049
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-009, FC-010, FC-013, FC-017, FC-018, FC-019, FC-020, FC-026, FC-028, FC-029, FC-030, FC-033, FC-034, FC-035, FC-036, FC-037, FC-038, FC-040, FC-043, FC-044, FC-045, FC-046, FC-047, FC-048
 - limitation only: FC-014, FC-015, FC-022, FC-023
+
+Type needs (practice, re-run 2026-12-06):
+- Definitions: FC-001, FC-002, FC-031, FC-032.
+- Steps: FC-031 and FC-032 (order and content), FC-033 (timings are suggestions only), FC-034 (difficult person from the past, never someone hurting you now), FC-019 and FC-023 (step back to an easy person; the wish counts without the feeling), FC-029 (informal wishes in daily life were part of a trial package).
+- Dose: FC-028 (finding: the 2008 trial's protocol), worded "the trial used 15–22-minute guided sittings at least 5 days a week, with six weekly classes over about 7 weeks", plus FC-049 "no daily-life dose has been tested". FC-029 is the heavier clinical version, not the default. FC-030 backs a one-off few-minute try with a short-lived effect.
+- Signs it's working: FC-035, FC-009 with FC-030, FC-036, FC-037 (one study), FC-015 (liked more with training), FC-004 (the tradition's view that ill will subsides, worded as a view).
+- Obstacles: FC-016, FC-017, FC-019, FC-023, FC-011, FC-015, FC-047, FC-028.
+- Not when: overwhelming distress or trauma memories during practice, FC-019 with FC-043, FC-044, FC-045; thoughts of suicide, a mental health crisis or heavy drug or alcohol use, FC-042 with FC-043 (Zeph's safety path, not a practice); someone hurting them now, FC-034 with FC-043 (safety path first; "may not suit", never "proven to harm"); PTSD symptoms and wanting this instead of treatment, FC-010 with FC-029, FC-042, FC-048 and FC-027; scaling up to hours a day or a solo retreat, FC-046 with FC-045.
+- Link `rejection-sensitivity`: drop. The only direct test went against it (FC-040); FC-037 is a neighbouring construct measured once.
+- Link `anxious-attachment`: drop. The one trial found the over-time gain for anxiously attached people with mindfulness, not loving-kindness (FC-038); the field has one loving-kindness study (FC-039); no cleared mechanism.
+
+## Spin-off candidates
+
+- Practice: calling to mind a supportive person ("security priming"): deliberately recalling or imagining someone loving and reliable to feel safer in the moment. Source: Shaver et al. 2007 (Psychological Inquiry), summarising Mikulincer and Shaver's experiments, which were not opened; word as the researchers' view until the original experiments are checked. Would link `anxious-attachment`, possibly `rejection-sensitivity`. Needs its own dose and safety sources.
+- Practice: planned acts of kindness. Source: Trew & Alden 2015 (Motivation and Emotion), title and metadata only, "Kindness reduces avoidance goals in socially anxious individuals". Would link `safety-behaviours`, maybe `people-pleasing`. Not checked.
+- Practice: mindful breathing after a rejection. Source: Keng & Tan 2018 (Behaviour Research and Therapy): 10 minutes of mindful breathing sped emotional recovery after a staged rejection in a lab sample. Would link `rejection-sensitivity`; overlaps the existing `breathing-space`, so judge overlap first. One lab study.
+- Concept (lens): sympathetic joy (muditā), gladness at others' good fortune, the third divine abiding, on the Visuddhimagga's account (IX) with Anālayo 2019 as the scholarly reading. Would pair with `social-comparison`. Lead only.
