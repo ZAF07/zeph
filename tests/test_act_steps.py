@@ -804,3 +804,18 @@ def test_an_act_invitation_followed_up_while_struggling_keeps_the_start_act_line
     shown = send(world.client, world.chat_model, world.clock, "ugh, awful day")
 
     assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
+
+
+def test_with_no_linked_practice_one_is_found_even_when_not_close_in_meaning(
+    world: World,
+) -> None:
+    acting(world)
+    publish_practice(
+        world, definition="A calm look back at bedtime.", explanation="Rest well."
+    )
+    at_act_step(world, "pick_a_practice")
+
+    shown = take(world)
+
+    assert f"{PRACTICE} (practice" in shown
+    assert "No practice in the knowledge base fits yet" not in shown

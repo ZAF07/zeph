@@ -24,7 +24,11 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from companion.core.journey_rules import formulation_of
-from companion.core.knowledge_retrieval import KnowledgeField, format_knowledge_fields
+from companion.core.knowledge_retrieval import (
+    KnowledgeField,
+    format_knowledge_fields,
+    fuse_rankings,
+)
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChangePlan,
@@ -40,13 +44,13 @@ from companion.core.models import (
     Tier,
     UserSnapshot,
 )
-from companion.core.platform_settings import KNOWLEDGE_CLOSENESS_PERCENT
 from companion.core.ports import Embedder, Repositories
 from companion.core.timing import local_now
 
 logger = logging.getLogger(__name__)
 
 PRACTICES_SHOWN = 3
+PRACTICE_TYPES = frozenset({KnowledgeType.PRACTICE})
 PICK_FIELDS = frozenset(
     {KnowledgeField.DEFINITION, KnowledgeField.STEPS, KnowledgeField.DOSE}
 )
@@ -278,7 +282,7 @@ class ActStepReader:
         return describe_act_step_input(
             step,
             change_plan,
-            self.candidates(snapshot, formulation, change_plan) if picking else (),
+            self.candidates(formulation, change_plan) if picking else (),
             self._chosen(change_plan),
             self._findings(snapshot.user.id, formulation)
             if picking
@@ -289,23 +293,21 @@ class ActStepReader:
 
     def candidates(
         self,
-        snapshot: UserSnapshot,
         formulation: Formulation | None,
         change_plan: ChangePlan | None,
     ) -> list[KnowledgeEntry]:
         """Find the practices Pick a practice may offer.
 
         Args:
-            snapshot: The User.
             formulation: The Journey's Formulation; None for none.
             change_plan: The Journey's Change Plan; None for none.
 
         Returns:
             Up to `PRACTICES_SHOWN` practices linked `targets` the
-            Formulation's item; with none linked, the closest practices in
-            meaning to the Formulation, or to the goal when there is no
-            Formulation, at least as close as the knowledge bar. A practice
-            they found not working is left out.
+            Formulation's item; with none linked, the practices closest to
+            the Formulation, or to the goal when there is no Formulation, by
+            meaning and by words. A practice they found not working is left
+            out.
         """
         tried = (
             change_plan.practice_version_id
@@ -324,31 +326,32 @@ class ActStepReader:
         if not found:
             found = [
                 item
-                for item in self._closest_practices(
-                    snapshot, formulation, entry, change_plan
-                )
+                for item in self._closest_practices(formulation, entry, change_plan)
                 if item.version_id != tried
             ]
         return found[:PRACTICES_SHOWN]
 
     def _closest_practices(
         self,
-        snapshot: UserSnapshot,
         formulation: Formulation | None,
         entry: KnowledgeEntry | None,
         change_plan: ChangePlan | None,
     ) -> list[KnowledgeEntry]:
-        """Find practices by meaning.
+        """Find the practices closest to the Formulation, or to the goal.
+
+        Practices are matched by meaning and by the words they share with
+        the text, and the two lists are merged (as the Formulation made at
+        once is), so a goal in the User's everyday words still finds some;
+        the model offers only those that fit.
 
         Args:
-            snapshot: The User.
             formulation: The Journey's Formulation; None for none.
             entry: Its knowledge entry; None for none.
             change_plan: The Journey's Change Plan; None for none.
 
         Returns:
-            The closest practices; none when there is nothing to search with
-            or the search fails.
+            The best practices, best first; none when there is nothing to
+            search with or the search fails.
         """
         if formulation is not None:
             about = (
@@ -360,12 +363,22 @@ class ActStepReader:
             about = change_plan.goal if change_plan is not None else ""
         if not about.strip():
             return []
+        knowledge_base = self._repositories.knowledge_base
+        limit = PRACTICES_SHOWN + 1
         try:
-            return self._repositories.knowledge_base.closest_in_meaning(
-                self._embedder.embed_query(about),
-                min_closeness=snapshot.settings.get(KNOWLEDGE_CLOSENESS_PERCENT) / 100,
-                limit=PRACTICES_SHOWN + 1,
-                types={KnowledgeType.PRACTICE},
+            return fuse_rankings(
+                [
+                    knowledge_base.closest_in_meaning(
+                        self._embedder.embed_query(about),
+                        min_closeness=0.0,
+                        limit=limit,
+                        types=PRACTICE_TYPES,
+                    ),
+                    knowledge_base.matching_words(
+                        about, limit=limit, types=PRACTICE_TYPES
+                    ),
+                ],
+                limit,
             )
         except Exception:
             logger.exception("Could not search for practices; offering none")

@@ -827,10 +827,7 @@ class JourneyJudge:
         )
         if not items:
             return
-        items = {
-            number: self._with_act_details(snapshot, item)
-            for number, item in items.items()
-        }
+        items = {number: self._with_act_details(item) for number, item in items.items()}
         now = self._clock.now()
         judgements = self._ask(
             snapshot, describe_items_to_judge(items, messages, snapshot, now), items
@@ -853,13 +850,10 @@ class JourneyJudge:
             now,
         )
 
-    def _with_act_details(
-        self, snapshot: UserSnapshot, item: JourneyItem
-    ) -> JourneyItem:
+    def _with_act_details(self, item: JourneyItem) -> JourneyItem:
         """Add the Change Plan and the practices shown to an Act step item.
 
         Args:
-            snapshot: The User.
             item: The item.
 
         Returns:
@@ -870,7 +864,7 @@ class JourneyJudge:
             return item
         change_plan = self._repositories.change_plans.get_for_journey(item.journey.id)
         practices = (
-            tuple(self._act_steps.candidates(snapshot, item.formulation, change_plan))
+            tuple(self._act_steps.candidates(item.formulation, change_plan))
             if item.step.step == JourneyStepName.PICK_A_PRACTICE
             else ()
         )
