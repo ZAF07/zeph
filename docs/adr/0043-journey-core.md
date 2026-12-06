@@ -27,3 +27,4 @@ ADR-0042 gives each Formulation a Journey with fixed steps. This records how the
 - Brush-offs count per step: reaching a step clears them. A step taken at its agreed time uses the time up, so it isn't a due Follow-up again.
 - Only Reflect Meaning is offered to the Reply Plan; issues 07 and 09 wire the other steps. Issue 08 sends Follow-ups at the time stored on a step.
 - A Journey invitation and a step can't both start in one Conversation: a yes starts the Journey at Conversation end, and its first step is offered from the next one.
+- *Built (6 Dec 2026, issue 08):* Follow-ups live in their own `journey_follow_ups` table, never in `check_ins`, so no Check-in count sees them. A step taken before its agreed time keeps the time (the User may be moving it). A time that comes during a Check-in Pause is held, never sent late, and the next reply asks for a new one. Journey judging's `time` answer covers steps and moved times, not only invitations.
