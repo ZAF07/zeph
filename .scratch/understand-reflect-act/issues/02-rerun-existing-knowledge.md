@@ -367,3 +367,11 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - Made both items' round-1 fixes myself (python edit), lint PASS. FC-039 in decentering reworded to one chocolate study (no new source).
 - `tuning-your-feed` critic round 2 PASS; owner approved; `./kp approve` done (63 items published). 62 of 63 approved.
 - `decentering` critic round 2 REVISE (FC-020/FC-025 "non-clinical" → "adults not in treatment"), round 3 PASS; owner approved; `./kp approve` done. **All 63 of 63 approved.** Next: closing steps in HANDOFF 2.
+- Spin-offs batch: decentering and tuning-your-feed lists merged (placeholders gone; 64 concepts, 76 practices).
+- `./kp items --gaps`: personalisation (accepted) AND intolerance-of-uncertainty (no practice: breathing-space and decentering both dropped it at fact-check; missed earlier). **Owner (2026-12-06): accept intolerance-of-uncertainty as a second gap for issue 02**; filling it goes into new issue 17 (`17-spin-offs-and-practice-gaps.md`, needs-triage), which also holds the spin-off picks and the held-back extra links.
+- **Gate evidence (2026-12-06):**
+  - `./kp lint --offline <all 63>`: 63 PASS, exit 0. Full online lint (Crossref) `./kp lint <all 63>`: 63 PASS, exit 0; 10 WARN only (year/author differs from Crossref: online-first vs print year, reprints, name spelling — akrasia, anxious-attachment, body-scan, impostor-phenomenon, non-attachment, people-pleasing, perfectionism, rejection-sensitivity, savouring, should-statements).
+  - Load into an empty throwaway DB (migrate + `load_approved_knowledge`): added 63, 0 errors; 63 published, 77 links, 0 items with 2+ published, 0 items without one; second run 63 unchanged.
+  - Load on top of a copy of the main stack's DB (50 published, 12 retired before): added 63; after: 63 published, 62 retired (all 50 old versions retired), 77 links; second run unchanged. Throwaway DBs dropped.
+  - `./kp items --gaps`: personalisation and intolerance-of-uncertainty only (both accepted, see above).
+
