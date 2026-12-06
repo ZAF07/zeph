@@ -4,6 +4,8 @@
 
 - Solid: 2 Supported: 12 Contested: 0 Thin: 5 Myth: 4
 - Tier distribution: T1=44 T2=0 T3=0 T4=12 T5=0 T6=1 UNKNOWN=0
+- Re-run (2026-12-06, issue 02), FC-024 to FC-038: Supported 8, Thin 7 (one DO NOT USE: FC-035 spiritual bypass). Totals now: Solid 2, Supported 20, Contested 0, Thin 12, Myth 4. New source lines: T1=27, T2=1, T4=1; totals T1=71 T2=1 T3=0 T4=13 T5=0 T6=1 UNKNOWN=0.
+- Re-run overall: the concept fields can be built. All six not_when entries now rest on green-lit limitations; the crisis entry rests on a new Thin caution (FC-037, Ribeiro 2018) rather than on no source. Teasdale and Chaskalson's "suffering is optional ... we fire that second arrow at ourselves" is limitation only (FC-030): it explains the blame misreading and is never Zeph's wording. The spiritual-bypass label does not clear; its caution survives without the label (FC-036). Links: `experiential-avoidance` KEEP, `rumination` KEEP, `emotional-suppression` KEEP only as a contrast (see Green-Light).
 - Overall: Enough cleared material for an honest item, as a **contemplative idea taken from one short text**, not as a tested therapy. The text (SN 36.6) is short and plain, and three independent translations (Bodhi, Sujato, Thanissaro) agree on every point the item needs. **No T2 scholarly reading exists that I could find** (searched SEP, IEP, university-press and handbook treatments; none discuss SN 36.6). The scholarly readings available are Anālayo (T4, practitioner journal; read in full, it matches the text) and a T1 peer-reviewed paper that quotes and reads the sutta (Nicolardi et al. 2022). Because the T2 rung is missing, no text claim is rated above `Supported`, and the item must stay close to the text's own words. The science fits the idea but does not test it, apart from one small mixed study (12 v 12). Two binding safety rulings: (1) in the text the first arrow is **bodily** pain and sorrow is the second arrow, so applying it to emotional hurt is an extension that must be named as one, and grief or any hurt must never be called a second arrow (FC-013, FC-014, FC-020); (2) the item must never imply people cause, choose or deserve their suffering (FC-004, FC-016, FC-017, FC-018).
 
 ## Claim Ledger
@@ -318,6 +320,200 @@
 - Ruling: DO NOT USE
 - Notes: Lead only. The research's everyday sign "fights a pain hard ('I just have to beat this') and feels worse for it" loses this grounding; it can rest on FC-003 (aversion, from the text) alone, framed as the sutta's idea.
 
+### FC-024 — On Teasdale and Chaskalson's reading of the Buddha's teaching, unpleasant feelings, bodily or emotional, are part of life and "in themselves, they are not the problem"; on their view the suffering is added by how we relate to them, above all by "needing to get rid of the unpleasant".
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the widening from bodily pain to emotional feelings is the authors' reading (an MBCT co-founder writing for practitioners and scholars), not the sutta's claim and not a tested result
+- Sources:
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | Teasdale & Chaskalson 2011 part I, Contemporary Buddhism 12(1) (publisher PDF read in full): p. 91 "unpleasant or uncomfortable physical sensations or emotional feelings are inherent in life. In themselves, they are not the problem. Rather, dukkha is the suffering we add to unpleasant feelings by the way we relate to them"; p. 94 "it is that very reaction of needing to get rid of the unpleasant that actually creates the suffering"
+  - T1 | https://suttacentral.net/sn36.6/en/sujato | the sutta's own driver: "When they're touched by painful feeling, they resist it" (FC-003)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-15). Word as "Teasdale and Chaskalson read the teaching as...". The emotional widening must keep FC-013's flag (an application, not the text). Never as "your feelings aren't the problem, your reaction is"; the hurt stays the first arrow (FC-014).
+
+### FC-025 — Teasdale and Chaskalson apply the image to low mood: on their view, a simple feeling of sadness is the first arrow, and ruminative thinking added on top is a second arrow that can turn "a passing sadness into a more persistent and intense state".
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the authors' application; the sutta never mentions rumination, and the paper does not test the link
+- Sources:
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | p. 92: "in depression, the first arrow of a simple feeling of sadness is transformed into a more intense and persistent state of depression when we add the second arrow of ruminative thinking"; p. 99: "Self-focused rumination in depression can transform what might be just a passing sadness into a more persistent and intense state of depression"
+  - T1 | https://doi.org/10.1037/0021-843X.100.4.569 | Nolen-Hoeksema 1991: the separate finding that ruminative responses to low mood go with longer low mood (FC-026)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-16). Word as their reading. The Nolen-Hoeksema finding is a parallel that fits it, not a test of the sutta. Avoid "depression" in the item; say "low mood". With FC-026 this backs the `rumination` link.
+
+### FC-026 — Response styles theory (Nolen-Hoeksema): people who respond to low mood by dwelling on their symptoms and their possible causes and consequences tend to stay low longer than people who take action to distract themselves; she reports that lab and field studies supported this.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a theory-and-review article (abstract read, via Europe PMC); about depressed mood, not every feeling; "prolong" is the theory's causal claim, backed by the lab and field studies it reviews
+- Sources:
+  - T1 | https://doi.org/10.1037/0021-843X.100.4.569 | Nolen-Hoeksema 1991, Journal of Abnormal Psychology 100(4) (abstract, PMID 1757671): "People who engage in ruminative responses to depression, focusing on their symptoms and the possible causes and consequences of their symptoms, will show longer depressions than people who take action to distract themselves"; "Laboratory and field studies directly testing this theory have supported its predictions"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-17). Verified this run from the PubMed record via Europe PMC (the research had seen only a listing). The research's second half ("later work finds rumination predicts onset more consistently than duration") was not checked and is dropped. Same finding is FC-032 in the impermanence ledger. Distraction here is the theory's contrast, not advice; see FC-029 on turning away to get rid of a feeling.
+
+### FC-027 — In a lab study of 180 women, those asked to hide the outward signs of feeling while watching a sad film reported no less sadness than those who just watched, and showed more fight-or-flight (sympathetic) activation of the heart and blood vessels.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one lab study, women students only, short films; outward hiding only, not inner resisting
+- Sources:
+  - T1 | https://doi.org/10.1037/0021-843X.106.1.95 | Gross & Levenson 1997 (full text read from the scanned PDF): N = 180 female participants; abstract: suppression had "clear effects in both negative and positive emotional films, including increased sympathetic activation of the cardiovascular system"; results: "Comparable tests for sadness self-reports showed no difference between instructional groups" (sadness film: suppression 3.79, no suppression 4.09, ns); during the sadness film suppression participants showed "greater sympathetic activation of the cardiovascular system" (p = .047)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-18). Verified. Say "hiding a feeling did not make it smaller in one well-known study". Never link the physiology to illness (the emotional-suppression item bans this too). Supports the misreading that letting the second arrow pass means pushing the feeling down.
+
+### FC-028 — In 60 people with anxiety or mood disorders, those told to accept their feelings during an upsetting film had less negative feeling afterwards than those told to suppress them, though distress during the film was similar; heart rate rose in the suppression group and fell in the acceptance group.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one small study, clinical sample, one short film, abstract read only
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2005.10.001 | Campbell-Sills et al. 2006 (abstract, PMID 16300723): "Although both groups reported similar levels of subjective distress during the film, the acceptance group displayed less negative affect during the post-film recovery period. Furthermore, the suppression group showed increased heart rate and the acceptance group decreased heart rate"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-19). Clinical sample: do not generalise to everyone. "Suppression" here was a rationale for suppressing emotions generally, wider than outward hiding. Use only alongside FC-027 and FC-011, never alone.
+
+### FC-029 — Letting the second arrow pass is not the same as distracting yourself from, or pushing away, the first hurt. Teasdale and Chaskalson warn that turning attention away from a painful feeling as "a way to avoid or get rid of unpleasant experiences" would "simply reinforce the experiential avoidance" that keeps distress going.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the warning is the authors' clinical view; the evidence that hiding does not shrink a feeling is lab-based
+- Sources:
+  - T1 | https://doi.org/10.1080/14639947.2011.564826 | Teasdale & Chaskalson 2011 part II (publisher PDF read in full), p. 106: skills must be taught "in a way that fully acknowledges the presence of unhelpful thoughts or feelings before intentionally refocusing attention as a positively motivated act, rather than as a way to avoid or get rid of unpleasant experiences. The latter would simply reinforce the experiential avoidance ... (Hayes et al. 1996)"
+  - T1 | https://suttacentral.net/sn36.6/en/bodhi | the trained person still "feels one feeling—a bodily one" (FC-002): the first arrow is felt, not escaped
+  - T1 | https://doi.org/10.1037/0021-843X.106.1.95 | hiding a feeling did not reduce reported sadness (FC-027)
+- Corroboration: independent
+- Ruling: use
+- Notes: Re-run 2026-12-06 (R-20). Backs the misreading "letting it pass means distracting myself or pushing it away", and part of the `experiential-avoidance` and `emotional-suppression` links.
+
+### FC-030 — The "suffering is optional, so it's your fault" misreading has a source even in expert writing: Teasdale and Chaskalson write that suffering "is optional. And it is optional because we are the ones that actually fire that second arrow at ourselves!" The sutta itself speaks of the untrained habits of ordinary people and of training, not of choice or fault.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: shows that the wording exists in a scholarly source; it does not show how often readers hear it as blame
+- Sources:
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | p. 92, the sentence quoted, directly after their quotation of the Sallatha Sutta
+  - T1 | https://suttacentral.net/sn36.6/en/sujato | "unlearned ordinary person"; "the great difference of skill" (FC-004)
+  - T4 | https://www.buddhistinquiry.org/article/the-challenge-of-pain/ | the second dart as the reaction of an "untrained mind" (FC-018)
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: Re-run 2026-12-06 (R-21). Settles doubt 1. Use only to explain where the blame misreading comes from; never as Zeph's own wording, never quoted to a User as the teaching, and never as support for "optional" (FC-017 and FC-018 stand and are binding). The same authors also say awakened beings "have learned a more skilful relationship", which fits FC-015's training frame.
+
+### FC-031 — Pain "usually serves an adaptive role" and "a person's report of an experience as pain should be respected" (IASP's 2020 notes to its definition of pain). The second arrow concerns the extra layer on top; it is never a reason to ignore, doubt or reframe a pain signal that may need a doctor.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the notes are a professional body's consensus, not a study; "get new or worsening pain checked" is Zeph's safety step built on them, not a quotation
+- Sources:
+  - T2 | https://www.iasp-pain.org/resources/terminology/ | note 4: "A person's report of an experience as pain should be respected."; note 5: "Although pain usually serves an adaptive role, it may have adverse effects on function and social and psychological well-being."
+  - T1 | https://doi.org/10.1097/j.pain.0000000000001939 | Raja et al. 2020, Pain (abstract via Europe PMC): the IASP task force's revised definition and the updated bulleted notes, unanimously accepted by the IASP Council
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-22). Backs the not_when on new, severe, worsening or unexplained physical pain. Zeph gives no medical advice beyond "worth getting checked".
+
+### FC-032 — Meditation, and practice that turns attention toward difficult experience, can sometimes bring unwanted effects, most often anxiety and low mood, sometimes in people with no past mental health problems. Rates vary too widely by study type to quote one.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: harms are unevenly reported; the review is about meditation practice, not about hearing a concept, so it applies here only where the idea is used as a practice of moving close to pain
+- Sources:
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020 systematic review, 83 studies (abstract via Europe PMC; as cleared in the equanimity ledger, its FC-028): adverse events 8.3% overall, 3.7% in experimental and 33.2% in observational studies; anxiety and depression most common; may occur "in individuals with no previous history of mental health problems"
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | the bridge: Teasdale & Chaskalson p. 93 tie the teaching to the practice of moving "in close to difficult experiences", "central to MBSR and related approaches"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-23). Settles doubt 2, reusing the equanimity ruling: give no single rate and never say the second-arrow idea causes harm. Backs the not_when on panic, flashbacks or feeling unreal, with FC-033.
+
+### FC-033 — In a study of 60 Western Buddhist meditators chosen because they had had challenging meditation experiences, problems reported included old traumatic memories coming back and feeling flat or detached; for many, problems eased when they practised less. These are not rates for meditators in general.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: deliberately selected ("outlier") sample and retrospective interviews; no base rates
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0176239 | Lindahl et al. 2017 (as read in full in the equanimity ledger, its FC-029): deviant-case sampling; re-experiencing of traumatic memories, affective flattening; problems decreased "when practice is reduced"
+  - T1 | https://doi.org/10.1111/acps.13225 | Farias et al. 2020: independent review finding such effects are not uncommon
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-23, second source). Settles doubt 2: never quote percentages or present any figure as a rate. Supports "stop, steady yourself, and talk to an experienced teacher or a professional before trying again"; the easing with less practice is within a selected sample and not a promise.
+
+### FC-034 — One researcher (Britton) proposes, as a hypothesis to test, that acceptance, exposure and close attention to body sensations may follow an inverted U: helpful up to a point, then neutral or harmful past it, or for some people under some conditions.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a hypothesis-building review; it does not test the claim or mention the second arrow
+- Sources:
+  - T1 | https://doi.org/10.1016/j.copsyc.2018.12.011 | Britton 2019, Current Opinion in Psychology (abstract via Europe PMC; author manuscript read for the equanimity ledger, its FC-030): proposes a research agenda on mindfulness as non-monotonic, a "middle way"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Re-run 2026-12-06 (R-24). Same ruling as the equanimity ledger: never alone as backing for a not_when, never stated as a finding. At most "some researchers suggest more is not always better". Same research group as Lindahl (FC-033).
+
+### FC-035 — "Spiritual bypass" (using spiritual ideas to step around emotional pain) is a recognised pattern, and using the second arrow to "rise above" a hurt would be an example of it.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the only source opened is an 8-interview qualitative study that defines and explores the term; no source applies it to the second arrow, and earlier ledgers found the term's one quantitative study never measured it
+- Sources:
+  - T1 | https://doi.org/10.1080/19349637.2017.1417756 | Picciotto, Fox & Neto 2017/2018 (abstract via OpenAlex): defines spiritual bypass as "a defensive psychological posture ... creating a means of avoiding or bypassing difficult emotions or experiences"; "eight, semi-structured interviews"
+  - T1 | https://doi.org/10.1002/j.2161-007x.2010.tb00014.x | Cashwell et al. 2010 (as ruled in the equanimity and impermanence ledgers): says the idea had not been studied empirically and measured proxies only
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Re-run 2026-12-06 (R-25). Settles doubt 2; same ruling as equanimity FC-031 and impermanence FC-033. The label must not appear in the item. The caution behind it survives without the label as FC-036.
+
+### FC-036 — The idea is not a way to rise above a hurt or skip feeling it. In the sutta the trained person still feels the bodily pain; on Teasdale and Chaskalson's reading the practice is to "move in close to" difficult experience and "let it be", with curiosity, rather than get rid of it.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the "move in close" wording is the authors' reading of the Noble Truths, written for practitioners; the sutta itself says only that the first arrow is still felt
+- Sources:
+  - T1 | https://suttacentral.net/sn36.6/en/bodhi | the trained person "feels one feeling—a bodily one, not a mental one" (FC-002)
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | p. 93: "to have the courage to move in close to dukkha, to let it be while we investigate and understand its nature"; moving in close is "very different from our habitual response, which is to want to get rid of suffering as soon as possible"
+  - T1 | https://doi.org/10.1080/14639947.2011.564826 | p. 113: a "deliberate stance of letting the experiences of the moment ... be just as they are"; themes of "allowing" and "letting be"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Added by the fact-checker (re-run 2026-12-06) to carry the "rise above it" misreading without the label (FC-035). Word the closeness as Teasdale and Chaskalson's view. Also backs the reflection question about letting the hurt be here for a moment; pair that question with FC-032 and FC-033, since moving close is not right for everyone or every moment.
+
+### FC-037 — When someone sounds hopeless, is in crisis or talks of harming themselves, the second arrow is not the response: hopelessness and low mood are real, if modest, risk markers for later suicidal thoughts and acts, so safety comes first. No study tests how the second-arrow idea lands in a crisis.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a join of a T1 risk finding to Zeph's safety rule; the finding predicts poorly for any one person and says nothing about this idea
+- Sources:
+  - T1 | https://doi.org/10.1192/bjp.2018.27 | Ribeiro et al. 2018, British Journal of Psychiatry, meta-analysis of longitudinal studies (abstract via Europe PMC): "Overall prediction was weaker than anticipated, with weighted mean odds ratios of 1.96 (1.81-2.13) for ideation, 1.63 (1.55-1.72) for attempt and 1.33 (1.18-1.49) for death"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Added by the fact-checker (re-run 2026-12-06), as in the impermanence ledger (its FC-027 and FC-028). Settles doubt 2: the crisis not_when can stand, pointing to Zeph's safety path. It says what to do, not that the idea harms. Never quote odds ratios, never say "you are at risk".
+
+### FC-038 — For someone already very hard on themselves, "you add the second arrow" can land as one more thing they are doing wrong. Judging one's own feelings goes with more distress and worse later mental health, and the text frames the difference as a skill not yet learned, not a fault.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no study tests how this idea lands with self-critical people; a join of a correlational finding (FC-011) to the text's framing (FC-004) and the blame misreading (FC-018, FC-030)
+- Sources:
+  - T1 | https://doi.org/10.1037/pspp0000157 | Ford et al. 2018: habitually accepting rather than judging one's negative feelings goes with less negative emotion under stress and better mental health six months later
+  - T1 | https://suttacentral.net/sn36.6/en/sujato | "unlearned ordinary person"; "the great difference of skill"
+  - T1 | https://doi.org/10.1080/14639947.2011.564824 | p. 92: even expert wording ("we ... fire that second arrow at ourselves") can sound like blame (FC-030)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Added by the fact-checker (re-run 2026-12-06) to back the not_when for people who are self-critical or low. A caution, not a finding: say "can land as", never "will make them worse". If they sound hopeless, FC-037 applies.
+
 ## Do-Not-Assert List
 
 - FC-017: never attribute "pain is inevitable, suffering is optional" to the Buddha, and never say suffering is "optional".
@@ -332,6 +528,16 @@
 - FC-016: never use the idea to suggest someone should accept a harmful situation.
 - FC-022, FC-023: not usable.
 - Do not claim the item helps with clinical or chronic pain; no diagnoses.
+
+- Re-run (2026-12-06): never use Teasdale and Chaskalson's "suffering is optional" or "we fire that second arrow at ourselves" as Zeph's wording or as the teaching (FC-030; FC-017 and FC-018 stand).
+- Never use the label "spiritual bypass" (FC-035).
+- Never give a rate of meditation harms (no 8.3%, 3.7%, 33.2%, 43% or 60%), and never say the second-arrow idea causes harm (FC-032, FC-033). Never state Britton's inverted U as a finding (FC-034).
+- Never call rumination, hiding a feeling or low mood "a second arrow you fire" at a User; Teasdale and Chaskalson's application is their reading (FC-025), and no source applies the image to outward hiding (FC-027).
+- Never say "rumination predicts the onset of depression more than its length" (unchecked, dropped from R-17). Avoid "depression"; say "low mood" (FC-025, FC-026).
+- Never present distraction as the way to let the second arrow pass (FC-029); the response-styles contrast with distraction (FC-026) is not advice.
+- Never doubt, minimise or reframe a report of physical pain; new, severe, worsening or unexplained pain gets "worth getting checked" (FC-031).
+- Never link hiding feelings to heart problems or illness (FC-027). Never generalise the clinical-sample result (FC-028).
+- Never quote odds ratios or tell a User they are "at risk" (FC-037).
 
 ## Corrections to the Research
 
@@ -348,8 +554,35 @@
 - Everyday sign "fights a pain hard and feels worse for it" loses its S5/Lazar grounding; keep only as the sutta's "aversion" (FC-003). The "I shouldn't feel this way" sign must be framed through FC-014.
 - S24 (Grabovac 2011): not tied to any claim and not checked; not used.
 
+- Re-run (2026-12-06, issue 02), R-15 to R-25:
+- R-15 → FC-024: verified in the publisher PDF (pp. 91, 94). Thin, theoretical, worded as the authors' reading.
+- R-16 → FC-025: verified (pp. 92, 99). Thin, theoretical, their reading; "low mood" not "depression" in the item.
+- R-17 → FC-026: the abstract is now verified from the PubMed record (PMID 1757671) via Europe PMC. The second half ("rumination predicts onset more consistently than duration", Nolen-Hoeksema, Wisco & Lyubomirsky 2008) was not checked and is dropped.
+- R-18 → FC-027: verified from the full text (N = 180 women; sadness reports ns; greater sympathetic activation during the sadness film, p = .047).
+- R-19 → FC-028: abstract verified. Ruled Thin (one study, 60 people, clinical sample), not Supported.
+- R-20 → FC-029: verified (part II, p. 106; cites Hayes et al. 1996). Ruled use.
+- R-21 → FC-030: verified (p. 92). Limitation only, as the source of the blame misreading.
+- R-22 → FC-031: IASP notes 4 and 5 verified live; Raja et al. 2020 abstract verified. Corroboration same-origin (one body's notes and the paper reporting them).
+- R-23 → FC-032 and FC-033: same rulings as the equanimity ledger (its FC-028 and FC-029). The research's "8.3% of people overall" is not to be stated. The bridge from practice to concept is accepted only because Teasdale and Chaskalson tie the teaching to "moving in close to difficult experiences" (p. 93); the claims back a narrow not_when, not a general warning about the idea.
+- R-24 → FC-034: same ruling as equanimity FC-030; never alone.
+- R-25 → FC-035: DO NOT USE. S35 does have an abstract (OpenAlex): a definition and an 8-interview study. Neither it nor Cashwell 2010 supports applying the label to the second arrow. Replaced by FC-036 (closeness, not rising above), added by the fact-checker.
+- Crisis not_when: sourced by the fact-checker with FC-037 (Ribeiro et al. 2018), as in the impermanence ledger. Kept.
+- "Already hard on themselves" not_when: given its own claim, FC-038, rather than resting on a mix of R-21, FC-018 and FC-011.
+- Page numbers for S26 and S27 confirmed against the PDF page footers (part I pp. 91-94, 99; part II pp. 105-106, 113).
+- Reflection questions: Q1 rests on FC-001, FC-013, FC-014; Q2 on FC-014 with FC-024 and FC-025 (their reading); Q3 on FC-014 and FC-011, with FC-038 in mind; Q4 on FC-003; Q5 on FC-007; Q6 on FC-036 with FC-005, and the writer must soften it ("if it feels OK"), given FC-032 and FC-033; Q7 on FC-004 and FC-015.
+- Misreadings: blame, FC-018 and FC-004, with FC-030 for where it comes from; "optional", FC-015 and FC-017; feel nothing, FC-002; grief, FC-020, FC-013, FC-014; distracting or pushing away, FC-029 with FC-027 (and FC-028 only alongside); put up with harm, FC-016 and FC-011; pain will go away, FC-019 and FC-012; rise above it, FC-036, with no label.
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-005, FC-007, FC-012, FC-013, FC-015, FC-016
-- use with hedge: FC-004, FC-006, FC-008, FC-009, FC-010, FC-011, FC-014, FC-021
-- limitation only: FC-017, FC-018, FC-019, FC-020
+- use: FC-001, FC-002, FC-003, FC-005, FC-007, FC-012, FC-013, FC-015, FC-016, FC-029
+- use with hedge: FC-004, FC-006, FC-008, FC-009, FC-010, FC-011, FC-014, FC-021, FC-024, FC-025, FC-026, FC-027, FC-028, FC-031, FC-032, FC-033, FC-034, FC-036, FC-037, FC-038
+- limitation only: FC-017, FC-018, FC-019, FC-020, FC-030
+
+Type needs (concept, re-run 2026-12-06): definitions FC-001, FC-002, FC-004. Limitations backing each not_when entry: grieving a real loss or the first raw days of a hurt, FC-020 with FC-013; being harmed, treated unfairly or kept in a harmful situation, FC-016 with FC-006; new, severe, worsening or unexplained physical pain, FC-031; already very hard on themselves or low, FC-038 (with FC-018 and FC-011); turning toward the feeling brings panic, flashbacks, feeling unreal or overwhelmed, FC-032 with FC-033 (FC-034 only as support); in crisis or talking of self-harm, FC-037, pointing to Zeph's safety path.
+
+Links (pairs_with): `experiential-avoidance` KEEP: FC-021, FC-003, FC-024, FC-029. `rumination` KEEP: FC-025 with FC-026 (the authors' application plus an independent finding that dwelling keeps low mood going). `emotional-suppression` KEEP, as a contrast only: FC-029 with FC-027 (FC-028 alongside). The item means outward hiding and the sutta means inner resisting, so the fit is by idea: letting the second arrow pass is not hiding the first hurt, and hiding a feeling did not make it smaller. No source applies the image to outward hiding, so the item must never call hiding a feeling "a second arrow".
+
+## Spin-off candidates
+
+- Lens (already flagged by the experiential-avoidance ledger): "experience itself is not the problem; the problem is our relationship to it", on Teasdale and Chaskalson's reading of the Second Noble Truth (part I, p. 94). Overlaps this concept and `non-attachment`; owner to judge whether it is distinct. Word as their view.
+- Practice caution, not a new item: Teasdale and Chaskalson's attention-shifting (part II, pp. 105-106: turning to breath or sound as a kind, positively motivated act, not an escape). Overlaps `breathing-space` and `decentering`; if those items lack the "not as a way to get rid of the feeling" caution, FC-029 could serve them.
