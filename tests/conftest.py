@@ -215,7 +215,8 @@ def engine(database_url: str) -> Iterator[Engine]:
                 "daily_usage, stickers, check_in_kinds, check_ins, "
                 "feature_switches, user_feature_switches, shared_photos, "
                 "personal_stickers, pending_auth_account_deletions, needs, moves, "
-                "eval_cases, eval_runs, eval_images, eval_judge_settings CASCADE"
+                "eval_cases, eval_runs, eval_images, eval_judge_settings, life_areas "
+                "CASCADE"
             )
         )
     seed_platform_settings(engine, SEED_FILE)
