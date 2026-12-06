@@ -392,4 +392,4 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
 
 - Completed: 2026-12-06
 - Issue 07's 0-origins note from this branch was dropped in the merge with main; main's archived 07 rule holds (owner, 2026-12-06): with no close route, Zeph asks openly without suggesting a cause.
-- Commit: <to be filled in manually>
+- Commit: 0a5625e7 (status change); recorded in the next commit
