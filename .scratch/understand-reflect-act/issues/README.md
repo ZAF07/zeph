@@ -19,6 +19,8 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 11 | Bug: a step the User only reschedules loses its time (needs-triage) | B | — |
 | 12 | Bug: the Reply Plan passes over Journey invitations and steps for Life Map Curiosities (needs-triage) | A | — |
 | 13 | Bug: at Origins Zeph states the route as the cause (needs-triage) | A | — |
+| 14 | The Reply Plan reliably handles an Act Tier User's direct ask for help | B | — |
+| 15 | A Formulation made at once joins a Pattern when one forms | B | — |
 
 Track A: 01 → 05 → 06 → 07 → 09. Track B: 03 → 04 → (wait for 06) → 08 → 10.
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.
