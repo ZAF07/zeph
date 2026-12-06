@@ -148,6 +148,7 @@ domains:
     - zenodo.org
     - springermedizin.de
     - labs.psychology.illinois.edu
+    - dergipark.org.tr # Turkish national platform hosting many journals of mixed quality; tier the journal it holds
     - adultattachment.faculty.ucdavis.edu
     - experts.illinois.edu
     - experts.umn.edu
