@@ -266,6 +266,7 @@ doi_prefixes:
     - "10.22454" # Family Medicine (Society of Teachers of Family Medicine), peer-reviewed, MEDLINE-indexed
     - "10.1556" # Akademiai Kiado journals (e.g. Journal of Behavioral Addictions)
     - "10.22605" # Rural and Remote Health (peer-reviewed, MEDLINE-indexed)
+    - "10.32872" # PsychOpen GOLD / Leibniz ZPID journals (e.g. Clinical Psychology in Europe), peer-reviewed
     # 10.24839 (Psi Chi) is deliberately NOT listed: it covers the peer-reviewed Psi Chi Journal (T1)
     # and the Eye on Psi Chi magazine. Its doi.org links resolve as CONTAINER; write the item's own tier.
   "2":

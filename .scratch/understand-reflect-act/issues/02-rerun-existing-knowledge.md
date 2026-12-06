@@ -227,3 +227,5 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - Owner approved and `./kp approve`d `body-scan` (v2, targets experiential-avoidance hedged). Practices done: 5/17. `evening-review` research done (shame-and-guilt keep hedged, bad-faith drop; no T1 dose for the review alone) → fact-check. Extra rumination link not considered (owner rule).
 - `self-compassion` critic round 2 PASS, lint PASS → owner review. `breathing-space` written, lint PASS → critic round 1. Started `examining-impressions` research.
 - Owner approved and `./kp approve`d `self-compassion` (v2 over the seed, 6 targets). Practices done: 6/17.
+- `breathing-space` critic round 2 PASS; I fixed two grammar slips (FC-029, FC-018), lint PASS → owner review. Started `negative-visualisation` research.
+- Owner approved and `./kp approve`d `breathing-space` (v2, targets rumination hedged). Practices done: 7/17.
