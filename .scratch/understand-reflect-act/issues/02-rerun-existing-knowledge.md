@@ -111,6 +111,46 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left 
 - **Still to do — practices (17):** affect-labelling, behavioural-activation, body-scan, breathing-space, cognitive-reappraisal, evening-review, examining-impressions, gratitude-practice, loving-kindness, negative-visualisation, savouring, urge-surfing, view-from-above; self-compassion, values-clarification, decentering (seeded); behavioural-experiments (gap batch).
 - **Then the gate:** `./kp lint` on every item, `./kp items --gaps` empty, a fresh worktree database loads approved knowledge with no errors and old versions retired.
 
+## HANDOFF — read this first (fresh session, 2026-12-06)
+
+You are the agent working on this issue. You keep this file accurate yourself; the owner reviews and approves items. Work only in the worktree `/Users/zaffere/projects/ai-chat-companion-ura-02` (branch `ura-02-rerun-knowledge`), running `kp` from `knowledge_pipeline/` with `unset VIRTUAL_ENV; ./kp ...`. Talk to the owner in short, plain English.
+
+### Where things stand
+- **Done and committed:** all 23 constructs/mechanisms, all 18 concepts (latest commit `4053d77b`). `./kp items --gaps` now shows only "no practice" gaps (expected until practices are approved).
+- **Practices (17) — none approved yet:**
+  - `affect-labelling`: critic **PASS (round 3)**, lint PASS → **show the owner and ask approval**. Targets `emotional-reasoning` only (emotional-suppression and avoidant-attachment dropped by fact-check). Dose = the lab protocol (about 15 min, two days in a row, ~10 goes, checked a week later) plus "no daily-life dose has been tested". Its files are uncommitted until approved.
+  - `behavioural-activation`, `loving-kindness`, `cognitive-reappraisal` (light re-runs) and `self-compassion` (seeded, full build): **research was running when the old session ended.** Check each `items/<slug>/research.md`: a light re-run needs a complete `## Re-run (2026-12-06, issue 02)` section at the end; self-compassion needs a whole research.md. If missing or cut short, re-run that research step. Do not commit partial research.
+  - Not started: `body-scan`, `breathing-space`, `evening-review`, `examining-impressions`, `gratitude-practice`, `negative-visualisation`, `savouring`, `urge-surfing`, `view-from-above` (light re-runs); `values-clarification`, `decentering` (seeded, full builds); `behavioural-experiments` (new, full build).
+  - Link candidates (`targets`) for each practice are in the **Link map** table above (right-hand column) and in each brief's Re-run section. Every construct/mechanism must end with ≥1 practice that targets it. Already known: `emotional-suppression` now relies on `cognitive-reappraisal`; `avoidant-attachment` on `self-compassion`. If a fact-check drops the only practice for an item, tell the owner (never keep a weak link to fill a gap).
+
+### Per-item procedure (don't skip steps)
+1. **Research** (researcher agent): light re-run = append a dated Re-run section, never renumber; full build = new research.md. Ask for steps, dose (T1 source), signs_its_working, obstacles, not_when (each with a source), link support per target, spin-off candidates.
+2. **Fact-check** (fact-checker agent): append claims, amend the single Green-Light. Then **run the gates yourself**: `./kp tier --audit <slug>` and `./kp tier --dois <slug>` must both exit 0 (retry on Crossref 429/network error after ~40 s).
+3. **Write** (item-writer agent), then **critique** (item-critic agent, ≤3 rounds; send fixes back to the same writer with SendMessage, then the same critic for the next round). Tiny fixes (one phrase) you may make yourself with a small python edit, then lint.
+4. `./kp lint <slug>` passes → show the owner a short summary (links, steps/dose, signs, not_when) and ask approval.
+5. On "approve": `./kp approve <slug>`, then commit `knowledge_pipeline/items/<slug>` + `src/companion/seed/approved_knowledge/items/<slug>.json` + `knowledge_pipeline/.claude/skills/source-tiering/tiers.yaml` + this issue file. (Commit after approvals is allowed by knowledge_pipeline/CLAUDE.md; other commits: ask.)
+
+### Rules learned (put the relevant ones in every agent prompt)
+- Up to **6 agents at once** (owner OK). Tell every agent to use **scratch files named after its item** (two agents once overwrote each other's temp file).
+- A fact-check note inside Green-Light that names a DO NOT USE id breaks the audit.
+- **Practice dose:** must be a green-lit `finding`. If only a lab protocol exists, word it as "the protocol/trial used…" and say no daily-life dose has been tested; if nothing can back a dose, stop and ask the owner.
+- **not_when:** word harms from neighbouring research as "may not suit" / "could add blame", never "proven to harm"; crisis entries point to Zeph's safety path (second-arrow FC-037 / Ribeiro 2018 pattern). Never quote Lindahl 2017 figures as rates. "Spiritual bypass" is unsupported (Cashwell never measured it) — keep the caution, drop the label.
+- **Views worded as views** in every field (claims, components, question `about`s, corrections). Psychology parallels are labelled "parallel only".
+- **Spin-offs never go into an item** (critics catch them in questions, applicability and steps).
+- No diagnoses about the person; no wording that blames a parent; no abuse suggestions; genes/heritability is never an origin.
+- `version.content` stays `{}`. Old `approval` blocks are fine; `./kp approve` rewrites them.
+- Misreadings must be readings people really hold; otherwise word them "It can sound like…".
+
+### Owner decisions this session (also in Current state)
+- Held-back extra links are **not** added in issue 02 (list in Current state).
+- Spin-offs are **not** built in issue 02. Before closing, gather every fact-check's "## Spin-off candidates" into `knowledge_pipeline/batches/2026-12-06-spin-offs.md` (grouped, de-duplicated, overlaps with existing items marked) for the owner to pick later as a new issue.
+
+### After all 17 practices are approved
+1. Write the spin-offs batch file (above).
+2. Gate: `./kp lint` on every item; `./kp items --gaps` empty; a fresh worktree database loads approved knowledge with no errors and old versions retired.
+3. `/post-implement` (acceptance criteria with evidence), then rebase onto origin/main, full test suite, push, `gh pr create --fill`. Mention shared files in the PR: issue 07 (`.scratch/understand-reflect-act/issues/07-reflect.md`), `tiers.yaml`, `frameworks.json`, `scripts/item_rules.py` + tests.
+4. Tear down everything: `make worktree-teardown`, then (after merge) remove the worktree folder and the local + remote branch.
+
 ## Comments
 
 ### 2026-12-06 — progress
@@ -137,7 +177,7 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left 
 - **General rules (owner decisions, 2026-12-06):** (1) views are worded as views in every field, not only origins (`item-craft`, new section); (2) spin-offs: in every item's research, a lens becomes a concept candidate and something to try a practice candidate, flagged as "Spin-off candidates" for the owner to pick (`item-craft`, `researcher`, `fact-checker`, `find-items`); (3) acceptance criteria cover all items, including ones added during this issue.
 - New frameworks approved and added to `frameworks.json` (synced locally): `rousseau`, `psychoanalytic-psychology`. Lens picks (owner default): build `amour-propre` (rousseau) and `ideal-self` (psychoanalytic-psychology); skip `assent` (overlaps examining-impressions).
 
-### 2026-12-06 — resume point (before context compact)
+### 2026-12-06 — resume point (before context compact) — SUPERSEDED by HANDOFF above
 
 - In flight when compacted (background agents; their results land in the item folders): fact-check `experiential-avoidance`, fact-check `catastrophising`, research `rumination`.
 - `procrastination-as-mood-repair` research done → needs fact-check (doubts: Tice 2001 mood-repair experiment unreplicated — hedge, word as task-tied feelings; twin overlap with impulsivity disputed (Gustavson vs Loehlin & Martin); over-protection study single pandemic teen sample with unresolved sample size; parenting/neglect routes cross-sectional; Aristotle akrasia route needs procrastination = akrasia, which Stroud 2010 disputes, and overlaps the `akrasia` concept).
