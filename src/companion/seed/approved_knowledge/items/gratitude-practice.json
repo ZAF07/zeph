@@ -44,14 +44,17 @@
     "applicability": [
       "When a person is in an ordinary low patch and says the good parts of their life or day have slipped out of view.",
       "When they mention someone who was kind to them and wish they had said thank you.",
-      "When they ask for something small and practical to try, and seem open to it. Offer it, don't prescribe it."
+      "When they ask for something small and practical to try, and seem open to it. Offer it, don't prescribe it.",
+      "Ordinary or mildly low mood is not a reason to hold back: in one trial, people with mild or moderate low mood or worry gained as much as others."
     ],
     "limitations": [
       "Not a treatment for depression or anxiety: effects on low mood and worry are small and often no better than other activities, and it is not a substitute for proven help. Don't offer it to someone in acute distress or grief who wants to be heard.",
       "Not a fix that works for everyone: it helps many people a little, depending on the person and setting, and \"just be grateful\" can feel dismissive to someone who is struggling. How much it helps differs between countries, and no one knows why; never assume it will work less well for someone because of their background.",
       "Don't suggest it to someone describing mistreatment. Studies of troubled marriages found that positive habits in general (forgiveness, positive thinking, kindness) went with worse outcomes over time. Those studies did not test gratitude itself, so this is caution, not a finding about gratitude.",
       "Often confused with indebtedness, an uneasy sense of owing something back; in studies of imagined scenarios, when a giver expects a return, people feel more indebted and less grateful, and the exercises can stir a little of that feeling too. Also not the same as looking forward to a hopeful future: in one small study, imagining a \"best possible self\" lifted mood more than counting blessings.",
-      "Myths to correct: evidence that it improves physical health is mixed and thin (some studies found self-reported sleep improved). No one knows the best frequency either: in one small study once a week helped and three times a week did not, while another found a daily version helped.",
+      "Myths to correct: evidence that it improves physical health is mixed and thin (some studies found self-reported sleep improved). No one knows the best frequency or dose either: in one small study once a week helped and three times a week did not, another found a daily version helped, and no study has tested one dose against another. Never say longer programmes work better.",
+      "Effects, both sides: against people who had not started yet, a 6-week gratitude app helped by a small to moderate amount, but against other active exercises gratitude shows no clear edge. The safety cautions here rest on neighbouring research (pressure to be happy, thanking someone who wronged you), not on trials of this practice, so they mean \"may not suit\", never \"harms\".",
+      "Many people stop after a week or two; that is common and says nothing about the person. Benefits seem to last mainly for people who chose it and kept it up.",
       "A match is a hypothesis, not a fact about the person: someone who says nothing good happens may be describing a really hard stretch, not overlooking the good."
     ],
     "aliases": [
@@ -64,7 +67,131 @@
       "mental subtraction",
       "being thankful"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Pick a regular time for it, such as early evening before you get too tired, and keep a paper notebook or a notes app for it.",
+        "how_long": "about 1 minute",
+        "notice": "Whether this is a time you can really keep, week after week."
+      },
+      {
+        "do": "Think back over the past day or week and write down up to five things you are grateful for, big or small, like waking up rested or a friend's kind word.",
+        "how_long": "about 5 minutes",
+        "notice": "Small, specific things, not only the big obvious ones."
+      },
+      {
+        "do": "For one or two of them, write down what made it happen, and who helped bring it about.",
+        "how_long": "about 2 minutes",
+        "notice": "The people behind the good thing, and what they gave you."
+      },
+      {
+        "do": "Once a week or so, write to someone who was kind to you, saying in specific terms what they did and how it affected your life. Sending it, or a short text instead, is up to you.",
+        "how_long": "about 15 minutes for a letter, a few minutes for a text",
+        "notice": "Any pull to skip it because it feels awkward or they \"won't care\"; people often guess wrong about that."
+      },
+      {
+        "do": "On another day, pick one good thing in your life, like a friend or your home, and imagine in detail how it might never have come about.",
+        "how_long": "about 5 minutes",
+        "notice": "How it feels to have it now, compared with picturing life without it."
+      },
+      {
+        "do": "Afterwards, take a moment to check how you feel. Write only what you really feel; if it felt flat or forced today, that is fine.",
+        "how_long": "about 1 minute",
+        "notice": "Your honest reaction, including the days when nothing much changed."
+      },
+      {
+        "do": "If it starts to feel the same each time, it may help to change what you write about or which of these exercises you do; this is a suggestion, not a tested rule.",
+        "how_long": "no extra time",
+        "notice": "Whether it is starting to feel like a chore with no feeling behind it."
+      }
+    ],
+    "dose": {
+      "how_long": "about 5 to 15 minutes; trials ranged from a daily form of about 5 minutes to a 15-minute letter or exercise; no study has tested one dose against another, so no best dose is known",
+      "how_often": "once a week up to most days; trials used both, and no best frequency is known",
+      "try_for": "about 4 to 6 weeks before judging it; in one research group's 6-week programmes gains seemed to build by around week 4, but this was not a test of dose",
+      "fact_check_id": "FC-029"
+    },
+    "signs_its_working": [
+      "They mention a few more small good moments in ordinary days, like a kind word at work or a good meal.",
+      "They say they get stuck less often replaying worries or bad moments.",
+      "They say they feel a bit more hopeful about the week ahead.",
+      "They say they feel more connected to the people around them.",
+      "They mention offering support or a listening ear to someone more often.",
+      "They say someone close to them has noticed they seem happier with life lately.",
+      "They say they thanked someone and it went better, or felt less awkward, than they expected."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "It goes stale",
+        "feels_like": "Writing the same list starts to feel like a chore and the words stop meaning anything.",
+        "way_through": "It may help to do it less often, switch to a letter or to imagining a good thing gone, or go deep on one thing instead of listing many; this is a suggestion, not a tested fix."
+      },
+      {
+        "obstacle": "Can't think of anything",
+        "feels_like": "On a bad day they stare at the page and feel that nothing good happened at all.",
+        "way_through": "Start very small, like a hot shower or a text from a friend; small things count, and picturing one good thing gone can make it easier to see."
+      },
+      {
+        "obstacle": "Too awkward to thank someone",
+        "feels_like": "They worry the message will seem strange, or that the other person won't care.",
+        "way_through": "People tend to underestimate how pleased the other person will be; a short text is fine, and the letter never has to be sent."
+      },
+      {
+        "obstacle": "A feeling of owing",
+        "feels_like": "Thinking about what others did leaves them feeling in debt or pressed to pay it back, not warm.",
+        "way_through": "Try focusing on what was given and what it meant to you, not on repaying it; it may help to pick someone who gave freely, with no strings."
+      },
+      {
+        "obstacle": "Dropping off",
+        "feels_like": "After the first week or two they skip a few days, then quietly stop altogether.",
+        "way_through": "Many people stop, so this is common; keep it short, tie it to a set time, use paper if that is easier, and simply pick it up again."
+      },
+      {
+        "obstacle": "It feels fake or forced",
+        "feels_like": "They write things they don't really feel because they think they ought to feel them.",
+        "way_through": "Write only what you actually feel, even if it is one small thing; saying more thanks than you feel seems to carry a cost."
+      },
+      {
+        "obstacle": "Guilt about not feeling grateful",
+        "feels_like": "They feel worse because they think they should be grateful and they just aren't.",
+        "way_through": "Gratitude can sit alongside sadness or anger, and it is fine to skip it that day; being gentle with hard feelings, not judging them, may help more."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They mention thoughts of suicide or self-harm, or say they are in a crisis right now.",
+        "why": "This practice has not been studied in severe distress and is not a treatment; it is not a moment for an exercise, so follow Zeph's safety path and point them to support.",
+        "fact_check_id": "FC-039"
+      },
+      {
+        "situation": "They are in fresh grief or deep distress and mostly want to be heard.",
+        "why": "Its use in grief or illness is untested and it may not suit; a nudge to be grateful could feel dismissive, so listen first and offer it later only if they ask for something to try.",
+        "fact_check_id": "FC-039"
+      },
+      {
+        "situation": "They describe being mistreated or treated unfairly, and gratitude would mean looking on the bright side of it.",
+        "why": "Focusing on thanks may not suit and could make it harder to name the harm or push for change; take the mistreatment seriously first. Lab work does not show gratitude makes people accept unfairness.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They say people keep telling them to be grateful, or they feel guilty for not being grateful enough.",
+        "why": "Pushing the practice could add blame on top of how they already feel; acknowledge the hard feelings and leave gratitude as an option, never a duty.",
+        "fact_check_id": "FC-035"
+      },
+      {
+        "situation": "They say listing what others do for them makes them feel more worthless or more dependent.",
+        "why": "It may not suit them: in one study it lowered self-esteem for some people. Stop, offer something else, and never put a label on the person.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "They want gratitude practice to treat their depression or anxiety on its own.",
+        "why": "Its effect on these is small and it is not a substitute for proven help; suggest talking to a professional, with gratitude only as a small extra if they want it.",
+        "fact_check_id": "FC-013"
+      }
+    ]
+  },
+  "links": {
+    "targets": []
   },
   "sources": [
     {
@@ -317,6 +444,337 @@
       "metadata": {
         "journal": "PLOS ONE"
       }
+    },
+    {
+      "key": "lyubomirsky-2011",
+      "title": "Becoming happier takes both a will and a proper way: An experimental longitudinal intervention to boost well-being",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Rene Dickerhoof",
+        "Julia K. Boehm",
+        "Kennon M. Sheldon"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022575",
+      "url": "https://doi.org/10.1037/a0022575",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "kloos-2022",
+      "title": "Appreciating the good things in life during the Covid-19 pandemic: A randomized controlled trial and evaluation of a gratitude app",
+      "authors": [
+        "Noortje Kloos",
+        "Judith Austin",
+        "Jan-Willem van 't Klooster",
+        "Constance Drossaert",
+        "Ernst Bohlmeijer"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-022-00586-3",
+      "url": "https://doi.org/10.1007/s10902-022-00586-3",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "bohlmeijer-2022",
+      "title": "Gratitude as mood mediates the effects of a 6-weeks gratitude intervention on mental well-being: Post hoc analysis of a randomized controlled trial",
+      "authors": [
+        "Ernst Bohlmeijer",
+        "Jannis Kraiss",
+        "Marijke Schotanus-Dijkstra",
+        "Peter ten Klooster"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2021.799447",
+      "url": "https://doi.org/10.3389/fpsyg.2021.799447",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "geraghty-2010",
+      "title": "Attrition from self-directed interventions: Investigating the relationship between psychological predictors, intervention content and dropout from a body dissatisfaction intervention",
+      "authors": [
+        "Adam W. A. Geraghty",
+        "Alex M. Wood",
+        "Michael E. Hyland"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.socscimed.2010.03.007",
+      "url": "https://doi.org/10.1016/j.socscimed.2010.03.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Science & Medicine"
+      }
+    },
+    {
+      "key": "watkins-2006",
+      "title": "The debt of gratitude: Dissociating gratitude and indebtedness",
+      "authors": [
+        "Philip Watkins",
+        "Jason Scheer",
+        "Melinda Ovnicek",
+        "Russell Kolts"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1080/02699930500172291",
+      "url": "https://doi.org/10.1080/02699930500172291",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition & Emotion"
+      }
+    },
+    {
+      "key": "algoe-2010",
+      "title": "It's the little things: Everyday gratitude as a booster shot for romantic relationships",
+      "authors": [
+        "Sara B. Algoe",
+        "Shelly L. Gable",
+        "Natalya C. Maisel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1475-6811.2010.01273.x",
+      "url": "https://doi.org/10.1111/j.1475-6811.2010.01273.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "layous-2013",
+      "title": "Culture matters when designing a successful happiness-increasing activity",
+      "authors": [
+        "Kristin Layous",
+        "Hyunjung Lee",
+        "Incheol Choi",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0022022113487591",
+      "url": "https://doi.org/10.1177/0022022113487591",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cross-Cultural Psychology"
+      }
+    },
+    {
+      "key": "kumar-epley-2018",
+      "title": "Undervaluing gratitude: Expressers misunderstand the consequences of showing appreciation",
+      "authors": [
+        "Amit Kumar",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618772506",
+      "url": "https://doi.org/10.1177/0956797618772506",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "sheldon-lyubomirsky-2012",
+      "title": "The challenge of staying happier: Testing the Hedonic Adaptation Prevention model",
+      "authors": [
+        "Kennon M. Sheldon",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212436400",
+      "url": "https://doi.org/10.1177/0146167212436400",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "ford-2018",
+      "title": "The psychological health benefits of accepting negative emotions and thoughts: Laboratory, diary, and longitudinal evidence",
+      "authors": [
+        "Brett Q. Ford",
+        "Phoebe Lam",
+        "Oliver P. John",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000157",
+      "url": "https://doi.org/10.1037/pspp0000157",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mcnulty-fincham-2012",
+      "title": "Beyond positive psychology? Toward a contextual view of psychological processes and well-being",
+      "authors": [
+        "James K. McNulty",
+        "Frank D. Fincham"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0024572",
+      "url": "https://doi.org/10.1037/a0024572",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "sergeant-mongrain-2011",
+      "title": "Are positive psychology exercises helpful for people with depressive personality styles?",
+      "authors": [
+        "Susan Sergeant",
+        "Myriam Mongrain"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2011.577089",
+      "url": "https://doi.org/10.1080/17439760.2011.577089",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "bastian-2012",
+      "title": "Feeling bad about being sad: The role of social expectancies in amplifying negative mood",
+      "authors": [
+        "Brock Bastian",
+        "Peter Kuppens",
+        "Matthew J. Hornsey",
+        "Joonha Park",
+        "Peter Koval",
+        "Yukiko Uchida"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0024755",
+      "url": "https://doi.org/10.1037/a0024755",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "shimshock-2026",
+      "title": "The hidden costs of gratitude: Gratitude amplification is costly for personal and relationship well-being",
+      "authors": [
+        "Claire J. Shimshock",
+        "Natalie M. Sisson",
+        "Princeton X. Chee",
+        "Jennifer E. Stellar",
+        "Emily A. Impett",
+        "Bonnie M. Le"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1177/01461672251389045",
+      "url": "https://doi.org/10.1177/01461672251389045",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "ksenofontov-becker-2020",
+      "title": "The harmful side of thanks: Thankful responses to high-power group help undermine low-power groups' protest",
+      "authors": [
+        "Inna Ksenofontov",
+        "Julia C. Becker"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1177/0146167219879125",
+      "url": "https://doi.org/10.1177/0146167219879125",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "mcnulty-dugas-2019",
+      "title": "A dyadic perspective on gratitude sheds light on both its benefits and its costs: Evidence that low gratitude acts as a \"weak link\"",
+      "authors": [
+        "James K. McNulty",
+        "Alexander Dugas"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/fam0000533",
+      "url": "https://doi.org/10.1037/fam0000533",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Psychology"
+      }
+    },
+    {
+      "key": "park-2021",
+      "title": "The benefit of gratitude: Trait gratitude is associated with effective economic decision-making in the ultimatum game",
+      "authors": [
+        "Gewnhi Park",
+        "Charlotte vanOyen-Witvliet",
+        "Jorge A. Barraza",
+        "Benjamin U. Marsh"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2021.590132",
+      "url": "https://doi.org/10.3389/fpsyg.2021.590132",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
     }
   ],
   "claims": [
@@ -538,10 +996,683 @@
           "source_excerpt": "did not exceed the control condition in producing changes in depression over time"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Gratitude is different from indebtedness, an uneasy sense of owing something back. When a giver signals they expect a return, people report more indebtedness and less gratitude.",
+      "scope": "Adults and students; the expectation result comes from imagined scenarios.",
+      "limitations": [
+        "The expectation result comes from two studies of imagined scenarios, not real gifts."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "With rising expectations of return, indebtedness rose and gratitude fell, in two scenario studies; the two states lead to different thoughts and actions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "algoe-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats gratitude and indebtedness as different responses to a benefit; only gratitude predicted relationship growth.",
+          "source_excerpt": "Gratitude and indebtedness are differently valenced emotional responses to benefits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In the classic list exercise, people wrote down up to five things in their life they were grateful for over the past week or day, big or small, like \"waking up this morning\". In one version a daily evening form took about 5 minutes.",
+      "scope": "Students and adults with a neuromuscular illness in early US trials; a separate version (three good things with their causes) in a web sample.",
+      "limitations": [
+        "The 5 minutes covered the whole daily form, mood ratings included, not the list alone.",
+        "The form was best filled in early in the evening, \"before being too sleepy\"."
+      ],
+      "evidence": [
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Study 1 and Study 3, Method",
+          "evidence_summary": "Gives the list instruction, examples people wrote, and the daily form of about 5 minutes in the early evening.",
+          "source_excerpt": "up to five things in your life that you are grateful or thankful for"
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method (interventions)",
+          "evidence_summary": "Three good things: write three things that went well each day and their causes, every night for a week.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In letter versions, people wrote to someone who had been kind, saying in specific terms why they were grateful and how that person affected their life. One 8-week trial used 15 minutes a week and the letters were not sent; in the gratitude visit it was read in person.",
+      "scope": "Students in a US trial, and a self-selected web sample for the gratitude visit.",
+      "limitations": [
+        "The 8-week trial found benefits only for people who chose a happiness study and kept putting in effort."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Weekly 15-minute unsent letters over 8 weeks, written in specific terms.",
+          "source_excerpt": "in specific terms why"
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method (interventions)",
+          "evidence_summary": "Gratitude visit: write and deliver a letter in person to someone who was never properly thanked.",
+          "source_excerpt": "write and then deliver a letter of gratitude in person"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "One idea is that a practice can go stale as its good feelings fade and people come to expect more, and that keeping up appreciation and variety may slow this. It was tested on positive life changes in students, not on gratitude practice.",
+      "scope": "Theory, tested in one 3-month study of students making a positive life change.",
+      "limitations": [
+        "Never tested on gratitude practice; the boredom reason for doing it three times a week not helping is a review's guess.",
+        "The two sources share an author."
+      ],
+      "evidence": [
+        {
+          "source": "sheldon-lyubomirsky-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes and tests that continued appreciation and variety slow the fading of a positive change, in 481 students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lyubomirsky-2005",
+          "stance": "supports",
+          "source_locator": "Section on intentional activities",
+          "evidence_summary": "The authors guess that doing the exercise more often made people bored with it.",
+          "source_excerpt": "to become bored with the practice"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In a 34-country study of 10,696 people, one short gratitude exercise of about 20 minutes lifted positive mood straight away. Sending a thank-you text or letter did the most; just listing things did the least. Nothing was measured later.",
+      "scope": "Adults in 34 countries, measured right after one session.",
+      "limitations": [
+        "Measured only straight after one session, so it says nothing about lasting change.",
+        "Differences between the exercises were small, much smaller than differences between countries."
+      ],
+      "evidence": [
+        {
+          "source": "coles-2026",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "Positive mood rose straight after one session; a gratitude text gave the biggest change and a plain list the smallest; the authors call the one-session design their main limit.",
+          "source_excerpt": "merely listing gratitudes led to the least"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Gratitude exercises seem to work better for people who choose to do them and keep putting in effort. In one study the benefit lasted only for those who kept practising.",
+      "scope": "Students and web-sample adults in two trials.",
+      "limitations": [
+        "Effort and keeping going were self-reported and not assigned, so motivated people may differ in other ways.",
+        "If it did not help someone, that does not mean they did not try hard enough."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Choosing the study and continued effort made a difference only in the active exercises, not the control.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Keeping up the exercise on their own explained the long-term benefit.",
+          "source_excerpt": "mediated the long-term benefits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People who write thank-you letters tend to underestimate how pleased the other person will be and overestimate how awkward it will feel, and this may hold some people back from thanking.",
+      "scope": "Adults in three US experiments.",
+      "limitations": [
+        "One paper; the link to whether people actually send thanks is a correlation."
+      ],
+      "evidence": [
+        {
+          "source": "kumar-epley-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Writers overestimated awkwardness and underestimated how positive recipients would feel; these guesses went with willingness to express thanks.",
+          "source_excerpt": "overestimated how awkward recipients would feel"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "One set of studies found that imagining how a good thing might never have happened, such as never meeting your partner, lifted mood more than thinking about how it came about, though people predicted the opposite.",
+      "scope": "Mostly students, plus one online and one staff sample.",
+      "limitations": [
+        "One paper, not yet repeated by others as far as checked."
+      ],
+      "evidence": [
+        {
+          "source": "koo-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four studies: mentally taking away a good event improved mood, contrary to people's forecasts; a partner version raised relationship satisfaction.",
+          "source_excerpt": "contrary to their affective forecasts"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Trials used a range of schedules: a short list weekly for 10 weeks or daily for 2 to 3 weeks (about 5 minutes); a 15-minute letter weekly for 8 weeks; three good things nightly for a week; 15 minutes most days for 6 weeks. No dose has been tested against another.",
+      "scope": "Students and adults in US and Dutch trials.",
+      "limitations": [
+        "These are schedules that helped against their controls, not tests of dose, so no best dose is known.",
+        "The only frequency comparison is one unpublished student study."
+      ],
+      "evidence": [
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Studies 1 to 3, Method",
+          "evidence_summary": "Ten weekly reports, about two weeks of daily reports, and 21 daily forms of about 5 minutes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "15 minutes once a week for 8 weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method (interventions)",
+          "evidence_summary": "Three good things every night for one week.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kloos-2022",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A 15-minute gratitude exercise daily for 6 weeks; a new module opened after five sessions in a week.",
+          "source_excerpt": "willing to do a 15-min gratitude exercise daily for 6 weeks"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In two Dutch 6-week gratitude programmes, gains seemed to build: grateful mood explained the gain at week 4 but not week 2, and finishing more weekly sections of the app went with slightly more change. Neither assigned people to different doses.",
+      "scope": "Dutch adults, mostly women and highly educated, in two trials from one research group.",
+      "limitations": [
+        "Both analyses are non-randomised and come from the same research group.",
+        "Finishing more modules is tied up with motivation, so this does not show that more practice causes more gain."
+      ],
+      "evidence": [
+        {
+          "source": "bohlmeijer-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Grateful mood rose gradually and carried the effect at 4 weeks but not at 2; the authors say more research is needed.",
+          "source_excerpt": "at 4 weeks but not at 2 weeks"
+        },
+        {
+          "source": "kloos-2022",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Finishing more modules was weakly linked to better outcomes; the authors call for experiments on dose.",
+          "source_excerpt": "finishing a greater number of modules was weakly related to better outcomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In a trial of 849 Dutch adults with lowered well-being in the pandemic, a 6-week gratitude app helped well-being, anxiety, low mood and stress a small to moderate amount compared with a group who got the app later, and going over worries again and again fell.",
+      "scope": "Dutch adults with lowered well-being; people with severe anxiety or depression were excluded.",
+      "limitations": [
+        "The control was a waitlist, so it cannot show the app beats other activities.",
+        "Gains still seen at 12 weeks had no control group by then, because the waitlist had started the app."
+      ],
+      "evidence": [
+        {
+          "source": "kloos-2022",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "Small to moderate gains against a waitlist at 6 weeks; rumination fell; effects did not depend on starting anxiety or depression.",
+          "source_excerpt": "both people with mild and moderate distress benefit"
+        },
+        {
+          "source": "choi-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 163 samples, a small overall well-being gain.",
+          "source_excerpt": "small overall increases in well-being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "One online trial found a 2-week gratitude diary eased body dissatisfaction about as much as an exercise in noticing and writing down upsetting thoughts, both better than waiting, and people were more than twice as likely to finish the diary.",
+      "scope": "Adults in one UK online trial.",
+      "limitations": [
+        "Only 40 of 130 people finished the diary, and only finishers were analysed.",
+        "Not a reason to offer gratitude in place of help for body-image problems."
+      ],
+      "evidence": [
+        {
+          "source": "geraghty-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The gratitude diary was as effective as thought monitoring for body dissatisfaction, with better completion.",
+          "source_excerpt": "more than twice as likely to complete"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In early trials, people doing the gratitude list rated the coming week more hopefully, felt more connected to others, said more often they had offered someone support, and their partners rated them more satisfied with life.",
+      "scope": "US students and adults with a neuromuscular illness, in one paper.",
+      "limitations": [
+        "Mostly self-report; the support result is one question, and partner reports came from 26 people per group.",
+        "Partner ratings of good mood were only borderline."
+      ],
+      "evidence": [
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Studies 1 to 3, Results",
+          "evidence_summary": "Better expectations for the coming week, feeling more connected, more emotional support offered, and partner-rated life satisfaction.",
+          "source_excerpt": "felt more connected with others"
+        },
+        {
+          "source": "coles-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Optimism rose straight after one session.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A 2025 review of many trials found larger effects when several types of gratitude exercise were combined.",
+      "scope": "Trials across 28 countries.",
+      "limitations": [
+        "This compares across studies, so other differences between the studies could explain it."
+      ],
+      "evidence": [
+        {
+          "source": "choi-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects were greater when several types of gratitude exercise were combined.",
+          "source_excerpt": "when multiple types of gratitude interventions were combined"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Accepting difficult feelings rather than judging them is linked to better mental health over time, in lab, diary and 6-month studies. This is neighbouring research, not about gratitude.",
+      "scope": "US adults in lab, diary and 6-month studies.",
+      "limitations": [
+        "Acceptance was measured as a habit, not trained, and not tested alongside gratitude practice."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Habitual acceptance predicted better psychological health, less negative feeling under a lab stressor, and better health 6 months later.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Myth: \"Gratitude journaling is a treatment for depression or anxiety.\" In fact its effects on these are small and often no better than other activities, and it is not a substitute for proven help.",
+      "scope": "Mostly non-clinical adults and students.",
+      "limitations": [
+        "The belief grew from an early six-month result and wellness media."
+      ],
+      "evidence": [
+        {
+          "source": "cregg-cheavens-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effects on depression and anxiety scores.",
+          "source_excerpt": null
+        },
+        {
+          "source": "davis-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No better than an active comparison; anxiety not clearly reduced.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No better than control for depression over time.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Gratitude exercises can also stir up a small sense of owing people. Some researchers guess this mixed feeling may blunt the benefit in some cultures, but that guess is untested.",
+      "scope": "Adults in 34 countries for the owing result; students for the guess.",
+      "limitations": [
+        "The owing result was measured; the cultural explanation is only the authors' guess.",
+        "Never tell someone it will work less well because of their background."
+      ],
+      "evidence": [
+        {
+          "source": "coles-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Gratitude practices raised a sense of owing slightly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The authors suggest South Korean students may have felt more mixed feelings of owing and gratitude.",
+          "source_excerpt": "might have been more prone to feel mixed emotions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "\"Positive\" habits are not good in every setting. In troubled marriages, forgiveness, positive thinking, hopeful expectations and kindness went with worse outcomes over time. Those studies did not test gratitude itself.",
+      "scope": "Married couples in four US long-term studies.",
+      "limitations": [
+        "Applying it to gratitude is an inference; never say gratitude harms troubled relationships."
+      ],
+      "evidence": [
+        {
+          "source": "mcnulty-fincham-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The four processes went with better relationships in healthy marriages but worse ones in troubled marriages.",
+          "source_excerpt": "worse relationship well-being in more troubled marriages"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In one study, people with a dependent, \"needy\" personality style got no benefit from a week of gratitude practice, and it even lowered their self-esteem; self-critical people responded well.",
+      "scope": "772 adults in one online study.",
+      "limitations": [
+        "A single study, not repeated.",
+        "These are questionnaire styles, not diagnoses; never label someone with them."
+      ],
+      "evidence": [
+        {
+          "source": "sergeant-mongrain-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Needy people found the exercises ineffective and even bad for self-esteem; self-critics responded well.",
+          "source_excerpt": "ineffective and even detrimental to their self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "No one knows the best frequency. In one small six-week student study, counting blessings once a week raised well-being while three times a week did not; another study found a daily version helped.",
+      "scope": "US students in two studies.",
+      "limitations": [
+        "The once-a-week result is unpublished data reported inside a review."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-2005",
+          "stance": "supports",
+          "source_locator": "Section on intentional activities",
+          "evidence_summary": "Reports a six-week study where gains showed only for those doing it once a week.",
+          "source_excerpt": "just once a week"
+        },
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Study 2",
+          "evidence_summary": "A daily gratitude list raised well-being on several outcomes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: \"Just be grateful; it works for everyone.\" In fact it helps many people a little, depending on the person and setting, and \"be grateful\" said to someone struggling can feel dismissive.",
+      "scope": "Trials across countries and personality styles.",
+      "limitations": [
+        "The point that \"be grateful\" can feel dismissive is a reasonable inference, not a measured finding."
+      ],
+      "evidence": [
+        {
+          "source": "choi-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects differ between countries.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefit depended on choosing it and effort.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sergeant-mongrain-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No benefit, and lower self-esteem, for one personality style.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cregg-cheavens-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effect on depression and anxiety.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Many people don't keep it up. In a 6-week app trial only 29% used it as planned and about a third reached the last weekly section of the app; in a 2-week online diary study, 40 of 130 finished. Three in four app users wrote on paper.",
+      "scope": "Dutch adults in an app trial; UK adults in an online trial.",
+      "limitations": [
+        "The app trial set a strict bar for keeping it up, as its authors note."
+      ],
+      "evidence": [
+        {
+          "source": "kloos-2022",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "29% kept to the planned use, about a third reached the final module, and most used a paper notebook.",
+          "source_excerpt": "Most participants (75%) indicated using a paper notebook"
+        },
+        {
+          "source": "geraghty-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "130 were assigned to the gratitude diary and 40 completed it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "When people feel others expect them not to be sad, they feel sad more often and more strongly, partly by judging themselves for it. Pressing gratitude on someone who is struggling could add to that blame; this is an inference, not tested.",
+      "scope": "Adults in Australia and Japan, four studies.",
+      "limitations": [
+        "The studies were about pressure to be happy, not about being told to be grateful."
+      ],
+      "evidence": [
+        {
+          "source": "bastian-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling that others expect you to be happy led to more frequent and intense sadness, through judging yourself.",
+          "source_excerpt": "leads them to feel sad more frequently and intensely"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In four studies of couples, saying more thanks than you feel was linked to lower personal and relationship well-being, through feeling less genuine and less responsive.",
+      "scope": "639 couples; about thanking a partner, not a private journal.",
+      "limitations": [
+        "One paper, mostly correlational and daily-life designs."
+      ],
+      "evidence": [
+        {
+          "source": "shimshock-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Amplifying gratitude carried personal and relationship costs, through lower authenticity and responsiveness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In five studies, people from a less powerful group who thanked a more powerful group that had wronged and then helped them were less willing to protest, and protested less.",
+      "scope": "Intergroup settings with power differences, not a personal practice; plus one study of newlywed couples.",
+      "limitations": [
+        "Not a test of a gratitude journal; never say gratitude makes people accept mistreatment.",
+        "In newlyweds, one's own gratitude went with steeper drops in satisfaction when the partner was low in gratitude; this is a correlation."
+      ],
+      "evidence": [
+        {
+          "source": "ksenofontov-becker-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thanking a powerful group that wronged and then helped undermined protest intentions and actual protest.",
+          "source_excerpt": "undermined low-power group members' protest intentions and actual protest"
+        },
+        {
+          "source": "mcnulty-dugas-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 120 newlywed couples, own gratitude went with steeper declines in satisfaction when the partner was low in gratitude.",
+          "source_excerpt": "steeper declines"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "The worry that feeling grateful makes people accept unfair treatment is not shown in the lab: grateful people accepted more unfair offers in a money game, but making people feel grateful did not change this.",
+      "scope": "Adults in one lab study.",
+      "limitations": [
+        "One lab study with a short recall task, not a practice."
+      ],
+      "evidence": [
+        {
+          "source": "park-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trait gratitude went with accepting unfair offers, but induced gratitude did not change acceptance.",
+          "source_excerpt": "experimentally induced momentary gratitude did not influence acceptance of unfair offers"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "People in severe distress have not been studied: the 6-week app trial excluded people with high anxiety or depression scores (13% of those screened), and its authors say use during grief or illness remains to be investigated.",
+      "scope": "Dutch adults screened for an app trial; most gratitude trials use non-clinical samples.",
+      "limitations": [
+        "The 13% were not eligible because of high symptom scores; the paper does not say what they were told.",
+        "This is an absence of evidence, not proof of harm."
+      ],
+      "evidence": [
+        {
+          "source": "kloos-2022",
+          "stance": "supports",
+          "source_locator": "Method and Discussion",
+          "evidence_summary": "Excluded people with high anxiety or depression scores; the authors say use during intense distress such as grief or illness is untested.",
+          "source_excerpt": "remains to be investigated"
+        },
+        {
+          "source": "cregg-cheavens-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only small effects on depression and anxiety scores.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T06:45:37.053303+00:00"
   }
 }

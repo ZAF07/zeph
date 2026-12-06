@@ -255,3 +255,8 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `behavioural-experiments` critic round 2: one phrase (FC-020 "in treatment" → "clinical-level low mood"); I fixed it, lint PASS → owner review. Started the all-or-nothing-thinking + should-statements gap searches.
 - `gratitude-practice` critic round 1 REVISE (dose 5-min wording, step 7 as suggestion, plain words) → writer. `examining-impressions` critic round 1 REVISE (add FC-031 claim behind steps 1 and 6) → writer.
 - Owner approved and `./kp approve`d `behavioural-experiments` (v1, new; targets safety-behaviours, catastrophising, mind-reading). Practices done: 9/17. `closeness-conversation` written, lint PASS → critic round 1.
+- `negative-visualisation` critic round 1: 2 phrase fixes (FC-028, FC-034) + optional obstacle wording; I fixed them, lint retrying (Crossref 429). `examining-impressions` fixes done → critic round 2. `gratitude-practice` fixes done → critic round 2. Started `savouring` research.
+- `examining-impressions` critic round 2 PASS → owner review.
+- `negative-visualisation` lint PASS after retry → owner review. `gratitude-practice` critic round 2 PASS → owner review.
+- `closeness-conversation` critic round 1 REVISE (example questions in steps 4–5; FC-011 wording; FC-012 phrase; 'each question you take on') → writer. Started `view-from-above` research.
+- Owner approved and `./kp approve`d `examining-impressions` (v2), `negative-visualisation` (v2), `gratitude-practice` (v2, no targets). Practices done: 12/19.
