@@ -1,6 +1,6 @@
 # 06 — Journey core: tables, rules, stage invitations, steering, judging
 
-Status: in-progress
+Status: completed
 Track: A
 Blocked by: 04, 05
 
@@ -42,21 +42,34 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 
 ## Acceptance criteria
 
-- [ ] Rules module tests cover every rule above (step order, early reach, skip, cap counting only Zeph-raised asks, struggling, brush-offs, first and second "no", limits, Tier, ordering)
-- [ ] A Formulation turning Supported for a Reflect User writes a "start Reflect" Curiosity; for an Understand User it doesn't (webhook test)
-- [ ] User says yes → a Reflect Journey starts with "meaning" in progress; at the next opening the Reply Plan is shown that step and takes it; at Conversation end a reply that reached it marks it reached (webhook tests with the scripted model)
-- [ ] A reached step stores the User's words in `outcome`; Delete My Data removes it (tests)
-- [ ] "Not now, Thursday 7pm" stores the time on the step; "no" pauses; a second "no" deletes the Journey (tests)
-- [ ] The weekly cap stops a 4th Zeph-raised ask in a week but not a User-raised one (test)
-- [ ] No step is shown to the Reply Plan while the User is struggling (test)
-- [ ] `/run`: with the DB times shifted (don't wait for the clock), a Supported Formulation for a Reflect User → invitation asked → yes → Meaning step taken and reached, checked in the database and Model Call Log
-- [ ] All checks pass (paste output)
+- [x] Rules module tests cover every rule above (step order, early reach, skip, cap counting only Zeph-raised asks, struggling, brush-offs, first and second "no", limits, Tier, ordering)
+- [x] A Formulation turning Supported for a Reflect User writes a "start Reflect" Curiosity; for an Understand User it doesn't (webhook test)
+- [x] User says yes → a Reflect Journey starts with "meaning" in progress; at the next opening the Reply Plan is shown that step and takes it; at Conversation end a reply that reached it marks it reached (webhook tests with the scripted model)
+- [x] A reached step stores the User's words in `outcome`; Delete My Data removes it (tests)
+- [x] "Not now, Thursday 7pm" stores the time on the step; "no" pauses; a second "no" deletes the Journey (tests)
+- [x] The weekly cap stops a 4th Zeph-raised ask in a week but not a User-raised one (test)
+- [x] No step is shown to the Reply Plan while the User is struggling (test)
+- [x] `/run`: with the DB times shifted (don't wait for the clock), a Supported Formulation for a Reflect User → invitation asked → yes → Meaning step taken and reached, checked in the database and Model Call Log
+- [x] All checks pass (paste output)
 
 ## Notes
 
 - Code pointers: `core/formulation_curiosities.py` (Share/Explore and readiness), `core/formulation_rules.py` (style for a rules module), `core/reply_plan.py`, `core/learning_aims.py`, `core/post_conversation.py`.
 - Issue 08 (Follow-ups) builds on the scheduled time stored here; keep that field and the "pick a time" flow complete.
 - Docs: CONTEXT.md (Journey, Journey Step: built parts), `docs/message-pipeline/README.md`.
+
+## Evidence (6 Dec 2026)
+
+- **Rules module tests**: `tests/test_journey_rules.py` (34 tests: step order per stage, new Journey pending, yes and yes-at-a-time, moving on, early reach, skip, ending, brush-offs per step and pause until raised, first and second "no", ask once more, active limit counting started ones, weekly cap counting only Zeph-raised asks and invitations, struggling, Tier, wired steps, agreed time used up, ordering, who raised it) and `tests/test_journey_planning_rules.py` (invitation planning, judging reader and apply, form step reading).
+- **Invitation for Reflect only**: `test_a_formulation_turning_supported_invites_a_reflect_user_to_start_reflect`, `test_an_understand_user_gets_no_invitation_and_no_journey` (webhook).
+- **Yes → Meaning taken → reached**: `test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached` (webhook, scripted model; checks `journey_asks`, the form's `journey_step` and Learning Aim, reply instructions, judging input, Model Call Log rows).
+- **Outcome in the User's words; Delete My Data**: same test stores `outcome` copied from the User's message; `test_an_outcome_not_in_the_users_own_words_is_not_kept`; `test_delete_my_data_removes_the_steps_and_their_outcomes`; `tests/test_data_deletion.py` seeds a Journey, step, ask and declined row and checks all go. Admin test checks no outcome text in the admin API.
+- **Not now Thursday 7pm / no / second no**: `test_not_now_with_a_time_stores_the_time_on_the_step` (scheduled_at 2026-12-10 19:00 UTC), `test_not_now_without_a_time_asks_again_later_and_isnt_a_brush_off`, `test_a_first_no_pauses_the_journey_and_a_second_deletes_it` (paused 30 days, asked once more, deleted, never re-invited).
+- **Weekly cap**: `test_the_weekly_cap_stops_a_fourth_zeph_raised_ask_but_not_a_user_raised_one` (invitation + 2 Zeph asks, the 4th dropped, a User-raised one kept), `test_the_invitation_counts_toward_the_weekly_cap`.
+- **Struggling**: `test_no_journey_step_is_shown_while_the_user_is_struggling`.
+- **/run** (worktree stack, real models, `CHAT_CHANNEL_ADAPTER=load_test`, quiet gap passed by moving `conversations.last_message_at` back; Curiosity spacing set to 0 in the worktree DB to skip filler messages): seeded a Reflect Admin User with a recognised People-pleasing Formulation (3 supporting Observations). Conversation 1 end: Formulation `supported_and_relevant`, Reflect Journey with 5 pending steps, `journey_invitation` Curiosity (purpose journey, targets Meaning). Zeph first followed older Curiosities; found that the invitation sorted last behind Life Map ones and moved it into the Share/Explore group (`8f850411`). Next opening Zeph asked: "that thing we landed on last time, about keeping people happy feeling safer than saying no. Any of that show up in your week? Could poke at it today, or pick another day". User: "yeah sure, let's do it now actually" → judging (Model Call Log step `journey_judging`) answered `now`: Meaning `in_progress`, invitation closed (reaction engaged). Next Conversation: Reply Plan shown "[1] Reflect, step Meaning … The knowledge it rests on: People-pleasing (construct …)"; took it (`journey_step` {raised_by_user: false}, Learning Aim purpose journey with the step id, `journey_asks` raised_by `zeph`); Zeph asked "where does the yes usually happen?"; User answered about Dave and their mum → judged `reached`. The worktree DB still had the first-start judging prompt, whose paraphrased outcome code rightly refused; after reloading the new prompt and re-opening Meaning, the User raised it themselves (`raised_by` `user`) and judging stored the outcome word for word from their message. Admin Users panel (browser) showed Journeys active 1, paused 0, ended 0, steps reached 1; Platform settings showed the Journeys section (3 numbers, 5 line lists); saving "Journey asks per week" 4 stored 4, set back to 3.
+- **Checks**: `uv run pytest` 2710 passed; `uv run ruff check .` All checks passed; `uv run ruff format --check .` 1130 files already formatted; `uv run mypy src` no issues in 311 files; web `pnpm lint`, `pnpm format:check`, `pnpm typecheck` clean, `pnpm test` 134 files, 920 tests passed.
+- **Code review** (standards + spec): three bugs fixed with tests red before, green after (agreed time used up when the step is taken, brush-offs per step, a second brush-off closes an ask-once-more invitation); cleanups applied. Left as judgement calls: splitting `core/journeys.py`, a shared JSON-reading helper, a `DeclinedJourney` type.
 
 ## Comments
 
@@ -69,3 +82,15 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 - **Judging**: new Conversation-end step after Curiosities, one model call only when a Journey was raised (invitation raised, or a step asked) in the Conversation. New prompt, model, thinking settings and Model Call Log step `journey_judging`.
 - **Tier downgrade**: worked out when read (a Journey whose stage the Tier doesn't include is skipped), nothing written, so an upgrade resumes it.
 - Only Reflect "meaning" is offered to the Reply Plan; later steps get wired in 07/09.
+
+### Decisions made while building (6 Dec 2026)
+
+- `declined_journeys` (no content) remembers a second "no", so the next Conversation end doesn't invite again (found in tests).
+- A Journey invitation weighs with Share/Explore Curiosities in the due list (found in /run).
+- A step's outcome is kept only when it appears word for word in the User's messages (GRILL D28).
+- Journey judging runs even when Curiosities don't work for the User; only new invitations need Curiosities.
+
+## Completion
+
+- Completed: 2026-12-06
+- Commit: <filled in after merge>
