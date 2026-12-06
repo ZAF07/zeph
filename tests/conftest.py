@@ -213,9 +213,11 @@ def engine(database_url: str) -> Iterator[Engine]:
                 "helplines, safeguard_events, memory_categories, memory_items, "
                 "day_summaries, frameworks, knowledge_items, sources, "
                 "daily_usage, stickers, check_in_kinds, check_ins, "
-                "feature_switches, user_feature_switches, shared_photos, "
+                "feature_switches, user_feature_switches, everyone_tier, user_tiers, "
+                "shared_photos, "
                 "personal_stickers, pending_auth_account_deletions, needs, moves, "
-                "eval_cases, eval_runs, eval_images, eval_judge_settings CASCADE"
+                "eval_cases, eval_runs, eval_images, eval_judge_settings, life_areas "
+                "CASCADE"
             )
         )
     seed_platform_settings(engine, SEED_FILE)
@@ -302,7 +304,10 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         observation_prompt=seeded_settings["observation_prompt"],
         pattern_prompt=seeded_settings["pattern_prompt"],
         formulation_prompt=seeded_settings["formulation_prompt"],
+        formulation_at_once_prompt=seeded_settings["formulation_at_once_prompt"],
         life_map_prompt=seeded_settings["life_map_prompt"],
+        journey_judging_prompt=seeded_settings["journey_judging_prompt"],
+        journey_follow_up_prompt=seeded_settings["journey_follow_up_prompt"],
     )
 
 

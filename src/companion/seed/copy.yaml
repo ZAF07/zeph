@@ -280,101 +280,101 @@
       max_length: 12
       text: /month
     - key: pricing.free.name
-      name: "Free plan: name"
+      name: "Understand plan: name"
       max_length: 16
-      text: Free
+      text: Understand
     - key: pricing.free.blurb
-      name: "Free plan: line under the name"
+      name: "Understand plan: line under the name"
       max_length: 60
-      text: Start your journey with Zeph.
+      text: Get to know yourself.
     - key: pricing.free.price
-      name: "Free plan: price"
+      name: "Understand plan: price"
       max_length: 8
       text: S$0
     - key: pricing.free.feature_1
-      name: "Free plan: first thing it includes"
+      name: "Understand plan: first thing it includes"
       max_length: 45
-      text: Thoughtful conversations
+      text: Natural conversations that remember you
     - key: pricing.free.feature_2
-      name: "Free plan: second thing it includes"
+      name: "Understand plan: second thing it includes"
       max_length: 45
-      text: Basic daily check-ins
+      text: Patterns Zeph notices
     - key: pricing.free.feature_3
-      name: "Free plan: third thing it includes"
+      name: "Understand plan: third thing it includes"
       max_length: 45
-      text: Core reflection prompts
+      text: Possible reasons why, explored together
     - key: pricing.free.button
-      name: "Free plan: button"
+      name: "Understand plan: button"
       max_length: 20
       text: Get Started
     - key: pricing.plus.name
-      name: "Plus plan: name"
+      name: "Reflect plan: name"
       max_length: 16
-      text: Plus
+      text: Reflect
     - key: pricing.plus.badge
-      name: "Plus plan: badge"
+      name: "Reflect plan: badge"
       max_length: 16
       text: Most Popular
     - key: pricing.plus.blurb
-      name: "Plus plan: line under the name"
+      name: "Reflect plan: line under the name"
       max_length: 60
-      text: A proactive companion for real progress.
+      text: See what it means for your life.
     - key: pricing.plus.price
-      name: "Plus plan: price"
+      name: "Reflect plan: price"
       max_length: 8
       text: S$12
     - key: pricing.plus.feature_1
-      name: "Plus plan: first thing it includes"
+      name: "Reflect plan: first thing it includes"
       max_length: 45
-      text: Everything in Free
+      text: Everything in Understand
     - key: pricing.plus.feature_2
-      name: "Plus plan: second thing it includes"
+      name: "Reflect plan: second thing it includes"
       max_length: 45
-      text: Proactive check-ins throughout the day
+      text: Dig into where it comes from
     - key: pricing.plus.feature_3
-      name: "Plus plan: third thing it includes"
+      name: "Reflect plan: third thing it includes"
       max_length: 45
-      text: Goal and habit support
+      text: Reflections in your own words
     - key: pricing.plus.feature_4
-      name: "Plus plan: fourth thing it includes"
+      name: "Reflect plan: fourth thing it includes"
       max_length: 45
-      text: Longer memory and context
+      text: Links across your patterns
     - key: pricing.plus.button
-      name: "Plus plan: button"
+      name: "Reflect plan: button"
       max_length: 20
-      text: Start Plus
+      text: Start Reflect
     - key: pricing.pro.name
-      name: "Pro plan: name"
+      name: "Act plan: name"
       max_length: 16
-      text: Pro
+      text: Act
     - key: pricing.pro.blurb
-      name: "Pro plan: line under the name"
+      name: "Act plan: line under the name"
       max_length: 60
-      text: A more personalized and ongoing partnership.
+      text: Make the change you want.
     - key: pricing.pro.price
-      name: "Pro plan: price"
+      name: "Act plan: price"
       max_length: 8
       text: S$19
     - key: pricing.pro.feature_1
-      name: "Pro plan: first thing it includes"
+      name: "Act plan: first thing it includes"
       max_length: 45
-      text: Everything in Plus
+      text: Everything in Reflect
     - key: pricing.pro.feature_2
-      name: "Pro plan: second thing it includes"
+      name: "Act plan: second thing it includes"
       max_length: 45
-      text: Deeper long-term insights
+      text: Practices picked for you
     - key: pricing.pro.feature_3
-      name: "Pro plan: third thing it includes"
+      name: "Act plan: third thing it includes"
       max_length: 45
-      text: Custom routines and focus areas
+      text: Plans and follow-ups at times you choose
     - key: pricing.pro.feature_4
-      name: "Pro plan: fourth thing it includes"
+      name: "Act plan: fourth thing it includes"
       max_length: 45
-      text: Early access to new features
+      text: "Reviews of what's working"
     - key: pricing.pro.button
-      name: "Pro plan: button"
+      name: "Act plan: button"
       max_length: 20
-      text: Start Pro
+      text: Start Act
 
 - tab: how_it_works
   name: How it works
@@ -1136,6 +1136,166 @@
       name: "Recently remembered: empty message"
       max_length: 200
       text: They’ll appear after your first Conversation.
+    - key: home.journey.title
+      name: "Your journey: title"
+      max_length: 40
+      text: Your journey
+    - key: home.journey.empty_title
+      name: "Your journey: empty title"
+      max_length: 40
+      text: No journey yet
+    - key: home.journey.empty_body
+      name: "Your journey: empty message"
+      max_length: 200
+      text: >-
+        When something Zeph noticed fits you, it can help you look at what it
+        means for your life.
+    - key: home.journey.next
+      name: "Your journey: stage and next step"
+      max_length: 80
+      placeholders: [stage, step]
+      text: "{stage} · Next: {step}"
+    - key: home.journey.stage.understand
+      name: "Your journey: Understand stage"
+      max_length: 30
+      text: Understand
+    - key: home.journey.stage.reflect
+      name: "Your journey: Reflect stage"
+      max_length: 30
+      text: Reflect
+    - key: home.journey.stage.act
+      name: "Your journey: Act stage"
+      max_length: 30
+      text: Act
+    - key: home.journey.step.start_understanding
+      name: "Your journey: Start understanding step"
+      max_length: 60
+      text: looking at why, at the time you picked
+    - key: home.journey.step.meaning
+      name: "Your journey: Meaning step"
+      max_length: 60
+      text: where it shows up in your life
+    - key: home.journey.step.origins
+      name: "Your journey: Origins step"
+      max_length: 60
+      text: where it came from
+    - key: home.journey.step.costs_and_gains
+      name: "Your journey: Costs and gains step"
+      max_length: 60
+      text: what it gives you and what it costs
+    - key: home.journey.step.links
+      name: "Your journey: Links step"
+      max_length: 60
+      text: how it ties to your other patterns
+    - key: home.journey.step.what_i_see_now
+      name: "Your journey: What I see now step"
+      max_length: 60
+      text: what you see now
+    - key: home.journey.step.choose_a_change
+      name: "Your journey: Choose a change step"
+      max_length: 60
+      text: what you want to change
+    - key: home.journey.step.pick_a_practice
+      name: "Your journey: Pick a practice step"
+      max_length: 60
+      text: something to try
+    - key: home.journey.step.plan
+      name: "Your journey: Plan step"
+      max_length: 60
+      text: when and where you’ll try it
+    - key: home.journey.step.try_and_follow_up
+      name: "Your journey: Try and follow up step"
+      max_length: 60
+      text: how it’s going
+    - key: home.journey.step.review
+      name: "Your journey: Review step"
+      max_length: 60
+      text: whether it’s working
+    - key: home.recognised.title
+      name: "Recognised: title"
+      max_length: 40
+      text: What you’ve recognised
+    - key: home.recognised.empty_title
+      name: "Recognised: empty title"
+      max_length: 40
+      text: Nothing yet
+    - key: home.recognised.empty_body
+      name: "Recognised: empty message"
+      max_length: 200
+      text: >-
+        When a possible reason why you do something fits you, it shows here.
+    - key: home.recognised.day
+      name: "Recognised: day recognised"
+      max_length: 40
+      placeholders: [day]
+      text: "Recognised {day}"
+    - key: home.reflections.title
+      name: "Reflections: title"
+      max_length: 40
+      text: Your reflections
+    - key: home.reflections.empty_title
+      name: "Reflections: empty title"
+      max_length: 40
+      text: No reflections yet
+    - key: home.reflections.empty_body
+      name: "Reflections: empty message"
+      max_length: 200
+      text: >-
+        When you put into words what you now see about yourself, it’s kept
+        here, in your words.
+    - key: home.reflections.day
+      name: "Reflections: day kept"
+      max_length: 40
+      placeholders: [day]
+      text: "Kept {day}"
+    - key: home.reflections.delete
+      name: "Reflections: delete button"
+      max_length: 60
+      text: Delete this reflection
+    - key: home.reflections.delete_failed
+      name: "Reflections: delete failed"
+      max_length: 120
+      text: Couldn’t delete that. Try again.
+    - key: home.change_plans.title
+      name: "Change plans: title"
+      max_length: 40
+      text: Your change plans
+    - key: home.change_plans.empty_title
+      name: "Change plans: empty title"
+      max_length: 40
+      text: No change plans yet
+    - key: home.change_plans.empty_body
+      name: "Change plans: empty message"
+      max_length: 200
+      text: >-
+        When you pick a change to try, your plan and how it’s going show
+        here.
+    - key: home.change_plans.started
+      name: "Change plans: day started"
+      max_length: 40
+      placeholders: [day]
+      text: "Started {day}"
+    - key: home.change_plans.tries_one
+      name: "Change plans: one try"
+      max_length: 40
+      text: 1 try
+    - key: home.change_plans.tries_many
+      name: "Change plans: tries"
+      max_length: 40
+      placeholders: [count]
+      text: "{count} tries"
+    - key: home.change_plans.done
+      name: "Change plans: part of your life"
+      max_length: 40
+      text: Part of your life
+    - key: home.change_plans.delete
+      name: "Change plans: delete button"
+      max_length: 60
+      text: Delete this change plan
+    - key: home.change_plans.delete_failed
+      name: "Change plans: delete failed"
+      max_length: 120
+      text: Couldn’t delete that. Try again.
     - key: home.plan.title
       name: "Plan card: title"
       max_length: 30
@@ -1147,11 +1307,13 @@
     - key: home.plan.name
       name: "Plan card: plan name"
       max_length: 40
-      text: "[PLAN NAME]"
+      placeholders: [plan]
+      text: "{plan}"
     - key: home.plan.price
       name: "Plan card: price"
       max_length: 40
-      text: · [PRICE] /month
+      placeholders: [price]
+      text: · {price} /month
     - key: home.plan.manage_button
       name: "Plan card: manage button"
       max_length: 30

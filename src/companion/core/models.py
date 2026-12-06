@@ -354,6 +354,11 @@ class UserOverview:
         pattern_count: How many Patterns the Companion keeps for them.
         formulation_counts: How many Formulations they have in each status;
             a status with none is left out.
+        journey_counts: How many Journeys they have in each status; a
+            status with none is left out.
+        journey_steps_reached: How many Journey Steps they have reached.
+        reflection_count: How many Reflections they have; never their words.
+        change_plan_count: How many Change Plans they have; never their words.
     """
 
     user: User
@@ -366,6 +371,10 @@ class UserOverview:
     observation_count: int = 0
     pattern_count: int = 0
     formulation_counts: Mapping["FormulationStatus", int] = field(default_factory=dict)
+    journey_counts: Mapping["JourneyStatus", int] = field(default_factory=dict)
+    journey_steps_reached: int = 0
+    reflection_count: int = 0
+    change_plan_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -1605,7 +1614,10 @@ class CuriosityAim(StrEnum):
     the ones the model writes. Share a Formulation and Explore a
     Formulation are written by code from the User's Formulations: sharing
     one offers a possible reason as a question, exploring one asks one of
-    its exploration questions or what it is missing.
+    its exploration questions or what it is missing. A Journey invitation
+    asks whether the User wants to start a Journey's stage, or, after a
+    pause for a first "no", whether they want to go on: code writes it, the
+    Journey judging step judges it, and it is never asked in a Check-in.
     """
 
     COMMITMENT = "commitment"
@@ -1617,6 +1629,18 @@ class CuriosityAim(StrEnum):
     LEARNING_AIM = "learning_aim"
     SHARE_FORMULATION = "share_formulation"
     EXPLORE_FORMULATION = "explore_formulation"
+    JOURNEY_INVITATION = "journey_invitation"
+
+
+class CuriosityPurpose(StrEnum):
+    """Why a Curiosity is asked: fill a Life Map gap, or move a Journey forward.
+
+    Every Curiosity saved since Curiosity purposes has one, with a Goal and
+    a target; one saved before has none and still works until it closes.
+    """
+
+    LIFE_MAP = "life_map"
+    JOURNEY = "journey"
 
 
 class GuessKind(StrEnum):
@@ -1693,8 +1717,16 @@ class Curiosity:
             any other Curiosity.
         knowledge_version_id: The knowledge version it draws on; None for
             any other Curiosity.
-        life_area: The life area a Life Map Curiosity asks about; None for
-            any other Curiosity.
+        life_area: The life area it fills a gap in: its target when its
+            purpose is Life Map; None for one with another purpose, or one
+            saved before purposes that isn't a Life Map one.
+        purpose: Why it is asked: Life Map or Journey; None for one saved
+            before purposes.
+        missing_point: The point missing from its life area that a guess
+            fills; None for any other Curiosity.
+        journey_step_id: The Journey Step it moves forward, a target when
+            its purpose is Journey; None for any other, and for a Journey
+            one saved before Journey Steps, which targets its Formulation.
     """
 
     id: UUID
@@ -1722,6 +1754,9 @@ class Curiosity:
     formulation_id: UUID | None = None
     knowledge_version_id: UUID | None = None
     life_area: LifeArea | None = None
+    purpose: CuriosityPurpose | None = None
+    missing_point: str | None = None
+    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -1813,6 +1848,19 @@ class LearningAimSource(StrEnum):
     ENGAGING = "engaging"
 
 
+class LearningAimPurpose(StrEnum):
+    """Why Zeph holds a Learning Aim.
+
+    Life Map and Journey ones not learned by the Conversation's end become
+    Curiosities; a Natural chat one only keeps the chat flowing so the User
+    opens up, and is never saved as a Curiosity.
+    """
+
+    LIFE_MAP = "life_map"
+    JOURNEY = "journey"
+    NATURAL_CHAT = "natural_chat"
+
+
 class LearningAimStatus(StrEnum):
     """How far a Learning Aim has got."""
 
@@ -1840,6 +1888,14 @@ class LearningAim:
         still_missing: What Zeph still wants to learn.
         changed_because: Why it changed in this reply, e.g. "brushed_off";
             "" when it didn't change.
+        purpose: Why Zeph holds it; None for one held before purposes.
+        life_area: The life area a Life Map one fills a gap in; None
+            otherwise.
+        formulation_id: The Formulation a Journey one moves forward; None
+            otherwise.
+        journey_step_id: The Journey Step a Journey one moves forward, when
+            the Reply Plan took that step; None otherwise. Such an aim
+            writes no Curiosity: the step itself carries over.
     """
 
     aim: str
@@ -1852,6 +1908,10 @@ class LearningAim:
     learned_so_far: tuple[str, ...] = ()
     still_missing: tuple[str, ...] = ()
     changed_because: str = ""
+    purpose: LearningAimPurpose | None = None
+    life_area: LifeArea | None = None
+    formulation_id: UUID | None = None
+    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -1990,6 +2050,74 @@ class ChosenCheckIn:
 
 
 @dataclass(frozen=True)
+class TakenJourneyStep:
+    """The Journey Step a Reply Plan takes in its reply.
+
+    Attributes:
+        journey_step_id: The step, one of those the Reply Plan was shown.
+        raised_by_user: Whether the User's own latest message raised it, so
+            it doesn't count toward the weekly cap.
+    """
+
+    journey_step_id: UUID
+    raised_by_user: bool
+
+
+class ActAskCase(StrEnum):
+    """Which case of an Act Tier User's direct ask applies.
+
+    No Formulation: Zeph has no possible reason on the topic. Open
+    Formulations: it has some, none Supported and relevant yet.
+    """
+
+    NO_FORMULATION = "no_formulation"
+    OPEN_FORMULATIONS = "open_formulations"
+
+
+class ActAskUnderstand(StrEnum):
+    """When an Act Tier User asking for help wants to look at why."""
+
+    NOW = "now"
+    ANOTHER_TIME = "another_time"
+
+
+@dataclass(frozen=True)
+class ActAsk:
+    """An Act Tier User asking for help directly, as the Reply Plan read it.
+
+    Nothing chosen means the reply offers the choice.
+
+    Attributes:
+        case: Which case applies.
+        about: What they want help with, in one plain sentence about them.
+        quote: Their exact words describing it; "" for none.
+        observation_type: What kind of thing their words note.
+        understand: Whether they want to look at why now or another time;
+            None for neither.
+        practices_now: Whether they want practices now.
+        theory_id: The open Formulation they asked to hear, by ID; None for
+            none.
+    """
+
+    case: ActAskCase
+    about: str
+    quote: str = ""
+    observation_type: ObservationType = ObservationType.BEHAVIOUR
+    understand: ActAskUnderstand | None = None
+    practices_now: bool = False
+    theory_id: UUID | None = None
+
+    @property
+    def chose(self) -> bool:
+        """Whether they chose anything yet."""
+        return (
+            self.understand is not None
+            or self.practices_now
+            or self.theory_id is not None
+        )
+
+
+@dataclass(frozen=True)
 class ReplyPlanForm:
     """The form the Reply Plan model fills in: what the reply does.
 
@@ -2035,6 +2163,9 @@ class ReplyPlanForm:
         formulations_said: The Formulations the said Read draws on, by ID;
             only ones the User was told about, and only when the Read is
             said.
+        journey_step: The Journey Step the reply takes; None for none.
+        act_ask: An Act Tier User asking for help directly, and what they
+            chose; None when they didn't ask.
     """
 
     need: str
@@ -2062,6 +2193,8 @@ class ReplyPlanForm:
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
     formulations_said: tuple[UUID, ...] = ()
+    journey_step: TakenJourneyStep | None = None
+    act_ask: ActAsk | None = None
 
 
 @dataclass(frozen=True)
@@ -2283,11 +2416,14 @@ class KnowledgeClaim:
             "finding" or "limitation".
         statement: The statement.
         epistemic_status: How well it is backed, e.g. "well_established".
+        fact_check_id: The fact-check ledger entry it rests on, e.g.
+            "FC-004", which a field such as `origins` names; "" for none.
     """
 
     type: str
     statement: str
     epistemic_status: str
+    fact_check_id: str = ""
 
 
 class KnowledgeType(StrEnum):
@@ -2321,10 +2457,13 @@ class KnowledgeOrigin:
     Attributes:
         route: The route in a few words, e.g. "Praise tied to results".
         looked_like: What it looked like in the person's life back then.
+        fact_check_id: The fact-check ledger entry of the claim behind it;
+            "" for none.
     """
 
     route: str
     looked_like: str
+    fact_check_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -2429,6 +2568,8 @@ class KnowledgeEntry:
         explanation: More about it, in plain English.
         mechanism: How it works, if given.
         limitations: When it doesn't fit, or what it is confused with.
+        applicability: When it fits a person: the moments Zeph would bring
+            it in.
         claims: Its statements: definitions, then mechanisms, findings and
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
@@ -2459,6 +2600,7 @@ class KnowledgeEntry:
     explanation: str
     mechanism: str | None
     limitations: tuple[str, ...] = ()
+    applicability: tuple[str, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
     framework_description: str = ""
@@ -2804,6 +2946,366 @@ class FeatureStatus:
     changed_at: datetime | None
 
 
+class Tier(StrEnum):
+    """How far Zeph goes with a User: Understand, Reflect or Act.
+
+    Each Tier is named after a stage and includes the stages below it. The
+    members are listed lowest first.
+    """
+
+    UNDERSTAND = "understand"
+    REFLECT = "reflect"
+    ACT = "act"
+
+    def includes(self, stage: "Tier") -> bool:
+        """Say whether this Tier includes a stage.
+
+        Every Reflect and Act behaviour asks this one question.
+
+        Args:
+            stage: The stage, e.g. `Tier.REFLECT`.
+
+        Returns:
+            True if the stage is this Tier or one below it.
+        """
+        order = list(Tier)
+        return order.index(stage) <= order.index(self)
+
+
+@dataclass(frozen=True)
+class EveryoneTier:
+    """The Tier for everyone and its last change.
+
+    Attributes:
+        tier: The Tier every User without their own has.
+        changed_by_email: The email of the Admin who last changed it; None if
+            it still has its starting value.
+        changed_at: When it was last changed; None if it never was.
+    """
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime | None
+
+
+@dataclass(frozen=True)
+class OwnTier:
+    """A Tier an Admin set for one User, overriding everyone's.
+
+    Attributes:
+        tier: The User's own Tier.
+        changed_by_email: The email of the Admin who set it; None if that
+            Admin's account is gone.
+        changed_at: When it was set.
+    """
+
+    tier: Tier
+    changed_by_email: str | None
+    changed_at: datetime
+
+
+@dataclass(frozen=True)
+class UserTierStatus:
+    """Which Tier a User has, and whether it is their own or everyone's.
+
+    Attributes:
+        tier: The Tier they have.
+        own: The Tier an Admin set for them; None when they follow everyone's.
+        everyone: The Tier for everyone.
+    """
+
+    tier: Tier
+    own: OwnTier | None
+    everyone: Tier
+
+
+class JourneyStage(StrEnum):
+    """A stage of a Journey: Understand, then Reflect, then Act.
+
+    An Understand Journey comes only from an Act Tier User asking for help
+    and choosing to look at why at a time they pick.
+    """
+
+    UNDERSTAND = "understand"
+    REFLECT = "reflect"
+    ACT = "act"
+
+
+class JourneyStatus(StrEnum):
+    """Where a Journey is.
+
+    Active: Zeph moves it forward at openings. Paused: after two brush-offs
+    (until the User raises it; no end time) or after a first "no" (until a
+    set time, then Zeph asks once more). Ended: every step reached or
+    skipped.
+    """
+
+    ACTIVE = "active"
+    PAUSED = "paused"
+    ENDED = "ended"
+
+
+class JourneyStepName(StrEnum):
+    """A step of a Journey, fixed in code; each belongs to one stage."""
+
+    START_UNDERSTANDING = "start_understanding"
+    MEANING = "meaning"
+    ORIGINS = "origins"
+    COSTS_AND_GAINS = "costs_and_gains"
+    LINKS = "links"
+    WHAT_I_SEE_NOW = "what_i_see_now"
+    CHOOSE_A_CHANGE = "choose_a_change"
+    PICK_A_PRACTICE = "pick_a_practice"
+    PLAN = "plan"
+    TRY_AND_FOLLOW_UP = "try_and_follow_up"
+    REVIEW = "review"
+
+
+class JourneyStepStatus(StrEnum):
+    """How far a Journey Step has got."""
+
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    REACHED = "reached"
+    SKIPPED = "skipped"
+
+
+class JourneyAskRaiser(StrEnum):
+    """Who raised a Journey Step in a Conversation.
+
+    Only Zeph raising it on its own counts toward the weekly cap; a step
+    the User raised, or one whose agreed Follow-up time had come, doesn't.
+    """
+
+    ZEPH = "zeph"
+    USER = "user"
+    FOLLOW_UP = "follow_up"
+
+
+@dataclass(frozen=True)
+class JourneyStep:
+    """One step of a Journey: what Zeph wants to reach with the User.
+
+    Attributes:
+        id: Our ID for the step.
+        journey_id: The Journey it belongs to.
+        stage: The stage it belongs to.
+        step: Which step it is.
+        status: How far it has got.
+        goal: What Zeph wants to reach in it.
+        updated_at: When it last changed; among equals, the step waiting
+            longest goes first.
+        scheduled_at: The time the User agreed for it, for a Follow-up;
+            None for none.
+        reached_at: When it was reached; None until then.
+        outcome: What the User said at this step, in their own words; None
+            until it is reached. User Memory: Admins never see it.
+        follow_up_held: Whether its agreed time came during a Check-in
+            Pause: the Follow-up is held and Zeph asks for a new time.
+        follow_up_retry_at: When to try its Follow-up again after the chat
+            channel refused it; None for no wait.
+    """
+
+    id: UUID
+    journey_id: UUID
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStepStatus
+    goal: str
+    updated_at: datetime
+    scheduled_at: datetime | None = None
+    reached_at: datetime | None = None
+    outcome: str | None = None
+    follow_up_held: bool = False
+    follow_up_retry_at: datetime | None = None
+
+
+@dataclass(frozen=True)
+class Journey:
+    """Zeph's path with one Formulation through a stage, step by step.
+
+    Attributes:
+        id: Our ID for the Journey.
+        user_id: The User it is with.
+        formulation_id: The Formulation it is about; None for an Act goal
+            with no Formulation.
+        stage: The stage it is in.
+        status: Active, paused or ended.
+        created_at: When it was made, with its invitation.
+        updated_at: When it last changed.
+        steps: Its steps, in their fixed order.
+        pause_until: When a pause after a first "no" ends; None otherwise.
+        no_count: How many times the User said they don't want to go on.
+        brush_offs: Brush-offs since the User last raised it themselves.
+        observation_id: The Observation an Understand Journey starts from:
+            what the User asked help with, kept when they chose another
+            time; None for other Journeys.
+    """
+
+    id: UUID
+    user_id: UUID
+    formulation_id: UUID | None
+    stage: JourneyStage
+    status: JourneyStatus
+    created_at: datetime
+    updated_at: datetime
+    steps: tuple[JourneyStep, ...] = ()
+    pause_until: datetime | None = None
+    no_count: int = 0
+    brush_offs: int = 0
+    observation_id: UUID | None = None
+
+
+@dataclass(frozen=True)
+class Reflection:
+    """What a User said they now see about a Pattern, in their own words.
+
+    Kept when a Reflect Journey's "What I see now" step is reached, one per
+    Journey. User Memory: the User sees and deletes it; Admins see only a
+    count. It stays when its Journey is deleted.
+
+    Attributes:
+        id: Our ID for the Reflection.
+        user_id: The User whose words they are.
+        journey_id: The Journey it came from; None once that is deleted.
+        text: What they said, word for word.
+        created_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID | None
+    text: str
+    created_at: datetime
+
+
+class ChangePlanStatus(StrEnum):
+    """Where a Change Plan stands."""
+
+    ACTIVE = "active"
+    COMPLETED = "completed"
+
+
+class ReviewResult(StrEnum):
+    """How an Act Review was judged, by meaning (GRILL D17)."""
+
+    PART_OF_LIFE = "part_of_life"
+    NEEDS_ADJUSTING = "needs_adjusting"
+    NOT_WORKING = "not_working"
+    UNSURE = "unsure"
+
+
+@dataclass(frozen=True)
+class ChangePlanTry:
+    """One try of a Change Plan's practice, and how it went.
+
+    Attributes:
+        at: When the User said how it went.
+        how_it_went: What they said, in their own words; "" for nothing.
+    """
+
+    at: datetime
+    how_it_went: str
+
+
+@dataclass(frozen=True)
+class ChangePlan:
+    """What a User wants to change and how they are going about it (Act).
+
+    Made when an Act Journey's "Choose a change" step is reached, one per
+    Journey; the later Act steps fill it in. User Memory: the User sees and
+    deletes it; Admins see only a count. It stays when its Journey is
+    deleted.
+
+    Attributes:
+        id: Our ID for the Change Plan.
+        user_id: The User whose plan it is.
+        journey_id: The Act Journey it belongs to; None once that is deleted.
+        goal: What they want to be different, in their own words.
+        created_at: When it was made.
+        updated_at: When it last changed.
+        practice_version_id: The knowledge version of the practice they
+            chose; None until they choose one.
+        practice_name: That practice's name; "" for none.
+        plan_when: When they will do it, as agreed; "" until planned.
+        plan_where: Where they will do it; "" until planned.
+        plan_how_often: How often they will do it; "" until planned.
+        follow_up_times: The times Zeph follows up on each try, in UTC.
+        review_at: When the Review is due; None until planned.
+        tries: Each try they told Zeph about, oldest first.
+        review_result: How the latest Review was judged; None before one.
+        status: Active, or completed once it became part of their life.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID | None
+    goal: str
+    created_at: datetime
+    updated_at: datetime
+    practice_version_id: UUID | None = None
+    practice_name: str = ""
+    plan_when: str = ""
+    plan_where: str = ""
+    plan_how_often: str = ""
+    follow_up_times: tuple[datetime, ...] = ()
+    review_at: datetime | None = None
+    tries: tuple[ChangePlanTry, ...] = ()
+    review_result: ReviewResult | None = None
+    status: ChangePlanStatus = ChangePlanStatus.ACTIVE
+
+
+@dataclass(frozen=True)
+class JourneyAsk:
+    """A Journey Step raised in a Conversation, kept for the weekly cap.
+
+    Attributes:
+        journey_step_id: The step raised.
+        conversation_id: The Conversation it was raised in.
+        asked_at: When it was first raised there.
+        raised_by: Who raised it.
+    """
+
+    journey_step_id: UUID
+    conversation_id: UUID
+    asked_at: datetime
+    raised_by: JourneyAskRaiser
+
+
+@dataclass(frozen=True)
+class JourneyFollowUp:
+    """A Journey Follow-up: Zeph coming back to a step at the time the User agreed.
+
+    Not a Check-in: it counts toward no Check-in limit. User Memory: Admins
+    never see what it covered or said.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it went to.
+        journey_step_id: The step it was for; None once that step is gone.
+        covered: What it was about, e.g. "Reflect, step Meaning, on the
+            possible reason: ...", so later Check-ins don't ask it again.
+        decided_at: When it was sent, or woven into a reply.
+        message: What was sent on its own; None when it was woven in.
+        woven_in: Whether a reply mid-Conversation brought it up instead of a
+            message of its own.
+        conversation_id: The Conversation it was woven into, or that answers
+            it; None until then.
+        replied_at: When the User replied to one sent on its own; None until
+            then.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_step_id: UUID | None
+    covered: str
+    decided_at: datetime
+    message: str | None = None
+    woven_in: bool = False
+    conversation_id: UUID | None = None
+    replied_at: datetime | None = None
+
+
 @dataclass(frozen=True)
 class Setting[T]:
     """A platform setting's key and how to read its stored value.
@@ -2853,6 +3355,7 @@ class TraceKind(StrEnum):
     CHECK_IN = "check_in"
     CONVERSATION_END = "conversation_end"
     PORTRAIT_REWRITE = "portrait_rewrite"
+    JOURNEY_FOLLOW_UP = "journey_follow_up"
 
 
 class ModelStep(StrEnum):
@@ -2870,7 +3373,10 @@ class ModelStep(StrEnum):
     OBSERVATIONS = "observations"
     PATTERNS = "patterns"
     FORMULATIONS = "formulations"
+    FORMULATION_AT_ONCE = "formulation_at_once"
     CURIOSITIES = "curiosities"
+    JOURNEY_JUDGING = "journey_judging"
+    JOURNEY_FOLLOW_UP = "journey_follow_up"
     MOVE_OUTCOMES = "move_outcomes"
     CURIOSITY_ASKED_CHECK = "curiosity_asked_check"
     SETTINGS_CLAIM_CHECK = "settings_claim_check"
@@ -3162,6 +3668,8 @@ class UserSnapshot:
         settings: The platform settings, read once for the reply or tick.
         trace: The Model Call Log trace this reply's or tick's model calls
             for the User are grouped under.
+        tier: The User's Tier: their own if an Admin set one, otherwise
+            everyone's.
     """
 
     user: User
@@ -3170,6 +3678,7 @@ class UserSnapshot:
     features: tuple[FeatureStatus, ...]
     settings: PlatformSettings
     trace: ModelCallTrace
+    tier: Tier
 
     def works(self, feature: Feature) -> bool:
         """Say whether a Feature works for the User.

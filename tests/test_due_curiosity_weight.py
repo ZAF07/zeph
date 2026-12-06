@@ -137,6 +137,23 @@ def test_a_life_map_curiosity_is_never_due_for_a_check_in() -> None:
     assert [curiosity.question for curiosity in for_a_check_in] == ["Plain?"]
 
 
+def test_a_journey_invitation_weighs_with_guesses_and_never_goes_to_a_check_in() -> (
+    None
+):
+    plain = waiting("Plain?", 9)
+    gap = waiting("Gap?", 9, CuriosityAim.LIFE_MAP)
+    invitation = waiting("Invite?", 1, CuriosityAim.JOURNEY_INVITATION)
+    snapshot = snapshot_for(USER, *CURIOSITIES_ON)
+
+    for_a_reply = due_curiosities([gap, plain, invitation], snapshot)
+    for_a_check_in = due_curiosities(
+        [gap, plain, invitation], snapshot, for_check_in=True
+    )
+
+    assert [c.question for c in for_a_reply] == ["Invite?", "Plain?", "Gap?"]
+    assert [c.question for c in for_a_check_in] == ["Plain?"]
+
+
 def test_each_due_curiosity_line_says_its_last_day_and_tries() -> None:
     lines = describe_due_curiosities(
         offered(

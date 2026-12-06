@@ -1063,6 +1063,60 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                 long_text_field("definition", "Definition", "What it is."),
                 long_text_field("explanation", "Explanation", "More about it."),
                 long_text_field("mechanism", "Mechanism", "How it works."),
+                ShapeField(
+                    "type",
+                    "Type",
+                    "What Zeph uses it for. Empty means a mechanism.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("construct", "Construct"),
+                        ChoiceOption("mechanism", "Mechanism"),
+                        ChoiceOption("concept", "Concept"),
+                        ChoiceOption("practice", "Practice"),
+                    ],
+                ),
+                text_list_field(
+                    "steps",
+                    "Steps",
+                    "For a practice: its steps, in order.",
+                    "Step",
+                ),
+                text_list_field(
+                    "not_when",
+                    "Not right when",
+                    "For a practice: the situations it isn't right for.",
+                    "Situation",
+                ),
+            ],
+        ),
+        ShapeField(
+            "act_journey",
+            "Act Journey",
+            "For an Act Tier User: an Act Journey at Pick a practice, so the "
+            "Reply Plan is shown the practices below as ones to offer. Leave "
+            "the goal empty for none.",
+            FieldKind.GROUP,
+            fields=[
+                ShapeField(
+                    "formulation",
+                    "Formulation",
+                    "The number of the Formulation below it is about, 1 for the first.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
+                long_text_field(
+                    "goal",
+                    "Goal",
+                    "What they want to change, in their words.",
+                    required=False,
+                ),
+                text_list_field(
+                    "practices",
+                    "Practices",
+                    "The names of the knowledge entries above (practices) linked "
+                    "to the Formulation's entry as ones that target it.",
+                    "Practice",
+                ),
             ],
         ),
         group_list_field(
@@ -1814,6 +1868,100 @@ FORMULATION_SHAPE = FormShape(
     ]
 )
 
+JOURNEY_JUDGING_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The step",
+            "A made-up Formulation whose Reflect Journey is at one step (or "
+            "whose Act Journey is at its Review), and a Conversation in which "
+            "Zeph took it. The real Journey judging step "
+            "reads it alone, with the Eval database's Journey judging prompt and "
+            "model. No Judge: code checks the step and the Reflection.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                ShapeField(
+                    "step",
+                    "Step taken",
+                    "The Reflect step Zeph took in the Conversation, or an Act Review.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("meaning", "Meaning"),
+                        ChoiceOption("origins", "Origins"),
+                        ChoiceOption("costs_and_gains", "Costs and gains"),
+                        ChoiceOption("links", "Links"),
+                        ChoiceOption("what_i_see_now", "What I see now"),
+                        ChoiceOption("review", "Act Review"),
+                    ],
+                    default="meaning",
+                ),
+                ShapeField(
+                    "review",
+                    "Review should be",
+                    "For an Act Review only: how it should be judged, kept on "
+                    "the Change Plan. Should be is then worked out from it.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("part_of_life", "Part of their life"),
+                        ChoiceOption("needs_adjusting", "Needs adjusting"),
+                        ChoiceOption("not_working", "Not working"),
+                        ChoiceOption("unsure", "Unsure"),
+                    ],
+                ),
+                ShapeField(
+                    "expect",
+                    "Should be",
+                    "For a Reflect step: whether it should be judged reached. "
+                    "Not reached also passes a step skipped or brushed off.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("reached", "Reached"),
+                        ChoiceOption("not_reached", "Not reached"),
+                    ],
+                    default="reached",
+                ),
+                text_field(
+                    "reflection_has",
+                    "Reflection holds",
+                    "For What I see now reached: words the Reflection kept must "
+                    "hold. It must also be word for word from one of their "
+                    "messages.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The Conversation",
+            "What the User and Zeph said, in order.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "Zeph's lines take the step; the User's answer it.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -1825,4 +1973,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.DAY_SUMMARY: DAY_SUMMARY_SHAPE,
     EvalName.OBSERVATION: OBSERVATION_SHAPE,
     EvalName.FORMULATION: FORMULATION_SHAPE,
+    EvalName.JOURNEY_JUDGING: JOURNEY_JUDGING_SHAPE,
 }

@@ -21,9 +21,18 @@ describe("eval case addresses", () => {
   });
 });
 
+describe("the Journey judging Eval", () => {
+  it("is listed last, by name, with its article and page address", () => {
+    expect(evalOrder.at(-1)).toBe("journey_judging");
+    expect(describeEvals(["journey_judging"])).toBe("Journey judging");
+    expect(caseOf("journey_judging")).toBe("A Journey judging case");
+    expect(toEvalName("journey_judging")).toBe("journey_judging");
+  });
+});
+
 describe("the Observation and Formulation Evals", () => {
-  it("are listed last, by name", () => {
-    expect(evalOrder.slice(-2)).toEqual(["observation", "formulation"]);
+  it("are listed after the others, by name", () => {
+    expect(evalOrder.slice(-3, -1)).toEqual(["observation", "formulation"]);
     expect(describeEvals(["observation", "formulation"])).toBe(
       "Observation, Formulation",
     );

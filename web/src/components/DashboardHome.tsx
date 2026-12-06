@@ -3,10 +3,14 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { AttentionCard } from "@/components/AttentionCard";
+import { HomeChangePlans } from "@/components/HomeChangePlans";
 import { HomeCheckInsCard } from "@/components/HomeCheckInsCard";
 import { HomeGoals } from "@/components/HomeGoals";
+import { HomeJourney } from "@/components/HomeJourney";
 import { HomeMemoryLine } from "@/components/HomeMemoryLine";
 import { HomePlanCard } from "@/components/HomePlanCard";
+import { HomeRecognised } from "@/components/HomeRecognised";
+import { HomeReflections } from "@/components/HomeReflections";
 import { HomeTelegramCard } from "@/components/HomeTelegramCard";
 import { LoadFailed } from "@/components/LoadFailed";
 import { LoadingPanel } from "@/components/LoadingPanel";
@@ -23,11 +27,13 @@ const cardRow = "flex flex-wrap gap-6";
 
 /**
  * The Dashboard home: a greeting with when the User last talked with Zeph,
- * the Telegram and Check-ins cards, the Memory line, what the User is working
- * toward, what Zeph recently remembered, the Plan card (to build) and the AI
- * notice. Every word is Copy.
+ * the Telegram and Check-ins cards, the Memory line, their journey (active
+ * Journeys, what they recognised, their Reflections and Change Plans), what they are working
+ * toward, what Zeph recently remembered, the Plan card with their Tier and
+ * the AI notice. Every word is Copy.
  *
- * @param props - `copy` is Home's Copy, read on the server.
+ * @param props - `copy` is Home's Copy with the Pricing slots, read on the
+ *   server.
  * @returns The page, loading panels, or an error with Try again.
  */
 export function DashboardHome({ copy }: { copy: Copy }) {
@@ -105,11 +111,31 @@ export function DashboardHome({ copy }: { copy: Copy }) {
       </div>
       <HomeMemoryLine copy={copy} />
       <div className={`${cardRow} items-start`}>
+        <HomeJourney copy={copy} journeys={home.journeys} />
+        <HomeRecognised
+          copy={copy}
+          recognised={home.recognised}
+          timeZone={timeZone}
+        />
+      </div>
+      <div className={`${cardRow} items-start`}>
+        <HomeReflections
+          copy={copy}
+          reflections={home.reflections}
+          timeZone={timeZone}
+        />
+        <HomeChangePlans
+          copy={copy}
+          changePlans={home.change_plans}
+          timeZone={timeZone}
+        />
+      </div>
+      <div className={`${cardRow} items-start`}>
         <HomeGoals copy={copy} goals={home.goals} timeZone={timeZone} />
         <RecentlyRemembered copy={copy} items={home.recently_remembered} />
       </div>
       <div className={cardRow}>
-        <HomePlanCard copy={copy} />
+        <HomePlanCard copy={copy} tier={home.tier} />
       </div>
       <footer className="flex flex-col gap-1.5 border-t border-line pt-5">
         <p className="m-0 max-w-[620px] text-[14px] text-soft">

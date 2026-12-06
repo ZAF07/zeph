@@ -57,6 +57,7 @@ def published_versions(types: Collection[KnowledgeType] | None = None) -> Select
             knowledge_versions.c.explanation,
             knowledge_versions.c.mechanism,
             knowledge_versions.c.limitations,
+            knowledge_versions.c.applicability,
             knowledge_versions.c.origins,
             knowledge_versions.c.reflection_questions,
             knowledge_versions.c.misreadings,
@@ -127,7 +128,9 @@ def typed_fields(row: Row[Any]) -> dict[str, Any]:
     """
     return {
         "origins": tuple(
-            KnowledgeOrigin(entry["route"], entry["looked_like"])
+            KnowledgeOrigin(
+                entry["route"], entry["looked_like"], entry.get("fact_check_id") or ""
+            )
             for entry in row.origins or []
         ),
         "reflection_questions": tuple(
@@ -196,6 +199,7 @@ def with_claims_and_sources(
                 type=claim.type,
                 statement=claim.statement,
                 epistemic_status=claim.epistemic_status,
+                fact_check_id=claim.fact_check_id,
             )
         )
     cited: dict[UUID, list[str]] = defaultdict(list)
@@ -238,6 +242,7 @@ def with_claims_and_sources(
             explanation=row.explanation,
             mechanism=row.mechanism,
             limitations=tuple(row.limitations),
+            applicability=tuple(row.applicability),
             claims=tuple(claims[row.id]),
             sources=tuple(cited[row.id]),
             framework_description=row.framework_description or "",

@@ -18,6 +18,7 @@ CASE_FILES = {
     EvalName.DAY_SUMMARY: "day_summary.yaml",
     EvalName.OBSERVATION: "observation.yaml",
     EvalName.FORMULATION: "formulation.yaml",
+    EvalName.JOURNEY_JUDGING: "journey_judging.yaml",
 }
 
 

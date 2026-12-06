@@ -12,6 +12,8 @@ const apiClient = {
   listUserFeatures: vi.fn<ApiClient["listUserFeatures"]>(),
   listFeatures: vi.fn<ApiClient["listFeatures"]>(),
   setFeatureForUser: vi.fn<ApiClient["setFeatureForUser"]>(),
+  getUserTier: vi.fn<ApiClient["getUserTier"]>(),
+  setUserTier: vi.fn<ApiClient["setUserTier"]>(),
 };
 
 vi.mock("@/lib/use-api-client", () => ({
@@ -38,6 +40,10 @@ const maya: AdminUser = {
     supported_and_relevant: 5,
     set_aside: 6,
   },
+  journey_counts: { active: 2, paused: 1, ended: 0 },
+  journey_steps_reached: 3,
+  reflection_count: 2,
+  tier: "understand",
 };
 
 const ren: AdminUser = {
@@ -60,6 +66,10 @@ const ren: AdminUser = {
     supported_and_relevant: 0,
     set_aside: 0,
   },
+  journey_counts: { active: 0, paused: 0, ended: 0 },
+  journey_steps_reached: 0,
+  reflection_count: 0,
+  tier: "understand",
 };
 
 function rowFor(name: string): HTMLElement {
@@ -84,6 +94,13 @@ describe("AdminUsers", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     apiClient.listAdminUsers.mockResolvedValue([maya, ren]);
+    apiClient.getUserTier.mockResolvedValue({
+      tier: "understand",
+      choice: "default",
+      everyone: "understand",
+      changed_by_email: null,
+      changed_at: null,
+    });
     apiClient.listUserFeatures.mockResolvedValue({
       features: [],
       personal_sticker_count: 0,
@@ -172,6 +189,19 @@ describe("AdminUsers", () => {
     expect(
       panel.getByText("Formulations, set aside").nextSibling,
     ).toHaveTextContent("6");
+    expect(panel.getByText("Journeys, active").nextSibling).toHaveTextContent(
+      "2",
+    );
+    expect(panel.getByText("Journeys, paused").nextSibling).toHaveTextContent(
+      "1",
+    );
+    expect(panel.getByText("Journeys, ended").nextSibling).toHaveTextContent(
+      "0",
+    );
+    expect(
+      panel.getByText("Journey steps reached").nextSibling,
+    ).toHaveTextContent("3");
+    expect(panel.getByText("Reflections").nextSibling).toHaveTextContent("2");
     expect(panel.getByText("Portrait").nextSibling).toHaveTextContent(
       "Written",
     );

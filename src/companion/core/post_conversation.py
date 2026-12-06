@@ -8,6 +8,8 @@ from uuid import UUID, uuid4
 
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
+from companion.core.journey_judging import JourneyJudge
+from companion.core.journeys import JourneyInviter
 from companion.core.life_map import (
     LifeMapKeeper,
     describe_life_areas_to_tag,
@@ -727,6 +729,8 @@ class PostConversationProcessor:
         pattern_keeper: PatternKeeper,
         formulation_keeper: FormulationKeeper,
         curiosity_keeper: CuriosityKeeper,
+        journey_judge: JourneyJudge,
+        journey_inviter: JourneyInviter,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
         embedder: Embedder,
@@ -754,6 +758,9 @@ class PostConversationProcessor:
                 and sets each one's status.
             curiosity_keeper: Writes, updates and closes the User's
                 Curiosities.
+            journey_judge: Judges how the User answered the Journeys raised
+                in the Conversation and applies it.
+            journey_inviter: Writes the stage invitation due for the User.
             move_outcome_keeper: Keeps what was learned about each Move made.
             portrait_writer: Rewrites the User's Portrait.
             embedder: Embeds each Summary, so it can be found by meaning.
@@ -768,6 +775,8 @@ class PostConversationProcessor:
         self._pattern_keeper = pattern_keeper
         self._formulation_keeper = formulation_keeper
         self._curiosity_keeper = curiosity_keeper
+        self._journey_judge = journey_judge
+        self._journey_inviter = journey_inviter
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
         self._clock = clock
@@ -833,6 +842,7 @@ class PostConversationProcessor:
             self._keep_formulations(snapshot)
         if snapshot.works(Feature.CURIOSITIES):
             self._keep_curiosities(snapshot, conversation.id, messages)
+        self._keep_journeys(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
         self._write_portrait(snapshot)
 
@@ -970,6 +980,34 @@ class PostConversationProcessor:
             self._curiosity_keeper.keep_from(snapshot, conversation_id, messages)
         except Exception:
             logger.exception("Could not keep Curiosities")
+
+    def _keep_journeys(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        messages: list[ConversationMessage],
+    ) -> None:
+        """Judge the Journeys raised, then write any invitation due.
+
+        A failure in either is logged, not raised. The invitation is a
+        Curiosity, so none is written while Curiosities don't work for the
+        User.
+
+        Args:
+            snapshot: The User whose Conversation it was.
+            conversation_id: The ended Conversation.
+            messages: Its messages, oldest first.
+        """
+        try:
+            self._journey_judge.judge(snapshot, conversation_id, messages)
+        except Exception:
+            logger.exception("Could not judge Journeys")
+        if not snapshot.works(Feature.CURIOSITIES):
+            return
+        try:
+            self._journey_inviter.invite(snapshot)
+        except Exception:
+            logger.exception("Could not write a Journey invitation")
 
     def _keep_move_outcomes(
         self,

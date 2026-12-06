@@ -74,8 +74,32 @@ const replyFailedMessagesField: TextField = {
   label: "“Couldn’t reply” texts",
 };
 
+/** The example lines Zeph words a Journey moment from, edited one per line. */
+const invitationLineFields: TextField[] = [
+  {
+    key: "invitation_lines_start_reflect",
+    label: "Invitation lines: start Reflect",
+  },
+  {
+    key: "invitation_lines_follow_up_time",
+    label: "Invitation lines: pick a Follow-up time",
+  },
+  { key: "invitation_lines_start_act", label: "Invitation lines: start Act" },
+  {
+    key: "invitation_lines_act_no_formulation",
+    label: "Invitation lines: Act ask, no possible reason yet",
+  },
+  {
+    key: "invitation_lines_act_open_formulations",
+    label: "Invitation lines: Act ask, possible reasons still open",
+  },
+];
+
 /** The settings kept as a list of texts and edited one text per line. */
-const lineListKeys = [replyFailedMessagesField.key];
+const lineListKeys = [
+  replyFailedMessagesField.key,
+  ...invitationLineFields.map((field) => field.key),
+];
 
 /** The number and on/off settings on this page, grouped by section, with any editors below them. */
 const fieldSections: {
@@ -306,6 +330,37 @@ const fieldSections: {
         key: "curiosity_wait_again_days_direct",
         label: "Wait before asking again: direct",
         unit: "days",
+      },
+    ],
+  },
+  {
+    heading: "Journeys",
+    editors: invitationLineFields,
+    fields: [
+      {
+        key: "journeys_active_at_once",
+        label: "Most active Journeys at once",
+        unit: "Journeys",
+      },
+      {
+        key: "journey_asks_per_week",
+        label: "Journey asks per week",
+        unit: "per week",
+      },
+      {
+        key: "journey_pause_after_no_days",
+        label: "Days a Journey pauses after a first no",
+        unit: "days",
+      },
+      {
+        key: "journey_follow_up_check_in_window_hours",
+        label: "Hours a Check-in waits after a Follow-up",
+        unit: "hours",
+      },
+      {
+        key: "journey_origins_closeness_percent",
+        label: "Origins closeness bar",
+        unit: "%",
       },
     ],
   },

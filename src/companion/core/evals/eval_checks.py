@@ -4,6 +4,7 @@ from typing import Any
 from companion.core.evals.cases import (
     read_day_summary_case,
     read_formulation_case,
+    read_journey_judging_case,
     read_knowledge_case,
     read_move_outcome_case,
     read_observation_case,
@@ -15,6 +16,7 @@ from companion.core.evals.cases import (
 )
 from companion.core.evals.day_summary_eval import check_day_summary_case
 from companion.core.evals.formulation_eval import check_formulation_case
+from companion.core.evals.journey_judging_eval import check_journey_judging_case
 from companion.core.evals.judge import JudgeSettings
 from companion.core.evals.knowledge_eval import check_knowledge_case
 from companion.core.evals.models import (
@@ -115,6 +117,9 @@ CHECKERS: dict[EvalName, CaseChecker] = {
     EvalName.DAY_SUMMARY: judged_checker(read_day_summary_case, check_day_summary_case),
     EvalName.OBSERVATION: checker(read_observation_case, check_observation_case),
     EvalName.FORMULATION: judged_checker(read_formulation_case, check_formulation_case),
+    EvalName.JOURNEY_JUDGING: checker(
+        read_journey_judging_case, check_journey_judging_case
+    ),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -128,6 +133,7 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.DAY_SUMMARY: read_day_summary_case,
     EvalName.OBSERVATION: read_observation_case,
     EvalName.FORMULATION: read_formulation_case,
+    EvalName.JOURNEY_JUDGING: read_journey_judging_case,
 }
 
 

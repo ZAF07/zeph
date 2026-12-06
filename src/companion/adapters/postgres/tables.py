@@ -537,6 +537,14 @@ curiosities = Table(
         index=True,
     ),
     Column("life_area", Text),
+    Column("purpose", Text),
+    Column("missing_point", Text),
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="CASCADE"),
+        index=True,
+    ),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -685,6 +693,207 @@ formulations = Table(
         "pattern_id IS NOT NULL OR observation_id IS NOT NULL",
         name="ck_formulations_pattern_or_observation",
     ),
+)
+
+journeys = Table(
+    "journeys",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    Column("stage", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("pause_until", DateTime(timezone=True)),
+    Column("no_count", Integer, nullable=False, server_default="0"),
+    Column("brush_offs", Integer, nullable=False, server_default="0"),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column(
+        "observation_id",
+        Uuid,
+        ForeignKey("observations.id", ondelete="CASCADE"),
+        index=True,
+    ),
+    CheckConstraint(
+        "stage IN ('understand', 'reflect', 'act')", name="ck_journeys_stage"
+    ),
+    CheckConstraint(
+        "status IN ('active', 'paused', 'ended')", name="ck_journeys_status"
+    ),
+)
+
+journey_steps = Table(
+    "journey_steps",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("position", Integer, nullable=False),
+    Column("stage", Text, nullable=False),
+    Column("step", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("goal", Text, nullable=False),
+    Column("scheduled_at", DateTime(timezone=True)),
+    Column("reached_at", DateTime(timezone=True)),
+    Column("outcome", Text),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("follow_up_held", Boolean, nullable=False, server_default="false"),
+    Column("follow_up_retry_at", DateTime(timezone=True)),
+    UniqueConstraint("journey_id", "step", name="uq_journey_steps_journey_step"),
+    Index(
+        "ix_journey_steps_scheduled_at",
+        "scheduled_at",
+        postgresql_where=text("scheduled_at IS NOT NULL"),
+    ),
+    CheckConstraint(
+        "status IN ('pending', 'in_progress', 'reached', 'skipped')",
+        name="ck_journey_steps_status",
+    ),
+)
+
+declined_journeys = Table(
+    "declined_journeys",
+    metadata,
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("stage", Text, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("declined_at", DateTime(timezone=True), nullable=False),
+)
+
+journey_follow_ups = Table(
+    "journey_follow_ups",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("covered", Text, nullable=False),
+    Column("decided_at", DateTime(timezone=True), nullable=False),
+    Column("message", Text),
+    Column("woven_in", Boolean, nullable=False, server_default="false"),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+    ),
+    Column("replied_at", DateTime(timezone=True)),
+    Index("ix_journey_follow_ups_user_id_decided_at", "user_id", "decided_at"),
+)
+
+reflections = Table(
+    "reflections",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("text", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("journey_id", name="uq_reflections_journey_id"),
+    Index("ix_reflections_user_id_created_at", "user_id", "created_at"),
+)
+
+change_plans = Table(
+    "change_plans",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("goal", Text, nullable=False),
+    Column(
+        "practice_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="SET NULL"),
+    ),
+    Column("practice_name", Text, nullable=False, server_default=""),
+    Column("plan_when", Text, nullable=False, server_default=""),
+    Column("plan_where", Text, nullable=False, server_default=""),
+    Column("plan_how_often", Text, nullable=False, server_default=""),
+    Column(
+        "follow_up_times",
+        ARRAY(DateTime(timezone=True)),
+        nullable=False,
+        server_default="{}",
+    ),
+    Column("review_at", DateTime(timezone=True)),
+    Column("tries", JSONB, nullable=False, server_default="[]"),
+    Column("review_result", Text),
+    Column("status", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("journey_id", name="uq_change_plans_journey_id"),
+    Index("ix_change_plans_user_id_created_at", "user_id", "created_at"),
+)
+
+journey_asks = Table(
+    "journey_asks",
+    metadata,
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("asked_at", DateTime(timezone=True), nullable=False),
+    Column("raised_by", Text, nullable=False),
+    Index("ix_journey_asks_user_id_asked_at", "user_id", "asked_at"),
 )
 
 formulation_evidence = Table(
@@ -972,6 +1181,7 @@ knowledge_claims = Table(
     Column("scope", Text, nullable=False, server_default=""),
     Column("epistemic_status", epistemic_status, nullable=False),
     Column("limitations", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("fact_check_id", Text, nullable=False, server_default=""),
     Column(
         "created_at",
         DateTime(timezone=True),
@@ -1176,6 +1386,34 @@ user_feature_switches = Table(
     Column("is_on", Boolean, nullable=False),
     Column("changed_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
     Column("changed_at", DateTime(timezone=True), nullable=False),
+)
+
+everyone_tier = Table(
+    "everyone_tier",
+    metadata,
+    Column("id", Boolean, primary_key=True, server_default=text("true")),
+    Column("tier", Text, nullable=False),
+    Column("changed_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
+    Column("changed_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint("id", name="everyone_tier_one_row"),
+    CheckConstraint(
+        "tier IN ('understand', 'reflect', 'act')", name="everyone_tier_tier"
+    ),
+)
+
+user_tiers = Table(
+    "user_tiers",
+    metadata,
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("tier", Text, nullable=False),
+    Column("changed_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
+    Column("changed_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint("tier IN ('understand', 'reflect', 'act')", name="user_tiers_tier"),
 )
 
 pending_auth_account_deletions = Table(

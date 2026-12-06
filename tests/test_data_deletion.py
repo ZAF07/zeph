@@ -1,12 +1,12 @@
 import json
 import logging
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from companion.adapters.clerk.accounts import ClerkAccounts
 from companion.adapters.postgres.repositories import build_postgres_repositories
@@ -47,6 +47,7 @@ TABLES_KEPT_BY_DELETE_MY_DATA = (
     "daily_usage",
     "safeguard_events",
     "user_feature_switches",
+    "user_tiers",
 )
 
 
@@ -127,6 +128,7 @@ def set_up_user_with_every_kind_of_data(
                         "ask": "How is the new job?",
                         "why": "Just started.",
                         "goal": "how the new job is going",
+                        "area": "work",
                     }
                 ]
             }
@@ -251,6 +253,81 @@ def add_observation_with_its_pattern(
                 "now": clock.now(),
             },
         )
+        add_journey(connection, user_id, formulation_id, clock)
+
+
+def add_journey(
+    connection: Connection, user_id: str, formulation_id: UUID, clock: FakeClock
+) -> None:
+    """Give a User a Journey with a step raised once and followed up, a
+    Reflection, and a stage they declined."""
+    journey_id, step_id = uuid4(), uuid4()
+    conversation_id = connection.execute(
+        text("SELECT id FROM conversations WHERE user_id = :user_id LIMIT 1"),
+        {"user_id": user_id},
+    ).scalar_one()
+    values = {
+        "journey_id": journey_id,
+        "step_id": step_id,
+        "user_id": user_id,
+        "formulation_id": formulation_id,
+        "conversation_id": conversation_id,
+        "now": clock.now(),
+    }
+    connection.execute(
+        text(
+            "INSERT INTO journeys (id, user_id, formulation_id, stage, status, "
+            "created_at, updated_at) VALUES (:journey_id, :user_id, "
+            ":formulation_id, 'reflect', 'active', :now, :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_steps (id, journey_id, position, stage, step, "
+            "status, goal, updated_at) VALUES (:step_id, :journey_id, 0, "
+            "'reflect', 'meaning', 'in_progress', 'Where it shows up.', :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_asks (journey_step_id, conversation_id, user_id, "
+            "asked_at, raised_by) VALUES (:step_id, :conversation_id, :user_id, "
+            ":now, 'zeph')"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_follow_ups (id, user_id, journey_step_id, covered, "
+            "decided_at, message) VALUES (:follow_up_id, :user_id, :step_id, "
+            "'Reflect, step Meaning', :now, 'you said Thursday 7pm')"
+        ),
+        values | {"follow_up_id": uuid4()},
+    )
+    connection.execute(
+        text(
+            "INSERT INTO declined_journeys (formulation_id, stage, user_id, "
+            "declined_at) VALUES (:formulation_id, 'act', :user_id, :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO reflections (id, user_id, journey_id, text, created_at) "
+            "VALUES (gen_random_uuid(), :user_id, :journey_id, 'I see it now', :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO change_plans (id, user_id, journey_id, goal, status, "
+            "created_at, updated_at) VALUES (gen_random_uuid(), :user_id, "
+            ":journey_id, 'say no more', 'active', :now, :now)"
+        ),
+        values,
+    )
 
 
 def pattern_evidence_count(engine: Engine) -> int:

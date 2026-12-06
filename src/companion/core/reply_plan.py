@@ -1,10 +1,16 @@
 import json
 import logging
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.act_ask import (
+    describe_act_ask,
+    describe_earlier_act_ask,
+    open_theories,
+    read_act_ask,
+)
 from companion.core.curiosities import (
     DueCuriosities,
     NumberedCuriosity,
@@ -26,6 +32,15 @@ from companion.core.formulation_read import (
     with_pinned_knowledge,
 )
 from companion.core.formulation_rules import count_evidence_by_formulation
+from companion.core.journeys import (
+    NO_JOURNEY_STEPS,
+    JourneySteps,
+    apply_taken_step,
+    describe_journey_steps,
+    format_journey_step_for_reply,
+    invitation_lines,
+    read_taken_step,
+)
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -33,6 +48,7 @@ from companion.core.learning_aims import (
     last_held_aim,
     read_learning_aim,
 )
+from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
@@ -52,13 +68,17 @@ from companion.core.models import (
     CheckInKind,
     ChosenCheckIn,
     ChosenKnowledge,
+    CuriosityAim,
     CuriosityToRaise,
     CuriosityTreatment,
     Directness,
     Feature,
+    Formulation,
+    JourneyStage,
     KnowledgeEntry,
     KnowledgeLookup,
     LearningAim,
+    LifeAreaDetails,
     ModelStep,
     MoodIntensity,
     Move,
@@ -70,6 +90,7 @@ from companion.core.models import (
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
+    Tier,
     Understanding,
     UnderstandingForm,
     UserSnapshot,
@@ -80,6 +101,8 @@ from companion.core.platform_settings import (
     CURIOSITY_HELD_WHEN_ASKING_WHY,
     FOLLOW_UPS_PER_CONVERSATION,
     HOME_GOALS_MEMORY_CATEGORY,
+    INVITATION_LINES_ACT_NO_FORMULATION,
+    INVITATION_LINES_ACT_OPEN_FORMULATIONS,
     PERSONA_OUTLOOK,
     REPLY_ASK_WHY_NOTE,
     REPLY_PLAN_MODEL,
@@ -161,6 +184,8 @@ class PlannedReply:
             none.
         shape: Its shape as recorded in the Model Call Log; None when not
             kept.
+        theories: The theories it was shown for a direct ask, by number;
+            None when it wasn't shown the direct-ask section.
     """
 
     reply_plan: ReplyPlan
@@ -169,6 +194,7 @@ class PlannedReply:
     may_send_photo: bool = True
     check_in: WovenCheckIn | None = None
     shape: ReplyPlanShape | None = None
+    theories: Mapping[int, Formulation] | None = None
 
 
 def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
@@ -183,7 +209,7 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         supporting Move: none; asked why: no. Let them vent. Next Move in
         mind: Plan steps, once they've let it out. Learning aim (learning,
         from the conversation): understand what set it off. Still missing:
-        who was there."
+        who was there.", then a direct ask for help it read, if any."
     """
     asked_why = "yes" if reply_plan.asked_why else "no"
     form = reply_plan.form
@@ -205,6 +231,8 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         parts.append(f"Next Move in mind: {reply_plan.next_move}{why}.")
     if form.learning_aim:
         parts.append(format_learning_aim(form.learning_aim))
+    if form.act_ask:
+        parts.append(describe_earlier_act_ask(form.act_ask))
     return " ".join(parts)
 
 
@@ -394,6 +422,8 @@ def describe_message_for_reply_plan(
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+    life_areas: Sequence[LifeAreaDetails] = (),
+    journey_section: str = "",
 ) -> str:
     """Write what the Reply Plan model is given about the Message.
 
@@ -425,6 +455,10 @@ def describe_message_for_reply_plan(
             carried; None unless this is the Conversation's first Reply Plan.
         formulations: The User's Formulations, sorted into those it may say
             and those it keeps silent.
+        life_areas: Every life area's wording, for a Learning Aim's area
+            and each due Curiosity's target; empty to leave them out.
+        journey_section: The Journey next steps it may take and the example
+            lines for inviting and picking a time; "" for none.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -433,7 +467,8 @@ def describe_message_for_reply_plan(
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's Formulations (those told and those not), the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, the knowledge entries found, the due
+        them, the topics they asked to drop, the Journey next steps with
+        their example lines, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
         Reply Plans, earlier messages across Conversations and
@@ -475,6 +510,16 @@ def describe_message_for_reply_plan(
         if last_conversation_where
         else ""
     )
+    due_lines = describe_due_curiosities(
+        due,
+        snapshot.user.time_zone,
+        snapshot.today,
+        {details.area: details.name for details in life_areas},
+        {
+            formulation.id: number
+            for number, formulation in formulations.sayable.items()
+        },
+    )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"How you understood their latest message:\n"
@@ -496,9 +541,11 @@ def describe_message_for_reply_plan(
         f"{describe_formulations_for_reply_plan(formulations, knowledge_numbers)}"
         f"\n\nTheir open Curiosities: things you've been wondering about them, "
         f"whose time has come:\n"
-        f"{describe_due_curiosities(due, snapshot.user.time_zone, snapshot.today)}"
+        f"{due_lines}"
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
+        f"{describe_life_areas_for_aims(life_areas)}"
+        f"{journey_section}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge entries that match their latest message, with what each "
         f"is:\n"
@@ -510,6 +557,24 @@ def describe_message_for_reply_plan(
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
+
+
+def describe_life_areas_for_aims(life_areas: Sequence[LifeAreaDetails]) -> str:
+    """Write the life areas a Life Map Learning Aim may name, for the Reply Plan.
+
+    Args:
+        life_areas: Every life area's wording, in order.
+
+    Returns:
+        The section with a blank line before it, e.g. "- work (Work and
+        career)"; "" when none is given.
+    """
+    if not life_areas:
+        return ""
+    lines = "\n".join(
+        f"- {details.area.value} ({details.name})" for details in life_areas
+    )
+    return f"\n\nLife areas, by key, for a Life Map learning aim's area:\n{lines}"
 
 
 def read_number(value: Any) -> int | None:
@@ -796,6 +861,8 @@ def read_reply_plan_form(
     knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+    journey_steps: JourneySteps = NO_JOURNEY_STEPS,
+    theories: Mapping[int, Formulation] | None = None,
 ) -> ReplyPlanForm | None:
     """Read the Reply Plan model's JSON form.
 
@@ -809,7 +876,12 @@ def read_reply_plan_form(
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
     The Formulations the Read draws on are named by their numbers among the
-    sayable ones, and kept only when the Read is said.
+    sayable ones, and kept only when the Read is said. The Journey Step
+    taken is named by its number among those shown; one it may take only
+    if the User raised it is dropped when they didn't, and a step taken
+    becomes the Learning Aim. A direct ask for help is read only when the
+    direct-ask section was shown (`theories` given), its theory named by
+    number among those shown.
 
     Args:
         answer: The model's answer.
@@ -820,6 +892,9 @@ def read_reply_plan_form(
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
         formulations: The Formulations it was shown.
+        journey_steps: The Journey steps it was shown, by number.
+        theories: The theories it was shown for a direct ask, by number;
+            None when it wasn't shown the direct-ask section.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -873,9 +948,16 @@ def read_reply_plan_form(
             parsed.get("learning_aim"),
             {item.number: item for item in due.offered},
             by_number,
+            formulations.sayable,
+        ),
+        journey_step=read_taken_step(parsed.get("journey_step"), journey_steps),
+        act_ask=(
+            read_act_ask(parsed.get("act_ask"), theories)
+            if theories is not None
+            else None
         ),
     )
-    return keep_held_back_threads_alone(form, reminded)
+    return keep_held_back_threads_alone(apply_taken_step(form, journey_steps), reminded)
 
 
 def settle_curiosities(
@@ -1241,6 +1323,44 @@ def describe_reply_plan_shape(
     )
 
 
+def may_ask_directly(snapshot: UserSnapshot, understanding: UnderstandingForm) -> bool:
+    """Say whether the Reply Plan is shown how to answer a direct ask for help.
+
+    Args:
+        snapshot: The User being answered.
+        understanding: How the Companion understood the Message.
+
+    Returns:
+        True for an Act Tier User who isn't struggling: a struggling User
+        is listened to first, and other Tiers get today's reply.
+    """
+    return snapshot.tier.includes(Tier.ACT) and not understanding.struggling
+
+
+def invited_stages(
+    due: DueCuriosities, journey_steps: JourneySteps
+) -> frozenset[JourneyStage]:
+    """Say which stages a stage invitation due or followed up in this reply is for.
+
+    Args:
+        due: The Curiosities offered to the reply.
+        journey_steps: The Journey steps, with each of the User's steps'
+            stage.
+
+    Returns:
+        The stage of each Journey invitation offered, or followed up; none
+        when there is none.
+    """
+    asked = [item.curiosity for item in due.offered]
+    if due.following_up is not None:
+        asked.append(due.following_up)
+    return frozenset(
+        journey_steps.stage_of(curiosity.journey_step_id)
+        for curiosity in asked
+        if curiosity.aim == CuriosityAim.JOURNEY_INVITATION
+    )
+
+
 class ReplyPlanService:
     """Makes the Reply Plan of each Message, after the Understanding.
 
@@ -1298,6 +1418,7 @@ class ReplyPlanService:
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
+        journey_steps: JourneySteps = NO_JOURNEY_STEPS,
     ) -> PlannedReply:
         """Make and save the Reply Plan of the Conversation's newest Message.
 
@@ -1332,6 +1453,8 @@ class ReplyPlanService:
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
+            journey_steps: The Journey steps it may take, by number; none
+                while the User is struggling.
 
         Returns:
             The saved Reply Plan, what it adds to the reply and the Check-in
@@ -1349,7 +1472,9 @@ class ReplyPlanService:
             earlier,
             snapshot.settings.get(FOLLOW_UPS_PER_CONVERSATION),
         )
-        formulations = self._formulations_in_mind(snapshot)
+        formulations, theories = self._formulations_in_mind(
+            snapshot, may_ask_directly(snapshot, understanding.form)
+        )
         knowledge_entries = number_knowledge_entries(
             with_pinned_knowledge(
                 knowledge_candidates, self._pinned_knowledge(snapshot, formulations)
@@ -1381,6 +1506,21 @@ class ReplyPlanService:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 formulations,
+                list_life_areas(self._repositories),
+                describe_journey_steps(
+                    journey_steps,
+                    invitation_lines(snapshot),
+                    invited_stages(due, journey_steps),
+                )
+                + (
+                    describe_act_ask(
+                        theories,
+                        snapshot.settings.get(INVITATION_LINES_ACT_NO_FORMULATION),
+                        snapshot.settings.get(INVITATION_LINES_ACT_OPEN_FORMULATIONS),
+                    )
+                    if theories is not None
+                    else ""
+                ),
             ),
             reminded,
             due,
@@ -1388,6 +1528,8 @@ class ReplyPlanService:
             check_in_kinds,
             past_days.append,
             formulations,
+            journey_steps,
+            theories,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1407,7 +1549,11 @@ class ReplyPlanService:
             ASKS_WHY_INSTEAD if held_by_asking_why else "",
         )
         asks_another_question = (
-            asked_why or bool(form.curiosities) or form.follow_up_curiosity
+            asked_why
+            or bool(form.curiosities)
+            or form.follow_up_curiosity
+            or form.journey_step is not None
+            or form.act_ask is not None
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1448,11 +1594,18 @@ class ReplyPlanService:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                format_curiosity_sections_for_reply(
-                    form.curiosities,
-                    need,
-                    asked_why,
-                    due.following_up if form.follow_up_curiosity else None,
+                "\n\n".join(
+                    section
+                    for section in (
+                        format_curiosity_sections_for_reply(
+                            form.curiosities,
+                            need,
+                            asked_why,
+                            due.following_up if form.follow_up_curiosity else None,
+                        ),
+                        format_journey_step_for_reply(form.journey_step, journey_steps),
+                    )
+                    if section
                 ),
                 past_days,
                 format_dropped_topics_for_reply(due),
@@ -1461,22 +1614,29 @@ class ReplyPlanService:
             may_send_photo=may_send_photo(understanding.form, form),
             check_in=woven_check_in_from_plan(snapshot, form, check_in_kinds),
             shape=shape,
+            theories=theories,
         )
 
-    def _formulations_in_mind(self, snapshot: UserSnapshot) -> FormulationsInMind:
+    def _formulations_in_mind(
+        self, snapshot: UserSnapshot, with_theories: bool
+    ) -> tuple[FormulationsInMind, dict[int, Formulation] | None]:
         """Read the User's Formulations, sorted into sayable and silent.
 
         Args:
             snapshot: The User being answered.
+            with_theories: Whether they may ask for help directly, so the
+                theories they could hear are numbered too.
 
         Returns:
-            Their Formulations, as the Reply Plan is shown them.
+            Their Formulations, as the Reply Plan is shown them, and the
+            theories by number; None for the theories when they may not ask.
         """
         store = self._repositories.formulations
         user_id = snapshot.user.id
-        return formulations_in_mind(
-            store.list_for_user(user_id),
-            count_evidence_by_formulation(store.list_assessed(user_id)),
+        formulations = store.list_for_user(user_id)
+        counts_by_id = count_evidence_by_formulation(store.list_assessed(user_id))
+        return formulations_in_mind(formulations, counts_by_id), (
+            open_theories(formulations, counts_by_id) if with_theories else None
         )
 
     def _pinned_knowledge(
@@ -1565,6 +1725,8 @@ class ReplyPlanService:
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
         formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
+        journey_steps: JourneySteps = NO_JOURNEY_STEPS,
+        theories: Mapping[int, Formulation] | None = None,
     ) -> ReplyPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1581,6 +1743,9 @@ class ReplyPlanService:
             on_past_day_read: Called with what each call of the past-day
                 tool read.
             formulations: The Formulations it was shown.
+            journey_steps: The Journey steps it was shown.
+            theories: The theories it was shown for a direct ask; None when
+                it wasn't shown the direct-ask section.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1611,6 +1776,8 @@ class ReplyPlanService:
             knowledge_entries,
             check_in_kinds,
             formulations,
+            journey_steps,
+            theories,
         )
         if form is None:
             logger.warning(

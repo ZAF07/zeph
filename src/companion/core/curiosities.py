@@ -12,21 +12,25 @@ from companion.core.curiosity_pace import (
     CuriosityPace,
     may_offer_curiosity,
 )
+from companion.core.curiosity_purpose import keep_only_purposeful
 from companion.core.formulation_curiosities import (
     FORMULATION_AIMS,
     FormulationFollowUp,
+    UsersFormulations,
     describe_formulations_brought_up,
     formulations_brought_up,
     read_formulation_reactions,
     record_formulations_shared,
 )
+from companion.core.formulation_rules import counts_for, is_sayable
 from companion.core.held_learning_aims import (
     AimAsItLastStood,
     aims_held_in,
     describe_progress,
     learned_curiosity_ids,
 )
-from companion.core.life_map import list_life_areas, whole_life_map
+from companion.core.journeys import may_invite_now
+from companion.core.life_map import list_life_areas, read_life_area, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -47,16 +51,19 @@ from companion.core.models import (
     CuriosityChanges,
     CuriosityKeepingShape,
     CuriosityOutcome,
+    CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
     CuriosityToRaise,
     CuriosityTreatment,
     Directness,
     Feature,
+    Formulation,
     GuessKind,
     GuessResult,
     HowSure,
     LearningAim,
+    LearningAimPurpose,
     LearningAimSource,
     LearningAimStatus,
     LifeArea,
@@ -118,7 +125,7 @@ HOW_TO_RAISE_WORDS = {
     ),
 }
 AIMS_NEVER_ASKED_IN_A_CHECK_IN = frozenset(
-    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP}
+    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP, CuriosityAim.JOURNEY_INVITATION}
 )
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
     {
@@ -127,7 +134,29 @@ AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
         CuriosityAim.LIFE_MAP,
         CuriosityAim.SHARE_FORMULATION,
         CuriosityAim.EXPLORE_FORMULATION,
+        CuriosityAim.JOURNEY_INVITATION,
     }
+)
+AIMS_LAST_IN_THEIR_GROUP = frozenset({CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP})
+AIMS_WEIGHED_WITH_GUESSES = FORMULATION_AIMS | {CuriosityAim.JOURNEY_INVITATION}
+AIMS_JUDGED_BY_JOURNEY_JUDGING = frozenset({CuriosityAim.JOURNEY_INVITATION})
+AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING = (
+    FORMULATION_AIMS | AIMS_JUDGED_BY_JOURNEY_JUDGING
+)
+AIMS_FOR_THE_LIFE_MAP = frozenset(
+    {CuriosityAim.COMMITMENT, CuriosityAim.LOOK_BACK, CuriosityAim.GUESS}
+)
+CURIOSITY_PURPOSE_OF_LEARNING_AIM_PURPOSE = {
+    LearningAimPurpose.LIFE_MAP: CuriosityPurpose.LIFE_MAP,
+    LearningAimPurpose.JOURNEY: CuriosityPurpose.JOURNEY,
+}
+LIFE_AREAS_HEADER = (
+    "Life areas, each with what Zeph is still missing about it. A Life Map "
+    'Curiosity names one as its "area":'
+)
+JOURNEYS_HEADER = (
+    "Journeys: possible reasons Zeph told them and is exploring with them. "
+    'A Journey Curiosity names one as its "journey":'
 )
 AIM_WORDS = {
     CuriosityAim.COMMITMENT: "how a commitment went",
@@ -154,6 +183,13 @@ AIM_WORDS = {
     ),
     CuriosityAim.EXPLORE_FORMULATION: (
         "explore a possible reason Zeph already shared with them"
+    ),
+    CuriosityAim.JOURNEY_INVITATION: (
+        "invite them to start the next stage with a possible reason they "
+        "recognised (what it means for their life, or a change to try), now "
+        "or another day. Ask it only at an opening: a "
+        "pause, a topic winding down, a casual hello, or something they said "
+        "that leads there; never mid-story, upset, busy or leaving"
     ),
 }
 TREATMENT_WORDS = {
@@ -376,17 +412,17 @@ def due_curiosity_sort_key(
         group, since they wait for an opening or a calm pause), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
         today, then tomorrow, then guesses and Curiosities that share or
-        explore a Formulation, then the rest.
+        explore a Formulation or invite to a Journey stage, then the rest.
     """
     if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
         group = (curiosity.not_after - today).days
-    elif curiosity.guess or curiosity.aim in FORMULATION_AIMS:
+    elif curiosity.guess or curiosity.aim in AIMS_WEIGHED_WITH_GUESSES:
         group = 2
     else:
         group = 3
     return (
         group,
-        curiosity.aim in AIMS_NEVER_ASKED_IN_A_CHECK_IN,
+        curiosity.aim in AIMS_LAST_IN_THEIR_GROUP,
         curiosity.created_at,
     )
 
@@ -587,8 +623,49 @@ def describe_weight(curiosity: Curiosity, today: date) -> str:
     )
 
 
+def describe_purpose_and_target(
+    curiosity: Curiosity,
+    area_names: Mapping[LifeArea, str],
+    journey_numbers: Mapping[UUID, int],
+) -> str:
+    """Say why a due Curiosity is asked and what it targets, for the Reply Plan.
+
+    Args:
+        curiosity: The Curiosity.
+        area_names: Each life area's name.
+        journey_numbers: The number each sayable Formulation has in the
+            Reply Plan's list, by ID.
+
+    Returns:
+        E.g. " Purpose: Life Map (work: Work and career)." or " Purpose:
+        Journey (possible reason [2])."; " Purpose: Journey (a possible
+        reason not told yet)." when its Formulation isn't listed, so the
+        Formulation is never hinted at; "" for one saved before purposes.
+    """
+    if curiosity.purpose == CuriosityPurpose.LIFE_MAP and curiosity.life_area:
+        area = curiosity.life_area
+        return f" Purpose: Life Map ({area.value}: {area_names.get(area, area.value)})."
+    if curiosity.purpose == CuriosityPurpose.JOURNEY:
+        number = (
+            journey_numbers.get(curiosity.formulation_id)
+            if curiosity.formulation_id
+            else None
+        )
+        target = (
+            f"possible reason [{number}]"
+            if number is not None
+            else "a possible reason not told yet"
+        )
+        return f" Purpose: Journey ({target})."
+    return ""
+
+
 def describe_due_curiosities(
-    due: DueCuriosities, time_zone: str | None, today: date
+    due: DueCuriosities,
+    time_zone: str | None,
+    today: date,
+    area_names: Mapping[LifeArea, str] | None = None,
+    journey_numbers: Mapping[UUID, int] | None = None,
 ) -> str:
     """Write the due Curiosities as the Reply Plan model reads them.
 
@@ -596,13 +673,18 @@ def describe_due_curiosities(
         due: The Curiosities it may bring up, and how many it still may.
         time_zone: The User's IANA time zone, for when each was saved.
         today: Today, in the User's time zone, for each one's last day.
+        area_names: Each life area's name; None to name each by its key.
+        journey_numbers: The number each sayable Formulation has in the
+            Reply Plan's list, by ID; None for none.
 
     Returns:
-        One line per Curiosity, with what Zeph wants to learn and its guess
-        if it has them, its last day to ask and tries, and the day and time
-        it was saved; "None." if none is
+        One line per Curiosity, with what Zeph wants to learn, its purpose
+        and target and its guess if it has them, its last day to ask and
+        tries, and the day and time it was saved; "None." if none is
         offered. How many may be asked is left out: code caps it quietly.
     """
+    names = area_names or {}
+    numbers = journey_numbers or {}
     lines = [
         f"[{item.number}] {item.curiosity.question} Why: {item.curiosity.why}"
         f"{describe_goal(item.curiosity.goal)}"
@@ -610,6 +692,7 @@ def describe_due_curiosities(
         f"Aim: {AIM_WORDS[item.curiosity.aim]}. "
         f"Sensitivity: {item.curiosity.sensitivity.value}."
         f"{describe_guess_of(item.curiosity)}"
+        f"{describe_purpose_and_target(item.curiosity, names, numbers)}"
         f"{describe_weight(item.curiosity, today)} "
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
         for item in due.offered
@@ -844,7 +927,9 @@ class CuriosityRaiser:
             when Curiosities doesn't work for the User, they are struggling,
             the Conversation raised as many as it may, or the pace doesn't
             allow one yet. A Curiosity a Learning Aim of this Conversation
-            marked learned is never among them, nor followed up. The one
+            marked learned is never among them, nor followed up, nor a
+            Journey invitation while their Tier doesn't include Reflect or
+            Zeph has used up its Journey asks for the week. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             struggling it may not be followed up.
@@ -880,12 +965,14 @@ class CuriosityRaiser:
             or not self._pace_allows(snapshot, conversation_id)
         ):
             return due_here
+        may_invite = may_invite_now(self._repositories, snapshot, self._clock.now())
         waiting = [
             curiosity
             for curiosity in due_curiosities(
                 store.list_waiting(snapshot.user.id), snapshot
             )
             if curiosity.id not in learned_here
+            and (may_invite or curiosity.aim != CuriosityAim.JOURNEY_INVITATION)
         ]
         return replace(
             due_here,
@@ -1056,6 +1143,9 @@ class CuriosityKeepingContext:
         aims: The Learning Aims held in the Conversation, each as it last
             stood, by the number the model was shown; "engaging" ones are
             left out.
+        journeys: The Formulations a Journey Curiosity may target (those
+            the User was told that may be said), by the number the model
+            was shown.
     """
 
     user_id: UUID
@@ -1068,6 +1158,7 @@ class CuriosityKeepingContext:
     items: dict[int, MemoryItem]
     threads: dict[int, LifeThread]
     aims: Mapping[int, AimAsItLastStood] = field(default_factory=dict)
+    journeys: Mapping[int, Formulation] = field(default_factory=dict)
 
 
 def read_curiosity_keeping_answer(answer: str) -> list[Any] | None:
@@ -1212,6 +1303,26 @@ def read_aim(entry: dict[str, Any]) -> CuriosityAim | None:
     return CuriosityAim(value) if value in aims_without_a_guess else None
 
 
+def read_purpose(entry: dict[str, Any], aim: CuriosityAim) -> CuriosityPurpose | None:
+    """Read the purpose of a new Curiosity the model wrote.
+
+    Args:
+        entry: The Curiosity, as the model wrote it.
+        aim: Its aim.
+
+    Returns:
+        Life Map for a look-back, commitment or guess, whatever the model
+        wrote; for a next Move, the purpose the model named; None when it
+        named none.
+    """
+    if aim in AIMS_FOR_THE_LIFE_MAP:
+        return CuriosityPurpose.LIFE_MAP
+    value = entry.get("purpose")
+    if value in {purpose.value for purpose in CuriosityPurpose}:
+        return CuriosityPurpose(value)
+    return None
+
+
 def read_number(entry: dict[str, Any], key: str) -> int | None:
     """Read a number the model wrote for something it was shown.
 
@@ -1262,20 +1373,22 @@ def plan_new_curiosity(
         context: What it is checked against.
 
     Returns:
-        The Curiosity, with its goal, its guess, kind of guess and how sure
-        the model is if it wrote one, and an "ask by" day: the model's, or
-        the default when it gave none or one that can't be used; None if it
-        has no question, no goal, no aim or a "not before" day that can't be
-        read. An unknown Memory Item or Thread number is left out.
+        The Curiosity, with its goal, its purpose (`read_purpose`) and the
+        target it names: a life area for Life Map, a Journey for Journey;
+        a guess also with its kind, how sure the model is and the missing
+        point it fills. It has an "ask by" day: the model's, or the default
+        when it gave none or one that can't be used. None if it has no
+        question, no aim or a "not before" day that can't be read. An
+        unknown Memory Item, Thread, life area or Journey is left out, so a
+        Curiosity missing its goal or target is checked out later
+        (`keep_only_purposeful`).
     """
     question = read_text(entry, "ask")
-    goal = read_text(entry, "goal")
     aim = read_aim(entry)
     not_before_given = entry.get("not_before")
     not_before = read_day(not_before_given)
     if (
         question is None
-        or goal is None
         or aim is None
         or (not_before_given is not None and not_before is None)
     ):
@@ -1283,6 +1396,8 @@ def plan_new_curiosity(
     item = context.items.get(read_number(entry, "memory_item") or 0)
     thread = context.threads.get(read_number(entry, "thread") or 0)
     guess = read_text(entry, "guess")
+    purpose = read_purpose(entry, aim)
+    journey = context.journeys.get(read_number(entry, "journey") or 0)
     return Curiosity(
         id=uuid4(),
         user_id=context.user_id,
@@ -1302,8 +1417,16 @@ def plan_new_curiosity(
         source_life_thread_id=thread.id if thread else None,
         guess=guess,
         how_sure=read_how_sure(entry.get("how_sure")) if guess else None,
-        goal=goal,
+        goal=read_text(entry, "goal"),
         guess_kind=read_guess_kind(entry, guess),
+        purpose=purpose,
+        life_area=read_life_area(entry.get("area"))
+        if purpose == CuriosityPurpose.LIFE_MAP
+        else None,
+        formulation_id=journey.id
+        if journey is not None and purpose == CuriosityPurpose.JOURNEY
+        else None,
+        missing_point=read_text(entry, "missing_point") if guess else None,
     )
 
 
@@ -1496,16 +1619,27 @@ def plan_curiosity_from_aim(
     Returns:
         A waiting Curiosity, due any day, whose goal is what is still
         missing (the aim itself when nothing is listed), linked to the Life
-        Thread the aim came from; None for an aim from a Curiosity or for
-        keeping it engaging, one learned, or one they brushed off.
+        Thread the aim came from, with the aim's purpose and target: its
+        life area for Life Map, its Formulation for Journey. None for an aim
+        from a Curiosity or for keeping it engaging, one learned, one they
+        brushed off, one held for natural chat, or one for a Journey Step
+        the Reply Plan took (the step carries over). One held before purposes
+        has none, so it is checked out later (`keep_only_purposeful`).
     """
     aim = held.aim
     if (
         aim.source not in {LearningAimSource.CONVERSATION, LearningAimSource.THREAD}
         or aim.status == LearningAimStatus.LEARNED
         or held.brushed_off
+        or aim.purpose == LearningAimPurpose.NATURAL_CHAT
+        or aim.journey_step_id is not None
     ):
         return None
+    purpose = (
+        CURIOSITY_PURPOSE_OF_LEARNING_AIM_PURPOSE.get(aim.purpose)
+        if aim.purpose
+        else None
+    )
     return Curiosity(
         id=uuid4(),
         user_id=context.user_id,
@@ -1521,6 +1655,11 @@ def plan_curiosity_from_aim(
         aim=CuriosityAim.LEARNING_AIM,
         source_life_thread_id=aim.thread_id,
         goal="; ".join(aim.still_missing) or aim.aim,
+        purpose=purpose,
+        life_area=aim.life_area if purpose == CuriosityPurpose.LIFE_MAP else None,
+        formulation_id=aim.formulation_id
+        if purpose == CuriosityPurpose.JOURNEY
+        else None,
     )
 
 
@@ -1756,6 +1895,74 @@ def describe_held_aim(
     )
 
 
+def describe_life_areas_to_target(
+    areas: Sequence[LifeAreaDetails], life_map: Sequence[LifeMapArea]
+) -> str:
+    """Write the life areas a Life Map Curiosity may target, for the keeping model.
+
+    Args:
+        areas: Every life area's wording, in order.
+        life_map: The User's Life Map with every life area on it
+            (`whole_life_map`).
+
+    Returns:
+        The header, then one line per area, e.g. "- work (Work and career).
+        Missing: How they feel about it; What they want from their career".
+    """
+    missing_by_area = {entry.area: entry.missing for entry in life_map}
+    lines = "\n".join(
+        f"- {details.area.value} ({details.name}). Missing: "
+        f"{'; '.join(missing_by_area.get(details.area, ())) or 'nothing'}"
+        for details in areas
+    )
+    return f"{LIFE_AREAS_HEADER}\n{lines}"
+
+
+def describe_journeys_to_target(journeys: Mapping[int, Formulation]) -> str:
+    """Write the Journeys a Journey Curiosity may target, for the keeping model.
+
+    Args:
+        journeys: The Formulations a Journey Curiosity may target, by
+            number.
+
+    Returns:
+        The header, then one line per Formulation, e.g. "[1] They may ...";
+        "None." under the header when there is none.
+    """
+    lines = "\n".join(
+        f"[{number}] {formulation.hypothesis}"
+        for number, formulation in journeys.items()
+    )
+    return f"{JOURNEYS_HEADER}\n{lines or 'None.'}"
+
+
+def sayable_journeys(users_formulations: UsersFormulations) -> dict[int, Formulation]:
+    """Number the Formulations a Journey Curiosity may target.
+
+    Only those the User was told and that may be said count, so a new
+    Curiosity never hints at one not told yet.
+
+    Args:
+        users_formulations: The User's Formulations with their evidence.
+
+    Returns:
+        Those `is_sayable` passes, the first written first, by number from 1.
+    """
+    return dict(
+        enumerate(
+            (
+                formulation
+                for formulation in users_formulations.formulations
+                if is_sayable(
+                    formulation,
+                    counts_for(formulation, users_formulations.counts_by_id),
+                )
+            ),
+            start=1,
+        )
+    )
+
+
 def describe_curiosities_to_keep(
     context: CuriosityKeepingContext,
     category_names: dict[UUID, str],
@@ -1765,6 +1972,7 @@ def describe_curiosities_to_keep(
     snapshot: UserSnapshot,
     asked_to_drop: Sequence[Curiosity] = (),
     formulations_brought_up: str = "",
+    targets: str = "",
 ) -> str:
     """Write what the Curiosity keeping model is given.
 
@@ -1781,11 +1989,15 @@ def describe_curiosities_to_keep(
             ago.
         formulations_brought_up: The Formulations Zeph brought up in the
             Conversation, for their reactions to be judged; "" for none.
+        targets: The life areas and Journeys a new Curiosity may target
+            (`describe_life_areas_to_target`, `describe_journeys_to_target`);
+            "" for none.
 
     Returns:
         Today's date, the Memory Items, Threads and Curiosities, those asked
         recently, those they asked to drop, the unmade next Move, the
-        Learning Aims, the Formulations brought up, and the Conversation.
+        Learning Aims, the Formulations brought up, the targets, and the
+        Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
@@ -1818,6 +2030,7 @@ def describe_curiosities_to_keep(
         f"[{number}] {describe_held_aim(held, curiosity_numbers)}"
         for number, held in context.aims.items()
     )
+    targets_section = f"{targets}\n\n" if targets else ""
     return (
         f"Today: {snapshot.today:%A} {format_date(snapshot.today)}\n\n"
         f"What Zeph remembers about them:\n{item_lines or 'Nothing yet.'}\n\n"
@@ -1831,6 +2044,7 @@ def describe_curiosities_to_keep(
         f"The learning aims Zeph held in this Conversation, each as it last "
         f"stood:\n{aim_lines or 'None.'}"
         f"{formulations_brought_up}\n\n"
+        f"{targets_section}"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
 
@@ -1903,8 +2117,8 @@ def life_map_curiosity(
         now: When it is written.
 
     Returns:
-        The waiting Curiosity, with aim Life Map, its life area and the
-        missing points as what Zeph wants to learn.
+        The waiting Curiosity, with aim and purpose Life Map, its life area
+        as its target and the missing points as what Zeph wants to learn.
     """
     return Curiosity(
         id=uuid4(),
@@ -1922,6 +2136,7 @@ def life_map_curiosity(
         goal=life_map_goal(entry),
         guess_kind=GuessKind.NONE,
         life_area=entry.area,
+        purpose=CuriosityPurpose.LIFE_MAP,
     )
 
 
@@ -2018,7 +2233,9 @@ class CuriosityKeeper:
 
         The model sees the User's Memory Items, the Threads the Conversation
         touches, their waiting Curiosities (but those code writes to share or
-        explore a Formulation, so it can't reword them), those raised in it,
+        explore a Formulation, so it can't reword them), those raised in it
+        (never a Journey invitation, waiting or raised: Journey judging
+        judges those),
         the Formulations brought up in it, to judge how they were taken,
         those raised
         recently, the next Move the Companion had in mind but never made,
@@ -2044,7 +2261,11 @@ class CuriosityKeeper:
         store = self._repositories.curiosities
         user_id = snapshot.user.id
         waiting = store.list_waiting(user_id)
-        raised_here = store.list_raised_in(conversation_id)
+        raised_here = [
+            curiosity
+            for curiosity in store.list_raised_in(conversation_id)
+            if curiosity.aim not in AIMS_JUDGED_BY_JOURNEY_JUDGING
+        ]
         reply_plans = self._repositories.reply_plans.list_for_conversation(
             conversation_id
         )
@@ -2061,9 +2282,11 @@ class CuriosityKeeper:
                 ),
             ]
         }
+        users_formulations = self._formulation_follow_up.load(user_id)
+        now = self._clock.now()
         context = CuriosityKeepingContext(
             user_id=user_id,
-            now=self._clock.now(),
+            now=now,
             today=snapshot.today,
             ask_by_days=snapshot.settings.get(CURIOSITY_ASK_BY),
             wait_again=wait_before_asking_again(snapshot),
@@ -2074,7 +2297,8 @@ class CuriosityKeeper:
                         *(
                             curiosity
                             for curiosity in waiting
-                            if curiosity.aim not in FORMULATION_AIMS
+                            if curiosity.aim
+                            not in AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING
                         ),
                     ],
                     start=1,
@@ -2095,6 +2319,7 @@ class CuriosityKeeper:
                     start=1,
                 )
             ),
+            journeys=sayable_journeys(users_formulations),
         )
         recently_raised = [
             curiosity
@@ -2108,7 +2333,7 @@ class CuriosityKeeper:
         category_names = {category.id: category.name for category in categories}
         unmade_next_move = describe_unmade_next_move(reply_plans)
         asked_to_drop = store.list_asked_to_drop(user_id)
-        users_formulations = self._formulation_follow_up.load(user_id)
+        started_at = messages[0].sent_at if messages else None
         brought_up = formulations_brought_up(
             users_formulations.formulations,
             raised_here,
@@ -2117,6 +2342,7 @@ class CuriosityKeeper:
                 for reply_plan in reply_plans
                 for formulation_id in reply_plan.form.formulations_said
             },
+            started_at,
         )
         entries = self._ask(
             snapshot,
@@ -2128,7 +2354,8 @@ class CuriosityKeeper:
                 messages,
                 snapshot,
                 asked_to_drop,
-                describe_formulations_brought_up(brought_up),
+                describe_formulations_brought_up(brought_up, started_at),
+                self._describe_targets(user_id, now, context.journeys),
             ),
         )
         if entries is None:
@@ -2138,7 +2365,7 @@ class CuriosityKeeper:
             )
             entries = []
         changes = close_oldest_over_limit(
-            plan_curiosity_changes(entries, context),
+            keep_only_purposeful(plan_curiosity_changes(entries, context)),
             waiting,
             snapshot.settings.get(CURIOSITIES_WAITING_LIMIT),
         )
@@ -2154,6 +2381,29 @@ class CuriosityKeeper:
         )
         self._keep_life_map_curiosity(user_id, context.now)
 
+    def _describe_targets(
+        self, user_id: UUID, now: datetime, journeys: Mapping[int, Formulation]
+    ) -> str:
+        """Write the life areas and Journeys a new Curiosity may target.
+
+        Args:
+            user_id: The User whose Conversation ended.
+            now: The current time.
+            journeys: The Formulations a Journey Curiosity may target, by
+                number.
+
+        Returns:
+            The life areas with what each misses, then the Journeys.
+        """
+        life_map = whole_life_map(
+            self._repositories.life_map.list_for_user(user_id), user_id, now
+        )
+        areas = list_life_areas(self._repositories)
+        return (
+            f"{describe_life_areas_to_target(areas, life_map)}"
+            f"\n\n{describe_journeys_to_target(journeys)}"
+        )
+
     def _keep_life_map_curiosity(self, user_id: UUID, now: datetime) -> None:
         """Write the User's waiting Life Map Curiosity, or bring it up to date.
 
@@ -2166,14 +2416,18 @@ class CuriosityKeeper:
         """
         store = self._repositories.curiosities
         store.save_changes(
-            plan_life_map_curiosity(
-                whole_life_map(
-                    self._repositories.life_map.list_for_user(user_id), user_id, now
-                ),
-                list_life_areas(self._repositories),
-                store.list_waiting(user_id),
-                store.list_asked_to_drop(user_id),
-                now,
+            keep_only_purposeful(
+                plan_life_map_curiosity(
+                    whole_life_map(
+                        self._repositories.life_map.list_for_user(user_id),
+                        user_id,
+                        now,
+                    ),
+                    list_life_areas(self._repositories),
+                    store.list_waiting(user_id),
+                    store.list_asked_to_drop(user_id),
+                    now,
+                )
             )
         )
 

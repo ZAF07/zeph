@@ -42,6 +42,8 @@ export const queryKeys = {
   adminUsers: ["admin-users"],
   features: ["features"],
   userFeatures: (userId: string) => ["user-features", userId],
+  everyoneTier: ["everyone-tier"],
+  userTier: (userId: string) => ["user-tier", userId],
   helplines: ["helplines"],
   safeguardEvents: (filter: SafeguardEventFilter) => [
     "safeguard-events",

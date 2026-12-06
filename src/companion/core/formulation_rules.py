@@ -178,6 +178,18 @@ def strength_of(counts: EvidenceCounts) -> int:
     return counts.supporting - counts.contradicting
 
 
+def is_recognised(formulation: Formulation) -> bool:
+    """Say whether the User recognised a Formulation and hasn't rejected it.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        True when it is recognised and not rejected.
+    """
+    return formulation.recognised_at is not None and formulation.rejected_at is None
+
+
 def is_open(formulation: Formulation) -> bool:
     """Say whether a Formulation is open.
 

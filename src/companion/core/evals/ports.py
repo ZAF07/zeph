@@ -20,7 +20,13 @@ from companion.core.evals.models import (
     StoredEvalCase,
     Variant,
 )
-from companion.core.models import ModelCall, Move, Need, Observation
+from companion.core.models import (
+    KnowledgeLinkKind,
+    ModelCall,
+    Move,
+    Need,
+    Observation,
+)
 from companion.core.ports import ChatModel, Embedder, Repositories
 
 
@@ -197,6 +203,19 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def link_knowledge(
+        self, from_name: str, to_name: str, kind: KnowledgeLinkKind
+    ) -> None:
+        """Link one published knowledge item to another, e.g. a practice it targets.
+
+        Args:
+            from_name: The name of the item the link is from (a concept or
+                practice).
+            to_name: The name of the construct or mechanism it links to.
+            kind: `pairs_with` or `targets`.
+        """
+        ...
+
     def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
         """Add a knowledge entry as the next version of its item, as a draft.
 
@@ -261,6 +280,20 @@ class EvalCompanion(Protocol):
 
         Returns:
             The Observations it kept.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
+    def judge_journeys(self) -> None:
+        """Run the Conversation-end Journey judging step alone, on the newest one.
+
+        It judges the Journey steps raised in the made-up User's latest
+        Conversation as it does after the quiet gap, in its own
+        Conversation-end trace, with the Eval database's Platform Settings,
+        and applies the result. No other Conversation-end step runs.
 
         Raises:
             EvalSetupError: If no User is connected or they have no

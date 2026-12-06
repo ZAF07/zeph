@@ -19,6 +19,7 @@ export const alex: Me = {
   changed_in_chat: {
     quiet_hours: "2026-11-12T21:00:00+08:00",
   },
+  tier: "understand",
 };
 
 /** Zaf, the Admin every admin page in `design/reference/` is drawn for. */

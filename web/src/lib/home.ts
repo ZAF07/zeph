@@ -1,4 +1,8 @@
-import type { CheckInFrequency, RecentCheckIn } from "@/lib/api-client";
+import type {
+  ChangePlan,
+  CheckInFrequency,
+  RecentCheckIn,
+} from "@/lib/api-client";
 import { formatQuietHour } from "@/lib/check-ins";
 import { fillCopy, readCopy, type Copy } from "@/lib/copy";
 import {
@@ -184,4 +188,38 @@ function recentDayName(
     return readCopy(copy, "home.check_ins.last_yesterday");
   }
   return readCopy(copy, "home.check_ins.last_today");
+}
+
+/**
+ * Write the line under a Change Plan's goal: the practice chosen, how often,
+ * the tries so far, whether it became part of their life and the day it
+ * started, leaving out what isn't set yet.
+ *
+ * @param copy - Home's Copy.
+ * @param changePlan - The Change Plan.
+ * @param timeZone - The User's time zone.
+ * @returns The parts, in order, each from Copy or the User's own data.
+ */
+export function changePlanDetails(
+  copy: Copy,
+  changePlan: ChangePlan,
+  timeZone?: string,
+): string[] {
+  const tries =
+    changePlan.tries === 1
+      ? readCopy(copy, "home.change_plans.tries_one")
+      : fillCopy(copy, "home.change_plans.tries_many", {
+          count: String(changePlan.tries),
+        });
+  return [
+    changePlan.practice_name,
+    changePlan.plan_how_often,
+    changePlan.tries > 0 ? tries : "",
+    changePlan.status === "completed"
+      ? readCopy(copy, "home.change_plans.done")
+      : "",
+    fillCopy(copy, "home.change_plans.started", {
+      day: formatShortDay(changePlan.created_at, timeZone),
+    }),
+  ].filter((part) => part !== "");
 }

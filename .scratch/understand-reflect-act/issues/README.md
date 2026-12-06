@@ -16,6 +16,11 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 08 | Journey Follow-ups | B | 06 |
 | 09 | Act: Change Plans | A | 07, 08 |
 | 10 | Act Tier asks for help directly | B | 08 |
+| 11 | Bug: a step the User only reschedules loses its time (needs-triage) | B | — |
+| 12 | Bug: the Reply Plan passes over Journey invitations and steps for Life Map Curiosities (needs-triage) | A | — |
+| 13 | Bug: at Origins Zeph states the route as the cause (needs-triage) | A | — |
+| 14 | The Reply Plan reliably handles an Act Tier User's direct ask for help | B | — |
+| 15 | A Formulation made at once joins a Pattern when one forms | B | — |
 
 Track A: 01 → 05 → 06 → 07 → 09. Track B: 03 → 04 → (wait for 06) → 08 → 10.
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.
@@ -34,6 +39,7 @@ An issue is unblocked only when every issue it lists is `Status: completed`. If 
 - **Status line:** set `Status: in-progress` when you start; leave `completed` to `/post-implement`.
 - **Shared files:** both tracks add migrations and Platform Settings. Before each rebase, check `origin/main` for new migrations and **renumber yours** to follow the newest; fix the `down_revision`. Add settings at the end of their group in the seed YAML to keep conflicts small. Don't touch files outside your issue's scope.
 - **Prompts:** a migration that changes a seed prompt uses `reload_prompt_unless_edited`, never a plain delete. Copy reloads only where no Admin edited it.
+- **Build prompts on prod's text** (owner, 6 Dec 2026): before changing a prompt, start from the prompt as it is on prod plus the changes of the migrations prod hasn't run yet (prod was at 0137 on 6 Dec 2026). `persona`, `persona_outlook`, `response_prompt` and `understanding_prompt` are Admin-edited on prod: change prod's text (copies in `../prod-prompt-copies/`) and write hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`. The others will match the current seed after deploy. Re-check read-only with `ssh zeph-deploy` on the day. Details are in each open issue's Comments.
 - **Existing data stays** (D21): never change or delete existing Formulations, Curiosities or knowledge in a migration unless the issue says so.
 - **Tests at the agreed seams** (PRD "Testing Decisions"): the whole app through the Telegram webhook with the existing fakes; plain code rules tested on their own; never test internal calls.
 - **Evals cost money.** Write eval cases when the issue asks; **never run** an eval. Ask the owner.

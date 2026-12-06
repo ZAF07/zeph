@@ -50,6 +50,18 @@ class PatternNotFoundError(MemoryNotFoundError):
     shown_message = "Pattern not found"
 
 
+class ReflectionNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Reflection with that ID."""
+
+    shown_message = "Reflection not found"
+
+
+class ChangePlanNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Change Plan with that ID."""
+
+    shown_message = "Change Plan not found"
+
+
 class MoveOutcomeNotFoundError(MemoryNotFoundError):
     """Raised when a User has no Move Outcome with that ID."""
 
@@ -238,6 +250,32 @@ class UserMemoryService:
         """
         if not self._repositories.patterns.delete(user_id, pattern_id):
             raise PatternNotFoundError
+
+    def delete_reflection(self, user_id: UUID, reflection_id: UUID) -> None:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Raises:
+            ReflectionNotFoundError: If the User has no such Reflection.
+        """
+        if not self._repositories.reflections.delete(user_id, reflection_id):
+            raise ReflectionNotFoundError
+
+    def delete_change_plan(self, user_id: UUID, change_plan_id: UUID) -> None:
+        """Delete one of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+            change_plan_id: The Change Plan's ID.
+
+        Raises:
+            ChangePlanNotFoundError: If the User has no such Change Plan.
+        """
+        if not self._repositories.change_plans.delete(user_id, change_plan_id):
+            raise ChangePlanNotFoundError
 
     def list_move_outcomes(self, user_id: UUID) -> list[MoveOutcome]:
         """List a User's Move Outcomes, newest made first.

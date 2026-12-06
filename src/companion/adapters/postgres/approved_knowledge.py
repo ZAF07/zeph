@@ -607,6 +607,7 @@ def add_claims(
                 scope=claim.get("scope", ""),
                 epistemic_status=claim["epistemic_status"],
                 limitations=claim.get("limitations", []),
+                fact_check_id=claim.get("fact_check_id") or "",
             )
             .returning(knowledge_claims.c.id)
         ).scalar_one()

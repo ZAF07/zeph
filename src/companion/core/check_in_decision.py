@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, time, timedelta
 
@@ -10,6 +10,7 @@ from companion.core.models import (
     Conversation,
     Feature,
     HoldBackReason,
+    JourneyFollowUp,
     UserSnapshot,
 )
 from companion.core.timing import is_open, local_now
@@ -29,6 +30,8 @@ class CheckInRules:
         curiosity_check_ins_per_week: The most Check-ins that ask a
             Curiosity one User gets in 7 days.
         kinds: Every Check-in Kind, in order.
+        follow_up_window: How long after a Journey Follow-up a due Check-in
+            is skipped.
     """
 
     frequency_gaps: Mapping[CheckInFrequency, timedelta]
@@ -36,6 +39,7 @@ class CheckInRules:
     ignore_threshold: int
     curiosity_check_ins_per_week: int
     kinds: tuple[CheckInKind, ...]
+    follow_up_window: timedelta
 
 
 @dataclass(frozen=True)
@@ -61,6 +65,8 @@ class CheckInFacts:
             Curiosity were sent to them in the last 7 days.
         last_sent_at: When their newest sent Check-in was decided; None if
             none was sent.
+        recent_follow_ups: The Journey Follow-ups sent or woven in lately,
+            newest first.
     """
 
     snapshot: UserSnapshot
@@ -73,6 +79,7 @@ class CheckInFacts:
     has_due_curiosity: bool
     curiosity_check_ins_this_week: int
     last_sent_at: datetime | None
+    recent_follow_ups: tuple[JourneyFollowUp, ...]
 
 
 @dataclass(frozen=True)
@@ -105,6 +112,19 @@ class SkipForDailyLimit:
 
 
 @dataclass(frozen=True)
+class SkipForFollowUp:
+    """Record a Skipped Check-in: a Journey Follow-up went out within the window.
+
+    Attributes:
+        next_due_at: Their next Due Time, never before the window ends.
+        window: The Admin-set window, for the skip reason.
+    """
+
+    next_due_at: datetime
+    window: timedelta
+
+
+@dataclass(frozen=True)
 class AskAboutFewer:
     """Send the "would you like fewer?" message, then pause until resumed.
 
@@ -130,6 +150,8 @@ class AskModel:
             scheduled one.
         last_talked_at: When the last message between them was sent; None
             if they never talked.
+        recent_follow_ups: The Journey Follow-ups sent or woven in lately,
+            newest first, which the Check-in must not ask about again.
     """
 
     kinds: tuple[CheckInKind, ...]
@@ -138,9 +160,10 @@ class AskModel:
     next_due_if_skipped: datetime
     check_in_now: CheckInNowRequest | None = None
     last_talked_at: datetime | None = None
+    recent_follow_ups: tuple[JourneyFollowUp, ...] = ()
 
 
-CheckInPlan = HoldBack | SkipForDailyLimit | AskAboutFewer | AskModel
+CheckInPlan = HoldBack | SkipForDailyLimit | SkipForFollowUp | AskAboutFewer | AskModel
 
 
 def last_talked_at(facts: CheckInFacts) -> datetime | None:
@@ -163,9 +186,10 @@ def decide_check_in(
     """Decide what to do for a User whose Check-in is due.
 
     Checked in this order: Check-ins off, paused, Quiet Hours, no Telegram
-    Connection, mid-Conversation, the Daily Message Limit, ignored too many,
-    and whether any Kind may be sent. Mid-Conversation the User stays due,
-    so a reply may weave the Check-in in, until the Conversation could end.
+    Connection, mid-Conversation, a Journey Follow-up within the window, the
+    Daily Message Limit, ignored too many, and whether any Kind may be sent.
+    Mid-Conversation the User stays due, so a reply may weave the Check-in
+    in, until the Conversation could end.
     The next Due Time counts from the one the Check-in was first due at,
     before any hold-back moved it. A waiting Check in Now is decided by
     `decide_check_in_now` instead.
@@ -176,8 +200,8 @@ def decide_check_in(
         now: The current time.
 
     Returns:
-        Hold back, skip for the Daily Message Limit, ask about fewer, or ask
-        the Check-in model.
+        Hold back, skip for a Follow-up or the Daily Message Limit, ask about
+        fewer, or ask the Check-in model.
     """
     snapshot = facts.snapshot
     settings = snapshot.user.check_ins
@@ -204,13 +228,22 @@ def decide_check_in(
             retry_at=current_due_at,
             until=conversation.last_message_at + rules.quiet_gap,
         )
+    gap = rules.frequency_gaps[settings.frequency]
+    follow_up = follow_up_within_window(facts.recent_follow_ups, now, rules)
+    if follow_up is not None:
+        return SkipForFollowUp(
+            next_due_at=max(
+                next_due_after_decision(previous_due_at, facts.last_sent_at, gap, now),
+                follow_up.decided_at + rules.follow_up_window,
+            ),
+            window=rules.follow_up_window,
+        )
     if facts.used_up_daily_message_limit:
         if facts.limit_skip_today:
             return HoldBack(
                 HoldBackReason.LIMIT_SKIP_DONE_TODAY, retry_at=current_due_at
             )
         return SkipForDailyLimit(stays_due_at=previous_due_at or now)
-    gap = rules.frequency_gaps[settings.frequency]
     next_due_if_sent = next_due_after_decision(previous_due_at, now, gap, now)
     if facts.ignored_in_a_row >= rules.ignore_threshold:
         return AskAboutFewer(telegram_chat_id=chat_id, next_due_at=next_due_if_sent)
@@ -225,7 +258,29 @@ def decide_check_in(
             previous_due_at, facts.last_sent_at, gap, now
         ),
         last_talked_at=last_talked_at(facts),
+        recent_follow_ups=facts.recent_follow_ups,
     )
+
+
+def follow_up_within_window(
+    follow_ups: Sequence[JourneyFollowUp], now: datetime, rules: CheckInRules
+) -> JourneyFollowUp | None:
+    """Find the newest Journey Follow-up within the window before now.
+
+    Args:
+        follow_ups: The User's recent Follow-ups.
+        now: The current time.
+        rules: Holds the Admin-set window.
+
+    Returns:
+        The newest Follow-up decided less than the window ago; None if none.
+    """
+    within = [
+        follow_up
+        for follow_up in follow_ups
+        if now - follow_up.decided_at < rules.follow_up_window
+    ]
+    return max(within, key=lambda follow_up: follow_up.decided_at, default=None)
 
 
 def decide_check_in_now(
@@ -272,6 +327,7 @@ def decide_check_in_now(
         next_due_if_skipped=next_due_at,
         check_in_now=check_in_now,
         last_talked_at=last_talked_at(facts),
+        recent_follow_ups=facts.recent_follow_ups,
     )
 
 

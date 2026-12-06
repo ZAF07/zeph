@@ -3,6 +3,7 @@ import type {
   ApiClient,
   FeatureSwitch,
   UserFeatures,
+  UserTier,
 } from "@/lib/api-client";
 
 /** Builds a listed User; counts not drawn in `AdminUsers.html` are 0. */
@@ -32,6 +33,10 @@ function listedUser(
       supported_and_relevant: 0,
       set_aside: 0,
     },
+    journey_counts: { active: 0, paused: 0, ended: 0 },
+    journey_steps_reached: 0,
+    reflection_count: 0,
+    tier: "understand",
     ...user,
   };
 }
@@ -123,6 +128,15 @@ const userFeatures: UserFeatures = {
   personal_sticker_count: 4,
 };
 
+/** Alex Tan's Tier: everyone's, Understand. */
+const userTier: UserTier = {
+  tier: "understand",
+  choice: "default",
+  everyone: "understand",
+  changed_by_email: null,
+  changed_at: null,
+};
+
 /** Everyone's switches, as Alex Tan's panel lines say. */
 const everyoneFeatures: FeatureSwitch[] = userFeatures.features.map(
   (status) => ({
@@ -143,4 +157,10 @@ export const adminUsersFixtures: Partial<ApiClient> = {
   listAdminUsers: async () => users,
   listUserFeatures: async () => userFeatures,
   listFeatures: async () => everyoneFeatures,
+  getUserTier: async () => userTier,
+  getEveryoneTier: async () => ({
+    tier: "understand",
+    changed_by_email: null,
+    changed_at: null,
+  }),
 };

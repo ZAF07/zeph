@@ -38,6 +38,7 @@ function user(onboardingCompletedAt: string | null): Me {
     onboarding_completed_at: onboardingCompletedAt,
     role: "user",
     changed_in_chat: {},
+    tier: "understand",
   };
 }
 

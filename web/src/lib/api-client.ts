@@ -46,7 +46,8 @@ export type Directness = "gentle" | "balanced" | "direct";
  * Dashboard since is left out. `photo_viewing_available` is false when an
  * Admin has that Feature off for them, so they can't switch it. `personal_stickers_available` says whether
  * Personal Stickers works for them; they have no switch of their own.
- * `directness` is how direct they want Zeph to be with its Read.
+ * `directness` is how direct they want Zeph to be with its Read. `tier` is
+ * their Tier.
  */
 export type Me = {
   id: string;
@@ -64,6 +65,7 @@ export type Me = {
   onboarding_completed_at: string | null;
   role: UserRole;
   changed_in_chat: Partial<Record<ChatSetting, string>>;
+  tier: Tier;
 };
 
 /** How often, at most, Zeph may send a Check-in. */
@@ -161,6 +163,9 @@ export type PlatformContent = {
 export type FormulationStatus =
   "hypothesised" | "exploring" | "supported_and_relevant" | "set_aside";
 
+/** Where a Journey is; code sets it, never a model. */
+export type JourneyStatus = "active" | "paused" | "ended";
+
 /** A User as Admins see them: activity counts, never message text. */
 export type AdminUser = {
   id: string;
@@ -177,12 +182,41 @@ export type AdminUser = {
   observation_count: number;
   pattern_count: number;
   formulation_counts: Record<FormulationStatus, number>;
+  journey_counts: Record<JourneyStatus, number>;
+  journey_steps_reached: number;
+  reflection_count: number;
+  tier: Tier;
 };
 
 /** A User's role after a change. */
 export type RoleChange = {
   id: string;
   role: UserRole;
+};
+
+/** How far Zeph goes with a User; each Tier includes the ones before it. */
+export type Tier = "understand" | "reflect" | "act";
+
+/** The Tier for everyone and who last changed it, and when. */
+export type EveryoneTier = {
+  tier: Tier;
+  changed_by_email: string | null;
+  changed_at: string | null;
+};
+
+/** An Admin's choice of Tier for one User; "default" follows everyone's. */
+export type UserTierChoice = "default" | Tier;
+
+/**
+ * Which Tier one User has, the Admin's choice for them, everyone's Tier,
+ * and who set their own Tier, and when (null while they follow everyone's).
+ */
+export type UserTier = {
+  tier: Tier;
+  choice: UserTierChoice;
+  everyone: Tier;
+  changed_by_email: string | null;
+  changed_at: string | null;
 };
 
 /** An extra the Companion offers that Admins can switch off. */
@@ -405,9 +439,74 @@ export type HomeCheckIns = {
   last_sent: RecentCheckIn | null;
 };
 
+/** The stage a Journey is in. */
+export type JourneyStage = "understand" | "reflect" | "act";
+
+/** A fixed step of a Journey. */
+export type JourneyStepName =
+  | "start_understanding"
+  | "meaning"
+  | "origins"
+  | "costs_and_gains"
+  | "links"
+  | "what_i_see_now"
+  | "choose_a_change"
+  | "pick_a_practice"
+  | "plan"
+  | "try_and_follow_up"
+  | "review";
+
 /**
- * What the Dashboard home shows a User. `goals` and `recently_remembered`
- * are newest first.
+ * An active Journey on Home: its stage, its next step and the possible
+ * reason it is about ("" for none).
+ */
+export type HomeJourney = {
+  id: string;
+  stage: JourneyStage;
+  next_step: JourneyStepName;
+  hypothesis: string;
+};
+
+/** A possible reason the User recognised about themselves. */
+export type RecognisedFormulation = {
+  id: string;
+  hypothesis: string;
+  recognised_at: string;
+};
+
+/** What the User said they now see, kept in their own words. */
+export type Reflection = {
+  id: string;
+  text: string;
+  created_at: string;
+};
+
+/** How an Act Review was judged. */
+export type ReviewResult =
+  "part_of_life" | "needs_adjusting" | "not_working" | "unsure";
+
+/**
+ * A Change Plan: the change the User wants, in their words, the practice
+ * they chose, their plan, how many tries they told Zeph about and where it
+ * stands. Text not set yet is "".
+ */
+export type ChangePlan = {
+  id: string;
+  goal: string;
+  practice_name: string;
+  plan_when: string;
+  plan_where: string;
+  plan_how_often: string;
+  tries: number;
+  review_result: ReviewResult | null;
+  status: "active" | "completed";
+  created_at: string;
+};
+
+/**
+ * What the Dashboard home shows a User. `goals`, `recently_remembered`,
+ * `reflections` and `change_plans` are newest first; `journeys` and
+ * `recognised` oldest first.
  */
 export type Home = {
   name: string | null;
@@ -418,6 +517,11 @@ export type Home = {
   check_ins: HomeCheckIns;
   goals: MemoryItem[];
   recently_remembered: RememberedItem[];
+  tier: Tier;
+  journeys: HomeJourney[];
+  recognised: RecognisedFormulation[];
+  reflections: Reflection[];
+  change_plans: ChangePlan[];
 };
 
 /** An account of one of the User's days, how they seemed and what Zeph offered. */
@@ -662,7 +766,11 @@ export type AdminCheckInChanges = {
 
 /** What a Model Call Log trace was for. */
 export type TraceKind =
-  "message" | "check_in" | "conversation_end" | "portrait_rewrite";
+  | "message"
+  | "check_in"
+  | "conversation_end"
+  | "portrait_rewrite"
+  | "journey_follow_up";
 
 /** Which step of the Companion's work a model call was for. */
 export type ModelStep =
@@ -678,7 +786,10 @@ export type ModelStep =
   | "observations"
   | "patterns"
   | "formulations"
+  | "formulation_at_once"
   | "curiosities"
+  | "journey_judging"
+  | "journey_follow_up"
   | "move_outcomes"
   | "curiosity_asked_check"
   | "settings_claim_check"
@@ -894,7 +1005,8 @@ export type EvalName =
   | "move_outcome"
   | "day_summary"
   | "observation"
-  | "formulation";
+  | "formulation"
+  | "journey_judging";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };
@@ -1281,6 +1393,8 @@ export type ApiClient = {
   getPlatformContent: () => Promise<PlatformContent>;
   getCopy: () => Promise<Copy>;
   getHome: () => Promise<Home>;
+  deleteReflection: (id: string) => Promise<void>;
+  deleteChangePlan: (id: string) => Promise<void>;
   getTelegramConnection: () => Promise<TelegramConnectionStatus>;
   createConnectionToken: () => Promise<ConnectionToken>;
   getCheckIns: () => Promise<CheckIns>;
@@ -1319,6 +1433,10 @@ export type ApiClient = {
     feature: Feature,
     featureSwitch: UserFeatureSwitch,
   ) => Promise<UserFeatureStatus>;
+  getEveryoneTier: () => Promise<EveryoneTier>;
+  setEveryoneTier: (tier: Tier) => Promise<EveryoneTier>;
+  getUserTier: (userId: string) => Promise<UserTier>;
+  setUserTier: (userId: string, choice: UserTierChoice) => Promise<UserTier>;
   getAdminSettings: () => Promise<AdminSettings>;
   getCopyPage: () => Promise<CopyTab[]>;
   saveCopyTab: (tab: string, texts: Copy) => Promise<CopyTab[]>;
@@ -1552,6 +1670,9 @@ export function createApiClient(
     getPlatformContent: () => request<PlatformContent>("/api/platform-content"),
     getCopy: async () => (await request<{ texts: Copy }>("/api/copy")).texts,
     getHome: () => request<Home>("/api/home"),
+    deleteReflection: (id) => request<void>(`/api/reflections/${id}`, "DELETE"),
+    deleteChangePlan: (id) =>
+      request<void>(`/api/change-plans/${id}`, "DELETE"),
     getTelegramConnection: () =>
       request<TelegramConnectionStatus>("/api/telegram-connection"),
     createConnectionToken: () =>
@@ -1616,6 +1737,13 @@ export function createApiClient(
         "PUT",
         { switch: featureSwitch },
       ),
+    getEveryoneTier: () => request<EveryoneTier>("/api/admin/tiers/everyone"),
+    setEveryoneTier: (tier) =>
+      request<EveryoneTier>("/api/admin/tiers/everyone", "PUT", { tier }),
+    getUserTier: (userId) =>
+      request<UserTier>(`/api/admin/users/${userId}/tier`),
+    setUserTier: (userId, choice) =>
+      request<UserTier>(`/api/admin/users/${userId}/tier`, "PUT", { choice }),
     getAdminSettings: async () =>
       (await request<{ settings: AdminSettings }>("/api/admin/settings"))
         .settings,

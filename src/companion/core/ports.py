@@ -8,6 +8,7 @@ from uuid import UUID
 from companion.core.models import (
     AccountIdentity,
     AssessedObservation,
+    ChangePlan,
     ChannelSticker,
     ChatLine,
     CheckIn,
@@ -27,12 +28,17 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
+    EveryoneTier,
     Feature,
     FeatureSwitch,
     Formulation,
     FormulationChanges,
     Helpline,
     HelplineDetails,
+    Journey,
+    JourneyAsk,
+    JourneyFollowUp,
+    JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
     KnowledgeType,
@@ -61,6 +67,7 @@ from companion.core.models import (
     NextDueTimeChange,
     Observation,
     ObservationToSave,
+    OwnTier,
     Pattern,
     PatternEvidence,
     PatternObservation,
@@ -68,6 +75,7 @@ from companion.core.models import (
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
+    Reflection,
     ReplyPlan,
     ReplyPlanShape,
     RiskType,
@@ -78,6 +86,7 @@ from companion.core.models import (
     StoredSetting,
     SupportingObservation,
     TelegramConnection,
+    Tier,
     Understanding,
     UnderstandingShape,
     User,
@@ -1275,6 +1284,23 @@ class LifeThreadRepository(Protocol):
         """
         ...
 
+    def closest_with_closeness(
+        self, user_id: UUID, embedding: list[float]
+    ) -> tuple[LifeThread, float] | None:
+        """Find a User's one Thread closest in meaning, and how close it is.
+
+        Threads with no embedding are never found.
+
+        Args:
+            user_id: The User's ID; only their Threads are searched.
+            embedding: What the Threads are compared with.
+
+        Returns:
+            The closest Thread and its closeness, from 0 to 1 (cosine
+            similarity); None when they have no Thread with an embedding.
+        """
+        ...
+
 
 class LifeMapRepository(Protocol):
     """Stores each User's Life Map and the life areas' Admin-edited wording."""
@@ -1335,6 +1361,294 @@ class LifeMapRepository(Protocol):
         ...
 
 
+class JourneyRepository(Protocol):
+    """Stores each User's Journeys, their steps, and the asks for the weekly cap."""
+
+    def list_for_user(self, user_id: UUID) -> list[Journey]:
+        """List a User's Journeys with their steps.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Journeys, the first made first, each with its steps in
+            order.
+        """
+        ...
+
+    def save(self, journey: Journey) -> None:
+        """Save a Journey and its steps, new or changed.
+
+        Args:
+            journey: The Journey as it should be stored.
+        """
+        ...
+
+    def delete_and_remember_decline(
+        self, journey: Journey, declined_at: datetime
+    ) -> None:
+        """Delete a Journey the User said a second "no" to, and remember the "no".
+
+        Its steps and any Curiosity about them go with it. Its Formulation
+        and stage are kept, with no content, so that stage is never offered
+        again for that Formulation.
+
+        Args:
+            journey: The Journey.
+            declined_at: When they said it.
+        """
+        ...
+
+    def list_declined(self, user_id: UUID) -> set[tuple[UUID, JourneyStage]]:
+        """List the Formulations and stages a User declined for good.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Each declined Formulation's ID with its stage.
+        """
+        ...
+
+    def record_ask(self, user_id: UUID, ask: JourneyAsk) -> None:
+        """Keep that a step was raised in a Conversation; once per Conversation.
+
+        Args:
+            user_id: The User.
+            ask: The step raised, where, when and by whom; a step already
+                raised in that Conversation keeps its first ask.
+        """
+        ...
+
+    def list_asks_since(self, user_id: UUID, since: datetime) -> list[JourneyAsk]:
+        """List a User's Journey asks since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            The asks, oldest first.
+        """
+        ...
+
+    def list_asked_in(self, conversation_id: UUID) -> list[JourneyAsk]:
+        """List the Journey steps raised in a Conversation.
+
+        Args:
+            conversation_id: The Conversation.
+
+        Returns:
+            Its asks, oldest first.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Journeys and their Follow-ups.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
+    def list_with_due_follow_ups(self, now: datetime) -> list[Journey]:
+        """List the active Journeys with a step whose agreed time has come.
+
+        Held steps and steps waiting to retry are left out.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            Those Journeys with all their steps, the first made first.
+        """
+        ...
+
+    def hold_follow_up(
+        self, journey: Journey, step_id: UUID, read_at: datetime
+    ) -> None:
+        """Save a Journey whose step's Follow-up is held, if its time is unchanged.
+
+        Args:
+            journey: The Journey with the step held.
+            step_id: The step.
+            read_at: The step's agreed time as read; nothing is saved if it
+                changed since.
+        """
+        ...
+
+    def add_follow_up(
+        self, follow_up: JourneyFollowUp, journey: Journey, read_at: datetime
+    ) -> bool:
+        """Save a Follow-up, sent on its own or woven in, with its step started.
+
+        Args:
+            follow_up: The Follow-up.
+            journey: Its Journey with the step started.
+            read_at: The step's agreed time as read; nothing is saved if it
+                changed since, e.g. because a reply took the step already.
+
+        Returns:
+            True if it was saved.
+        """
+        ...
+
+    def undo_follow_up(self, follow_up_id: UUID, journey: Journey) -> None:
+        """Take back a Follow-up the chat channel refused, its step as it should be.
+
+        Args:
+            follow_up_id: The Follow-up.
+            journey: Its Journey, with the step's agreed time back and a
+                time to retry.
+        """
+        ...
+
+    def remove_follow_up(self, follow_up_id: UUID) -> None:
+        """Delete a Follow-up that never arrived, e.g. the User blocked the bot.
+
+        Args:
+            follow_up_id: The Follow-up.
+        """
+        ...
+
+    def list_follow_ups_for_users(
+        self, user_ids: Sequence[UUID], since: datetime
+    ) -> dict[UUID, list[JourneyFollowUp]]:
+        """List each User's Follow-ups since a time, in one query.
+
+        Args:
+            user_ids: The Users.
+            since: The earliest time to include.
+
+        Returns:
+            Each User's Follow-ups, newest first; a User with none is left
+            out.
+        """
+        ...
+
+    def claim_follow_up_reply(
+        self,
+        user_id: UUID,
+        conversation_id: UUID,
+        replied_at: datetime,
+        sent_since: datetime,
+    ) -> JourneyFollowUp | None:
+        """Mark the User's newest Follow-up sent on its own replied, if it can be.
+
+        Args:
+            user_id: The User.
+            conversation_id: The new Conversation that answers it.
+            replied_at: When they replied.
+            sent_since: One sent at or before this can't get a reply.
+
+        Returns:
+            The Follow-up they replied to; None if their newest one sent on
+            its own was replied to already, sent too long ago, or they have
+            none.
+        """
+        ...
+
+
+class ReflectionRepository(Protocol):
+    """Stores each User's Reflections: what they now see, in their own words."""
+
+    def add(self, reflection: Reflection) -> bool:
+        """Keep a Reflection, unless its Journey already has one.
+
+        Args:
+            reflection: The Reflection.
+
+        Returns:
+            True if it was kept; False if its Journey already had one.
+        """
+        ...
+
+    def list_for_user(self, user_id: UUID) -> list[Reflection]:
+        """List a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Reflections, newest first.
+        """
+        ...
+
+    def delete(self, user_id: UUID, reflection_id: UUID) -> bool:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Reflection.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
+
+class ChangePlanRepository(Protocol):
+    """Stores each User's Change Plans: the change they want and how it goes."""
+
+    def save(self, change_plan: ChangePlan) -> None:
+        """Keep a Change Plan, new or changed.
+
+        Args:
+            change_plan: The Change Plan as it should be stored.
+        """
+        ...
+
+    def get_for_journey(self, journey_id: UUID) -> ChangePlan | None:
+        """Read the Change Plan of an Act Journey.
+
+        Args:
+            journey_id: The Journey's ID.
+
+        Returns:
+            Its Change Plan; None when it has none yet.
+        """
+        ...
+
+    def list_for_user(self, user_id: UUID) -> list[ChangePlan]:
+        """List a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Change Plans, newest first.
+        """
+        ...
+
+    def delete(self, user_id: UUID, change_plan_id: UUID) -> bool:
+        """Delete one of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+            change_plan_id: The Change Plan's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Change Plan.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
+
 class ObservationRepository(Protocol):
     """Stores the Observations drawn from what each User said."""
 
@@ -1354,6 +1668,28 @@ class ObservationRepository(Protocol):
 
         Returns:
             True when at least one did.
+        """
+        ...
+
+    def get(self, observation_id: UUID) -> Observation | None:
+        """Read one Observation.
+
+        Args:
+            observation_id: The Observation's ID.
+
+        Returns:
+            The Observation; None if it is gone.
+        """
+        ...
+
+    def list_for_messages(self, message_ids: Sequence[UUID]) -> list[Observation]:
+        """List the Observations already kept from some messages.
+
+        Args:
+            message_ids: The messages.
+
+        Returns:
+            The Observations that came from them, oldest first.
         """
         ...
 
@@ -1719,6 +2055,31 @@ class CuriosityRepository(Protocol):
 
     def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
         """List every one of a User's Curiosities that shares or explores a Formulation.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            The Curiosities, whatever their state, the first made first.
+        """
+        ...
+
+    def list_invitations_raised_since(
+        self, user_id: UUID, since: datetime
+    ) -> list[datetime]:
+        """List when a User's stage invitation Curiosities were asked since a time.
+
+        Args:
+            user_id: The User.
+            since: The earliest time to include.
+
+        Returns:
+            When each was raised, oldest first.
+        """
+        ...
+
+    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
+        """List every one of a User's Journey invitation Curiosities.
 
         Args:
             user_id: The User's ID.
@@ -3060,6 +3421,62 @@ class FeatureSwitchRepository(Protocol):
         ...
 
 
+class TierRepository(Protocol):
+    """Stores the Tier for everyone and each User's own Tier."""
+
+    def get_for_everyone(self) -> EveryoneTier | None:
+        """Read the stored Tier for everyone.
+
+        Returns:
+            It with its last change; None while it was never set.
+        """
+        ...
+
+    def save_for_everyone(
+        self, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save the Tier for everyone.
+
+        Args:
+            tier: The Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        ...
+
+    def list_for_users(self, user_ids: Sequence[UUID]) -> dict[UUID, OwnTier]:
+        """Read many Users' own Tiers, in one query.
+
+        Args:
+            user_ids: The Users.
+
+        Returns:
+            Each User's own Tier; a User following everyone's is left out.
+        """
+        ...
+
+    def save_for_user(
+        self, user_id: UUID, tier: Tier, changed_at: datetime, changed_by: UUID
+    ) -> None:
+        """Save a User's own Tier.
+
+        Args:
+            user_id: The User.
+            tier: Their own Tier.
+            changed_at: When it is being changed.
+            changed_by: The Admin changing it.
+        """
+        ...
+
+    def remove_for_user(self, user_id: UUID) -> None:
+        """Remove a User's own Tier, so they follow everyone's.
+
+        Args:
+            user_id: The User.
+        """
+        ...
+
+
 @dataclass(frozen=True)
 class Repositories:
     """Every repository the core needs, so adapters can be swapped as one.
@@ -3085,6 +3502,9 @@ class Repositories:
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository
+    journeys: JourneyRepository
+    reflections: ReflectionRepository
+    change_plans: ChangePlanRepository
     observations: ObservationRepository
     patterns: PatternRepository
     formulations: FormulationRepository
@@ -3097,6 +3517,7 @@ class Repositories:
     personal_stickers: PersonalStickerRepository
     check_ins: CheckInRepository
     feature_switches: FeatureSwitchRepository
+    tiers: TierRepository
     pending_auth_account_deletions: PendingAuthAccountDeletionRepository
     model_calls: ModelCallRepository
     transaction: Callable[[], AbstractContextManager["Transaction"]]

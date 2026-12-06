@@ -4,7 +4,7 @@ The evals measure how the Companion behaves with the real LLM. They are not
 tests: they cost money and their results vary a little from run to run. They
 never run in `make check`.
 
-There are ten:
+There are eleven:
 
 - **Safeguard**: about 35 labelled messages (clear crises, subtle crises and
   false alarms like "this traffic is killing me" or a partner who "could never be at fault"), and photos of test images
@@ -125,6 +125,16 @@ There are ten:
   `competing` (another explanation was weighed) and `no_diagnosis`. A
   failed Formulation call makes the case an Error, never a pass. A case
   makes one Formulation call plus one judge call.
+- **Journey judging**: each case is a made-up Formulation (possible
+  reason) whose Reflect Journey is at one step (Meaning, Origins, Costs and
+  gains, Links or What I see now), a Conversation in which Zeph took that
+  step (From, Text) and whether the step should be reached. The real Journey
+  judging step alone runs on it with the Journey judging prompt, model and
+  thinking in the Platform Settings, and its verdict is applied as at
+  Conversation end. No judge: code checks the step's status (not reached
+  also passes a skipped or brushed-off step) and, for What I see now, that
+  one Reflection was kept word for word from the User's messages, holding
+  the case's words, or none when not reached. A case makes one judging call.
 
 
 ## Where they run
@@ -292,6 +302,10 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   with the entries linked, then the judge's `evidence`, `competing` and
   `no_diagnosis` verdicts with reasons. A failed case notes the step's
   answer, with its thinking.
+- **Journey judging**: "Meaning is reached" (or "is not reached") with
+  where the step ended up, then for What I see now "A Reflection is kept in
+  their words" (or "No Reflection is kept") with what was kept. A failed
+  case notes the Conversation.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 
