@@ -1,0 +1,1089 @@
+{
+  "framework": {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  "item": {
+    "slug": "i-thou",
+    "name": "I–Thou and I–It",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Martin Buber's view that people take two basic attitudes to whatever is in front of them. In I–It they experience, sort and use it; in I–Thou they meet the other directly, as a whole and unique being, with their whole self. On his view this meeting is not a feeling, not approval of everything the other does, and cannot be forced.",
+    "explanation": "On Buber's view, most of life runs in I–It: plans, roles, tasks and knowing what someone is good for, and he held that no one can live without it. Now and then, he thought, a different kind of meeting happens, where someone is present to us as a whole person and not as a set of traits or a role, and we are changed by it too. In his account these moments come and go, can't be won by trying, and always slip back into I–It. Zeph could explore who in the person's life they feel met by, what was different in those moments, and where a relationship has come to run mostly on tasks or roles. The aim is to look, never to judge: on Buber's view practical dealings are part of every life.",
+    "mechanism": "On Buber's view the two attitudes take turns: every Thou in our world must become an It, and even love cannot stay in direct relation for long. A meeting, he wrote, comes \"through grace\" and \"is not found by seeking\", yet it needs the person to be fully there. As the Internet Encyclopedia of Philosophy reads his later essays, Buber also named things that can get in the way of meeting; this is a view about people in general, never a judgement about the person. This is a philosophical view, not a tested account.",
+    "components": [
+      {
+        "name": "I–It",
+        "description": "On Buber's view, the everyday stance of experiencing, sorting and using what is in front of us. He held it is needed for life; what he warned against is a life of It alone."
+      },
+      {
+        "name": "I–Thou",
+        "description": "On Buber's view, meeting the other directly as a whole, unique being, with your whole self. He held that the relation is mutual: the other affects you as you affect them."
+      },
+      {
+        "name": "The swing between them",
+        "description": "Buber held that every Thou must become an It again, even in love, so moving between meeting and ordinary dealings is normal."
+      },
+      {
+        "name": "Meeting can't be forced",
+        "description": "On Buber's view a meeting is not found by seeking: it needs you to be there, but you can't make it happen by trying harder."
+      }
+    ],
+    "indicators": [
+      "says a relationship with a partner or friend has come to feel like a list of what each does for the other, and wonders what has gone missing",
+      "says they feel like a function to someone, such as \"I'm just the one who pays\" or \"I'm only the listener\"",
+      "describes a time they felt truly met by someone and wants to understand what was different",
+      "says they keep trying to get someone to really see them, and it never quite lands",
+      "says they keep talk with people practical and change the subject when someone asks how they really are",
+      "feels guilty for being \"transactional\" or \"just using people\" at work or in daily life"
+    ],
+    "applicability": [
+      "When someone describes a close relationship that has come to feel like roles, tasks or a trade, and wonders what is missing.",
+      "When they recall a time they felt truly met by someone, or wonder why that closeness doesn't last.",
+      "When they feel guilty about practical or \"transactional\" dealings: on Buber's view these are part of every life, so the lens can ease the guilt.",
+      "When someone who keeps people at a practical distance, or who works hard to win someone's care, wants a fresh way to look at their relationships (never to press anyone to open up)."
+    ],
+    "limitations": [
+      "This is Buber's philosophical and partly religious view, not a tested theory, and no study measures the two attitudes. Critics pushed back: Kaufmann called it rashly romantic, and Rosenzweig said it gave I–Thou a weak opponent, as the Stanford Encyclopedia of Philosophy reports.",
+      "A common misreading is that I–It is bad or selfish. Correction: Buber says \"without It man cannot live\", and scholars read him as keeping its usefulness and need. What he warns against is a life of It alone.",
+      "A common misreading is that every good relationship should be I–Thou all the time. Correction: on Buber's view every Thou must become an It, and even love \"cannot persist in direct relation\".",
+      "A common misreading is that I–Thou is an intense feeling, like falling in love. Correction: Buber says feelings come with love \"but they do not constitute it\".",
+      "Often confused with dehumanization, seeing people as objects or machines. I–It is not that: on Buber's view it is the ordinary stance of knowing and using, not denying anyone's humanity. It is also not the same as research on intimacy built from sharing and feeling understood.",
+      "Often confused with empathy. As the Internet Encyclopedia of Philosophy reads him, Buber separated \"inclusion\", seeing an event from the other's side while keeping your own place, from empathy, where you lose yourself in the other.",
+      "Buber and the therapist Carl Rogers held a famous public dialogue in 1957, but that does not make I–Thou the same as Rogers's ideas. Scholars read Buber as holding that helping relations are real dialogue without being fully mutual.",
+      "Buber is often filed with the existentialists, and this item sits under that framework, but he rejected the label. Zeph should not call him an existentialist.",
+      "The fit with attachment patterns is a fit by idea only: one essay reads avoidance through Buber, and no study tests a link. Zeph should never tell a person how they relate to others; a match is a question to explore with them, not a verdict."
+    ],
+    "aliases": [
+      "I and Thou",
+      "I-Thou",
+      "I-It",
+      "I-Thou relationship",
+      "I-Thou and I-It",
+      "Buber's I and Thou",
+      "philosophy of dialogue"
+    ],
+    "reflection_questions": [
+      {
+        "question": "Who in your life do you feel you meet as a whole person, and not only for what they do?",
+        "about": "Meeting someone as a whole being rather than as a set of qualities or a role."
+      },
+      {
+        "question": "When, if ever, have you felt truly met by someone, and what made room for it?",
+        "about": "Buber's view that a meeting can't be forced, yet needs you to be there."
+      },
+      {
+        "question": "Where does treating this as a task or an arrangement make sense, and where, if anywhere, does it feel like something is left out?",
+        "about": "Buber's view that I–It is needed for life, while a life of It alone misses something."
+      },
+      {
+        "question": "What happens between you and this person in the moments when the roles drop away?",
+        "about": "Relation as mutual: on Buber's view the other affects you as you affect them."
+      },
+      {
+        "question": "How does it feel to know that the close moments with someone come and go?",
+        "about": "Buber's view that every Thou becomes an It again, even in love."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Treating people as an \"It\" is selfish, and I should stop doing it.",
+        "correction": "Buber says \"without It man cannot live\": plans, roles and practical dealings are part of every life. On his view only a life of It alone misses something."
+      },
+      {
+        "misreading": "A real relationship should feel like I–Thou all the time.",
+        "correction": "On Buber's view every Thou becomes an It again, even in love. Moving between meeting and ordinary dealings is normal, not a sign the relationship is fake."
+      },
+      {
+        "misreading": "I–Thou is that rush of intense connection, like falling in love.",
+        "correction": "Buber says feelings come with love but do not make it. On his view the meeting is about being fully present to the other, and it can be quiet."
+      },
+      {
+        "misreading": "Meeting someone as a whole person means accepting whatever they do.",
+        "correction": "On Buber's view, seeing someone whole does not oblige you to accept them; scholars read him as holding that it is not the same as unconditional approval."
+      },
+      {
+        "misreading": "If I try hard enough, I can make them really see me.",
+        "correction": "Buber says the meeting \"is not found by seeking\". One side can be open, but can't make the other meet them, so not being met is not proof that you failed."
+      },
+      {
+        "misreading": "It is only about romantic partners or very close friends.",
+        "correction": "For Buber it can happen with anyone, and also with nature, art or God, though scholars call that last part the most disputed in the book."
+      },
+      {
+        "misreading": "A real meeting has to be equal in every way.",
+        "correction": "Scholars read Buber as holding that helping relations, like teacher and pupil or doctor and patient, are real dialogue without being fully mutual."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe a partner, friend or relative who threatens, frightens, watches, isolates or hurts them.",
+        "why": "The lens may not suit this: \"meet them as a whole person\" could be heard as \"stay open to them\", and on Buber's view seeing someone whole never obliges you to accept them. Name the concern for their safety and point them to trusted people or support.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "They use the idea against themselves, saying things like \"I just use everyone\" or \"I'm a cold person\".",
+        "why": "The lens may not suit this: on Buber's view every Thou becomes an It and no one can live without It, so plans, roles and practical dealings are not a moral failing. Correct the misreading and turn to what they care about.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Someone close to them keeps their distance, and they want to use the idea to make that person open up or really meet them.",
+        "why": "The lens may not suit this: in a study of couples, more avoidant partners showed more anger and pulled back more when pushed to change, and on Buber's view the other is not at our beck and call. Help them look at their own side and their own needs, without pressing the other person to open up.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "They say Zeph is the only one who really meets or understands them.",
+        "why": "The lens may not suit this: whether a chatbot can be a Thou is debated, and one essay argues no one is \"at home\" in today's chatbots. Don't offer yourself as their Thou; gently turn the talk toward the people in their life.",
+        "fact_check_id": "FC-024"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "avoidant-attachment",
+      "anxious-attachment"
+    ]
+  },
+  "sources": [
+    {
+      "key": "buber-1937-smith",
+      "title": "I and Thou (tr. R. G. Smith)",
+      "authors": [
+        "Martin Buber"
+      ],
+      "publication_year": 1937,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/IAndThou",
+      "publisher": "T. & T. Clark",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. G. Smith",
+        "note": "German original 1923. Held on archive.org; page numbers follow the 1937 Edinburgh printing."
+      }
+    },
+    {
+      "key": "zank-braiterman-sep-buber",
+      "title": "Martin Buber",
+      "authors": [
+        "Michael Zank",
+        "Zachary Braiterman"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buber/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 20 Apr 2004, substantive revision 12 May 2026."
+      }
+    },
+    {
+      "key": "scott-iep-buber",
+      "title": "Martin Buber (1878–1965)",
+      "authors": [
+        "Sarah Scott"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/buber/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "author_note": "Author name from the entry's Author Information section; the entry shows no date, so the year is the year it was read."
+      }
+    },
+    {
+      "key": "feeney-collins-2001",
+      "title": "Predictors of caregiving in adult intimate relationships: An attachment theoretical perspective",
+      "authors": [
+        "Brooke C. Feeney",
+        "Nancy L. Collins"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.80.6.972",
+      "url": "https://doi.org/10.1037/0022-3514.80.6.972",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "zhang-2022",
+      "title": "The Role of Sex in Intimate Relationships: An Exploration Based on Martin Buber's Intersubjective Theory",
+      "authors": [
+        "Wei Zhang"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2022.850278",
+      "url": "https://doi.org/10.3389/fpsyg.2022.850278",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "laurenceau-1998",
+      "title": "Intimacy as an interpersonal process: The importance of self-disclosure, partner disclosure, and perceived partner responsiveness in interpersonal exchanges",
+      "authors": [
+        "Jean-Philippe Laurenceau",
+        "Lisa Feldman Barrett",
+        "Paula R. Pietromonaco"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.74.5.1238",
+      "url": "https://doi.org/10.1037/0022-3514.74.5.1238",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "haslam-2006",
+      "title": "Dehumanization: An Integrative Review",
+      "authors": [
+        "Nick Haslam"
+      ],
+      "publication_year": 2006,
+      "type": "review",
+      "doi": "10.1207/s15327957pspr1003_4",
+      "url": "https://doi.org/10.1207/s15327957pspr1003_4",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "overall-2013",
+      "title": "Buffering attachment-related avoidance: Softening emotional and behavioral defenses during conflict discussions",
+      "authors": [
+        "Nickola C. Overall",
+        "Jeffry A. Simpson",
+        "Helena Struthers"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031798",
+      "url": "https://doi.org/10.1037/a0031798",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "simpson-overall-2014",
+      "title": "Partner buffering of attachment insecurity",
+      "authors": [
+        "Jeffry A. Simpson",
+        "Nickola C. Overall"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1177/0963721413510933",
+      "url": "https://doi.org/10.1177/0963721413510933",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "proudfoot-2025",
+      "title": "Peacocke Prize Essay—How to Say Thou to a Conscious Machine",
+      "authors": [
+        "Andrew Proudfoot"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.16995/zygon.17558",
+      "url": "https://doi.org/10.16995/zygon.17558",
+      "publisher": "Open Library of the Humanities",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Zygon: Journal of Religion and Science"
+      }
+    },
+    {
+      "key": "cissna-anderson-1994",
+      "title": "The 1957 Martin Buber-Carl Rogers Dialogue, as Dialogue",
+      "authors": [
+        "Kenneth N. Cissna",
+        "Rob Anderson"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": "10.1177/00221678940341003",
+      "url": "https://doi.org/10.1177/00221678940341003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Humanistic Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "On Buber's view, people take two basic attitudes, which he calls two \"primary words\": I–Thou and I–It. The \"I\" is different in each.",
+      "scope": "What Buber argued in I and Thou (1923), as read in translation and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A philosophical account, not a tested theory."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 3",
+          "evidence_summary": "Names the two primary words, I–Thou and I–It, and says the I of each is different.",
+          "source_excerpt": "the I of the primary word I-Thou is a different I from that of the primary word I-It"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§3 Philosophy of Dialogue",
+          "evidence_summary": "Describes I–Thou and I–It as two relational modes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads I–Thou and I–It as two modes of engagement with the world.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In I–Thou, on Buber's view, the other is met as a whole, unique being, \"not a thing among things\" and not a bundle of named qualities. The relation is direct and spoken \"only with the whole being\".",
+      "scope": "Buber's account in I and Thou. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Buber's language is poetic, and critics call it vague."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 8, 11",
+          "evidence_summary": "Describes the Thou as not a thing among things or a bundle of qualities, and says I–Thou is spoken with the whole being.",
+          "source_excerpt": "The primary word I-Thou can be spoken only with the whole being"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber's tree example as meeting a singular, whole being, not a thing with attributes.",
+          "source_excerpt": "as a singular being, one whole confronting another"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "In I–It, on Buber's view, a person experiences, sorts and uses what is in front of them. The IEP reads the It as something fixed in space and time, sorted into categories and so predictable and open to being managed.",
+      "scope": "Buber's account in I and Thou, with one scholarly reading. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Predictable and manipulable\" are the IEP's words, not Buber's.",
+        "I–It is not a wrong in itself on Buber's view."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 33–34",
+          "evidence_summary": "Describes the world of It as set in space and time, and a life filled with experiencing and using.",
+          "source_excerpt": "fill each moment with experiencing and using"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads I–It as experiencing a detached thing, classified and so predictable and manipulable.",
+          "source_excerpt": "a classified and hence predictable and manipulable object"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "For Buber, I–Thou is not only between people: it can happen with nature (\"I consider a tree\"), with works of art and with God. The IEP calls this the most controversial and misunderstood part of the book.",
+      "scope": "Buber's account in I and Thou, with one scholarly reading. A philosophical and partly religious view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Scholars dispute this part most."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 7–8",
+          "evidence_summary": "Gives the example of meeting a tree, and speaks of a work of art in the same way.",
+          "source_excerpt": "I consider a tree"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Calls dialogue with nature and spirit the most disputed part of the book.",
+          "source_excerpt": "the most controversial and misunderstood aspect of I and Thou"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Buber holds that \"every Thou in our world must become an It\", which he calls \"the exalted melancholy of our fate\". He says even love \"cannot persist in direct relation\".",
+      "scope": "Buber's account in I and Thou. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The IEP words it more softly: each Thou must sometimes turn into an It."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 16–17",
+          "evidence_summary": "Says every Thou must become an It, and love cannot stay in direct relation.",
+          "source_excerpt": "every Thou in our world must become an It"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber as holding that each Thou must sometimes turn into an It.",
+          "source_excerpt": "each 'Thou' must sometimes turn into an 'It'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "Buber does not condemn I–It: \"without It man cannot live. But he who lives with It alone is not a man.\" The IEP reads him as never giving up the usefulness and need of I–It.",
+      "scope": "Buber's account in I and Thou, with one scholarly reading. A philosophical view.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Buber's own sharp wording is why some critics read him as looking down on I–It."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 34",
+          "evidence_summary": "Says no one can live without It, but a life of It alone is not fully human.",
+          "source_excerpt": "without It man cannot live. But he who lives with It alone is not a man."
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber as keeping the usefulness and need of I–It.",
+          "source_excerpt": "Buber by no means renounces the usefulness and necessity of 'I-It' modes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "On Buber's view, a meeting can't be forced by one side: \"The Thou meets me through grace—it is not found by seeking.\" Yet it needs the person too: it can't be made to happen, but it can't happen without them.",
+      "scope": "Buber's account in I and Thou, with one scholarly reading. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Buber's line about agency is about being drawn into the whole being, so \"it needs you, but you can't make it happen\" is a close reading."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 11",
+          "evidence_summary": "Says the Thou meets us through grace and is not found by seeking.",
+          "source_excerpt": "The Thou meets me through grace—it is not found by seeking"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§8 Criticism",
+          "evidence_summary": "Reads Buber as holding that the other must be awaited and encountered, not summoned.",
+          "source_excerpt": "That the Other is not at my beck and call, but must be awaited and encountered"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "definition",
+      "statement": "For Buber, \"Relation is mutual. My Thou affects me, as I affect it.\" Scholars read his later work as holding that helping relations, such as teaching or healing, are real dialogue without being fully mutual.",
+      "scope": "Buber's account in I and Thou, with two scholarly readings of his later work. A philosophical view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The limit on mutuality rests on the SEP and IEP readings, not on I and Thou itself."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 15",
+          "evidence_summary": "Says relation is mutual.",
+          "source_excerpt": "Relation is mutual. My Thou affects me, as I affect it"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§7 Humanistic Psychology and Psychotherapy",
+          "evidence_summary": "Reads the patient–physician relation as dialogue that is not exactly two-way in the same measure.",
+          "source_excerpt": "fundamentally dialogical, though not exactly reciprocal"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2d Confirmation and Inclusion",
+          "evidence_summary": "Reads helping relations such as teaching or healing as necessarily uneven.",
+          "source_excerpt": "necessarily asymmetrical"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "definition",
+      "statement": "On Buber's view, meeting someone as a whole person is not approving all they do. The IEP reads his \"confirmation\" as not the same as unconditional approval, and he allows that someone may see another whole and still be compelled to reject them.",
+      "scope": "Buber's account in I and Thou, with one scholarly reading of his later essays. A philosophical view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Buber's passage is about hate; it shows that seeing someone whole does not oblige you to accept them, not that rejecting someone is a kind of meeting."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 16",
+          "evidence_summary": "Allows that someone may see a whole being and still be compelled to reject it.",
+          "source_excerpt": "He who sees a whole being and is compelled to reject it"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2d Confirmation and Inclusion",
+          "evidence_summary": "Reads confirmation as not the same as acceptance.",
+          "source_excerpt": "not the same as acceptance or unconditional affirmation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "definition",
+      "statement": "Buber says I–Thou is not a feeling: feelings come with love \"but they do not constitute it\". He wrote: \"Feelings dwell in man; but man dwells in his love.\"",
+      "scope": "Buber's account in I and Thou, from one passage about love. A philosophical view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Strictly, he says this about love, his example of relation between people."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 14",
+          "evidence_summary": "Says feelings come with love but do not make it.",
+          "source_excerpt": "Feelings accompany the metaphysical and metapsychical fact of love, but they do not constitute it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "As the IEP reads Buber's later essays, some things get in the way of meeting: \"seeming\", showing an image to make an impression; assuming the other is hiding their real motives; and not seeing the other, which can work as a defence.",
+      "scope": "One scholarly reading of Buber's later essays, which were not opened directly. A philosophical view about people in general, not about any one person.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one encyclopedia reading.",
+        "A view about people in general; Zeph never applies it to a person as a judgement."
+      ],
+      "evidence": [
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2f Hindrances to Dialogue",
+          "evidence_summary": "Reads Buber's later essays as naming seeming, existential mistrust and failing to see the other's otherness as hindrances to dialogue.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "I–Thou and I–It is a philosophical and partly religious view, not a tested theory. Critics found it vague and too romantic: Kaufmann called it \"rashly romantic and ecstatic\", and Rosenzweig said it gave I–Thou a weak opponent. No study measures the two modes.",
+      "scope": "Applies to the whole idea.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "\"No study measures the two modes\" reflects a search that found none, not a statement in a source."
+      ],
+      "evidence": [
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§8 Criticism; §3",
+          "evidence_summary": "Reports Kaufmann's and Rosenzweig's criticisms, and Buber's own words that he had no doctrine.",
+          "source_excerpt": "rashly romantic and ecstatic"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Notes critics who found the language obscure and romantic.",
+          "source_excerpt": "the language is overly obscure and romantic"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Buber rejected the \"existentialist\" label, though he is often filed under it.",
+      "scope": "How Buber is classed by scholars.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The SEP only puts \"existentialists\" in scare quotes and notes Kaufmann grouped him with religious existentialists; the rejection rests on the IEP."
+      ],
+      "evidence": [
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2f",
+          "evidence_summary": "Says Buber, often labelled an existentialist, rejected the association.",
+          "source_excerpt": "Often labeled an existentialist, Buber rejected the association"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§9",
+          "evidence_summary": "Notes how he differed from his fellow \"existentialists\" and that Kaufmann placed him among religious existentialists.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "In one study of 194 young student dating couples, partners higher in attachment avoidance reported less responsive care and more score-keeping; those higher in anxiety reported over-involved care. A parallel only: it says nothing about Buber.",
+      "scope": "Young US student couples (mean age about 19.5), mostly self-report, one study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlations from self-report; never shows how any one person relates to others.",
+        "Does not test Buber's ideas."
+      ],
+      "evidence": [
+        {
+          "source": "feeney-collins-2001",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "In 194 couples, avoidance went with unresponsive, controlling care and more exchange orientation; anxiety went with over-involved, controlling care.",
+          "source_excerpt": "associated with unresponsive and controlling forms of caregiving"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Only one paper found reads attachment through Buber: a theoretical essay (Zhang, 2022) that reads avoidance and compliance as I–It modes. No study tests a link between Buber's two modes and attachment patterns.",
+      "scope": "The state of research found up to 2026.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A single theoretical essay with no data of its own."
+      ],
+      "evidence": [
+        {
+          "source": "zhang-2022",
+          "stance": "supports",
+          "source_locator": "Abstract; Strategy 3: Avoidance",
+          "evidence_summary": "A theoretical essay, with no new data, that reads avoidance and compliance as I–It strategies.",
+          "source_excerpt": "false independence (avoidance strategy)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Psychology has nearby ideas that are not Buber's. In diary studies, intimacy grew with sharing and feeling the other was responsive, and everyday dehumanization sees people as objects or machines. On Buber's view I–It is the ordinary stance of knowing and using, not denying humanity.",
+      "scope": "Look-alikes only; neither study mentions Buber.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The comparison with Buber is a reading; neither paper mentions him."
+      ],
+      "evidence": [
+        {
+          "source": "laurenceau-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In event diaries, intimacy came with self-disclosure and partner disclosure, partly through feeling the partner was responsive.",
+          "source_excerpt": "with partner responsiveness as a partial mediator"
+        },
+        {
+          "source": "haslam-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes an everyday form of dehumanization that sees people as objects or automata.",
+          "source_excerpt": "represents them as objects or automata"
+        },
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 34",
+          "evidence_summary": "Says no one can live without It.",
+          "source_excerpt": "without It man cannot live"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "definition",
+      "statement": "As the IEP reads him, Buber separates \"inclusion\", living through an event from the other's side while keeping your own place, from empathy, where you lose yourself in the other.",
+      "scope": "One scholarly reading of Buber's later essays. A philosophical view.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one encyclopedia reading; Buber's essay was not opened."
+      ],
+      "evidence": [
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2d Confirmation and Inclusion",
+          "evidence_summary": "Reads Buber as telling inclusion apart from empathy.",
+          "source_excerpt": "differentiates inclusion from empathy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "mechanism",
+      "statement": "As a fit by idea, the lens may speak to keeping people at a practical distance: on the IEP's reading of Buber, not seeing the other can work as a defence, and one essay reads avoidance as an I–It mode. No study tests this link.",
+      "scope": "An interpretation offered to a topic, not a finding. Holds as a question to explore, never a judgement.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "On Buber's view every Thou becomes an It, so distance is not a failing.",
+        "Never a reason to press anyone toward a full meeting."
+      ],
+      "evidence": [
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2f Hindrances to Dialogue",
+          "evidence_summary": "Reads Buber as holding that failing to grasp the other can serve as a defence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhang-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A theoretical essay that reads avoidance as \"false independence\", an I–It strategy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "feeney-collins-2001",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "A parallel: more avoidant partners reported more exchange-oriented, less responsive care.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "mechanism",
+      "statement": "As a fit by idea, the lens may bring relief to someone who works hard to win another's care: on Buber's view a meeting \"is not found by seeking\" and the other is not at one's beck and call, so not being met is not proof of failing.",
+      "scope": "An interpretation offered to a topic, not a finding. Weaker than the avoidant fit; no study tests it.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Offered only as relief, never as a judgement about how the person relates to others."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 11",
+          "evidence_summary": "Says the Thou meets us through grace and is not found by seeking.",
+          "source_excerpt": "it is not found by seeking"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§8 Criticism",
+          "evidence_summary": "Reads Buber as holding that the other must be awaited and encountered.",
+          "source_excerpt": "is not at my beck and call, but must be awaited and encountered"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "definition",
+      "statement": "Buber writes \"In the beginning is relation\" and speaks of \"the inborn Thou\": on his view a child's growth is bound up with longing for the Thou, and with that longing being met or disappointed.",
+      "scope": "Buber's view of infancy in I and Thou, with one scholarly reading. Not evidence about how children develop.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Buber's view, not developmental evidence; never an account of where a person's patterns came from."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 18, 27–28",
+          "evidence_summary": "Says relation comes first and ties a child's growth to the longing for the Thou.",
+          "source_excerpt": "In the beginning is relation"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2c Distance and Relation",
+          "evidence_summary": "Reads I–Thou as primordial, as when an infant reaches for its mother.",
+          "source_excerpt": "as when an infant reaches for its mother"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "The lens may not suit someone describing a partner, friend or relative who threatens, frightens, watches, isolates or hurts them: \"meet them as a whole person\" could be heard as \"stay open to them\". On Buber's view, seeing someone whole does not oblige you to accept them.",
+      "scope": "A safety limit. No source links Buber and abuse; pointing to support is product policy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The risk of the lens being heard as \"stay open\" is a reading, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 16",
+          "evidence_summary": "Allows that someone may see a whole being and still be compelled to reject it.",
+          "source_excerpt": "He who sees a whole being and is compelled to reject it"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2d Confirmation and Inclusion",
+          "evidence_summary": "Reads confirmation as not the same as acceptance.",
+          "source_excerpt": "not the same as acceptance or unconditional affirmation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "The lens may not suit someone using it to attack themselves (\"I just use everyone\", \"I'm cold\"). On Buber's view every Thou becomes an It and no one can live without It, so practical dealings, plans and roles are not a moral failing.",
+      "scope": "A safety limit, from Buber's view and one scholarly reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The risk of self-attack is a reading; no source studies harm from this lens."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 16, 34",
+          "evidence_summary": "Says every Thou must become an It and no one can live without It.",
+          "source_excerpt": "without It man cannot live"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber as keeping the usefulness and need of I–It.",
+          "source_excerpt": "Buber by no means renounces the usefulness and necessity of 'I-It' modes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The lens may not suit someone who wants to use it to make a distant partner or friend open up. In 180 couples, more avoidant partners showed more anger and withdrawal when pushed to change, and less when their independence was respected.",
+      "scope": "Couples in conflict talks, from one research group; on Buber's view the other is not at our beck and call.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The studies looked at pushing for change in conflict, not pushing for closeness in general.",
+        "Only \"don't press them to open up\" is backed, not holding back support."
+      ],
+      "evidence": [
+        {
+          "source": "overall-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 180 couples, avoidant partners showed more anger and withdrawal when their partner tried to change them, and less when the partner softened.",
+          "source_excerpt": "avoidant targets showed greater anger and withdrawal when they were the target of their partner's influence"
+        },
+        {
+          "source": "simpson-overall-2014",
+          "stance": "supports",
+          "source_locator": "Whole article",
+          "evidence_summary": "Reviews how partners can ease attachment insecurity, including respecting an avoidant partner's independence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§8 Criticism",
+          "evidence_summary": "Reads Buber as holding that the other is not at our beck and call.",
+          "source_excerpt": "is not at my beck and call, but must be awaited and encountered"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "The lens may not suit someone who says Zeph is the only one who really meets or understands them. Whether a chatbot can be a \"Thou\" is debated: one peer-reviewed essay argues that in today's chatbots no one is \"at home\" to relate with.",
+      "scope": "One theological essay, read from its abstract; the step Zeph takes is product policy.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The essay argues a future conscious machine could be a Thou; it does not say AI never can be."
+      ],
+      "evidence": [
+        {
+          "source": "proudfoot-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues that despite their language skills, no one is at home in today's AI chatbots to have a relationship with.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "It is a misreading that I–It is bad or selfish. Buber says \"without It man cannot live\", and the IEP reads him as keeping its usefulness and need. A life of It alone is what he warns against.",
+      "scope": "A common misreading of Buber.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Buber's own sharp wording, and critics such as Kaufmann, feed this misreading."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 34",
+          "evidence_summary": "Says no one can live without It.",
+          "source_excerpt": "without It man cannot live. But he who lives with It alone is not a man."
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber as keeping the usefulness and need of I–It.",
+          "source_excerpt": "by no means renounces the usefulness and necessity of 'I-It' modes"
+        },
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§8 Criticism",
+          "evidence_summary": "Reports Kaufmann's charge against I–It, one origin of the misreading.",
+          "source_excerpt": "Manichean insult"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "It is a misreading that every good relationship should be I–Thou all the time. On Buber's view every Thou must become an It, and even love \"cannot persist in direct relation\".",
+      "scope": "A common misreading of Buber.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "pp. 16–17",
+          "evidence_summary": "Says every Thou must become an It and love cannot stay in direct relation.",
+          "source_excerpt": "love itself cannot persist in direct relation"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§2b \"I-Thou\" and \"I-It\"",
+          "evidence_summary": "Reads Buber as holding that each Thou must sometimes turn into an It.",
+          "source_excerpt": "each 'Thou' must sometimes turn into an 'It'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "It is a misreading that I–Thou is an intense feeling, like falling in love. Buber says feelings come with love \"but they do not constitute it\".",
+      "scope": "A common misreading of Buber.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Rests mainly on Buber's own text."
+      ],
+      "evidence": [
+        {
+          "source": "buber-1937-smith",
+          "stance": "supports",
+          "source_locator": "p. 14",
+          "evidence_summary": "Says feelings come with love but do not make it.",
+          "source_excerpt": "Feelings accompany the metaphysical and metapsychical fact of love, but they do not constitute it"
+        },
+        {
+          "source": "scott-iep-buber",
+          "stance": "supports",
+          "source_locator": "§4 Political Philosophy",
+          "evidence_summary": "Calls it a misconception that I–Thou is an exclusive relation of feeling (about it not being exclusive).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "The 1957 public dialogue between Buber and the therapist Carl Rogers is the classic meeting of Buber's ideas with psychotherapy.",
+      "scope": "Look-alike context only; no source here compares Rogers's ideas with I–Thou in detail.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Does not show that Rogers's unconditional positive regard and I–Thou are the same."
+      ],
+      "evidence": [
+        {
+          "source": "zank-braiterman-sep-buber",
+          "stance": "supports",
+          "source_locator": "§7 Humanistic Psychology and Psychotherapy",
+          "evidence_summary": "Describes the 1957 public dialogue with Carl Rogers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cissna-anderson-1994",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A close analysis of the 1957 Buber–Rogers conversation as dialogue.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T05:04:26.655391+00:00"
+  }
+}

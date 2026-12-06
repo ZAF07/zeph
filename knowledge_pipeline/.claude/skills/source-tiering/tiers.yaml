@@ -105,6 +105,7 @@ domains:
     - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
     - tricycle.org # Tricycle: Buddhist popular magazine; essays by practitioners and clinicians, not peer-reviewed
+    - albertellis.org # Albert Ellis Institute: REBT training body; hosts Ellis's own essays (revised versions of published papers); interested party
     - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
     - newleftreview.org # New Left Review: editor-run political and cultural journal, not peer-reviewed; essays are an interested reading
     - adamsmithworks.org # Adam Smith Works: Liberty Fund's site promoting Smith; commentary essays, not peer-reviewed
@@ -116,6 +117,7 @@ domains:
     - verywellmind.com
     - healthline.com
     - webmd.com # consumer health reference; finding sources only
+    - gradesaver.com # student study guides (book summaries); finding sources only
   "6":
     - psychologytoday.com
     - medium.com
@@ -157,6 +159,7 @@ domains:
     - thetedkarchive.com # unofficial copies of whole books; tier the book, cite the publisher's own page
     - thelatinlibrary.com # transcriptions of public-domain Latin texts; tier the edition
     - penelope.uchicago.edu # LacusCurtius (Bill Thayer): transcriptions of public-domain Loeb editions; tier the edition
+    - hdl.handle.net # Handle resolver for repository records; tier the deposited item
     - research-portal.uu.nl # Utrecht University repository: tier the deposited item
     - research.tue.nl # Eindhoven University of Technology research portal: tier the item it lists (a journal article = its journal's tier)
     - research.rug.nl # University of Groningen research portal: records and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
@@ -168,6 +171,8 @@ domains:
     - suicideinfo.ca # Centre for Suicide Prevention library: abstract records of published papers; tier the paper
     - research.gold.ac.uk # Goldsmiths, University of London repository: records and author copies; tier the deposited item (a journal article = its journal's tier)
     - era.ed.ac.uk # Edinburgh Research Archive (University of Edinburgh): tier the deposited item (an unpublished PhD thesis = T4; a journal article = its journal's tier)
+    - eprints.whiterose.ac.uk # White Rose Research Online (Leeds, Sheffield, York repository): author copies; tier the deposited item (a journal article = its journal's tier)
+    - ucalgary.scholaris.ca # University of Calgary repository (PRISM): author copies and theses; tier the deposited item (a journal article = its journal's tier)
     - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
     - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
     - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
@@ -192,6 +197,7 @@ domains:
     - phil.uu.nl # Utrecht University philosophy staff pages: author copies of published texts (e.g. J. Anderson's translator's introduction to Honneth, MIT Press); tier the item it holds
     - people.clas.ufl.edu # University of Florida faculty pages: hosts author copies (e.g. B. J. Paris, chapters of his NYU Press / Yale UP Horney books); tier the item (a university-press book = T2)
     - myweb.rollins.edu # Rollins College faculty pages: teaching pages of page-cited quotations; tier the quoted work
+    - columbia.edu # Columbia University faculty pages: author copies of published papers (e.g. E. T. Higgins, Psychological Review 1987); tier the item it holds (a journal article = its journal's tier)
     - merton.bellarmine.edu # Thomas Merton Center (Bellarmine University) digital files: scans of published books; tier the item
     - katjavogt.github.io # Katja Vogt (Columbia philosopher) own site: author copies of published papers and chapters; tier the item (a Brill volume chapter = T2)
     - research-repository.st-andrews.ac.uk # University of St Andrews repository: author copies of papers; tier the deposited item (a journal article = its journal's tier)
@@ -202,6 +208,8 @@ domains:
     - web.stanford.edu # Stanford University lab and personal pages: author copies of papers (e.g. Whitmer & Gotlib 2011, Cognitive Therapy and Research); tier the item it holds
     - web.sas.upenn.edu # University of Pennsylvania lab pages (redirects to a wpmucdn file host): author copies of papers (e.g. Stade & Ruscio 2022, Clinical Psychological Science); tier the item it holds
     - so03.tci-thaijo.org # Thai Journals Online (ThaiJO): hosts many Thai journals of mixed standing; tier the journal (e.g. Journal of International Buddhist Studies College, a university journal; check its review status)
+    - norma.ncirl.ie # National College of Ireland repository: student theses (unpublished = T4) and staff papers; tier the item it holds
+    - labs.psych.ucsb.edu # UC Santa Barbara psychology lab pages: author copies of published papers (e.g. Feeney & Collins 2001, JPSP); tier the item it holds
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
