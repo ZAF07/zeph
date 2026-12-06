@@ -2,6 +2,7 @@ import logging
 
 from companion.core.check_ins import CheckInService
 from companion.core.intelligence_backfill import IntelligenceBackfill
+from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.message_retention import MessageRetention
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import Clock, Repositories
@@ -25,6 +26,7 @@ class ScheduledWork:
         message_retention: MessageRetention,
         user_data: UserDataService,
         clock: Clock,
+        journey_follow_ups: JourneyFollowUps,
     ) -> None:
         """Set up the work.
 
@@ -40,6 +42,8 @@ class ScheduledWork:
                 period.
             user_data: Deletes the auth accounts still to delete.
             clock: Tells the current time.
+            journey_follow_ups: Sends the Journey Follow-ups whose agreed
+                time has come, before any Check-in.
         """
         self._repositories = repositories
         self._post_conversation = post_conversation
@@ -49,9 +53,10 @@ class ScheduledWork:
         self._message_retention = message_retention
         self._user_data = user_data
         self._clock = clock
+        self._journey_follow_ups = journey_follow_ups
 
     def tick(self) -> None:
-        """Process quiet Conversations, rewrite Portraits, send Check-ins, tidy up.
+        """End quiet Conversations, rewrite Portraits, send Follow-ups, Check-ins.
 
         Before the ended Conversations are processed, the one-time
         Intelligence backfill of each User awaiting it is queued, to run in the
@@ -61,8 +66,10 @@ class ScheduledWork:
         messages past the retention period and auth accounts still to delete.
         A Conversation whose processing fails, or an auth account whose
         deletion fails, is tried again on the next tick; the others still go
-        ahead. The platform settings are read once, at the start, for the
-        whole tick.
+        ahead. Journey Follow-ups go before Check-ins: they come first, and a
+        Check-in due soon after one is skipped. The platform settings are
+        read once, at the start, for the whole tick; old data is tidied up
+        last.
         """
         settings = self._repositories.platform_settings.load()
         conversations = self._repositories.conversations
@@ -79,6 +86,7 @@ class ScheduledWork:
             except Exception:
                 logger.exception("Could not process an ended Conversation")
         self._portrait_writer.rewrite_requested(settings)
+        self._journey_follow_ups.send_due(settings)
         self._check_ins.send_due(settings)
         self._message_retention.delete_expired(settings)
         self._user_data.delete_pending_auth_accounts()

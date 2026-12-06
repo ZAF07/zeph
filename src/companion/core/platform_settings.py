@@ -340,6 +340,12 @@ CURIOSITY_KEEPING_PROMPT = Setting("curiosity_keeping_prompt", read_text)
 JOURNEY_JUDGING_MODEL = Setting("journey_judging_model", read_text)
 JOURNEY_JUDGING_THINKING = Setting("journey_judging_thinking", read_on_off)
 JOURNEY_JUDGING_PROMPT = Setting("journey_judging_prompt", read_text)
+JOURNEY_FOLLOW_UP_MODEL = Setting("journey_follow_up_model", read_text)
+JOURNEY_FOLLOW_UP_THINKING = Setting("journey_follow_up_thinking", read_on_off)
+JOURNEY_FOLLOW_UP_PROMPT = Setting("journey_follow_up_prompt", read_text)
+JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW = Setting(
+    "journey_follow_up_check_in_window_hours", read_hours
+)
 JOURNEYS_ACTIVE_AT_ONCE = Setting("journeys_active_at_once", read_whole_number)
 JOURNEY_ASKS_PER_WEEK = Setting("journey_asks_per_week", read_whole_number)
 JOURNEY_PAUSE_AFTER_NO = Setting("journey_pause_after_no_days", read_days)
@@ -1133,6 +1139,40 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         "Journey judging thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_PROMPT.key,
+        "Journey Follow-up prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Journey Follow-up call how to write the message Zeph sends "
+            "at the exact time a User agreed to come back to a Journey step. It "
+            "is given the step, its goal, the time agreed and the possible reason."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_MODEL.key,
+        "Journey Follow-up model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_THINKING.key,
+        "Journey Follow-up thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW.key,
+        "Hours a Check-in waits after a Follow-up",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=168,
+        hint=(
+            "A regular Check-in due within this many hours after a Journey "
+            "Follow-up is skipped, so the User isn't messaged twice; 0 never "
+            "skips. The skip shows in the Check-in Log."
+        ),
     ),
     EditableSetting(
         JOURNEYS_ACTIVE_AT_ONCE.key,
@@ -2096,6 +2136,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=JOURNEY_JUDGING_PROMPT.key,
         model_key=JOURNEY_JUDGING_MODEL.key,
         thinking_key=JOURNEY_JUDGING_THINKING.key,
+    ),
+    CoreService(
+        name="Journey Follow-up",
+        runs_when="At the time agreed",
+        description=(
+            "When the day and time a User agreed to come back to a Journey step "
+            "comes, writes the message Zeph sends, from the step, its goal and "
+            "what was agreed. Not a Check-in: it ignores Quiet Hours and Check-in "
+            "limits, waits during a Check-in Pause, and mid-Conversation is woven "
+            "into the reply instead."
+        ),
+        prompt_key=JOURNEY_FOLLOW_UP_PROMPT.key,
+        model_key=JOURNEY_FOLLOW_UP_MODEL.key,
+        thinking_key=JOURNEY_FOLLOW_UP_THINKING.key,
     ),
     CoreService(
         name="Move Outcome keeping",

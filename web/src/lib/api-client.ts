@@ -696,7 +696,11 @@ export type AdminCheckInChanges = {
 
 /** What a Model Call Log trace was for. */
 export type TraceKind =
-  "message" | "check_in" | "conversation_end" | "portrait_rewrite";
+  | "message"
+  | "check_in"
+  | "conversation_end"
+  | "portrait_rewrite"
+  | "journey_follow_up";
 
 /** Which step of the Companion's work a model call was for. */
 export type ModelStep =
@@ -714,6 +718,7 @@ export type ModelStep =
   | "formulations"
   | "curiosities"
   | "journey_judging"
+  | "journey_follow_up"
   | "move_outcomes"
   | "curiosity_asked_check"
   | "settings_claim_check"

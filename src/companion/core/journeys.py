@@ -19,6 +19,7 @@ from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
 )
+from companion.core.journey_follow_up_rules import describe_covered
 from companion.core.journey_rules import (
     STEP_NAMES,
     WEEK,
@@ -28,6 +29,7 @@ from companion.core.journey_rules import (
     formulation_of,
     is_due_to_ask_again,
     is_paused_by_tier,
+    is_woven_follow_up,
     limits_from,
     may_start_another,
     new_journey,
@@ -41,6 +43,7 @@ from companion.core.journey_rules import (
 )
 from companion.core.knowledge_retrieval import format_knowledge_entry
 from companion.core.life_map import list_life_areas
+from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     Curiosity,
     CuriosityAim,
@@ -52,6 +55,7 @@ from companion.core.models import (
     FormulationStatus,
     Journey,
     JourneyAsk,
+    JourneyFollowUp,
     JourneyStage,
     LearningAim,
     LearningAimPurpose,
@@ -67,6 +71,7 @@ from companion.core.platform_settings import (
     INVITATION_LINES_START_REFLECT,
 )
 from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.timing import local_now
 
 logger = logging.getLogger(__name__)
 
@@ -85,10 +90,22 @@ JOURNEY_STEPS_HEADER = (
     "weigh first. Take one only at an opening: a pause, a topic winding down, "
     "a casual hello, or something they just said that leads there; never "
     "mid-story, upset, busy or leaving. Take at most one, or none. Ask "
-    "toward its goal in your own words, one easy question, never a lecture:"
+    "toward its goal in your own words, one easy question, never a lecture. "
+    "If their own latest message brings one up, even only to put it off, pick "
+    "a day and time or move one, take it with raised_by_user true, so the "
+    "time they pick is kept:"
 )
 ONLY_IF_THEY_RAISE = "Take it only if their own latest message raises this topic."
-FOLLOW_UP_DUE = "The time they agreed for this has come."
+FOLLOW_UP_DUE = (
+    "The time they agreed for this has come: they chose it, so take it in this "
+    "reply, woven in naturally, unless they are upset, busy or leaving; if it "
+    "doesn't fit, it goes on its own once this chat goes quiet."
+)
+ASK_NEW_TIME = (
+    "The time they agreed for this came while their Check-ins were paused, so "
+    "nothing was sent. Take it in this reply if it fits: say you held off, and "
+    "ask, gently, what day and time would suit them now."
+)
 
 
 @dataclass(frozen=True)
@@ -327,12 +344,32 @@ def closeness(first: Sequence[float], second: Sequence[float]) -> float:
     return dot / norms if norms else 0.0
 
 
+def upcoming_note(upcoming_at: datetime, time_zone: str | None) -> str:
+    """Write the note on a step whose agreed time is still to come.
+
+    Args:
+        upcoming_at: The time they agreed.
+        time_zone: The User's IANA time zone.
+
+    Returns:
+        When they agreed to come back to it, and that it may be taken if
+        they raise it, e.g. to move the time.
+    """
+    return (
+        "They agreed to come back to this on "
+        f"{format_local_time(local_now(time_zone, upcoming_at))}; Zeph will "
+        "follow up then. Take it now only if they bring it up, e.g. to move "
+        "that time or to start now."
+    )
+
+
 def describe_offered_step(
     number: int,
     offered: OfferedStep,
     formulation: Formulation | None,
     knowledge: str,
     life_map_known: str,
+    time_zone: str | None = None,
 ) -> str:
     """Write one Journey step as the Reply Plan reads it.
 
@@ -343,21 +380,27 @@ def describe_offered_step(
         knowledge: The Formulation's knowledge, gated by Tier; "" for none.
         life_map_known: What Zeph knows of their life, by area; "" for
             nothing.
+        time_zone: The User's IANA time zone, for an agreed time.
 
     Returns:
         E.g. "[1] Reflect, step Meaning, on the possible reason: ... Goal:
-        ...", with whether its agreed time has come or it may be taken only
-        if they raise it, then the knowledge and the Life Map.
+        ...", with whether its agreed time has come (or came during a
+        pause), is still to come, or it may be taken only if they raise it,
+        then the knowledge and the Life Map.
     """
     about = f", on the possible reason: {formulation.hypothesis}" if formulation else ""
-    notes = [
-        note
-        for note, applies in (
-            (FOLLOW_UP_DUE, offered.follow_up_due),
-            (ONLY_IF_THEY_RAISE, offered.only_if_they_raise),
-        )
-        if applies
-    ]
+    if offered.upcoming_at is not None:
+        notes = [upcoming_note(offered.upcoming_at, time_zone)]
+    else:
+        notes = [
+            note
+            for note, applies in (
+                (ASK_NEW_TIME, offered.ask_new_time),
+                (FOLLOW_UP_DUE, offered.follow_up_due and not offered.ask_new_time),
+                (ONLY_IF_THEY_RAISE, offered.only_if_they_raise),
+            )
+            if applies
+        ]
     lines = [
         f"[{number}] {offered.journey.stage.value.capitalize()}, step "
         f"{STEP_NAMES[offered.step.step]}{about}. Goal: {offered.step.goal}"
@@ -500,8 +543,9 @@ def format_journey_step_for_reply(
     return (
         "Move a Journey forward in this reply, gently, at this opening: ask "
         "toward this goal with one easy question tied to what they just said, "
-        "the way a curious friend would, never a lecture or a label. It is part "
-        f"of the plan: {offered.step.goal}"
+        "the way a curious friend would, never a lecture or a label. If they are "
+        "putting it off or picking a day and time, just agree the time warmly and "
+        f"ask nothing more about it now. It is part of the plan: {offered.step.goal}"
     )
 
 
@@ -643,6 +687,7 @@ class JourneySteering:
                     formulation_of(item.journey, formulations),
                     knowledge.get(item.journey.id, ""),
                     life_map_known,
+                    snapshot.user.time_zone,
                 )
                 for number, item in numbered.items()
             },
@@ -656,6 +701,10 @@ class JourneySteering:
         steps: JourneySteps,
     ) -> None:
         """Keep the step a reply took: the ask, the step in progress, a pause lifted.
+
+        A step Zeph brought up because its agreed time had come is also kept
+        as a Follow-up woven into the reply, so it isn't sent on its own and
+        Check-ins don't ask it again.
 
         Args:
             snapshot: The User the reply went to.
@@ -682,6 +731,31 @@ class JourneySteering:
         if taken.raised_by_user:
             journey = apply_user_raised(journey, now)
         self._repositories.journeys.save(journey)
+        if is_woven_follow_up(offered, taken.raised_by_user):
+            formulation = formulation_of(
+                offered.journey,
+                {
+                    item.id: item
+                    for item in self._repositories.formulations.list_for_user(
+                        snapshot.user.id
+                    )
+                },
+            )
+            self._repositories.journeys.add_woven_follow_up(
+                JourneyFollowUp(
+                    id=uuid4(),
+                    user_id=snapshot.user.id,
+                    journey_step_id=offered.step.id,
+                    covered=describe_covered(
+                        offered.journey,
+                        offered.step,
+                        formulation.hypothesis if formulation else None,
+                    ),
+                    decided_at=now,
+                    woven_in=True,
+                    conversation_id=conversation_id,
+                )
+            )
 
     def _closeness(
         self,

@@ -112,12 +112,18 @@ class OfferedStep:
             User's own latest message raises it: the Journey is paused by
             brush-offs, or Zeph has used up its weekly asks.
         follow_up_due: Whether the time the User agreed for it has come.
+        ask_new_time: Whether that time came during a Check-in Pause, so
+            the Follow-up was held and Zeph asks for a new time.
+        upcoming_at: The time the User agreed for it, still to come; None
+            for none. Taken only if they raise it, e.g. to move the time.
     """
 
     journey: Journey
     step: JourneyStep
     only_if_they_raise: bool
     follow_up_due: bool
+    ask_new_time: bool = False
+    upcoming_at: datetime | None = None
 
 
 def formulation_of(
@@ -247,7 +253,10 @@ def with_step(
 
 
 def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
-    """Mark a step in progress, as a reply takes it; an agreed time is used up.
+    """Mark a step in progress, as a reply or Follow-up takes it.
+
+    An agreed time that has come is used up, with any hold or retry of its
+    Follow-up; one still to come is kept, so its Follow-up still goes.
 
     Args:
         journey: The Journey.
@@ -255,14 +264,22 @@ def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
         now: When it starts.
 
     Returns:
-        The Journey with that step in progress and no agreed time left.
+        The Journey with that step in progress.
     """
     return with_step(
         journey,
         step_id,
         now,
         lambda step: replace(
-            step, status=JourneyStepStatus.IN_PROGRESS, scheduled_at=None
+            step,
+            status=JourneyStepStatus.IN_PROGRESS,
+            scheduled_at=(
+                step.scheduled_at
+                if step.scheduled_at is not None and step.scheduled_at > now
+                else None
+            ),
+            follow_up_held=False,
+            follow_up_retry_at=None,
         ),
     )
 
@@ -279,15 +296,37 @@ def schedule_step(
         now: When it was agreed.
 
     Returns:
-        The Journey with that step in progress at that time.
+        The Journey with that step in progress at that time, any hold or
+        retry of an earlier Follow-up cleared.
     """
     return with_step(
         journey,
         step_id,
         now,
         lambda step: replace(
-            step, status=JourneyStepStatus.IN_PROGRESS, scheduled_at=at
+            step,
+            status=JourneyStepStatus.IN_PROGRESS,
+            scheduled_at=at,
+            follow_up_held=False,
+            follow_up_retry_at=None,
         ),
+    )
+
+
+def hold_follow_up(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+    """Hold a step's Follow-up whose time came during a Check-in Pause.
+
+    Args:
+        journey: The Journey.
+        step_id: The step.
+        now: When it was held.
+
+    Returns:
+        The Journey with that step held: no Follow-up is sent for it, and
+        the next reply is told to ask for a new time.
+    """
+    return with_step(
+        journey, step_id, now, lambda step: replace(step, follow_up_held=True)
     )
 
 
@@ -317,6 +356,8 @@ def reach_step(
             status=JourneyStepStatus.REACHED,
             reached_at=now,
             scheduled_at=None,
+            follow_up_held=False,
+            follow_up_retry_at=None,
             outcome=outcome,
         ),
     )
@@ -338,7 +379,13 @@ def skip_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
         journey,
         step_id,
         now,
-        lambda step: replace(step, status=JourneyStepStatus.SKIPPED, scheduled_at=None),
+        lambda step: replace(
+            step,
+            status=JourneyStepStatus.SKIPPED,
+            scheduled_at=None,
+            follow_up_held=False,
+            follow_up_retry_at=None,
+        ),
     )
 
 
@@ -561,9 +608,10 @@ def offered_step_of(
 
     Returns:
         The offered step; None for a Journey ended, paused after a "no",
-        above the Tier, not started (unless brush-offs pause it), with a
-        next step not wired to prompts yet, or whose agreed time hasn't
-        come.
+        above the Tier, not started (unless brush-offs pause it), or with a
+        next step not wired to prompts yet. A step whose agreed time is
+        still to come is offered only if they raise it, e.g. to move the
+        time.
     """
     if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
         return None
@@ -576,13 +624,20 @@ def offered_step_of(
     if step is None or step.step not in OFFERED_STEPS:
         return None
     if step.scheduled_at is not None and step.scheduled_at > now:
-        return None
+        return OfferedStep(
+            journey=journey,
+            step=step,
+            only_if_they_raise=True,
+            follow_up_due=False,
+            upcoming_at=step.scheduled_at,
+        )
     follow_up_due = step.scheduled_at is not None
     return OfferedStep(
         journey=journey,
         step=step,
         only_if_they_raise=held or (cap_reached and not follow_up_due),
         follow_up_due=follow_up_due,
+        ask_new_time=follow_up_due and step.follow_up_held,
     )
 
 
@@ -654,3 +709,70 @@ def raiser_for(offered: OfferedStep, raised_by_user: bool) -> JourneyAskRaiser:
     if offered.follow_up_due:
         return JourneyAskRaiser.FOLLOW_UP
     return JourneyAskRaiser.ZEPH
+
+
+def wait_to_retry_follow_up(
+    journey: Journey, step_id: UUID, retry_at: datetime, now: datetime
+) -> Journey:
+    """Keep a step's agreed time after the chat channel refused its Follow-up.
+
+    Args:
+        journey: The Journey as it was before the Follow-up.
+        step_id: The step.
+        retry_at: When to try the Follow-up again.
+        now: When it was refused.
+
+    Returns:
+        The Journey with that step waiting until `retry_at`.
+    """
+    return with_step(
+        journey, step_id, now, lambda step: replace(step, follow_up_retry_at=retry_at)
+    )
+
+
+def is_woven_follow_up(offered: OfferedStep, raised_by_user: bool) -> bool:
+    """Say whether a step a reply took was its Follow-up, woven into the reply.
+
+    Args:
+        offered: The step taken.
+        raised_by_user: Whether the User's own latest message raised it.
+
+    Returns:
+        True when Zeph brought it up because its agreed time had come; not
+        when the User raised it, nor when it only asks for a new time.
+    """
+    return (
+        raiser_for(offered, raised_by_user) == JourneyAskRaiser.FOLLOW_UP
+        and not offered.ask_new_time
+    )
+
+
+def follow_up_step_of(
+    journey: Journey, tier: Tier, now: datetime
+) -> JourneyStep | None:
+    """Find the step of a Journey due a Follow-up now, if any.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+        now: The current time.
+
+    Returns:
+        Its next step when the Journey is active, its stage is in the Tier,
+        the step is wired to prompts, its agreed time has come, it isn't
+        held for a Check-in Pause and any retry wait has passed; else None.
+    """
+    if journey.status != JourneyStatus.ACTIVE or is_paused_by_tier(journey, tier):
+        return None
+    step = next_step(journey)
+    if (
+        step is None
+        or step.step not in OFFERED_STEPS
+        or step.scheduled_at is None
+        or step.scheduled_at > now
+        or step.follow_up_held
+    ):
+        return None
+    if step.follow_up_retry_at is not None and step.follow_up_retry_at > now:
+        return None
+    return step

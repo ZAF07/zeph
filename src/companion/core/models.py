@@ -3024,6 +3024,10 @@ class JourneyStep:
         reached_at: When it was reached; None until then.
         outcome: What the User said at this step, in their own words; None
             until it is reached. User Memory: Admins never see it.
+        follow_up_held: Whether its agreed time came during a Check-in
+            Pause: the Follow-up is held and Zeph asks for a new time.
+        follow_up_retry_at: When to try its Follow-up again after the chat
+            channel refused it; None for no wait.
     """
 
     id: UUID
@@ -3036,6 +3040,8 @@ class JourneyStep:
     scheduled_at: datetime | None = None
     reached_at: datetime | None = None
     outcome: str | None = None
+    follow_up_held: bool = False
+    follow_up_retry_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -3088,6 +3094,40 @@ class JourneyAsk:
 
 
 @dataclass(frozen=True)
+class JourneyFollowUp:
+    """A Journey Follow-up: Zeph coming back to a step at the time the User agreed.
+
+    Not a Check-in: it counts toward no Check-in limit. User Memory: Admins
+    never see what it covered or said.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it went to.
+        journey_step_id: The step it was for; None once that step is gone.
+        covered: What it was about, e.g. "Reflect, step Meaning, on the
+            possible reason: ...", so later Check-ins don't ask it again.
+        decided_at: When it was sent, or woven into a reply.
+        message: What was sent on its own; None when it was woven in.
+        woven_in: Whether a reply mid-Conversation brought it up instead of a
+            message of its own.
+        conversation_id: The Conversation it was woven into, or that answers
+            it; None until then.
+        replied_at: When the User replied to one sent on its own; None until
+            then.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_step_id: UUID | None
+    covered: str
+    decided_at: datetime
+    message: str | None = None
+    woven_in: bool = False
+    conversation_id: UUID | None = None
+    replied_at: datetime | None = None
+
+
+@dataclass(frozen=True)
 class Setting[T]:
     """A platform setting's key and how to read its stored value.
 
@@ -3136,6 +3176,7 @@ class TraceKind(StrEnum):
     CHECK_IN = "check_in"
     CONVERSATION_END = "conversation_end"
     PORTRAIT_REWRITE = "portrait_rewrite"
+    JOURNEY_FOLLOW_UP = "journey_follow_up"
 
 
 class ModelStep(StrEnum):
@@ -3155,6 +3196,7 @@ class ModelStep(StrEnum):
     FORMULATIONS = "formulations"
     CURIOSITIES = "curiosities"
     JOURNEY_JUDGING = "journey_judging"
+    JOURNEY_FOLLOW_UP = "journey_follow_up"
     MOVE_OUTCOMES = "move_outcomes"
     CURIOSITY_ASKED_CHECK = "curiosity_asked_check"
     SETTINGS_CLAIM_CHECK = "settings_claim_check"

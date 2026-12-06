@@ -352,6 +352,11 @@ const fieldSections: {
         label: "Days a Journey pauses after a first no",
         unit: "days",
       },
+      {
+        key: "journey_follow_up_check_in_window_hours",
+        label: "Hours a Check-in waits after a Follow-up",
+        unit: "hours",
+      },
     ],
   },
   {

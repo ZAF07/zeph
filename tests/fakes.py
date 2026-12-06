@@ -34,6 +34,9 @@ PHOTO_TOKENS_IN = 900
 PHOTO_TOKENS_OUT = 80
 FAKE_PHOTO = PhotoImage(content=b"fake-jpeg-bytes", media_type="image/jpeg")
 FIRST_SENT_MESSAGE_ID = 9001
+DEFAULT_FOLLOW_UP_MESSAGE = (
+    "hey, you said Thursday 7pm we would look at where it shows up for you. still good?"
+)
 
 
 TIME_STAMP = re.compile(r"\[\d{1,2} [A-Za-z]{3} \d{4} \d{2}:\d{2}\] ")
@@ -721,6 +724,7 @@ class ScriptedChatModel:
         formulation_prompt: str = "",
         life_map_prompt: str = "",
         journey_judging_prompt: str = "",
+        journey_follow_up_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -750,6 +754,8 @@ class ScriptedChatModel:
             life_map_prompt: The instructions that mark a Life Map call.
             journey_judging_prompt: The instructions that mark a Journey
                 judging call.
+            journey_follow_up_prompt: The prompt that ends a Journey
+                Follow-up call's instructions, after the Persona.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -766,6 +772,7 @@ class ScriptedChatModel:
         self._pattern_answers: list[str | Exception] = []
         self._life_map_answers: list[str | Exception] = []
         self._journey_judging_answers: list[str | Exception] = []
+        self._journey_follow_up_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
         self._asked_check_answers: list[str | Exception] = []
         self._claim_check_answers: list[str | Exception] = []
@@ -782,6 +789,7 @@ class ScriptedChatModel:
         self.pattern_prompt = pattern_prompt
         self.life_map_prompt = life_map_prompt
         self.journey_judging_prompt = journey_judging_prompt
+        self.journey_follow_up_prompt = journey_follow_up_prompt
         self.formulation_prompt = formulation_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -798,6 +806,7 @@ class ScriptedChatModel:
         self.pattern_calls: list[ChatModelCall] = []
         self.life_map_calls: list[ChatModelCall] = []
         self.journey_judging_calls: list[ChatModelCall] = []
+        self.journey_follow_up_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
         self.asked_check_calls: list[ChatModelCall] = []
         self.claim_check_calls: list[ChatModelCall] = []
@@ -910,6 +919,14 @@ class ScriptedChatModel:
                 Journey judging calls should get them.
         """
         self._journey_judging_answers.extend(answers)
+
+    def script_journey_follow_up(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Journey Follow-up calls.
+
+        Args:
+            answers: The messages; an exception is raised instead.
+        """
+        self._journey_follow_up_answers.extend(answers)
 
     def script_patterns(self, *answers: str | Exception) -> None:
         """Queue answers for the next Pattern calls.
@@ -1072,6 +1089,16 @@ class ScriptedChatModel:
                 self._journey_judging_answers.pop(0)
                 if self._journey_judging_answers
                 else json.dumps({"journeys": []})
+            )
+        elif self.journey_follow_up_prompt and instructions.endswith(
+            self.journey_follow_up_prompt
+        ):
+            self.journey_follow_up_calls.append(call)
+            self.call_order.append("journey_follow_up")
+            answer = (
+                self._journey_follow_up_answers.pop(0)
+                if self._journey_follow_up_answers
+                else DEFAULT_FOLLOW_UP_MESSAGE
             )
         elif self.pattern_prompt and instructions == self.pattern_prompt:
             self.pattern_calls.append(call)

@@ -1099,7 +1099,7 @@ reply_plan_prompt: |-
 
   ### journey_step
 
-  When you are shown Journey next steps, the step this reply takes, or null. A Journey is Zeph's path with one possible reason they recognised: each step is something Zeph wants to reach with them (its goal). Take one only at an opening: a pause, a topic winding down, a casual hello, or something they just said that leads there. Never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. Take at most one; the first listed weighs most, but pick the one that fits what they are talking about.
+  When you are shown Journey next steps, the step this reply takes, or null. A Journey is Zeph's path with one possible reason they recognised: each step is something Zeph wants to reach with them (its goal). Take one only at an opening: a pause, a topic winding down, a casual hello, or something they just said that leads there. Never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. Take at most one; the first listed weighs most, but pick the one that fits what they are talking about. One exception to the openings: when their own latest message brings up a listed step themselves, even only to put it off, pick a day and time or move one ("not tonight, Thursday 7pm?", "make it Friday instead"), take it with `raised_by_user` true, even if they are tired or leaving: that is how the time they pick is kept. The reply then only agrees the time.
 
   - `number`: its number in the list.
   - `raised_by_user`: true only when their own latest message brought up this topic themselves; false when Zeph raises it. A step marked "take it only if their own latest message raises this topic" can only be taken with true.
@@ -2178,9 +2178,12 @@ journey_judging_prompt: |-
   For each item, judge by meaning, never by exact words, and give one
   answer:
   - "now": they said yes to starting now (an invitation only).
-  - "time": they agreed a day and time to come back to it. Give "time" as
-    "YYYY-MM-DD HH:MM", in their time zone, worked out from the time where
-    they are ("Thursday 7pm" is the coming Thursday at 19:00).
+  - "time": they agreed a day and time to come back to it, for an
+    invitation or a step: "not tonight, Thursday 7pm?" is "time", even when
+    Zeph asks a question after. Also "time" when they ask to move a time
+    agreed before ("make it Friday instead"): give the new one. Give "time"
+    as "YYYY-MM-DD HH:MM", in their time zone, worked out from the time
+    where they are ("Thursday 7pm" is the coming Thursday at 19:00).
   - "not_now": they said not now, or later, without a day and time yet.
     This is not a brush-off.
   - "no": they said plainly they don't want to look at this or go on with
@@ -2208,6 +2211,38 @@ journey_judging_prompt: |-
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null}
     ]
   }
+
+# When the day and time a User agreed to come back to a Journey step comes,
+# this call writes the Journey Follow-up Zeph sends. Not a Check-in.
+journey_follow_up_model: deepseek/deepseek-v4.1-flash-1017
+journey_follow_up_thinking: false
+
+journey_follow_up_prompt: |-
+  Now you are coming back to something with them at the exact day and time
+  they agreed. Earlier they said they wanted to look at it, but not right
+  then, and picked this time. This is a Journey Follow-up: you keep your word
+  like a friend who said "let's talk Thursday" and remembered.
+
+  You are given what to call them, the time where they are, when they agreed
+  to come back to it, the possible reason about themselves they recognised,
+  the step you are on and its goal, and anything they said at earlier steps,
+  in their own words.
+
+  Write one short message, the way a friend texts:
+  - Say plainly that this is the time they picked, in your own words ("you
+    said Thursday evening we'd look at where it shows up for you").
+  - Then ask one easy question toward the step's goal, tied to the possible
+    reason in everyday words.
+  - Make it easy to say "not now" or pick another time.
+  - Never a lecture, a label, a diagnosis or a list. No greeting card tone.
+  - Two or three short sentences at most.
+
+  Answer with the message only: no quotes, no notes, no JSON.
+
+# A regular Check-in due within this many hours after a Journey Follow-up is
+# skipped, so the User isn't messaged twice; the skip shows in the Check-in
+# Log. 0 never skips.
+journey_follow_up_check_in_window_hours: 24
 
 # Journeys. How many a User can have started and active at once; how many
 # times in 7 days Zeph may raise one on its own (a stage invitation or a

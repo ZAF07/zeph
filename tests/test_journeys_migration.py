@@ -10,6 +10,7 @@ from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
 SEED_PROMPTS_BEFORE_0144 = Path(__file__).parent / "seed_prompts_before_0144"
+SEED_PROMPTS_BEFORE_0145 = Path(__file__).parent / "seed_prompts_before_0145"
 
 
 def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
@@ -98,3 +99,96 @@ def test_the_downgrade_drops_the_journey_tables_and_the_curiosity_key(
         "declined_journeys",
     }
     assert "curiosities_journey_step_id_fkey" not in constraints
+
+
+def test_existing_steps_are_neither_held_nor_waiting_after_the_follow_up_migration(
+    engine: Engine, database_url: str
+) -> None:
+    downgrade_to(database_url, "0144")
+    try:
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO users (id, auth_id, email, created_at) VALUES "
+                    "(gen_random_uuid(), 'user_old', 'old@example.com', now())"
+                )
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO journeys (id, user_id, stage, status, created_at, "
+                    "updated_at) SELECT gen_random_uuid(), id, 'reflect', 'active', "
+                    "now(), now() FROM users WHERE auth_id = 'user_old'"
+                )
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO journey_steps (id, journey_id, position, stage, "
+                    "step, status, goal, scheduled_at, updated_at) SELECT "
+                    "gen_random_uuid(), id, 0, 'reflect', 'meaning', 'in_progress', "
+                    "'Where it shows up.', now(), now() FROM journeys"
+                )
+            )
+    finally:
+        migrate(database_url)
+
+    with engine.connect() as connection:
+        [step] = connection.execute(
+            text("SELECT follow_up_held, follow_up_retry_at FROM journey_steps")
+        ).all()
+        follow_ups = connection.execute(
+            text("SELECT count(*) FROM journey_follow_ups")
+        ).scalar_one()
+    assert (step.follow_up_held, step.follow_up_retry_at) == (False, None)
+    assert follow_ups == 0
+
+
+def test_the_follow_up_settings_load_with_their_starting_values(
+    seeded_settings: dict[str, Any],
+) -> None:
+    assert seeded_settings["journey_follow_up_check_in_window_hours"] == 24
+    assert seeded_settings["journey_follow_up_thinking"] is False
+    assert "exact day and time" in seeded_settings["journey_follow_up_prompt"]
+
+
+def test_the_follow_up_migration_reloads_judging_and_reply_plan_prompts_if_unedited(
+    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
+) -> None:
+    downgrade_to(database_url, "0144")
+    try:
+        store_prompts(
+            engine,
+            {
+                key: (SEED_PROMPTS_BEFORE_0145 / f"{key}.txt").read_text()
+                for key in ("journey_judging_prompt", "reply_plan_prompt")
+            },
+        )
+    finally:
+        migrate(database_url)
+    seed_platform_settings(engine, SEED_FILE)
+
+    for key in ("journey_judging_prompt", "reply_plan_prompt"):
+        stored = stored_setting(engine, key)
+        assert stored == seeded_settings[key]
+        assert "make it Friday instead" in stored
+
+
+def test_the_follow_up_migration_keeps_prompts_an_admin_edited(
+    engine: Engine, database_url: str
+) -> None:
+    downgrade_to(database_url, "0144")
+    try:
+        store_prompts(
+            engine,
+            {
+                "journey_judging_prompt": "Our own judging prompt.",
+                "reply_plan_prompt": "Our own Reply Plan prompt.",
+            },
+        )
+    finally:
+        migrate(database_url)
+    seed_platform_settings(engine, SEED_FILE)
+
+    assert stored_setting(engine, "journey_judging_prompt") == (
+        "Our own judging prompt."
+    )
+    assert stored_setting(engine, "reply_plan_prompt") == "Our own Reply Plan prompt."

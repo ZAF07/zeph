@@ -12,6 +12,7 @@ from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     FORMULATION_PROMPT,
+    JOURNEY_FOLLOW_UP_PROMPT,
     JOURNEY_JUDGING_PROMPT,
     LIFE_MAP_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
@@ -38,6 +39,9 @@ CANNED_REPLY = "That sounds like a lot. What part of it is weighing on you most?
 CANNED_PORTRAIT = "Someone busy at work who likes to talk things through."
 CANNED_PHOTO_DESCRIPTION = "A photo of a mug of tea on a wooden table."
 CANNED_CHECK_IN = "hey, just thinking of you. how's today going?"
+CANNED_FOLLOW_UP = (
+    "hey, you said now would be a good time to come back to this. still up for it?"
+)
 FALLBACK_NEED = "Be heard"
 
 
@@ -49,6 +53,7 @@ class CallShape(StrEnum):
     REPLY_PLAN = "reply plan"
     REPLY = "reply"
     CHECK_IN = "check-in"
+    JOURNEY_FOLLOW_UP = "journey follow-up"
     BROUGHT_UP_CHECK = "brought-up check"
     SETTINGS_CLAIM_CHECK = "settings claim check"
     CURIOSITY_ASKED_CHECK = "curiosity asked check"
@@ -78,8 +83,8 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     """Tell which model call this is, from the prompts in Platform settings.
 
     Most calls use one prompt as their whole instructions. The Reply Plan
-    ends with its prompt after the Outlook, and a Check-in with its prompt
-    after the Persona. Anything else is a reply.
+    ends with its prompt after the Outlook, and a Check-in and a Journey
+    Follow-up with their prompts after the Persona. Anything else is a reply.
 
     Args:
         instructions: The call's instructions.
@@ -114,6 +119,9 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     check_in_prompt = settings.get(CHECK_IN_PROMPT)
     if check_in_prompt and instructions.endswith(check_in_prompt):
         return CallShape.CHECK_IN
+    follow_up_prompt = settings.get(JOURNEY_FOLLOW_UP_PROMPT)
+    if follow_up_prompt and instructions.endswith(follow_up_prompt):
+        return CallShape.JOURNEY_FOLLOW_UP
     return CallShape.REPLY
 
 
@@ -269,6 +277,8 @@ class LoadTestChatModel:
                 return reply_plan_answer(self._first_need())
             case CallShape.CHECK_IN:
                 return self._check_in_answer(history)
+            case CallShape.JOURNEY_FOLLOW_UP:
+                return CANNED_FOLLOW_UP
             case CallShape.BROUGHT_UP_CHECK | CallShape.SETTINGS_CLAIM_CHECK:
                 return "no"
             case CallShape.CURIOSITY_ASKED_CHECK:

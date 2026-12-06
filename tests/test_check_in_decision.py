@@ -14,6 +14,7 @@ from companion.core.check_in_decision import (
     HoldBack,
     HoldBackReason,
     SkipForDailyLimit,
+    SkipForFollowUp,
     decide_check_in,
     next_due_after_change,
     next_due_after_check_in,
@@ -24,10 +25,12 @@ from companion.core.features import feature_statuses, switches_for_everyone
 from companion.core.models import (
     CheckInFrequency,
     CheckInKind,
+    CheckInNowRequest,
     CheckInSettings,
     Conversation,
     Feature,
     FeatureSwitch,
+    JourneyFollowUp,
     ModelCallTrace,
     PlatformSettings,
     Tier,
@@ -68,6 +71,7 @@ RULES = CheckInRules(
     ignore_threshold=3,
     curiosity_check_ins_per_week=1,
     kinds=(HELLO, PHOTO_LOOK_BACK, WONDERING),
+    follow_up_window=timedelta(hours=24),
 )
 NEXT_DUE = WAS_DUE_AT + timedelta(hours=24)
 
@@ -136,6 +140,7 @@ def facts(
         "has_due_curiosity": False,
         "curiosity_check_ins_this_week": 0,
         "last_sent_at": None,
+        "recent_follow_ups": (),
     }
     return CheckInFacts(snapshot=snapshot, **(defaults | changes))
 
@@ -626,3 +631,64 @@ def test_next_due_after_quiet_hours_move(
     expected: datetime | None,
 ) -> None:
     assert next_due_after_quiet_hours_move(before, time_zone, now) == expected
+
+
+def follow_up(hours_ago: float) -> JourneyFollowUp:
+    """A Journey Follow-up sent some hours before NOW."""
+    return JourneyFollowUp(
+        id=uuid4(),
+        user_id=uuid4(),
+        journey_step_id=uuid4(),
+        covered="Reflect, step Meaning, on the possible reason: They please.",
+        decided_at=NOW - timedelta(hours=hours_ago),
+        message="hey, it's Thursday 7pm",
+    )
+
+
+def test_a_check_in_due_within_the_window_after_a_follow_up_is_skipped() -> None:
+    sent = follow_up(hours_ago=2)
+
+    plan = decide_check_in(facts(recent_follow_ups=(sent,)), RULES, NOW)
+
+    assert plan == SkipForFollowUp(next_due_at=NEXT_DUE)
+
+
+def test_the_skip_keeps_the_next_due_time_until_the_window_ends() -> None:
+    sent = follow_up(hours_ago=0)
+
+    plan = decide_check_in(facts(recent_follow_ups=(sent,)), RULES, NOW)
+
+    assert plan == SkipForFollowUp(next_due_at=NOW + timedelta(hours=24))
+
+
+def test_outside_the_window_the_check_in_model_is_asked() -> None:
+    plan = decide_check_in(facts(recent_follow_ups=(follow_up(25),)), RULES, NOW)
+
+    assert isinstance(plan, AskModel)
+
+
+def test_hold_backs_come_before_the_follow_up_skip() -> None:
+    plan = decide_check_in(
+        facts(check_ins={"paused": True}, recent_follow_ups=(follow_up(2),)),
+        RULES,
+        NOW,
+    )
+
+    assert plan == HoldBack(HoldBackReason.PAUSED, retry_at=None)
+
+
+def test_a_check_in_now_is_not_skipped_for_a_follow_up() -> None:
+    plan = decide_check_in(
+        facts(
+            check_ins={
+                "check_in_now": CheckInNowRequest(
+                    requested_by=uuid4(), requested_at=NOW
+                )
+            },
+            recent_follow_ups=(follow_up(2),),
+        ),
+        RULES,
+        NOW,
+    )
+
+    assert isinstance(plan, AskModel)

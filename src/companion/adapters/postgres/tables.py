@@ -745,7 +745,14 @@ journey_steps = Table(
     Column("reached_at", DateTime(timezone=True)),
     Column("outcome", Text),
     Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("follow_up_held", Boolean, nullable=False, server_default="false"),
+    Column("follow_up_retry_at", DateTime(timezone=True)),
     UniqueConstraint("journey_id", "step", name="uq_journey_steps_journey_step"),
+    Index(
+        "ix_journey_steps_scheduled_at",
+        "scheduled_at",
+        postgresql_where=text("scheduled_at IS NOT NULL"),
+    ),
     CheckConstraint(
         "status IN ('pending', 'in_progress', 'reached', 'skipped')",
         name="ck_journey_steps_status",
@@ -770,6 +777,35 @@ declined_journeys = Table(
         index=True,
     ),
     Column("declined_at", DateTime(timezone=True), nullable=False),
+)
+
+journey_follow_ups = Table(
+    "journey_follow_ups",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "journey_step_id",
+        Uuid,
+        ForeignKey("journey_steps.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("covered", Text, nullable=False),
+    Column("decided_at", DateTime(timezone=True), nullable=False),
+    Column("message", Text),
+    Column("woven_in", Boolean, nullable=False, server_default="false"),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+    ),
+    Column("replied_at", DateTime(timezone=True)),
+    Index("ix_journey_follow_ups_user_id_decided_at", "user_id", "decided_at"),
 )
 
 journey_asks = Table(

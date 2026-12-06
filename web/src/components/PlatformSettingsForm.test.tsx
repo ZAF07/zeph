@@ -134,6 +134,7 @@ const settings: AdminSettings = {
   journeys_active_at_once: seeded(2),
   journey_asks_per_week: seeded(3),
   journey_pause_after_no_days: seeded(30),
+  journey_follow_up_check_in_window_hours: seeded(24),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",
@@ -429,15 +430,25 @@ describe("PlatformSettingsForm", () => {
     const pause = screen.getByLabelText(
       "Days a Journey pauses after a first no",
     );
+    const followUpWindow = screen.getByLabelText(
+      "Hours a Check-in waits after a Follow-up",
+    );
     const startReflect = screen.getByLabelText(
       /Invitation lines: start Reflect/,
     );
-    for (const field of [active, perWeek, pause, startReflect]) {
+    for (const field of [
+      active,
+      perWeek,
+      pause,
+      followUpWindow,
+      startReflect,
+    ]) {
       expect(journeys).toContainElement(field);
     }
     expect(active).toHaveValue(2);
     expect(perWeek).toHaveValue(3);
     expect(pause).toHaveValue(30);
+    expect(followUpWindow).toHaveValue(24);
     expect(startReflect).toHaveValue(
       "Want to look at what this means for you? Now, or another day?\nFancy exploring where it shows up for you?",
     );

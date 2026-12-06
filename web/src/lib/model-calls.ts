@@ -26,6 +26,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "formulations", label: "Formulations" },
   { id: "curiosities", label: "Curiosities" },
   { id: "journey_judging", label: "Journey judging" },
+  { id: "journey_follow_up", label: "Journey Follow-up" },
   { id: "move_outcomes", label: "Move Outcomes" },
   { id: "curiosity_asked_check", label: "Curiosity asked check" },
   { id: "settings_claim_check", label: "Settings claim check" },
@@ -38,6 +39,7 @@ const traceKindLabels: Record<TraceKind, string> = {
   check_in: "Check-in",
   conversation_end: "Conversation end",
   portrait_rewrite: "Portrait rewrite",
+  journey_follow_up: "Journey Follow-up",
 };
 
 /**

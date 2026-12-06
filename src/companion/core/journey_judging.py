@@ -169,17 +169,19 @@ def list_items_raised(
     return dict(enumerate(items, start=1))
 
 
-def describe_item(number: int, item: JourneyItem) -> str:
+def describe_item(number: int, item: JourneyItem, time_zone: str | None) -> str:
     """Write one Journey item as the judging call reads it.
 
     Args:
         number: Its number.
         item: The item.
+        time_zone: The User's IANA time zone, for a time agreed earlier.
 
     Returns:
         E.g. "[1] Stage invitation: start Reflect, on the possible reason:
         ..." or "[2] Step Meaning of Reflect, on the possible reason: ...
-        Goal: ...".
+        Goal: ...", with any time still to come they agreed for the step
+        and how to move it.
     """
     about = (
         f", on the possible reason: {item.formulation.hypothesis}"
@@ -194,9 +196,16 @@ def describe_item(number: int, item: JourneyItem) -> str:
             else f"start {stage}"
         )
         return f"[{number}] Stage invitation: {kind}{about}."
+    agreed = (
+        " They agreed to come back to it on "
+        f"{format_local_time(local_now(time_zone, item.step.scheduled_at))}; if "
+        'they asked to move that, answer "time" with the new day and time.'
+        if item.step.scheduled_at is not None
+        else ""
+    )
     return (
         f"[{number}] Step {STEP_NAMES[item.step.step]} of {stage}{about}. "
-        f"Goal: {item.step.goal}"
+        f"Goal: {item.step.goal}{agreed}"
     )
 
 
@@ -219,7 +228,7 @@ def describe_items_to_judge(
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
-        describe_item(number, item) for number, item in items.items()
+        describe_item(number, item, time_zone) for number, item in items.items()
     )
     return (
         f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"

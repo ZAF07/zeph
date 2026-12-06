@@ -36,6 +36,7 @@ from companion.core.models import (
     HelplineDetails,
     Journey,
     JourneyAsk,
+    JourneyFollowUp,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
@@ -1424,10 +1425,115 @@ class JourneyRepository(Protocol):
         ...
 
     def delete_for_user(self, user_id: UUID) -> None:
-        """Delete all of a User's Journeys.
+        """Delete all of a User's Journeys and their Follow-ups.
 
         Args:
             user_id: The User's ID.
+        """
+        ...
+
+    def list_with_due_follow_ups(self, now: datetime) -> list[Journey]:
+        """List the active Journeys with a step whose agreed time has come.
+
+        Held steps and steps waiting to retry are left out.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            Those Journeys with all their steps, the first made first.
+        """
+        ...
+
+    def hold_follow_up(
+        self, journey: Journey, step_id: UUID, read_at: datetime
+    ) -> None:
+        """Save a Journey whose step's Follow-up is held, if its time is unchanged.
+
+        Args:
+            journey: The Journey with the step held.
+            step_id: The step.
+            read_at: The step's agreed time as read; nothing is saved if it
+                changed since.
+        """
+        ...
+
+    def add_follow_up(
+        self, follow_up: JourneyFollowUp, journey: Journey, read_at: datetime
+    ) -> bool:
+        """Save a Follow-up about to be sent, with its step started, at once.
+
+        Args:
+            follow_up: The Follow-up.
+            journey: Its Journey with the step started.
+            read_at: The step's agreed time as read; nothing is saved if it
+                changed since, e.g. because a reply took the step already.
+
+        Returns:
+            True if it was saved.
+        """
+        ...
+
+    def undo_follow_up(self, follow_up_id: UUID, journey: Journey) -> None:
+        """Take back a Follow-up the chat channel refused, its step as it should be.
+
+        Args:
+            follow_up_id: The Follow-up.
+            journey: Its Journey, with the step's agreed time back and a
+                time to retry.
+        """
+        ...
+
+    def remove_follow_up(self, follow_up_id: UUID) -> None:
+        """Delete a Follow-up that never arrived, e.g. the User blocked the bot.
+
+        Args:
+            follow_up_id: The Follow-up.
+        """
+        ...
+
+    def add_woven_follow_up(self, follow_up: JourneyFollowUp) -> None:
+        """Keep a Follow-up a reply wove in mid-Conversation.
+
+        Args:
+            follow_up: The Follow-up, woven in.
+        """
+        ...
+
+    def list_follow_ups_for_users(
+        self, user_ids: Sequence[UUID], since: datetime
+    ) -> dict[UUID, list[JourneyFollowUp]]:
+        """List each User's Follow-ups since a time, in one query.
+
+        Args:
+            user_ids: The Users.
+            since: The earliest time to include.
+
+        Returns:
+            Each User's Follow-ups, newest first; a User with none is left
+            out.
+        """
+        ...
+
+    def claim_follow_up_reply(
+        self,
+        user_id: UUID,
+        conversation_id: UUID,
+        replied_at: datetime,
+        sent_since: datetime,
+    ) -> JourneyFollowUp | None:
+        """Mark the User's newest Follow-up sent on its own replied, if it can be.
+
+        Args:
+            user_id: The User.
+            conversation_id: The new Conversation that answers it.
+            replied_at: When they replied.
+            sent_since: One sent at or before this can't get a reply.
+
+        Returns:
+            The Follow-up they replied to; None if their newest one sent on
+            its own was replied to already, sent too long ago, or they have
+            none.
         """
         ...
 

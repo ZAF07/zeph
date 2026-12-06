@@ -259,7 +259,8 @@ def add_observation_with_its_pattern(
 def add_journey(
     connection: Connection, user_id: str, formulation_id: UUID, clock: FakeClock
 ) -> None:
-    """Give a User a Journey with a step raised once, and a stage they declined."""
+    """Give a User a Journey with a step raised once and followed up, and a stage
+    they declined."""
     journey_id, step_id = uuid4(), uuid4()
     conversation_id = connection.execute(
         text("SELECT id FROM conversations WHERE user_id = :user_id LIMIT 1"),
@@ -296,6 +297,14 @@ def add_journey(
             ":now, 'zeph')"
         ),
         values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_follow_ups (id, user_id, journey_step_id, covered, "
+            "decided_at, message) VALUES (:follow_up_id, :user_id, :step_id, "
+            "'Reflect, step Meaning', :now, 'you said Thursday 7pm')"
+        ),
+        values | {"follow_up_id": uuid4()},
     )
     connection.execute(
         text(

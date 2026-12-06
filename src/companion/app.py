@@ -44,6 +44,7 @@ from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
+from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journeys import JourneyInviter, JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
@@ -454,6 +455,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         ),
         user_data=user_data_service,
         clock=dependencies.clock,
+        journey_follow_ups=JourneyFollowUps(
+            repositories=dependencies.repositories,
+            user_snapshots=user_snapshots,
+            chat_model=chat_model,
+            chat_channel=typing_keeper,
+            clock=dependencies.clock,
+        ),
     )
 
     @asynccontextmanager

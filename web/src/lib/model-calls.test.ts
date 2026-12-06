@@ -27,6 +27,8 @@ describe("model call labels", () => {
     expect(traceKindLabel("conversation_end")).toBe("Conversation end");
     expect(modelStepLabel("portrait")).toBe("User Portrait");
     expect(traceKindLabel("portrait_rewrite")).toBe("Portrait rewrite");
+    expect(modelStepLabel("journey_follow_up")).toBe("Journey Follow-up");
+    expect(traceKindLabel("journey_follow_up")).toBe("Journey Follow-up");
   });
 
   it("writes short times in milliseconds and longer ones in seconds", () => {

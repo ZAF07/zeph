@@ -12,8 +12,10 @@ from companion.core.journey_rules import (
     apply_brush_off,
     apply_no,
     apply_user_raised,
+    hold_follow_up,
     is_due_to_ask_again,
     is_started,
+    is_woven_follow_up,
     may_start_another,
     new_journey,
     next_step,
@@ -325,10 +327,26 @@ def test_an_agreed_time_that_has_come_is_offered_even_over_the_cap() -> None:
     assert not offered.only_if_they_raise
 
 
-def test_a_step_whose_agreed_time_hasnt_come_is_not_offered() -> None:
-    later = accept_invitation(reflect_journey(), NOW, NOW + timedelta(days=1))
+def test_a_step_whose_agreed_time_hasnt_come_is_offered_only_if_they_raise_it() -> None:
+    later_at = NOW + timedelta(days=1)
+    later = accept_invitation(reflect_journey(), NOW, later_at)
 
-    assert offer([later]) == []
+    [offered] = offer([later])
+
+    assert offered.only_if_they_raise
+    assert not offered.follow_up_due
+    assert offered.upcoming_at == later_at
+
+
+def test_a_follow_up_held_in_a_pause_is_offered_to_ask_for_a_new_time() -> None:
+    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(hours=2))
+    held = hold_follow_up(due, due.steps[0].id, NOW)
+
+    [offered] = offer([held], cap_reached=True)
+
+    assert offered.follow_up_due
+    assert offered.ask_new_time
+    assert not offered.only_if_they_raise
 
 
 def test_no_step_above_the_users_tier_is_offered() -> None:
@@ -412,6 +430,57 @@ def test_taking_a_step_at_its_agreed_time_uses_the_time_up() -> None:
     [offered] = offer([taken], cap_reached=True)
     assert not offered.follow_up_due
     assert offered.only_if_they_raise
+
+
+def test_taking_a_step_before_its_agreed_time_keeps_the_time() -> None:
+    later_at = NOW + timedelta(days=1)
+    later = accept_invitation(reflect_journey(), NOW, later_at)
+
+    taken = start_step(later, later.steps[0].id, NOW)
+
+    assert taken.steps[0].scheduled_at == later_at
+
+
+def test_taking_or_rescheduling_a_held_step_clears_the_hold_and_retry() -> None:
+    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(hours=2))
+    step_id = due.steps[0].id
+    held = replace(
+        hold_follow_up(due, step_id, NOW),
+        steps=tuple(
+            replace(step, follow_up_retry_at=NOW) if step.id == step_id else step
+            for step in hold_follow_up(due, step_id, NOW).steps
+        ),
+    )
+    new_time = NOW + timedelta(days=2)
+
+    for changed in (
+        start_step(held, step_id, NOW),
+        schedule_step(held, step_id, new_time, NOW),
+    ):
+        assert not changed.steps[0].follow_up_held
+        assert changed.steps[0].follow_up_retry_at is None
+    assert schedule_step(held, step_id, new_time, NOW).steps[0].scheduled_at == (
+        new_time
+    )
+
+
+@pytest.mark.parametrize(
+    ("follow_up_due", "ask_new_time", "raised_by_user", "expected"),
+    [
+        (True, False, False, True),
+        (True, False, True, False),
+        (True, True, False, False),
+        (False, False, False, False),
+    ],
+)
+def test_only_a_follow_up_zeph_brings_up_at_its_time_counts_as_woven_in(
+    follow_up_due: bool, ask_new_time: bool, raised_by_user: bool, expected: bool
+) -> None:
+    offered = replace(
+        offered_step(0), follow_up_due=follow_up_due, ask_new_time=ask_new_time
+    )
+
+    assert is_woven_follow_up(offered, raised_by_user) == expected
 
 
 def test_brush_offs_count_per_step_and_clear_when_a_step_is_reached() -> None:

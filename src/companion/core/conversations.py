@@ -10,6 +10,9 @@ from companion.core.models import (
     CheckIn,
     Conversation,
     ConversationMessage,
+    JourneyAsk,
+    JourneyAskRaiser,
+    JourneyFollowUp,
     LibrarySticker,
     MessageDirection,
     MessageKind,
@@ -345,7 +348,8 @@ class ConversationService:
         new Conversation started within the reply window of the User's
         newest Check-in answers it: it starts with that Check-in and any
         Shared Photo sent with it, so the reply has them as context, and the
-        Check-in is marked replied.
+        Check-in is marked replied. Likewise for their newest Journey
+        Follow-up sent on its own, whose step then counts as raised in it.
 
         Args:
             user_id: The User.
@@ -372,7 +376,47 @@ class ConversationService:
         )
         if check_in is not None:
             self._start_with_check_in(conversation.id, check_in)
+        follow_up = self._repositories.journeys.claim_follow_up_reply(
+            user_id,
+            conversation.id,
+            replied_at=now,
+            sent_since=now - settings.get(CHECK_IN_REPLY_WINDOW),
+        )
+        if follow_up is not None:
+            self._start_with_follow_up(conversation.id, follow_up, now)
         return conversation.id
+
+    def _start_with_follow_up(
+        self, conversation_id: UUID, follow_up: JourneyFollowUp, now: datetime
+    ) -> None:
+        """Save a Journey Follow-up to the new Conversation that answers it.
+
+        Its step counts as raised in this Conversation by the Follow-up, so
+        the Journey is judged when it ends.
+
+        Args:
+            conversation_id: The Conversation that answers it.
+            follow_up: The Follow-up it answers.
+            now: When the User replied.
+        """
+        if follow_up.message is not None:
+            self._save(
+                conversation_id,
+                MessageDirection.OUTGOING,
+                follow_up.message,
+                sent_at=follow_up.decided_at,
+            )
+        if follow_up.journey_step_id is None:
+            return
+        self._repositories.journeys.record_ask(
+            follow_up.user_id,
+            JourneyAsk(
+                journey_step_id=follow_up.journey_step_id,
+                conversation_id=conversation_id,
+                asked_at=now,
+                raised_by=JourneyAskRaiser.FOLLOW_UP,
+            ),
+        )
 
     def _start_with_check_in(self, conversation_id: UUID, check_in: CheckIn) -> None:
         """Save a Check-in and any Shared Photo sent with it to a new Conversation.

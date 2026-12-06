@@ -417,3 +417,14 @@ If the log does say "Kept the stored …" for one (you edited it after 6 Dec 202
 2. `reply_plan_prompt`: in the `learning_aim` section, after the `changed_because` line, add the seed's `purpose`, `area` and `formulation` lines; add `"purpose": "natural_chat", "area": null, "formulation": null` to `learning_aim` in the JSON shape, and the seed's three types to the `learning_aim` line under it.
 
 Without them, new Curiosities from the keeping step mostly have no life area, and Learning Aims have no purpose, so code doesn't save them (it logs "A new … Curiosity was not saved"). Life Map, Share and Explore Curiosities that code writes are not affected.
+
+### 0145: Journey Follow-ups, and agreed times are kept (6 Dec 2026)
+
+0145 changes `journey_judging_prompt` and `reply_plan_prompt` (understand-reflect-act issue 08). Each reloads only if you never edited it. The new `journey_follow_up_prompt` loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` (hash `e5d5eab1…`) is the seed text 0139 replaces, so 0139 removes it and the new seed loads whole, with the 0139, 0141, 0144 and 0145 changes. Prod has no `journey_judging_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. `journey_judging_prompt`: replace the `"time"` bullet with the seed's, which says "time" is for an invitation or a step ("not tonight, Thursday 7pm?" is "time", even when Zeph asks a question after) and also for moving a time agreed before ("make it Friday instead").
+2. `reply_plan_prompt`: in the `journey_step` section, after "…pick the one that fits what they are talking about.", add the seed's sentences that start "One exception to the openings". If your prompt has no `journey_step` section (it is older than 0144), copy the whole section from the seed, and `"journey_step": null` and its line under the JSON shape.
+
+Without them, a User who answers "not now, Thursday 7pm" to a Journey step (not an invitation) can have that time judged "not reached" and lost, so no Follow-up is sent. Times agreed to a stage invitation still work.
