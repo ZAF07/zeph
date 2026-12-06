@@ -1,0 +1,1392 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "people-pleasing",
+    "name": "People-pleasing",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "A lasting habit of putting other people's wishes and approval ahead of your own needs: a strong concern with pleasing others and keeping things smooth, and finding it hard to say no. Unlike ordinary kindness, the care comes at the cost of the self, with your own needs and views pushed aside.",
+    "explanation": "From the inside it can feel like being on duty: tracking how everyone else feels, saying yes before thinking, and keeping quiet about what you want so nobody is upset. Often it comes from real care, and from worry that saying no or disagreeing will hurt someone or strain the relationship. Giving in can seem to bring quick relief, but people can end up stretched thin, quietly resentful, or unsure what they want for themselves. Zeph could explore what the person fears would happen if they said no, whose reactions they watch most closely, what they gave up the last time they went along with something, and what they would choose if nobody else's feelings were in play.",
+    "mechanism": "Research on related patterns suggests a loop. When someone leans on other people's approval for their sense of worth, they tend to get overinvolved in others' lives and neglect their own needs. Faced with a request or a disagreement, they worry the other person will feel hurt or that the relationship will be strained, and that worry goes with wanting to appease and giving in; giving in may ease the worry for a moment, and it keeps things smooth. The pattern also goes with feeling less satisfied with what they agreed to, getting worse deals for themselves, getting less support and asking for help less, and more distress. Most of this evidence comes from one-time surveys, so it shows links, not that people-pleasing causes the distress.",
+    "components": [
+      {
+        "name": "Putting others first at your own cost",
+        "description": "Getting caught up in other people's problems and needs while your own needs, rest and wishes get neglected."
+      },
+      {
+        "name": "Leaning on others for your sense of worth",
+        "description": "Feeling okay about yourself mainly when others approve of you, so their reactions matter more than your own judgment."
+      },
+      {
+        "name": "Giving in to avoid strain",
+        "description": "Saying yes, conceding or going along with things because of worry that the other person would be hurt or the relationship strained."
+      },
+      {
+        "name": "Silencing yourself",
+        "description": "Holding back your own thoughts, feelings and needs in close relationships to avoid conflict or losing the relationship."
+      },
+      {
+        "name": "A divided self",
+        "description": "Looking calm and agreeable on the outside while feeling angry or hurt on the inside."
+      }
+    ],
+    "indicators": [
+      "says yes to requests they don't want to take on, then feels stretched or resentful",
+      "keeps helping others even when they are exhausted or ill",
+      "stays quiet about a disagreement with a partner or friend \"so as not to rock the boat\"",
+      "eats, drinks or goes along with plans because someone else seems to want them to, then feels unhappy with the choice",
+      "gives away more than they meant to when agreeing pay, a price or chores, to avoid tension",
+      "says they smiled and went along with it while fuming inside",
+      "calls putting their own needs first \"selfish\"",
+      "rarely asks for help or support even when they are struggling"
+    ],
+    "applicability": [
+      "When a person describes saying yes to things they didn't want to do, and finding it hard to say no at work, with friends, family or a partner.",
+      "When they describe keeping quiet about what they think or want so that nobody is upset, then feeling resentful or unseen.",
+      "When they say they worry someone will be hurt or annoyed if they turn them down, disagree or ask for something for themselves.",
+      "When they talk about being worn out from looking after everyone else while their own needs go unmet, or about rarely asking for help."
+    ],
+    "limitations": [
+      "\"People-pleasing\" is an everyday term. Researchers have only recently built questionnaires for it directly; most findings come from close neighbours: sociotropy (a strong need to please others and be approved of), unmitigated communion (caring for others while neglecting yourself) and self-silencing (holding back your own thoughts and needs to keep a relationship), that overlap but are not the same. Zeph should treat it as a possible pattern to explore, never as a label for who the person is.",
+      "Myth: people-pleasers are just very nice people. Research separates it from kindness and from agreeableness (a broad trait of being warm and cooperative): caring balanced with some concern for yourself goes with well-being, while the self-neglecting kind does not. Zeph should not treat someone's generosity or warmth as people-pleasing; it is the cost to the self that marks it.",
+      "Often confused with ordinary sacrifice in relationships. In couples, being willing to sacrifice goes with better well-being, though actually making sacrifices goes slightly with worse personal well-being, and costly ones more so. Choosing to give something up for someone is not, on its own, people-pleasing.",
+      "Myth: people-pleasing is a \"fawn\" trauma response, so a people-pleaser must have been traumatised. Fawning (placating a threat to stay safe) was named by a therapist in a 2013 popular book and has been little tested; that does not make it false, but people-pleasing has other possible routes and is not a sign of trauma. Zeph must never suggest or infer trauma or abuse from it.",
+      "\"Codependency\" is a debated idea from addiction treatment and self-help; its definitions have widened over time and the evidence for it is limited. Zeph should not use it as another name for people-pleasing.",
+      "People-pleasing overlaps with anxious attachment and rejection sensitivity: all three involve worry about how others will react, and they can go together. People-pleasing centres on giving in and putting others first, and it shows with colleagues, acquaintances and strangers too, not only close relationships. Anxious attachment centres on fear of losing the people closest to you, and rejection sensitivity on anxiously expecting rejection. Zeph should check which fits the person's own words, and not assume one from another.",
+      "Most evidence is from one-time questionnaires, largely with students, so the links with low mood and distress do not show that people-pleasing causes them. Zeph should never tell someone their people-pleasing is making them depressed.",
+      "Gender differences are small and inconsistent, and the self-silencing questionnaire was built with women and works less well for men. Theories tie the pattern to how girls are raised, but that is a theory, not a settled finding, and the popular idea that girls lose their voice in adolescence was not supported in the studies that tested it. Zeph must never assume someone's gender from this pattern.",
+      "Little is known about how this develops: the evidence is adults recalling childhood in single studies, mostly of women, and no study follows the pattern from childhood into adult life. Zeph never suggests or guesses where someone's people-pleasing came from beyond the routes listed, and offers those only as possibilities, never as causes or as reasons to blame a parent.",
+      "The philosophy route is Mary Wollstonecraft's view, an argument about how girls were raised in the 1700s, not a tested finding, and she wrote about girls and women only. Zeph offers it as one philosopher's view, never as research or as the reason someone is this way, and never assumes a person's gender or upbringing from it."
+    ],
+    "aliases": [
+      "people pleaser",
+      "being a people-pleaser",
+      "approval-seeking",
+      "can't say no",
+      "sociotropy",
+      "unmitigated communion",
+      "self-silencing",
+      "silencing the self"
+    ],
+    "origins": [
+      {
+        "route": "A very protective mother, as remembered",
+        "looked_like": "Looking back, some people remember their mother as very protective while they were growing up: keeping a close watch, doing things for them and slow to let them handle things alone. This comes from one study, where it showed up in women, and it rests on memories that today's habits can colour, so it is only a possibility to explore, never a cause or a reason to blame.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "route": "Being raised to see pleasing others as your job",
+        "looked_like": "On Mary Wollstonecraft's view, a child who is taught from young that their task is to be pleasing, and to see themselves through other people's eyes, can grow up \"always on the watch to please\" and find it hard to form their own judgment or sense of worth. She was writing about how girls were raised in the 1700s, so this is a philosopher's argument, not a tested finding.",
+        "fact_check_id": "FC-028"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "kuang-2025",
+      "title": "The Mental Health Implications of People-Pleasing: Psychometric Properties and Latent Profiles of the Chinese People-Pleasing Questionnaire",
+      "authors": [
+        "Xiaoxue Kuang",
+        "Hui Li",
+        "Weiliang Luo",
+        "Jinxin Zhu",
+        "Fen Ren"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1002/pchj.70016",
+      "url": "https://doi.org/10.1002/pchj.70016",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PsyCh Journal"
+      }
+    },
+    {
+      "key": "exline-2012",
+      "title": "People-Pleasing Through Eating: Sociotropy Predicts Greater Eating in Response to Perceived Social Pressure",
+      "authors": [
+        "Julie J. Exline",
+        "Anne L. Zell",
+        "Ellen Bratslavsky",
+        "Michelle Hamilton",
+        "Anne Swenson"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2012.31.2.169",
+      "url": "https://doi.org/10.1521/jscp.2012.31.2.169",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "fritz-helgeson-1998",
+      "title": "Distinctions of unmitigated communion from communion: Self-neglect and overinvolvement with others.",
+      "authors": [
+        "Heidi L. Fritz",
+        "Vicki S. Helgeson"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.75.1.121",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.121",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "helgeson-fritz-1998",
+      "title": "A Theory of Unmitigated Communion",
+      "authors": [
+        "Vicki S. Helgeson",
+        "Heidi L. Fritz"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1207/s15327957pspr0203_2",
+      "url": "https://doi.org/10.1207/s15327957pspr0203_2",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "helgeson-fritz-2000",
+      "title": "The Implications of Unmitigated Agency and Unmitigated Communion for Domains of Problem Behavior",
+      "authors": [
+        "Vicki S. Helgeson",
+        "Heidi L. Fritz"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1111/1467-6494.00125",
+      "url": "https://doi.org/10.1111/1467-6494.00125",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "amanatullah-2008",
+      "title": "Negotiators who give too much: Unmitigated communion, relational anxieties, and economic costs in distributive and integrative bargaining.",
+      "authors": [
+        "Emily T. Amanatullah",
+        "Michael W. Morris",
+        "Jared R. Curhan"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0012612",
+      "url": "https://doi.org/10.1037/a0012612",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "jack-brody-sikov-2026",
+      "title": "Advancing the Next Generation of Research on Self-Silencing and Depression: A Narrative Review and Synthesis of Three Decades of Research",
+      "authors": [
+        "Dana C. Jack",
+        "Leslie R. Brody",
+        "Jennifer Sikov"
+      ],
+      "publication_year": 2026,
+      "type": "review",
+      "doi": "10.1007/s11199-025-01637-8",
+      "url": "https://doi.org/10.1007/s11199-025-01637-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Sex Roles"
+      }
+    },
+    {
+      "key": "le-2018",
+      "title": "Communal motivation and well-being in interpersonal relationships: An integrative review and meta-analysis.",
+      "authors": [
+        "Bonnie M. Le",
+        "Emily A. Impett",
+        "Edward P. Lemay",
+        "Amy Muise",
+        "Konstantin O. Tskhay"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000133",
+      "url": "https://doi.org/10.1037/bul0000133",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "robins-1994",
+      "title": "The personal style inventory: Preliminary validation studies of new measures of sociotropy and autonomy",
+      "authors": [
+        "Clive J. Robins",
+        "Jon Ladd",
+        "Joan Welkowitz",
+        "Paul H. Blaney",
+        "Rolando Diaz",
+        "Gary Kutcher"
+      ],
+      "publication_year": 1994,
+      "type": "journal_article",
+      "doi": "10.1007/bf02239408",
+      "url": "https://doi.org/10.1007/bf02239408",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Psychopathology and Behavioral Assessment"
+      }
+    },
+    {
+      "key": "jack-dill-1992",
+      "title": "The Silencing the Self Scale: Schemas of Intimacy Associated With Depression in Women",
+      "authors": [
+        "Dana Crowley Jack",
+        "Diana Dill"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1111/j.1471-6402.1992.tb00242.x",
+      "url": "https://doi.org/10.1111/j.1471-6402.1992.tb00242.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Women Quarterly"
+      }
+    },
+    {
+      "key": "rajeev-jain-2025",
+      "title": "Exploring the Relationship Between Childhood Maltreatment, Self-Esteem, and Silencing the Self in India",
+      "authors": [
+        "Theertha Rajeev",
+        "Gagan Jain"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s40653-025-00719-9",
+      "url": "https://doi.org/10.1007/s40653-025-00719-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Child & Adolescent Trauma"
+      }
+    },
+    {
+      "key": "shulman-2018",
+      "title": "Changes in Self-Silencing From Adolescence to Emerging Adulthood and Associations With Relationship Quality and Coping With Relationship Stressors",
+      "authors": [
+        "Shmuel Shulman",
+        "Jerika C. Norona",
+        "Miri Scharf",
+        "Ido Ziv",
+        "Deborah P. Welsh"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1017/jrr.2018.20",
+      "url": "https://doi.org/10.1017/jrr.2018.20",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Relationships Research"
+      }
+    },
+    {
+      "key": "pintea-gatea-2021",
+      "title": "The Relationship Between Self-Silencing and Depression: A Meta-Analysis",
+      "authors": [
+        "Sebastian Pintea",
+        "Andreea Gatea"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1521/jscp.2021.40.4.333",
+      "url": "https://doi.org/10.1521/jscp.2021.40.4.333",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "aube-2008",
+      "title": "Balancing Concern for Other With Concern for Self: Links Between Unmitigated Communion, Communion, and Psychological Well-Being",
+      "authors": [
+        "Jennifer Aubé"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2007.00481.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2007.00481.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "remen-2002",
+      "title": "Gender Differences in the Construct Validity of the Silencing the Self Scale",
+      "authors": [
+        "Anna L. Remen",
+        "Dianne L. Chambless",
+        "Thomas L. Rodebaugh"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1111/1471-6402.00053",
+      "url": "https://doi.org/10.1111/1471-6402.00053",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Women Quarterly"
+      }
+    },
+    {
+      "key": "honor-howard-payne-2025",
+      "title": "Embedding Fawning: A Feminist Grounded Theory of Trauma Survival in Clinical Practice",
+      "authors": [
+        "Christine Honor",
+        "Lynlee Howard-Payne"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.22426/876581wlfpij",
+      "url": "https://doi.org/10.22426/876581wlfpij",
+      "publisher": "Australian Counselling Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Australian Counselling Research Journal",
+        "author_note": "Crossref lists the second author's given name as \"Dr Lynlee\"; \"Dr\" is a title, not part of her name, so it is left out."
+      }
+    },
+    {
+      "key": "bailey-2023",
+      "title": "Appeasement: replacing Stockholm syndrome as a definition of a survival strategy",
+      "authors": [
+        "Rebecca Bailey",
+        "Jaycee Dugard",
+        "Stefanie F. Smith",
+        "Stephen W. Porges"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1080/20008066.2022.2161038",
+      "url": "https://doi.org/10.1080/20008066.2022.2161038",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Psychotraumatology"
+      }
+    },
+    {
+      "key": "woolard-2023",
+      "title": "What is 'fawning'? How is it related to trauma and the 'fight or flight' response?",
+      "authors": [
+        "Alix Woolard"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://theconversation.com/what-is-fawning-how-is-it-related-to-trauma-and-the-fight-or-flight-response-205024",
+      "publisher": "The Conversation",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "The Conversation",
+        "date": "2023-07-06"
+      }
+    },
+    {
+      "key": "otani-2012",
+      "title": "Parental overprotection increases sociotropy with gender specificity in parents and recipients",
+      "authors": [
+        "Koichi Otani",
+        "Akihito Suzuki",
+        "Mitsuhiro Kamata",
+        "Yoshihiko Matsumoto",
+        "Naoshi Shibuya",
+        "Ryoichi Sadahiro",
+        "Masanori Enokido"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2011.09.033",
+      "url": "https://doi.org/10.1016/j.jad.2011.09.033",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "stafford-2001",
+      "title": "Is Codependency a Meaningful Concept?",
+      "authors": [
+        "Linda L. Stafford"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1080/01612840121607",
+      "url": "https://doi.org/10.1080/01612840121607",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Issues in Mental Health Nursing"
+      }
+    },
+    {
+      "key": "bacon-2018",
+      "title": "The Lived Experience of Codependency: an Interpretative Phenomenological Analysis",
+      "authors": [
+        "Ingrid Bacon",
+        "Elizabeth McKay",
+        "Frances Reynolds",
+        "Anne McIntyre"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1007/s11469-018-9983-8",
+      "url": "https://doi.org/10.1007/s11469-018-9983-8",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Mental Health and Addiction",
+        "volume_year": 2020
+      }
+    },
+    {
+      "key": "dear-roberts-2005",
+      "title": "Validation of the Holyoake Codependency Index",
+      "authors": [
+        "Greg E. Dear",
+        "Clare M. Roberts"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.3200/jrlp.139.4.293-314",
+      "url": "https://doi.org/10.3200/jrlp.139.4.293-314",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Psychology"
+      }
+    },
+    {
+      "key": "harter-1998",
+      "title": "Level of voice among female and male high school students: Relational context, support, and gender orientation.",
+      "authors": [
+        "Susan Harter",
+        "Patricia L. Waters",
+        "Nancy R. Whitesell",
+        "Diana Kastelic"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.34.5.892",
+      "url": "https://doi.org/10.1037/0012-1649.34.5.892",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "impett-2008",
+      "title": "Girls' relationship authenticity and self-esteem across adolescence.",
+      "authors": [
+        "Emily A. Impett",
+        "Lynn Sorsoli",
+        "Deborah Schooler",
+        "James M. Henson",
+        "Deborah L. Tolman"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.44.3.722",
+      "url": "https://doi.org/10.1037/0012-1649.44.3.722",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "righetti-2020",
+      "title": "The link between sacrifice and relational and personal well-being: A meta-analysis.",
+      "authors": [
+        "Francesca Righetti",
+        "John K. Sakaluk",
+        "Ruddy Faure",
+        "Emily A. Impett"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000297",
+      "url": "https://doi.org/10.1037/bul0000297",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "wollstonecraft-1792",
+      "title": "A Vindication of the Rights of Woman",
+      "authors": [
+        "Mary Wollstonecraft"
+      ],
+      "publication_year": 1792,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/3420",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Public-domain text, read on Project Gutenberg."
+      }
+    },
+    {
+      "key": "rousseau-emile",
+      "title": "Emile, or Education",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1762,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/5427",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Barbara Foxley",
+        "note": "Public-domain Foxley translation (Everyman, 1911), read on Project Gutenberg. Cited as the plan Wollstonecraft criticises, not as an endorsed view."
+      }
+    },
+    {
+      "key": "slegers-2025",
+      "title": "Localized and Isolated: Mary Wollstonecraft and Adam Smith on the Rich, Women, and Public Opinion",
+      "authors": [
+        "Roos Slegers"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1017/S0265052525100423",
+      "url": "https://doi.org/10.1017/S0265052525100423",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Philosophy and Policy"
+      }
+    },
+    {
+      "key": "sep-wollstonecraft",
+      "title": "Mary Wollstonecraft",
+      "authors": [
+        "Sylvana Tomaselli"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/wollstonecraft/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-04-16",
+        "entry_updated": "2025-02-22"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "People-pleasing is a habit of putting other people's wishes and approval ahead of your own needs: a strong concern with pleasing others and keeping things smooth, and finding it hard to say no.",
+      "scope": "Adults, mostly students, in China and the US; drawn from three related research lines.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"People-pleasing\" itself has only recently been measured directly; the shared core comes from neighbouring ideas that overlap but are not the same."
+      ],
+      "evidence": [
+        {
+          "source": "kuang-2025",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes people-pleasing as putting the needs and wishes of others ahead of one's own.",
+          "source_excerpt": "People-pleasing involves prioritizing the needs and desires of others over one's own needs and desires"
+        },
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines sociotropy as excessive concern with pleasing others, winning approval and keeping relationships smooth.",
+          "source_excerpt": "excessive concern with pleasing others, winning approval, and maintaining smooth and harmonious relationships"
+        },
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines unmitigated communion as a focus on others to the exclusion of the self.",
+          "source_excerpt": "a focus on others to the exclusion of the self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "\"People-pleasing\" is an everyday term. Researchers have only recently built questionnaires for it directly; most research studies it through close neighbours (sociotropy, unmitigated communion and self-silencing) which overlap but are not the same.",
+      "scope": "The research literature as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Grouping the three neighbours under one everyday label is a synthesis; no single source maps all three onto people-pleasing.",
+        "Self-silencing is mostly about romantic partners; people-pleasing is broader."
+      ],
+      "evidence": [
+        {
+          "source": "kuang-2025",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "Builds and tests a people-pleasing questionnaire with 2,203 Chinese students, showing the term is only now measured directly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Title and introduction",
+          "evidence_summary": "Studies people-pleasing through sociotropy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "amanatullah-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Studies negotiators who give too much through unmitigated communion.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes self-silencing as silencing your own thoughts and feelings and putting others' needs first.",
+          "source_excerpt": "silence their thoughts and feelings, prioritize others' needs, and judge themselves through external standards"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Unmitigated communion is a focus on others to the exclusion of yourself: getting overinvolved in other people's problems while neglecting your own needs. It is different from communion, which is ordinary, healthy caring for others.",
+      "scope": "Adults and teenagers in US studies; defined mainly by one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Defined and measured mainly by one research group."
+      ],
+      "evidence": [
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Separates unmitigated communion, marked by overinvolvement with others and neglect of the self, from communion, a positive caring orientation.",
+          "source_excerpt": "overinvolvement with others and a neglect of the self"
+        },
+        {
+          "source": "helgeson-fritz-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sets out the theory of unmitigated communion as involvement with others to the exclusion of the self.",
+          "source_excerpt": "a focus on and involvement with others to the exclusion of the self"
+        },
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Uses unmitigated communion as care for others without concern for the self, and finds it differs from balanced care.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "Sociotropy is a strong concern with pleasing others, winning approval and keeping relationships smooth; its questionnaire includes \"I feel I have to be nice to other people\" and \"It is hard for me to say no to other people's requests.\"",
+      "scope": "Adults, from research on vulnerability to low mood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Items quoted as printed in a later paper; the original scale paper was not opened."
+      ],
+      "evidence": [
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Introduction and Method",
+          "evidence_summary": "Gives the definition of sociotropy and quotes the two questionnaire items.",
+          "source_excerpt": "It is hard for me to say no to other people's requests"
+        },
+        {
+          "source": "robins-1994",
+          "stance": "supports",
+          "source_locator": "Whole paper (metadata only)",
+          "evidence_summary": "The validation paper for the Personal Style Inventory, the sociotropy questionnaire.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "Self-silencing is holding back your thoughts, feelings and needs in close relationships for fear of conflict or losing the relationship. Its four parts: judging yourself through others' eyes, care as self-sacrifice, silencing yourself, and a divided self.",
+      "scope": "Mostly women and romantic relationships; used across many countries.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The questionnaire was built on women."
+      ],
+      "evidence": [
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introduces the Silencing the Self Scale as measuring beliefs about how to make and keep closeness.",
+          "source_excerpt": "schemas about how to make and maintain intimacy"
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews 126 studies; describes silencing thoughts and feelings and putting others' needs first.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rajeev-jain-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists the four parts: external self-judgment, care as self-sacrifice, silencing to avoid conflict, and a gap between inner and outer self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "shulman-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes holding back thoughts and opinions for fear that saying them would end the relationship.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "In unmitigated communion, relying on others for your sense of worth goes with getting overinvolved in their lives and neglecting your own needs, and these two account statistically for its link with distress.",
+      "scope": "US adults and students; four studies from one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Based on statistical patterns in self-report data from one lab; it does not show cause."
+      ],
+      "evidence": [
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four studies, reliance on others for self-esteem went with overinvolvement and self-neglect, which accounted for the link with distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helgeson-fritz-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Traces the problems of unmitigated communion to putting others' needs above one's own and depending on others for esteem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Giving in seems driven by worry about the relationship: in studies of related patterns, people went into negotiations anxious about straining the relationship and planned bigger concessions, and believing someone would feel hurt went with more giving in.",
+      "scope": "US students and business executives; two labs, one paper each.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study rests on recalled real-life situations."
+      ],
+      "evidence": [
+        {
+          "source": "amanatullah-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The effect of unmitigated communion on worse outcomes ran through anxiety about relationship strain and plans to concede more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Study 2",
+          "evidence_summary": "Sociotropy predicted a sense the other would feel threatened if refused, more worry, a wish to appease and giving in.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In a lab study of 109 US students, those higher in sociotropy ate more sweets only when they believed a peer wanted them to. In a second study, it went with giving in to pressure to eat, and giving in went with feeling less satisfied afterwards.",
+      "scope": "US undergraduates; one paper.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small-to-moderate effects; the second study used people's memories of real situations."
+      ],
+      "evidence": [
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Sociotropy linked with eating only when a peer seemed to want it; in 149 students, giving in went with less satisfaction.",
+          "source_excerpt": "but only in cases where people believed that a peer wanted them to eat"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Across several studies, including with business executives, unmitigated communion predicted making concessions to avoid straining relationships, which lowered people's own outcomes; this was separate from agreeableness.",
+      "scope": "US students and executives in negotiation tasks; one paper.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Full text and effect sizes were not seen."
+      ],
+      "evidence": [
+        {
+          "source": "amanatullah-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated communion predicted concessions to avoid relationship strain and lower outcomes, distinct from agreeableness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "A review of 100 studies (26,645 people) found caring for others goes with better relationships, but only care balanced by some concern for yourself goes with personal well-being; the self-neglecting kind did not.",
+      "scope": "Mostly adults in Western studies; pooled correlations.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational studies with small effects."
+      ],
+      "evidence": [
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only general and partner-specific communal motivation, not unmitigated communal motivation, linked with greater personal well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Self-silencing goes with low mood, measured on depression questionnaires, at a moderate level in a review of 42 studies (10,108 people); most studies measured both at one time, so it shows a link, not a cause.",
+      "scope": "Mostly women and students; results vary with age, sexual orientation and education.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlations only; results differ between studies."
+      ],
+      "evidence": [
+        {
+          "source": "pintea-gatea-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 42 studies finds a moderate correlation (r = .39) between self-silencing and depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews self-silencing as a link between social and relational settings and depression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "People-pleasing is not just agreeableness: in a large Chinese student sample a new people-pleasing questionnaire was barely linked to agreeableness, and unmitigated communion predicted giving in beyond agreeableness.",
+      "scope": "Chinese university students from one province; US negotiation studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The Chinese study has some internal inconsistencies and only students."
+      ],
+      "evidence": [
+        {
+          "source": "kuang-2025",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Agreeableness was near zero with the total people-pleasing score and weakly negative with the behaviour part.",
+          "source_excerpt": null
+        },
+        {
+          "source": "amanatullah-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated communion can be told apart from agreeableness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "Unmitigated communion goes with getting less support from others and being reluctant to ask for help, which its authors trace to putting others' needs first and depending on others for esteem.",
+      "scope": "US adults; one lab's summary paper.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Rests on the construct's own authors; the data behind it were not seen."
+      ],
+      "evidence": [
+        {
+          "source": "helgeson-fritz-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links unmitigated communion to a lack of support from others and reluctance to ask for help.",
+          "source_excerpt": "a lack of support from others, a reluctance to ask others for help"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Most evidence is from one-time self-report questionnaires, largely with students, so the links with depression and distress do not show that people-pleasing causes them.",
+      "scope": "The research literature as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "aube-2008",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Notes earlier work relied on one-time self-report of unmitigated communion and distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kuang-2025",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Says including only university students limits how far the findings apply.",
+          "source_excerpt": "The inclusion of only university students restricts the generalizability of our findings"
+        },
+        {
+          "source": "pintea-gatea-2021",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The meta-analysis pools correlations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "The self-silencing questionnaire was built from work with women; its structure holds less well for men, and for men it may partly measure wanting to avoid closeness instead.",
+      "scope": "US undergraduates and samples of women.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale came from a study of depressed women and was tested in three samples of women.",
+          "source_excerpt": null
+        },
+        {
+          "source": "remen-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 187 women and 169 men, evidence for the scale was weaker for men and partly reflected avoiding closeness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Gender differences are small and inconsistent: some studies find women score slightly higher on sociotropy, and theories tie these patterns to how girls are raised, but that is a theory, not a settled finding.",
+      "scope": "Mostly US and Western samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study tests the upbringing theory over time."
+      ],
+      "evidence": [
+        {
+          "source": "exline-2012",
+          "stance": "supports",
+          "source_locator": "Introduction and Study 1",
+          "evidence_summary": "Says consistent gender differences have not been found; gender did not predict sociotropy in Study 1.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helgeson-fritz-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Offers sex role socialisation as one possible explanation and speculates on origins.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes the theory proposed that traditional gender roles foster self-silencing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "The popular \"fawn response\" (placating a threat to stay safe) was named by a therapist in a 2013 popular book; it has been little tested and is not part of the standard trauma models. That does not mean it is false.",
+      "scope": "Trauma theory and counselling practice.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No review of the evidence on fawning exists; this rests on a small qualitative study, a theory paper and a news article."
+      ],
+      "evidence": [
+        {
+          "source": "honor-howard-payne-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Says dominant trauma theory stresses fight, flight and freeze and overlooks fawning.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bailey-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes appeasement on theoretical grounds, without testing it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "woolard-2023",
+          "stance": "supports",
+          "source_locator": "Article text",
+          "evidence_summary": "Says the term was coined by Pete Walker in a 2013 book and there is not yet much research.",
+          "source_excerpt": "there isn't yet much research on this response"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Myth: people-pleasing is a fawn trauma response, so a people-pleaser must have been traumatised. Fawning is little tested, and people-pleasing has other possible routes; it is not a sign that someone went through trauma.",
+      "scope": "Popular and social-media claims.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The correction rests on a lack of evidence, not on a study testing it."
+      ],
+      "evidence": [
+        {
+          "source": "honor-howard-payne-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fawning is not part of formal trauma theory or training.",
+          "source_excerpt": null
+        },
+        {
+          "source": "otani-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The studied route for sociotropy is an ordinary difference in upbringing, not trauma.",
+          "source_excerpt": null
+        },
+        {
+          "source": "woolard-2023",
+          "stance": "supports",
+          "source_locator": "Article text",
+          "evidence_summary": "Lists people-pleasing as one way fawning can show and says research is limited.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "\"Codependency\" is a debated idea from addiction treatment and self-help; its definitions have widened over time and the evidence for it is limited, so it should not be used as a stand-in for people-pleasing.",
+      "scope": "Clinical and self-help use of the term.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The critiques were read as abstracts."
+      ],
+      "evidence": [
+        {
+          "source": "stafford-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Definitions have become increasingly inclusive, probably from the self-help movement; reviews doubts about the idea's validity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bacon-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls codependency a complex and debatable concept with inconclusive evidence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dear-roberts-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes clinicians use the model despite limited evidence for it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Myth: girls lose their voice when they reach adolescence. A US high-school study found no gender gap or decline in voice, and in a girls-only study girls' honesty in relationships rose from age 13 to 17.",
+      "scope": "US high-school students.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "One study is a single snapshot; the other has no boys and measures authenticity, not self-silencing."
+      ],
+      "evidence": [
+        {
+          "source": "harter-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no gender differences and no decline in voice among female teenagers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "impett-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 183 girls over three waves, authenticity in relationships and self-esteem rose from 8th to 12th grade.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Myth: people-pleasers are just very nice people. Research separates people-pleasing from kindness and agreeableness: caring balanced with self-concern goes with well-being, while the self-neglecting kind does not.",
+      "scope": "Mostly adults in Western studies.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Correlational evidence."
+      ],
+      "evidence": [
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated care is not linked with personal well-being; balanced care is.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated communion differs from communion through self-neglect and distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "amanatullah-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated communion is distinct from agreeableness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "In one Japanese study of 416 healthy adults, women who remembered their mother as more overprotective while growing up scored higher on sociotropy; no such link was found in men.",
+      "scope": "Healthy Japanese adults; one study.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Adults' memories of childhood, which current mood and habits can colour, measured at one time; it shows a possible route, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "otani-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In females, higher sociotropy was related to higher recalled maternal protection; no link in males.",
+          "source_excerpt": "In females, higher levels of sociotropy were related to higher maternal protection"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "On Mary Wollstonecraft's view, answering Rousseau, a child raised to see pleasing others as her task, and taught to see herself through others' eyes, grows up \"always on the watch to please\" and finds it hard to form her own judgment or sense of worth.",
+      "scope": "A philosopher's argument about girls' education in the 1700s.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not tested evidence; written about girls and women only."
+      ],
+      "evidence": [
+        {
+          "source": "wollstonecraft-1792",
+          "stance": "supports",
+          "source_locator": "Chapters 2-4",
+          "evidence_summary": "Argues women taught only to please grow up living to please and depending on others.",
+          "source_excerpt": "only taught to please, women are always on the watch to please"
+        },
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book V",
+          "evidence_summary": "The plan Wollstonecraft answers: girls raised to please and ruled by what people think of them.",
+          "source_excerpt": "are controlled by 'What will people think of you?'"
+        },
+        {
+          "source": "slegers-2025",
+          "stance": "supports",
+          "source_locator": "Section on Wollstonecraft",
+          "evidence_summary": "Reads Wollstonecraft as saying women are taught from young to see themselves through others' eyes, which blocks an independent sense of worth.",
+          "source_excerpt": "taught from a young age to look at themselves always through the eyes of others"
+        },
+        {
+          "source": "sep-wollstonecraft",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Describes her criticism of raising girls as playthings and her wish that their sense of worth come from self-command.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Little is known about how people-pleasing develops: the origin evidence is adults recalling childhood or teenagers reporting on the present, in single studies, mostly of women and girls; no study follows it from childhood into adult life.",
+      "scope": "The research literature as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study follows it from childhood\" is an absence found in this search, not a reviewed conclusion."
+      ],
+      "evidence": [
+        {
+          "source": "otani-2012",
+          "stance": "supports",
+          "source_locator": "Introduction and Discussion",
+          "evidence_summary": "The one cleared route is retrospective and in women only; the authors note few studies of developmental origins.",
+          "source_excerpt": "few studies which examined the developmental origins"
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports contexts and correlates of self-silencing, not developmental studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "shulman-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The only long-run study starts at age 16 and shows continuity, not origins.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "The philosophical origin route is one philosopher's argument about how girls were educated in the 1700s, not a tested finding, and it was written about girls and women only.",
+      "scope": "Wollstonecraft's writings.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "slegers-2025",
+          "stance": "supports",
+          "source_locator": "Section on Wollstonecraft",
+          "evidence_summary": "Reads the Vindication as a critique of women's education and conduct books of her time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-wollstonecraft",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "Places the argument in her writings on women's education.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "In couples, being willing to sacrifice goes with better well-being, but actually making sacrifices goes slightly with worse personal well-being, and costly sacrifices more so. This is about sacrifice, not people-pleasing itself.",
+      "scope": "Couples in mostly Western studies; pooled correlations.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small correlational effects; used only to tell people-pleasing apart from ordinary sacrifice."
+      ],
+      "evidence": [
+        {
+          "source": "righetti-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Willingness to sacrifice linked with better well-being; actual sacrifice slightly with worse personal well-being; costs more so.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T03:39:09.860799+00:00"
+  }
+}

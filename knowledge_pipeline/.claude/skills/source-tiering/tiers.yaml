@@ -44,6 +44,7 @@ domains:
     - loebclassics.com
     - suttacentral.net
     - accesstoinsight.org
+    - journals.vu.lt # Vilnius University Press open journals (e.g. Problemos, a peer-reviewed philosophy journal)
   "2":
     - plato.stanford.edu
     - iep.utm.edu
@@ -182,9 +183,13 @@ domains:
     - merton.bellarmine.edu # Thomas Merton Center (Bellarmine University) digital files: scans of published books; tier the item
     - katjavogt.github.io # Katja Vogt (Columbia philosopher) own site: author copies of published papers and chapters; tier the item (a Brill volume chapter = T2)
     - research-repository.st-andrews.ac.uk # University of St Andrews repository: author copies of papers; tier the deposited item (a journal article = its journal's tier)
+    - research-repository.uwa.edu.au # University of Western Australia repository: abstract pages and author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - asset.library.wisc.edu # University of Wisconsin-Madison library assets: hosts PhD dissertations; tier the item (an unpublished dissertation = T4; a chapter later published in a journal = that journal's tier)
     - kar.kent.ac.uk # Kent Academic Repository (University of Kent): author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - web.ics.purdue.edu # Purdue University personal and course pages: hosts copies of papers; tier the item it holds
+    - web.stanford.edu # Stanford University lab and personal pages: author copies of papers (e.g. Whitmer & Gotlib 2011, Cognitive Therapy and Research); tier the item it holds
+    - web.sas.upenn.edu # University of Pennsylvania lab pages (redirects to a wpmucdn file host): author copies of papers (e.g. Stade & Ruscio 2022, Clinical Psychological Science); tier the item it holds
+    - so03.tci-thaijo.org # Thai Journals Online (ThaiJO): hosts many Thai journals of mixed standing; tier the journal (e.g. Journal of International Buddhist Studies College, a university journal; check its review status)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
