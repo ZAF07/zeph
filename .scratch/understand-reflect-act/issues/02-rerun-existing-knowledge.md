@@ -214,3 +214,10 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `cognitive-reappraisal` written, lint PASS → critic round 1. `loving-kindness` round-1 fixes done → critic round 2.
 - `self-compassion` DOI gate PASS on retry (36 DOIs) → writer when a slot frees. `behavioural-activation` critic round 1: REVISE (2 missing sources, FC-040/FC-047) → back to writer.
 - Owner approved and `./kp approve`d `loving-kindness` (v2, no targets). Practices done: 2/17.
+- `behavioural-activation` critic round 2 PASS, lint PASS → owner review. `cognitive-reappraisal` critic round 1 REVISE (foroughi-2021 DOI only in metadata); I fixed it (top-level doi + ledger line cites the DOI), audit and lint PASS → owner review.
+- `body-scan` fact-check done (FC-024 to FC-038), both gates pass (I ran them). Target experiential-avoidance keep hedged (design only, FC-034/035). Dose FC-025 (trial protocols). My defaults on fact-checker's questions: no unsourced "see a doctor for worrying symptoms", no "practise at a more awake time". → writer. (Tried adding prefix 10.5664 to tiers.yaml; it clashed with the T2 guideline rating, so removed.)
+- Started: `behavioural-experiments` research (full build, incl. learned-helplessness candidate), `evening-review` research.
+- Avoidant-attachment practice search done (`items/avoidant-attachment/practice-gap-search.md`): no self-help practice with real evidence; mindfulness/LKM/security priming show no drop in avoidance. Near-miss: structured closeness conversation with a partner (Stanton, Campbell & Pink 2017 Study 3, one unreplicated couples experiment, Thin). Researcher recommends accepting the gap. Asked owner.
+- Owner approved and `./kp approve`d `behavioural-activation` (v2) and `cognitive-reappraisal` (v2). Practices done: 4/17.
+- `breathing-space` fact-check done (FC-022 to FC-044), both gates pass (I ran them). rumination keep hedged; intolerance-of-uncertainty dropped (FC-034 DO NOT USE). Dose FC-025 ("what the MBCT course asked") + FC-026. tiers.yaml: added 10.4306 (Psychiatry Investigation) T1; all practice audits still pass. → writer.
+- `self-compassion` written, lint PASS → critic round 1.

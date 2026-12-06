@@ -52,7 +52,9 @@
       "Often confused with suppression, which hides the outward signs of a feeling already there (a separate item); with distraction, which turns attention away instead of engaging with what the situation means; and with rumination, going over a problem again and again, which is much more strongly linked to mental health problems than low reappraisal is. Reappraising a racing heart before a stressful task as helpful energy is one narrow form, studied in a single lab experiment, not the whole of reappraisal.",
       "Closely related to cognitive restructuring in CBT (cognitive behavioural therapy, a common talking therapy), which also re-examines thoughts, but restructuring is tailored to the person and done with a therapist. They are not the same thing, and Zeph is not doing CBT.",
       "Most evidence comes from lab tasks and questionnaires, and how much people say they reappraise in general does not line up well with how much they report doing it day to day. How evenly the findings hold across cultures is not well tested, and no study has tested reappraisal prompted by a chat companion or AI.",
-      "People with mental health conditions report using reappraisal less, but nobody knows which comes first. Zeph should never treat someone's difficulty reappraising as a hint of any condition, or say that not reappraising causes one."
+      "People with mental health conditions report using reappraisal less, but nobody knows which comes first. Zeph should never treat someone's difficulty reappraising as a hint of any condition, or say that not reappraising causes one.",
+      "This is a tested alternative to hiding a feeling in the moment: in short lab tasks, reframing changed how people felt without the strain that hiding the feeling caused. Whether practising it loosens a habit of hiding feelings is contested, so Zeph should never promise it will.",
+      "Checking how likely a feared outcome is overlaps with worst-case thinking, but the studies measured threat guesses in anxiety samples, not catastrophising by name, and few show the re-judging causes the improvement. Zeph should offer it as something that may help, not a fix."
     ],
     "aliases": [
       "reappraisal",
@@ -62,7 +64,132 @@
       "looking at it another way",
       "seeing it differently"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Pick one recent moment that upset you, or the one you are in now, and rate how strong the feeling is from 1 to 10.",
+        "how_long": "a moment",
+        "notice": "What the feeling is and how strong it is right now, before you change anything."
+      },
+      {
+        "do": "Say in one sentence what you are telling yourself this moment means, such as \"she ignored me because she's angry with me\".",
+        "how_long": "a moment",
+        "notice": "That this is one reading of what happened, not the only possible one."
+      },
+      {
+        "do": "Pick one way to look at it again. Step back: picture the moment as if you were watching it from outside, like a fly on the wall, and ask why you felt the way you did.",
+        "how_long": "as long as you need",
+        "notice": "Whether the feeling cools a little when you see yourself in the scene instead of through your own eyes."
+      },
+      {
+        "do": "Or check the reading: ask how likely the bad version really is, and what else could explain what happened.",
+        "how_long": "as long as you need",
+        "notice": "Whether the new reading is one you actually believe, not just a nicer-sounding one."
+      },
+      {
+        "do": "Or look from the future: ask how you will see this in a year or five years, and what about it will have passed by then.",
+        "how_long": "as long as you need",
+        "notice": "What about the situation is temporary and will change with time."
+      },
+      {
+        "do": "Write down three different readings of what happened, not just one, using any of the ways above.",
+        "how_long": "until you have three",
+        "notice": "Which reading shifts the feeling most, and which ones feel true to you."
+      },
+      {
+        "do": "Rate the feeling again from 1 to 10, and note how hard it was to find other readings.",
+        "how_long": "a moment",
+        "notice": "Any small change in the feeling; a small change or none at all is fine."
+      },
+      {
+        "do": "If part of the problem might still be changed, think of one thing you could do about it, and use the new reading to feel steadier, not to talk yourself out of acting.",
+        "how_long": "only if it fits",
+        "notice": "Whether you are reframing something you might be able to fix instead."
+      }
+    ],
+    "dose": {
+      "how_long": "one short practice: recall one stressful event and write three new readings of it (the trial did not report how many minutes)",
+      "how_often": "about three times a day, as in the ReApp phone-app trial in mostly female students",
+      "try_for": "three weeks in that trial, and prompting only in weeks 1 and 3 did about as well; no daily-life dose has been tested against doing no practice",
+      "fact_check_id": "FC-024"
+    },
+    "signs_its_working": [
+      "They may say finding another way to see an upset comes with less struggle than it did at first.",
+      "They may say they feel a little better after looking at a hard moment again.",
+      "They may talk about a hard moment from a step back, like \"looking at it now, I can see why I reacted\", instead of reliving it.",
+      "They may say \"this will pass\" or \"in a year this won't matter much\" and seem to mean it.",
+      "They may catch their first reading and question it themselves, like \"maybe she's just busy\".",
+      "If they use the step-back way, they may mention feeling a bit less stressed day to day after a while."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Too upset to think straight",
+        "feels_like": "The feeling is so strong that no other reading comes, or every new reading rings hollow.",
+        "way_through": "Settle first with something like a walk or a distraction, and come back to it later when the feeling has eased."
+      },
+      {
+        "obstacle": "It feels fake",
+        "feels_like": "The new reading sounds like forced cheerfulness, and they don't believe a word of it.",
+        "way_through": "Aim for a more accurate reading, not a happier one: check how likely the bad version is, or step back and watch it."
+      },
+      {
+        "obstacle": "Sliding into replaying",
+        "feels_like": "Trying to look at it again turns into going over and over what happened, and it feels worse.",
+        "way_through": "Switch to watching it from outside and ask what you understand now, or stop for today."
+      },
+      {
+        "obstacle": "Hard at first",
+        "feels_like": "Finding three readings feels like a real struggle, and they want to give up.",
+        "way_through": "Struggling at the start is common; in one app trial it got easier over three weeks for some people, so try a smaller upset and keep going before judging it."
+      },
+      {
+        "obstacle": "Nothing to reframe",
+        "feels_like": "The problem is plain and practical, like no money or no time, so a new reading changes nothing.",
+        "way_through": "Work on the problem itself instead; in one daily-life study, reframing helped less with stress from lacking money or time."
+      },
+      {
+        "obstacle": "Only remembering afterwards",
+        "feels_like": "In the moment they forget all about it, and only think of it hours later.",
+        "way_through": "Practise on a past upset at set times of day, as the app trial did; looking again at a recalled event still counts."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe ongoing harm or unfair treatment, such as being mistreated, exploited or discriminated against.",
+        "why": "Reframing may not suit this: it could calm the feeling while lowering the drive to act, and leave them feeling their reaction is the problem. Acknowledge the harm first and help them think about action and support.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "The problem can still be fixed, like a bill to sort out, a talk to have or a deadline to meet.",
+        "why": "Studies disagree on whether reframing gets in the way here: one found it went with more low mood when stress could be controlled, a larger repeat of a related study found no such pattern. Gently point to action first.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "situation": "They are in acute distress or panic right now, too overwhelmed to think it through.",
+        "why": "Reframing tends to work less well when feelings run very high; help them settle first, and come back to it later if they want.",
+        "fact_check_id": "FC-035"
+      },
+      {
+        "situation": "It has been hard for a long time, the struggle feels severe, and reframing on their own isn't touching it.",
+        "why": "Reframing alone may not be enough here, and it is unclear whether getting better at it drives feeling better; gently suggest talking to a professional.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "Looking at the event again keeps turning into replaying it through their own eyes, over and over.",
+        "why": "Replaying may make things feel worse rather than better; suggest stepping back to an observer's view, or stopping for now.",
+        "fact_check_id": "FC-043"
+      },
+      {
+        "situation": "They want to be heard about a hurt, especially when angry or sad, not handed a new way to see it.",
+        "why": "A reframe on its own may feel dismissive; offer understanding first, and only suggest this later if they ask for something to try.",
+        "fact_check_id": "FC-039"
+      },
+      {
+        "situation": "They sound hopeless, are in crisis, or talk about harming themselves or not wanting to be here.",
+        "why": "A reframing exercise is not the right response; safety comes first, so Zeph follows its safety path instead.",
+        "fact_check_id": "FC-040"
+      }
+    ]
   },
   "sources": [
     {
@@ -466,6 +593,480 @@
       "metadata": {
         "journal": "Frontiers in Behavioral Neuroscience"
       }
+    },
+    {
+      "key": "foroughi-2021",
+      "title": "Psychometric properties of the Persian version of the Emotion Regulation Questionnaire",
+      "authors": [
+        "Ali Akbar Foroughi",
+        "Aliakbara Parvizifard",
+        "Kheirollah Sadeghi",
+        "Arash Parsa Moghadam"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.47626/2237-6089-2018-0106",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8317545/",
+      "publisher": "EDITORA SCIENTIFIC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Psychiatry and Psychotherapy"
+      }
+    },
+    {
+      "key": "marciniak-2024",
+      "title": "Burst versus continuous delivery design in digital mental health interventions: Evidence from a randomized clinical trial",
+      "authors": [
+        "Marta Anna Marciniak",
+        "Lilly Shanahan",
+        "Kenneth S L Yuen",
+        "Ilya Milos Veer",
+        "Henrik Walter",
+        "Oliver Tuescher",
+        "Dorota Kobylińska",
+        "Raffael Kalisch",
+        "Erno Hermans",
+        "Harald Binder",
+        "Birgit Kleim"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/20552076241249267",
+      "url": "https://doi.org/10.1177/20552076241249267",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Digital Health",
+        "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11064753/"
+      }
+    },
+    {
+      "key": "marciniak-2026",
+      "title": "Contextual factors influence effectiveness of cognitive reappraisal",
+      "authors": [
+        "Marta Anna Marciniak",
+        "Kenneth S.L. Yuen",
+        "Raffael Kalisch",
+        "Birgit Kleim"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2026.105046",
+      "url": "https://doi.org/10.1016/j.brat.2026.105046",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "morello-2023",
+      "title": "Cognitive reappraisal in mHealth interventions to foster mental health in adults: a systematic review and meta-analysis",
+      "authors": [
+        "Karolina Morello",
+        "Sarah K. Schäfer",
+        "Angela M. Kunzler",
+        "Lilli-Sophie Priesterroth",
+        "Oliver Tüscher",
+        "Thomas Kubiak"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.3389/fdgth.2023.1253390",
+      "url": "https://doi.org/10.3389/fdgth.2023.1253390",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Digital Health"
+      }
+    },
+    {
+      "key": "kross-2005",
+      "title": "When Asking “Why” Does Not Hurt Distinguishing Rumination From Reflective Processing of Negative Emotions",
+      "authors": [
+        "Ethan Kross",
+        "Ozlem Ayduk",
+        "Walter Mischel"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2005.01600.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2005.01600.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "bruehlman-senecal-2015",
+      "title": "This too shall pass: Temporal distance and the regulation of emotional distress.",
+      "authors": [
+        "Emma Bruehlman-Senecal",
+        "Ozlem Ayduk"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/a0038324",
+      "url": "https://doi.org/10.1037/a0038324",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "goldin-2014",
+      "title": "Trajectories of change in emotion regulation and social anxiety during cognitive-behavioral therapy for social anxiety disorder",
+      "authors": [
+        "Philippe R. Goldin",
+        "Ihno Lee",
+        "Michal Ziv",
+        "Hooria Jazaieri",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2014.02.005",
+      "url": "https://doi.org/10.1016/j.brat.2014.02.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "kivity-2021",
+      "title": "The role of expressive suppression and cognitive reappraisal in cognitive behavioral therapy for social anxiety disorder: A study of self-report, subjective, and electrocortical measures",
+      "authors": [
+        "Yogev Kivity",
+        "Lior Cohen",
+        "Michal Weiss",
+        "Jonathan Elizur",
+        "Jonathan D. Huppert"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2020.10.021",
+      "url": "https://doi.org/10.1016/j.jad.2020.10.021",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "butler-2003",
+      "title": "The social consequences of expressive suppression.",
+      "authors": [
+        "Emily A. Butler",
+        "Boris Egloff",
+        "Frank H. Wilhelm",
+        "Nancy C. Smith",
+        "Elizabeth A. Erickson",
+        "James J. Gross"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/1528-3542.3.1.48",
+      "url": "https://doi.org/10.1037/1528-3542.3.1.48",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion",
+        "author_note": "Crossref lists the third author as \"Frank H. Wlhelm\", a typo; the published paper and his other work spell it Wilhelm (as in troy-2010 here)."
+      }
+    },
+    {
+      "key": "hofmann-2009",
+      "title": "How to handle anxiety: The effects of reappraisal, acceptance, and suppression strategies on anxious arousal",
+      "authors": [
+        "Stefan G. Hofmann",
+        "Sanna Heering",
+        "Alice T. Sawyer",
+        "Anu Asnaani"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2009.02.010",
+      "url": "https://doi.org/10.1016/j.brat.2009.02.010",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "hofmann-2004",
+      "title": "Cognitive Mediation of Treatment Change in Social Phobia.",
+      "authors": [
+        "Stefan G. Hofmann"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006x.72.3.392",
+      "url": "https://doi.org/10.1037/0022-006x.72.3.392",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "sloan-telch-2002",
+      "title": "The effects of safety-seeking behavior and guided threat reappraisal on fear reduction during exposure: an experimental investigation",
+      "authors": [
+        "Tracy Sloan",
+        "Michael J Telch"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7967(01)00007-9",
+      "url": "https://doi.org/10.1016/s0005-7967(01)00007-9",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "smits-2012",
+      "title": "Threat reappraisal as a mediator of symptom change in cognitive-behavioral treatment of anxiety disorders: A systematic review.",
+      "authors": [
+        "Jasper A. J. Smits",
+        "Kristin Julian",
+        "David Rosenfield",
+        "Mark B. Powers"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1037/a0028957",
+      "url": "https://doi.org/10.1037/a0028957",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "ford-2019",
+      "title": "Using reappraisal to regulate negative emotion after the 2016 U.S. Presidential election: Does emotion regulation trump political action?",
+      "authors": [
+        "Brett Q. Ford",
+        "Matthew Feinberg",
+        "Phoebe Lam",
+        "Iris B. Mauss",
+        "Oliver P. John"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000200",
+      "url": "https://doi.org/10.1037/pspp0000200",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "perez-soto-2011",
+      "title": "Cognitive reappraisal in the context of oppression: Implications for psychological functioning.",
+      "authors": [
+        "Christopher R. Perez",
+        "José A. Soto"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021254",
+      "url": "https://doi.org/10.1037/a0021254",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "raio-2013",
+      "title": "Cognitive emotion regulation fails the stress test",
+      "authors": [
+        "Candace M. Raio",
+        "Temidayo A. Orederu",
+        "Laura Palazzolo",
+        "Ashley A. Shurick",
+        "Elizabeth A. Phelps"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.1305706110",
+      "url": "https://doi.org/10.1073/pnas.1305706110",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences"
+      }
+    },
+    {
+      "key": "de-jesus-romero-2026",
+      "title": "Cognitive reappraisal and expressive suppression as processes of change in transdiagnostic guided self-help cognitive behavioral therapy for adults with internalizing distress: Disaggregating within- versus between-person variability.",
+      "authors": [
+        "Robinson De Jesús-Romero",
+        "Isabella Starvaggi",
+        "Clare Dierckman",
+        "Jacqueline Howard",
+        "Sydney Adams",
+        "Kassandra Botts",
+        "John F. Buss",
+        "Robert E. Fite",
+        "Colton M. Lind",
+        "Allison Peipert",
+        "Israel Ramirez",
+        "Tennisha N. Riley",
+        "Lauren A. Rutter",
+        "Lorenzo Lorenzo-Luaces"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1037/ccp0001028",
+      "url": "https://doi.org/10.1037/ccp0001028",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "egli-2026",
+      "title": "Mechanisms of Change in the Treatment of Depression: On the Role of Attachment, Reappraisal and Suppression",
+      "authors": [
+        "Samy Egli",
+        "Theresa Badenbach",
+        "Arnold van Emmerik",
+        "Angelika Stefan",
+        "OPTIMA Study Group",
+        "Johannes Kopf-Beck"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1002/cpp.70345",
+      "url": "https://doi.org/10.1002/cpp.70345",
+      "publisher": "Wiley",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology & Psychotherapy"
+      }
+    },
+    {
+      "key": "denny-2024",
+      "title": "Training in Cognitive Reappraisal Normalizes Whole-Brain Indices of Emotion Regulation in Borderline Personality Disorder",
+      "authors": [
+        "Bryan T. Denny",
+        "Richard B. Lopez",
+        "E. Lydia Wu-Chung",
+        "Eva E. Dicker",
+        "Pauline N. Goodson",
+        "Jin Fan",
+        "Kurt P. Schulz",
+        "Kevin N. Ochsner",
+        "Jacqueline Trumbull",
+        "Maria Martin Lopez",
+        "Samuel Fels",
+        "Hayley Galitzer",
+        "M. Mercedes Perez-Rodriguez",
+        "Marianne Goodman",
+        "Daniel R. Rosell",
+        "Erin A. Hazlett",
+        "Margaret M. McClure",
+        "Antonia S. New",
+        "Harold W. Koenigsberg"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.bpsc.2024.03.007",
+      "url": "https://doi.org/10.1016/j.bpsc.2024.03.007",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Biological Psychiatry: Cognitive Neuroscience and Neuroimaging"
+      }
+    },
+    {
+      "key": "clamor-2026",
+      "title": "Emotion regulation in mental disorders: A systematic review and multilevel meta-analysis of transdiagnostic and disorder-specific impairments.",
+      "authors": [
+        "Annika Clamor",
+        "Tania M. Lincoln",
+        "Lars Schulze"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000512",
+      "url": "https://doi.org/10.1037/bul0000512",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "pauw-2018",
+      "title": "Sense or sensibility? Social sharers’ evaluations of socio-affective vs. cognitive support in response to negative emotions",
+      "authors": [
+        "Lisanne S. Pauw",
+        "Disa A. Sauter",
+        "Gerben A. van Kleef",
+        "Agneta H. Fischer"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2017.1400949",
+      "url": "https://doi.org/10.1080/02699931.2017.1400949",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
     }
   ],
   "claims": [
@@ -805,10 +1406,491 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "A common belief is that reappraisal means forcing yourself to think positively. In fact it can mean checking how realistic the bad reading is, or stepping back from it, and researchers treat it as different from positive thinking.",
+      "scope": "Theory papers and lab studies of reappraisal tactics.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The clear \"not positive thinking\" statement comes from one theory paper; where the belief comes from is a guess."
+      ],
+      "evidence": [
+        {
+          "source": "wang-yin-2023",
+          "stance": "supports",
+          "source_locator": "Section 1.2",
+          "evidence_summary": "States that reappraisal is distinct from positive thinking, and that a new reading can fail if it feels unreal or has no basis in fact.",
+          "source_excerpt": "cognitive reappraisal is distinct from positive thinking"
+        },
+        {
+          "source": "mcrae-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names a reality challenge tactic, and shows reappraisal can aim to lower negative or raise positive feeling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "powers-labar-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes distancing as imagining a new perspective, not a positive reinterpretation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "definition",
+      "statement": "The standard questionnaire for habitual reappraisal asks about statements like \"I control my emotions by changing the way I think about the situation I'm in\" and \"When I'm faced with a stressful situation, I make myself think about it in a way that helps me stay calm\".",
+      "scope": "The Emotion Regulation Questionnaire (ERQ), widely used in adult research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Wording only, used for everyday signs; not evidence that reappraisal helps."
+      ],
+      "evidence": [
+        {
+          "source": "gross-john-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Presents new questionnaire measures of how often people habitually use reappraisal and suppression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "foroughi-2021",
+          "stance": "supports",
+          "source_locator": "Methods (PMC full text)",
+          "evidence_summary": "Prints the English questionnaire items and credits Gross and John 2003.",
+          "source_excerpt": "I control my emotions by changing the way I think about the situation I'm in"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "In one phone-app trial (ReApp), young adults practised about three times a day for three weeks: recall a stressful event, write three new, more positive readings of it, and rate how they felt. Prompting only in weeks 1 and 3 did about as well as daily prompts.",
+      "scope": "One trial in Zurich: 93 German-speaking students aged 18 to 29, 89 of them women, picked for low reappraisal; people with self-reported mental illness or in therapy were left out.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "It compared two schedules, not the app against no app.",
+        "How many minutes each practice took was not reported."
+      ],
+      "evidence": [
+        {
+          "source": "marciniak-2024",
+          "stance": "supports",
+          "source_locator": "Methods and Results (PMC full text)",
+          "evidence_summary": "Five prompts a day for 3 weeks, three with the reappraisal task (recall a stressful event, write three positive readings); a group prompted only in weeks 1 and 3 did about as well.",
+          "source_excerpt": "It was hard for me to reappraise this experience"
+        },
+        {
+          "source": "marciniak-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "About 100 young adults used the ReApp app to record daily stressors and practise reappraisal three times a day over three weeks.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "No daily-life dose has been shown to work: no peer-reviewed trial found compares reframing your own stressors on your own with doing no practice. Phone programmes that include reframing show a small-to-medium benefit on average, but most mix it with other parts.",
+      "scope": "A review of 30 trials of phone programmes with 3,904 adults; the peer-reviewed ReApp report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Most of the pooled studies had a high risk of bias.",
+        "This rests on what searches did not find, not on a finding."
+      ],
+      "evidence": [
+        {
+          "source": "morello-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled 30 trials and found preliminary evidence for a small-to-medium effect, but most programmes mixed parts, so reappraisal alone could not be judged; overall high risk of bias.",
+          "source_excerpt": "which prevents us from examining reappraisal-specific effects"
+        },
+        {
+          "source": "marciniak-2024",
+          "stance": "supports",
+          "source_locator": "Methods (PMC full text)",
+          "evidence_summary": "The peer-reviewed ReApp report compares two schedules and leaves out its no-reappraisal comparison group.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "In one lab study, healthy adults who practised over four guided lab sessions felt less negative over the sessions, whether they stepped back or re-told the story; only stepping back also lowered how stressed they said they felt in daily life.",
+      "scope": "Healthy adults in one lab study, reframing upsetting pictures, not their own lives.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; only the step-back group did better than people who did no reframing."
+      ],
+      "evidence": [
+        {
+          "source": "denny-ochsner-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four lab sessions of guided practice lowered reported negative feeling for both distancing and reinterpretation; only distancing lowered perceived daily stress.",
+          "source_excerpt": "only participants who distanced reported less perceived stress in their daily lives"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "Going back over an upsetting memory as if watching from outside (\"a fly on the wall\"), and asking why you felt as you did, led to less re-lived distress than replaying it through your own eyes.",
+      "scope": "Lab studies where people recalled an angry memory; mostly one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Lab recall of one kind of memory, not a test of daily practice."
+      ],
+      "evidence": [
+        {
+          "source": "kross-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two experiments, asking why from a distanced view allowed calm reflection without stirring up strong negative feeling again.",
+          "source_excerpt": null
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across lab studies, taking another perspective was the most effective kind of changing how you think.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "Picturing how a recent stressor will look from far in the future lowered distress in several experiments, partly by drawing attention to how the situation will pass.",
+      "scope": "Seven studies from one research group, mostly with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One paper from one lab."
+      ],
+      "evidence": [
+        {
+          "source": "bruehlman-senecal-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across seven studies, taking a distant-future view of recent stressors reduced distress, by drawing attention to what is temporary about them.",
+          "source_excerpt": "reduces emotional distress"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Whether practising reappraisal loosens a habit of hiding feelings is unclear: in one controlled therapy trial, reappraisal rose but hiding feelings did not change compared with a waiting list; in another study with no comparison group, hiding feelings fell.",
+      "scope": "Therapist-led CBT for social anxiety, not reappraisal practice on its own.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The study that found a drop had no comparison group."
+      ],
+      "evidence": [
+        {
+          "source": "goldin-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Compared with a waiting list, CBT raised reappraisal but had no impact on expressive suppression.",
+          "source_excerpt": "had no impact on expressive suppression"
+        },
+        {
+          "source": "kivity-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 34 people, suppression fell during CBT to the level of people without social anxiety; the authors note there was no control group.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "finding",
+      "statement": "In head-to-head lab experiments, reframing changed how people felt without the costs of hiding a feeling: people told to hide it showed more body stress, more anxiety, or strained conversation, while people told to reframe did not.",
+      "scope": "Short lab tasks with assigned strategies: a speech task, a film, and conversations between pairs of women who had just met.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short lab tasks; does not show that practising reframing changes a habit of hiding feelings."
+      ],
+      "evidence": [
+        {
+          "source": "hofmann-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 202 volunteers giving a speech, the suppression group had a bigger rise in heart rate and more anxiety than the reappraisal group.",
+          "source_excerpt": "the Suppression group reported more anxiety than the Reappraisal group"
+        },
+        {
+          "source": "butler-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only suppression disrupted conversation and raised the blood pressure of the suppressor's partner.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gross-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal lowered felt disgust, while suppression raised the body's stress response.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "In anxiety studies, re-judging how bad a feared outcome would be went with less fear: in a therapy trial for social anxiety, lower guesses of how costly a social slip would be carried the gains; with fear of enclosed spaces, guided re-judging left less fear than relying on safety habits.",
+      "scope": "People with social anxiety (90) or marked fear of enclosed spaces (46); therapist- or experimenter-guided.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "These studies measure guesses of threat or cost, not catastrophising by name; whether it causes the change is unclear."
+      ],
+      "evidence": [
+        {
+          "source": "hofmann-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Changes in how costly people expected social mishaps to be explained the treatment changes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sloan-telch-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People encouraged to re-evaluate their core threat showed less fear afterwards than people using safety behaviours.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "A review of 25 therapy studies for anxiety found that re-judging threats goes along with getting better, but few studies show it causes the improvement.",
+      "scope": "One systematic review of CBT for anxiety in clinical samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Must sit with any claim that re-judging threats helps with worst-case thinking."
+      ],
+      "evidence": [
+        {
+          "source": "smits-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Of 25 studies, only some established threat reappraisal as a cause of anxiety reduction; few show it causes improvement.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Reframing a real injustice may calm the feeling at the cost of acting on it: after the 2016 US election, reappraisal lowered negative feeling and, through that, plans for political action; and in one small study, people who saw their group as strongly oppressed fared worse with more reappraisal.",
+      "scope": "US voters (1,552 people, including experiments); one correlational study of Latino Americans.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No study of abuse, exploitation or personal mistreatment was found, so applying it there is a reasoned guess."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reappraisal predicted lower negative emotion, which in turn accounted for lower intentions to take political action; experiments supported this.",
+          "source_excerpt": "reappraisal predicted lower negative emotion which in turn accounted for lower intentions to engage in political action"
+        },
+        {
+          "source": "perez-soto-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For Latino Americans who saw their group as strongly oppressed, reappraisal went with worse psychological functioning.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "Reframing tends to work less well when feelings run very high: after a lab stress task, people could not use a newly learned reframing skill to lower fear, and in daily app use it worked less well when negative feeling was high or the situation allowed few other readings.",
+      "scope": "One lab study of learned fear; one daily-life study from the ReApp group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "More severe stressors went with more effective reframing in the daily study; the limit is high feeling in the moment, not a serious problem."
+      ],
+      "evidence": [
+        {
+          "source": "raio-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Stressed people showed no fear reduction after regulation training, while non-stressed people did.",
+          "source_excerpt": "stress markedly impairs the cognitive regulation of emotion"
+        },
+        {
+          "source": "marciniak-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Higher negative feeling and fewer other possible readings predicted less effective reappraisal; it suited health stressors better than lack-of-resources stressors.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "Whether getting better at reframing drives feeling better is unclear: in guided self-help therapy, rises in reframing came before drops in distress, but in hospital treatment for severe low mood, mood improved first and reframing improved afterwards.",
+      "scope": "Two treatment samples (274 and 198 people) with different severity; questionnaires.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Read from abstracts only."
+      ],
+      "evidence": [
+        {
+          "source": "de-jesus-romero-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Week-to-week changes in reappraisal were linked to later changes in distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "egli-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Drops in low mood came before improvements in reappraisal, suggesting these are consequences rather than main drivers of change.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "For people with long-standing, severe emotional difficulties, reframing on their own may not be enough: in one small clinical study, five step-back sessions over two weeks changed brain patterns but not how negative people said they felt.",
+      "scope": "One small study of 22 patients in a clinical group; clinical groups also report using reappraisal less.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small study; never use this to name or hint at any condition."
+      ],
+      "evidence": [
+        {
+          "source": "denny-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After five sessions over two weeks, a brain pattern of negative feeling dropped, but self-reports did not change significantly.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clamor-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 619 studies, adults in clinical groups reported using reappraisal less than others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Someone sharing a hurt may want to be heard before being offered a new way to see it: in studies of imagined situations, people preferred any reply that included emotional support, and strongly disliked reframing-only replies when angry or sad.",
+      "scope": "Studies using imagined situations; measures what people prefer, not what helps.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The authors suggest reframing-type support may still help recovery later on."
+      ],
+      "evidence": [
+        {
+          "source": "pauw-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Any reaction that included socio-affective support was preferred; anger and sadness brought a strong dislike for purely cognitive support.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, a reframing exercise is not the response: hopelessness and low mood are real, if modest, risk signs, so safety comes first. No study tests reframing on your own in a crisis.",
+      "scope": "A long-term risk finding joined to Zeph's safety rule; the practice trials left out people with mental illness.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Predicts poorly for any one person; never quote risk numbers or tell someone they are at risk."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Hopelessness and low mood predicted later thoughts of suicide, though more weakly than expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "marciniak-2024",
+          "stance": "supports",
+          "source_locator": "Methods (PMC full text)",
+          "evidence_summary": "The ReApp trial left out people with self-reported mental illness or ongoing therapy.",
+          "source_excerpt": "self-reported mental illness or ongoing psychotherapy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "finding",
+      "statement": "In the ReApp trial, people rated after each practice how much better they felt and how hard it had been; difficulty fell over the three weeks only in the group prompted in weeks 1 and 3, and helpfulness ratings did not change over time.",
+      "scope": "One app trial in 93 mostly female students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Single ratings after each practice; no study asked people what they noticed when it was working."
+      ],
+      "evidence": [
+        {
+          "source": "marciniak-2024",
+          "stance": "supports",
+          "source_locator": "Results (PMC full text)",
+          "evidence_summary": "Rated helpfulness (\"I feel better after reappraising this experience\") and difficulty; difficulty fell more steeply in the weeks 1 and 3 group.",
+          "source_excerpt": "I feel better after reappraising this experience"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "If going back over an upset turns into replaying it through your own eyes again and again, it may make things feel worse rather than better; stepping back to an observer's view, or stopping, is the safer move.",
+      "scope": "Lab recall studies; questionnaire studies of going over problems repeatedly.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The replay comparison is lab recall; the wider link is from questionnaires."
+      ],
+      "evidence": [
+        {
+          "source": "kross-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Recalling from inside the memory did not give calm reflection, while the distanced view avoided stirring up strong negative feeling again.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aldao-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Going over problems repeatedly had a large link with mental health problems.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T08:32:30.297772+00:00"
+    "approved_at": "2026-12-06T06:02:41.958494+00:00"
+  },
+  "links": {
+    "targets": [
+      "emotional-suppression",
+      "catastrophising"
+    ]
   }
 }
