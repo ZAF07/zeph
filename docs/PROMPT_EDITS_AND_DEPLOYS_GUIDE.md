@@ -428,3 +428,16 @@ Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` (hash `
 2. `reply_plan_prompt`: in the `journey_step` section, after "…pick the one that fits what they are talking about.", add the seed's sentences that start "One exception to the openings". If your prompt has no `journey_step` section (it is older than 0144), copy the whole section from the seed, and `"journey_step": null` and its line under the JSON shape.
 
 Without them, a User who answers "not now, Thursday 7pm" to a Journey step (not an invitation) can have that time judged "not reached" and lost, so no Follow-up is sent. Times agreed to a stage invitation still work.
+
+### 0146: Reflections, and an avoided Origins step (6 Dec 2026)
+
+0146 changes `journey_judging_prompt` (understand-reflect-act issue 07). It reloads only if you never edited it. It also adds the `reflections` table, `knowledge_claims.fact_check_id` and the setting "Origins closeness bar" (`journey_origins_closeness_percent`, 60), which loads from the seed.
+
+Prod is at 0137 (checked 6 Dec 2026, read-only) and has no `journey_judging_prompt` stored yet, so it loads from the seed with the 0145 and 0146 changes. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. After the `"not_reached"` bullet, add the seed's `"avoided"` bullet and the two sentences after it that start `"no" is only for the whole Journey`.
+2. Replace the "When unsure between two" sentence with the seed's (it adds `"avoided" over "not_reached" at Origins`).
+3. Before "Answer with JSON only", add the seed's paragraph that starts `The "What I see now" step is reached only when`.
+4. In the JSON shape, add `| "avoided"` to the answers.
+
+Without them, an Origins step the User steers away from is judged "brushed off" (code still skips it), and a "What I see now" the User only agreed to may be judged reached; code keeps a Reflection only in their own words, word for word.
