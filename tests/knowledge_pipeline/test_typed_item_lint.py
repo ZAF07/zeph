@@ -103,6 +103,47 @@ def one_origin(item: dict[str, Any]) -> None:
     del item["version"]["origins"][1]
 
 
+def no_origins(item: dict[str, Any]) -> None:
+    item["version"]["origins"] = []
+
+
+def says_little_is_known(item: dict[str, Any]) -> None:
+    item["version"]["limitations"].append(
+        "Little is known about how this develops: no study traces it, so Zeph "
+        "never suggests where it came from."
+    )
+
+
+@pytest.mark.parametrize("thins_origins", [one_origin, no_origins])
+def test_fewer_than_two_origins_without_saying_little_is_known_fails(
+    thins_origins: Any,
+) -> None:
+    item = example_item()
+    thins_origins(item)
+
+    problems = item_problems(item)
+
+    assert any(
+        "version.limitations must say 'Little is known about how this develops'"
+        in problem
+        for problem in problems
+    ), problems
+
+
+@pytest.mark.parametrize("thins_origins", [one_origin, no_origins])
+def test_fewer_than_two_origins_pass_when_a_limitation_says_little_is_known(
+    thins_origins: Any, tmp_path: Path
+) -> None:
+    item = example_item()
+    thins_origins(item)
+    says_little_is_known(item)
+    folder = write_item_folder(tmp_path, item)
+
+    problems, _ = lint_item(folder, None, EXAMPLE_TYPES)
+
+    assert problems == []
+
+
 def five_origins(item: dict[str, Any]) -> None:
     item["version"]["origins"] *= 3
 
@@ -238,7 +279,6 @@ def an_obstacle_without_how_it_feels(item: dict[str, Any]) -> None:
 @pytest.mark.parametrize(
     ("item_type", "thins_it", "expected"),
     [
-        ("mechanism", one_origin, "origins needs at least 2 entries; it has 1."),
         ("mechanism", five_origins, "origins takes at most 4 entries; it has 6."),
         (
             "mechanism",

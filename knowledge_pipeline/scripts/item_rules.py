@@ -40,6 +40,8 @@ SIGNS_ITS_WORKING_TYPES = ("practice",)
 OPEN_QUESTION_STARTS = ("what", "how", "where", "when", "which", "who")
 LINK_KINDS = {"pairs_with": "concept", "targets": "practice"}
 LINKED_TO_TYPES = ("construct", "mechanism")
+ORIGINS_AIMED_FOR = 2
+LITTLE_IS_KNOWN = "Little is known about how this develops"
 
 
 @dataclass(frozen=True)
@@ -72,7 +74,7 @@ TYPED_FIELDS = {
         types=("construct", "mechanism"),
         named=("route",),
         described=("looked_like",),
-        min_entries=2,
+        min_entries=0,
         max_entries=4,
         rests_on="finding",
     ),
@@ -280,7 +282,39 @@ def typed_fields_problems(
                 text_of(asked, "question"),
             )
     problems += signs_its_working_problems(version, item_type)
+    problems += few_origins_problems(version, item_type)
     return problems
+
+
+def few_origins_problems(version: dict[str, Any], item_type: str) -> list[str]:
+    """Check an item with fewer than two origins tells Zeph little is known.
+
+    Fewer than `ORIGINS_AIMED_FOR` origins is allowed only when the evidence
+    holds no more. A limitation must then say `LITTLE_IS_KNOWN`, so Zeph
+    never makes up where the pattern came from.
+
+    Args:
+        version: The version block.
+        item_type: The item's type.
+
+    Returns:
+        A problem if the origins are few and no limitation says so.
+    """
+    origins = version.get("origins")
+    if item_type not in TYPED_FIELDS["origins"].types or not isinstance(origins, list):
+        return []
+    if len(origins) >= ORIGINS_AIMED_FOR:
+        return []
+    limitations = version.get("limitations") or []
+    if any(
+        isinstance(limitation, str) and LITTLE_IS_KNOWN.lower() in limitation.lower()
+        for limitation in limitations
+    ):
+        return []
+    return [
+        f"version.origins has {len(origins)} entries: version.limitations must say "
+        f"'{LITTLE_IS_KNOWN}', so Zeph never makes up where it came from."
+    ]
 
 
 def entry_count_problems(name: str, count: int, rule: TypedField) -> list[str]:
