@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 13 Contested: 2 Thin: 7 Myth: 3
-- Tier distribution: T1=53 T2=6 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, with a narrow scope. The definition is Solid (independent T1 sources from Australia, the Netherlands and Canada). The headline example "I feel like a failure, so I am one" now has a T1 source as a *definition example* (the Cognitive Distortions Scale item, Covin et al. 2011, read in full), but the evidence that people with low mood actually reason this way more than others is weak and mostly null. The experimental evidence is real but small, mostly one Dutch research family, written-scenario tasks, and mostly about anxiety and danger. Causes are not shown. The item must use the failure example to explain the idea, never as evidence about depression.
+- Solid: 2 Supported: 17 Contested: 2 Thin: 13 Myth: 3
+- Tier distribution: T1=77 T2=10 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, with a narrow scope. The definition is Solid (independent T1 sources from Australia, the Netherlands and Canada). The headline example "I feel like a failure, so I am one" now has a T1 source as a *definition example* (the Cognitive Distortions Scale item, Covin et al. 2011, read in full), but the evidence that people with low mood actually reason this way more than others is weak and mostly null. The experimental evidence is real but small, mostly one Dutch research family, written-scenario tasks, and mostly about anxiety and danger. Causes are not shown. The item must use the failure example to explain the idea, never as evidence about depression. Follow-up (2026-12-06, owner-requested philosophy search): **three origin routes now survive in total**: FC-028 (an anxious childhood, one longitudinal study, Thin/emerging) and two Stoic routes held as philosophers' accounts at Thin/theoretical, as in bad-faith: going along with strong first feelings again and again until the tendency hardens (Epictetus 2.18, Cicero Tusc. 4.23–27, read by Graver, Brouwer, Yu and Shogry; FC-032) and an early "what hurts is bad" opinion confirmed while growing up (early Stoic double perversion via Calcidius, read in full in Brouwer and in Yu; FC-034). Seneca's first-jolt-versus-approval account (FC-033) is the bridge from Stoic assent to this item's definition. The "adults' opinions and bogeymen" route (FC-035) and the "strain or ill health" route (FC-036) are DO NOT USE. FC-037 binds: these are theories, not evidence.
 
 ## Claim Ledger
 
@@ -364,6 +364,144 @@
 - Ruling: DO NOT USE
 - Notes: a theoretical dispute between research camps; not needed for the item.
 
+### FC-028 — In one study of 122 ordinary Dutch children aged 8–14, those who were more anxious at the start tended to show more emotional reasoning about 10 months later; this links an anxious childhood to the habit, but does not show that anxiety causes it.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: a single, unreplicated study (abstract only; no effect size reported), non-clinical children, written scenarios; no study has followed anyone from childhood into adulthood
+- Sources:
+  - T1 | https://doi.org/10.1007/s10578-007-0091-4 | full abstract (Europe PMC, re-read 2026-12-06): n = 122, aged 8–14, retested after 10 months (range 8–11); "initial anxiety levels were positively related to emotional reasoning 10 months later"; the tendency was "modestly stable, but only in case of objective safety"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the only origin route with longitudinal evidence; backs `origins` alone. Prospective, not experimental, so word it as "can" or "often went with", never "caused". Children only: the item must not suggest that an adult's emotional reasoning traces back to a worried childhood, only that, for some people, it may have started there. The same study found the reverse link (early emotional reasoning to later anxiety) changed sign with age (see FC-018). Same data as part of FC-011; this claim isolates the prospective finding so the origin rests on exactly what was measured.
+
+### FC-029 — Emotional reasoning already shows in ordinary children: in Dutch school samples aged about 4 to 13, children rated story situations as more dangerous when the character felt anxious or had anxious body signs.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one research group (Maastricht), written or read-aloud vignettes, self-report danger ratings
+- Sources:
+  - T1 | https://doi.org/10.1023/b:chud.0000039317.50547.e3 | abstract: N = 508, aged 7–13; danger ratings affected by anxiety-response information "in both objective danger and safety stories"; anxiety and depression linked to it "only in the case of safety scripts"
+  - T1 | https://doi.org/10.1016/j.jbtep.2006.10.014 | abstract: 171 children aged 4–13; vignettes with physical symptoms rated more dangerous; effect "present in children of all ages"
+  - T1 | https://doi.org/10.1016/s0005-7967(02)00005-0 | N = 101 primary school children; "a general emotional reasoning effect"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: context for origins and for FC-017, not an origin route by itself: it shows the habit is common in childhood, not why it lasts in some people. Corrects the research slightly: R-16's "whatever the child's own anxiety level" holds for the general effect, but in S26 anxiety and depression were linked to it in safety stories.
+
+### FC-030 — Where emotional reasoning comes from is barely studied: the idea that children outgrow it unless they are anxious was not supported, one study found it stronger in older children, no study we found tested parenting or family life as a cause, and there are no studies of its origins in adults.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence of evidence, judged from a search of one research field; the developmental studies are from one group and stop at age 14
+- Sources:
+  - T1 | https://doi.org/10.1023/b:chud.0000039317.50547.e3 | full text (NIVEL postprint, read 2026-12-06): predicted that "emotional reasoning will wane with age in non-anxious children, but will persist in anxious children"; "Present findings did not support this"; "Emotional reasoning may not wane until later in adolescence"
+  - T1 | https://doi.org/10.1016/j.jbtep.2006.10.014 | abstract: the effect "was more salient among older children"
+  - T1 | https://doi.org/10.1007/s10578-019-00868-7 | abstract: 216 children over a year; measured confirmation and interpretation bias, not emotional reasoning; children's biases and anxiety "appeared to promote parental modeling ... rather than the other way around"
+  - T1 | https://doi.org/10.3390/brainsci11040471 | narrative review: frames emotional reasoning as maintaining problems in adult patients; no developmental evidence offered
+  - T1 | https://doi.org/10.1007/s10578-007-0091-4 | the reverse link (early emotional reasoning to later anxiety) "changed with increasing age from positive to negative"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: hedge as "little is known" and "no study has yet shown", not "it is proven not to". Rules out "a childhood habit that never faded" and "picked up from anxious parents" as origin routes (see Do-Not-Assert). Absorbs R-17 and the adult-absence half of R-18; the rest of R-18 is already FC-018.
+
+### FC-031 — Childhood sexual abuse is linked to emotional reasoning.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cross-sectional study, a clinical first-episode psychosis sample (85 patients, 87 controls), abuse recalled at the same adult visit, a psychosis questionnaire subscale rather than the scenario tasks used elsewhere
+- Sources:
+  - T1 | https://doi.org/10.1016/j.schres.2025.07.004 | abstract: "childhood sexual abuse was associated with dichotomous thinking ... and emotional reasoning biases, even after adjusting for age, education, psychotic symptoms, and perceived stress"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: too thin, too far from an ordinary adult, and too sensitive for Zeph to offer as a "where did this come from?" route. Recorded so the exclusion is on file.
+
+### FC-032 — On the Stoic view, each time a person goes along with a strong emotional first impression without checking it (for example "I've been wronged" or "this must be avoided"), the next one like it takes hold faster and is noticed less; Epictetus says the tendency "hardens", and Cicero, reporting the Stoics, says an unchecked disturbance that lasts can settle into a standing state, such as a deep-set opinion that something must be avoided when there is no reason to avoid it, so that some people are anxious by temperament and not only at times.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: ancient philosophers' accounts of how character forms, not data; no study tests them. The Stoics wrote about assent to impressions of good and bad, not about "emotional reasoning", so matching the two is a translation of terms backed by the scholarly readings below, not by any source that names this habit
+- Sources:
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=18 | Epictetus, Discourses 2.18, "How we should struggle against appearances" (Long tr.), read this run: "Every habit and faculty is maintained and increased by the corresponding actions"; giving way again, "it is inflamed to desire quicker than before", then "henceforth hardened"; "Certain traces and blisters are left in it"; "Appearances, wait for me a little"; in the end "you will not even know afterwards that you are doing wrong". Examples are mainly anger and desire
+  - T1 | https://www.gutenberg.org/ebooks/14988 | Cicero, Tusculan Disputations 4.23–28 (Yonge tr.; gutenberg is CONTAINER holding a published translation, written T1). Checked against the Latin this run: 4.24 the disturbance "inveteraverit et tamquam in venis medullisque insederit" (has grown old and settled as if in the veins and marrow); 4.26 offensio is "opinionem vehementem de re non fugienda inhaerentem et penitus insitam tamquam fugienda" (a strong opinion, clinging and deep-set, that something not to be avoided is to be avoided); 4.27 "neque enim omnes anxii, qui anguntur aliquando" (not everyone who is sometimes anxious is anxious by temperament)
+  - T2 | https://plato.stanford.edu/entries/epictetus/ | Graver (2025 revision), read this run: §4.7 emotional dispositions "such as timorousness or quickness of temper" can be altered "through repeated practice in giving more appropriate responses (2.16, 2.18)"; §5 evening review lets one "correct errors before they become ingrained" (3.10.1); "As the habit of screening impressions becomes established, correct responses will begin to come automatically"
+  - T1 | https://doi.org/10.20318/fons.2020.5055 | Brouwer 2020 (doi.org is CONTAINER holding a peer-reviewed journal article, written T1; full text read this run), p. 63: erroneous judgements, which the Stoics call emotions (pathē), "can become integrated as a permanent disposition, especially when the mistakes occur early and frequently"
+  - T1 | https://doi.org/10.14195/1984-249X_36_05 | Yu 2026 (doi.org is CONTAINER holding a peer-reviewed journal article, written T1; full text read this run): n. 30, the Stoic "sicknesses" (nosēmata; Cic. Tusc. 4.24–33) are "ingrained dispositional beliefs about the goodness or badness of certain external objects"; p. 25, souls "too weak to resist any persuasive impressions", "gradually developing a proneness" to emotion
+  - T1 | https://doi.org/10.1080/09608788.2021.1911784 | Shogry 2021, abstract (OpenAlex): the Stoic psychological diseases "are characterized as false evaluative opinions that lead the agent to form emotional impulses"; read as "dispositions for assent", and they also affect "what kind of action-guiding impressions are created prior to giving assent"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "Going along with strong first feelings, again and again" (research R-19 and R-20, merged: one route, the same Stoic idea in two authors). It passes the bar where all-or-nothing-thinking's Aristotle route failed because the texts are not about habit in general: Epictetus 2.18's whole subject is giving way to impressions, Cicero 4.23–27 is about emotional disturbances settling into standing states, and four scholars independently read these as emotional dispositions entrenched by repeated or early assent (Graver on 2.18 itself; Brouwer and Yu on pathē becoming ingrained; Shogry on disease as a standing disposition to assent that also colours how things look, which fits "reacting that way felt like simply seeing things as they are"). The fit to "my feeling proves it" rests on the Stoic definition of an emotion as assent to an emotive impression (FC-033); it is closest for anger (feeling wronged, so I was wronged) and for Cicero's offensio (strong aversion to what is not to be avoided). Graver states the direction of 2.18 that builds good responses; the hardening direction is in Epictetus's own text, and Brouwer and Yu state it. Word as "on the Stoic view…", as something that "can" happen, never as a cause or a finding, and keep the hopeful side all four sources stress: the same practice in reverse ("wait for me a little") loosens it. Old translations: quote only the Latin-checked phrases above or paraphrase; "hardened" and "traces and blisters" are Long's 1890 wording, unchecked against a modern translation, so paraphrase rather than quote them. Graver 2007 (S36) and Stephens's review (S39) not used for this claim: the review does not report a repeated-assent account (checked this run).
+
+### FC-033 — Seneca separated the first, involuntary jolt at an apparent wrong, which is not yet anger and is no fault, from anger itself: the mind not only receiving that impression but approving it. On the Stoic view an emotion is this kind of assent to an emotional impression, and Seneca advised waiting before believing it, because "time reveals the truth".
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim about what the texts say, well attested; the step from Stoic "assent" to the modern idea of taking a feeling as evidence is a likeness, not an identity (the Stoics held the judgement makes the emotion, CBT holds the feeling feeds the judgement)
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/64576 | Seneca, On Anger 2.3–4, 2.22 (Stewart tr.; gutenberg is CONTAINER holding a published translation, written T1). Checked against the Latin this run: 2.3.5 "ille sequens impetus, qui speciem iniuriae non tantum accepit sed adprobauit, ira est" (the impulse that not only received the impression of injury but approved it is anger); 2.4.1 "primus motus non uoluntarius" (the first movement is not voluntary); 2.22.2 "Dandum semper est tempus: ueritatem dies aperit" (time must always be given: the day reveals the truth)
+  - T2 | https://plato.stanford.edu/entries/seneca/ | §3.2: Seneca distinguishes involuntary reactions ("proto-emotions" or propatheiai) from "full-blown emotions, which involve assent and thus are voluntary" (On Anger II); §3.3: in anger the agent assents to an impression; the first judgement is "something like 'He wronged me'"
+  - T2 | https://plato.stanford.edu/entries/stoicism/ | §4.7: "each passion can be described as an opinion or judgment or weak supposition"; pre-emotions are "emotional reactions that occur without the intervention of assent"
+  - T2 | https://bmcr.brynmawr.edu/?p=26240 | Stephens's review of Graver 2007, ch. 4: "the pre-emotion occurs involuntarily and without blame"; "no assent is given to the rational impression"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-24. The bridge between the Stoic origin routes (FC-032, FC-034) and this item's definition (FC-001), and a mechanism the item may state as Seneca's view. Use "approved" or "went along with", not Stewart's "acts upon it as true", which is looser than the Latin adprobauit. Graver's SEP and the review are the same author's work for ch. 4 only in part (the review reports Graver 2007); SEP Seneca and SEP Stoicism are independent of her. Keep the point that the first jolt is not a fault: it fits FC-015 and FC-021 (feelings are not to be ignored or blamed).
+
+### FC-034 — On the early Stoic account, as reported much later by Calcidius, a kind of "natural opinion" forms in infancy from pain and comfort: that whatever soothes is good and whatever hurts is bad. Confirmed by the comforts and rebukes of growing up, it persists into adult life, so people go on judging everything painful to be bad "even if it is advantageous".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the detailed account survives only second-hand, in Calcidius (a Platonist writing around 400 CE, centuries after Chrysippus); the other main witness, Galen, reports it while arguing against Chrysippus. It concerns judging good and bad by pain and pleasure, not inferring danger, and the Stoics thought it happens to nearly everyone. No data
+- Sources:
+  - T1 | https://doi.org/10.20318/fons.2020.5055 | Brouwer 2020 (full text read this run), pp. 68–70, quoting Calcidius, In Tim. 165–166 (Magee 2016 tr.): "a kind of natural opinion emerges to the effect that everything soothing and pleasurable is good and, conversely, that what causes pain is bad and to be avoided"; "once confirmed in that age they persist in an opinion formed earlier, thinking that everything pleasing is good, even if it is of no utility, and everything painful bad, even if it is advantageous". Brouwer reads it as the first of two causes, the "persuasive impression" that pleasure is good, and traces the doctrine to at least Chrysippus, with Galen as "our main witness" (PHP 5.5.14) and Galen asking "why it is that pleasure projects the persuasive impression that it is good, and pain that it is evil"
+  - T1 | https://doi.org/10.14195/1984-249X_36_05 | Yu 2026 (full text read this run), pp. 23–26: quotes the same Calcidius passage (Magee tr.) and reads it as "how the 'opinion' that whatever is pleasing is good arises ... and then persists", becoming "ingrained—from a quasi-belief into a real belief"; "false opinions endure and become ingrained, shaping long-term perceptions and values"; notes these accounts "do not absolve individuals of moral responsibility"
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258 | Diogenes Laertius 7.89 (Hicks tr.), read this run: "When a rational being is perverted, this is due to the deceptiveness of external pursuits" "or sometimes to the influence of associates" (the two-cause doctrine itself, without the infant detail)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "Learning early that what feels bad is bad" (research R-21). Independent: Brouwer and Yu are different scholars who each read the passage in full and each read it as about early opinions persisting and becoming ingrained; the pain-is-bad point is also in Galen as Brouwer quotes him, so it is not Calcidius alone. The fit is close for value judgements ("it hurts, so it's bad for me"; "it's uncomfortable, so it's wrong"), not for danger; the item's definition (FC-001) covers conclusions about oneself and the world, so this is in scope if worded about good and bad. Word it as "the early Stoics thought…" and as something that "can" start early and be confirmed while growing up. Do NOT use the research's added step that "no one helped them see" that the unpleasant could be good: that blames carers and is not in the text (Calcidius has "blandishments and rebukes" confirm the opinion, which is ordinary upbringing, not a failure). Because the Stoics held it happens to nearly everyone, it is offered as a common starting point, not as a sign that someone's childhood went wrong. It does not contradict FC-030: FC-030 is about what studies have tested; this is a philosopher's account, and the item must not present it as a finding or as "a childhood habit you never outgrew".
+
+### FC-035 — On the Stoic view, a child also takes on the opinions and reactions of the adults around them (parents, nurses, the crowd), including being frightened with bogeyman stories to make them behave, and children copy the angry habits of the adults who raise them; this is a route into taking feelings as proof.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the texts are about absorbing false values (money, fame, popularity) and copying anger, not about trusting feelings as evidence; the step to "taking feelings as proof" is the researcher's own, with no scholarly reading that makes it
+- Sources:
+  - T1 | https://doi.org/10.20318/fons.2020.5055 | Brouwer 2020, p. 73: on In Tim. 167, mothers and nurses "whisper" wrong opinions "about the importance of money and popularity" and "frighten them with stories about bogeymen in order to make them behave well"; the second cause concerns praise of wealth and fame (Galen PHP 5.5.20)
+  - T1 | https://www.gutenberg.org/ebooks/64576 | Seneca, On Anger 2.21: "nutricum et paedagogorum rettulere mox adulescentium mores" (young men's habits reproduce those of their nurses and tutors), checked against the Latin this run
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: research R-22. Fails the bar on fit (no source reads the "second cause" as about taking feelings as evidence) and on safety: it sits next to FC-030 (no study tests parenting as a cause) and the earlier rejected "picked up from anxious parents" route, and as a "where did this come from?" offer it would invite blaming parents. Yu's reading of Cicero Tusc. 3.64 (adults provoking fitting emotions in children) is about which emotions adults expect, not about feelings as proof, so it does not rescue the route.
+
+### FC-036 — On Seneca's view, a long stretch of illness, exhaustion, broken sleep or "nights of anxiety" makes the mind quicker to find fault, and a harsh habit of mind then feeds the disorder; this is a route into the habit.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one passage, no scholarly reading that ties it to forming this habit; Seneca grounds it partly in a body-temperature theory no one holds now; it describes a state that tilts judgement, not a route into a lasting habit
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/64576 | Seneca, On Anger 2.20, checked against the Latin this run: illness or anything that harmed body or mind "aegram mentem in querellas parat" (readies a sick mind for complaints); "plurimum potest consuetudo, quae si grauis est alit uitium" (habit is very powerful, and if it is harsh it feeds the fault)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-23. No T2 reading; the step to "believing those feelings without checking became their usual way of reading things" is the researcher's. Yu quotes 2.20.2 only for "the most powerful factor is habit", which is the generic habit claim the bar excludes. Dropped.
+
+### FC-037 — The Stoic accounts of where this comes from are ancient theories of how character forms, not evidence: no study has tested them, the infant account survives only second-hand, and the texts are about judging things good or bad more than about inferring danger.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence of empirical tests, judged from this search and FC-030
+- Sources:
+  - T1 | https://doi.org/10.20318/fons.2020.5055 | Brouwer 2020: Calcidius is "the Platonist Calcidius (around 400" CE); Galen is "our main witness" for Chrysippus; the doctrine is reconstructed from scattered later reports
+  - T1 | https://doi.org/10.14195/1984-249X_36_05 | Yu 2026: the accounts concern "dispositional beliefs about the goodness or badness of certain external objects"; reconstructs Chrysippus partly against Galen's report
+- Corroboration: independent
+- Ruling: use
+- Notes: research R-25. Pairs with FC-032 and FC-034 whenever either is used: the item must say these are philosophers' ideas, and the only data on origins is FC-028 (children, one study).
+
 ## Do-Not-Assert List
 
 - FC-012: never say people with depression or low mood use emotional reasoning more, or that "I feel like a failure, so I am one" is a known feature of depression. The example illustrates the definition only (FC-002).
@@ -376,6 +514,14 @@
 - FC-004: never say Burns or Beck coined the term, and never quote Burns, Beck & Emery or Judith Beck.
 - FC-014: never say spotting emotional reasoning is a proven therapy or will make someone feel better.
 - No claim may suggest feelings should be ignored (FC-015, FC-021).
+- FC-028, FC-030: never say a worried childhood caused someone's emotional reasoning, and never suggest an adult's habit traces back to childhood anxiety; at most "for some people it may have started early". No adult origin evidence exists.
+- FC-030: never offer "a childhood habit you never outgrew" or "picked up from anxious parents" as a route; neither is supported.
+- FC-031: never link emotional reasoning to childhood sexual abuse or other trauma as an origin.
+- FC-032, FC-034: never present the Stoic routes as research findings or as causes; always "on the Stoic view…", always with FC-037. Never say "the Stoics described emotional reasoning"; they described assent to emotional impressions.
+- FC-034: never say or imply that carers failed to teach the person, and never frame it as "a childhood habit you never outgrew" (FC-030); the Stoics thought it starts in nearly everyone. Keep it to judging good and bad, not danger.
+- FC-032, FC-033: do not quote Long's "hardened" or "traces and blisters", or Stewart's "acts upon it as true"; paraphrase, or use only the Latin-checked wording in the ledger.
+- FC-035: never offer "absorbed from the adults who raised you", bogeyman stories or copied anger as a route.
+- FC-036: never offer illness, exhaustion, poor sleep or a period of strain as a route into the habit.
 
 ## Corrections to the Research
 
@@ -392,9 +538,21 @@
 - Myth "Only anxious or depressed people reason from feelings" is a contested question, not a myth; folded into FC-017.
 - Myth "my feelings are valid, so my conclusion is right" dropped (FC-022).
 - S10 and S16 both resolve on PubMed/Crossref; see the DOI check.
+- Re-run (2026-12-06): R-15 is ruled Thin/emerging (FC-028), not stronger: one unreplicated study, with no effect size in the abstract. Only one origin route is green-lit, below item-craft's minimum of 2; the owner must decide whether `origins` ships with one entry. (Superseded by the follow-up below: three routes now survive.)
+- R-16: the general effect held whatever the child's anxiety level, but in S26 anxiety and depression were linked to it in safety stories (FC-029).
+- R-17 confirmed from the S26 full text (NIVEL postprint): the "wanes unless anxious" prediction was not supported. S29 measured confirmation and interpretation bias, not emotional reasoning, so it shows only that no parenting route is tested (FC-030).
+- R-18 folded: the age-dependent reverse link is already in FC-018 and FC-011; the "no adult origin evidence" part is in FC-030.
+- S30 exclusion confirmed (FC-031, DO NOT USE).
+- Follow-up philosophy search (2026-12-06): R-19 and R-20 merged into one route (FC-032): same Stoic idea, and Graver's SEP entry reads 2.18 as about emotional dispositions ("timorousness or quickness of temper"), but in the direction of building good responses; the hardening direction is in Epictetus's text and is stated by Brouwer (p. 63) and Yu (n. 30, p. 25), which the research did not cite for this route. Shogry 2021 (BJHP, abstract) added as an independent reading of Stoic "diseases" as standing dispositions to assent.
+- S36 and S39 (Graver 2007, Stephens's review): the review does NOT report a repeated-assent account; it supports only the pre-emotion point (FC-033) and "false beliefs ... absorbed in childhood". Not used for FC-032.
+- S38 (Yu 2026) was read in full this run (Archai PDF), not just a summary. The research's quotes ("persist, become ingrained", proneness) are confirmed; Yu's article number is e03605, vol. 36.
+- R-21: the research's looked_like adds "no one helped them see that something unpleasant could still be fine"; that step is the researcher's and blames carers. Calcidius has the opinion confirmed by ordinary "blandishments and rebukes". Cut from the route (FC-034). The pain-is-bad point is also in Galen as Brouwer quotes him (PHP 5.5.19), so it does not rest on Calcidius alone.
+- S32 Seneca 2.3: Stewart's "acts upon it as true" is looser than the Latin "adprobauit" (approved); FC-033 uses "approved". "Time discloses the truth" matches "ueritatem dies aperit" (2.22.2). Cicero 4.24, 4.26 and 4.27 were checked against the Latin; Yonge's sense holds.
+- R-22 ruled DO NOT USE (FC-035); R-23 ruled DO NOT USE (FC-036); R-24 kept as a mechanism (FC-033); R-25 kept (FC-037).
+- Buddhist texts (S40, S41): not ledgered; I did not re-read them, and the research rejects them as origins. Nothing from them reaches the item.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-012, FC-015, FC-016, FC-018, FC-026
-- use with hedge: FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-013, FC-014, FC-017, FC-023
+- use: FC-001, FC-002, FC-003, FC-012, FC-015, FC-016, FC-018, FC-026, FC-037
+- use with hedge: FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-013, FC-014, FC-017, FC-023, FC-028, FC-029, FC-030, FC-032, FC-033, FC-034
 - limitation only: FC-019, FC-020, FC-021, FC-024

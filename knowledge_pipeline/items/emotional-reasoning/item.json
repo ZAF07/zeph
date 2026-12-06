@@ -38,7 +38,8 @@
       "The \"I feel like a failure, so I am one\" example explains the idea only. There is no good evidence that people with low mood or depression reason this way more, and this item is never a sign of depression or any condition.",
       "Often confused with thought-action fusion, which is believing that having a thought makes it more likely to happen or is as bad as doing it; that is about thoughts, not feelings. Also distinct from taking one's own avoiding or checking as proof of danger (\"I avoid it, so it must be dangerous\"), which uses behaviour rather than a feeling as the evidence. Can also look like mind-reading (\"they must not want me there\"). The deciding sign is what the conclusion rests on: here it is a feeling (\"I feel left out, so...\"); with mind-reading it is a guess about what others think from a look, a reply or a silence.",
       "The evidence is small: mostly one research family, small samples, and people rating characters in written stories rather than their own lives. It is one of the harder thinking patterns to measure. Whether it causes anxiety problems is not known, and research on reducing it is at an early stage, so Zeph should not promise that spotting it, or naming the real cause of a feeling, will make the person feel better.",
-      "A match is a hypothesis to explore with the person, never a fact about them. Their conclusion may be right; the feeling may be pointing at something real."
+      "A match is a hypothesis to explore with the person, never a fact about them. Their conclusion may be right; the feeling may be pointing at something real.",
+      "Where this comes from is barely studied. The only data is one study of children, in which more anxious children tended to show more of this habit about 10 months later; no study has tested parenting or family life, and there are no studies of its origins in adults. The two Stoic routes are ancient philosophers' ideas about how character forms, not evidence: no study has tested them, the one about early childhood survives only in a much later report, and they are about judging things good or bad more than about sensing danger. They link to this item through Seneca's view that a first jolt of feeling is no fault, and only becomes the emotion when the mind approves it; that is a likeness, not the same idea. Zeph offers these routes only as possibilities to wonder about, never as the cause, never suggests an adult's habit comes from a worried childhood, and never blames the people who raised them."
     ],
     "aliases": [
       "ex-consequentia reasoning",
@@ -46,8 +47,26 @@
       "feelings as facts",
       "if I feel it, it must be true"
     ],
+    "origins": [
+      {
+        "route": "An anxious childhood",
+        "looked_like": "As a child they were often worried; in one study of 8 to 14-year-olds, the more anxious children tended to treat feelings as proof more often about 10 months later, so for some people it may have started then.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "route": "Going along with strong first feelings, again and again",
+        "looked_like": "On the Stoic view, each time a strong feeling like \"I've been wronged\" or \"this must be avoided\" was gone along with without checking it, the next one could take hold faster and be noticed less, until it settled into a lasting tendency; on the same view, pausing before going along with the feeling can loosen it again.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "route": "Learning early that what feels bad is bad",
+        "looked_like": "On the early Stoic view, nearly everyone forms the opinion as a baby that whatever hurts is bad and whatever soothes is good, and the ordinary comforts and tellings-off of growing up can confirm it, so it can last into adult life.",
+        "fact_check_id": "FC-034"
+      }
+    ],
     "content": {}
   },
+  "links": {},
   "sources": [
     {
       "key": "berle-2016",
@@ -368,6 +387,208 @@
       "metadata": {
         "journal": "Child Psychiatry and Human Development"
       }
+    },
+    {
+      "key": "morren-2004",
+      "title": "Emotional reasoning and parent-based reasoning in normal children",
+      "authors": [
+        "Mattijn Morren",
+        "Peter Muris",
+        "Merel Kindt"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1023/b:chud.0000039317.50547.e3",
+      "url": "https://doi.org/10.1023/b:chud.0000039317.50547.e3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Psychiatry and Human Development",
+        "read_via": "NIVEL postprint"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-18",
+      "title": "Discourses 2.18: How we should struggle against appearances (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0236:text=disc:book=2:chapter=18",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "cicero-tusculan-4",
+      "title": "Tusculan Disputations, Book 4 (tr. C. D. Yonge)",
+      "authors": [
+        "Cicero"
+      ],
+      "publication_year": 1877,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/14988",
+      "publisher": "Harper & Brothers",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "C. D. Yonge",
+        "read_via": "Project Gutenberg; key phrases checked against the Latin"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "brouwer-2020",
+      "title": "Del por qué los seres humanos se vuelven malos. La doctrina del estoicismo temprano sobre la doble perversión",
+      "authors": [
+        "René Brouwer"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.20318/fons.2020.5055",
+      "url": "https://doi.org/10.20318/fons.2020.5055",
+      "publisher": "Universidad Carlos III de Madrid",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "ΠΗΓΗ/FONS",
+        "volume": "5",
+        "pages": "61-82",
+        "english_title": "Why human beings become bad: The early Stoic doctrine of double perversion",
+        "note": "Article is in English; Crossref lists the Spanish title."
+      }
+    },
+    {
+      "key": "yu-2026",
+      "title": "Children's pleasures and moral development in Stoicism",
+      "authors": [
+        "Jiangxia Yu"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.14195/1984-249X_36_05",
+      "url": "https://doi.org/10.14195/1984-249X_36_05",
+      "publisher": "Coimbra University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Revista Archai",
+        "volume": "36",
+        "article_number": "e03605"
+      }
+    },
+    {
+      "key": "shogry-2021",
+      "title": "Psychological disease and action-guiding impressions in early Stoicism",
+      "authors": [
+        "Simon Shogry"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1080/09608788.2021.1911784",
+      "url": "https://doi.org/10.1080/09608788.2021.1911784",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal for the History of Philosophy",
+        "volume": "29",
+        "pages": "784-805"
+      }
+    },
+    {
+      "key": "seneca-on-anger",
+      "title": "On Anger (De Ira), Book 2 (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1900,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/64576",
+      "publisher": "George Bell & Sons",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart",
+        "read_via": "Project Gutenberg; key phrases checked against the Latin"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007-10-17",
+        "entry_updated": "2024-02-13"
+      }
+    },
+    {
+      "key": "sep-stoicism",
+      "title": "Stoicism",
+      "authors": [
+        "Dirk Baltzly"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/stoicism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "diogenes-laertius-7",
+      "title": "Lives of Eminent Philosophers, Book 7 (tr. R. D. Hicks)",
+      "authors": [
+        "Diogenes Laertius"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. D. Hicks"
+      }
     }
   ],
   "claims": [
@@ -673,10 +894,204 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one study of 122 ordinary Dutch children aged 8 to 14, those who were more anxious at the start tended to show more emotional reasoning about 10 months later. This links an anxious childhood to the habit but does not show that anxiety causes it.",
+      "scope": "Non-clinical Dutch children aged 8 to 14, rating written stories; one study.",
+      "limitations": [
+        "A single study, not repeated, with no effect size reported; no study has followed anyone from childhood into adulthood.",
+        "Never say a worried childhood caused someone's emotional reasoning, or that an adult's habit traces back to it."
+      ],
+      "evidence": [
+        {
+          "source": "morren-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Initial anxiety was positively related to emotional reasoning 10 months later.",
+          "source_excerpt": "initial anxiety levels were positively related to emotional reasoning 10 months later"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Where emotional reasoning comes from is barely studied: the idea that children outgrow it unless they are anxious was not supported, no study has tested parenting or family life as a cause, and there are no studies of its origins in adults.",
+      "scope": "Developmental studies from one research group, stopping at age 14.",
+      "limitations": [
+        "An absence of evidence: say \"little is known\", not \"it is proven not to\"."
+      ],
+      "evidence": [
+        {
+          "source": "morren-2004",
+          "stance": "supports",
+          "source_locator": "Discussion (NIVEL postprint)",
+          "evidence_summary": "The prediction that emotional reasoning wanes with age in non-anxious children was not supported.",
+          "source_excerpt": "Present findings did not support this"
+        },
+        {
+          "source": "morren-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The link from early emotional reasoning to later anxiety changed direction with age.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On the Stoic view, each time a person goes along with a strong first feeling without checking it, the next one like it takes hold faster and is noticed less, until it can settle into a lasting tendency.",
+      "scope": "A philosopher's account (Epictetus; Cicero reporting the Stoics), as read by modern scholars; not a research finding.",
+      "limitations": [
+        "An ancient theory of how character forms; no study has tested it.",
+        "The Stoics wrote about going along with impressions of good and bad, not about \"emotional reasoning\" as such."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Each giving way to an impression makes the next quicker, until the habit is set.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cicero-tusculan-4",
+          "stance": "supports",
+          "source_locator": "Tusculan Disputations 4.23-27",
+          "evidence_summary": "An unchecked, lasting disturbance can settle into a standing state, such as a deep-set opinion that something must be avoided when there is no reason to.",
+          "source_excerpt": null
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Emotional dispositions such as timorousness can be changed through repeated practice in responding differently.",
+          "source_excerpt": "through repeated practice in giving more appropriate responses"
+        },
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "p. 63",
+          "evidence_summary": "Mistaken judgements, which the Stoics call emotions, can become a permanent disposition.",
+          "source_excerpt": "can become integrated as a permanent disposition, especially when the mistakes occur early and frequently"
+        },
+        {
+          "source": "yu-2026",
+          "stance": "supports",
+          "source_locator": "Note 30 and p. 25",
+          "evidence_summary": "Reads the Stoic sicknesses as ingrained beliefs about good and bad, built up as a proneness to emotion.",
+          "source_excerpt": "ingrained dispositional beliefs about the goodness or badness of certain external objects"
+        },
+        {
+          "source": "shogry-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reads the Stoic psychological diseases as standing dispositions to assent that also shape how things look.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Seneca separated the first, involuntary jolt at an apparent wrong, which is no fault, from the emotion itself: the mind approving that impression. He advised waiting before believing it, because time reveals the truth.",
+      "scope": "A philosopher's view of how emotions form; a likeness to taking a feeling as proof, not the same idea.",
+      "limitations": [
+        "The Stoics held that the judgement makes the emotion; CBT holds that the feeling feeds the judgement. Never say the Stoics described emotional reasoning."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-anger",
+          "stance": "supports",
+          "source_locator": "On Anger 2.3-4, 2.22",
+          "evidence_summary": "The first movement is involuntary; anger is the impulse that approves the impression of injury; give it time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 3.2",
+          "evidence_summary": "Seneca distinguishes involuntary proto-emotions from full emotions, which involve assent.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-stoicism",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Pre-emotions are emotional reactions that occur without assent.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On the early Stoic view, a \"natural opinion\" forms in infancy that whatever soothes is good and whatever hurts is bad. Confirmed while growing up, it can last into adult life, so people go on judging painful things bad \"even if it is advantageous\".",
+      "scope": "A philosopher's account, reported centuries later; the Stoics thought it happens to nearly everyone.",
+      "limitations": [
+        "Survives only second-hand, in Calcidius (around 400 CE); no data.",
+        "About judging good and bad, not danger; never imply carers failed the person."
+      ],
+      "evidence": [
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "pp. 68-70, quoting Calcidius, In Tim. 165-166",
+          "evidence_summary": "The early Stoics held that an opinion formed in infancy from pain and comfort persists into adult life.",
+          "source_excerpt": "everything painful bad, even if it is advantageous"
+        },
+        {
+          "source": "yu-2026",
+          "stance": "supports",
+          "source_locator": "pp. 23-26",
+          "evidence_summary": "Reads the same passage as early opinions that persist and become ingrained.",
+          "source_excerpt": null
+        },
+        {
+          "source": "diogenes-laertius-7",
+          "stance": "supports",
+          "source_locator": "Lives 7.89",
+          "evidence_summary": "A rational being is led astray by the deceptiveness of external things or by associates.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The Stoic accounts of where this comes from are ancient theories of how character forms, not evidence: no study has tested them, the infant account survives only second-hand, and the texts are about judging good or bad more than about sensing danger.",
+      "scope": "The Stoic routes in this item.",
+      "limitations": [
+        "Always word them as \"on the Stoic view\", never as findings or causes."
+      ],
+      "evidence": [
+        {
+          "source": "brouwer-2020",
+          "stance": "supports",
+          "source_locator": "Introduction and pp. 68-70",
+          "evidence_summary": "The doctrine is reconstructed from later reports, mainly Calcidius (around 400 CE) and Galen.",
+          "source_excerpt": null
+        },
+        {
+          "source": "yu-2026",
+          "stance": "supports",
+          "source_locator": "Note 30",
+          "evidence_summary": "The accounts concern beliefs about the goodness or badness of external things.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:17:37.651853+00:00"
   }
 }
