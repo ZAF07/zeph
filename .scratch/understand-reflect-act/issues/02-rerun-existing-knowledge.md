@@ -111,7 +111,46 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left 
 - **Still to do — practices (17):** affect-labelling, behavioural-activation, body-scan, breathing-space, cognitive-reappraisal, evening-review, examining-impressions, gratitude-practice, loving-kindness, negative-visualisation, savouring, urge-surfing, view-from-above; self-compassion, values-clarification, decentering (seeded); behavioural-experiments (gap batch).
 - **Then the gate:** `./kp lint` on every item, `./kp items --gaps` empty, a fresh worktree database loads approved knowledge with no errors and old versions retired.
 
-## HANDOFF — read this first (fresh session, 2026-12-06)
+## HANDOFF 2 — read this first (fresh session, written 2026-12-06 late)
+
+You are the agent on this issue. Work only in the worktree `/Users/zaffere/projects/ai-chat-companion-ura-02` (branch `ura-02-rerun-knowledge`); run `kp` from `knowledge_pipeline/` with `unset VIRTUAL_ENV; ./kp ...`. Talk to the owner in short, plain English. The older HANDOFF below is superseded for status, but its **Per-item procedure** and **Rules learned** still apply (plus the extra rules here).
+
+### Where things stand
+- **Approved and committed (61 of 63):** all 23 constructs/mechanisms, all 18 concepts, 20 of 22 practices (latest commit `1e230854`). Practices: affect-labelling, loving-kindness, behavioural-activation, cognitive-reappraisal, body-scan, self-compassion, breathing-space, evening-review, behavioural-experiments (new), examining-impressions, negative-visualisation, gratitude-practice, closeness-conversation ("Opening up a little at a time", new), savouring, urge-surfing, view-from-above, mastery-experiences ("Small wins", new), values-clarification, shades-of-grey ("Seeing the shades of grey", new), musts-to-preferences ("Wanting without demanding", new).
+- **Two practices left, both written and lint PASS, both critic round 1 = REVISE (small fixes, listed below):**
+  - `decentering` (seeded, full build). Targets rumination ("may help step back from"), catastrophising and emotional-reasoning (both "by the idea only"). Fact-check gates passed (I ran them).
+    - **Critic round 1 done: REVISE, 6 small text fixes** (all in `items/decentering/critique.md`): limitations[7] "Not shown to be the reason…" + "decentering and similar processes"; definition "the matching skill"; delete indicators[6] (uncleared CFQ wording, FC-052); FC-039 add Lacaille 2014 (doi 10.1016/j.appet.2014.01.072, details in items/urge-surfing/research.md S13) as `supports` or reword to one study; limitations[4],[6] "It can sound like…"; plain words for "non-clinical adults". → send to an item-writer (or do yourself), lint, then critic round 2.
+  - `tuning-your-feed` ("Tuning your feed", new, fills social-comparison). Target social-comparison, hedged (one trial, social media only, self-ratings unchanged, offline untested). Fact-check gates passed (I ran them).
+    - **Critic round 1 done: REVISE, 3 small fixes** (all in `items/tuning-your-feed/critique.md`): FC-041 "raised symptoms" → "raised low-mood, worry or attention scores" (drop the "What is known and not known:" lead-in to stay under 300 chars); sign no. 4 (less app time) add a hedge like sign 5 ("small, and did not hold up"); obstacle "I need it for work": mark the work-account idea "a suggestion, not tested" or drop it. → do yourself (small python edit) or send to a writer, lint, then critic round 2.
+  - **Next step for each:** open `items/<slug>/critique.md`. If it has a dated "round 1 (2026-12-06)" verdict, act on it (REVISE → send fixes to a writer; tiny fixes do yourself with a small python edit, then lint). If there is no round-1 section, launch a new item-critic. Then lint → show the owner a short summary → on "approve": `./kp approve <slug>` → commit `knowledge_pipeline/items/<slug>` + `src/companion/seed/approved_knowledge/items/<slug>.json` + `tiers.yaml` + this file.
+- **Uncommitted right now:** this file's latest notes; `items/decentering/` and `items/tuning-your-feed/` (whole folders); `items/personalisation/practice-gap-search.md`; `items/social-comparison/practice-gap-search.md`. Commit them with the approvals.
+
+### Gaps (every construct/mechanism needs ≥1 practice)
+- Filled by new practices: avoidant-attachment (closeness-conversation), learned-helplessness (mastery-experiences), all-or-nothing-thinking (shades-of-grey), should-statements (musts-to-preferences), social-comparison (tuning-your-feed, once approved), people-pleasing and bad-faith (values-clarification, hedged).
+- **Accepted gap (owner, 2026-12-06): `personalisation`** — known exception; keeps the dichotomy-of-control concept. The final `./kp items --gaps` check will list it; record it as the one allowed exception (don't add a weak link, don't change the tool unless the owner asks).
+
+### Owner decisions this session (also in Comments below)
+- Gap practices are built with two conditions (those items only): be clear what we know and don't (tag study / indirect / view / inference; a "known / not known" section), and go wider than one protocol (smaller studies, mindfulness, philosophy).
+- Every research brief from now on asks for psychology, philosophy AND mindfulness.
+- Deferred to issue 16 (`16-practice-cross-domain-pass.md`, needs-triage): a philosophy/mindfulness pass on behavioural-activation, cognitive-reappraisal, self-compassion, affect-labelling, gratitude-practice.
+- Issue numbers: main already has 11–15; the next free number after 16 is 17.
+- Napier & Mangat 2026 (values-clarification): abstract only is fine; the publisher blocks scripted downloads — never work around a bot check.
+
+### Extra rules learned this session
+- Tell every agent: scratch files ONLY in the session scratchpad (`/private/tmp/claude-501/s/<session>/scratchpad/` — use the new session's own scratchpad path), never in `knowledge_pipeline/`.
+- Run the DOI gate with a retry loop on Crossref 429 (`for i in 1 2 3; do ./kp tier --dois <slug> > file 2>&1; grep -q 429 file || break; sleep 40; done`), and don't pipe it into `tail` when you need the exit code.
+- `./kp approve` once printed all checks then hung on exit; if it does, confirm "added … (published)" and the seed file exist, then stop the process.
+- macOS has no `timeout` command.
+- Don't add a DOI prefix to `tiers.yaml` if a ledger already writes that source at a different tier (the audit then fails; happened with 10.5664).
+- No clinical words like "symptoms" in fields Zeph reads; explain jargon (MBCT, ACT, REBT, CBT, DBT) at first use in each field.
+
+### After the last two approvals (closing steps)
+1. Add decentering's and tuning-your-feed's "## Spin-off candidates" to `knowledge_pipeline/batches/2026-12-06-spin-offs.md` (replace the two "to be added" placeholders).
+2. Gate: `./kp lint` on every item; `./kp items --gaps` shows only `personalisation` (accepted); a fresh worktree database loads approved knowledge with no errors and old versions retired.
+3. `/post-implement` (acceptance criteria with evidence), then `git fetch origin && git rebase origin/main` (main has archived several issue files and added 11–15 — keep both sides), full test suite, push, `gh pr create --fill`. Mention shared files in the PR: issue 07, `tiers.yaml`, `frameworks.json`, `scripts/item_rules.py` + tests, and the new issue 16.
+4. Tear down: `make worktree-teardown`; after merge remove the worktree folder and the local + remote branch.
+
+## HANDOFF — SUPERSEDED by HANDOFF 2 above (fresh session, 2026-12-06)
 
 You are the agent working on this issue. You keep this file accurate yourself; the owner reviews and approves items. Work only in the worktree `/Users/zaffere/projects/ai-chat-companion-ura-02` (branch `ura-02-rerun-knowledge`), running `kp` from `knowledge_pipeline/` with `unset VIRTUAL_ENV; ./kp ...`. Talk to the owner in short, plain English.
 
@@ -318,3 +357,13 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `decentering` fact-check done (55 claims; independent Buddhist readings added; chatbot trial null), gates pass (I ran them). rumination keep hedged; catastrophising and emotional-reasoning keep hedged by the idea; intolerance-of-uncertainty drop. Dose FC-033 (studies used… no best dose). "Real unfairness is just a thought" caution has no source (FC-049 DO NOT USE) — left out; FC-022 covers real problems in general. → writer.
 - `musts-to-preferences` critic round 2 PASS → owner review.
 - Owner approved and `./kp approve`d `musts-to-preferences` ("Wanting without demanding", v1, new; targets should-statements hedged). should-statements gap closed. Practices done: 20/22.
+- `tuning-your-feed` fact-check done (46 claims; tutorial comparing result survives multiple-test correction, checked in the PDF), gates pass (I ran them). social-comparison keep hedged (emerging). Dose FC-040. My defaults: keep the link; step 4 (muditā) optional and marked as a view; break stays an optional step (its own practice goes to spin-offs). → writer.
+- `decentering` written (53 claims, 7 steps, targets rumination/catastrophising/emotional-reasoning hedged), lint PASS → critic round 1.
+- `tuning-your-feed` written (42 claims, 7 labelled steps, targets social-comparison hedged), lint PASS → critic round 1.
+- `decentering` critic round 1 REVISE (6 text fixes, see critique.md) — left for the next session (HANDOFF 2 updated).
+- `tuning-your-feed` critic round 1 REVISE (3 small fixes, see critique.md) — left for the next session (HANDOFF 2 updated). No agents running at session end.
+
+### 2026-12-06 — resumed from HANDOFF 2
+- Made both items' round-1 fixes myself (python edit), lint PASS. FC-039 in decentering reworded to one chocolate study (no new source).
+- `tuning-your-feed` critic round 2 PASS; owner approved; `./kp approve` done (63 items published). 62 of 63 approved.
+- `decentering` critic round 2 running.

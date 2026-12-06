@@ -1,0 +1,1865 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "tuning-your-feed",
+    "name": "Tuning your feed",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Tuning your feed is a practice for someone whose social media leaves them comparing themselves with others and feeling behind: rather than quitting, they change how they use it, muting or unfollowing accounts that set off comparing and engaging actively with people they want to be closer to. It is adapted from one 6-week trial with young adults and was tested only for comparing on social media; it is not a detox, a screen-time limit or a \"posts are fake\" reminder.",
+    "explanation": "From the inside it often sounds like \"I open the app to relax and close it feeling like everyone's doing better than me\", while still wanting to stay in touch with people there. The practice keeps the apps and changes their shape: notice which use leaves you feeling behind, hide what stings, and spend your time replying to and messaging people you care about. In one trial with young adults this went with comparing less on social media and less fear of missing out over 6 weeks, but how people rated themselves next to others did not change, and comparing offline was never tested, so it is something to try, not a fix. Zeph could explore which accounts or kinds of post leave the person feeling worse, who online they would like to be closer to, what they would miss if they stepped away, and whether their comparing also happens away from the screen.",
+    "mechanism": "Nobody knows how it works. The trial authors' view is that social media has two sides: real connection, and pressure about how you come across, which drives comparing and FOMO (fear of missing out); the practice tries to cut the pressure and build the connection. They also guess, without testing it, that engaging more with people who bring you joy lets you share in a friend's success instead of measuring yourself against it. In the trial the gains were not explained by any measured change in use, so which part does the work is unknown. Whether passive scrolling itself is the harmful part is contested.",
+    "components": [
+      {
+        "name": "Noticing",
+        "description": "Paying attention to which accounts, people or kinds of post leave you feeling behind, and which leave you feeling connected or glad."
+      },
+      {
+        "name": "Muting or unfollowing",
+        "description": "Hiding the accounts that most often set off comparing, so they stop showing up in your feed."
+      },
+      {
+        "name": "Engaging actively",
+        "description": "Commenting on, replying to and messaging people you want to deepen a friendship with or get to know better, ahead of scrolling past."
+      },
+      {
+        "name": "Handling the sting",
+        "description": "Optional, untested parts: being glad for a friend's news, or asking what you could learn or how you compare with your own past self."
+      },
+      {
+        "name": "An optional break",
+        "description": "Stepping away from the apps for a while, the trial's other arm, which has its own costs."
+      },
+      {
+        "name": "Looking back",
+        "description": "Checking every couple of weeks whether you compare less while you scroll and feel more connected, then adjusting who you follow."
+      }
+    ],
+    "indicators": [
+      "says they feel worse about their own life, job or looks after scrolling, but still wants to keep using the app",
+      "keeps checking one person's account, such as an ex, a rival or a friend who seems to have it all, and feels low each time",
+      "says they mostly scroll past friends' posts without replying, and feels left out",
+      "says seeing friends' plans and holidays online makes them feel everyone else is having more fun",
+      "says they deleted an app or tried a detox but came back because they missed people",
+      "says \"I know it's all fake\" about what they see online but still feels behind"
+    ],
+    "applicability": [
+      "When someone says scrolling leaves them comparing themselves with others and feeling behind, and they want to keep using social media rather than quit.",
+      "When the social-comparison mechanism seems to fit and the comparing happens on social media. Zeph says it plainly: in one trial with young adults, people who changed how they used social media compared themselves less on social media over 6 weeks; how they rated themselves next to others did not change, and comparing offline was never tested. Zeph never promises less comparing in general.",
+      "When fear of missing out, from seeing others' plans and news, is part of what they describe: the tutorial's lower fear of missing out was its most robust wellbeing result.",
+      "When someone has tried quitting or a detox and came back because they missed people, since this keeps the apps and changes how they are used.",
+      "Next to the amour-propre concept, which holds Rousseau's lens on the wish for regard behind comparing: that is for reflecting, this is the doing side. Zeph doesn't repeat its questions here.",
+      "Always offered as something to try, with plain words about the evidence: which steps were tested together in one trial, which rest on indirect studies or views, and which are suggestions."
+    ],
+    "limitations": [
+      "What is known and not known: everything rests on one trial, not replicated, of 393 young adults in Canada aged 17 to 29, mostly women and mostly psychology students, all with raised low-mood, worry or attention scores, over 6 weeks with nothing measured after. It covered social media only and was given as online modules, so setting it up alone from a chat is untested.",
+      "What the trial found: against changing nothing, the tutorial cut how much people compared themselves on Instagram or Facebook by a small amount, and this held after correcting for many tests; it also lowered fear of missing out, which held too. The small drops in loneliness and in time spent did not hold after correction, and body-image and eating scores did not change.",
+      "How people rated themselves next to others (inferior to superior, unlikeable to likeable) did not change in any group. Zeph never says the practice makes people feel better about themselves next to others.",
+      "Whether it reduces comparing off social media, at work, in the family or with friends in person, has never been tested. When the comparing has nothing to do with social media, Zeph says there is no evidence for this practice there and turns to reflection instead.",
+      "Which part does the work is unknown: noticing, muting and engaging were given together, and no measured change in use explained the gains.",
+      "Often confused with a digital detox or quitting. In the trial a break cut comparing on the apps most, but partly because the question asked only about the apps; fewer people found it helpful, and less contact with friends went with more loneliness. A one-week Instagram break in another study left the general comparing habit unchanged. It is a myth that quitting stops you comparing.",
+      "Not the same as screen-time limits. Reviews that pool trials of restricting social media find small or no gains in wellbeing, and none looked at comparing; one 3-week trial of 10 minutes per app a day lowered loneliness and low mood but did not report comparing.",
+      "It is a myth that reminding yourself posts are fake stops them getting to you: in experiments a \"heavily edited\" notice did not reduce envy or protect mood or self-esteem, and short lessons on thinking biases also failed. So this practice has no \"posts are edited\" step of its own.",
+      "Other look-alikes are not shown to reduce comparing either: being kind to yourself once made an upward choice more likely (read as a wish to improve); a savoring pilot lowered comparing no more than the control group; an appreciative-joy meditation trial lowered envy but did not measure comparing; and mindfulness is only linked to comparing less in surveys.",
+      "Whether passive scrolling is what makes social media harmful is contested, so Zeph never tells someone that scrolling is harming them; the step is \"engage actively\", not \"stop scrolling\".",
+      "Comparing yourself with others is ordinary, and people doing better can inform and give hope. The practice aims at the comparing that leaves someone feeling worse, not at stopping all comparing. A match is a guess about what might help, never a fact about the person.",
+      "The Buddhist teaching on gladness at others' good fortune (muditā), Rousseau's view that a child should be compared only with their own progress, and Epictetus's view that you didn't pay the price of someone else's praise are views, not findings. They are offered only as labelled parallels, and Epictetus's passage is about rank and favours, not everyday comparing.",
+      "The steps are adapted, not the trial's protocol word for word. Muting and active engagement are the tested core, but only as a bundle; being glad for a friend, the two questions, the timing of noticing and the look back every 2 weeks are views, indirect studies or suggestions. No study asked people what they noticed, so the signs listed are things that may show, not promises."
+    ],
+    "aliases": [
+      "tuning your feed",
+      "using social media on your own terms",
+      "curating your feed",
+      "leaning in instead of logging out",
+      "muting accounts that make you compare",
+      "healthier social media habits"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Part of the trial's tutorial, tested only together with the other parts: for a few days, after each time on social media, ask yourself, \"Do I feel more connected, or more behind?\" Jot down which accounts or kinds of post leave you feeling behind. The timing is a suggestion, not tested.",
+        "how_long": "about 10 seconds each time, for 3 to 7 days",
+        "notice": "Which people or kinds of post leave you feeling worse, and which leave you feeling glad or closer to someone."
+      },
+      {
+        "do": "Tested only as part of the trial's tutorial, so its own effect is unknown: mute or unfollow the accounts that most often leave you feeling behind. On most apps, muting hides someone's posts without telling them or unfollowing them.",
+        "how_long": "about 10 to 15 minutes once, then whenever you spot another",
+        "notice": "Any pull to go and check those accounts anyway, and how your feed feels a few days later."
+      },
+      {
+        "do": "Tested only as part of the trial's tutorial: pick a few people you want to deepen a friendship with or get to know better, and reply, comment or send them a message instead of scrolling past their posts. Do this ahead of open-ended scrolling.",
+        "how_long": "a minute or two, a few times a week",
+        "notice": "Whether conversations start, and how you feel afterwards compared with after scrolling."
+      },
+      {
+        "do": "Optional, and untested: when a friend posts good news, try being glad for them on purpose and tell them so, starting with a very close friend. This rests on a Buddhist teaching (gladness at others' good fortune) and the trial authors' guess; a small pilot of something similar found no effect on comparing. Skip it if it grates.",
+        "how_long": "a few seconds each time",
+        "notice": "Whether the sting eases a little, or not, without forcing yourself to feel happy."
+      },
+      {
+        "do": "Untested as an instruction, based on indirect studies (one adult lab experiment, one with children) and Rousseau's view: when a comparison bites, ask one of two questions, \"What could I learn from how they got there?\" or \"How am I doing next to myself a year ago?\"",
+        "how_long": "about a minute",
+        "notice": "Whether the question turns the feeling into something you can use, or whether it just stings more."
+      },
+      {
+        "do": "Optional, the trial's other arm: if comparing on social media stays strong, take a break. Delete or log out of the app, or set a daily limit, and have a sentence ready for the urge, such as \"I'll message a friend instead.\" Fewer people found this helpful, and it can cut contact with friends.",
+        "how_long": "as long as you choose, from days to weeks",
+        "notice": "Whether you feel less behind, and whether you miss people or feel lonelier."
+      },
+      {
+        "do": "A suggestion from the trial's rhythm, not tested as a self-review: every 2 weeks, look back and ask, \"Am I comparing less while I scroll? Do I feel more or less connected?\" Then adjust who you mute, follow and message.",
+        "how_long": "about 5 minutes",
+        "notice": "What has changed and what hasn't, including whether the comparing also shows up away from your phone."
+      }
+    ],
+    "dose": {
+      "how_long": "In the one trial, each of three online modules took about 15 minutes. A suggestion, not tested: about 15 minutes to set up steps 1 to 3, then a few seconds each time you use social media.",
+      "how_often": "In the trial, one module every 2 weeks, with the changes made day to day in between. A suggestion, not tested: use it each time you open social media, with a short look back every 2 weeks.",
+      "try_for": "About 6 weeks, the length of the one trial with young adults, on social media only. Nothing was measured after 6 weeks; doing it alone from a chat, other amounts and whether effects last were never tested.",
+      "fact_check_id": "FC-040"
+    },
+    "signs_its_working": [
+      "They say they compare themselves less while scrolling, or catch it sooner.",
+      "They say they feel less left out when they see others' plans, holidays or news.",
+      "They mention more replies and messages back and forth with friends, and less scrolling past.",
+      "They say they spend a bit less time on the apps without having tried to, though in the trial this drop was small and did not hold up.",
+      "They say they feel a little less lonely, though in the trial this change was small and not robust.",
+      "They say a friend's good news felt a bit easier to be glad about, a sign drawn from a view rather than a study."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "\"I need it for work\"",
+        "feels_like": "Muting or stepping back feels impossible because their job, business or clients live on the app.",
+        "way_through": "They don't need to cut back: the trial's tutorial never asked anyone to use social media less. Mute the accounts that sting and keep the rest; a separate work account is one more option (a suggestion, not tested)."
+      },
+      {
+        "obstacle": "Fear of missing out",
+        "feels_like": "After unfollowing someone or taking a break, they worry they are missing plans, news or jokes.",
+        "way_through": "Stay in touch through messages with the people who matter rather than the feed; in the trial, the tutorial, not the break, was what lowered fear of missing out."
+      },
+      {
+        "obstacle": "Muting feels rude or petty",
+        "feels_like": "They worry the person will notice, or that muting means admitting they are jealous.",
+        "way_through": "Muting is usually invisible to the other person, and it is about what you see, not a verdict on them. This is a sensible view, not a finding."
+      },
+      {
+        "obstacle": "Checking anyway",
+        "feels_like": "They muted someone but still find themselves going straight to that person's profile.",
+        "way_through": "Notice it without telling yourself off and jot it down as in step 1; a sentence ready for the urge, as the trial's break group used, such as \"I'll message a friend instead\", can help."
+      },
+      {
+        "obstacle": "\"I know it's fake, but it still gets to me\"",
+        "feels_like": "They feel silly for being affected by posts they know are edited or staged.",
+        "way_through": "That's normal: in experiments, reminders that posts are edited didn't ease the sting, so change what's in the feed rather than arguing with it."
+      },
+      {
+        "obstacle": "Being glad feels forced",
+        "feels_like": "They try to feel happy for someone's news and just end up feeling worse or fake.",
+        "way_through": "Don't force it. The Buddhist teaching itself starts with a very close friend and says it takes deliberate effort, and a pilot found no extra effect on comparing, so skip step 4 if it grates."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person talks about suicide, self-harm, not wanting to be here, or not being safe.",
+        "why": "A social media practice may not suit and is not a safety plan; self-help was never tested in crisis. Zeph does not suggest it and follows its safety path instead.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "Social media is their lifeline or main support, such as an online community for their identity or health, family far away, or few people nearby.",
+        "why": "Heavy unfollowing or a break may not suit, since it can cut contact with people they rely on and less contact went with more loneliness. Zeph helps them keep and strengthen those connections and mute only what stings.",
+        "fact_check_id": "FC-035"
+      },
+      {
+        "situation": "They describe marked worries about weight, shape or eating, or comparing their looks takes up a lot of their day.",
+        "why": "This practice may not suit: it did not change body-image or eating scores, and the programmes that helped with comparing looks were built for that worry. Zeph suggests talking to a professional.",
+        "fact_check_id": "FC-036"
+      },
+      {
+        "situation": "Their comparing has nothing to do with social media, such as at work, in the family, about money or with friends in person.",
+        "why": "This practice may not suit, because there is no evidence it helps comparing offline. Zeph says so plainly and turns to reflection, for example with the amour-propre concept, instead.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "They are being bullied, harassed or threatened online, not just comparing themselves.",
+        "why": "Muting may not suit and is not enough here. Zeph suggests blocking, reporting and telling someone they trust, a sensible step rather than a tested one, and follows its safety path if they are in danger.",
+        "fact_check_id": "FC-039"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "social-comparison"
+    ]
+  },
+  "sources": [
+    {
+      "key": "mikami-2025",
+      "title": "Logging out or leaning in? Social media strategies for enhancing well-being.",
+      "authors": [
+        "Amori Yee Mikami",
+        "Adri Khalis",
+        "Vasileia Karasavva"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1037/xge0001668",
+      "url": "https://doi.org/10.1037/xge0001668",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General",
+        "volume": "154",
+        "issue": "1",
+        "pages": "171-189",
+        "read_via": "Publisher's open-access PDF, read in full (Method pp. 174-178, Table 3 p. 181, Discussion pp. 183-187)"
+      }
+    },
+    {
+      "key": "verduyn-2015",
+      "title": "Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence",
+      "authors": [
+        "Philippe Verduyn",
+        "David Seungjae Lee",
+        "Jiyoung Park",
+        "Holly Shablack",
+        "Ariana Orvell",
+        "Joseph Bayer",
+        "Oscar Ybarra",
+        "John Jonides",
+        "Ethan Kross"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000057",
+      "url": "https://doi.org/10.1037/xge0000057",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "valkenburg-2022",
+      "title": "The associations of active and passive social media use with well-being: A critical scoping review",
+      "authors": [
+        "Patti M. Valkenburg",
+        "Irene I. van Driel",
+        "Ine Beyens"
+      ],
+      "publication_year": 2022,
+      "type": "review",
+      "doi": "10.1177/14614448211065425",
+      "url": "https://doi.org/10.1177/14614448211065425",
+      "publisher": "SAGE",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "New Media & Society"
+      }
+    },
+    {
+      "key": "vally-dsouza-2019",
+      "title": "Abstinence from social media use, subjective well-being, stress, and loneliness",
+      "authors": [
+        "Zahir Vally",
+        "Caroline G. D'Souza"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1111/ppc.12431",
+      "url": "https://doi.org/10.1111/ppc.12431",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives in Psychiatric Care",
+        "volume": "55",
+        "issue": "4",
+        "pages": "752-759",
+        "note": "Abstract read (OpenAlex)."
+      }
+    },
+    {
+      "key": "schwarz-2022",
+      "title": "The Effect of a 1-Week Abstinence From Instagram on Mental Health in Youth and Young Adults",
+      "authors": [
+        "Daniela Schwarz",
+        "Kira Steinau",
+        "Laura Kraus",
+        "Tina In-Albon"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1026/0942-5403/a000392",
+      "url": "https://doi.org/10.1026/0942-5403/a000392",
+      "publisher": "Hogrefe",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Kindheit und Entwicklung",
+        "volume": "31",
+        "issue": "4",
+        "pages": "200-210",
+        "read_via": "Full text, University of Mannheim repository copy"
+      }
+    },
+    {
+      "key": "burnell-2025",
+      "title": "The effects of social media restriction: Meta-analytic evidence from randomized controlled trials",
+      "authors": [
+        "Kaitlyn Burnell",
+        "Diana J. Meter",
+        "Fernanda C. Andrade",
+        "Ashley N. Slocum",
+        "Madeleine J. George"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.ssmmh.2025.100459",
+      "url": "https://doi.org/10.1016/j.ssmmh.2025.100459",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "SSM - Mental Health",
+        "volume": "7",
+        "note": "Abstract read."
+      }
+    },
+    {
+      "key": "lemahieu-2025",
+      "title": "The effects of social media abstinence on affective well-being and life satisfaction: a systematic review and meta-analysis",
+      "authors": [
+        "Laura Lemahieu",
+        "Yannick Vander Zwalmen",
+        "Marthe Mennes",
+        "Ernst H. W. Koster",
+        "Mariek M. P. Vanden Abeele",
+        "Karolien Poels"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1038/s41598-025-90984-3",
+      "url": "https://doi.org/10.1038/s41598-025-90984-3",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Scientific Reports",
+        "volume": "15",
+        "note": "Abstract read."
+      }
+    },
+    {
+      "key": "hunt-2018",
+      "title": "No More FOMO: Limiting Social Media Decreases Loneliness and Depression",
+      "authors": [
+        "Melissa G. Hunt",
+        "Rachel Marx",
+        "Courtney Lipson",
+        "Jordyn Young"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2018.37.10.751",
+      "url": "https://doi.org/10.1521/jscp.2018.37.10.751",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology",
+        "volume": "37",
+        "issue": "10",
+        "pages": "751-768",
+        "note": "Abstract read."
+      }
+    },
+    {
+      "key": "weber-2021",
+      "title": "This is an Insta-vention! Exploring Cognitive Countermeasures to Reduce Negative Consequences of Social Comparisons on Instagram",
+      "authors": [
+        "Silvana Weber",
+        "Tanja Messingschlager",
+        "Jan-Philipp Stein"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1080/15213269.2021.1968440",
+      "url": "https://doi.org/10.1080/15213269.2021.1968440",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Media Psychology",
+        "volume": "25",
+        "issue": "3",
+        "pages": "411-440",
+        "read_via": "Author preprint on the University of Wuerzburg site, read in full; published online 2021, in print 2022"
+      }
+    },
+    {
+      "key": "patel-cougle-2024",
+      "title": "Safety behavior reduction for appearance concerns: A randomized controlled trial of a smartphone-based intervention.",
+      "authors": [
+        "Tapan A. Patel",
+        "Jesse R. Cougle"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1037/ccp0000920",
+      "url": "https://doi.org/10.1037/ccp0000920",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "volume": "92",
+        "issue": "12",
+        "pages": "788-799",
+        "note": "Abstract read."
+      }
+    },
+    {
+      "key": "patel-cougle-2026",
+      "title": "The Role of Social Comparison in Appearance-Related Psychopathology: Preregistered Analyses from a Randomized Controlled Trial of a Smartphone Intervention",
+      "authors": [
+        "Tapan A. Patel",
+        "Jesse R. Cougle"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-026-10779-2",
+      "url": "https://doi.org/10.1007/s10608-026-10779-2",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "volume": "50",
+        "issue": "5",
+        "pages": "1007-1018",
+        "read_via": "Full text on Europe PMC",
+        "author_note": "Crossref puts the middle initials in the family name ('A. Patel', 'R. Cougle'); the names are Tapan A. Patel and Jesse R. Cougle, as in the 2024 paper."
+      }
+    },
+    {
+      "key": "andrade-2023",
+      "title": "Intervening on Social Comparisons on Social Media: Electronic Daily Diary Pilot Study",
+      "authors": [
+        "Fernanda C. Andrade",
+        "Savannah Erwin",
+        "Kaitlyn Burnell",
+        "Jalisa Jackson",
+        "Marley Storch",
+        "Julia Nicholas",
+        "Nancy Zucker"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.2196/42024",
+      "url": "https://doi.org/10.2196/42024",
+      "publisher": "JMIR Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JMIR Mental Health",
+        "volume": "10",
+        "note": "Abstract read."
+      }
+    },
+    {
+      "key": "zeng-2019",
+      "title": "Heart of Joy: a Randomized Controlled Trail Evaluating the Effect of an Appreciative Joy Meditation Training on Subjective Well-Being and Attitudes",
+      "authors": [
+        "Xianglong Zeng",
+        "Rong Wang",
+        "Tian P. S. Oei",
+        "Freedom Y. K. Leung"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-018-0992-2",
+      "url": "https://doi.org/10.1007/s12671-018-0992-2",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "volume": "10",
+        "issue": "3",
+        "pages": "506-515",
+        "note": "'Trail' is the published title's spelling. Only an abstract summary was read."
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "volume": "38",
+        "issue": "9",
+        "pages": "1133-1143"
+      }
+    },
+    {
+      "key": "gurel-2020",
+      "title": "Better than my past self: Temporal comparison raises children's pride without triggering superiority goals.",
+      "authors": [
+        "Çisem Gürel",
+        "Eddie Brummelman",
+        "Constantine Sedikides",
+        "Geertjan Overbeek"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000733",
+      "url": "https://doi.org/10.1037/xge0000733",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General",
+        "volume": "149",
+        "issue": "8",
+        "pages": "1554-1566"
+      }
+    },
+    {
+      "key": "borgdorf-2024",
+      "title": "Less Frequent but Equally Useful: Social and Temporal Comparisons in Light of Mindfulness and Self-Compassion",
+      "authors": [
+        "Kira Skirwitt Ann Borgdorf",
+        "Gabriela Kuechler",
+        "Cornelia Wrzus",
+        "Corina Aguilar-Raab"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-024-02472-w",
+      "url": "https://doi.org/10.1007/s12671-024-02472-w",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "volume": "15",
+        "issue": "11",
+        "pages": "2906-2918",
+        "note": "Names as Crossref gives them. Abstract read."
+      }
+    },
+    {
+      "key": "naslund-2016",
+      "title": "The future of mental health care: peer-to-peer support and social media",
+      "authors": [
+        "J. A. Naslund",
+        "K. A. Aschbrenner",
+        "L. A. Marsch",
+        "S. J. Bartels"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1017/S2045796015001067",
+      "url": "https://doi.org/10.1017/S2045796015001067",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Epidemiology and Psychiatric Sciences",
+        "volume": "25",
+        "issue": "2",
+        "pages": "113-122"
+      }
+    },
+    {
+      "key": "ladwig-2025",
+      "title": "Addressing the Negative Impact of Social Media on Body Image: An Online Randomized Controlled Pilot Trial",
+      "authors": [
+        "Gritt Ladwig",
+        "Kristine Schönhals",
+        "Hannah L. Quittkat",
+        "Fanny Alexandra Dietel",
+        "Silja Vocks"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1002/eat.24584",
+      "url": "https://doi.org/10.1002/eat.24584",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Eating Disorders",
+        "volume": "59",
+        "issue": "2",
+        "pages": "332-345",
+        "note": "Published online 2025, in print 2026."
+      }
+    },
+    {
+      "key": "gibbons-buunk-1999",
+      "title": "Individual differences in social comparison: Development of a scale of social comparison orientation",
+      "authors": [
+        "Frederick X. Gibbons",
+        "Bram P. Buunk"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.1.129",
+      "url": "https://doi.org/10.1037/0022-3514.76.1.129",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "taylor-lobel-1989",
+      "title": "Social comparison activity under threat: Downward evaluation and upward contacts",
+      "authors": [
+        "Shelley E. Taylor",
+        "Marci Lobel"
+      ],
+      "publication_year": 1989,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.96.4.569",
+      "url": "https://doi.org/10.1037/0033-295x.96.4.569",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "richards-2016",
+      "title": "Cost and Outcome of Behavioural Activation versus Cognitive Behavioural Therapy for Depression (COBRA): a randomised, controlled, non-inferiority trial",
+      "authors": [
+        "D. A. Richards",
+        "D. Ekers",
+        "D. McMillan",
+        "R. S. Taylor",
+        "S. Byford",
+        "F. C. Warren"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/S0140-6736(16)31140-0",
+      "url": "https://doi.org/10.1016/S0140-6736(16)31140-0",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Lancet"
+      }
+    },
+    {
+      "key": "dahne-2019",
+      "title": "Pilot Randomized Trial of a Self-Help Behavioral Activation Mobile App for Utilization in Primary Care",
+      "authors": [
+        "Jennifer Dahne",
+        "C. W. Lejuez",
+        "Vanessa A. Diaz",
+        "Marty S. Player",
+        "Jacob Kustanowitz",
+        "Julia W. Felton",
+        "Matthew J. Carpenter"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2018.12.003",
+      "url": "https://doi.org/10.1016/j.beth.2018.12.003",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "gable-2004",
+      "title": "What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events",
+      "authors": [
+        "Shelly L. Gable",
+        "Harry T. Reis",
+        "Emily A. Impett",
+        "Evan R. Asher"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.87.2.228",
+      "url": "https://doi.org/10.1037/0022-3514.87.2.228",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "analayo-2019",
+      "title": "Immeasurable meditations and mindfulness",
+      "authors": [
+        "Bhikkhu Anālayo"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1007/s12671-019-01237-0",
+      "url": "https://doi.org/10.1007/s12671-019-01237-0",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Mindfulness",
+        "accepted_manuscript": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/immeasurablemindfulness.pdf"
+      }
+    },
+    {
+      "key": "visuddhimagga-nanamoli-2011",
+      "title": "The Path of Purification (Visuddhimagga), chapter IX: The Divine Abidings",
+      "authors": [
+        "Buddhaghosa",
+        "Bhikkhu Ñāṇamoli (translator)"
+      ],
+      "publication_year": 2011,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Access to Insight (PDF)",
+        "translator": "Bhikkhu Ñāṇamoli",
+        "read_via": "IX.95 and IX.100 checked at a wisdomlib.org copy of the same translation"
+      }
+    },
+    {
+      "key": "nyanaponika-wheel-170",
+      "title": "Mudita: The Buddha's Teaching on Unselfish Joy (The Wheel No. 170)",
+      "authors": [
+        "Nyanaponika Thera",
+        "C. F. Knight"
+      ],
+      "publication_year": 1983,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/lib/authors/various/wheel170.html",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Access to Insight",
+        "note": "A booklet of essays; includes Buddhaghosa's 'The meditative development of unselfish joy'. Read as a scholarly reading."
+      }
+    },
+    {
+      "key": "epictetus-enchiridion-mit",
+      "title": "The Enchiridion (MIT Internet Classics Archive)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thomas Wentworth Higginson (after Elizabeth Carter)",
+        "read_via": "Section 25 read"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "rousseau-emile",
+      "title": "Emile, or Education (tr. Barbara Foxley)",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1911,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/5427",
+      "publisher": "J. M. Dent & Sons (Everyman)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Barbara Foxley",
+        "original_year": "1762",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "bertram-sep-rousseau",
+      "title": "Jean Jacques Rousseau",
+      "authors": [
+        "Christopher Bertram"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/rousseau/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2010-09-27",
+        "entry_updated": "2023-04-21"
+      }
+    },
+    {
+      "key": "perren-2012",
+      "title": "Tackling Cyberbullying: Review of Empirical Evidence Regarding Successful Responses by Students, Parents, and Schools",
+      "authors": [
+        "Sonja Perren",
+        "Lucie Corcoran",
+        "Helen Cowie",
+        "Francine Dehue",
+        "D'Jamila Garcia",
+        "Conor Mc Guckin",
+        "Anna Sevcikova",
+        "Panayiota Tsatsou",
+        "Trijntje Völlink"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": null,
+      "url": "https://www.ijcv.org/index.php/ijcv/article/view/2919",
+      "publisher": "International Journal of Conflict and Violence",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Conflict and Violence",
+        "volume": "6",
+        "issue": "2",
+        "pages": "283-293",
+        "note": "Its DOI 10.4119/ijcv-2919 is registered with DataCite, not Crossref, so the journal page is cited. Authors from the DataCite record. Abstract read (OpenAlex)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Tuning your feed means changing how you use social media, not only how much, so it serves connection more than comparing: noticing which use leaves you feeling worse, muting or unfollowing accounts that set off comparing, and engaging with people you want to be closer to.",
+      "scope": "The content of one trial's tutorial; the name and wording are ours.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Adapted from one trial's tutorial, not its protocol word for word; the label \"tuning your feed\" is not the paper's."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Method, pp. 174-175",
+          "evidence_summary": "Describes the tutorial as tools for using social media to build connection and cut pressure about how you come across, without asking people to use it less.",
+          "source_excerpt": "the tutorial never asked people to reduce their quantity of social media use"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "The trial's tutorial, drawn from CBT (a talking therapy that works on thoughts and habits), never asked people to cut their time online. It asked them to notice when use helped, consider that posts may be curated, mute or unfollow accounts that set off comparing, and engage actively.",
+      "scope": "The tutorial used in one trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A single paper's description; the module videos themselves were not seen."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Method, p. 175",
+          "evidence_summary": "Three online modules of about 15 minutes, drawing from CBT, covering reflection on when use helps, curated posts, muting or unfollowing, and active engagement.",
+          "source_excerpt": "encouraged to unfollow or mute accounts that were leading to unhealthy social comparisons"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The engagement part: people were coached to engage actively with those \"with whom they wanted to deepen a friendship or get to know better\", to act online in line with their wider social goals, and to put commenting and messaging ahead of passive scrolling.",
+      "scope": "The tutorial used in one trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The trial's wording is about people you want to be closer to, not \"close friends first\", which comes from a press release."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Method, p. 175",
+          "evidence_summary": "Coaching on active engagement with people the person wanted to get closer to, over passive use.",
+          "source_excerpt": "with whom they wanted to deepen a friendship or get to know better"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "The trial's other arm was a break: stop social media, or cut back as much as possible, for 6 weeks, with tips such as deleting or logging out of the apps, using software that limits use, and preparing sentences to say to yourself when the urge to check comes.",
+      "scope": "The break arm of one trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A single paper's description."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Method, p. 176",
+          "evidence_summary": "Describes the break arm and its tips, including ready-made sentences for the urge to check.",
+          "source_excerpt": "asked to cease (or cut back as much as possible on) their social media use for the duration of the 6-week study"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "The trial authors' view, not tested as a cause: social media has two sides, connection and pressure about how you come across, which drives comparing and FOMO (fear of missing out). The tutorial aimed to cut the pressure and build the connection.",
+      "scope": "The trial authors' framing.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not a tested mechanism.",
+        "Whether passive scrolling in particular is the harmful part is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Introduction, p. 174",
+          "evidence_summary": "The authors say how they view the downsides and upsides of social media.",
+          "source_excerpt": "which we view to result from self-presentation pressures"
+        },
+        {
+          "source": "verduyn-2015",
+          "stance": "qualifies",
+          "source_locator": "Experiments and longitudinal study",
+          "evidence_summary": "Passive Facebook use lowered moment-to-moment wellbeing through envy, in one lab's studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "valkenburg-2022",
+          "stance": "qualifies",
+          "source_locator": "Results",
+          "evidence_summary": "Most of 40 survey studies did not support the idea that passive use is harmful.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "The trial authors guess, without testing it, that the tutorial cut comparing because people engaged more with those who bring them joy: when a supportive friend shares a success, \"the user may share in that person's happiness\" instead of comparing.",
+      "scope": "The trial authors' speculation.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested; no measured change in use explained the tutorial's effects."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Discussion, p. 184",
+          "evidence_summary": "The authors offer this as speculation.",
+          "source_excerpt": "we speculate that social comparisons might reduce because users became more intentional about engaging with people who bring them joy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In one randomised trial, both groups compared themselves less on Instagram or Facebook over 6 weeks than a group told to change nothing: the tutorial by a small amount (d = 0.31), the break by a large amount (d = 0.81). The tutorial result held after correcting for many tests.",
+      "scope": "One randomised trial: 393 young adults in Canada aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One trial, not replicated.",
+        "The question asked only about comparing on Instagram or Facebook, so for the break group the drop is partly built into the question.",
+        "Says nothing about comparing off social media."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3, p. 181; Results, p. 182",
+          "evidence_summary": "Tutorial vs control d = -0.31 [-0.57, -0.05], p = .019; break vs control d = -0.81; both set in italics as surviving the Benjamini-Hochberg correction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In the same trial, how people rated themselves next to others on social media (from inferior to superior, unlikeable to likeable) did not change in either group compared with doing nothing.",
+      "scope": "One randomised trial: 393 young adults in Canada aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A null result in one trial.",
+        "A self-rating scale, not a count of how often people compared upward."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Measures, p. 177; Table 3",
+          "evidence_summary": "Self-ratings next to others on Facebook or Instagram: tutorial d = 0.13, p = .324; break d = 0.18, p = .217.",
+          "source_excerpt": "inferior/superior, unlikeable/more likeable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Only the tutorial lowered FOMO (fear of missing out) compared with doing nothing (d = 0.33), the one wellbeing result that held after correction. A small drop in loneliness with the tutorial, and in low mood, worry and stress with the break, did not hold.",
+      "scope": "One randomised trial: 393 young adults in Canada aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One trial; most of it ran during COVID lockdowns, which the authors say raised fear of missing out and loneliness.",
+        "The tutorial did not clearly lower low mood."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3; Results, p. 182",
+          "evidence_summary": "FOMO tutorial vs control d = -0.33, p = .003, surviving correction; loneliness and the break's distress drop did not survive.",
+          "source_excerpt": "tutorial as superior to control in reducing FOMO"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Though never asked to cut back, the tutorial group used the apps less intensely and scrolled passively less. Their reported time dropped a little, but that did not hold after correction. Neither group's body-image or eating scores changed.",
+      "scope": "One randomised trial: 393 young adults in Canada aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Self-report, except phone screenshots of screen time (d = 0.22, p = .07).",
+        "The tutorial never discussed body image."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3; Discussion, p. 185",
+          "evidence_summary": "Passive use d = -0.51 and intensity of use both survived correction; self-reported time did not; eating and body-image scores unchanged.",
+          "source_excerpt": "Our tutorial condition never discussed body image"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The trial's sample: 393 people in Canada aged 17 to 29, about three in four women, two-thirds first-year psychology students. All used Instagram or Facebook daily, felt its effect on them was mixed or negative, and had raised low-mood, worry or attention scores.",
+      "scope": "The one trial behind this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It ran 2019 to 2021, mostly during COVID.",
+        "The authors say the results may not extend to other users."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "pp. 174-175; Table 1; p. 186",
+          "evidence_summary": "Describes recruitment, screening and who took part.",
+          "source_excerpt": "results may not extend to other users"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "All measures except phone screen time were questionnaires; the comparing question asked only about Instagram or Facebook; nothing was measured after 6 weeks; the analysis changed from the preregistered plan; and no replication has been found.",
+      "scope": "The one trial behind this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The changes from the plan are disclosed, with reasons; this is a caution, not misconduct.",
+        "\"No replication\" rests on a search of citing works."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "pp. 177, 179, 187",
+          "evidence_summary": "Measures, comparison to preregistration, and the call for longer follow-up.",
+          "source_excerpt": "Longer term follow-up data are needed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "The tutorial's gains were not explained by any measured change in how people used social media. Which part did the work (noticing, muting, engaging) is unknown, because the parts were given together.",
+      "scope": "The one trial behind this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A planned measure of supportive online contact could not be used, so a real reason may have been missed."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Results, p. 182; Discussion, p. 185",
+          "evidence_summary": "No included social media behaviour mediated the tutorial's effects.",
+          "source_excerpt": "none of the included social media behaviors mediated this effect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "A break has costs. In the trial, fewer found the break helpful than the tutorial (about 69% against 83%, asked differently), and less commenting on friends' pages went with more loneliness. In a small separate trial, abstainers reported lower life satisfaction and more loneliness.",
+      "scope": "One trial of young adults, plus one small trial of 68 people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Helpfulness was asked differently in each group.",
+        "The small trial was seen as an abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Results, p. 182; p. 186",
+          "evidence_summary": "Helpfulness figures, and less activity on friends' pages leading to more loneliness in the break group.",
+          "source_excerpt": "abstinence also led to less activity on friends' pages, which led to more loneliness"
+        },
+        {
+          "source": "vally-dsouza-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "68 people randomised; abstainers had lower life satisfaction and more loneliness.",
+          "source_excerpt": "a decline in life satisfaction, an increase in negative affect, and an increase in loneliness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In a German study, a one-week Instagram break did not change young people's general tendency to compare themselves with others (3.45 before, 3.44 after, on a 1 to 5 scale). Both the break group and the keep-using group felt a little better.",
+      "scope": "One randomised study of young Instagram users in Germany, about three in four women; one week.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One week only; heavy dropout, and almost a third of the break group were left out for not keeping to it.",
+        "Never proof that longer breaks fail."
+      ],
+      "evidence": [
+        {
+          "source": "schwarz-2022",
+          "stance": "supports",
+          "source_locator": "Method; Table 1, p. 204",
+          "evidence_summary": "Break group's general comparing score 3.45 before and 3.44 after; both groups improved.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "Reviews that pool many studies of restricting social media find small or no gains: across 32 trials wellbeing rose slightly, \"only weak support\"; across 10 abstinence studies there was no effect on mood or life satisfaction. Neither looked at comparing.",
+      "scope": "Pooled trials of cutting or quitting social media, mostly young adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither review pooled comparing as an outcome; the studies differ a lot in design."
+      ],
+      "evidence": [
+        {
+          "source": "burnell-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "32 randomised trials, 5,544 people; a small pooled gain in wellbeing.",
+          "source_excerpt": "only weak support for the effectiveness of restricting social media use"
+        },
+        {
+          "source": "lemahieu-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "10 studies; no effect of abstinence on positive or negative feelings or life satisfaction.",
+          "source_excerpt": "no significant effects of social media abstinence interventions on positive affect, negative affect, or life satisfaction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Limiting each app to 10 minutes a day for 3 weeks (143 US students) lowered loneliness and low mood against usual use; both groups' worry and FOMO fell, which the authors put down to keeping track of use. Comparing was not reported.",
+      "scope": "One small trial at one US university.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Limits time, not comparing; seen as an abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "hunt-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "10 minutes per platform per day; both groups' worry and FOMO fell.",
+          "source_excerpt": "suggesting a benefit of increased self-monitoring"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "Reminding people that posts are edited did not help on its own: in two German experiments, a \"pictures are often heavily edited\" notice did not reduce envy or protect mood or self-esteem after seeing an upward-comparison Instagram profile, and short lessons on thinking biases also failed.",
+      "scope": "Two lab experiments with German adults, each a one-off look at a single profile.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One-off lab exposures, not weeks of use; one lab."
+      ],
+      "evidence": [
+        {
+          "source": "weber-2021",
+          "stance": "supports",
+          "source_locator": "Abstract; preprint pp. 11, 15-16",
+          "evidence_summary": "Neither the disclaimer nor teaching about thinking biases or mindsets reduced the harms of comparing.",
+          "source_excerpt": "neither an authoritative disclaimer, nor educating users about cognitive biases or mindsets significantly reduced the negative consequences of social comparisons"
+        },
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Introduction, p. 173",
+          "evidence_summary": "Summarises this work: the notice had no effect on envy, comparing or self-esteem.",
+          "source_excerpt": "had no effect on envy, social comparisons, or self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "In a related trial, 203 US women with strong worries about their looks got a month of daily texts to drop habits such as mirror-checking. One question on comparing their looks with others fell more than in a comparison group. It is a different practice.",
+      "scope": "Women with raised worries about their appearance; one lab.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single, never-before-used question that mixed comparing in person and online."
+      ],
+      "evidence": [
+        {
+          "source": "patel-cougle-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "203 women with raised appearance worries, one month of smartphone texts and checklists.",
+          "source_excerpt": null
+        },
+        {
+          "source": "patel-cougle-2026",
+          "stance": "supports",
+          "source_locator": "Results; Limitations",
+          "evidence_summary": "Comparing measured by one question; it fell more than in the comparison group, after and a month later.",
+          "source_excerpt": "collapsed different forms of comparison (e.g., in-person vs social media)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "In a 14-day pilot with 55 US students, a short video on feeling happy for others plus a week of practice did not lower comparing more than in the control group: comparing fell in both groups.",
+      "scope": "A small diary pilot with US students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Seen as an abstract only.",
+        "The video group did have higher performance self-esteem afterwards."
+      ],
+      "evidence": [
+        {
+          "source": "andrade-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both groups reported lower comparing; the video group had higher performance self-esteem.",
+          "source_excerpt": "Participants in both conditions reported significantly lower levels of social comparison"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "In one small trial, a 4-week course of appreciative-joy (muditā) meditation, against a waitlist, raised life satisfaction and lowered envy a month later. Appreciative joy itself did not change, and comparing was not measured.",
+      "scope": "One small trial, 41 people finishing in each group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Envy, not comparing; only an abstract summary was seen."
+      ],
+      "evidence": [
+        {
+          "source": "zeng-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Heart of Joy training vs waitlist: higher life satisfaction, lower envy at a 1-month follow-up; appreciative joy unchanged.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "In one small US experiment, people who wrote kindly to themselves about a weakness then more often chose to meet someone who had overcome it (an upward choice) than people who wrote about a hobby. The authors read this as a wish to improve.",
+      "scope": "One small lab experiment with US adults; a hypothetical choice.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Not a test of the question in step 5; indirect only."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Experiment 4",
+          "evidence_summary": "Self-compassion led to a preference for upward comparison after reflecting on a weakness.",
+          "source_excerpt": "may make people more motivated to improve themselves"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "In one session with 583 Dutch children aged 8 to 16, comparing favourably with their own past self made them proud and gave a sense of progress, without the wish to be better than others. No adult trial was found.",
+      "scope": "Children aged 8 to 16 in the Netherlands, one lab session.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Children only; untested in adults."
+      ],
+      "evidence": [
+        {
+          "source": "gurel-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Temporal comparisons raised pride without setting off goals of being superior.",
+          "source_excerpt": "only temporal comparisons did so without triggering superiority goals"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Being kind to yourself is not shown to reduce comparing: in one experiment it made an upward choice more likely, read by the authors as a wish to improve.",
+      "scope": "One lab experiment with US adults.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One experiment; no readable trial tests self-compassion on comparing."
+      ],
+      "evidence": [
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Experiment 4",
+          "evidence_summary": "Self-compassion participants preferred upward comparison.",
+          "source_excerpt": "exhibited a preference for upward social comparison after reflecting on a personal weakness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "No randomised mindfulness trial with comparing on social media as its outcome was found. People who are more mindful or self-compassionate say they compare less, in a two-wave survey, but that is a link, not an effect of practice.",
+      "scope": "A survey of adults aged 18 to 84.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "\"None found\" depends on the search; the survey is correlational."
+      ],
+      "evidence": [
+        {
+          "source": "borgdorf-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More mindful or self-compassionate people compared themselves less with others or their past self.",
+          "source_excerpt": "the more mindful or self-compassionate individuals were, the less they compared themselves with others or their past self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "definition",
+      "statement": "The Buddhist tradition's view, in the Visuddhimagga: gladness at others' good fortune (muditā) is gladness produced by others' success; its function is \"being unenvious\"; it fails when it turns into mere merriment.",
+      "scope": "A tradition's teaching, not evidence.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not a finding; read in translation."
+      ],
+      "evidence": [
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "IX.95, IX.100",
+          "evidence_summary": "Gives gladness's character, function, cause and failure, and its near and far enemies.",
+          "source_excerpt": "Its function resides in being unenvious"
+        },
+        {
+          "source": "nyanaponika-wheel-170",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Calls envy and jealousy the chief opponents of unselfish joy.",
+          "source_excerpt": "envy and jealousy (the chief opponents of unselfish joy)"
+        },
+        {
+          "source": "analayo-2019",
+          "stance": "supports",
+          "source_locator": "Whole article",
+          "evidence_summary": "A scholarly reading of the four immeasurables, gladness among them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "definition",
+      "statement": "In Buddhaghosa's teaching, gladness is first practised towards a very close friend who is happy (\"This being, verily, is happy! How good, how excellent!\"). Nyanaponika says it \"mostly requires a deliberate effort\".",
+      "scope": "A tradition's instruction, untested.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view; untested as an instruction."
+      ],
+      "evidence": [
+        {
+          "source": "nyanaponika-wheel-170",
+          "stance": "supports",
+          "source_locator": "Buddhaghosa's text; Nyanaponika's essay",
+          "evidence_summary": "Start with a very close friend in a joyous mood; it takes deliberate effort.",
+          "source_excerpt": "It mostly requires a deliberate effort to identify oneself with the joys and successes of others"
+        },
+        {
+          "source": "visuddhimagga-nanamoli-2011",
+          "stance": "supports",
+          "source_locator": "Chapter IX",
+          "evidence_summary": "The same instruction in the primary text.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "definition",
+      "statement": "Epictetus's view (Enchiridion 25): if someone is preferred to you in praise or invitations, be glad for them if it is good; you didn't pay its price in flattery and attendance, and you keep what you didn't spend. It is about rank, not everyday comparing.",
+      "scope": "A Stoic philosopher's view.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, offered only as a parallel; the passage is about invitations, praise and patrons."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-enchiridion-mit",
+          "stance": "supports",
+          "source_locator": "Section 25",
+          "evidence_summary": "The lettuce bought for an obol: favours are sold for praise and attendance.",
+          "source_excerpt": "It is sold for praise; it is sold for attendance"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.3 and 4.5",
+          "evidence_summary": "Graver's reading: envy comes from thinking happiness lies outside oneself; reputation is an external.",
+          "source_excerpt": "result from the incorrect supposition that happiness is to be found outside oneself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "definition",
+      "statement": "On Rousseau's view, a child should be compared only with their own progress, never with other children. It is a philosopher's view about education; the approved amour-propre concept holds his wider lens on comparing.",
+      "scope": "A philosopher's view, written about children.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not evidence."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book III",
+          "evidence_summary": "Asks that a child be compared only with their own progress.",
+          "source_excerpt": "let there be no comparison with other children"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Bertram reads amour propre as able to rest on a non-competitive basis.",
+          "source_excerpt": "established on a non-competitive basis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Comparing yourself with others is ordinary, and people who are doing better can give useful information and hope. The practice aims at the comparing that leaves someone feeling worse, not at stopping all comparing.",
+      "scope": "General social comparison research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"aims at\" part is our framing of the practice."
+      ],
+      "evidence": [
+        {
+          "source": "gibbons-buunk-1999",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "The comparison scale was built assuming everyone compares.",
+          "source_excerpt": "assuming that the tendency toward social comparison is universal"
+        },
+        {
+          "source": "taylor-lobel-1989",
+          "stance": "supports",
+          "source_locator": "Upward contacts",
+          "evidence_summary": "Contact with better-off people can help and give hope.",
+          "source_excerpt": "improve his or her situation and simultaneously increase motivation and hope"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "For some people social media is a lifeline: people with stigmatised identities or health conditions may especially gain from connecting with similar people far away. In the trial, less commenting on friends' pages went with more loneliness. So heavy unfollowing or a break may not suit them.",
+      "scope": "A commentary on online peer support, and one trial's result.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The commentary is about people with serious mental health conditions; the trial result is one path in one study."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Introduction, p. 172; Results, p. 182",
+          "evidence_summary": "People with stigmatised identities may especially benefit from online bonds; less activity on friends' pages led to more loneliness.",
+          "source_excerpt": "People with minoritized or stigmatized identities may especially benefit from bonding with similar others"
+        },
+        {
+          "source": "naslund-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People report connection and belonging from peers online.",
+          "source_excerpt": "greater social connectedness, feelings of group belonging"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "This practice is not built for marked worries about weight, shape or eating: neither the tutorial nor the break changed body-image or eating scores. Programmes that did lower comparing about looks were built for that worry, so a professional fits better.",
+      "scope": "One trial's null result plus two small trials of other programmes, in women.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A null result in one trial."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3; p. 185",
+          "evidence_summary": "No change in eating and body-image scores in either arm.",
+          "source_excerpt": "Our tutorial condition never discussed body image"
+        },
+        {
+          "source": "patel-cougle-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "A programme built for appearance worries lowered appearance comparing (one question).",
+          "source_excerpt": null
+        },
+        {
+          "source": "ladwig-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 4-week online body image programme lowered upward and appearance comparison on social media against a waitlist.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Self-help trials have left out people at acute risk, such as recent suicidal thoughts or attempts. A self-help practice is not a safety plan: when someone talks of suicide, self-harm or not being safe, Zeph follows its safety path.",
+      "scope": "Trials of self-help and brief therapies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Exclusions show self-help is untested in crisis, not that it harms; the social media trial did not report a crisis exclusion."
+      ],
+      "evidence": [
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Excluded people who were acutely suicidal or had recently attempted suicide.",
+          "source_excerpt": "were acutely suicidal or had attempted suicide in the previous 2 months"
+        },
+        {
+          "source": "dahne-2019",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "Excluded people with current or recent suicidal thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Whether any of this reduces comparing off social media (at work, in the family, with friends in person) has never been tested: the trial asked only about Instagram or Facebook, and a one-week break left the general comparing tendency unchanged.",
+      "scope": "All evidence found for this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence, not evidence that it can't help."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Measures, p. 177",
+          "evidence_summary": "Comparing was asked about only on Instagram or Facebook in the past 2 weeks.",
+          "source_excerpt": "on Instagram or Facebook in the past 2 weeks"
+        },
+        {
+          "source": "schwarz-2022",
+          "stance": "supports",
+          "source_locator": "Table 1, p. 204",
+          "evidence_summary": "General comparing 3.45 before and 3.44 after a one-week break.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Being bullied, harassed or threatened online is a different problem from comparing, and muting is not built for it. A review of 36 studies found people use support and blocking, but very few studies measured whether these work.",
+      "scope": "A review of studies of young people, mostly school students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Suggesting blocking, reporting and telling someone you trust is our inference, not a tested step."
+      ],
+      "evidence": [
+        {
+          "source": "perren-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "36 studies; coping includes seeking support and technical steps; little evidence on what works.",
+          "source_excerpt": "very few measure the success of the strategies"
+        },
+        {
+          "source": "naslund-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Online risks include hostile or derogatory comments.",
+          "source_excerpt": "hostile or derogatory comments"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "statement": "The trial's dose: three online modules of about 15 minutes, one every 2 weeks, over 6 weeks, with changes made day to day in between, and nothing measured after. Doing it alone, other amounts and lasting effects were never tested.",
+      "scope": "One randomised trial: 393 young adults in Canada aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One trial's design; no dose was compared with another."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "pp. 175, 177, 187",
+          "evidence_summary": "Three modules of about 15 minutes, one every 2 weeks; four timepoints over 6 weeks.",
+          "source_excerpt": "a new module to complete every 2 weeks"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "One trial, not replicated; social media only; young adults aged 17 to 29, mostly women, all with raised low-mood, worry or attention scores; 6 weeks, no follow-up; given as modules, so doing it alone is untested; self-ratings next to others did not change.",
+      "scope": "All evidence found for this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No replication\" rests on a search of citing works."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Design, pp. 174-179; Table 3; pp. 186-187",
+          "evidence_summary": "The whole design, the self-rating null and the authors' limits on who the results apply to.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schwarz-2022",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "The general comparing tendency was unchanged after a short break.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "The steps are adapted, not the trial's protocol. Muting and active engagement are the tested core, but only inside a bundle whose separate effects are unknown; the break is the trial's other arm; being glad for a friend and the two questions rest on views and indirect studies.",
+      "scope": "The steps of this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The look back every 2 weeks is our inference from the trial's rhythm."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "pp. 175, 176, 184, 185",
+          "evidence_summary": "The tutorial's parts, the break arm, the authors' speculation and the lack of mediation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "andrade-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The savoring pilot had no effect on comparing beyond control.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gurel-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Past-self comparison was tested in children only.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "A common belief is that quitting social media stops you comparing. In one trial a break cut comparing on the apps, but self-ratings next to others did not change; a one-week break left the general habit unchanged; and quitting cost some contact with friends.",
+      "scope": "Correction of a popular belief.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The belief overreads short detox studies."
+      ],
+      "evidence": [
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3; Results, p. 182",
+          "evidence_summary": "The break cut comparing on the apps but not self-ratings, and reduced activity on friends' pages.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schwarz-2022",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "General comparing unchanged after a one-week break.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "A common belief is that reminding yourself posts are fake stops them getting to you. In experiments, a prominent \"heavily edited\" notice did not reduce envy or protect mood or self-esteem.",
+      "scope": "Correction of a popular belief; lab experiments with German adults.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Lab exposures, not weeks of use."
+      ],
+      "evidence": [
+        {
+          "source": "weber-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The disclaimer did not reduce the harms of comparing.",
+          "source_excerpt": "neither an authoritative disclaimer, nor educating users about cognitive biases or mindsets significantly reduced the negative consequences of social comparisons"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "statement": "Whether passive scrolling is what makes social media harmful is contested: one lab's experiments found passive use lowered mood through envy, but a review of 40 survey studies mostly did not support it. The tutorial cut passive use, but that did not explain its gains.",
+      "scope": "Studies of passive and active social media use.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "\"Passive use\" is measured in many different ways."
+      ],
+      "evidence": [
+        {
+          "source": "verduyn-2015",
+          "stance": "supports",
+          "source_locator": "Experiments",
+          "evidence_summary": "Passive Facebook use lowered wellbeing through envy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "valkenburg-2022",
+          "stance": "contradicts",
+          "source_locator": "Results",
+          "evidence_summary": "Most studies did not support the expected links.",
+          "source_excerpt": "Most studies did not support the hypothesized associations"
+        },
+        {
+          "source": "mikami-2025",
+          "stance": "supports",
+          "source_locator": "Table 3; Results, p. 182",
+          "evidence_summary": "Passive use fell with the tutorial but did not explain its effects.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "finding",
+      "statement": "Responding warmly to others' good news goes with closer, more satisfying relationships, mostly in correlational studies. It is not about social media or comparing.",
+      "scope": "Studies of couples and close relationships, mostly correlational.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never evidence that it reduces comparing."
+      ],
+      "evidence": [
+        {
+          "source": "gable-2004",
+          "stance": "supports",
+          "source_locator": "Studies 1-4",
+          "evidence_summary": "Active, warm responses to a partner's good news went with better relationships.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T08:22:59.811067+00:00"
+  }
+}
