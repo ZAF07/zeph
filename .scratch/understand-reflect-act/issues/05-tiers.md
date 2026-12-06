@@ -34,3 +34,21 @@ Blocked by: 01
 - Docs: CONTEXT.md (Tier: built), ADR-0042 status.
 
 ## Comments
+
+### 6 Dec 2026 — decisions made while building
+
+- **Storage, like Feature switches:** `everyone_tier` (one row at most, stored only once an Admin changes it; Understand until then) and `user_tiers` (one row per User with their own Tier). Migration 0141. A User's own Tier goes with their account (cascade); Delete My Data keeps it, like Feature switches.
+- **One question:** `Tier.includes(stage)` in `core/models.py`. The User's Tier is read once into the `UserSnapshot`.
+- **Gating in one function:** `format_knowledge_entry(entry, tier, step_reads)` in `core/knowledge_retrieval.py`. `step_reads` is the deepest stage the step reads: everyday replies pass Act (so the Tier alone decides), the Formulation call passes Understand (base fields and `not_when` only; constructs and mechanisms have no `not_when`, so its input is unchanged in practice).
+- **Setting a User back:** choosing "Default" or choosing the same Tier as everyone's drops the User's own row, as the Feature switch does when flipped to match everyone's.
+- **Pricing Copy:** slot keys stay `pricing.free/plus/pro` ("same slots", D26); their texts and Admin labels changed. Home's Plan card name and price became `{plan}` / `· {price} /month` so the card shows the User's Tier. Migration 0142 deletes each of these slots only where it still holds its old seed text, so an Admin's text stays.
+- **Owner decisions (asked in this session):** (1) I edited the pricing words in `Landing.html`, `M-Landing.html`, `M-Landing--nav-open.html` and added the Tier row to `AdminUsers.html`; the owner rebuilds those baselines with `shoot.cjs`. Until then those pixel tests fail on purpose. (2) The per-User Tier is a row in the Users side panel, above "Features for this user".
+- **Plan page and Home card:** show the real Tier in the app; in design-fixture mode they keep the drawn placeholders, so their pixel tests still compare against the references. Billing parts (renewal day, messages today, payment, billing history) stay placeholders and keep the "To build" tag, as does the sidebar's Plans tag (every admin reference draws it).
+- **Home card shows the Tier name and price only, not what it includes:** the drawn card has no place for the lines (design contract: the reference wins). The Plan page shows what each Tier includes.
+- **Users table Plan column** still shows `[PLAN]` with its "To build" tag: the list API returns the Tier, but the column is drawn as a placeholder.
+
+### 6 Dec 2026 — code review (standards and spec, two reviewers)
+
+Fixed: casts of the chosen option to a Tier replaced by type guards (`isTier`, `isUserTierChoice`); the snapshot loader and the Tier service share one Tier lookup (`tiers_for_users`); Tier names merged into `web/src/lib/tiers.ts`; choosing everyone's Tier for a User now drops their own (spec wording).
+
+Left as they are: the repository's two upserts build the same values (matches the Feature switch repository); `tier` + who + when repeats across types (same shape as Feature switches); `Tier` also names a stage in `step_reads` (D1: Tiers are named after the stages); `status_for` checks the User exists for Me and Home (one small query).
