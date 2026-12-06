@@ -1627,14 +1627,15 @@ class ObservationRepository(Protocol):
         """
         ...
 
-    def message_ids_with_observations(self, message_ids: Sequence[UUID]) -> set[UUID]:
-        """Tell which of some messages already gave an Observation.
+    def excerpts_by_message(self, message_ids: Sequence[UUID]) -> dict[UUID, list[str]]:
+        """Read the quotes already kept as Observations from some messages.
 
         Args:
             message_ids: The messages.
 
         Returns:
-            The IDs of those an Observation came from.
+            Each message's kept quotes, by message ID; a message with none
+            is left out.
         """
         ...
 

@@ -1,5 +1,6 @@
 import json
 import logging
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
@@ -132,6 +133,30 @@ def plan_observations(
     return planned
 
 
+def without_kept_quotes(
+    planned: Sequence[Observation], kept: Mapping[UUID, Sequence[str]]
+) -> list[Observation]:
+    """Drop new Observations whose words were already kept from the same message.
+
+    Args:
+        planned: The new Observations.
+        kept: The quotes already kept, by message ID.
+
+    Returns:
+        Those whose quote neither holds nor is held by a quote already kept
+        from its message.
+    """
+    return [
+        observation
+        for observation in planned
+        if observation.message_id is None
+        or not any(
+            quote in observation.source_excerpt or observation.source_excerpt in quote
+            for quote in kept.get(observation.message_id, ())
+        )
+    ]
+
+
 def describe_observation(observation: Observation) -> str:
     """Write an Observation on one line, for a model and for its embedding.
 
@@ -168,8 +193,7 @@ def describe_conversation_to_observe(
             sent.
 
     Returns:
-        The Conversation, the User's messages numbered with their exact text,
-        those that already gave an Observation marked and without a number,
+        The Conversation, the User's messages numbered with their exact text
         and the Companion's lines without a number.
     """
     numbers_by_id = {
@@ -181,8 +205,6 @@ def describe_conversation_to_observe(
             lines.append(f"Zeph: {readable_content(message, time_zone)}")
         elif message.id in numbers_by_id:
             lines.append(f"[{numbers_by_id[message.id]}] Person: {message.content}")
-        elif message.content:
-            lines.append(f"Person (already kept): {message.content}")
     return "The Conversation:\n" + "\n".join(lines)
 
 
@@ -221,9 +243,9 @@ class ObservationKeeper:
         """Write the Observations of an ended Conversation.
 
         An unreadable answer is asked again once; if it is still unreadable
-        nothing is saved. A message that already gave an Observation (one
-        kept at once, when an Act Tier User asked for help) isn't numbered,
-        so it never gives a second; it is still shown, as context.
+        nothing is saved. An Observation whose quote overlaps one already
+        kept from the same message (kept at once, when an Act Tier User
+        asked for help) is dropped, so the same words never give two.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -237,18 +259,7 @@ class ObservationKeeper:
             Exception: Whatever the chat model or the embedder raises;
                 nothing is saved then.
         """
-        theirs = incoming_messages(messages)
-        already_observed = (
-            self._repositories.observations.message_ids_with_observations(
-                [message.id for message in theirs]
-            )
-        )
-        messages_by_number = dict(
-            enumerate(
-                [message for message in theirs if message.id not in already_observed],
-                start=1,
-            )
-        )
+        messages_by_number = dict(enumerate(incoming_messages(messages), start=1))
         if not messages_by_number:
             return []
         entries = self._ask(
@@ -260,8 +271,13 @@ class ObservationKeeper:
         if entries is None:
             logger.warning("The Observation step gave no readable answer")
             return []
-        planned = plan_observations(
-            entries, messages_by_number, snapshot.user.id, self._clock.now()
+        planned = without_kept_quotes(
+            plan_observations(
+                entries, messages_by_number, snapshot.user.id, self._clock.now()
+            ),
+            self._repositories.observations.excerpts_by_message(
+                [message.id for message in messages_by_number.values()]
+            ),
         )
         if not planned:
             return []

@@ -13,7 +13,6 @@ time they pick. Practices now starts an Act Journey at "pick a practice".
 Nothing is saved until the reply is sent.
 """
 
-import json
 import logging
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -28,11 +27,14 @@ from companion.core.formulation_rules import (
     counts_for,
     is_held_back,
     is_open,
+    strength_of,
 )
 from companion.core.formulations import (
     FORMULATION_KNOWLEDGE_TYPES,
+    FormulationAnswer,
     describe_frameworks,
     describe_lines,
+    read_formulation_answer,
     read_text_list,
 )
 from companion.core.journey_rules import (
@@ -73,6 +75,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.observations import OBSERVATION_TYPES, describe_observation
+from companion.core.patterns import read_number
 from companion.core.platform_settings import (
     FORMULATION_AT_ONCE_MODEL,
     FORMULATION_AT_ONCE_PROMPT,
@@ -111,8 +114,9 @@ OPEN_FORMULATIONS_CASE = (
     "lines, never word for word, in your own voice:"
 )
 THEORIES_HEADER = (
-    "Your theories on them, none they've recognised yet, by number (for "
-    '"theory" when they ask to hear one; pick the one on their topic):'
+    "Your theories on them, none they've recognised yet, strongest first, by "
+    'number (for "theory" when they ask to hear one: the strongest on their '
+    "topic):"
 )
 CHOICES_NOTE = (
     'When they answer the choice: "understand": "now" to look at why now (a '
@@ -198,7 +202,8 @@ class PreparedAsk:
         formulation: The Formulation made at once, to save once the reply
             is sent; None for none.
         understand_journey: The Understand Journey whose step the reply
-            took, reached once the Formulation is made; None for none.
+            took, to reach once the reply is sent: they looked at why (a
+            Formulation made, or none fits); None for none.
         theory: The theory to mark shared once the reply is sent; None for
             none.
         practices_formulation_id: The Formulation an Act Journey started for
@@ -212,6 +217,29 @@ class PreparedAsk:
     understand_journey: Journey | None = None
     theory: Formulation | None = None
     practices_formulation_id: UUID | None = None
+
+
+@dataclass(frozen=True)
+class AtOnceResult:
+    """What looking at why, now or another time, gives the reply and keeps.
+
+    Attributes:
+        reply_section: What the reply is told; "" for nothing.
+        formulation: The Formulation made at once; None for none.
+        new_observation: The Observation to keep once the reply is sent;
+            None for none.
+        settled: Whether the ask to look at why now was answered: a
+            Formulation made, or none fits. Only then does an Understand
+            Journey end.
+    """
+
+    reply_section: str = ""
+    formulation: Formulation | None = None
+    new_observation: Observation | None = None
+    settled: bool = False
+
+
+NOT_MADE = AtOnceResult()
 
 
 @dataclass(frozen=True)
@@ -240,7 +268,8 @@ def open_theories(
 
     Returns:
         The open ones not Supported and relevant yet, and not held back by
-        brush-offs, by number from 1.
+        brush-offs, by number from 1: the strongest first, the oldest on a
+        tie.
     """
     theories = [
         formulation
@@ -249,7 +278,14 @@ def open_theories(
         and formulation.status != FormulationStatus.SUPPORTED_AND_RELEVANT
         and not is_held_back(formulation, counts_for(formulation, counts_by_id))
     ]
-    return dict(enumerate(theories, start=1))
+    strongest_first = sorted(
+        theories,
+        key=lambda formulation: (
+            -strength_of(counts_for(formulation, counts_by_id)),
+            formulation.created_at,
+        ),
+    )
+    return dict(enumerate(strongest_first, start=1))
 
 
 def bullet_lines(lines: Sequence[str]) -> str:
@@ -400,35 +436,8 @@ def new_observation(
     )
 
 
-def read_at_once_answer(answer: str) -> tuple[bool, dict[str, Any] | None]:
-    """Read the Formulation-made-at-once model's JSON answer.
-
-    Args:
-        answer: The model's answer.
-
-    Returns:
-        Whether it could be read, and the Formulation it wrote; None when it
-        says none fits.
-    """
-    start, end = answer.find("{"), answer.rfind("}")
-    if start == -1 or end < start:
-        return False, None
-    try:
-        parsed = json.loads(answer[start : end + 1])
-    except json.JSONDecodeError:
-        return False, None
-    if not isinstance(parsed, dict) or "formulation" not in parsed:
-        return False, None
-    formulation = parsed["formulation"]
-    if formulation is None:
-        return True, None
-    if not isinstance(formulation, dict):
-        return False, None
-    return True, formulation
-
-
 def plan_formulation_at_once(
-    entry: Mapping[str, Any], call: AtOnceCall, now: datetime
+    entry: dict[str, Any], call: AtOnceCall, now: datetime
 ) -> Formulation | None:
     """Turn the Formulation the model wrote into one safe to save.
 
@@ -442,14 +451,11 @@ def plan_formulation_at_once(
         and shared now, since the User asked; None when it links no entry
         or one it wasn't shown, or has no hypothesis or reasoning.
     """
-    number = entry.get("knowledge")
-    knowledge = (
-        call.knowledge_by_number.get(number) if is_whole_number(number) else None
-    )
-    hypothesis = read_text(dict(entry), "hypothesis")
-    reasoning = read_text(dict(entry), "reasoning")
+    knowledge = call.knowledge_by_number.get(read_number(entry, "knowledge") or 0)
+    hypothesis = read_text(entry, "hypothesis")
+    reasoning = read_text(entry, "reasoning")
     if knowledge is None or hypothesis is None or reasoning is None:
-        if number is not None and knowledge is None:
+        if entry.get("knowledge") is not None and knowledge is None:
             logger.warning("Refused a Formulation linking knowledge it wasn't shown")
         return None
     return Formulation(
@@ -460,8 +466,8 @@ def plan_formulation_at_once(
         knowledge_version_id=knowledge.version_id,
         hypothesis=hypothesis,
         reasoning=reasoning,
-        missing_evidence=read_text_list(dict(entry), "missing_evidence"),
-        exploration_questions=read_text_list(dict(entry), "exploration_questions"),
+        missing_evidence=read_text_list(entry, "missing_evidence"),
+        exploration_questions=read_text_list(entry, "exploration_questions"),
         status=FormulationStatus.EXPLORING,
         created_at=now,
         updated_at=now,
@@ -469,21 +475,23 @@ def plan_formulation_at_once(
     )
 
 
-def supporting_evidence(formulation: Formulation, now: datetime) -> FormulationEvidence:
+def supporting_evidence(
+    formulation_id: UUID, observation_id: UUID, now: datetime
+) -> FormulationEvidence:
     """Link a Formulation made at once to the Observation it rests on.
 
     Args:
-        formulation: The Formulation, tied to its Observation.
+        formulation_id: The Formulation.
+        observation_id: The Observation it is tied to.
         now: When it is made.
 
     Returns:
-        Its Observation as supporting evidence.
+        The Observation as supporting evidence.
     """
-    assert formulation.observation_id is not None
     return FormulationEvidence(
         id=uuid4(),
-        formulation_id=formulation.id,
-        observation_id=formulation.observation_id,
+        formulation_id=formulation_id,
+        observation_id=observation_id,
         stance=EvidenceStance.SUPPORTS,
         reasoning="They asked for help with this, in their own words.",
         created_at=now,
@@ -633,6 +641,23 @@ def has_practices_journey(
     )
 
 
+def made_since(journeys: Sequence[Journey], since: datetime | None) -> bool:
+    """Say whether an Understand Journey was made since a time.
+
+    Args:
+        journeys: The User's Journeys.
+        since: When the Conversation started; None for no start known.
+
+    Returns:
+        True when one was made since then, so "another time" said again in
+        the same Conversation doesn't make a second.
+    """
+    return since is not None and any(
+        journey.stage == JourneyStage.UNDERSTAND and journey.created_at >= since
+        for journey in journeys
+    )
+
+
 class DirectAsk:
     """Works out and keeps what a reply does when an Act Tier User asks for help."""
 
@@ -684,56 +709,38 @@ class DirectAsk:
             return PreparedAsk(
                 act_ask=act_ask, reply_section=format_offer(act_ask, snapshot)
             )
-        now = self._clock.now()
-        user_id = snapshot.user.id
-        sections: list[str] = []
-        formulation: Formulation | None = None
-        new: Observation | None = None
-        journey = self._understand_journey_taken(user_id, context.taken_step_id)
+        journey = self._understand_journey_taken(
+            snapshot.user.id, context.taken_step_id
+        )
         theory = next(
             (
-                item
-                for item in context.theories.values()
-                if item.id == act_ask.theory_id
+                formulation
+                for formulation in context.theories.values()
+                if formulation.id == act_ask.theory_id
             ),
             None,
         )
-        if theory is not None:
-            sections.append(SHARE_THEORY.format(hypothesis=theory.hypothesis))
+        made = NOT_MADE
         if act_ask.understand == ActAskUnderstand.NOW:
-            formulation, new, section = self._make_at_once(
-                snapshot, act_ask, context, journey, now
-            )
-            if section:
-                sections.append(section)
+            made = self._make_at_once(snapshot, act_ask, context, journey)
         elif act_ask.understand == ActAskUnderstand.ANOTHER_TIME:
-            sections.append(
-                ANOTHER_TIME.format(
-                    lines=bullet_lines(
-                        snapshot.settings.get(INVITATION_LINES_FOLLOW_UP_TIME)
-                    )
-                )
-            )
-            if journey is None:
-                message = find_quoted_message(act_ask.quote, context.recent.messages)
-                if message is not None:
-                    new = new_observation(act_ask, message, user_id, now)
-        if act_ask.practices_now:
-            sections.append(PRACTICES_NOW)
+            made = self._keep_for_another_time(snapshot, act_ask, context, journey)
+        sections = [
+            SHARE_THEORY.format(hypothesis=theory.hypothesis) if theory else "",
+            made.reply_section,
+            PRACTICES_NOW if act_ask.practices_now else "",
+        ]
+        about_id = made.formulation.id if made.formulation else None
+        if about_id is None and theory is not None:
+            about_id = theory.id
         return PreparedAsk(
             act_ask=act_ask,
-            reply_section="\n\n".join(sections),
-            new_observation=new,
-            formulation=formulation,
-            understand_journey=journey,
+            reply_section="\n\n".join(section for section in sections if section),
+            new_observation=made.new_observation,
+            formulation=made.formulation,
+            understand_journey=journey if made.settled else None,
             theory=theory,
-            practices_formulation_id=(
-                formulation.id
-                if formulation is not None
-                else theory.id
-                if theory is not None
-                else None
-            ),
+            practices_formulation_id=about_id,
         )
 
     def record(
@@ -752,58 +759,129 @@ class DirectAsk:
         if prepared is None or not prepared.act_ask.chose:
             return
         now = self._clock.now()
-        repositories = self._repositories
-        user_id = snapshot.user.id
         if prepared.new_observation is not None:
-            observation = prepared.new_observation
-            [embedding] = self._embedder.embed_passages(
-                [describe_observation(observation)]
-            )
-            repositories.observations.add_many(
-                [ObservationToSave(observation=observation, embedding=embedding)]
-            )
+            self._keep_observation(prepared.new_observation)
         if prepared.formulation is not None:
-            repositories.formulations.save_changes(
-                FormulationChanges(
-                    added=(prepared.formulation,),
-                    evidence=(supporting_evidence(prepared.formulation, now),),
-                )
-            )
-        journey = prepared.understand_journey
-        if journey is not None and prepared.act_ask.understand == ActAskUnderstand.NOW:
-            repositories.journeys.save(
-                reach_step(journey, journey.steps[0].id, now, None)
-            )
-        if (
+            self._keep_formulation(prepared.formulation, now)
+        if prepared.understand_journey is not None:
+            self._end_understand_journey(prepared.understand_journey.id, snapshot, now)
+        elif (
             prepared.act_ask.understand == ActAskUnderstand.ANOTHER_TIME
-            and journey is None
             and prepared.new_observation is not None
         ):
-            made = understand_journey(
-                user_id, prepared.new_observation.id, prepared.act_ask.about, now
+            self._start_understand_journey(
+                snapshot, conversation_id, prepared.new_observation, prepared, now
             )
-            repositories.journeys.save(made)
-            repositories.journeys.record_ask(
-                user_id,
-                JourneyAsk(
-                    journey_step_id=made.steps[0].id,
-                    conversation_id=conversation_id,
-                    asked_at=now,
-                    raised_by=JourneyAskRaiser.USER,
-                ),
-            )
-        shared = (
-            mark_shared(prepared.theory, now) if prepared.theory is not None else None
-        )
+        shared = mark_shared(prepared.theory, now) if prepared.theory else None
         if shared is not None:
-            repositories.formulations.update_statuses([shared])
-        if prepared.act_ask.practices_now and not has_practices_journey(
-            repositories.journeys.list_for_user(user_id),
-            prepared.practices_formulation_id,
-        ):
-            repositories.journeys.save(
-                practices_now_journey(user_id, prepared.practices_formulation_id, now)
+            self._repositories.formulations.update_statuses([shared])
+        if prepared.act_ask.practices_now:
+            self._start_practices_journey(
+                snapshot, prepared.practices_formulation_id, now
             )
+
+    def _keep_observation(self, observation: Observation) -> None:
+        """Save the Observation of what they asked help with, embedded.
+
+        Args:
+            observation: The Observation.
+        """
+        [embedding] = self._embedder.embed_passages([describe_observation(observation)])
+        self._repositories.observations.add_many(
+            [ObservationToSave(observation=observation, embedding=embedding)]
+        )
+
+    def _keep_formulation(self, formulation: Formulation, now: datetime) -> None:
+        """Save a Formulation made at once, its Observation as its evidence.
+
+        Args:
+            formulation: The Formulation, tied to its Observation.
+            now: When it is saved.
+        """
+        evidence = (
+            (supporting_evidence(formulation.id, formulation.observation_id, now),)
+            if formulation.observation_id is not None
+            else ()
+        )
+        self._repositories.formulations.save_changes(
+            FormulationChanges(added=(formulation,), evidence=evidence)
+        )
+
+    def _end_understand_journey(
+        self, journey_id: UUID, snapshot: UserSnapshot, now: datetime
+    ) -> None:
+        """Reach the Understand step once they looked at why: the Journey ends.
+
+        The Journey is read again, so what the reply's step taking saved
+        just before is kept.
+
+        Args:
+            journey_id: The Understand Journey.
+            snapshot: The User.
+            now: When it was reached.
+        """
+        store = self._repositories.journeys
+        journey = next(
+            (
+                item
+                for item in store.list_for_user(snapshot.user.id)
+                if item.id == journey_id
+            ),
+            None,
+        )
+        if journey is not None:
+            store.save(reach_step(journey, journey.steps[0].id, now, None))
+
+    def _start_understand_journey(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        observation: Observation,
+        prepared: PreparedAsk,
+        now: datetime,
+    ) -> None:
+        """Make the Understand Journey of "another time", with its step raised.
+
+        The step raised by the User in this Conversation is judged at its
+        end, so the time they give is kept and its Follow-up comes then.
+
+        Args:
+            snapshot: The User.
+            conversation_id: The Conversation.
+            observation: The Observation it starts from.
+            prepared: What the reply did.
+            now: When they chose.
+        """
+        journey = understand_journey(
+            snapshot.user.id, observation.id, prepared.act_ask.about, now
+        )
+        store = self._repositories.journeys
+        store.save(journey)
+        store.record_ask(
+            snapshot.user.id,
+            JourneyAsk(
+                journey_step_id=journey.steps[0].id,
+                conversation_id=conversation_id,
+                asked_at=now,
+                raised_by=JourneyAskRaiser.USER,
+            ),
+        )
+
+    def _start_practices_journey(
+        self, snapshot: UserSnapshot, formulation_id: UUID | None, now: datetime
+    ) -> None:
+        """Start the Act Journey of "practices now", unless one is open already.
+
+        Args:
+            snapshot: The User.
+            formulation_id: The Formulation it is about; None for none.
+            now: When they chose.
+        """
+        store = self._repositories.journeys
+        if not has_practices_journey(
+            store.list_for_user(snapshot.user.id), formulation_id
+        ):
+            store.save(practices_now_journey(snapshot.user.id, formulation_id, now))
 
     def _understand_journey_taken(
         self, user_id: UUID, taken_step_id: UUID | None
@@ -832,14 +910,53 @@ class DirectAsk:
             None,
         )
 
+    def _keep_for_another_time(
+        self,
+        snapshot: UserSnapshot,
+        act_ask: ActAsk,
+        context: AskContext,
+        journey: Journey | None,
+    ) -> AtOnceResult:
+        """Work out what "another time" keeps: their words, for an Understand Journey.
+
+        Args:
+            snapshot: The User being answered.
+            act_ask: The ask.
+            context: The Recent Messages.
+            journey: The Understand Journey whose step the reply takes; None
+                for none.
+
+        Returns:
+            The reply told to ask when, with the Observation to keep; none
+            when an Understand Journey is taken or was made in this
+            Conversation, or their quote isn't in their texts.
+        """
+        section = ANOTHER_TIME.format(
+            lines=bullet_lines(snapshot.settings.get(INVITATION_LINES_FOLLOW_UP_TIME))
+        )
+        journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
+        if journey is not None or made_since(
+            journeys, conversation_start(context.recent)
+        ):
+            return AtOnceResult(reply_section=section)
+        message = find_quoted_message(act_ask.quote, context.recent.messages)
+        if message is None:
+            logger.warning("A direct ask for another time had no quote in their texts")
+            return AtOnceResult(reply_section=section)
+        return AtOnceResult(
+            reply_section=section,
+            new_observation=new_observation(
+                act_ask, message, snapshot.user.id, self._clock.now()
+            ),
+        )
+
     def _make_at_once(
         self,
         snapshot: UserSnapshot,
         act_ask: ActAsk,
         context: AskContext,
         journey: Journey | None,
-        now: datetime,
-    ) -> tuple[Formulation | None, Observation | None, str]:
+    ) -> AtOnceResult:
         """Make a Formulation at once, before the reply is written.
 
         Args:
@@ -848,33 +965,32 @@ class DirectAsk:
             context: The Recent Messages.
             journey: The Understand Journey whose step the reply takes; None
                 for none.
-            now: The current time.
 
         Returns:
-            The Formulation (None for none), the new Observation to keep
-            (None when it comes from the Journey, or there is none), and
-            what to tell the reply ("" when a Formulation was already made
-            at once in this Conversation).
+            The Formulation, the Observation to keep and what to tell the
+            reply; settled once the model answered (a Formulation or none
+            fits). Nothing when one was already made at once in this
+            Conversation.
         """
-        store = self._repositories.formulations
         user_id = snapshot.user.id
+        now = self._clock.now()
         if made_at_once_in(
-            store.list_for_user(user_id), conversation_start(context.recent)
+            self._repositories.formulations.list_for_user(user_id),
+            conversation_start(context.recent),
         ):
-            return None, None, ""
+            return NOT_MADE
         new: Observation | None = None
         if journey is not None and journey.observation_id is not None:
             observation = self._repositories.observations.get(journey.observation_id)
         else:
             message = find_quoted_message(act_ask.quote, context.recent.messages)
-            observation = new = (
-                new_observation(act_ask, message, user_id, now)
-                if message is not None
-                else None
-            )
+            if message is not None:
+                observation = new = new_observation(act_ask, message, user_id, now)
+            else:
+                observation = None
         if observation is None:
             logger.warning("A direct ask to look at why had no quote in their texts")
-            return None, None, COULD_NOT_MAKE
+            return AtOnceResult(reply_section=COULD_NOT_MAKE)
         call = AtOnceCall(
             knowledge_by_number=dict(
                 enumerate(self._find_knowledge(snapshot, observation), start=1)
@@ -882,15 +998,17 @@ class DirectAsk:
             observation=observation,
         )
         try:
-            readable, entry = self._ask(snapshot, call, context.recent)
+            answer = self._ask(snapshot, call, context.recent)
         except Exception:
             logger.exception("The Formulation made at once failed")
-            return None, None, COULD_NOT_MAKE
-        if not readable:
+            return AtOnceResult(reply_section=COULD_NOT_MAKE)
+        if answer is None:
             logger.warning("The Formulation made at once gave no readable answer")
-            return None, None, COULD_NOT_MAKE
+            return AtOnceResult(reply_section=COULD_NOT_MAKE)
         formulation = (
-            plan_formulation_at_once(entry, call, now) if entry is not None else None
+            plan_formulation_at_once(answer.formulation, call, now)
+            if answer.formulation is not None
+            else None
         )
         knowledge = next(
             (
@@ -901,7 +1019,12 @@ class DirectAsk:
             ),
             None,
         )
-        return formulation, new, format_made_at_once(formulation, knowledge)
+        return AtOnceResult(
+            reply_section=format_made_at_once(formulation, knowledge),
+            formulation=formulation,
+            new_observation=new,
+            settled=True,
+        )
 
     def _find_knowledge(
         self, snapshot: UserSnapshot, observation: Observation
@@ -936,7 +1059,7 @@ class DirectAsk:
 
     def _ask(
         self, snapshot: UserSnapshot, call: AtOnceCall, recent: RecentMessages
-    ) -> tuple[bool, dict[str, Any] | None]:
+    ) -> FormulationAnswer | None:
         """Ask the model for the Formulation, once more if it can't be read.
 
         Args:
@@ -945,8 +1068,8 @@ class DirectAsk:
             recent: The Recent Messages.
 
         Returns:
-            Whether its answer was read, and the Formulation it wrote; None
-            when it says none fits.
+            Its answer, whose Formulation is None when none fits; None if
+            both answers were unreadable.
         """
         settings = snapshot.settings
         description = describe_at_once_call(
@@ -969,7 +1092,7 @@ class DirectAsk:
                 instructions=settings.get(FORMULATION_AT_ONCE_PROMPT),
                 history=[ChatLine(role=ChatRole.USER, text=description)],
             )
-            readable, entry = read_at_once_answer(answer)
-            if readable:
-                return readable, entry
-        return False, None
+            read = read_formulation_answer(answer)
+            if read is not None:
+                return read
+        return None

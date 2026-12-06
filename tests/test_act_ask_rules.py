@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
@@ -10,7 +11,6 @@ from companion.core.act_ask import (
     open_theories,
     plan_formulation_at_once,
     read_act_ask,
-    read_at_once_answer,
 )
 from companion.core.formulation_rules import EvidenceCounts
 from companion.core.journey_rules import new_journey, practices_now_journey
@@ -28,6 +28,7 @@ from companion.core.models import (
     Observation,
     ObservationType,
 )
+from companion.core.observations import without_kept_quotes
 
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
 USER_ID = uuid4()
@@ -112,6 +113,35 @@ def test_open_theories_are_open_and_not_supported() -> None:
     assert theories == {1: hypothesised, 2: exploring}
 
 
+def test_theories_are_numbered_strongest_first() -> None:
+    weaker = formulation()
+    stronger = formulation()
+
+    theories = open_theories(
+        [weaker, stronger],
+        {
+            weaker.id: EvidenceCounts(supporting=1),
+            stronger.id: EvidenceCounts(supporting=3),
+        },
+    )
+
+    assert theories == {1: stronger, 2: weaker}
+
+
+def test_a_new_observation_overlapping_a_kept_quote_is_dropped() -> None:
+    kept_from = observation()
+    same_words = replace(kept_from, id=uuid4(), source_excerpt="saying yes to all")
+    other_words = replace(kept_from, id=uuid4(), source_excerpt="my boss")
+    inside = replace(kept_from, id=uuid4(), source_excerpt="yes")
+
+    left = without_kept_quotes(
+        [same_words, other_words, inside],
+        {kept_from.message_id: ["saying yes to all"]},  # type: ignore[dict-item]
+    )
+
+    assert left == [other_words]
+
+
 def test_a_theory_held_back_by_brush_offs_is_left_out() -> None:
     held = formulation(FormulationStatus.EXPLORING, brush_offs=2)
 
@@ -186,16 +216,6 @@ def test_a_quote_is_found_only_word_for_word_in_their_own_texts() -> None:
     assert find_quoted_message("Saying yes to everyone", messages) is None
     assert find_quoted_message("saying yes", [zephs, reaction]) is None
     assert find_quoted_message("", messages) is None
-
-
-def test_the_answer_reads_none_fits_apart_from_unreadable() -> None:
-    assert read_at_once_answer('{"formulation": null}') == (True, None)
-    assert read_at_once_answer("sorry") == (False, None)
-    assert read_at_once_answer('{"formulation": "x"}') == (False, None)
-    assert read_at_once_answer('{"formulation": {"knowledge": 1}}') == (
-        True,
-        {"knowledge": 1},
-    )
 
 
 def test_a_formulation_made_at_once_has_no_pattern_and_is_exploring() -> None:

@@ -229,9 +229,47 @@ def test_this_is_me_before_it_was_told_is_not_read_as_recognised(
     [formulation] = formulations(world)
     assert formulation["recognised_at"] is None
     assert formulation["status"] == "exploring"
-    observed = world.chat_model.observation_calls[-1].history[0].text
-    assert f"Person (already kept): {ASK}" in observed
-    assert len(observations(world)) == 1
+
+
+def test_at_conversation_end_the_kept_words_never_give_a_second_observation(
+    world: World,
+) -> None:
+    give_tier(world, "act")
+    publish_pleasing(world.engine, world.embedder)
+    ask_for_help(world)
+    world.chat_model.script_formulation_at_once(at_once_answer())
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "let's look at why now",
+        act_ask=act_ask(understand="now"),
+    )
+    world.chat_model.script_observations(
+        json.dumps(
+            {
+                "observations": [
+                    {
+                        "message": 1,
+                        "type": "behaviour",
+                        "description": "They say yes to everyone.",
+                        "quote": QUOTE,
+                    },
+                    {
+                        "message": 1,
+                        "type": "intention",
+                        "description": "They want to change it.",
+                        "quote": "what can I do",
+                    },
+                ]
+            }
+        )
+    )
+
+    end_now(world)
+
+    kept = sorted(row["source_excerpt"] for row in observations(world))
+    assert kept == [QUOTE, "what can I do"]
 
 
 def test_none_fits_makes_no_formulation_and_says_so(world: World) -> None:
@@ -397,3 +435,63 @@ def test_with_open_theories_hearing_one_shares_it_now(world: World) -> None:
     assert formulation["id"] == formulation_id
     assert formulation["status"] == "exploring"
     assert formulation["shared_at"] is not None
+
+
+def test_a_yes_to_the_follow_up_that_fails_keeps_the_understand_journey(
+    world: World, chat_channel: FakeChatChannel
+) -> None:
+    test_another_time_saturday_morning_stores_a_follow_up_that_is_sent(
+        world, chat_channel
+    )
+    world.chat_model.script_formulation_at_once("sorry", "still sorry")
+    world.clock.advance(timedelta(minutes=5))
+    world.chat_model.script_reply_plan(
+        json.dumps(
+            {
+                "need": "Just chatting",
+                "journey_step": {"number": 1, "raised_by_user": False},
+                "act_ask": act_ask(understand="now", quote=""),
+            }
+        )
+    )
+
+    told = reply_instructions(world.client, world.chat_model, "yes, let's do it")
+
+    assert "you couldn't put a possible reason together" in told
+    assert formulations(world) == []
+    [journey] = rows(world, "SELECT * FROM journeys")
+    assert journey["status"] == "active"
+
+
+def test_another_time_said_twice_makes_one_understand_journey(world: World) -> None:
+    give_tier(world, "act")
+    ask_for_help(world)
+    for message in ("another time", "yeah another day, not now"):
+        send(
+            world.client,
+            world.chat_model,
+            world.clock,
+            message,
+            act_ask=act_ask(understand="another_time"),
+        )
+
+    assert len(rows(world, "SELECT * FROM journeys")) == 1
+    assert len(observations(world)) == 1
+
+
+def test_another_time_with_a_quote_not_in_their_texts_keeps_nothing(
+    world: World,
+) -> None:
+    give_tier(world, "act")
+    ask_for_help(world)
+
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "another time",
+        act_ask=act_ask(understand="another_time", quote="never said this"),
+    )
+
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert observations(world) == []

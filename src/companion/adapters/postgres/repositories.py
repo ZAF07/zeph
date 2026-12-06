@@ -6836,24 +6836,28 @@ class PostgresObservationRepository:
             ).first()
         return _to_observation(row) if row is not None else None
 
-    def message_ids_with_observations(self, message_ids: Sequence[UUID]) -> set[UUID]:
-        """Tell which of some messages already gave an Observation.
+    def excerpts_by_message(self, message_ids: Sequence[UUID]) -> dict[UUID, list[str]]:
+        """Read the quotes already kept as Observations from some messages.
 
         Args:
             message_ids: The messages.
 
         Returns:
-            The IDs of those an Observation came from.
+            Each message's kept quotes, by message ID; a message with none
+            is left out.
         """
         if not message_ids:
-            return set()
+            return {}
         with self._database.connect() as connection:
             rows = connection.execute(
-                select(observations.c.message_id)
-                .where(observations.c.message_id.in_(list(message_ids)))
-                .distinct()
+                select(observations.c.message_id, observations.c.source_excerpt).where(
+                    observations.c.message_id.in_(list(message_ids))
+                )
             ).all()
-        return {row.message_id for row in rows}
+        kept: dict[UUID, list[str]] = {}
+        for row in rows:
+            kept.setdefault(row.message_id, []).append(row.source_excerpt)
+        return kept
 
     def list_closest_earlier(
         self,

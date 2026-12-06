@@ -391,6 +391,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Observations",
         "Patterns",
         "Formulations",
+        "Formulation made at once",
         "Curiosity keeping",
         "Journey judging",
         "Journey Follow-up",
