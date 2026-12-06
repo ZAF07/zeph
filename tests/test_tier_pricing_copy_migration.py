@@ -44,10 +44,10 @@ EARLIER_PRICING = {
 ADMIN_PLUS_NAME = "Our own plan name"
 
 
-def migrate_from_0141_with(
+def migrate_from_0142_with(
     engine: Engine, database_url: str, stored: dict[str, str]
 ) -> None:
-    """Move back to revision 0141, store some Pricing texts, then migrate and seed.
+    """Move back to revision 0142, store some Pricing texts, then migrate and seed.
 
     Args:
         engine: The test database.
@@ -55,7 +55,7 @@ def migrate_from_0141_with(
         stored: The Pricing texts to store before migrating, by key.
     """
     seed_copy(engine, COPY_SEED_FILE)
-    downgrade_to(database_url, "0141")
+    downgrade_to(database_url, "0142")
     try:
         for key, stored_text in stored.items():
             set_copy_text(engine, key, stored_text)
@@ -74,7 +74,7 @@ def test_a_fresh_install_gets_the_agreed_pricing(engine: Engine) -> None:
 def test_an_earlier_seed_pricing_text_reloads(
     engine: Engine, database_url: str, key: str, earlier_text: str
 ) -> None:
-    migrate_from_0141_with(engine, database_url, {key: earlier_text})
+    migrate_from_0142_with(engine, database_url, {key: earlier_text})
 
     assert copy_text(engine, key) == AGREED_PRICING[key]
 
@@ -82,7 +82,7 @@ def test_an_earlier_seed_pricing_text_reloads(
 def test_an_admin_edited_pricing_slot_is_kept_while_the_others_reload(
     engine: Engine, database_url: str
 ) -> None:
-    migrate_from_0141_with(
+    migrate_from_0142_with(
         engine,
         database_url,
         {"pricing.plus.name": ADMIN_PLUS_NAME, "pricing.free.name": "Free"},

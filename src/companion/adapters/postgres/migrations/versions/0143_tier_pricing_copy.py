@@ -9,8 +9,8 @@ seed text, so the new seed text loads; a text an Admin wrote stays.
 
 The downgrade does nothing: the earlier text does not come back.
 
-Revision ID: 0142
-Revises: 0141
+Revision ID: 0143
+Revises: 0142
 Create Date: 2026-12-06
 """
 
@@ -19,8 +19,8 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "0142"
-down_revision: str | None = "0141"
+revision: str = "0143"
+down_revision: str | None = "0142"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

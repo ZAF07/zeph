@@ -6,8 +6,8 @@ Tier for everyone, which starts as Understand and is stored only once an
 Admin changes it, and a User's own Tier, stored only while an Admin has set
 one. A User's own Tier goes when their account goes.
 
-Revision ID: 0141
-Revises: 0140
+Revision ID: 0142
+Revises: 0141
 Create Date: 2026-12-06
 """
 
@@ -16,8 +16,8 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "0141"
-down_revision: str | None = "0140"
+revision: str = "0142"
+down_revision: str | None = "0141"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
