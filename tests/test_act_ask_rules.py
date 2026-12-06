@@ -134,10 +134,9 @@ def test_a_new_observation_overlapping_a_kept_quote_is_dropped() -> None:
     other_words = replace(kept_from, id=uuid4(), source_excerpt="my boss")
     inside = replace(kept_from, id=uuid4(), source_excerpt="yes")
 
-    left = without_kept_quotes(
-        [same_words, other_words, inside],
-        {kept_from.message_id: ["saying yes to all"]},  # type: ignore[dict-item]
-    )
+    kept = replace(kept_from, source_excerpt="saying yes to all")
+
+    left = without_kept_quotes([same_words, other_words, inside], [kept])
 
     assert left == [other_words]
 

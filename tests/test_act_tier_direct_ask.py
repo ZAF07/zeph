@@ -495,3 +495,40 @@ def test_another_time_with_a_quote_not_in_their_texts_keeps_nothing(
 
     assert rows(world, "SELECT * FROM journeys") == []
     assert observations(world) == []
+
+
+def test_words_kept_at_once_count_as_this_conversations_never_earlier(
+    world: World,
+) -> None:
+    give_tier(world, "act")
+    publish_pleasing(world.engine, world.embedder)
+    ask_for_help(world)
+    world.chat_model.script_formulation_at_once(at_once_answer())
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "let's look at why now",
+        act_ask=act_ask(understand="now"),
+    )
+
+    end_now(world)
+
+    [call] = world.chat_model.pattern_calls
+    shown = call.history[0].text
+    new_part, earlier_part = shown.split("Earlier Observations closest in meaning:")
+    assert f'Their words: "{QUOTE}"' in new_part
+    assert QUOTE not in earlier_part
+
+
+def test_the_next_reply_plan_sees_the_choice_it_offered(world: World) -> None:
+    give_tier(world, "act")
+    ask_for_help(world)
+    world.clock.advance(timedelta(minutes=1))
+
+    shown = reply_plan_sees(world.client, world.chat_model, "hmm, now I think")
+
+    assert (
+        f"Direct ask for help (no_formulation) about: {ABOUT} Offered them the "
+        "choice; nothing chosen yet."
+    ) in shown

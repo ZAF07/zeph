@@ -1627,15 +1627,14 @@ class ObservationRepository(Protocol):
         """
         ...
 
-    def excerpts_by_message(self, message_ids: Sequence[UUID]) -> dict[UUID, list[str]]:
-        """Read the quotes already kept as Observations from some messages.
+    def list_for_messages(self, message_ids: Sequence[UUID]) -> list[Observation]:
+        """List the Observations already kept from some messages.
 
         Args:
             message_ids: The messages.
 
         Returns:
-            Each message's kept quotes, by message ID; a message with none
-            is left out.
+            The Observations that came from them, oldest first.
         """
         ...
 

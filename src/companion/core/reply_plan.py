@@ -5,7 +5,12 @@ from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.act_ask import describe_act_ask, open_theories, read_act_ask
+from companion.core.act_ask import (
+    describe_act_ask,
+    describe_earlier_act_ask,
+    open_theories,
+    read_act_ask,
+)
 from companion.core.curiosities import (
     DueCuriosities,
     NumberedCuriosity,
@@ -203,7 +208,7 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         supporting Move: none; asked why: no. Let them vent. Next Move in
         mind: Plan steps, once they've let it out. Learning aim (learning,
         from the conversation): understand what set it off. Still missing:
-        who was there."
+        who was there.", then a direct ask for help it read, if any."
     """
     asked_why = "yes" if reply_plan.asked_why else "no"
     form = reply_plan.form
@@ -225,6 +230,8 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         parts.append(f"Next Move in mind: {reply_plan.next_move}{why}.")
     if form.learning_aim:
         parts.append(format_learning_aim(form.learning_aim))
+    if form.act_ask:
+        parts.append(describe_earlier_act_ask(form.act_ask))
     return " ".join(parts)
 
 

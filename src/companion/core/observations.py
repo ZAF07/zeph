@@ -1,6 +1,6 @@
 import json
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
@@ -134,13 +134,13 @@ def plan_observations(
 
 
 def without_kept_quotes(
-    planned: Sequence[Observation], kept: Mapping[UUID, Sequence[str]]
+    planned: Sequence[Observation], kept: Sequence[Observation]
 ) -> list[Observation]:
     """Drop new Observations whose words were already kept from the same message.
 
     Args:
         planned: The new Observations.
-        kept: The quotes already kept, by message ID.
+        kept: The Observations already kept from the Conversation's messages.
 
     Returns:
         Those whose quote neither holds nor is held by a quote already kept
@@ -149,10 +149,13 @@ def without_kept_quotes(
     return [
         observation
         for observation in planned
-        if observation.message_id is None
-        or not any(
-            quote in observation.source_excerpt or observation.source_excerpt in quote
-            for quote in kept.get(observation.message_id, ())
+        if not any(
+            earlier.message_id == observation.message_id
+            and (
+                earlier.source_excerpt in observation.source_excerpt
+                or observation.source_excerpt in earlier.source_excerpt
+            )
+            for earlier in kept
         )
     ]
 
@@ -243,17 +246,21 @@ class ObservationKeeper:
         """Write the Observations of an ended Conversation.
 
         An unreadable answer is asked again once; if it is still unreadable
-        nothing is saved. An Observation whose quote overlaps one already
-        kept from the same message (kept at once, when an Act Tier User
-        asked for help) is dropped, so the same words never give two.
+        nothing is saved. Observations already kept from the
+        Conversation's messages (kept at once, when an Act Tier User asked
+        for help) count among the Conversation's own, never as earlier ones,
+        so one Conversation alone still never starts a Pattern; a new one
+        whose quote overlaps one of theirs from the same message is
+        dropped, so the same words never give two.
 
         Args:
             snapshot: The User whose Conversation it was.
             messages: Its messages, oldest first.
 
         Returns:
-            The new Observations, as saved; none if the User sent no text or
-            nothing they said was meaningful.
+            The Conversation's Observations: those already kept from its
+            messages, then the new ones, as saved; none if the User sent no
+            text or nothing they said was meaningful.
 
         Raises:
             Exception: Whatever the chat model or the embedder raises;
@@ -262,6 +269,9 @@ class ObservationKeeper:
         messages_by_number = dict(enumerate(incoming_messages(messages), start=1))
         if not messages_by_number:
             return []
+        kept_already = self._repositories.observations.list_for_messages(
+            [message.id for message in messages_by_number.values()]
+        )
         entries = self._ask(
             snapshot,
             describe_conversation_to_observe(
@@ -270,17 +280,15 @@ class ObservationKeeper:
         )
         if entries is None:
             logger.warning("The Observation step gave no readable answer")
-            return []
+            return kept_already
         planned = without_kept_quotes(
             plan_observations(
                 entries, messages_by_number, snapshot.user.id, self._clock.now()
             ),
-            self._repositories.observations.excerpts_by_message(
-                [message.id for message in messages_by_number.values()]
-            ),
+            kept_already,
         )
         if not planned:
-            return []
+            return kept_already
         embeddings = self._embedder.embed_passages(
             [describe_observation(observation) for observation in planned]
         )
@@ -290,7 +298,7 @@ class ObservationKeeper:
                 for observation, embedding in zip(planned, embeddings, strict=True)
             ]
         )
-        return planned
+        return [*kept_already, *planned]
 
     def _ask(self, snapshot: UserSnapshot, description: str) -> list[Any] | None:
         """Ask the model for the Observations, once more if it can't be read.

@@ -119,7 +119,10 @@ THEORIES_HEADER = (
     "topic):"
 )
 CHOICES_NOTE = (
-    'When they answer the choice: "understand": "now" to look at why now (a '
+    "When an earlier Reply Plan in this Conversation offered them the choice "
+    'and their latest message answers it, always fill "act_ask" again with '
+    "their choice: that is the only way a possible reason is made, a time is "
+    'kept or practices are started. "understand": "now" to look at why now (a '
     'possible reason is made at once from their words), "another_time" to look '
     'at it another day (then ask when); "practices_now": true for practices now '
     '(also with "understand" when they want both); "theory": the number of the '
@@ -151,7 +154,9 @@ SHARE_MADE_AT_ONCE = (
 )
 NONE_FITS = (
     "They asked to look at why, but no idea you know fits what they described. "
-    "Say so honestly: never make up a reason. Offer them practices instead."
+    "Say so honestly, in a sentence, and never make up a reason or guess at "
+    "one. Offer them practices instead. It is part of the plan, not an extra "
+    "to leave out."
 )
 COULD_NOT_MAKE = (
     "They asked to look at why, but you couldn't put a possible reason together "
@@ -337,6 +342,34 @@ def describe_act_ask(
         )
     parts.append(CHOICES_NOTE)
     return "\n\n" + "\n".join(parts)
+
+
+def describe_earlier_act_ask(act_ask: ActAsk) -> str:
+    """Write a direct ask an earlier Reply Plan read, for the next one.
+
+    Args:
+        act_ask: The ask.
+
+    Returns:
+        E.g. "Direct ask for help (no_formulation) about: They say yes to
+        everyone. Offered them the choice; nothing chosen yet."
+    """
+    chosen = [
+        f"look at why {act_ask.understand.value.replace('_', ' ')}"
+        if act_ask.understand
+        else "",
+        "practices now" if act_ask.practices_now else "",
+        "hear a theory" if act_ask.theory_id else "",
+    ]
+    choice = ", ".join(item for item in chosen if item)
+    outcome = (
+        f"They chose: {choice}."
+        if choice
+        else ("Offered them the choice; nothing chosen yet.")
+    )
+    return (
+        f"Direct ask for help ({act_ask.case.value}) about: {act_ask.about} {outcome}"
+    )
 
 
 def read_act_ask(value: Any, theories: Mapping[int, Formulation]) -> ActAsk | None:
