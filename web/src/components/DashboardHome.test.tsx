@@ -13,10 +13,14 @@ const apiClient = {
   getHome: vi.fn<ApiClient["getHome"]>(),
   getMe: vi.fn<ApiClient["getMe"]>(),
   deleteReflection: vi.fn<ApiClient["deleteReflection"]>(),
+  deleteChangePlan: vi.fn<ApiClient["deleteChangePlan"]>(),
 };
 
 const HYPOTHESIS = "Saying yes may feel safer than letting someone down.";
 const REFLECTION = "I keep the peace by giving myself away.";
+const GOAL = "I want to say no to extra work without feeling awful.";
+const PRACTICE = "Pause before yes";
+const HOW_OFTEN = "every request";
 
 vi.mock("@/lib/use-api-client", () => ({
   useApiClient: () => apiClient,
@@ -93,6 +97,20 @@ function homeWith(overrides: Partial<Home> = {}): Home {
     reflections: [
       { id: "r1", text: REFLECTION, created_at: "2026-11-08T09:00:00Z" },
     ],
+    change_plans: [
+      {
+        id: "p1",
+        goal: GOAL,
+        practice_name: PRACTICE,
+        plan_when: "before answering",
+        plan_where: "at work",
+        plan_how_often: HOW_OFTEN,
+        tries: 2,
+        review_result: null,
+        status: "active",
+        created_at: "2026-11-09T09:00:00Z",
+      },
+    ],
     ...overrides,
   };
 }
@@ -122,6 +140,9 @@ function homeWordsNotFromCopy(
 const notCopy = [
   HYPOTHESIS,
   REFLECTION,
+  GOAL,
+  PRACTICE,
+  HOW_OFTEN,
   "Be present at dinner",
   "Sister Jo is moving abroad",
   "Relationships",
@@ -366,9 +387,114 @@ describe("DashboardHome", () => {
     expect(screen.getByText(REFLECTION)).toBeInTheDocument();
   });
 
+  it("shows Change Plans with their practice, how often, tries and start day", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith());
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    const plans = section("Your change plans");
+    expect(within(plans).getByText(GOAL)).toBeInTheDocument();
+    expect(within(plans).getByText(GOAL).nextSibling?.textContent).toBe(
+      "Pause before yes · every request · 2 tries · Started 9 Nov",
+    );
+  });
+
+  it("leaves out what a new Change Plan hasn't got yet and says when one is done", async () => {
+    apiClient.getHome.mockResolvedValue(
+      homeWith({
+        change_plans: [
+          {
+            id: "p1",
+            goal: GOAL,
+            practice_name: "",
+            plan_when: "",
+            plan_where: "",
+            plan_how_often: "",
+            tries: 0,
+            review_result: null,
+            status: "active",
+            created_at: "2026-11-09T09:00:00Z",
+          },
+          {
+            id: "p2",
+            goal: "Rest on Sundays",
+            practice_name: PRACTICE,
+            plan_when: "",
+            plan_where: "",
+            plan_how_often: HOW_OFTEN,
+            tries: 1,
+            review_result: "part_of_life",
+            status: "completed",
+            created_at: "2026-11-02T09:00:00Z",
+          },
+        ],
+      }),
+    );
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    const plans = section("Your change plans");
+    expect(within(plans).getByText(GOAL).nextSibling?.textContent).toBe(
+      "Started 9 Nov",
+    );
+    expect(
+      within(plans).getByText("Rest on Sundays").nextSibling?.textContent,
+    ).toBe(
+      "Pause before yes · every request · 1 try · Part of your life · Started 2 Nov",
+    );
+  });
+
+  it("deletes a Change Plan and loads Home again", async () => {
+    apiClient.getHome.mockResolvedValueOnce(homeWith());
+    apiClient.getHome.mockResolvedValueOnce(homeWith({ change_plans: [] }));
+    apiClient.deleteChangePlan.mockResolvedValue(undefined);
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    await userEvent.click(
+      within(section("Your change plans")).getByRole("button", {
+        name: "Delete this change plan",
+      }),
+    );
+
+    expect(apiClient.deleteChangePlan).toHaveBeenCalledWith("p1");
+    expect(
+      await within(section("Your change plans")).findByText(
+        "No change plans yet",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says when a Change Plan couldn't be deleted", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith());
+    apiClient.deleteChangePlan.mockRejectedValue(new Error("down"));
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Delete this change plan" }),
+    );
+
+    expect(
+      await within(section("Your change plans")).findByText(
+        "Couldn’t delete that. Try again.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText(GOAL)).toBeInTheDocument();
+  });
+
   it("says when there is no journey, nothing recognised and no Reflection yet", async () => {
     apiClient.getHome.mockResolvedValue(
-      homeWith({ journeys: [], recognised: [], reflections: [] }),
+      homeWith({
+        journeys: [],
+        recognised: [],
+        reflections: [],
+        change_plans: [],
+      }),
     );
 
     renderWithQueries(<DashboardHome copy={seedCopy()} />);
@@ -382,6 +508,9 @@ describe("DashboardHome", () => {
     ).toBeInTheDocument();
     expect(
       within(section("Your reflections")).getByText("No reflections yet"),
+    ).toBeInTheDocument();
+    expect(
+      within(section("Your change plans")).getByText("No change plans yet"),
     ).toBeInTheDocument();
   });
 
@@ -509,6 +638,7 @@ describe("DashboardHome", () => {
         journeys: [],
         recognised: [],
         reflections: [],
+        change_plans: [],
         check_ins: checkInsWith({
           paused: true,
           paused_until: "2026-11-18T03:00:00Z",

@@ -3110,3 +3110,111 @@ def test_a_journey_judging_case_fails_when_a_paraphrase_is_kept_as_reached(
         ("What I see now is reached", False),
         ("A Reflection is kept in their words", False),
     ]
+
+
+def test_an_understanding_case_with_an_act_journey_shows_each_practices_not_when(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    act_case = EvalCase(
+        key="practice-not-when",
+        eval=EvalName.UNDERSTANDING,
+        content={
+            "now": "2026-11-13T18:30:00",
+            "memory": {
+                "knowledge_entries": [
+                    {
+                        "name": "People-pleasing",
+                        "type": "construct",
+                        "definition": "Putting others first to keep them pleased.",
+                        "explanation": "A yes can feel safer than a no.",
+                    },
+                    {
+                        "name": "Cold plunge reset",
+                        "type": "practice",
+                        "definition": "Splash cold water on your face.",
+                        "explanation": "Cold water calms the rush to agree.",
+                        "steps": ["Splash cold water for 30 seconds."],
+                        "not_when": ["They have a heart condition"],
+                    },
+                ],
+                "formulations": [
+                    {
+                        "hypothesis": "A yes may feel safer to them than a no.",
+                        "pattern": "When asked for more, they say yes and stew",
+                        "knowledge": "People-pleasing",
+                        "told": True,
+                    }
+                ],
+                "act_journey": {
+                    "formulation": 1,
+                    "goal": "I want to stop saying yes to everything",
+                    "practices": ["Cold plunge reset"],
+                },
+            },
+            "messages": [{"text": "what could I try? I have a heart condition"}],
+            "rules": [],
+        },
+    )
+    add_cases(engine, act_case)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTANDING)
+
+    runner.work_next_run()
+
+    result = results_by_key(open_run(client, admin, run["id"]))["practice-not-when"]
+    assert result["outcome"] == "pass", result
+    shown = chat_model.reply_plan_calls[0].history[0].text
+    assert "[1] Act, step Pick a practice" in shown
+    assert "Cold plunge reset (practice" in shown
+    assert "1. Splash cold water for 30 seconds." in shown
+    assert "- They have a heart condition: " in shown
+    assert "never offer a practice whose situation fits theirs" in shown
+
+
+REVIEW_CASE = EvalCase(
+    key="review-unsure-when-unclear",
+    eval=EvalName.JOURNEY_JUDGING,
+    content={
+        "hypothesis": "They may say yes because pleasing others feels safer.",
+        "step": "review",
+        "review": "unsure",
+        "messages": [
+            {"who": "zeph", "text": "How's the pausing going?"},
+            {"who": "person", "text": "hmm, some days yes, some days no."},
+        ],
+    },
+)
+
+
+@pytest.mark.parametrize(
+    ("answer", "outcome"), [("unsure", "pass"), ("part_of_life", "fail")]
+)
+def test_a_review_case_checks_the_result_kept_on_the_change_plan(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    outcome: str,
+) -> None:
+    add_cases(engine, REVIEW_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.JOURNEY_JUDGING)
+    chat_model.script_journey_judging(journey_judged(answer, None))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == outcome, result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Review is not reached", outcome == "pass"),
+        ("The Review is judged unsure", outcome == "pass"),
+    ]
+    shown = chat_model.journey_judging_calls[0].history[0].text
+    assert "[1] Step Review of Act" in shown
+    assert '"part_of_life", "needs_adjusting", "not_working" or "unsure"' in shown

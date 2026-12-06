@@ -3,8 +3,9 @@
 At Conversation end, one model call judges each Journey item raised in the
 Conversation: a stage invitation asked (now, a time, not now, no, brushed
 off) and each step taken (reached, not reached, brushed off, a time, no).
-Code then applies it with the Journey rules. With no Journey raised it makes
-no call.
+For Act steps it also gives the practice chosen, the plan agreed, how a try
+went and the Review's result, judged by meaning. Code then applies it with
+the Journey and Change Plan rules. With no Journey raised it makes no call.
 """
 
 import json
@@ -16,6 +17,14 @@ from enum import StrEnum
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
+from companion.core.act_steps import ActStepReader
+from companion.core.change_plan_rules import (
+    new_change_plan,
+    with_plan,
+    with_practice,
+    with_review,
+    with_try,
+)
 from companion.core.formulation_read import is_whole_number
 from companion.core.journey_rules import (
     STEP_NAMES,
@@ -25,13 +34,18 @@ from companion.core.journey_rules import (
     apply_no,
     formulation_of,
     is_held_by_brush_offs,
+    keep_next_try,
     limits_from,
+    plan_follow_ups,
     reach_step,
+    record_try,
+    reopen_from,
     schedule_step,
     skip_step,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
+    ChangePlan,
     ChatLine,
     ChatRole,
     ConversationMessage,
@@ -41,12 +55,15 @@ from companion.core.models import (
     CuriosityState,
     Formulation,
     Journey,
+    JourneyStage,
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
+    KnowledgeEntry,
     MessageDirection,
     ModelStep,
     Reflection,
+    ReviewResult,
     ThreadReaction,
     UserSnapshot,
 )
@@ -56,7 +73,7 @@ from companion.core.platform_settings import (
     JOURNEY_JUDGING_THINKING,
     thinking_to_use,
 )
-from companion.core.ports import Clock, Repositories
+from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.timing import local_now
 from companion.core.transcripts import to_transcript_lines
 from companion.core.usage import UsageRecordingChatModel
@@ -77,6 +94,39 @@ class JourneyAnswer(StrEnum):
     REACHED = "reached"
     NOT_REACHED = "not_reached"
     AVOIDED = "avoided"
+    PART_OF_LIFE = "part_of_life"
+    NEEDS_ADJUSTING = "needs_adjusting"
+    NOT_WORKING = "not_working"
+    UNSURE = "unsure"
+
+
+REVIEW_ANSWERS: Mapping[JourneyAnswer, ReviewResult] = {
+    JourneyAnswer.PART_OF_LIFE: ReviewResult.PART_OF_LIFE,
+    JourneyAnswer.NEEDS_ADJUSTING: ReviewResult.NEEDS_ADJUSTING,
+    JourneyAnswer.NOT_WORKING: ReviewResult.NOT_WORKING,
+    JourneyAnswer.UNSURE: ReviewResult.UNSURE,
+}
+REVIEW_GOES_BACK_TO: Mapping[ReviewResult, JourneyStepName] = {
+    ReviewResult.NEEDS_ADJUSTING: JourneyStepName.PLAN,
+    ReviewResult.NOT_WORKING: JourneyStepName.PICK_A_PRACTICE,
+}
+
+
+@dataclass(frozen=True)
+class AgreedPlan:
+    """The plan a User agreed at the Plan step.
+
+    Attributes:
+        when: When they will do it.
+        where: Where they will do it.
+        how_often: How often they will do it.
+        follow_up_times: The times Zeph follows up on each try, in UTC.
+    """
+
+    when: str
+    where: str
+    how_often: str
+    follow_up_times: tuple[datetime, ...]
 
 
 @dataclass(frozen=True)
@@ -89,12 +139,17 @@ class JourneyItem:
             invitation targets.
         formulation: The Journey's Formulation; None for none.
         invitation: The invitation Curiosity raised; None for a step taken.
+        change_plan: The Act Journey's Change Plan; None for none.
+        practices: The practices Pick a practice could offer; none for
+            other steps.
     """
 
     journey: Journey
     step: JourneyStep
     formulation: Formulation | None
     invitation: Curiosity | None = None
+    change_plan: ChangePlan | None = None
+    practices: tuple[KnowledgeEntry, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -106,11 +161,16 @@ class Judgement:
         time: The time they agreed, in UTC; None unless they gave one.
         outcome: What they said at a step they reached, in their own
             words; None for nothing.
+        practice: The name of the practice they chose at Pick a practice;
+            None for none.
+        plan: The plan they agreed at the Plan step; None for none.
     """
 
     answer: JourneyAnswer
     time: datetime | None = None
     outcome: str | None = None
+    practice: str | None = None
+    plan: AgreedPlan | None = None
 
 
 @dataclass(frozen=True)
@@ -123,11 +183,14 @@ class AppliedJudgement:
             for a step, or when its Journey is deleted.
         reflection: The Reflection to keep, when "What I see now" was
             reached; None otherwise.
+        change_plan: The Change Plan as it should be stored, when an Act
+            step changed it; None otherwise.
     """
 
     journey: Journey | None
     invitation: Curiosity | None = None
     reflection: Reflection | None = None
+    change_plan: ChangePlan | None = None
 
 
 def list_items_raised(
@@ -217,8 +280,42 @@ def describe_item(number: int, item: JourneyItem, time_zone: str | None) -> str:
     )
     return (
         f"[{number}] Step {STEP_NAMES[item.step.step]} of {stage}{about}. "
-        f"Goal: {item.step.goal}{agreed}"
+        f"Goal: {item.step.goal}{agreed}{describe_act_extras(item)}"
     )
+
+
+def describe_act_extras(item: JourneyItem) -> str:
+    """Write what the judging call needs to judge an Act step.
+
+    Args:
+        item: The item.
+
+    Returns:
+        The practices Zeph could offer at Pick a practice, by name; how to
+        give the plan at Plan, a try at Try and follow up, and the Review's
+        result at Review; "" for other steps.
+    """
+    if item.step.step == JourneyStepName.PICK_A_PRACTICE:
+        names = ", ".join(f'"{practice.name}"' for practice in item.practices)
+        return (
+            f" Practices Zeph could offer: {names or 'none'}. If they chose one, "
+            'answer "reached" with "practice" its name exactly as written here.'
+        )
+    if item.step.step == JourneyStepName.PLAN:
+        return (
+            ' If they agreed when, where and how often, answer "reached" with "plan".'
+        )
+    if item.step.step == JourneyStepName.TRY_AND_FOLLOW_UP:
+        return (
+            ' If they said how a try went (even "didn\'t manage it"), answer '
+            '"reached" with "outcome" their words about it.'
+        )
+    if item.step.step == JourneyStepName.REVIEW:
+        return (
+            ' Answer with the Review\'s result: "part_of_life", '
+            '"needs_adjusting", "not_working" or "unsure".'
+        )
+    return ""
 
 
 def describe_items_to_judge(
@@ -312,15 +409,61 @@ def read_judgements(
         time = read_time(entry.get("time"), time_zone)
         if answer_given == JourneyAnswer.TIME and time is None:
             answer_given = JourneyAnswer.NOT_NOW
-        outcome = entry.get("outcome")
         judgements[number] = Judgement(
             answer=answer_given,
             time=time if answer_given == JourneyAnswer.TIME else None,
-            outcome=outcome.strip()
-            if isinstance(outcome, str) and outcome.strip()
-            else None,
+            outcome=read_text(entry.get("outcome")),
+            practice=read_text(entry.get("practice")),
+            plan=read_plan(entry.get("plan"), time_zone),
         )
     return judgements
+
+
+def read_text(value: object) -> str | None:
+    """Read a text field of the judging call's answer.
+
+    Args:
+        value: The field's value.
+
+    Returns:
+        The text without surrounding space; None when it isn't text or is
+        empty.
+    """
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None
+
+
+def read_plan(value: object, time_zone: str | None) -> AgreedPlan | None:
+    """Read the plan the judging call gave.
+
+    Args:
+        value: E.g. {"when": "...", "where": "...", "how_often": "...",
+            "follow_up_times": ["2026-12-10 19:00"]}.
+        time_zone: The User's time zone, for the times.
+
+    Returns:
+        The plan, times that can't be read left out; None when it isn't an
+        object or says neither when nor how often.
+    """
+    if not isinstance(value, dict):
+        return None
+    when = read_text(value.get("when")) or ""
+    how_often = read_text(value.get("how_often")) or ""
+    if not when and not how_often:
+        return None
+    times = value.get("follow_up_times")
+    read_times = (
+        [read_time(time, time_zone) for time in times]
+        if isinstance(times, list)
+        else []
+    )
+    return AgreedPlan(
+        when=when,
+        where=read_text(value.get("where")) or "",
+        how_often=how_often,
+        follow_up_times=tuple(time for time in read_times if time is not None),
+    )
 
 
 def invitation_after(
@@ -454,6 +597,134 @@ def apply_to_step(
     return AppliedJudgement(journey=journey)
 
 
+def chosen_practice(
+    practices: Sequence[KnowledgeEntry], name: str | None
+) -> KnowledgeEntry | None:
+    """Find the practice the User chose among those Zeph could offer.
+
+    Args:
+        practices: The practices Zeph could offer.
+        name: The name the judging call gave; None for none.
+
+    Returns:
+        The practice with that name, ignoring case; None when none matches.
+    """
+    if name is None:
+        return None
+    return next(
+        (item for item in practices if item.name.casefold() == name.casefold()),
+        None,
+    )
+
+
+def apply_to_act_step(
+    item: JourneyItem,
+    journey: Journey,
+    judgement: Judgement | None,
+    now: datetime,
+    limits: JourneyLimits,
+) -> AppliedJudgement:
+    """Apply how the User took an Act step Zeph raised.
+
+    Args:
+        item: The item judged, with the Change Plan and the practices shown.
+        journey: The Journey as it stands.
+        judgement: How they took it; None when it wasn't judged.
+        now: The current time.
+        limits: The Admin-set Journey limits.
+
+    Returns:
+        Choose a change reached in their words makes the Change Plan; Pick a
+        practice reached with a practice shown keeps it; Plan reached with a
+        plan keeps it and schedules the tries and the Review; a try is kept
+        and moves on to the next time; a Review's result is kept, and part
+        of life ends the Journey, needs adjusting goes back to Plan, not
+        working back to Pick a practice, unsure stays open. Without what a
+        step needs it isn't reached. Anything else is applied as for any
+        step, and an open Try and follow up with no time to come is
+        scheduled at the next agreed time.
+    """
+    step = item.step
+    answer = judgement.answer if judgement else None
+    outcome = judgement.outcome if judgement else None
+    change_plan = item.change_plan
+    reached = answer == JourneyAnswer.REACHED
+    if step.step == JourneyStepName.CHOOSE_A_CHANGE and reached:
+        if outcome is None:
+            return AppliedJudgement(journey=journey)
+        return AppliedJudgement(
+            journey=reach_step(journey, step.id, now, outcome),
+            change_plan=new_change_plan(journey.user_id, journey.id, outcome, now)
+            if change_plan is None
+            else replace(change_plan, goal=outcome, updated_at=now),
+        )
+    if step.step == JourneyStepName.PICK_A_PRACTICE and reached:
+        practice = chosen_practice(
+            item.practices, judgement.practice if judgement else None
+        )
+        if practice is None or change_plan is None:
+            return AppliedJudgement(journey=journey)
+        return AppliedJudgement(
+            journey=reach_step(journey, step.id, now, outcome),
+            change_plan=with_practice(change_plan, practice, now),
+        )
+    if step.step == JourneyStepName.PLAN and reached:
+        plan = judgement.plan if judgement else None
+        if plan is None or change_plan is None:
+            return AppliedJudgement(journey=journey)
+        review_at = now + limits.review_after
+        return AppliedJudgement(
+            journey=plan_follow_ups(journey, plan.follow_up_times, review_at, now),
+            change_plan=with_plan(
+                change_plan,
+                plan.when,
+                plan.where,
+                plan.how_often,
+                plan.follow_up_times,
+                review_at,
+                now,
+            ),
+        )
+    if step.step == JourneyStepName.TRY_AND_FOLLOW_UP and reached and change_plan:
+        return AppliedJudgement(
+            journey=record_try(
+                journey,
+                change_plan.follow_up_times,
+                change_plan.review_at,
+                now,
+                outcome,
+            ),
+            change_plan=with_try(change_plan, outcome or "", now),
+        )
+    result = REVIEW_ANSWERS.get(answer) if answer is not None else None
+    if step.step == JourneyStepName.REVIEW and result is not None and change_plan:
+        if result == ReviewResult.PART_OF_LIFE:
+            moved = reach_step(journey, step.id, now, outcome)
+        elif result in REVIEW_GOES_BACK_TO:
+            moved = reopen_from(journey, REVIEW_GOES_BACK_TO[result], now)
+        else:
+            moved = journey
+        return AppliedJudgement(
+            journey=moved, change_plan=with_review(change_plan, result, now)
+        )
+    applied = apply_to_step(journey, step, judgement, now, limits)
+    if (
+        step.step == JourneyStepName.TRY_AND_FOLLOW_UP
+        and applied.journey is not None
+        and change_plan is not None
+    ):
+        return replace(
+            applied,
+            journey=keep_next_try(
+                applied.journey,
+                change_plan.follow_up_times,
+                change_plan.review_at,
+                now,
+            ),
+        )
+    return applied
+
+
 def reaction_for(judgement: Judgement | None) -> ThreadReaction:
     """Say how the User took an invitation, for the Curiosity pace.
 
@@ -495,19 +766,23 @@ class JourneyJudge:
         self,
         repositories: Repositories,
         chat_model: UsageRecordingChatModel,
+        embedder: Embedder,
         clock: Clock,
     ) -> None:
         """Set up the judge.
 
         Args:
-            repositories: Where Journeys, Formulations and Curiosities are
-                stored.
+            repositories: Where Journeys, Formulations, Curiosities and
+                Change Plans are stored.
             chat_model: Judges the answers and records the tokens used.
+            embedder: Finds the practices Pick a practice could offer, by
+                meaning.
             clock: Tells the current time.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
+        self._act_steps = ActStepReader(repositories, embedder)
 
     def judge(
         self,
@@ -548,6 +823,10 @@ class JourneyJudge:
         )
         if not items:
             return
+        items = {
+            number: self._with_act_details(snapshot, item)
+            for number, item in items.items()
+        }
         now = self._clock.now()
         judgements = self._ask(
             snapshot, describe_items_to_judge(items, messages, snapshot, now), items
@@ -570,6 +849,29 @@ class JourneyJudge:
             now,
         )
 
+    def _with_act_details(
+        self, snapshot: UserSnapshot, item: JourneyItem
+    ) -> JourneyItem:
+        """Add the Change Plan and the practices shown to an Act step item.
+
+        Args:
+            snapshot: The User.
+            item: The item.
+
+        Returns:
+            The item with its Change Plan, and at Pick a practice the
+            practices Zeph could offer; as it was for anything else.
+        """
+        if item.journey.stage != JourneyStage.ACT or item.invitation is not None:
+            return item
+        change_plan = self._repositories.change_plans.get_for_journey(item.journey.id)
+        practices = (
+            tuple(self._act_steps.candidates(snapshot, item.formulation, change_plan))
+            if item.step.step == JourneyStepName.PICK_A_PRACTICE
+            else ()
+        )
+        return replace(item, change_plan=change_plan, practices=practices)
+
     def _apply(
         self,
         snapshot: UserSnapshot,
@@ -580,7 +882,8 @@ class JourneyJudge:
         """Apply each judgement, a Journey's items in order, and save the result.
 
         Everything is saved in one transaction, so a Journey ended by "What
-        I see now" is never saved without its Reflection.
+        I see now" is never saved without its Reflection, nor an Act step
+        moved on without its Change Plan.
 
         Args:
             snapshot: The User.
@@ -594,13 +897,27 @@ class JourneyJudge:
         invitations: list[Curiosity] = []
         reactions: dict[UUID, ThreadReaction] = {}
         reflections: list[Reflection] = []
+        change_plans: dict[UUID, ChangePlan] = {}
         for number, item in items.items():
             journey_id = item.journey.id
             journey = current.get(journey_id, item.journey)
             if journey is None:
                 continue
             judgement = judgements.get(number)
-            if item.invitation is not None:
+            if item.journey.stage == JourneyStage.ACT and item.invitation is None:
+                applied = apply_to_act_step(
+                    replace(
+                        item,
+                        change_plan=change_plans.get(journey_id, item.change_plan),
+                    ),
+                    journey,
+                    judgement,
+                    now,
+                    limits,
+                )
+                if applied.change_plan is not None:
+                    change_plans[journey_id] = applied.change_plan
+            elif item.invitation is not None:
                 applied = apply_to_invitation(
                     journey, item.invitation, judgement, now, limits, ask_again_from
                 )
@@ -630,6 +947,8 @@ class JourneyJudge:
                     repositories.journeys.save(journey)
             for reflection in reflections:
                 repositories.reflections.add(reflection)
+            for change_plan in change_plans.values():
+                repositories.change_plans.save(change_plan)
 
     def _ask(
         self,

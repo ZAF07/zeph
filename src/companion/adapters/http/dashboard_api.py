@@ -11,6 +11,7 @@ from companion.core.home import Home, HomeService
 from companion.core.life_map import LifeMapService, ShownLifeMapArea
 from companion.core.me import Me, MeService
 from companion.core.models import (
+    ChangePlanStatus,
     ChatSetting,
     CheckInChanges,
     CheckInFrequency,
@@ -37,6 +38,7 @@ from companion.core.models import (
     PauseLength,
     PersonalSticker,
     PreferenceChanges,
+    ReviewResult,
     SharedPhoto,
     Tier,
     User,
@@ -243,6 +245,21 @@ class RecognisedFormulationResponse(BaseModel):
     recognised_at: datetime
 
 
+class ChangePlanResponse(BaseModel):
+    """A Change Plan: the change a User wants and how it is going."""
+
+    id: str
+    goal: str
+    practice_name: str
+    plan_when: str
+    plan_where: str
+    plan_how_often: str
+    tries: int
+    review_result: ReviewResult | None
+    status: ChangePlanStatus
+    created_at: datetime
+
+
 class ReflectionResponse(BaseModel):
     """What the User said they now see, in their own words."""
 
@@ -266,6 +283,7 @@ class HomeResponse(BaseModel):
     journeys: list[HomeJourneyResponse]
     recognised: list[RecognisedFormulationResponse]
     reflections: list[ReflectionResponse]
+    change_plans: list[ChangePlanResponse]
 
 
 class MemoryItemsResponse(BaseModel):
@@ -813,6 +831,21 @@ def build_dashboard_api_router(
                 )
                 for reflection in home.reflections
             ],
+            change_plans=[
+                ChangePlanResponse(
+                    id=str(change_plan.id),
+                    goal=change_plan.goal,
+                    practice_name=change_plan.practice_name,
+                    plan_when=change_plan.plan_when,
+                    plan_where=change_plan.plan_where,
+                    plan_how_often=change_plan.plan_how_often,
+                    tries=len(change_plan.tries),
+                    review_result=change_plan.review_result,
+                    status=change_plan.status,
+                    created_at=change_plan.created_at,
+                )
+                for change_plan in home.change_plans
+            ],
         )
 
     @router.get("/me")
@@ -1246,6 +1279,27 @@ def build_dashboard_api_router(
             CoreError: 404 if the User has no such Reflection.
         """
         user_memory_service.delete_reflection(user.id, reflection_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @router.delete(
+        "/change-plans/{change_plan_id}", status_code=status.HTTP_204_NO_CONTENT
+    )
+    def delete_change_plan(
+        user: Annotated[User, Depends(current_user)], change_plan_id: UUID
+    ) -> Response:
+        """Delete one of the User's Change Plans.
+
+        Args:
+            user: The signed-in User.
+            change_plan_id: The Change Plan's ID.
+
+        Returns:
+            An empty response.
+
+        Raises:
+            CoreError: 404 if the User has no such Change Plan.
+        """
+        user_memory_service.delete_change_plan(user.id, change_plan_id)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     @router.get("/life-map")

@@ -355,6 +355,7 @@ JOURNEY_PAUSE_AFTER_NO = Setting("journey_pause_after_no_days", read_days)
 JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
     "journey_origins_closeness_percent", read_whole_number
 )
+JOURNEY_REVIEW_AFTER = Setting("journey_review_after_days", read_days)
 INVITATION_LINES_ACT_NO_FORMULATION = Setting(
     "invitation_lines_act_no_formulation", read_text_list
 )
@@ -1252,6 +1253,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
+        JOURNEY_REVIEW_AFTER.key,
+        "Days until an Act Review",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=180,
+        hint=(
+            "How many days after a User agrees their Change Plan Zeph follows up "
+            "to review it: is the practice becoming part of their life, does it "
+            "need adjusting, or is it not working?"
+        ),
+    ),
+    EditableSetting(
         INVITATION_LINES_START_REFLECT.key,
         "Invitation lines: start Reflect",
         SettingKind.TEXT_LINES,
@@ -1278,8 +1291,9 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
-            "Examples of how Zeph invites a User to act on what they now see, one "
-            "per line. Not used yet."
+            "Examples of how Zeph invites a User to act on what they now see, "
+            "after a Reflection, one per line. Zeph words it in its own voice, in "
+            "their spirit."
         ),
     ),
     EditableSetting(

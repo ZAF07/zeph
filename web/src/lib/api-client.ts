@@ -481,9 +481,32 @@ export type Reflection = {
   created_at: string;
 };
 
+/** How an Act Review was judged. */
+export type ReviewResult =
+  "part_of_life" | "needs_adjusting" | "not_working" | "unsure";
+
 /**
- * What the Dashboard home shows a User. `goals`, `recently_remembered` and
- * `reflections` are newest first; `journeys` and `recognised` oldest first.
+ * A Change Plan: the change the User wants, in their words, the practice
+ * they chose, their plan, how many tries they told Zeph about and where it
+ * stands. Text not set yet is "".
+ */
+export type ChangePlan = {
+  id: string;
+  goal: string;
+  practice_name: string;
+  plan_when: string;
+  plan_where: string;
+  plan_how_often: string;
+  tries: number;
+  review_result: ReviewResult | null;
+  status: "active" | "completed";
+  created_at: string;
+};
+
+/**
+ * What the Dashboard home shows a User. `goals`, `recently_remembered`,
+ * `reflections` and `change_plans` are newest first; `journeys` and
+ * `recognised` oldest first.
  */
 export type Home = {
   name: string | null;
@@ -498,6 +521,7 @@ export type Home = {
   journeys: HomeJourney[];
   recognised: RecognisedFormulation[];
   reflections: Reflection[];
+  change_plans: ChangePlan[];
 };
 
 /** An account of one of the User's days, how they seemed and what Zeph offered. */
@@ -1370,6 +1394,7 @@ export type ApiClient = {
   getCopy: () => Promise<Copy>;
   getHome: () => Promise<Home>;
   deleteReflection: (id: string) => Promise<void>;
+  deleteChangePlan: (id: string) => Promise<void>;
   getTelegramConnection: () => Promise<TelegramConnectionStatus>;
   createConnectionToken: () => Promise<ConnectionToken>;
   getCheckIns: () => Promise<CheckIns>;
@@ -1646,6 +1671,8 @@ export function createApiClient(
     getCopy: async () => (await request<{ texts: Copy }>("/api/copy")).texts,
     getHome: () => request<Home>("/api/home"),
     deleteReflection: (id) => request<void>(`/api/reflections/${id}`, "DELETE"),
+    deleteChangePlan: (id) =>
+      request<void>(`/api/change-plans/${id}`, "DELETE"),
     getTelegramConnection: () =>
       request<TelegramConnectionStatus>("/api/telegram-connection"),
     createConnectionToken: () =>

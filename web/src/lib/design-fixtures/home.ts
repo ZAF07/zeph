@@ -33,6 +33,20 @@ const home: Home = {
       created_at: "2026-11-15T21:00:00+08:00",
     },
   ],
+  change_plans: [
+    {
+      id: "design-change-plan-1",
+      goal: "I want one evening a week where I rest without earning it first.",
+      practice_name: "Evening wind-down",
+      plan_when: "Sunday evenings",
+      plan_where: "at home",
+      plan_how_often: "once a week",
+      tries: 1,
+      review_result: null,
+      status: "active",
+      created_at: "2026-11-16T21:00:00+08:00",
+    },
+  ],
   name: alex.name,
   time_zone: alex.time_zone,
   telegram_connection: {
@@ -110,4 +124,5 @@ const home: Home = {
 export const homeFixtures: Partial<ApiClient> = {
   getHome: async () => home,
   deleteReflection: async () => undefined,
+  deleteChangePlan: async () => undefined,
 };

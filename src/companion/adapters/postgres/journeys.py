@@ -8,6 +8,7 @@ from sqlalchemy import Connection, delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from companion.adapters.postgres.tables import (
+    change_plans,
     declined_journeys,
     journey_asks,
     journey_follow_ups,
@@ -16,6 +17,9 @@ from companion.adapters.postgres.tables import (
     reflections,
 )
 from companion.core.models import (
+    ChangePlan,
+    ChangePlanStatus,
+    ChangePlanTry,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
@@ -26,6 +30,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     Reflection,
+    ReviewResult,
 )
 
 if TYPE_CHECKING:
@@ -696,4 +701,160 @@ class PostgresReflectionRepository:
         with self._database.begin() as connection:
             connection.execute(
                 delete(reflections).where(reflections.c.user_id == user_id)
+            )
+
+
+def change_plan_from_row(row: Any) -> ChangePlan:
+    """Read one Change Plan from its row.
+
+    Args:
+        row: A `change_plans` row.
+
+    Returns:
+        The Change Plan.
+    """
+    return ChangePlan(
+        id=row.id,
+        user_id=row.user_id,
+        journey_id=row.journey_id,
+        goal=row.goal,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        practice_version_id=row.practice_version_id,
+        practice_name=row.practice_name,
+        plan_when=row.plan_when,
+        plan_where=row.plan_where,
+        plan_how_often=row.plan_how_often,
+        follow_up_times=tuple(row.follow_up_times),
+        review_at=row.review_at,
+        tries=tuple(
+            ChangePlanTry(
+                at=datetime.fromisoformat(item["at"]),
+                how_it_went=item["how_it_went"],
+            )
+            for item in row.tries
+        ),
+        review_result=ReviewResult(row.review_result) if row.review_result else None,
+        status=ChangePlanStatus(row.status),
+    )
+
+
+def change_plan_values(change_plan: ChangePlan) -> dict[str, Any]:
+    """Write a Change Plan's columns, all but its ID.
+
+    Args:
+        change_plan: The Change Plan.
+
+    Returns:
+        Its column values.
+    """
+    return {
+        "user_id": change_plan.user_id,
+        "journey_id": change_plan.journey_id,
+        "goal": change_plan.goal,
+        "practice_version_id": change_plan.practice_version_id,
+        "practice_name": change_plan.practice_name,
+        "plan_when": change_plan.plan_when,
+        "plan_where": change_plan.plan_where,
+        "plan_how_often": change_plan.plan_how_often,
+        "follow_up_times": list(change_plan.follow_up_times),
+        "review_at": change_plan.review_at,
+        "tries": [
+            {"at": item.at.isoformat(), "how_it_went": item.how_it_went}
+            for item in change_plan.tries
+        ],
+        "review_result": change_plan.review_result,
+        "status": change_plan.status,
+        "created_at": change_plan.created_at,
+        "updated_at": change_plan.updated_at,
+    }
+
+
+class PostgresChangePlanRepository:
+    """Stores each User's Change Plans in Postgres."""
+
+    def __init__(self, database: "Database") -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def save(self, change_plan: ChangePlan) -> None:
+        """Keep a Change Plan, new or changed.
+
+        Args:
+            change_plan: The Change Plan as it should be stored.
+        """
+        values = change_plan_values(change_plan)
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(change_plans)
+                .values(id=change_plan.id, **values)
+                .on_conflict_do_update(index_elements=[change_plans.c.id], set_=values)
+            )
+
+    def get_for_journey(self, journey_id: UUID) -> ChangePlan | None:
+        """Read the Change Plan of an Act Journey.
+
+        Args:
+            journey_id: The Journey's ID.
+
+        Returns:
+            Its Change Plan; None when it has none yet.
+        """
+        with self._database.connect() as connection:
+            row = connection.execute(
+                select(change_plans).where(change_plans.c.journey_id == journey_id)
+            ).first()
+        return change_plan_from_row(row) if row is not None else None
+
+    def list_for_user(self, user_id: UUID) -> list[ChangePlan]:
+        """List a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Change Plans, newest first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(change_plans)
+                .where(change_plans.c.user_id == user_id)
+                .order_by(change_plans.c.created_at.desc(), change_plans.c.id)
+            ).all()
+        return [change_plan_from_row(row) for row in rows]
+
+    def delete(self, user_id: UUID, change_plan_id: UUID) -> bool:
+        """Delete one of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+            change_plan_id: The Change Plan's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Change Plan.
+        """
+        with self._database.begin() as connection:
+            deleted = connection.execute(
+                delete(change_plans)
+                .where(
+                    change_plans.c.user_id == user_id,
+                    change_plans.c.id == change_plan_id,
+                )
+                .returning(change_plans.c.id)
+            ).first()
+        return deleted is not None
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(change_plans).where(change_plans.c.user_id == user_id)
             )

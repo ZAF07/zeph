@@ -47,7 +47,10 @@ from tests.test_formulation_rules import EXPLORING, SUPPORTED, formulation
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
 TODAY = NOW.date()
 LIMITS = JourneyLimits(
-    active_at_once=1, asks_per_week=3, pause_after_no=timedelta(days=30)
+    active_at_once=1,
+    asks_per_week=3,
+    pause_after_no=timedelta(days=30),
+    review_after=timedelta(days=14),
 )
 
 

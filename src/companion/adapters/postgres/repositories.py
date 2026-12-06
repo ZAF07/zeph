@@ -33,11 +33,13 @@ from sqlalchemy.dialects.postgresql import (
 from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.journeys import (
+    PostgresChangePlanRepository,
     PostgresJourneyRepository,
     PostgresReflectionRepository,
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
+    change_plans,
     check_in_kinds,
     check_ins,
     connection_tokens,
@@ -1032,6 +1034,14 @@ class PostgresUserRepository:
                     ).group_by(reflections.c.user_id)
                 )
             }
+            change_plan_counts = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(
+                        change_plans.c.user_id, func.count().label("how_many")
+                    ).group_by(change_plans.c.user_id)
+                )
+            }
         return [
             UserOverview(
                 user=_to_user(row),
@@ -1047,6 +1057,7 @@ class PostgresUserRepository:
                 journey_counts=journey_counts.get(row.id, {}),
                 journey_steps_reached=steps_reached.get(row.id, 0),
                 reflection_count=reflection_counts.get(row.id, 0),
+                change_plan_count=change_plan_counts.get(row.id, 0),
             )
             for row in rows
         ]
@@ -7525,6 +7536,7 @@ def _build_repositories(
         life_map=PostgresLifeMapRepository(database),
         journeys=PostgresJourneyRepository(database),
         reflections=PostgresReflectionRepository(database),
+        change_plans=PostgresChangePlanRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
         formulations=PostgresFormulationRepository(database),

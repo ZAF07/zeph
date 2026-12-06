@@ -27,6 +27,7 @@ from companion.core.models import (
 from companion.core.platform_settings import (
     JOURNEY_ASKS_PER_WEEK,
     JOURNEY_PAUSE_AFTER_NO,
+    JOURNEY_REVIEW_AFTER,
     JOURNEYS_ACTIVE_AT_ONCE,
 )
 
@@ -85,7 +86,11 @@ STAGE_TIERS: Mapping[JourneyStage, Tier] = {
     JourneyStage.ACT: Tier.ACT,
 }
 OFFERED_STEPS = frozenset(
-    {JourneyStepName.START_UNDERSTANDING, *STEPS_BY_STAGE[JourneyStage.REFLECT]}
+    {
+        JourneyStepName.START_UNDERSTANDING,
+        *STEPS_BY_STAGE[JourneyStage.REFLECT],
+        *STEPS_BY_STAGE[JourneyStage.ACT],
+    }
 )
 FINAL_STEPS = frozenset({JourneyStepName.WHAT_I_SEE_NOW})
 FEWEST_BRUSH_OFFS_TO_PAUSE = 2
@@ -104,11 +109,14 @@ class JourneyLimits:
         asks_per_week: The most Journey asks Zeph raises on its own in a
             week.
         pause_after_no: How long a Journey pauses after a first "no".
+        review_after: How long after a Change Plan is agreed its Review is
+            due.
     """
 
     active_at_once: int
     asks_per_week: int
     pause_after_no: timedelta
+    review_after: timedelta
 
 
 @dataclass(frozen=True)
@@ -166,6 +174,7 @@ def limits_from(settings: PlatformSettings) -> JourneyLimits:
         active_at_once=settings.get(JOURNEYS_ACTIVE_AT_ONCE),
         asks_per_week=settings.get(JOURNEY_ASKS_PER_WEEK),
         pause_after_no=settings.get(JOURNEY_PAUSE_AFTER_NO),
+        review_after=settings.get(JOURNEY_REVIEW_AFTER),
     )
 
 
@@ -466,6 +475,167 @@ def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journ
         for step in journey.steps
     )
     return replace(journey, steps=steps, updated_at=now)
+
+
+def step_of(journey: Journey, name: JourneyStepName) -> JourneyStep:
+    """Find a Journey's step by name.
+
+    Args:
+        journey: The Journey.
+        name: The step's name; it must be one of the Journey's stage.
+
+    Returns:
+        The step.
+    """
+    return next(step for step in journey.steps if step.step == name)
+
+
+def next_try_time(
+    times: Collection[datetime], review_at: datetime | None, now: datetime
+) -> datetime | None:
+    """Find the next agreed try time still to come, before the Review.
+
+    Args:
+        times: The Follow-up times agreed in the plan.
+        review_at: When the Review is due; None for no limit.
+        now: The current time.
+
+    Returns:
+        The earliest time after now and before the Review; None for none.
+    """
+    return min(
+        (
+            time
+            for time in times
+            if time > now and (review_at is None or time < review_at)
+        ),
+        default=None,
+    )
+
+
+def plan_follow_ups(
+    journey: Journey,
+    times: Collection[datetime],
+    review_at: datetime,
+    now: datetime,
+) -> Journey:
+    """Reach the Plan step and schedule the Follow-ups it agreed.
+
+    Args:
+        journey: The Act Journey, at its Plan step.
+        times: The Follow-up times agreed, one per try.
+        review_at: When the Review is due.
+        now: When the plan was agreed.
+
+    Returns:
+        The Journey with Plan reached, Try and follow up scheduled at the
+        first time to come before the Review (left for an opening with
+        none), and the Review scheduled at its time.
+    """
+    planned = reach_step(journey, step_of(journey, JourneyStepName.PLAN).id, now, None)
+    review = step_of(planned, JourneyStepName.REVIEW)
+    planned = with_step(
+        planned, review.id, now, lambda step: replace(step, scheduled_at=review_at)
+    )
+    first = next_try_time(times, review_at, now)
+    if first is None:
+        return planned
+    trying = step_of(planned, JourneyStepName.TRY_AND_FOLLOW_UP)
+    return schedule_step(planned, trying.id, first, now)
+
+
+def keep_next_try(
+    journey: Journey,
+    times: Collection[datetime],
+    review_at: datetime | None,
+    now: datetime,
+) -> Journey:
+    """Schedule Try and follow up at the next agreed time, when it has none to come.
+
+    Args:
+        journey: The Act Journey.
+        times: The Follow-up times agreed in the plan.
+        review_at: When the Review is due; None for no limit.
+        now: The current time.
+
+    Returns:
+        The Journey with an open Try and follow up step that has no time
+        to come scheduled at the next agreed time; else as it was.
+    """
+    trying = step_of(journey, JourneyStepName.TRY_AND_FOLLOW_UP)
+    upcoming = trying.scheduled_at is not None and trying.scheduled_at > now
+    if trying.status not in OPEN_STEP_STATUSES or upcoming:
+        return journey
+    later = next_try_time(times, review_at, now)
+    if later is None:
+        return journey
+    return schedule_step(journey, trying.id, later, now)
+
+
+def record_try(
+    journey: Journey,
+    times: Collection[datetime],
+    review_at: datetime | None,
+    now: datetime,
+    how_it_went: str | None = None,
+) -> Journey:
+    """Move Try and follow up on after the User said how a try went.
+
+    Args:
+        journey: The Act Journey.
+        times: The Follow-up times agreed in the plan.
+        review_at: When the Review is due; None for no limit.
+        now: When they said it.
+        how_it_went: What they said, in their words; None for nothing.
+
+    Returns:
+        The Journey with the step scheduled at the next agreed time before
+        the Review; with none left, the step reached, so the Review comes
+        next and waits for its time.
+    """
+    trying = step_of(journey, JourneyStepName.TRY_AND_FOLLOW_UP)
+    later = next_try_time(times, review_at, now)
+    if later is not None:
+        return schedule_step(journey, trying.id, later, now)
+    return reach_step(journey, trying.id, now, how_it_went)
+
+
+def reopen_from(journey: Journey, name: JourneyStepName, now: datetime) -> Journey:
+    """Go back to a step: it and every later step are pending again.
+
+    Args:
+        journey: The Journey.
+        name: The step to go back to, e.g. Plan after "needs adjusting".
+        now: When it goes back.
+
+    Returns:
+        The Journey active with that step and the ones after it pending,
+        their times, outcomes and reached times cleared.
+    """
+    names = STEPS_BY_STAGE[journey.stage]
+    reopened = frozenset(names[names.index(name) :])
+    steps = tuple(
+        clear_follow_up(
+            replace(
+                step,
+                status=JourneyStepStatus.PENDING,
+                scheduled_at=None,
+                reached_at=None,
+                outcome=None,
+                updated_at=now,
+            )
+        )
+        if step.step in reopened
+        else step
+        for step in journey.steps
+    )
+    return replace(
+        journey,
+        steps=steps,
+        status=JourneyStatus.ACTIVE,
+        brush_offs=0,
+        updated_at=now,
+    )
 
 
 def skip_links_when_alone(

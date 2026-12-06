@@ -12,6 +12,7 @@ from companion.core.journey_rules import (
     next_step,
 )
 from companion.core.models import (
+    ChangePlan,
     Feature,
     Formulation,
     Journey,
@@ -80,6 +81,7 @@ class Home:
         recognised: The Formulations they recognised, first recognised
             first.
         reflections: Their Reflections, newest first.
+        change_plans: Their Change Plans, newest first.
     """
 
     telegram_connection: TelegramConnection | None
@@ -93,6 +95,7 @@ class Home:
     journeys: list[HomeJourney]
     recognised: list[Formulation]
     reflections: list[Reflection]
+    change_plans: list[ChangePlan]
 
 
 class HomeService:
@@ -131,8 +134,8 @@ class HomeService:
 
         Returns:
             Their Telegram Connection, Check-in status, Goals, newest Memory
-            Items, their Tier, active Journeys, recognised Formulations and
-            Reflections.
+            Items, their Tier, active Journeys, recognised Formulations,
+            Reflections and Change Plans.
         """
         settings = self._repositories.platform_settings.load()
         latest_conversation = self._repositories.conversations.get_latest_for_user(
@@ -162,6 +165,7 @@ class HomeService:
                 key=lambda item: (item.recognised_at, item.id),
             ),
             reflections=self._repositories.reflections.list_for_user(user.id),
+            change_plans=self._repositories.change_plans.list_for_user(user.id),
         )
 
     def _journeys(

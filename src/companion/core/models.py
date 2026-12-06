@@ -358,6 +358,7 @@ class UserOverview:
             status with none is left out.
         journey_steps_reached: How many Journey Steps they have reached.
         reflection_count: How many Reflections they have; never their words.
+        change_plan_count: How many Change Plans they have; never their words.
     """
 
     user: User
@@ -373,6 +374,7 @@ class UserOverview:
     journey_counts: Mapping["JourneyStatus", int] = field(default_factory=dict)
     journey_steps_reached: int = 0
     reflection_count: int = 0
+    change_plan_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -3175,6 +3177,82 @@ class Reflection:
     journey_id: UUID | None
     text: str
     created_at: datetime
+
+
+class ChangePlanStatus(StrEnum):
+    """Where a Change Plan stands."""
+
+    ACTIVE = "active"
+    COMPLETED = "completed"
+
+
+class ReviewResult(StrEnum):
+    """How an Act Review was judged, by meaning (GRILL D17)."""
+
+    PART_OF_LIFE = "part_of_life"
+    NEEDS_ADJUSTING = "needs_adjusting"
+    NOT_WORKING = "not_working"
+    UNSURE = "unsure"
+
+
+@dataclass(frozen=True)
+class ChangePlanTry:
+    """One try of a Change Plan's practice, and how it went.
+
+    Attributes:
+        at: When the User said how it went.
+        how_it_went: What they said, in their own words; "" for nothing.
+    """
+
+    at: datetime
+    how_it_went: str
+
+
+@dataclass(frozen=True)
+class ChangePlan:
+    """What a User wants to change and how they are going about it (Act).
+
+    Made when an Act Journey's "Choose a change" step is reached, one per
+    Journey; the later Act steps fill it in. User Memory: the User sees and
+    deletes it; Admins see only a count. It stays when its Journey is
+    deleted.
+
+    Attributes:
+        id: Our ID for the Change Plan.
+        user_id: The User whose plan it is.
+        journey_id: The Act Journey it belongs to; None once that is deleted.
+        goal: What they want to be different, in their own words.
+        created_at: When it was made.
+        updated_at: When it last changed.
+        practice_version_id: The knowledge version of the practice they
+            chose; None until they choose one.
+        practice_name: That practice's name; "" for none.
+        plan_when: When they will do it, as agreed; "" until planned.
+        plan_where: Where they will do it; "" until planned.
+        plan_how_often: How often they will do it; "" until planned.
+        follow_up_times: The times Zeph follows up on each try, in UTC.
+        review_at: When the Review is due; None until planned.
+        tries: Each try they told Zeph about, oldest first.
+        review_result: How the latest Review was judged; None before one.
+        status: Active, or completed once it became part of their life.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID | None
+    goal: str
+    created_at: datetime
+    updated_at: datetime
+    practice_version_id: UUID | None = None
+    practice_name: str = ""
+    plan_when: str = ""
+    plan_where: str = ""
+    plan_how_often: str = ""
+    follow_up_times: tuple[datetime, ...] = ()
+    review_at: datetime | None = None
+    tries: tuple[ChangePlanTry, ...] = ()
+    review_result: ReviewResult | None = None
+    status: ChangePlanStatus = ChangePlanStatus.ACTIVE
 
 
 @dataclass(frozen=True)

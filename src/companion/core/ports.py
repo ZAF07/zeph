@@ -8,6 +8,7 @@ from uuid import UUID
 from companion.core.models import (
     AccountIdentity,
     AssessedObservation,
+    ChangePlan,
     ChannelSticker,
     ChatLine,
     CheckIn,
@@ -1587,6 +1588,60 @@ class ReflectionRepository(Protocol):
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete all of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+        """
+        ...
+
+
+class ChangePlanRepository(Protocol):
+    """Stores each User's Change Plans: the change they want and how it goes."""
+
+    def save(self, change_plan: ChangePlan) -> None:
+        """Keep a Change Plan, new or changed.
+
+        Args:
+            change_plan: The Change Plan as it should be stored.
+        """
+        ...
+
+    def get_for_journey(self, journey_id: UUID) -> ChangePlan | None:
+        """Read the Change Plan of an Act Journey.
+
+        Args:
+            journey_id: The Journey's ID.
+
+        Returns:
+            Its Change Plan; None when it has none yet.
+        """
+        ...
+
+    def list_for_user(self, user_id: UUID) -> list[ChangePlan]:
+        """List a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Change Plans, newest first.
+        """
+        ...
+
+    def delete(self, user_id: UUID, change_plan_id: UUID) -> bool:
+        """Delete one of a User's Change Plans.
+
+        Args:
+            user_id: The User's ID.
+            change_plan_id: The Change Plan's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Change Plan.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Change Plans.
 
         Args:
             user_id: The User's ID.
@@ -3449,6 +3504,7 @@ class Repositories:
     life_map: LifeMapRepository
     journeys: JourneyRepository
     reflections: ReflectionRepository
+    change_plans: ChangePlanRepository
     observations: ObservationRepository
     patterns: PatternRepository
     formulations: FormulationRepository

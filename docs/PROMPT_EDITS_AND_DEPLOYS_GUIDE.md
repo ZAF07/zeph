@@ -452,3 +452,16 @@ Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` is the 
 2. `journey_follow_up_prompt`: in "You are given…", after "the possible reason about themselves they recognised", add "(none when the step is to start looking at why they do something they asked help with)"; in the second bullet, after "tied to the possible reason", add "(or to what they asked help with)".
 
 Without them, an Act Tier User's ask for help is answered as today: no Formulation made at once, no Understand Journey, no Act Journey. A Follow-up for an Understand step may talk about a "possible reason they recognised" that doesn't exist yet.
+
+### 0148: Change Plans, and the Act steps judged (6 Dec 2026)
+
+0148 changes `journey_judging_prompt` (understand-reflect-act issue 09). It reloads only if you never edited it. It also adds the `change_plans` table and the setting "Days until an Act Review" (`journey_review_after_days`, 14), which loads from the seed.
+
+Prod is at 0137 (checked again 6 Dec 2026, read-only) and has no `journey_judging_prompt` stored yet, so it loads from the seed with the 0145, 0146 and 0148 changes. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. In the first paragraph, replace "first Zeph invites them to look at what it means for their life, then takes it one step at a time" with the seed's sentences naming the two stages, Reflect and Act.
+2. Before the sentence that starts `"no" is only for the whole Journey`, add the seed's bullet that starts `At an Act Review only`, with its four answers.
+3. Before "Answer with JSON only", add the seed's paragraph that starts `The Act steps:`, with its four bullets.
+4. In the JSON shape, add the four Review answers, and the `"practice"` and `"plan"` fields.
+
+Without them, a Review is never judged (it stays open), a practice chosen or a plan agreed isn't kept (the step stays where it was), and the Follow-up times aren't scheduled.

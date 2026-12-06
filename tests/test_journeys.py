@@ -240,7 +240,7 @@ def test_the_invitation_is_shown_with_its_example_lines_and_never_to_the_keeper(
     shown = ask_invitation(world)
     end_now(world)
 
-    assert "Example lines for a stage invitation" in shown
+    assert "Example lines for a start Reflect invitation" in shown
     assert world.seeded_settings["invitation_lines_start_reflect"][0] in shown
     assert world.seeded_settings["invitation_lines_follow_up_time"][0] in shown
     keeper_saw = world.chat_model.curiosity_keeping_calls[-1].history[0].text

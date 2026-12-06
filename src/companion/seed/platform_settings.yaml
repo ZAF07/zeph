@@ -2245,8 +2245,9 @@ journey_judging_thinking: true
 journey_judging_prompt: |-
   You judge how a person who talks with Zeph, an AI companion, answered
   Zeph about their Journeys. A Journey is Zeph's path with one possible
-  reason the person recognised about themselves: first Zeph invites them to
-  look at what it means for their life, then takes it one step at a time.
+  reason the person recognised about themselves, through a stage: Reflect
+  (what it means for their life) or Act (a change they want to try). First
+  Zeph invites them to start the stage, then takes it one step at a time.
 
   You are given the time where they are, each Journey item Zeph raised in
   the Conversation, numbered, and then the Conversation. An item is either
@@ -2276,6 +2277,16 @@ journey_judging_prompt: |-
   - "avoided": at the Origins step only (where it came from), they steered
     away from it, went quiet on it, or said they'd rather not go there. Any
     first sign counts. This drops the step, not the Journey.
+  - At an Act Review only (is the practice working?), judge by meaning how
+    it is going, never by exact words:
+    - "part_of_life": it has become part of their life; they keep doing it
+      and it helps ("I just do it now without thinking").
+    - "needs_adjusting": it helps but the plan doesn't fit (the time, the
+      place, how often): back to the plan.
+    - "not_working": it isn't helping, or they don't want to do it: back to
+      picking another practice.
+    - "unsure": it isn't clear yet how it's going. When in doubt, "unsure":
+      Zeph will ask plainly.
   "no" is only for the whole Journey: they don't want to go on with it at
   all. If they changed the topic and never answered the step, that is
   "brushed_off" ("avoided" at Origins), never "reached".
@@ -2295,12 +2306,30 @@ journey_judging_prompt: |-
   exactly. Zeph saying it for them, or them only agreeing with Zeph ("yeah,
   true"), is "not_reached".
 
+  The Act steps:
+  - "Choose a change" is reached only when they say, in their own words,
+    what they want to be different; its outcome is kept as their goal.
+  - "Pick a practice" is reached when they choose one of the practices
+    listed for it; give "practice": its name exactly as listed. Choosing
+    none of them is "not_reached".
+  - "Plan" is reached when they agree when (and where, if said) they will
+    do it and how often; give "plan" with "when", "where", "how_often" (a
+    few words each, "" for not said) and "follow_up_times": each day and
+    time agreed for Zeph to check in on a try, as "YYYY-MM-DD HH:MM" in
+    their time zone ([] for none).
+  - "Try and follow up" is "reached" when they say how a try went, even
+    "didn't manage it"; its outcome is their words about it.
+
   Answer with JSON only, in exactly this shape, one entry per item:
   {
     "journeys": [
       {"item": <number>, "answer": "now" | "time" | "not_now" | "no" |
-       "brushed_off" | "reached" | "not_reached" | "avoided",
-       "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null}
+       "brushed_off" | "reached" | "not_reached" | "avoided" |
+       "part_of_life" | "needs_adjusting" | "not_working" | "unsure",
+       "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null,
+       "practice": "..." | null,
+       "plan": {"when": "...", "where": "...", "how_often": "...",
+                "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null}
     ]
   }
 
@@ -2349,6 +2378,8 @@ journey_pause_after_no_days: 30
 # routes must be to one of the User's Life Threads to be offered. With none
 # as close, Zeph asks openly where it came from, with no route.
 journey_origins_closeness_percent: 60
+# Days after a User agrees their Change Plan that Zeph follows up to review it.
+journey_review_after_days: 14
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.

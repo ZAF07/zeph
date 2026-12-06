@@ -20,6 +20,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.change_plan_rules import new_change_plan
 from companion.core.formulation_curiosities import mark_shared
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
@@ -810,7 +811,10 @@ class DirectAsk:
             self._repositories.formulations.update_statuses([shared])
         if prepared.act_ask.practices_now:
             self._start_practices_journey(
-                snapshot, prepared.practices_formulation_id, now
+                snapshot,
+                prepared.practices_formulation_id,
+                prepared.act_ask.quote or prepared.act_ask.about,
+                now,
             )
 
     def _keep_observation(self, observation: Observation) -> None:
@@ -901,20 +905,35 @@ class DirectAsk:
         )
 
     def _start_practices_journey(
-        self, snapshot: UserSnapshot, formulation_id: UUID | None, now: datetime
+        self,
+        snapshot: UserSnapshot,
+        formulation_id: UUID | None,
+        goal: str,
+        now: datetime,
     ) -> None:
         """Start the Act Journey of "practices now", unless one is open already.
+
+        It is saved with its Change Plan in one transaction, so Pick a
+        practice can find practices from the goal when there is no
+        Formulation.
 
         Args:
             snapshot: The User.
             formulation_id: The Formulation it is about; None for none.
+            goal: What they want help with, in their words.
             now: When they chose.
         """
-        store = self._repositories.journeys
-        if not has_practices_journey(
-            store.list_for_user(snapshot.user.id), formulation_id
+        user_id = snapshot.user.id
+        if has_practices_journey(
+            self._repositories.journeys.list_for_user(user_id), formulation_id
         ):
-            store.save(practices_now_journey(snapshot.user.id, formulation_id, now))
+            return
+        journey = practices_now_journey(user_id, formulation_id, now)
+        with self._repositories.transaction() as transaction:
+            transaction.repositories.journeys.save(journey)
+            transaction.repositories.change_plans.save(
+                new_change_plan(user_id, journey.id, goal, now)
+            )
 
     def _understand_journey_taken(
         self, user_id: UUID, taken_step_id: UUID | None

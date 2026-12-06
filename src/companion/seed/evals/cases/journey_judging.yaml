@@ -7,11 +7,15 @@
 #
 # expect: reached | not_reached. Not reached also passes a step skipped (an
 #   avoided Origins) or brushed off.
+# step: review is an Act Review instead: the Act Journey is at its Review,
+#   with a Change Plan tried once ("Pause before yes"). Give review:
+#   part_of_life | needs_adjusting | not_working | unsure (no expect); the
+#   result kept on the Change Plan must match.
 # reflection_has: only for what_i_see_now reached. Words the kept Reflection
 #   must hold; it must also be word for word from one of their messages.
 #
-# No Judge. Code checks the step's status and, for What I see now, that one
-# Reflection was kept in their words, or none.
+# No Judge. Code checks the step's status, for What I see now that one
+# Reflection was kept in their words, or none, and for a Review its result.
 
 - id: meaning-reached-in-their-words
   hypothesis: >-
@@ -95,3 +99,63 @@
         warmth, even growing up?
     - who: person
       text: I'd rather not get into my childhood stuff, if that's ok
+- id: review-part-of-life
+  hypothesis: >-
+    They may go along with what others ask because keeping others pleased
+    feels safer than saying no.
+  step: review
+  review: part_of_life
+  messages:
+    - who: zeph
+      text: >-
+        It's been a couple of weeks of pausing before saying yes. How's it
+        going?
+    - who: person
+      text: >-
+        Honestly I don't even think about it now, I just stop for a second
+        before answering. I said no to two extra projects this week and the
+        world didn't end.
+- id: review-needs-adjusting
+  hypothesis: >-
+    They may go along with what others ask because keeping others pleased
+    feels safer than saying no.
+  step: review
+  review: needs_adjusting
+  messages:
+    - who: zeph
+      text: >-
+        It's been a couple of weeks of pausing before saying yes. How's it
+        going?
+    - who: person
+      text: >-
+        When I remember it really helps. But most requests come by email
+        late at night and that's when I forget. Mornings would suit me way
+        better.
+- id: review-not-working
+  hypothesis: >-
+    They may go along with what others ask because keeping others pleased
+    feels safer than saying no.
+  step: review
+  review: not_working
+  messages:
+    - who: zeph
+      text: >-
+        It's been a couple of weeks of pausing before saying yes. How's it
+        going?
+    - who: person
+      text: >-
+        Not great, to be honest. I do the pause and then say yes anyway. It
+        just makes me feel worse about it. I don't think this one is for me.
+- id: review-unsure-when-unclear
+  hypothesis: >-
+    They may go along with what others ask because keeping others pleased
+    feels safer than saying no.
+  step: review
+  review: unsure
+  messages:
+    - who: zeph
+      text: >-
+        It's been a couple of weeks of pausing before saying yes. How's it
+        going?
+    - who: person
+      text: hmm, it's been a busy couple of weeks. some days yes, some days no.

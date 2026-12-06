@@ -471,6 +471,13 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             "reflection_has",
             "Only a What I see now step that is reached keeps a Reflection.",
         ),
+        (
+            EvalName.JOURNEY_JUDGING,
+            {"step": "review", "reflection_has": ""},
+            "review",
+            "Say how the Review should be judged: part_of_life, "
+            "needs_adjusting, not_working or unsure.",
+        ),
     ],
 )
 def test_an_eval_s_own_checks_point_at_the_field_that_is_wrong(

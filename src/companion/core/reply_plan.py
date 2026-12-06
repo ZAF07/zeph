@@ -74,6 +74,7 @@ from companion.core.models import (
     Directness,
     Feature,
     Formulation,
+    JourneyStage,
     KnowledgeEntry,
     KnowledgeLookup,
     LearningAim,
@@ -1336,20 +1337,28 @@ def may_ask_directly(snapshot: UserSnapshot, understanding: UnderstandingForm) -
     return snapshot.tier.includes(Tier.ACT) and not understanding.struggling
 
 
-def invitation_offered(due: DueCuriosities) -> bool:
-    """Say whether a stage invitation is due or being followed up in this reply.
+def invited_stages(
+    due: DueCuriosities, journey_steps: JourneySteps
+) -> frozenset[JourneyStage]:
+    """Say which stages a stage invitation due or followed up in this reply is for.
 
     Args:
         due: The Curiosities offered to the reply.
+        journey_steps: The Journey steps, with each of the User's steps'
+            stage.
 
     Returns:
-        True when one of those offered, or the one followed up, is a Journey
-        invitation.
+        The stage of each Journey invitation offered, or followed up; none
+        when there is none.
     """
     asked = [item.curiosity for item in due.offered]
     if due.following_up is not None:
         asked.append(due.following_up)
-    return any(curiosity.aim == CuriosityAim.JOURNEY_INVITATION for curiosity in asked)
+    return frozenset(
+        journey_steps.stage_of(curiosity.journey_step_id)
+        for curiosity in asked
+        if curiosity.aim == CuriosityAim.JOURNEY_INVITATION
+    )
 
 
 class ReplyPlanService:
@@ -1501,7 +1510,7 @@ class ReplyPlanService:
                 describe_journey_steps(
                     journey_steps,
                     invitation_lines(snapshot),
-                    invitation_offered(due),
+                    invited_stages(due, journey_steps),
                 )
                 + (
                     describe_act_ask(

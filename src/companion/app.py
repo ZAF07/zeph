@@ -425,6 +425,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         journey_judge=JourneyJudge(
             repositories=dependencies.repositories,
             chat_model=chat_model,
+            embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
         journey_inviter=JourneyInviter(

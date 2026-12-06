@@ -1,0 +1,449 @@
+"""Act steps: what each step's input reads (GRILL D14, D17, D28).
+
+Each Act step reads its own knowledge fields and its part of the Change Plan:
+
+- Choose a change: no knowledge.
+- Pick a practice: the candidate practices' `steps` and `dose`; the goal,
+  the Reflection and the Origins outcome.
+- Plan: the chosen practice's `dose`; the goal.
+- Try and follow up: the chosen practice's `obstacles`; the plan and the
+  tries so far.
+- Review: the chosen practice's `signs_its_working`; the plan, the tries and
+  an unsure Review.
+
+Candidate practices are those linked `targets` the Formulation's item, or
+else the closest practices in meaning (to the Formulation, or to the goal
+when there is none). `not_when` always passes through the one gating
+function, `format_knowledge_fields`, and the model is told never to offer a
+practice whose `not_when` fits the User's situation: code can't know that.
+"""
+
+import logging
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from uuid import UUID
+
+from companion.core.journey_rules import formulation_of
+from companion.core.knowledge_retrieval import KnowledgeField, format_knowledge_fields
+from companion.core.memory_retrieval import format_local_time
+from companion.core.models import (
+    ChangePlan,
+    Formulation,
+    Journey,
+    JourneyStage,
+    JourneyStepName,
+    JourneyStepStatus,
+    KnowledgeEntry,
+    KnowledgeLinkKind,
+    KnowledgeType,
+    ReviewResult,
+    Tier,
+    UserSnapshot,
+)
+from companion.core.platform_settings import KNOWLEDGE_CLOSENESS_PERCENT
+from companion.core.ports import Embedder, Repositories
+from companion.core.timing import local_now
+
+logger = logging.getLogger(__name__)
+
+PRACTICES_SHOWN = 3
+PICK_FIELDS = frozenset(
+    {KnowledgeField.DEFINITION, KnowledgeField.STEPS, KnowledgeField.DOSE}
+)
+CHOSEN_FIELDS: Mapping[JourneyStepName, frozenset[KnowledgeField]] = {
+    JourneyStepName.PLAN: frozenset({KnowledgeField.DEFINITION, KnowledgeField.DOSE}),
+    JourneyStepName.TRY_AND_FOLLOW_UP: frozenset(
+        {KnowledgeField.DEFINITION, KnowledgeField.OBSTACLES}
+    ),
+    JourneyStepName.REVIEW: frozenset(
+        {KnowledgeField.DEFINITION, KnowledgeField.SIGNS_ITS_WORKING}
+    ),
+}
+CHOOSE_GUIDANCE = (
+    "Help them say, in their own words, what they want to be different. Never "
+    "set the goal for them."
+)
+PICK_GUIDANCE = (
+    "Offer one or two of the practices below that fit, and let them choose. "
+    'First read each one\'s "Not right when": never offer a practice whose '
+    "situation fits theirs. Say why it fits what they found, in a few words "
+    '("since..., this one..."), then its steps and how long and how often.'
+)
+NO_PRACTICE = (
+    "No practice in the knowledge base fits yet: say so honestly, and help "
+    "them find one small step of their own."
+)
+PLAN_GUIDANCE = (
+    "Agree when and where they will do it and how often, and the days and "
+    'times you will follow up on each try (e.g. "Thursday 7pm"). Keep to the '
+    "practice's dose."
+)
+TRY_GUIDANCE = (
+    "Ask how the try went. If it was hard, name the usual obstacle that fits "
+    "and its way through, gently, never as a telling-off."
+)
+REVIEW_GUIDANCE = (
+    "Ask, in your own words, whether it is working: is it becoming part of "
+    "their life, does it need adjusting, or is it not working? Use the signs "
+    "it's working as your guide, never as a checklist."
+)
+UNSURE_NOTE = (
+    "Last time it wasn't clear how it's going: ask plainly, e.g. \"sounds "
+    "like it's sticking, is it?\""
+)
+
+
+@dataclass(frozen=True)
+class ReflectFindings:
+    """What the User found in Reflect, which Pick a practice reads (D28).
+
+    Attributes:
+        reflection: What they said they now see; "" for none.
+        origins: What they said at the Origins step; "" for none.
+    """
+
+    reflection: str = ""
+    origins: str = ""
+
+
+def describe_findings(findings: ReflectFindings) -> str:
+    """Write what the User found in Reflect.
+
+    Args:
+        findings: What they found.
+
+    Returns:
+        The lines under a heading; "" when they found nothing (e.g. an Act
+        Journey with no Reflect behind it).
+    """
+    lines = [
+        f'- What they now see: "{findings.reflection}"' if findings.reflection else "",
+        f'- Where they said it may have started: "{findings.origins}"'
+        if findings.origins
+        else "",
+    ]
+    said = [line for line in lines if line]
+    if not said:
+        return ""
+    return "What they found when they reflected on it, in their words:\n" + "\n".join(
+        said
+    )
+
+
+def describe_plan(change_plan: ChangePlan, time_zone: str | None) -> str:
+    """Write the plan agreed and the tries so far.
+
+    Args:
+        change_plan: The Change Plan.
+        time_zone: The User's IANA time zone, for the Follow-up times.
+
+    Returns:
+        The plan and each try, under headings; "" before a plan is agreed.
+    """
+    parts: list[str] = []
+    plan = [
+        f"when: {change_plan.plan_when}" if change_plan.plan_when else "",
+        f"where: {change_plan.plan_where}" if change_plan.plan_where else "",
+        f"how often: {change_plan.plan_how_often}"
+        if change_plan.plan_how_often
+        else "",
+    ]
+    agreed = "; ".join(part for part in plan if part)
+    if agreed:
+        parts.append(f"The plan they agreed: {agreed}")
+    if change_plan.follow_up_times:
+        parts.append(
+            "Follow-up times agreed: "
+            + ", ".join(
+                format_local_time(local_now(time_zone, time))
+                for time in sorted(change_plan.follow_up_times)
+            )
+        )
+    if change_plan.tries:
+        parts.append(
+            "How their tries went, in their words:\n"
+            + "\n".join(
+                f"- {format_local_time(local_now(time_zone, item.at))}: "
+                f'"{item.how_it_went}"'
+                for item in change_plan.tries
+            )
+        )
+    return "\n".join(parts)
+
+
+def describe_act_step_input(
+    step: JourneyStepName,
+    change_plan: ChangePlan | None,
+    candidates: Sequence[KnowledgeEntry],
+    chosen: KnowledgeEntry | None,
+    findings: ReflectFindings,
+    tier: Tier,
+    time_zone: str | None,
+) -> str:
+    """Write what one Act step reads, below its line in the Reply Plan.
+
+    Args:
+        step: The step.
+        change_plan: The Journey's Change Plan; None before the goal is set.
+        candidates: The practices Pick a practice may offer.
+        chosen: The practice they chose; None before they choose one.
+        findings: What they found in Reflect, for Pick a practice.
+        tier: The User's Tier.
+        time_zone: The User's IANA time zone.
+
+    Returns:
+        The step's guidance, the goal, its knowledge fields and its part of
+        the Change Plan, each under a heading.
+    """
+    if step == JourneyStepName.CHOOSE_A_CHANGE:
+        return CHOOSE_GUIDANCE
+    parts: list[str] = []
+    if step == JourneyStepName.PICK_A_PRACTICE:
+        parts.append(PICK_GUIDANCE)
+    if change_plan is not None and change_plan.goal:
+        parts.append(f'Their goal, in their words: "{change_plan.goal}"')
+    if step == JourneyStepName.PICK_A_PRACTICE:
+        found = describe_findings(findings)
+        if found:
+            parts.append(found)
+        if candidates:
+            parts.append(
+                "Practices that may fit:\n"
+                + "\n\n".join(
+                    format_knowledge_fields(entry, tier, PICK_FIELDS)
+                    for entry in candidates
+                )
+            )
+        else:
+            parts.append(NO_PRACTICE)
+        return "\n".join(parts)
+    guidance = {
+        JourneyStepName.PLAN: PLAN_GUIDANCE,
+        JourneyStepName.TRY_AND_FOLLOW_UP: TRY_GUIDANCE,
+        JourneyStepName.REVIEW: REVIEW_GUIDANCE,
+    }
+    parts.insert(0, guidance[step])
+    if step == JourneyStepName.REVIEW and (
+        change_plan is not None and change_plan.review_result == ReviewResult.UNSURE
+    ):
+        parts.insert(1, UNSURE_NOTE)
+    if chosen is not None:
+        parts.append(
+            "The practice they chose:\n"
+            + format_knowledge_fields(chosen, tier, CHOSEN_FIELDS[step])
+        )
+    if change_plan is not None and step != JourneyStepName.PLAN:
+        plan = describe_plan(change_plan, time_zone)
+        if plan:
+            parts.append(plan)
+    return "\n".join(parts)
+
+
+class ActStepReader:
+    """Reads what an Act step's input needs: practices, the Change Plan, Reflect."""
+
+    def __init__(self, repositories: Repositories, embedder: Embedder) -> None:
+        """Set up the reader.
+
+        Args:
+            repositories: Where knowledge, Change Plans, Journeys and
+                Reflections are stored.
+            embedder: Embeds the Formulation or goal, to find practices by
+                meaning.
+        """
+        self._repositories = repositories
+        self._embedder = embedder
+
+    def describe(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        step: JourneyStepName,
+        formulations: Mapping[UUID, Formulation],
+    ) -> str:
+        """Write what one Act step reads.
+
+        Args:
+            snapshot: The User being answered.
+            journey: The Act Journey.
+            step: Its next step.
+            formulations: The User's Formulations, by ID.
+
+        Returns:
+            The step's input below its line.
+        """
+        change_plan = self._repositories.change_plans.get_for_journey(journey.id)
+        formulation = formulation_of(journey, formulations)
+        picking = step == JourneyStepName.PICK_A_PRACTICE
+        return describe_act_step_input(
+            step,
+            change_plan,
+            self.candidates(snapshot, formulation, change_plan) if picking else (),
+            self._chosen(change_plan),
+            self._findings(snapshot.user.id, formulation)
+            if picking
+            else ReflectFindings(),
+            snapshot.tier,
+            snapshot.user.time_zone,
+        )
+
+    def candidates(
+        self,
+        snapshot: UserSnapshot,
+        formulation: Formulation | None,
+        change_plan: ChangePlan | None,
+    ) -> list[KnowledgeEntry]:
+        """Find the practices Pick a practice may offer.
+
+        Args:
+            snapshot: The User.
+            formulation: The Journey's Formulation; None for none.
+            change_plan: The Journey's Change Plan; None for none.
+
+        Returns:
+            Up to `PRACTICES_SHOWN` practices linked `targets` the
+            Formulation's item; with none linked, the closest practices in
+            meaning to the Formulation, or to the goal when there is no
+            Formulation, at least as close as the knowledge bar. A practice
+            they found not working is left out.
+        """
+        tried = (
+            change_plan.practice_version_id
+            if change_plan is not None
+            and change_plan.review_result == ReviewResult.NOT_WORKING
+            else None
+        )
+        entry = self._entry(formulation)
+        knowledge_base = self._repositories.knowledge_base
+        linked = (
+            knowledge_base.linked_to(entry.slug, KnowledgeLinkKind.TARGETS)
+            if entry is not None
+            else []
+        )
+        found = [item for item in linked if item.version_id != tried]
+        if not found:
+            found = [
+                item
+                for item in self._closest_practices(
+                    snapshot, formulation, entry, change_plan
+                )
+                if item.version_id != tried
+            ]
+        return found[:PRACTICES_SHOWN]
+
+    def _closest_practices(
+        self,
+        snapshot: UserSnapshot,
+        formulation: Formulation | None,
+        entry: KnowledgeEntry | None,
+        change_plan: ChangePlan | None,
+    ) -> list[KnowledgeEntry]:
+        """Find practices by meaning.
+
+        Args:
+            snapshot: The User.
+            formulation: The Journey's Formulation; None for none.
+            entry: Its knowledge entry; None for none.
+            change_plan: The Journey's Change Plan; None for none.
+
+        Returns:
+            The closest practices; none when there is nothing to search with
+            or the search fails.
+        """
+        if formulation is not None:
+            about = (
+                f"{entry.name}: {formulation.hypothesis}"
+                if entry
+                else formulation.hypothesis
+            )
+        else:
+            about = change_plan.goal if change_plan is not None else ""
+        if not about.strip():
+            return []
+        try:
+            return self._repositories.knowledge_base.closest_in_meaning(
+                self._embedder.embed_query(about),
+                min_closeness=snapshot.settings.get(KNOWLEDGE_CLOSENESS_PERCENT) / 100,
+                limit=PRACTICES_SHOWN + 1,
+                types={KnowledgeType.PRACTICE},
+            )
+        except Exception:
+            logger.exception("Could not search for practices; offering none")
+            return []
+
+    def _entry(self, formulation: Formulation | None) -> KnowledgeEntry | None:
+        """Read a Formulation's knowledge entry, if still published.
+
+        Args:
+            formulation: The Formulation; None for none.
+
+        Returns:
+            Its entry; None when there is none.
+        """
+        if formulation is None:
+            return None
+        entries = self._repositories.knowledge_base.published(
+            [formulation.knowledge_version_id]
+        )
+        return entries[0] if entries else None
+
+    def _chosen(self, change_plan: ChangePlan | None) -> KnowledgeEntry | None:
+        """Read the practice the User chose, if still published.
+
+        Args:
+            change_plan: The Journey's Change Plan; None for none.
+
+        Returns:
+            The chosen practice's entry; None for none.
+        """
+        if change_plan is None or change_plan.practice_version_id is None:
+            return None
+        entries = self._repositories.knowledge_base.published(
+            [change_plan.practice_version_id]
+        )
+        return entries[0] if entries else None
+
+    def _findings(
+        self, user_id: UUID, formulation: Formulation | None
+    ) -> ReflectFindings:
+        """Read what the User found in the Reflect Journey on the same Formulation.
+
+        Args:
+            user_id: The User.
+            formulation: The Act Journey's Formulation; None for none.
+
+        Returns:
+            Their Reflection and Origins outcome; empty when there is no
+            Reflect Journey behind it.
+        """
+        if formulation is None:
+            return ReflectFindings()
+        reflect = next(
+            (
+                journey
+                for journey in self._repositories.journeys.list_for_user(user_id)
+                if journey.stage == JourneyStage.REFLECT
+                and journey.formulation_id == formulation.id
+            ),
+            None,
+        )
+        if reflect is None:
+            return ReflectFindings()
+        reflection = next(
+            (
+                item.text
+                for item in self._repositories.reflections.list_for_user(user_id)
+                if item.journey_id == reflect.id
+            ),
+            "",
+        )
+        origins = next(
+            (
+                step.outcome or ""
+                for step in reflect.steps
+                if step.step == JourneyStepName.ORIGINS
+                and step.status == JourneyStepStatus.REACHED
+            ),
+            "",
+        )
+        return ReflectFindings(reflection=reflection, origins=origins)

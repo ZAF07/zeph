@@ -406,6 +406,8 @@ def test_practices_now_starts_an_act_journey_at_pick_a_practice(
     assert steps["choose_a_change"] == "skipped"
     assert steps["pick_a_practice"] == "in_progress"
     assert formulations(world) == []
+    [change_plan] = rows(world, "SELECT * FROM change_plans")
+    assert (change_plan["goal"], change_plan["journey_id"]) == (QUOTE, journey["id"])
 
 
 def test_with_open_theories_hearing_one_shares_it_now(world: World) -> None:

@@ -110,6 +110,7 @@ class AdminUserResponse(BaseModel):
     journey_counts: dict[JourneyStatus, int]
     journey_steps_reached: int
     reflection_count: int
+    change_plan_count: int
     tier: Tier
 
 
@@ -1397,6 +1398,7 @@ def to_admin_user_response(overview: UserOverview, tier: Tier) -> AdminUserRespo
         },
         journey_steps_reached=overview.journey_steps_reached,
         reflection_count=overview.reflection_count,
+        change_plan_count=overview.change_plan_count,
         tier=tier,
     )
 

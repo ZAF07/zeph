@@ -30,6 +30,7 @@ from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
     add_knowledge_version,
     search_text,
+    slug_for,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
@@ -40,6 +41,7 @@ from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
+    KnowledgeLinkKind,
     Observation,
     PhotoImage,
     TraceKind,
@@ -502,6 +504,32 @@ class InProcessCompanion:
         """
         return self._add_knowledge_version(entry, VersionStatus.PUBLISHED)
 
+    def link_knowledge(
+        self, from_name: str, to_name: str, kind: KnowledgeLinkKind
+    ) -> None:
+        """Link one published knowledge item to another, e.g. a practice it targets.
+
+        Args:
+            from_name: The name of the item the link is from (a concept or
+                practice).
+            to_name: The name of the construct or mechanism it links to.
+            kind: `pairs_with` or `targets`.
+        """
+        with self._engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO knowledge_links (from_item_id, to_item_id, kind) "
+                    "SELECT f.id, t.id, :kind FROM knowledge_items f, "
+                    "knowledge_items t WHERE f.slug = :from_slug "
+                    "AND t.slug = :to_slug"
+                ),
+                {
+                    "kind": kind.value,
+                    "from_slug": slug_for(from_name),
+                    "to_slug": slug_for(to_name),
+                },
+            )
+
     def add_draft_knowledge(self, entry: EvalKnowledgeEntry) -> None:
         """Add a knowledge entry as the next version of its item, as a draft.
 
@@ -530,6 +558,10 @@ class InProcessCompanion:
             "indicators": list(entry.indicators),
             "limitations": [],
             "type": entry.type,
+            "steps": [
+                {"do": step, "how_long": "", "notice": ""} for step in entry.steps
+            ],
+            "not_when": [{"situation": item, "why": ""} for item in entry.not_when],
         }
         [embedding] = self._embedder.embed_passages([search_text(version)])
         return add_knowledge_version(
@@ -667,7 +699,10 @@ class InProcessCompanion:
         if conversation is None:
             raise EvalSetupError("The made-up User has no Conversation")
         judge = JourneyJudge(
-            self._repositories, self._conversation_end_chat_model(), self._clock
+            self._repositories,
+            self._conversation_end_chat_model(),
+            self._embedder,
+            self._clock,
         )
         judge.judge(
             snapshot, conversation.id, conversations.list_messages(conversation.id)

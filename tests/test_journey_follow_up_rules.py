@@ -159,7 +159,7 @@ def test_no_step_is_due_in_a_paused_ended_or_tier_paused_journey() -> None:
         assert follow_up_step_of(replace(journey, status=status), Tier.ACT, NOW) is None
 
 
-def test_no_step_is_due_once_reached_or_not_wired_to_prompts() -> None:
+def test_no_step_is_due_once_reached_and_act_steps_are_due_too() -> None:
     journey = due_journey()
     reached = reach_step(journey, journey.steps[0].id, NOW, None)
     origins = replace(
@@ -178,7 +178,7 @@ def test_no_step_is_due_once_reached_or_not_wired_to_prompts() -> None:
 
     assert follow_up_step_of(reached, Tier.REFLECT, NOW) is None
     assert follow_up_step_of(origins, Tier.REFLECT, NOW) == origins.steps[1]
-    assert follow_up_step_of(act, Tier.ACT, NOW) is None
+    assert follow_up_step_of(act, Tier.ACT, NOW) == act.steps[0]
 
 
 def test_what_a_follow_up_covered_names_the_stage_step_and_possible_reason() -> None:

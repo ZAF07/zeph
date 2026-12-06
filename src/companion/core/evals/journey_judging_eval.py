@@ -1,15 +1,19 @@
-"""The Journey judging Eval: the real judging step alone on one Reflect step.
+"""The Journey judging Eval: the real judging step alone on one Journey step.
 
-Each case saves a made-up Formulation with its Reflect Journey at one step,
-and a Conversation in which Zeph took that step. The Journey judging step
-then runs alone on it, as at Conversation end. No Judge: code checks the
-step was reached or not, and for "What I see now" that a Reflection was kept
-in the User's own words (or none was).
+Each case saves a made-up Formulation with its Reflect Journey at one step
+(or its Act Journey at the Review, with a Change Plan), and a Conversation in
+which Zeph took that step. The Journey judging step then runs alone on it,
+as at Conversation end. No Judge: code checks the step was reached or not,
+for "What I see now" that a Reflection was kept in the User's own words (or
+none was), and for a Review the result kept on the Change Plan.
 """
 
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import datetime, timedelta
+from uuid import UUID
 
+from companion.core.change_plan_rules import new_change_plan, with_plan, with_try
 from companion.core.evals.cases import (
     EvalFormulation,
     EvalKnowledgeEntry,
@@ -29,6 +33,7 @@ from companion.core.journey_rules import (
     start_step,
 )
 from companion.core.models import (
+    ChangePlan,
     ConversationMessage,
     Journey,
     JourneyAsk,
@@ -53,6 +58,9 @@ KNOWLEDGE = EvalKnowledgeEntry(
     type=KnowledgeType.CONSTRUCT,
 )
 PATTERN = "When someone asks more of them, they say yes and stew"
+ACT_GOAL = "I want to stop saying yes to everything at work"
+ACT_PRACTICE = "Pause before yes"
+ACT_TRY = "I paused before saying yes to my boss and it felt odd"
 REFLECTION_CHECK = "A Reflection is kept in their words"
 NO_REFLECTION_CHECK = "No Reflection is kept"
 
@@ -68,7 +76,7 @@ def journey_at(journey: Journey, step: JourneyStepName, now: datetime) -> Journe
     Returns:
         The Journey with the earlier steps reached and the step in progress.
     """
-    order = STEPS_BY_STAGE[JourneyStage.REFLECT]
+    order = STEPS_BY_STAGE[journey.stage]
     for earlier in journey.steps[: order.index(step)]:
         journey = reach_step(journey, earlier.id, now, None)
     taken = next(item for item in journey.steps if item.step == step)
@@ -128,6 +136,56 @@ def check_reflection(
     return Check(REFLECTION_CHECK, passed, detail)
 
 
+def check_review(case: JourneyJudgingCase, change_plan: ChangePlan | None) -> Check:
+    """Check an Act Review was judged as the case expects.
+
+    Args:
+        case: The case; its step is the Review.
+        change_plan: The Change Plan after judging; None if it is gone.
+
+    Returns:
+        The check, saying what was kept.
+    """
+    kept = change_plan.review_result if change_plan is not None else None
+    expected = case.review.value.replace("_", " ") if case.review else "none"
+    detail = f"Kept: {kept.value.replace('_', ' ') if kept else 'nothing'}."
+    return Check(f"The Review is judged {expected}", kept == case.review, detail)
+
+
+def act_journey_at_review(
+    user_id: UUID, formulation_id: UUID, now: datetime
+) -> tuple[Journey, ChangePlan]:
+    """Make an Act Journey at its Review, with a Change Plan tried once.
+
+    Args:
+        user_id: The User.
+        formulation_id: The Formulation it is about.
+        now: When it is set up.
+
+    Returns:
+        The Journey with the Review in progress, and its Change Plan.
+    """
+    journey = journey_at(
+        new_journey(user_id, formulation_id, JourneyStage.ACT, now),
+        JourneyStepName.REVIEW,
+        now,
+    )
+    change_plan = with_try(
+        with_plan(
+            new_change_plan(user_id, journey.id, ACT_GOAL, now),
+            "before answering a request",
+            "at work",
+            "every request",
+            (),
+            now,
+            now,
+        ),
+        ACT_TRY,
+        now,
+    )
+    return journey, replace(change_plan, practice_name=ACT_PRACTICE)
+
+
 def check_journey_judging_case(
     case: JourneyJudgingCase, companion: EvalCompanion
 ) -> CaseCheckResult:
@@ -160,10 +218,17 @@ def check_journey_judging_case(
         {KNOWLEDGE.name: version_id},
         now,
     )
-    journey = journey_at(
-        new_journey(user_id, formulation.id, JourneyStage.REFLECT, now), case.step, now
-    )
-    repositories.journeys.save(journey)
+    if case.review is not None:
+        journey, change_plan = act_journey_at_review(user_id, formulation.id, now)
+        repositories.journeys.save(journey)
+        repositories.change_plans.save(change_plan)
+    else:
+        journey = journey_at(
+            new_journey(user_id, formulation.id, JourneyStage.REFLECT, now),
+            case.step,
+            now,
+        )
+        repositories.journeys.save(journey)
     saved = save_conversation(
         repositories,
         user_id,
@@ -184,6 +249,10 @@ def check_journey_judging_case(
 
     judged = next((item for item in repositories.journeys.list_for_user(user_id)), None)
     checks = [check_step(case, judged)]
+    if case.review is not None:
+        checks.append(
+            check_review(case, repositories.change_plans.get_for_journey(journey.id))
+        )
     if case.step == JourneyStepName.WHAT_I_SEE_NOW:
         checks.append(
             check_reflection(

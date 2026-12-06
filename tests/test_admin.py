@@ -98,6 +98,7 @@ def test_admin_sees_every_user_with_counts_but_no_message_text(
         "journey_counts": {"active": 0, "paused": 0, "ended": 0},
         "journey_steps_reached": 0,
         "reflection_count": 0,
+        "change_plan_count": 0,
         "tier": "understand",
     }
     assert rows["user_ren@example.com"]["telegram_connected"] is False

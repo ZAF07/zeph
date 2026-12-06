@@ -15,6 +15,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.act_steps import ActStepReader
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
@@ -55,6 +56,8 @@ from companion.core.models import (
     Journey,
     JourneyAsk,
     JourneyStage,
+    JourneyStepName,
+    JourneyStepStatus,
     LearningAim,
     LearningAimPurpose,
     LearningAimSource,
@@ -66,6 +69,7 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import (
     INVITATION_LINES_FOLLOW_UP_TIME,
+    INVITATION_LINES_START_ACT,
     INVITATION_LINES_START_REFLECT,
 )
 from companion.core.ports import Clock, Embedder, Repositories
@@ -75,6 +79,7 @@ from companion.core.timing import local_now
 logger = logging.getLogger(__name__)
 
 INVITATION_WHY = "They recognised this possible reason about themselves."
+ACT_INVITATION_WHY = "They put into words what they now see about this."
 INVITATION_GOAL = (
     "Whether they want to look at what it means for their life: now, or at a "
     "day and time they pick."
@@ -84,6 +89,40 @@ ASK_AGAIN_GOAL = (
     "or at a day and time they pick; asked once, gently, after they said no "
     "before."
 )
+ACT_INVITATION_GOAL = (
+    "Whether they want to pick one change to try about it: now, or at a day "
+    "and time they pick."
+)
+ACT_ASK_AGAIN_GOAL = (
+    "Whether they want to go on with the change they were trying, now or at a "
+    "day and time they pick; asked once, gently, after they said no before."
+)
+INVITATION_QUESTIONS: Mapping[tuple[JourneyStage, bool], str] = {
+    (JourneyStage.REFLECT, False): (
+        "Invite them to look at what this possible reason means for their "
+        "life: where it shows up for them. Ask whether now or another day"
+    ),
+    (JourneyStage.REFLECT, True): (
+        "Ask once more, gently, whether they'd like to go on looking at what "
+        "this possible reason means for their life, now or another day; "
+        "they said no before, so make it easy to say no again"
+    ),
+    (JourneyStage.ACT, False): (
+        "Invite them to turn what they now see into one change they'd like to "
+        "try, with a practice that fits. Ask whether now or another day"
+    ),
+    (JourneyStage.ACT, True): (
+        "Ask once more, gently, whether they'd like to go on with a change "
+        "about this, now or another day; they said no before, so make it easy "
+        "to say no again"
+    ),
+}
+INVITATION_GOALS: Mapping[tuple[JourneyStage, bool], str] = {
+    (JourneyStage.REFLECT, False): INVITATION_GOAL,
+    (JourneyStage.REFLECT, True): ASK_AGAIN_GOAL,
+    (JourneyStage.ACT, False): ACT_INVITATION_GOAL,
+    (JourneyStage.ACT, True): ACT_ASK_AGAIN_GOAL,
+}
 JOURNEY_STEPS_HEADER = (
     "Journey next steps: where Zeph is heading with each Journey, most to "
     "weigh first. Take one only at an opening: a pause, a topic winding down, "
@@ -116,11 +155,27 @@ class JourneySteps:
         descriptions: What the Reply Plan is shown for each, by number.
         details: What each step reads (its knowledge, a lens and the User's
             memory), by number; the reply is given it with the step taken.
+        stage_by_step: The stage of each of the User's Journey steps, by
+            step ID, so a stage invitation's lines can be picked.
     """
 
     offered: Mapping[int, OfferedStep] = field(default_factory=dict)
     descriptions: Mapping[int, str] = field(default_factory=dict)
     details: Mapping[int, str] = field(default_factory=dict)
+    stage_by_step: Mapping[UUID, JourneyStage] = field(default_factory=dict)
+
+    def stage_of(self, step_id: UUID | None) -> JourneyStage:
+        """Say which stage a Journey step belongs to.
+
+        Args:
+            step_id: The Journey Step's ID; None for none.
+
+        Returns:
+            Its stage; Reflect when it isn't known.
+        """
+        if step_id is None:
+            return JourneyStage.REFLECT
+        return self.stage_by_step.get(step_id, JourneyStage.REFLECT)
 
     def number_of(self, step_id: UUID) -> int | None:
         """Find the number an offered step is listed by.
@@ -170,32 +225,25 @@ def invitation_curiosity(
         ask_again: Whether it asks once more after a first "no".
 
     Returns:
-        A waiting Journey invitation, due at once with no last day, with
-        purpose Journey and the Journey's next step its target; None when
-        no step is left.
+        A waiting Journey invitation for the Journey's stage, due at once
+        with no last day, with purpose Journey and the Journey's next step
+        its target; None when no step is left.
     """
     step = next_step(journey)
     if step is None:
         return None
-    question = (
-        "Ask once more, gently, whether they'd like to go on looking at what "
-        "this possible reason means for their life, now or another day; "
-        "they said no before, so make it easy to say no again"
-        if ask_again
-        else "Invite them to look at what this possible reason means for their "
-        "life: where it shows up for them. Ask whether now or another day"
-    )
+    key = (journey.stage, ask_again)
     return Curiosity(
         id=uuid4(),
         user_id=journey.user_id,
-        question=f"{question}: {formulation.hypothesis}",
-        why=INVITATION_WHY,
+        question=f"{INVITATION_QUESTIONS[key]}: {formulation.hypothesis}",
+        why=ACT_INVITATION_WHY if journey.stage == JourneyStage.ACT else INVITATION_WHY,
         not_before=None,
         sensitivity=CuriositySensitivity.MEDIUM,
         state=CuriosityState.WAITING,
         created_at=now,
         aim=CuriosityAim.JOURNEY_INVITATION,
-        goal=ASK_AGAIN_GOAL if ask_again else INVITATION_GOAL,
+        goal=INVITATION_GOALS[key],
         formulation_id=formulation.id,
         knowledge_version_id=formulation.knowledge_version_id,
         purpose=CuriosityPurpose.JOURNEY,
@@ -233,13 +281,17 @@ def plan_invitation(
 
     Only one waits at a time. First, a Journey whose pause after a first
     "no" has ended is asked about once more. Else, while the User has room
-    for another active Journey, the first Supported and relevant
-    Formulation with no Reflect Journey, not held back by brush-offs and
-    not declined for good, gets one, with a "start Reflect" invitation.
+    for another active Journey: for an Act Tier User, the first Reflect
+    Journey ended with its Reflection kept whose Formulation has no Act
+    Journey and wasn't declined for Act gets one, with a "start Act"
+    invitation; then the first Supported and relevant Formulation with no
+    Reflect Journey, not held back by brush-offs and not declined for good,
+    gets one, with a "start Reflect" invitation.
 
     Args:
         user_id: The User.
-        tier: Their Tier; none is written unless it includes Reflect.
+        tier: Their Tier; none is written unless it includes Reflect, and
+            no "start Act" unless it includes Act.
         journeys: Their Journeys.
         formulations: Their Formulations, the first written first.
         held_back_ids: Their Formulations brush-offs hold back, by ID.
@@ -268,6 +320,10 @@ def plan_invitation(
                 return PlannedInvitation(journey, curiosity, is_new_journey=False)
     if not may_start_another(journeys, limits.active_at_once):
         return None
+    if tier.includes(Tier.ACT):
+        planned = plan_act_invitation(user_id, journeys, by_id, now, declined)
+        if planned is not None:
+            return planned
     with_journey = {
         journey.formulation_id
         for journey in journeys
@@ -284,6 +340,64 @@ def plan_invitation(
             curiosity = invitation_curiosity(journey, formulation, now, ask_again=False)
             if curiosity is not None:
                 return PlannedInvitation(journey, curiosity, is_new_journey=True)
+    return None
+
+
+def has_reflection(journey: Journey) -> bool:
+    """Say whether a Reflect Journey ended with its Reflection kept.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True for a Reflect Journey whose "What I see now" step was reached.
+    """
+    return journey.stage == JourneyStage.REFLECT and any(
+        step.step == JourneyStepName.WHAT_I_SEE_NOW
+        and step.status == JourneyStepStatus.REACHED
+        for step in journey.steps
+    )
+
+
+def plan_act_invitation(
+    user_id: UUID,
+    journeys: Sequence[Journey],
+    formulations: Mapping[UUID, Formulation],
+    now: datetime,
+    declined: Collection[tuple[UUID, JourneyStage]],
+) -> PlannedInvitation | None:
+    """Plan a "start Act" invitation after a Reflection, if one is due.
+
+    Args:
+        user_id: The User, whose Tier includes Act.
+        journeys: Their Journeys.
+        formulations: Their Formulations, by ID.
+        now: The current time.
+        declined: The Formulations and stages they declined for good.
+
+    Returns:
+        A new Act Journey and its invitation for the first Formulation
+        whose Reflect Journey ended with a Reflection and that has no Act
+        Journey and wasn't declined for Act; None when there is none.
+    """
+    with_act = {
+        journey.formulation_id
+        for journey in journeys
+        if journey.stage == JourneyStage.ACT
+    }
+    for journey in journeys:
+        formulation = formulation_of(journey, formulations)
+        if (
+            formulation is None
+            or not has_reflection(journey)
+            or formulation.id in with_act
+            or (formulation.id, JourneyStage.ACT) in declined
+        ):
+            continue
+        act = new_journey(user_id, formulation.id, JourneyStage.ACT, now)
+        curiosity = invitation_curiosity(act, formulation, now, ask_again=False)
+        if curiosity is not None:
+            return PlannedInvitation(act, curiosity, is_new_journey=True)
     return None
 
 
@@ -430,36 +544,39 @@ def describe_offered_step(
 def describe_journey_steps(
     steps: JourneySteps,
     settings_lines: Mapping[str, Sequence[str]],
-    invitation_offered: bool,
+    invited: Collection[JourneyStage],
 ) -> str:
     """Write the Journey section of the Reply Plan's input.
 
     Args:
         steps: The Journey steps offered.
-        settings_lines: The invitation lines, by moment: "start_reflect" and
-            "follow_up_time".
-        invitation_offered: Whether a stage invitation Curiosity is due or
-            being followed up in this reply.
+        settings_lines: The invitation lines, by moment: "start_reflect",
+            "start_act" and "follow_up_time".
+        invited: The stages of the stage invitations due or being followed
+            up in this reply; none for none.
 
     Returns:
         The section with a blank line before it: the steps, then the
-        example lines for inviting and for picking a time; "" when there is
-        neither a step nor an invitation.
+        example lines for each stage invited and for picking a time; ""
+        when there is neither a step nor an invitation.
     """
-    if not steps.offered and not invitation_offered:
+    if not steps.offered and not invited:
         return ""
     parts: list[str] = []
     if steps.offered:
         parts.append(
             f"{JOURNEY_STEPS_HEADER}\n" + "\n\n".join(steps.descriptions.values())
         )
-    if invitation_offered:
-        parts.append(
-            "Example lines for a stage invitation (a Curiosity above): never "
-            "say them word for word; word it in your own voice, in their "
-            "spirit:\n"
-            + "\n".join(f"- {line}" for line in settings_lines["start_reflect"])
-        )
+    for stage in (JourneyStage.REFLECT, JourneyStage.ACT):
+        if stage in invited:
+            parts.append(
+                f"Example lines for a start {stage.value.capitalize()} invitation "
+                "(a Curiosity above): never say them word for word; word it in "
+                "your own voice, in their spirit:\n"
+                + "\n".join(
+                    f"- {line}" for line in settings_lines[f"start_{stage.value}"]
+                )
+            )
     parts.append(
         "If they say not now to a Journey, ask when would suit them, a day "
         "and time, in the spirit of:\n"
@@ -479,6 +596,7 @@ def invitation_lines(snapshot: UserSnapshot) -> dict[str, list[str]]:
     """
     return {
         "start_reflect": snapshot.settings.get(INVITATION_LINES_START_REFLECT),
+        "start_act": snapshot.settings.get(INVITATION_LINES_START_ACT),
         "follow_up_time": snapshot.settings.get(INVITATION_LINES_FOLLOW_UP_TIME),
     }
 
@@ -675,6 +793,7 @@ class JourneySteering:
         self._embedder = embedder
         self._clock = clock
         self._reflect_steps = ReflectStepReader(repositories, embedder)
+        self._act_steps = ActStepReader(repositories, embedder)
 
     def next_steps(
         self, snapshot: UserSnapshot, struggling: bool, means: str
@@ -697,6 +816,9 @@ class JourneySteering:
         journeys = self._repositories.journeys.list_for_user(user_id)
         if not journeys:
             return NO_JOURNEY_STEPS
+        stage_by_step = {
+            step.id: journey.stage for journey in journeys for step in journey.steps
+        }
         now = self._clock.now()
         formulations = formulations_by_id(self._repositories, user_id)
         journeys = self._skip_links_when_alone(journeys, formulations, now)
@@ -709,12 +831,16 @@ class JourneySteering:
             snapshot.user.check_ins.is_paused_at(now),
         )
         if not offered:
-            return NO_JOURNEY_STEPS
+            return JourneySteps(stage_by_step=stage_by_step)
         ordered = order_steps(offered, self._closeness(offered, formulations, means))
         numbered = dict(enumerate(ordered, start=1))
         details = {
             number: (
-                self._reflect_steps.describe(
+                self._act_steps.describe(
+                    snapshot, item.journey, item.step.step, formulations
+                )
+                if item.journey.stage == JourneyStage.ACT
+                else self._reflect_steps.describe(
                     snapshot, item.journey, item.step.step, formulations
                 )
                 if item.journey.stage == JourneyStage.REFLECT
@@ -735,6 +861,7 @@ class JourneySteering:
                 for number, item in numbered.items()
             },
             details=details,
+            stage_by_step=stage_by_step,
         )
 
     def record_taken(

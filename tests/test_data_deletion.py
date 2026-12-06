@@ -320,6 +320,14 @@ def add_journey(
         ),
         values,
     )
+    connection.execute(
+        text(
+            "INSERT INTO change_plans (id, user_id, journey_id, goal, status, "
+            "created_at, updated_at) VALUES (gen_random_uuid(), :user_id, "
+            ":journey_id, 'say no more', 'active', :now, :now)"
+        ),
+        values,
+    )
 
 
 def pattern_evidence_count(engine: Engine) -> int:

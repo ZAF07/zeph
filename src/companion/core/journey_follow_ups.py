@@ -10,6 +10,7 @@ is sent, so it is never sent twice.
 import logging
 from datetime import datetime
 
+from companion.core.act_steps import describe_plan
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
     SendFollowUp,
@@ -28,6 +29,7 @@ from companion.core.journey_rules import (
 from companion.core.journeys import formulations_by_id
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
+    ChangePlan,
     ChatLine,
     ChatRole,
     Formulation,
@@ -70,6 +72,7 @@ def describe_follow_up(
     journey: Journey,
     step: JourneyStep,
     formulation: Formulation | None,
+    change_plan: ChangePlan | None = None,
 ) -> str:
     """Write what the Journey Follow-up call is told.
 
@@ -78,11 +81,13 @@ def describe_follow_up(
         journey: The Journey.
         step: The step whose agreed time has come.
         formulation: The Journey's Formulation; None for none.
+        change_plan: The Act Journey's Change Plan; None for none.
 
     Returns:
         What to call them, the time where they are, when they agreed to come
-        back to it, the possible reason, the step and its goal, then what
-        they said at earlier steps, in their own words.
+        back to it, the possible reason, the step and its goal, what they
+        said at earlier steps, in their own words, then for an Act step the
+        goal, the practice they chose, the plan and their tries.
     """
     user = snapshot.user
     agreed = (
@@ -111,6 +116,13 @@ def describe_follow_up(
             "What they said at earlier steps, in their own words:\n"
             + "\n".join(earlier)
         )
+    if change_plan is not None:
+        lines.append(f'Their goal, in their words: "{change_plan.goal}"')
+        if change_plan.practice_name:
+            lines.append(f"The practice they chose: {change_plan.practice_name}")
+        plan = describe_plan(change_plan, user.time_zone)
+        if plan:
+            lines.append(plan)
     return "\n".join(lines)
 
 
@@ -240,7 +252,13 @@ class JourneyFollowUps:
         formulation = formulation_of(
             journey, formulations_by_id(self._repositories, journey.user_id)
         )
-        message = self._write(snapshot, journey, step, formulation)
+        message = self._write(
+            snapshot,
+            journey,
+            step,
+            formulation,
+            self._repositories.change_plans.get_for_journey(journey.id),
+        )
         follow_up = new_follow_up(journey, step, formulation, now, message=message)
         store = self._repositories.journeys
         if step.scheduled_at is None or not store.add_follow_up(
@@ -268,6 +286,7 @@ class JourneyFollowUps:
         journey: Journey,
         step: JourneyStep,
         formulation: Formulation | None,
+        change_plan: ChangePlan | None,
     ) -> str:
         """Ask the Journey Follow-up call to write the message.
 
@@ -276,6 +295,7 @@ class JourneyFollowUps:
             journey: Its Journey.
             step: The step whose agreed time has come.
             formulation: The Journey's Formulation; None for none.
+            change_plan: The Act Journey's Change Plan; None for none.
 
         Returns:
             The message.
@@ -297,7 +317,9 @@ class JourneyFollowUps:
             history=[
                 ChatLine(
                     role=ChatRole.USER,
-                    text=describe_follow_up(snapshot, journey, step, formulation),
+                    text=describe_follow_up(
+                        snapshot, journey, step, formulation, change_plan
+                    ),
                 )
             ],
         )

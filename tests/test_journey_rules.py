@@ -12,6 +12,7 @@ from companion.core.journey_rules import (
     apply_brush_off,
     apply_no,
     apply_user_raised,
+    follow_up_step_of,
     hold_follow_up,
     is_due_to_ask_again,
     is_started,
@@ -20,8 +21,11 @@ from companion.core.journey_rules import (
     new_journey,
     next_step,
     order_steps,
+    plan_follow_ups,
     raiser_for,
     reach_step,
+    record_try,
+    reopen_from,
     schedule_step,
     skip_links_when_alone,
     skip_step,
@@ -45,7 +49,10 @@ from companion.core.models import (
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
 USER_ID = uuid4()
 LIMITS = JourneyLimits(
-    active_at_once=2, asks_per_week=3, pause_after_no=timedelta(days=30)
+    active_at_once=2,
+    asks_per_week=3,
+    pause_after_no=timedelta(days=30),
+    review_after=timedelta(days=14),
 )
 
 
@@ -359,22 +366,20 @@ def test_no_step_above_the_users_tier_is_offered() -> None:
         new_journey(USER_ID, None, JourneyStage.ACT, NOW), NOW, None
     )
     assert offer([act], tier=Tier.REFLECT) == []
-    assert offer([act], tier=Tier.ACT) == []
+    [offered] = offer([act], tier=Tier.ACT)
+    assert offered.step.step == JourneyStepName.CHOOSE_A_CHANGE
 
 
-def test_every_reflect_step_is_offered_in_turn_but_no_act_step_yet() -> None:
-    journey = started()
+@pytest.mark.parametrize("stage", [JourneyStage.REFLECT, JourneyStage.ACT])
+def test_every_step_of_each_stage_is_offered_in_turn(stage: JourneyStage) -> None:
+    journey = accept_invitation(new_journey(USER_ID, None, stage, NOW), NOW, None)
     offered_names = []
     for step in journey.steps:
-        [offered] = offer([journey])
+        [offered] = offer([journey], tier=Tier.ACT)
         offered_names.append(offered.step.step)
         journey = reach_step(journey, step.id, NOW, "said")
-    act = accept_invitation(
-        new_journey(USER_ID, None, JourneyStage.ACT, NOW), NOW, None
-    )
 
-    assert offered_names == list(STEPS_BY_STAGE[JourneyStage.REFLECT])
-    assert offer([act], tier=Tier.ACT) == []
+    assert offered_names == list(STEPS_BY_STAGE[stage])
 
 
 def test_reaching_what_i_see_now_ends_the_journey_and_skips_the_steps_left() -> None:
@@ -555,3 +560,135 @@ def test_brush_offs_count_per_step_and_clear_when_a_step_is_reached() -> None:
 
     assert reached.brush_offs == 0
     assert apply_brush_off(reached, NOW).status == JourneyStatus.ACTIVE
+
+
+def act_journey() -> Journey:
+    """An Act Journey the User said yes to: Choose a change in progress."""
+    return accept_invitation(
+        new_journey(USER_ID, uuid4(), JourneyStage.ACT, NOW), NOW, None
+    )
+
+
+def at_plan(journey: Journey | None = None) -> Journey:
+    """An Act Journey with Choose a change and Pick a practice reached."""
+    journey = journey or act_journey()
+    for name in (JourneyStepName.CHOOSE_A_CHANGE, JourneyStepName.PICK_A_PRACTICE):
+        journey = reach_step(journey, step_named(journey, name).id, NOW, "said")
+    return journey
+
+
+REVIEW_AT = NOW + timedelta(days=14)
+
+
+def test_a_plan_schedules_the_first_try_to_come_and_the_review() -> None:
+    past, first, second = (
+        NOW - timedelta(hours=1),
+        NOW + timedelta(days=1),
+        NOW + timedelta(days=3),
+    )
+
+    planned = plan_follow_ups(at_plan(), (second, past, first), REVIEW_AT, NOW)
+
+    assert step_named(planned, JourneyStepName.PLAN).status == (
+        JourneyStepStatus.REACHED
+    )
+    trying = step_named(planned, JourneyStepName.TRY_AND_FOLLOW_UP)
+    assert (trying.status, trying.scheduled_at) == (
+        JourneyStepStatus.IN_PROGRESS,
+        first,
+    )
+    review = step_named(planned, JourneyStepName.REVIEW)
+    assert (review.status, review.scheduled_at) == (
+        JourneyStepStatus.PENDING,
+        REVIEW_AT,
+    )
+    assert planned.status == JourneyStatus.ACTIVE
+
+
+def test_a_plan_with_no_time_to_come_leaves_the_try_for_an_opening() -> None:
+    planned = plan_follow_ups(at_plan(), (), REVIEW_AT, NOW)
+
+    trying = step_named(planned, JourneyStepName.TRY_AND_FOLLOW_UP)
+    assert (trying.status, trying.scheduled_at) == (JourneyStepStatus.PENDING, None)
+    assert step_named(planned, JourneyStepName.REVIEW).scheduled_at == REVIEW_AT
+
+
+def test_a_try_moves_on_to_the_next_time_before_the_review() -> None:
+    first, second = NOW + timedelta(days=1), NOW + timedelta(days=3)
+    planned = plan_follow_ups(
+        at_plan(), (first, second, REVIEW_AT + timedelta(days=1)), REVIEW_AT, NOW
+    )
+    after_first = first + timedelta(minutes=30)
+
+    tried = record_try(planned, (first, second), REVIEW_AT, after_first)
+
+    trying = step_named(tried, JourneyStepName.TRY_AND_FOLLOW_UP)
+    assert (trying.status, trying.scheduled_at) == (
+        JourneyStepStatus.IN_PROGRESS,
+        second,
+    )
+
+
+def test_the_last_try_reaches_the_step_and_the_review_waits_for_its_time() -> None:
+    first = NOW + timedelta(days=1)
+    planned = plan_follow_ups(at_plan(), (first,), REVIEW_AT, NOW)
+
+    tried = record_try(planned, (first,), REVIEW_AT, first + timedelta(hours=1))
+
+    assert step_named(tried, JourneyStepName.TRY_AND_FOLLOW_UP).status == (
+        JourneyStepStatus.REACHED
+    )
+    assert next_step(tried) == step_named(tried, JourneyStepName.REVIEW)
+    [offered] = offer([tried], tier=Tier.ACT)
+    assert offered.upcoming_at == REVIEW_AT
+    assert follow_up_step_of(tried, Tier.ACT, REVIEW_AT) == step_named(
+        tried, JourneyStepName.REVIEW
+    )
+
+
+@pytest.mark.parametrize(
+    ("back_to", "reopened"),
+    [
+        (
+            JourneyStepName.PLAN,
+            [
+                JourneyStepName.PLAN,
+                JourneyStepName.TRY_AND_FOLLOW_UP,
+                JourneyStepName.REVIEW,
+            ],
+        ),
+        (
+            JourneyStepName.PICK_A_PRACTICE,
+            [
+                JourneyStepName.PICK_A_PRACTICE,
+                JourneyStepName.PLAN,
+                JourneyStepName.TRY_AND_FOLLOW_UP,
+                JourneyStepName.REVIEW,
+            ],
+        ),
+    ],
+)
+def test_going_back_reopens_that_step_and_every_later_one(
+    back_to: JourneyStepName, reopened: list[JourneyStepName]
+) -> None:
+    first = NOW + timedelta(days=1)
+    tried = record_try(
+        plan_follow_ups(at_plan(), (first,), REVIEW_AT, NOW),
+        (first,),
+        REVIEW_AT,
+        first,
+    )
+    review = start_step(tried, step_named(tried, JourneyStepName.REVIEW).id, REVIEW_AT)
+
+    back = reopen_from(review, back_to, REVIEW_AT)
+
+    assert back.status == JourneyStatus.ACTIVE
+    assert [
+        step.step for step in back.steps if step.status == JourneyStepStatus.PENDING
+    ] == reopened
+    assert all(
+        step.scheduled_at is None and step.outcome is None and step.reached_at is None
+        for step in back.steps
+        if step.step in reopened
+    )
+    assert next_step(back) == step_named(back, back_to)

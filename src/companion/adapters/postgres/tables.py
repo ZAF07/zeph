@@ -833,6 +833,43 @@ reflections = Table(
     Index("ix_reflections_user_id_created_at", "user_id", "created_at"),
 )
 
+change_plans = Table(
+    "change_plans",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("goal", Text, nullable=False),
+    Column(
+        "practice_version_id",
+        Uuid,
+        ForeignKey("knowledge_versions.id", ondelete="SET NULL"),
+    ),
+    Column("practice_name", Text, nullable=False, server_default=""),
+    Column("plan_when", Text, nullable=False, server_default=""),
+    Column("plan_where", Text, nullable=False, server_default=""),
+    Column("plan_how_often", Text, nullable=False, server_default=""),
+    Column(
+        "follow_up_times",
+        ARRAY(DateTime(timezone=True)),
+        nullable=False,
+        server_default="{}",
+    ),
+    Column("review_at", DateTime(timezone=True)),
+    Column("tries", JSONB, nullable=False, server_default="[]"),
+    Column("review_result", Text),
+    Column("status", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("journey_id", name="uq_change_plans_journey_id"),
+    Index("ix_change_plans_user_id_created_at", "user_id", "created_at"),
+)
+
 journey_asks = Table(
     "journey_asks",
     metadata,
