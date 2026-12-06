@@ -269,6 +269,7 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 | Issue | What changed in the design | Reference files |
 |---|---|---|
 | 03 | No new parts. The Memories tab row is now Life map, Patterns, What's going on, Facts, Day Summaries, Photos. "What helps you" and "About you" are gone. The Life map tab opens the page: "What I know about you" (the old About you panel), then "Your life map" with one card per life area Zeph knows something about (a Life Thread's card with no pill: name, what Zeph knows, "Updated" day, delete), then one soft 14px line naming the areas with nothing yet. Facts is the old Memories panel. The line under the page heading names the Life Map. | every `Memories*` file; `Memories` and `M-Memories` (Life map), new `Memories--tab-facts`; `Memories--tab-about` and `Memories--tab-helps` removed |
+| 05 | Pricing names the Tiers: Understand, Reflect and Act, with the lines agreed in GRILL D26; prices stay. The Users side panel has a Tier row above "Features for this user": the User's Tier, "Follows everyone’s Tier" or "This user’s own Tier", and a select of Default (everyone's Tier) or one Tier. The Plan page and Home's Plan card show the User's Tier name and price in the app; in fixture mode they keep the drawn placeholders. Baselines for the changed files need rebuilding with `shoot.cjs`. | `Landing`, `M-Landing`, `M-Landing--nav-open`, `AdminUsers` |
 
 ## Build order (the redesign, finished)
 

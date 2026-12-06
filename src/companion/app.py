@@ -492,6 +492,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 repositories=dependencies.repositories,
                 check_in_service=check_in_service,
                 features=feature_service,
+                tiers=tier_service,
             ),
             me_service=MeService(features=feature_service, tiers=tier_service),
             photo_service=photo_service,

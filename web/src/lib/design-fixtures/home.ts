@@ -8,6 +8,7 @@ import { alex } from "@/lib/design-fixtures/shell";
  * "Tuesday".
  */
 const home: Home = {
+  tier: "understand",
   name: alex.name,
   time_zone: alex.time_zone,
   telegram_connection: {

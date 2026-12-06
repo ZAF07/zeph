@@ -42,6 +42,7 @@ function checkInsWith(overrides: Partial<HomeCheckIns> = {}): HomeCheckIns {
 
 function homeWith(overrides: Partial<Home> = {}): Home {
   return {
+    tier: "understand",
     name: "Maya",
     time_zone: "Asia/Singapore",
     telegram_connection: {
@@ -272,17 +273,38 @@ describe("DashboardHome", () => {
     ).toHaveAttribute("href", "/memories");
   });
 
-  it("shows the Plan card as to build, with the design's placeholders", async () => {
-    apiClient.getHome.mockResolvedValue(homeWith());
+  it("shows the User's Tier and its price on the Plan card", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith({ tier: "reflect" }));
 
     renderWithQueries(<DashboardHome copy={seedCopy()} />);
 
     await screen.findByRole("heading", { name: "Good evening, Maya." });
     const plan = section("Plan To build");
-    expect(within(plan).getByText("[PLAN NAME]")).toBeInTheDocument();
+    expect(within(plan).getByText("Reflect")).toBeInTheDocument();
+    expect(within(plan).getByText("· S$12 /month")).toBeInTheDocument();
+    expect(within(plan).getByText("Renews on [RENEWAL DATE].")).toBeVisible();
     expect(
       within(plan).getByRole("link", { name: "Manage plan" }),
     ).toHaveAttribute("href", "/plan");
+  });
+
+  it("shows the design's placeholders on the Plan card in design-fixture Copy", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith({ tier: "act" }));
+
+    renderWithQueries(
+      <DashboardHome
+        copy={{
+          ...seedCopy(),
+          "home.plan.name": "[PLAN NAME]",
+          "home.plan.price": "· [PRICE] /month",
+        }}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    const plan = section("Plan To build");
+    expect(within(plan).getByText("[PLAN NAME]")).toBeInTheDocument();
+    expect(within(plan).getByText("· [PRICE] /month")).toBeInTheDocument();
   });
 
   it("says when nothing is remembered yet", async () => {

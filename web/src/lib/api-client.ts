@@ -46,7 +46,8 @@ export type Directness = "gentle" | "balanced" | "direct";
  * Dashboard since is left out. `photo_viewing_available` is false when an
  * Admin has that Feature off for them, so they can't switch it. `personal_stickers_available` says whether
  * Personal Stickers works for them; they have no switch of their own.
- * `directness` is how direct they want Zeph to be with its Read.
+ * `directness` is how direct they want Zeph to be with its Read. `tier` is
+ * their Tier.
  */
 export type Me = {
   id: string;
@@ -64,6 +65,7 @@ export type Me = {
   onboarding_completed_at: string | null;
   role: UserRole;
   changed_in_chat: Partial<Record<ChatSetting, string>>;
+  tier: Tier;
 };
 
 /** How often, at most, Zeph may send a Check-in. */
@@ -177,12 +179,38 @@ export type AdminUser = {
   observation_count: number;
   pattern_count: number;
   formulation_counts: Record<FormulationStatus, number>;
+  tier: Tier;
 };
 
 /** A User's role after a change. */
 export type RoleChange = {
   id: string;
   role: UserRole;
+};
+
+/** How far Zeph goes with a User; each Tier includes the ones before it. */
+export type Tier = "understand" | "reflect" | "act";
+
+/** The Tier for everyone and who last changed it, and when. */
+export type EveryoneTier = {
+  tier: Tier;
+  changed_by_email: string | null;
+  changed_at: string | null;
+};
+
+/** An Admin's choice of Tier for one User; "default" follows everyone's. */
+export type UserTierChoice = "default" | Tier;
+
+/**
+ * Which Tier one User has, the Admin's choice for them, everyone's Tier,
+ * and who set their own Tier, and when (null while they follow everyone's).
+ */
+export type UserTier = {
+  tier: Tier;
+  choice: UserTierChoice;
+  everyone: Tier;
+  changed_by_email: string | null;
+  changed_at: string | null;
 };
 
 /** An extra the Companion offers that Admins can switch off. */
@@ -418,6 +446,7 @@ export type Home = {
   check_ins: HomeCheckIns;
   goals: MemoryItem[];
   recently_remembered: RememberedItem[];
+  tier: Tier;
 };
 
 /** An account of one of the User's days, how they seemed and what Zeph offered. */
@@ -1319,6 +1348,10 @@ export type ApiClient = {
     feature: Feature,
     featureSwitch: UserFeatureSwitch,
   ) => Promise<UserFeatureStatus>;
+  getEveryoneTier: () => Promise<EveryoneTier>;
+  setEveryoneTier: (tier: Tier) => Promise<EveryoneTier>;
+  getUserTier: (userId: string) => Promise<UserTier>;
+  setUserTier: (userId: string, choice: UserTierChoice) => Promise<UserTier>;
   getAdminSettings: () => Promise<AdminSettings>;
   getCopyPage: () => Promise<CopyTab[]>;
   saveCopyTab: (tab: string, texts: Copy) => Promise<CopyTab[]>;
@@ -1616,6 +1649,13 @@ export function createApiClient(
         "PUT",
         { switch: featureSwitch },
       ),
+    getEveryoneTier: () => request<EveryoneTier>("/api/admin/tiers/everyone"),
+    setEveryoneTier: (tier) =>
+      request<EveryoneTier>("/api/admin/tiers/everyone", "PUT", { tier }),
+    getUserTier: (userId) =>
+      request<UserTier>(`/api/admin/users/${userId}/tier`),
+    setUserTier: (userId, choice) =>
+      request<UserTier>(`/api/admin/users/${userId}/tier`, "PUT", { choice }),
     getAdminSettings: async () =>
       (await request<{ settings: AdminSettings }>("/api/admin/settings"))
         .settings,

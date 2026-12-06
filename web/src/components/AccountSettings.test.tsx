@@ -60,6 +60,7 @@ const onboardedUser: Me = {
   onboarding_completed_at: "2026-11-11T09:00:00Z",
   role: "user",
   changed_in_chat: {},
+  tier: "understand",
 };
 
 describe("AccountSettings", () => {

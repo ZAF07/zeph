@@ -23,5 +23,6 @@ export function userWithRole(role: UserRole): Me {
     onboarding_completed_at: "2026-11-11T09:00:00Z",
     role,
     changed_in_chat: {},
+    tier: "understand",
   };
 }

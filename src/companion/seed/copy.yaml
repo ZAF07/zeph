@@ -1147,11 +1147,13 @@
     - key: home.plan.name
       name: "Plan card: plan name"
       max_length: 40
-      text: "[PLAN NAME]"
+      placeholders: [plan]
+      text: "{plan}"
     - key: home.plan.price
       name: "Plan card: price"
       max_length: 40
-      text: · [PRICE] /month
+      placeholders: [price]
+      text: · {price} /month
     - key: home.plan.manage_button
       name: "Plan card: manage button"
       max_length: 30

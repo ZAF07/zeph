@@ -33,6 +33,8 @@ export const seedTexts: Copy = Object.fromEntries(
 const referencePlaceholders: Copy = {
   "onboarding.hello.ai_notice":
     "[AI NOTICE, WORDED BY ADMINS IN PLATFORM SETTINGS]",
+  "home.plan.name": "[PLAN NAME]",
+  "home.plan.price": "· [PRICE] /month",
 };
 
 /** The Copy page with every slot still on its seed text. */

@@ -269,7 +269,7 @@ def test_setting_a_user_back_to_default_drops_their_own_tier(
     assert user_tier(client, admin, user_id)["tier"] == "reflect"
 
 
-def test_the_users_list_and_the_users_own_dashboard_show_their_tier(
+def test_the_users_list_and_the_users_own_me_and_home_show_their_tier(
     client: TestClient, auth_verifier: FakeAuthVerifier
 ) -> None:
     admin = owner_headers(client, auth_verifier)
@@ -279,10 +279,13 @@ def test_the_users_list_and_the_users_own_dashboard_show_their_tier(
     listed = client.get("/api/admin/users", headers=admin).json()["users"]
     me = client.get("/api/me", headers=auth_headers(auth_verifier, "user_maya"))
 
+    home = client.get("/api/home", headers=auth_headers(auth_verifier, "user_maya"))
+
     tiers = {user["id"]: user["tier"] for user in listed}
     assert tiers[user_id] == "reflect"
     assert set(tiers.values()) == {"reflect", "understand"}
     assert me.json()["tier"] == "reflect"
+    assert home.json()["tier"] == "reflect"
 
 
 def test_only_admins_can_see_or_change_tiers(

@@ -1,10 +1,11 @@
-"""Pricing Copy names the Tiers: Understand, Reflect and Act.
+"""Pricing Copy names the Tiers, and Home's Plan card shows the User's.
 
 The placeholder plans Free, Plus and Pro are renamed after the Tiers and
 their lines rewritten (understand-reflect-act issue 05, GRILL D26). The
-slots stay the same and the prices stay. This removes each stored Pricing
-slot only where it still holds its earlier seed text, so the new seed text
-loads; a text an Admin wrote stays.
+slots stay the same and the prices stay. Home's Plan card name and price
+now take the User's Tier name and price as `{plan}` and `{price}`. This
+removes each of these stored slots only where it still holds its earlier
+seed text, so the new seed text loads; a text an Admin wrote stays.
 
 The downgrade does nothing: the earlier text does not come back.
 
@@ -43,11 +44,13 @@ PREVIOUS_COPY_TEXTS = {
     "pricing.pro.feature_3": "Custom routines and focus areas",
     "pricing.pro.feature_4": "Early access to new features",
     "pricing.pro.button": "Start Pro",
+    "home.plan.name": "[PLAN NAME]",
+    "home.plan.price": "· [PRICE] /month",
 }
 
 
 def upgrade() -> None:
-    """Remove each stored Pricing slot where it still holds its earlier seed text."""
+    """Remove each stored slot where it still holds its earlier seed text."""
     connection = op.get_bind()
     for key, previous_text in PREVIOUS_COPY_TEXTS.items():
         connection.execute(

@@ -8,10 +8,12 @@ from companion.core.models import (
     MemoryItem,
     PlatformSettings,
     TelegramConnection,
+    Tier,
     User,
 )
 from companion.core.platform_settings import HOME_GOALS_MEMORY_CATEGORY
 from companion.core.ports import Repositories
+from companion.core.tiers import TierService
 
 RECENTLY_REMEMBERED_LIMIT = 3
 
@@ -42,6 +44,7 @@ class Home:
         last_check_in: The newest Check-in sent to them, if any.
         goals: Their Memory Items in the Goals Memory Category, newest first.
         recently_remembered: Their newest Memory Items, newest first.
+        tier: Their Tier, for the Plan card.
     """
 
     telegram_connection: TelegramConnection | None
@@ -51,6 +54,7 @@ class Home:
     last_check_in: RecentCheckIn | None
     goals: list[MemoryItem]
     recently_remembered: list[RememberedItem]
+    tier: Tier
 
 
 class HomeService:
@@ -61,6 +65,7 @@ class HomeService:
         repositories: Repositories,
         check_in_service: CheckInService,
         features: FeatureService,
+        tiers: TierService,
     ) -> None:
         """Set up the service.
 
@@ -71,10 +76,12 @@ class HomeService:
                 was sent last.
             features: Says whether the Admin side allows Check-ins and User
                 Memory.
+            tiers: Says which Tier the User has.
         """
         self._repositories = repositories
         self._check_in_service = check_in_service
         self._features = features
+        self._tiers = tiers
 
     def get(self, user: User) -> Home:
         """Gather a User's Dashboard home.
@@ -86,7 +93,7 @@ class HomeService:
 
         Returns:
             Their Telegram Connection, Check-in status, Goals, newest Memory
-            Items and whether User Memory is available.
+            Items, whether User Memory is available and their Tier.
         """
         settings = self._repositories.platform_settings.load()
         latest_conversation = self._repositories.conversations.get_latest_for_user(
@@ -107,6 +114,7 @@ class HomeService:
             last_check_in=self._check_in_service.last_sent(user, settings),
             goals=goals,
             recently_remembered=recently_remembered,
+            tier=self._tiers.status_for(user.id).tier,
         )
 
     def _goals_and_recently_remembered(

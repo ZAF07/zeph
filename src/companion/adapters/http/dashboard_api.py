@@ -235,6 +235,7 @@ class HomeResponse(BaseModel):
     check_ins: HomeCheckInsResponse
     goals: list[MemoryItemResponse]
     recently_remembered: list[RememberedItemResponse]
+    tier: Tier
 
 
 class MemoryItemsResponse(BaseModel):
@@ -755,6 +756,7 @@ def build_dashboard_api_router(
                 )
                 for remembered in home.recently_remembered
             ],
+            tier=home.tier,
         )
 
     @router.get("/me")

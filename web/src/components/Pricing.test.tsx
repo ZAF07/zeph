@@ -18,15 +18,14 @@ describe("Pricing", () => {
     const { container } = render(<Pricing copy={seedCopy()} />);
 
     const pricing = within(container.querySelector("#pricing") as HTMLElement);
-    for (const plan of ["Free", "Plus", "Pro"]) {
+    for (const plan of ["Understand", "Reflect", "Act"]) {
       expect(
         pricing.getByRole("heading", { level: 3, name: plan }),
       ).toBeInTheDocument();
     }
-    expect(pricing.getByRole("link", { name: "Start Plus" })).toHaveAttribute(
-      "href",
-      "/sign-up",
-    );
+    expect(
+      pricing.getByRole("link", { name: "Start Reflect" }),
+    ).toHaveAttribute("href", "/sign-up");
   });
 
   it("sits between the site header and footer", () => {

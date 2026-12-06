@@ -53,6 +53,7 @@ function newUser(overrides: Partial<Me> = {}): Me {
     onboarding_completed_at: null,
     role: "user",
     changed_in_chat: {},
+    tier: "understand",
     ...overrides,
   };
 }

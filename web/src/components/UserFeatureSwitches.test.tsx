@@ -40,6 +40,7 @@ const ren: AdminUser = {
     supported_and_relevant: 0,
     set_aside: 0,
   },
+  tier: "understand",
   has_portrait: false,
 };
 

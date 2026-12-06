@@ -31,11 +31,15 @@ AGREED_PRICING = {
     "pricing.pro.feature_3": "Plans and follow-ups at times you choose",
     "pricing.pro.feature_4": "Reviews of what's working",
     "pricing.pro.button": "Start Act",
+    "home.plan.name": "{plan}",
+    "home.plan.price": "· {price} /month",
 }
 EARLIER_PRICING = {
     "pricing.free.name": "Free",
     "pricing.plus.feature_2": "Proactive check-ins throughout the day",
     "pricing.pro.button": "Start Pro",
+    "home.plan.name": "[PLAN NAME]",
+    "home.plan.price": "· [PRICE] /month",
 }
 ADMIN_PLUS_NAME = "Our own plan name"
 

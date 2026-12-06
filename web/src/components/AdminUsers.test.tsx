@@ -12,6 +12,8 @@ const apiClient = {
   listUserFeatures: vi.fn<ApiClient["listUserFeatures"]>(),
   listFeatures: vi.fn<ApiClient["listFeatures"]>(),
   setFeatureForUser: vi.fn<ApiClient["setFeatureForUser"]>(),
+  getUserTier: vi.fn<ApiClient["getUserTier"]>(),
+  setUserTier: vi.fn<ApiClient["setUserTier"]>(),
 };
 
 vi.mock("@/lib/use-api-client", () => ({
@@ -38,6 +40,7 @@ const maya: AdminUser = {
     supported_and_relevant: 5,
     set_aside: 6,
   },
+  tier: "understand",
 };
 
 const ren: AdminUser = {
@@ -60,6 +63,7 @@ const ren: AdminUser = {
     supported_and_relevant: 0,
     set_aside: 0,
   },
+  tier: "understand",
 };
 
 function rowFor(name: string): HTMLElement {
@@ -84,6 +88,13 @@ describe("AdminUsers", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     apiClient.listAdminUsers.mockResolvedValue([maya, ren]);
+    apiClient.getUserTier.mockResolvedValue({
+      tier: "understand",
+      choice: "default",
+      everyone: "understand",
+      changed_by_email: null,
+      changed_at: null,
+    });
     apiClient.listUserFeatures.mockResolvedValue({
       features: [],
       personal_sticker_count: 0,
