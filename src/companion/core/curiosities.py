@@ -185,8 +185,9 @@ AIM_WORDS = {
         "explore a possible reason Zeph already shared with them"
     ),
     CuriosityAim.JOURNEY_INVITATION: (
-        "invite them to look at what a possible reason they recognised means "
-        "for their life, now or another day. Ask it only at an opening: a "
+        "invite them to start the next stage with a possible reason they "
+        "recognised (what it means for their life, or a change to try), now "
+        "or another day. Ask it only at an opening: a "
         "pause, a topic winding down, a casual hello, or something they said "
         "that leads there; never mid-story, upset, busy or leaving"
     ),
