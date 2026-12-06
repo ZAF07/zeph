@@ -13,7 +13,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
 from companion.core.formulation_read import is_whole_number
@@ -28,6 +28,7 @@ from companion.core.journey_rules import (
     limits_from,
     reach_step,
     schedule_step,
+    skip_step,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -41,8 +42,10 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStep,
+    JourneyStepName,
     MessageDirection,
     ModelStep,
+    Reflection,
     ThreadReaction,
     UserSnapshot,
 )
@@ -72,6 +75,7 @@ class JourneyAnswer(StrEnum):
     BRUSHED_OFF = "brushed_off"
     REACHED = "reached"
     NOT_REACHED = "not_reached"
+    AVOIDED = "avoided"
 
 
 @dataclass(frozen=True)
@@ -116,10 +120,13 @@ class AppliedJudgement:
         journey: The Journey as it should be stored; None to delete it.
         invitation: The invitation Curiosity as it should now stand; None
             for a step, or when its Journey is deleted.
+        reflection: The Reflection to keep, when "What I see now" was
+            reached; None otherwise.
     """
 
     journey: Journey | None
     invitation: Curiosity | None = None
+    reflection: Reflection | None = None
 
 
 def list_items_raised(
@@ -402,22 +409,40 @@ def apply_to_step(
         limits: The Admin-set Journey limits.
 
     Returns:
-        Reached marks it reached; a time stores it on the step; a brush-off
-        counts (two pause the Journey); "no" pauses it, or a second time
-        deletes it; anything else leaves it as it is.
+        Reached marks it reached; "What I see now" reached in their own
+        words also keeps their Reflection and ends the Journey, and with no
+        words of theirs it stays as it is. At Origins, avoiding it or
+        brushing it off skips it. Elsewhere a time stores it on the step, a
+        brush-off counts (two pause the Journey) and "no" pauses it, or a
+        second time deletes it; anything else leaves it as it is.
     """
     answer = judgement.answer if judgement else None
-    if answer == JourneyAnswer.REACHED:
+    outcome = judgement.outcome if judgement else None
+    if answer == JourneyAnswer.REACHED and step.step == JourneyStepName.WHAT_I_SEE_NOW:
+        if outcome is None:
+            return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(
-                journey, step.id, now, judgement.outcome if judgement else None
-            )
+            journey=reach_step(journey, step.id, now, outcome),
+            reflection=Reflection(
+                id=uuid4(),
+                user_id=journey.user_id,
+                journey_id=journey.id,
+                text=outcome,
+                created_at=now,
+            ),
         )
+    if answer == JourneyAnswer.REACHED:
+        return AppliedJudgement(journey=reach_step(journey, step.id, now, outcome))
+    if step.step == JourneyStepName.ORIGINS and answer in (
+        JourneyAnswer.AVOIDED,
+        JourneyAnswer.BRUSHED_OFF,
+    ):
+        return AppliedJudgement(journey=skip_step(journey, step.id, now))
     if answer == JourneyAnswer.TIME and judgement and judgement.time:
         return AppliedJudgement(
             journey=schedule_step(journey, step.id, judgement.time, now)
         )
-    if answer == JourneyAnswer.BRUSHED_OFF:
+    if answer in (JourneyAnswer.BRUSHED_OFF, JourneyAnswer.AVOIDED):
         return AppliedJudgement(journey=apply_brush_off(journey, now))
     if answer == JourneyAnswer.NO:
         return AppliedJudgement(journey=apply_no(journey, now, limits.pause_after_no))
@@ -549,6 +574,9 @@ class JourneyJudge:
     ) -> None:
         """Apply each judgement, a Journey's items in order, and save the result.
 
+        Everything is saved in one transaction, so a Journey ended by "What
+        I see now" is never saved without its Reflection.
+
         Args:
             snapshot: The User.
             items: The items judged, by number.
@@ -560,6 +588,7 @@ class JourneyJudge:
         current: dict[UUID, Journey | None] = {}
         invitations: list[Curiosity] = []
         reactions: dict[UUID, ThreadReaction] = {}
+        reflections: list[Reflection] = []
         for number, item in items.items():
             journey_id = item.journey.id
             journey = current.get(journey_id, item.journey)
@@ -575,20 +604,27 @@ class JourneyJudge:
                     reactions[applied.invitation.id] = reaction_for(judgement)
             else:
                 applied = apply_to_step(journey, item.step, judgement, now, limits)
+                if applied.reflection is not None:
+                    reflections.append(applied.reflection)
             current[journey_id] = applied.journey
-        store = self._repositories.journeys
-        if invitations:
-            self._repositories.curiosities.save_changes(
-                CuriosityChanges(
-                    added=[], updated=[], reactions=reactions, judged=invitations
-                )
-            )
         originals = {item.journey.id: item.journey for item in items.values()}
-        for journey_id, journey in current.items():
-            if journey is None:
-                store.delete_and_remember_decline(originals[journey_id], now)
-            else:
-                store.save(journey)
+        with self._repositories.transaction() as transaction:
+            repositories = transaction.repositories
+            if invitations:
+                repositories.curiosities.save_changes(
+                    CuriosityChanges(
+                        added=[], updated=[], reactions=reactions, judged=invitations
+                    )
+                )
+            for journey_id, journey in current.items():
+                if journey is None:
+                    repositories.journeys.delete_and_remember_decline(
+                        originals[journey_id], now
+                    )
+                else:
+                    repositories.journeys.save(journey)
+            for reflection in reflections:
+                repositories.reflections.add(reflection)
 
     def _ask(
         self,

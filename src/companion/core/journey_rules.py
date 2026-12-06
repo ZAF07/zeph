@@ -77,7 +77,8 @@ STAGE_TIERS: Mapping[JourneyStage, Tier] = {
     JourneyStage.REFLECT: Tier.REFLECT,
     JourneyStage.ACT: Tier.ACT,
 }
-OFFERED_STEPS = frozenset({JourneyStepName.MEANING})
+OFFERED_STEPS = frozenset(STEPS_BY_STAGE[JourneyStage.REFLECT])
+FINAL_STEPS = frozenset({JourneyStepName.WHAT_I_SEE_NOW})
 FEWEST_BRUSH_OFFS_TO_PAUSE = 2
 WEEK = timedelta(days=7)
 OPEN_STEP_STATUSES = frozenset(
@@ -343,7 +344,9 @@ def reach_step(
 ) -> Journey:
     """Mark a step reached; the User may reach one early, before its turn.
 
-    The next step isn't started: that waits for an opening.
+    The next step isn't started: that waits for an opening. Reaching
+    "What I see now" finishes the stage: the steps still open are skipped
+    and the Journey ends as done.
 
     Args:
         journey: The Journey.
@@ -355,6 +358,8 @@ def reach_step(
         The Journey with that step reached and its brush-offs cleared (they
         count per step), ended if nothing is left open.
     """
+    if any(step.id == step_id and step.step in FINAL_STEPS for step in journey.steps):
+        journey = skip_open_steps_but(journey, step_id, now)
     reached = with_step(
         journey,
         step_id,
@@ -370,6 +375,52 @@ def reach_step(
         ),
     )
     return replace(reached, brush_offs=0)
+
+
+def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+    """Skip every step still open except one.
+
+    Args:
+        journey: The Journey.
+        step_id: The step to leave as it is.
+        now: When they are skipped.
+
+    Returns:
+        The Journey with its other open steps skipped.
+    """
+    steps = tuple(
+        replace(
+            step,
+            status=JourneyStepStatus.SKIPPED,
+            scheduled_at=None,
+            updated_at=now,
+        )
+        if step.id != step_id and step.status in OPEN_STEP_STATUSES
+        else step
+        for step in journey.steps
+    )
+    return replace(journey, steps=steps, updated_at=now)
+
+
+def skip_links_when_alone(
+    journey: Journey, has_other_recognised: bool, now: datetime
+) -> Journey:
+    """Skip Links when it is next and there is no other Pattern to link to.
+
+    Args:
+        journey: The Journey.
+        has_other_recognised: Whether the User recognised another
+            Formulation.
+        now: The current time.
+
+    Returns:
+        The Journey with Links skipped when it is the next step and the User
+        has no other recognised Formulation; else as it was.
+    """
+    step = next_step(journey)
+    if has_other_recognised or step is None or step.step != JourneyStepName.LINKS:
+        return journey
+    return skip_step(journey, step.id, now)
 
 
 def skip_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:

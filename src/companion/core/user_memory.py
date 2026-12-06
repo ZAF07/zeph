@@ -50,6 +50,12 @@ class PatternNotFoundError(MemoryNotFoundError):
     shown_message = "Pattern not found"
 
 
+class ReflectionNotFoundError(MemoryNotFoundError):
+    """Raised when a User has no Reflection with that ID."""
+
+    shown_message = "Reflection not found"
+
+
 class MoveOutcomeNotFoundError(MemoryNotFoundError):
     """Raised when a User has no Move Outcome with that ID."""
 
@@ -238,6 +244,19 @@ class UserMemoryService:
         """
         if not self._repositories.patterns.delete(user_id, pattern_id):
             raise PatternNotFoundError
+
+    def delete_reflection(self, user_id: UUID, reflection_id: UUID) -> None:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Raises:
+            ReflectionNotFoundError: If the User has no such Reflection.
+        """
+        if not self._repositories.reflections.delete(user_id, reflection_id):
+            raise ReflectionNotFoundError
 
     def list_move_outcomes(self, user_id: UUID) -> list[MoveOutcome]:
         """List a User's Move Outcomes, newest made first.

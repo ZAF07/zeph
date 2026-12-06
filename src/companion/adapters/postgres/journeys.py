@@ -13,6 +13,7 @@ from companion.adapters.postgres.tables import (
     journey_follow_ups,
     journey_steps,
     journeys,
+    reflections,
 )
 from companion.core.models import (
     Journey,
@@ -24,6 +25,7 @@ from companion.core.models import (
     JourneyStep,
     JourneyStepName,
     JourneyStepStatus,
+    Reflection,
 )
 
 if TYPE_CHECKING:
@@ -590,3 +592,105 @@ class PostgresJourneyRepository:
                 .returning(*journey_follow_ups.c)
             ).one_or_none()
         return follow_up_from_row(row) if row is not None else None
+
+def reflection_from_row(row: Any) -> Reflection:
+    """Read one Reflection from its row.
+
+    Args:
+        row: A `reflections` row.
+
+    Returns:
+        The Reflection.
+    """
+    return Reflection(
+        id=row.id,
+        user_id=row.user_id,
+        journey_id=row.journey_id,
+        text=row.text,
+        created_at=row.created_at,
+    )
+
+
+class PostgresReflectionRepository:
+    """Stores each User's Reflections in Postgres."""
+
+    def __init__(self, database: "Database") -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add(self, reflection: Reflection) -> bool:
+        """Keep a Reflection, unless its Journey already has one.
+
+        Args:
+            reflection: The Reflection.
+
+        Returns:
+            True if it was kept; False if its Journey already had one.
+        """
+        with self._database.begin() as connection:
+            kept = connection.execute(
+                insert(reflections)
+                .values(
+                    id=reflection.id,
+                    user_id=reflection.user_id,
+                    journey_id=reflection.journey_id,
+                    text=reflection.text,
+                    created_at=reflection.created_at,
+                )
+                .on_conflict_do_nothing(index_elements=[reflections.c.journey_id])
+                .returning(reflections.c.id)
+            ).first()
+        return kept is not None
+
+    def list_for_user(self, user_id: UUID) -> list[Reflection]:
+        """List a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Reflections, newest first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(reflections)
+                .where(reflections.c.user_id == user_id)
+                .order_by(reflections.c.created_at.desc(), reflections.c.id)
+            ).all()
+        return [reflection_from_row(row) for row in rows]
+
+    def delete(self, user_id: UUID, reflection_id: UUID) -> bool:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Reflection.
+        """
+        with self._database.begin() as connection:
+            deleted = connection.execute(
+                delete(reflections)
+                .where(
+                    reflections.c.user_id == user_id,
+                    reflections.c.id == reflection_id,
+                )
+                .returning(reflections.c.id)
+            ).first()
+        return deleted is not None
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(reflections).where(reflections.c.user_id == user_id)
+            )

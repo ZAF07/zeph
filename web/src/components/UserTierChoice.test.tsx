@@ -36,6 +36,7 @@ const ren: AdminUser = {
   },
   journey_counts: { active: 0, paused: 0, ended: 0 },
   journey_steps_reached: 0,
+  reflection_count: 0,
   tier: "understand",
   has_portrait: false,
 };

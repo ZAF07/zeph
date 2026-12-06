@@ -105,6 +105,7 @@ export function UserManagePanel({ user }: { user: AdminUser }) {
       label: "Journey steps reached",
       value: String(user.journey_steps_reached),
     },
+    { label: "Reflections", value: String(user.reflection_count) },
     { label: "Move outcomes", value: String(user.move_outcome_count) },
     { label: "Portrait", value: user.has_portrait ? "Written" : "Not written" },
   ];

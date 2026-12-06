@@ -35,6 +35,7 @@ function listedUser(
     },
     journey_counts: { active: 0, paused: 0, ended: 0 },
     journey_steps_reached: 0,
+    reflection_count: 0,
     tier: "understand",
     ...user,
   };

@@ -74,6 +74,7 @@ from companion.core.models import (
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
+    Reflection,
     ReplyPlan,
     ReplyPlanShape,
     RiskType,
@@ -1282,6 +1283,23 @@ class LifeThreadRepository(Protocol):
         """
         ...
 
+    def closest_with_closeness(
+        self, user_id: UUID, embedding: list[float]
+    ) -> tuple[LifeThread, float] | None:
+        """Find a User's one Thread closest in meaning, and how close it is.
+
+        Threads with no embedding are never found.
+
+        Args:
+            user_id: The User's ID; only their Threads are searched.
+            embedding: What the Threads are compared with.
+
+        Returns:
+            The closest Thread and its closeness, from 0 to 1 (cosine
+            similarity); None when they have no Thread with an embedding.
+        """
+        ...
+
 
 class LifeMapRepository(Protocol):
     """Stores each User's Life Map and the life areas' Admin-edited wording."""
@@ -1526,6 +1544,52 @@ class JourneyRepository(Protocol):
             The Follow-up they replied to; None if their newest one sent on
             its own was replied to already, sent too long ago, or they have
             none.
+        """
+        ...
+
+
+class ReflectionRepository(Protocol):
+    """Stores each User's Reflections: what they now see, in their own words."""
+
+    def add(self, reflection: Reflection) -> bool:
+        """Keep a Reflection, unless its Journey already has one.
+
+        Args:
+            reflection: The Reflection.
+
+        Returns:
+            True if it was kept; False if its Journey already had one.
+        """
+        ...
+
+    def list_for_user(self, user_id: UUID) -> list[Reflection]:
+        """List a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their Reflections, newest first.
+        """
+        ...
+
+    def delete(self, user_id: UUID, reflection_id: UUID) -> bool:
+        """Delete one of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
+            reflection_id: The Reflection's ID.
+
+        Returns:
+            True if it was deleted; False if they have no such Reflection.
+        """
+        ...
+
+    def delete_for_user(self, user_id: UUID) -> None:
+        """Delete all of a User's Reflections.
+
+        Args:
+            user_id: The User's ID.
         """
         ...
 
@@ -3362,6 +3426,7 @@ class Repositories:
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository
     journeys: JourneyRepository
+    reflections: ReflectionRepository
     observations: ObservationRepository
     patterns: PatternRepository
     formulations: FormulationRepository

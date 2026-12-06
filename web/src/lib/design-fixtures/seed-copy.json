@@ -1536,6 +1536,165 @@
         "text": "They’ll appear after your first Conversation."
       },
       {
+        "key": "home.journey.title",
+        "name": "Your journey: title",
+        "max_length": 40,
+        "text": "Your journey"
+      },
+      {
+        "key": "home.journey.empty_title",
+        "name": "Your journey: empty title",
+        "max_length": 40,
+        "text": "No journey yet"
+      },
+      {
+        "key": "home.journey.empty_body",
+        "name": "Your journey: empty message",
+        "max_length": 200,
+        "text": "When something Zeph noticed fits you, it can help you look at what it means for your life."
+      },
+      {
+        "key": "home.journey.next",
+        "name": "Your journey: stage and next step",
+        "max_length": 80,
+        "placeholders": ["stage", "step"],
+        "text": "{stage} · Next: {step}"
+      },
+      {
+        "key": "home.journey.stage.reflect",
+        "name": "Your journey: Reflect stage",
+        "max_length": 30,
+        "text": "Reflect"
+      },
+      {
+        "key": "home.journey.stage.act",
+        "name": "Your journey: Act stage",
+        "max_length": 30,
+        "text": "Act"
+      },
+      {
+        "key": "home.journey.step.meaning",
+        "name": "Your journey: Meaning step",
+        "max_length": 60,
+        "text": "where it shows up in your life"
+      },
+      {
+        "key": "home.journey.step.origins",
+        "name": "Your journey: Origins step",
+        "max_length": 60,
+        "text": "where it came from"
+      },
+      {
+        "key": "home.journey.step.costs_and_gains",
+        "name": "Your journey: Costs and gains step",
+        "max_length": 60,
+        "text": "what it gives you and what it costs"
+      },
+      {
+        "key": "home.journey.step.links",
+        "name": "Your journey: Links step",
+        "max_length": 60,
+        "text": "how it ties to your other patterns"
+      },
+      {
+        "key": "home.journey.step.what_i_see_now",
+        "name": "Your journey: What I see now step",
+        "max_length": 60,
+        "text": "what you see now"
+      },
+      {
+        "key": "home.journey.step.choose_a_change",
+        "name": "Your journey: Choose a change step",
+        "max_length": 60,
+        "text": "what you want to change"
+      },
+      {
+        "key": "home.journey.step.pick_a_practice",
+        "name": "Your journey: Pick a practice step",
+        "max_length": 60,
+        "text": "something to try"
+      },
+      {
+        "key": "home.journey.step.plan",
+        "name": "Your journey: Plan step",
+        "max_length": 60,
+        "text": "when and where you’ll try it"
+      },
+      {
+        "key": "home.journey.step.try_and_follow_up",
+        "name": "Your journey: Try and follow up step",
+        "max_length": 60,
+        "text": "how it’s going"
+      },
+      {
+        "key": "home.journey.step.review",
+        "name": "Your journey: Review step",
+        "max_length": 60,
+        "text": "whether it’s working"
+      },
+      {
+        "key": "home.recognised.title",
+        "name": "Recognised: title",
+        "max_length": 40,
+        "text": "What you’ve recognised"
+      },
+      {
+        "key": "home.recognised.empty_title",
+        "name": "Recognised: empty title",
+        "max_length": 40,
+        "text": "Nothing yet"
+      },
+      {
+        "key": "home.recognised.empty_body",
+        "name": "Recognised: empty message",
+        "max_length": 200,
+        "text": "When a possible reason why you do something fits you, it shows here."
+      },
+      {
+        "key": "home.recognised.day",
+        "name": "Recognised: day recognised",
+        "max_length": 40,
+        "placeholders": ["day"],
+        "text": "Recognised {day}"
+      },
+      {
+        "key": "home.reflections.title",
+        "name": "Reflections: title",
+        "max_length": 40,
+        "text": "Your reflections"
+      },
+      {
+        "key": "home.reflections.empty_title",
+        "name": "Reflections: empty title",
+        "max_length": 40,
+        "text": "No reflections yet"
+      },
+      {
+        "key": "home.reflections.empty_body",
+        "name": "Reflections: empty message",
+        "max_length": 200,
+        "text": "When you put into words what you now see about yourself, it’s kept here, in your words."
+      },
+      {
+        "key": "home.reflections.day",
+        "name": "Reflections: day kept",
+        "max_length": 40,
+        "placeholders": ["day"],
+        "text": "Kept {day}"
+      },
+      {
+        "key": "home.reflections.delete",
+        "name": "Reflections: delete button",
+        "max_length": 60,
+        "text": "Delete this reflection"
+      },
+      {
+        "key": "home.reflections.delete_failed",
+        "name": "Reflections: delete failed",
+        "max_length": 120,
+        "text": "Couldn’t delete that. Try again."
+      },
+      {
         "key": "home.plan.title",
         "name": "Plan card: title",
         "max_length": 30,

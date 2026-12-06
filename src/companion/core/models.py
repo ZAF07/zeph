@@ -357,6 +357,7 @@ class UserOverview:
         journey_counts: How many Journeys they have in each status; a
             status with none is left out.
         journey_steps_reached: How many Journey Steps they have reached.
+        reflection_count: How many Reflections they have; never their words.
     """
 
     user: User
@@ -371,6 +372,7 @@ class UserOverview:
     formulation_counts: Mapping["FormulationStatus", int] = field(default_factory=dict)
     journey_counts: Mapping["JourneyStatus", int] = field(default_factory=dict)
     journey_steps_reached: int = 0
+    reflection_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -2355,11 +2357,14 @@ class KnowledgeClaim:
             "finding" or "limitation".
         statement: The statement.
         epistemic_status: How well it is backed, e.g. "well_established".
+        fact_check_id: The fact-check ledger entry it rests on, e.g.
+            "FC-004", which a field such as `origins` names; "" for none.
     """
 
     type: str
     statement: str
     epistemic_status: str
+    fact_check_id: str = ""
 
 
 class KnowledgeType(StrEnum):
@@ -2393,10 +2398,13 @@ class KnowledgeOrigin:
     Attributes:
         route: The route in a few words, e.g. "Praise tied to results".
         looked_like: What it looked like in the person's life back then.
+        fact_check_id: The fact-check ledger entry of the claim behind it;
+            "" for none.
     """
 
     route: str
     looked_like: str
+    fact_check_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -2501,6 +2509,8 @@ class KnowledgeEntry:
         explanation: More about it, in plain English.
         mechanism: How it works, if given.
         limitations: When it doesn't fit, or what it is confused with.
+        applicability: When it fits a person: the moments Zeph would bring
+            it in.
         claims: Its statements: definitions, then mechanisms, findings and
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
@@ -2531,6 +2541,7 @@ class KnowledgeEntry:
     explanation: str
     mechanism: str | None
     limitations: tuple[str, ...] = ()
+    applicability: tuple[str, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
     framework_description: str = ""
@@ -3074,6 +3085,29 @@ class Journey:
     pause_until: datetime | None = None
     no_count: int = 0
     brush_offs: int = 0
+
+
+@dataclass(frozen=True)
+class Reflection:
+    """What a User said they now see about a Pattern, in their own words.
+
+    Kept when a Reflect Journey's "What I see now" step is reached, one per
+    Journey. User Memory: the User sees and deletes it; Admins see only a
+    count. It stays when its Journey is deleted.
+
+    Attributes:
+        id: Our ID for the Reflection.
+        user_id: The User whose words they are.
+        journey_id: The Journey it came from; None once that is deleted.
+        text: What they said, word for word.
+        created_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID | None
+    text: str
+    created_at: datetime
 
 
 @dataclass(frozen=True)

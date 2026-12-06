@@ -12,9 +12,12 @@ them, its goal).
 For each item, judge by meaning, never by exact words, and give one
 answer:
 - "now": they said yes to starting now (an invitation only).
-- "time": they agreed a day and time to come back to it. Give "time" as
-  "YYYY-MM-DD HH:MM", in their time zone, worked out from the time where
-  they are ("Thursday 7pm" is the coming Thursday at 19:00).
+- "time": they agreed a day and time to come back to it, for an
+  invitation or a step: "not tonight, Thursday 7pm?" is "time", even when
+  Zeph asks a question after. Also "time" when they ask to move a time
+  agreed before ("make it Friday instead"): give the new one. Give "time"
+  as "YYYY-MM-DD HH:MM", in their time zone, worked out from the time
+  where they are ("Thursday 7pm" is the coming Thursday at 19:00).
 - "not_now": they said not now, or later, without a day and time yet.
   This is not a brush-off.
 - "no": they said plainly they don't want to look at this or go on with

@@ -37,6 +37,7 @@ from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.formulations import FormulationKeeper
+from companion.core.journey_judging import JourneyJudge
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
     Observation,
@@ -648,6 +649,29 @@ class InProcessCompanion:
             self._clock,
         )
         return keeper.keep_from(snapshot, conversations.list_messages(conversation.id))
+
+    def judge_journeys(self) -> None:
+        """Run the Conversation-end Journey judging step alone, on the newest one.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        snapshot = self._conversation_end_snapshot()
+        conversations = self._repositories.conversations
+        conversation = conversations.get_latest_for_user(snapshot.user.id)
+        if conversation is None:
+            raise EvalSetupError("The made-up User has no Conversation")
+        judge = JourneyJudge(
+            self._repositories, self._conversation_end_chat_model(), self._clock
+        )
+        judge.judge(
+            snapshot, conversation.id, conversations.list_messages(conversation.id)
+        )
 
     def keep_formulations(self) -> None:
         """Run the Conversation-end Formulation step alone, for the made-up User.

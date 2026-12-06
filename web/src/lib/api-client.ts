@@ -184,6 +184,7 @@ export type AdminUser = {
   formulation_counts: Record<FormulationStatus, number>;
   journey_counts: Record<JourneyStatus, number>;
   journey_steps_reached: number;
+  reflection_count: number;
   tier: Tier;
 };
 
@@ -438,9 +439,50 @@ export type HomeCheckIns = {
   last_sent: RecentCheckIn | null;
 };
 
+/** The stage a Journey is in. */
+export type JourneyStage = "reflect" | "act";
+
+/** A fixed step of a Journey. */
+export type JourneyStepName =
+  | "meaning"
+  | "origins"
+  | "costs_and_gains"
+  | "links"
+  | "what_i_see_now"
+  | "choose_a_change"
+  | "pick_a_practice"
+  | "plan"
+  | "try_and_follow_up"
+  | "review";
+
 /**
- * What the Dashboard home shows a User. `goals` and `recently_remembered`
- * are newest first.
+ * An active Journey on Home: its stage, its next step and the possible
+ * reason it is about ("" for none).
+ */
+export type HomeJourney = {
+  id: string;
+  stage: JourneyStage;
+  next_step: JourneyStepName;
+  hypothesis: string;
+};
+
+/** A possible reason the User recognised about themselves. */
+export type RecognisedFormulation = {
+  id: string;
+  hypothesis: string;
+  recognised_at: string;
+};
+
+/** What the User said they now see, kept in their own words. */
+export type Reflection = {
+  id: string;
+  text: string;
+  created_at: string;
+};
+
+/**
+ * What the Dashboard home shows a User. `goals`, `recently_remembered` and
+ * `reflections` are newest first; `journeys` and `recognised` oldest first.
  */
 export type Home = {
   name: string | null;
@@ -452,6 +494,9 @@ export type Home = {
   goals: MemoryItem[];
   recently_remembered: RememberedItem[];
   tier: Tier;
+  journeys: HomeJourney[];
+  recognised: RecognisedFormulation[];
+  reflections: Reflection[];
 };
 
 /** An account of one of the User's days, how they seemed and what Zeph offered. */
@@ -934,7 +979,8 @@ export type EvalName =
   | "move_outcome"
   | "day_summary"
   | "observation"
-  | "formulation";
+  | "formulation"
+  | "journey_judging";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };
@@ -1321,6 +1367,7 @@ export type ApiClient = {
   getPlatformContent: () => Promise<PlatformContent>;
   getCopy: () => Promise<Copy>;
   getHome: () => Promise<Home>;
+  deleteReflection: (id: string) => Promise<void>;
   getTelegramConnection: () => Promise<TelegramConnectionStatus>;
   createConnectionToken: () => Promise<ConnectionToken>;
   getCheckIns: () => Promise<CheckIns>;
@@ -1596,6 +1643,7 @@ export function createApiClient(
     getPlatformContent: () => request<PlatformContent>("/api/platform-content"),
     getCopy: async () => (await request<{ texts: Copy }>("/api/copy")).texts,
     getHome: () => request<Home>("/api/home"),
+    deleteReflection: (id) => request<void>(`/api/reflections/${id}`, "DELETE"),
     getTelegramConnection: () =>
       request<TelegramConnectionStatus>("/api/telegram-connection"),
     createConnectionToken: () =>

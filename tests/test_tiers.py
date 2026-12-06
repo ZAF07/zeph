@@ -8,7 +8,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
-from companion.core.knowledge_retrieval import format_knowledge_entry
+from companion.core.knowledge_retrieval import (
+    KnowledgeField,
+    format_knowledge_entry,
+    format_knowledge_fields,
+)
 from companion.core.models import (
     KnowledgeEntry,
     KnowledgeMisreading,
@@ -55,6 +59,7 @@ def every_field_entry() -> KnowledgeEntry:
         explanation="More about it.",
         mechanism="How it works.",
         limitations=("When it doesn't fit.",),
+        applicability=("When they brush past good things.",),
         sources=("A source (2020)",),
         origins=(KnowledgeOrigin(route="A route", looked_like="What it was like."),),
         reflection_questions=(
@@ -145,6 +150,30 @@ def test_the_act_fields_are_written_in_full() -> None:
     assert "- A route: What it was like." in written
     assert "- What is yours? (about x)" in written
     assert "- Wrong. What it says instead: Right." in written
+
+
+def test_a_step_gets_only_the_fields_it_reads_and_not_when_always() -> None:
+    written = format_knowledge_fields(
+        every_field_entry(),
+        Tier.ACT,
+        frozenset({KnowledgeField.APPLICABILITY}),
+    )
+
+    assert written.splitlines()[0].startswith("Every field (practice, knowledge")
+    assert "When it fits: When they brush past good things." in written
+    assert headings_shown(written) == {SAFETY_HEADING}
+    for left_out in ("What it is:", "More about it:", "How it works:", "Sources:"):
+        assert left_out not in written
+
+
+def test_a_field_above_the_users_tier_never_passes_even_when_a_step_reads_it() -> None:
+    written = format_knowledge_fields(
+        every_field_entry(),
+        Tier.REFLECT,
+        frozenset({KnowledgeField.ORIGINS, KnowledgeField.STEPS, KnowledgeField.DOSE}),
+    )
+
+    assert headings_shown(written) == {"Origins:", SAFETY_HEADING}
 
 
 def everyone_tier(client: TestClient, admin: dict[str, str]) -> dict[str, Any]:

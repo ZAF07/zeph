@@ -2194,8 +2194,15 @@ journey_judging_prompt: |-
     only).
   - "not_reached": they talked about the step but didn't get to its goal
     yet (a step only).
+  - "avoided": at the Origins step only (where it came from), they steered
+    away from it, went quiet on it, or said they'd rather not go there. Any
+    first sign counts. This drops the step, not the Journey.
+  "no" is only for the whole Journey: they don't want to go on with it at
+  all. If they changed the topic and never answered the step, that is
+  "brushed_off" ("avoided" at Origins), never "reached".
   When unsure between two, pick the gentler one for them: "not_now" over
-  "no", "not_reached" over "brushed_off".
+  "no", "not_reached" over "brushed_off", "avoided" over "not_reached" at
+  Origins.
 
   For a step they reached, also give "outcome": what they said at that
   step, in their own words, copied exactly from one of their messages (one
@@ -2203,11 +2210,17 @@ journey_judging_prompt: |-
   honestly my mum too"). Never reword it or write about "they". Use null
   when nothing was reached.
 
+  The "What I see now" step is reached only when they say, in their own
+  words, what they now see about this pattern in themselves. Its outcome is
+  kept as their Reflection, so copy the sentence or two where they say it,
+  exactly. Zeph saying it for them, or them only agreeing with Zeph ("yeah,
+  true"), is "not_reached".
+
   Answer with JSON only, in exactly this shape, one entry per item:
   {
     "journeys": [
       {"item": <number>, "answer": "now" | "time" | "not_now" | "no" |
-       "brushed_off" | "reached" | "not_reached",
+       "brushed_off" | "reached" | "not_reached" | "avoided",
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null}
     ]
   }
@@ -2251,6 +2264,11 @@ journey_follow_up_check_in_window_hours: 24
 journeys_active_at_once: 2
 journey_asks_per_week: 3
 journey_pause_after_no_days: 30
+
+# Origins (Reflect): how close in meaning, as a percent, one of an item's
+# routes must be to one of the User's Life Threads to be offered. With none
+# as close, Zeph asks openly where it came from, with no route.
+journey_origins_closeness_percent: 60
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.

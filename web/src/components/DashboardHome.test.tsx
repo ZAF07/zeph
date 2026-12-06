@@ -12,7 +12,11 @@ import { renderWithQueries } from "@/test/render-with-queries";
 const apiClient = {
   getHome: vi.fn<ApiClient["getHome"]>(),
   getMe: vi.fn<ApiClient["getMe"]>(),
+  deleteReflection: vi.fn<ApiClient["deleteReflection"]>(),
 };
+
+const HYPOTHESIS = "Saying yes may feel safer than letting someone down.";
+const REFLECTION = "I keep the peace by giving myself away.";
 
 vi.mock("@/lib/use-api-client", () => ({
   useApiClient: () => apiClient,
@@ -71,6 +75,24 @@ function homeWith(overrides: Partial<Home> = {}): Home {
         category: "Relationships",
       },
     ],
+    journeys: [
+      {
+        id: "j1",
+        stage: "reflect",
+        next_step: "origins",
+        hypothesis: HYPOTHESIS,
+      },
+    ],
+    recognised: [
+      {
+        id: "f1",
+        hypothesis: HYPOTHESIS,
+        recognised_at: "2026-11-03T09:00:00Z",
+      },
+    ],
+    reflections: [
+      { id: "r1", text: REFLECTION, created_at: "2026-11-08T09:00:00Z" },
+    ],
     ...overrides,
   };
 }
@@ -98,6 +120,8 @@ function homeWordsNotFromCopy(
 
 /** The User's data the Home fixture shows, and the "To build" tag. */
 const notCopy = [
+  HYPOTHESIS,
+  REFLECTION,
   "Be present at dinner",
   "Sister Jo is moving abroad",
   "Relationships",
@@ -115,6 +139,7 @@ describe("DashboardHome", () => {
     apiClient.getHome.mockReset();
     apiClient.getMe.mockReset();
     apiClient.getMe.mockResolvedValue(userWithRole("user"));
+    apiClient.deleteReflection.mockReset();
   });
 
   afterEach(() => {
@@ -273,6 +298,93 @@ describe("DashboardHome", () => {
     ).toHaveAttribute("href", "/memories");
   });
 
+  it("shows the active Journey's stage and next step in plain words", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith());
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    const journey = section("Your journey");
+    expect(within(journey).getByText(HYPOTHESIS)).toBeInTheDocument();
+    expect(
+      within(journey).getByText("Reflect · Next: where it came from"),
+    ).toBeInTheDocument();
+  });
+
+  it("shows what the User recognised and their Reflections with their days", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith());
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    const recognised = section("What you’ve recognised");
+    expect(within(recognised).getByText(HYPOTHESIS)).toBeInTheDocument();
+    expect(
+      within(recognised).getByText("Recognised 3 Nov"),
+    ).toBeInTheDocument();
+    const reflections = section("Your reflections");
+    expect(within(reflections).getByText(REFLECTION)).toBeInTheDocument();
+    expect(within(reflections).getByText("Kept 8 Nov")).toBeInTheDocument();
+  });
+
+  it("deletes a Reflection and loads Home again", async () => {
+    apiClient.getHome.mockResolvedValueOnce(homeWith());
+    apiClient.getHome.mockResolvedValueOnce(homeWith({ reflections: [] }));
+    apiClient.deleteReflection.mockResolvedValue(undefined);
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    await userEvent.click(
+      within(section("Your reflections")).getByRole("button", {
+        name: "Delete this reflection",
+      }),
+    );
+
+    expect(apiClient.deleteReflection).toHaveBeenCalledWith("r1");
+    expect(
+      await within(section("Your reflections")).findByText(
+        "No reflections yet",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says when a Reflection couldn't be deleted", async () => {
+    apiClient.getHome.mockResolvedValue(homeWith());
+    apiClient.deleteReflection.mockRejectedValue(new Error("down"));
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Delete this reflection" }),
+    );
+
+    expect(
+      await screen.findByText("Couldn’t delete that. Try again."),
+    ).toBeInTheDocument();
+    expect(screen.getByText(REFLECTION)).toBeInTheDocument();
+  });
+
+  it("says when there is no journey, nothing recognised and no Reflection yet", async () => {
+    apiClient.getHome.mockResolvedValue(
+      homeWith({ journeys: [], recognised: [], reflections: [] }),
+    );
+
+    renderWithQueries(<DashboardHome copy={seedCopy()} />);
+
+    await screen.findByRole("heading", { name: "Good evening, Maya." });
+    expect(
+      within(section("Your journey")).getByText("No journey yet"),
+    ).toBeInTheDocument();
+    expect(
+      within(section("What you’ve recognised")).getByText("Nothing yet"),
+    ).toBeInTheDocument();
+    expect(
+      within(section("Your reflections")).getByText("No reflections yet"),
+    ).toBeInTheDocument();
+  });
+
   it("shows the User's Tier and its price on the Plan card", async () => {
     apiClient.getHome.mockResolvedValue(homeWith({ tier: "reflect" }));
 
@@ -394,6 +506,9 @@ describe("DashboardHome", () => {
         last_conversation_at: null,
         goals: [],
         recently_remembered: [],
+        journeys: [],
+        recognised: [],
+        reflections: [],
         check_ins: checkInsWith({
           paused: true,
           paused_until: "2026-11-18T03:00:00Z",

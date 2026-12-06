@@ -1,12 +1,23 @@
 from dataclasses import dataclass
 from datetime import datetime
+from uuid import UUID
 
 from companion.core.check_ins import CheckInService, RecentCheckIn
 from companion.core.features import FeatureService
+from companion.core.formulation_rules import is_recognised
+from companion.core.journey_rules import (
+    counts_toward_active,
+    is_paused_by_tier,
+    next_step,
+)
 from companion.core.models import (
     Feature,
+    Formulation,
+    JourneyStage,
+    JourneyStepName,
     MemoryItem,
     PlatformSettings,
+    Reflection,
     TelegramConnection,
     Tier,
     User,
@@ -32,6 +43,23 @@ class RememberedItem:
 
 
 @dataclass(frozen=True)
+class HomeJourney:
+    """An active Journey as Home shows it: its stage and next step.
+
+    Attributes:
+        id: The Journey's ID.
+        stage: The stage it is in.
+        next_step: Its next step.
+        hypothesis: The possible reason it is about; "" for none.
+    """
+
+    id: UUID
+    stage: JourneyStage
+    next_step: JourneyStepName
+    hypothesis: str
+
+
+@dataclass(frozen=True)
 class Home:
     """What the Dashboard home shows a User. Never a next Check-in time.
 
@@ -45,6 +73,11 @@ class Home:
         goals: Their Memory Items in the Goals Memory Category, newest first.
         recently_remembered: Their newest Memory Items, newest first.
         tier: Their Tier, for the Plan card.
+        journeys: Their started, active Journeys within their Tier, oldest
+            first.
+        recognised: The Formulations they recognised, first recognised
+            first.
+        reflections: Their Reflections, newest first.
     """
 
     telegram_connection: TelegramConnection | None
@@ -55,6 +88,9 @@ class Home:
     goals: list[MemoryItem]
     recently_remembered: list[RememberedItem]
     tier: Tier
+    journeys: list[HomeJourney]
+    recognised: list[Formulation]
+    reflections: list[Reflection]
 
 
 class HomeService:
@@ -93,13 +129,16 @@ class HomeService:
 
         Returns:
             Their Telegram Connection, Check-in status, Goals, newest Memory
-            Items, whether User Memory is available and their Tier.
+            Items, their Tier, active Journeys, recognised Formulations and
+            Reflections.
         """
         settings = self._repositories.platform_settings.load()
         latest_conversation = self._repositories.conversations.get_latest_for_user(
             user.id
         )
         goals, recently_remembered = self._goals_and_recently_remembered(user, settings)
+        tier = self._tiers.status_for(user.id).tier
+        formulations = self._repositories.formulations.list_for_user(user.id)
         return Home(
             telegram_connection=self._repositories.telegram_connections.get_by_user(
                 user.id
@@ -114,8 +153,49 @@ class HomeService:
             last_check_in=self._check_in_service.last_sent(user, settings),
             goals=goals,
             recently_remembered=recently_remembered,
-            tier=self._tiers.status_for(user.id).tier,
+            tier=tier,
+            journeys=self._journeys(user, tier, formulations),
+            recognised=sorted(
+                (item for item in formulations if is_recognised(item)),
+                key=lambda item: (item.recognised_at, item.id),
+            ),
+            reflections=self._repositories.reflections.list_for_user(user.id),
         )
+
+    def _journeys(
+        self, user: User, tier: Tier, formulations: list[Formulation]
+    ) -> list[HomeJourney]:
+        """List a User's started, active Journeys with their next step.
+
+        Args:
+            user: The User.
+            tier: Their Tier; a Journey above it is paused, so not shown.
+            formulations: Their Formulations.
+
+        Returns:
+            Each Journey's stage, next step and possible reason.
+        """
+        hypotheses = {item.id: item.hypothesis for item in formulations}
+        shown: list[HomeJourney] = []
+        for journey in self._repositories.journeys.list_for_user(user.id):
+            step = next_step(journey)
+            if (
+                step is None
+                or not counts_toward_active(journey)
+                or is_paused_by_tier(journey, tier)
+            ):
+                continue
+            shown.append(
+                HomeJourney(
+                    id=journey.id,
+                    stage=journey.stage,
+                    next_step=step.step,
+                    hypothesis=hypotheses.get(journey.formulation_id, "")
+                    if journey.formulation_id
+                    else "",
+                )
+            )
+        return shown
 
     def _goals_and_recently_remembered(
         self, user: User, settings: PlatformSettings

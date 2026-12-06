@@ -36,13 +36,12 @@ from companion.core.journey_rules import (
     next_step,
     order_steps,
     raiser_for,
+    skip_links_when_alone,
     start_step,
     steps_to_offer,
     weekly_cap_reached,
     zeph_asks_this_week,
 )
-from companion.core.knowledge_retrieval import format_knowledge_entry
-from companion.core.life_map import list_life_areas
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     Curiosity,
@@ -70,6 +69,7 @@ from companion.core.platform_settings import (
     INVITATION_LINES_START_REFLECT,
 )
 from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.reflect_steps import ReflectStepReader, has_other_recognised
 from companion.core.timing import local_now
 
 logger = logging.getLogger(__name__)
@@ -114,10 +114,31 @@ class JourneySteps:
     Attributes:
         offered: The steps, by number, most to weigh first.
         descriptions: What the Reply Plan is shown for each, by number.
+        details: What each step reads (its knowledge, a lens and the User's
+            memory), by number; the reply is given it with the step taken.
     """
 
     offered: Mapping[int, OfferedStep] = field(default_factory=dict)
     descriptions: Mapping[int, str] = field(default_factory=dict)
+    details: Mapping[int, str] = field(default_factory=dict)
+
+    def number_of(self, step_id: UUID) -> int | None:
+        """Find the number an offered step is listed by.
+
+        Args:
+            step_id: The Journey Step's ID.
+
+        Returns:
+            Its number; None if it wasn't offered.
+        """
+        return next(
+            (
+                number
+                for number, item in self.offered.items()
+                if item.step.id == step_id
+            ),
+            None,
+        )
 
     def find(self, step_id: UUID) -> OfferedStep | None:
         """Find an offered step by its ID.
@@ -366,8 +387,7 @@ def describe_offered_step(
     number: int,
     offered: OfferedStep,
     formulation: Formulation | None,
-    knowledge: str,
-    life_map_known: str,
+    details: str,
     time_zone: str | None,
 ) -> str:
     """Write one Journey step as the Reply Plan reads it.
@@ -376,16 +396,15 @@ def describe_offered_step(
         number: The number the Reply Plan takes it by.
         offered: The step.
         formulation: The Journey's Formulation; None for none.
-        knowledge: The Formulation's knowledge, gated by Tier; "" for none.
-        life_map_known: What Zeph knows of their life, by area; "" for
-            nothing.
+        details: What the step reads (its knowledge, a lens and the User's
+            memory), from `reflect_steps`; "" for nothing.
         time_zone: The User's IANA time zone, for an agreed time.
 
     Returns:
         E.g. "[1] Reflect, step Meaning, on the possible reason: ... Goal:
         ...", with whether its agreed time has come (or came during a
         pause), is still to come, or it may be taken only if they raise it,
-        then the knowledge and the Life Map.
+        then the details.
     """
     about = f", on the possible reason: {formulation.hypothesis}" if formulation else ""
     if offered.upcoming_at is not None:
@@ -400,16 +419,12 @@ def describe_offered_step(
             )
             if applies
         ]
-    lines = [
+    line = (
         f"[{number}] {offered.journey.stage.value.capitalize()}, step "
         f"{STEP_NAMES[offered.step.step]}{about}. Goal: {offered.step.goal}"
         + "".join(f" {note}" for note in notes)
-    ]
-    if knowledge:
-        lines.append(f"The knowledge it rests on:\n{knowledge}")
-    if life_map_known:
-        lines.append(f"What Zeph knows of their life, by area:\n{life_map_known}")
-    return "\n".join(lines)
+    )
+    return f"{line}\n{details}" if details else line
 
 
 def describe_journey_steps(
@@ -532,20 +547,24 @@ def format_journey_step_for_reply(
         steps: The steps it was shown.
 
     Returns:
-        What to ask toward and how, as part of the plan; "" for none.
+        What to ask toward and how, as part of the plan, with what the step
+        reads; "" for none.
     """
     if taken is None:
         return ""
-    offered = steps.find(taken.journey_step_id)
-    if offered is None:
+    number = steps.number_of(taken.journey_step_id)
+    if number is None:
         return ""
-    return (
+    offered = steps.offered[number]
+    instruction = (
         "Move a Journey forward in this reply, gently, at this opening: ask "
         "toward this goal with one easy question tied to what they just said, "
         "the way a curious friend would, never a lecture or a label. If they are "
         "putting it off or picking a day and time, just agree the time warmly and "
         f"ask nothing more about it now. It is part of the plan: {offered.step.goal}"
     )
+    details = steps.details.get(number, "")
+    return f"{instruction}\n{details}" if details else instruction
 
 
 def read_taken_step(value: object, steps: JourneySteps) -> TakenJourneyStep | None:
@@ -655,6 +674,7 @@ class JourneySteering:
         self._repositories = repositories
         self._embedder = embedder
         self._clock = clock
+        self._reflect_steps = ReflectStepReader(repositories, embedder)
 
     def next_steps(
         self, snapshot: UserSnapshot, struggling: bool, means: str
@@ -678,6 +698,8 @@ class JourneySteering:
         if not journeys:
             return NO_JOURNEY_STEPS
         now = self._clock.now()
+        formulations = formulations_by_id(self._repositories, user_id)
+        journeys = self._skip_links_when_alone(journeys, formulations, now)
         offered = steps_to_offer(
             journeys,
             snapshot.tier,
@@ -688,11 +710,14 @@ class JourneySteering:
         )
         if not offered:
             return NO_JOURNEY_STEPS
-        formulations = formulations_by_id(self._repositories, user_id)
         ordered = order_steps(offered, self._closeness(offered, formulations, means))
-        knowledge = self._knowledge(snapshot, ordered, formulations)
-        life_map_known = self._life_map_known(user_id)
         numbered = dict(enumerate(ordered, start=1))
+        details = {
+            number: self._reflect_steps.describe(
+                snapshot, item.journey, item.step.step, formulations
+            )
+            for number, item in numbered.items()
+        }
         return JourneySteps(
             offered=numbered,
             descriptions={
@@ -700,12 +725,12 @@ class JourneySteering:
                     number,
                     item,
                     formulation_of(item.journey, formulations),
-                    knowledge.get(item.journey.id, ""),
-                    life_map_known,
+                    details[number],
                     snapshot.user.time_zone,
                 )
                 for number, item in numbered.items()
             },
+            details=details,
         )
 
     def record_taken(
@@ -801,59 +826,31 @@ class JourneySteering:
             for item, passage in zip(offered, passages, strict=True)
         }
 
-    def _knowledge(
+    def _skip_links_when_alone(
         self,
-        snapshot: UserSnapshot,
-        offered: Sequence[OfferedStep],
+        journeys: Sequence[Journey],
         formulations: Mapping[UUID, Formulation],
-    ) -> dict[UUID, str]:
-        """Write each step's knowledge: its Formulation's entry, gated by Tier.
+        now: datetime,
+    ) -> list[Journey]:
+        """Skip the Links step of Journeys with no other Pattern to link to.
 
         Args:
-            snapshot: The User being answered.
-            offered: The steps.
-            formulations: The User's Formulations, by ID.
+            journeys: The User's Journeys.
+            formulations: Their Formulations, by ID.
+            now: The current time.
 
         Returns:
-            The knowledge text, by Journey ID; a Journey whose entry is no
-            longer published has none.
+            The Journeys, with Links skipped and saved where it was next and
+            the User recognised no other Formulation.
         """
-        version_by_journey = {
-            item.journey.id: formulation.knowledge_version_id
-            for item in offered
-            if (formulation := formulation_of(item.journey, formulations)) is not None
-        }
-        if not version_by_journey:
-            return {}
-        entries = {
-            entry.version_id: entry
-            for entry in self._repositories.knowledge_base.published(
-                list(dict.fromkeys(version_by_journey.values()))
+        updated: list[Journey] = []
+        for journey in journeys:
+            changed = skip_links_when_alone(
+                journey,
+                has_other_recognised(journey, list(formulations.values())),
+                now,
             )
-        }
-        return {
-            journey_id: format_knowledge_entry(
-                entries[version_id], snapshot.tier, Tier.REFLECT
-            )
-            for journey_id, version_id in version_by_journey.items()
-            if version_id in entries
-        }
-
-    def _life_map_known(self, user_id: UUID) -> str:
-        """Write what Zeph knows of the User's life, by area, for the Meaning step.
-
-        Args:
-            user_id: The User.
-
-        Returns:
-            One line per life area written so far; "" for none.
-        """
-        names = {
-            details.area: details.name
-            for details in list_life_areas(self._repositories)
-        }
-        return "\n".join(
-            f"- {names.get(entry.area, entry.area.value)}: {entry.known}"
-            for entry in self._repositories.life_map.list_for_user(user_id)
-            if entry.known.strip()
-        )
+            if changed != journey:
+                self._repositories.journeys.save(changed)
+            updated.append(changed)
+        return updated

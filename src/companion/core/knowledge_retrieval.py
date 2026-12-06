@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Sequence
+from enum import StrEnum
 from uuid import UUID
 
 from companion.core.life_threads import recent_texts_to_search
@@ -52,17 +53,107 @@ def fuse_rankings(
     return [entries[version_id] for version_id in best_first[: max(limit, 0)]]
 
 
-def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) -> str:
-    """Write one knowledge entry for a prompt, with only the fields allowed.
+class KnowledgeField(StrEnum):
+    """A field of a knowledge entry that a prompt may be given."""
 
-    This is the only place knowledge fields are gated by Tier. Every Tier
-    gets the base fields (definition, explanation, mechanism, limitations,
-    claims and sources). The Reflect fields (`origins`,
-    `reflection_questions`, `misreadings`) are added when both the User's
-    Tier and the step include Reflect; the Act fields (`steps`, `dose`,
-    `signs_its_working`, `obstacles`) when both include Act. `not_when` is
-    always added: safety is never held back. It names the knowledge version,
-    so the Model Call Log shows which one a prompt used.
+    DEFINITION = "definition"
+    EXPLANATION = "explanation"
+    MECHANISM = "mechanism"
+    LIMITATIONS = "limitations"
+    APPLICABILITY = "applicability"
+    CLAIMS = "claims"
+    SOURCES = "sources"
+    ORIGINS = "origins"
+    REFLECTION_QUESTIONS = "reflection_questions"
+    MISREADINGS = "misreadings"
+    STEPS = "steps"
+    DOSE = "dose"
+    SIGNS_ITS_WORKING = "signs_its_working"
+    OBSTACLES = "obstacles"
+    NOT_WHEN = "not_when"
+
+
+BASE_FIELDS = frozenset(
+    {
+        KnowledgeField.DEFINITION,
+        KnowledgeField.EXPLANATION,
+        KnowledgeField.MECHANISM,
+        KnowledgeField.LIMITATIONS,
+        KnowledgeField.CLAIMS,
+        KnowledgeField.SOURCES,
+    }
+)
+REFLECT_FIELDS = frozenset(
+    {
+        KnowledgeField.ORIGINS,
+        KnowledgeField.REFLECTION_QUESTIONS,
+        KnowledgeField.MISREADINGS,
+    }
+)
+ACT_FIELDS = frozenset(
+    {
+        KnowledgeField.STEPS,
+        KnowledgeField.DOSE,
+        KnowledgeField.SIGNS_ITS_WORKING,
+        KnowledgeField.OBSTACLES,
+    }
+)
+
+
+def stage_fields(tier: Tier) -> frozenset[KnowledgeField]:
+    """List the Reflect and Act fields a Tier or stage includes.
+
+    Args:
+        tier: The Tier, or the deepest stage a step reads.
+
+    Returns:
+        The Reflect fields from Reflect, and the Act fields too in Act.
+    """
+    fields: set[KnowledgeField] = set()
+    if tier.includes(Tier.REFLECT):
+        fields |= REFLECT_FIELDS
+    if tier.includes(Tier.ACT):
+        fields |= ACT_FIELDS
+    return frozenset(fields)
+
+
+def fields_through(stage: Tier) -> frozenset[KnowledgeField]:
+    """List the fields a step reads when it reads every field up to a stage.
+
+    Args:
+        stage: The deepest stage whose fields it reads.
+
+    Returns:
+        The base fields, with the Reflect and Act fields the stage includes.
+    """
+    return BASE_FIELDS | stage_fields(stage)
+
+
+def allowed_fields(
+    tier: Tier, fields: frozenset[KnowledgeField]
+) -> frozenset[KnowledgeField]:
+    """Hold the fields a step reads to the User's Tier; safety always passes.
+
+    Args:
+        tier: The User's Tier.
+        fields: The fields the step reads.
+
+    Returns:
+        Those the Tier includes, plus `not_when`.
+    """
+    gated = REFLECT_FIELDS | ACT_FIELDS
+    return frozenset(
+        {*(fields - gated), *(fields & stage_fields(tier)), KnowledgeField.NOT_WHEN}
+    )
+
+
+def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) -> str:
+    """Write one knowledge entry for a prompt, every field up to a stage.
+
+    Every Tier gets the base fields (definition, explanation, mechanism,
+    limitations, claims and sources). The Reflect fields are added when both
+    the User's Tier and the step include Reflect, the Act fields when both
+    include Act; `not_when` always is.
 
     Args:
         entry: The published knowledge version.
@@ -72,61 +163,91 @@ def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) 
             reads only the base fields.
 
     Returns:
+        Its name, type and version, then each allowed field that is filled.
+    """
+    return format_knowledge_fields(entry, tier, fields_through(step_reads))
+
+
+def format_knowledge_fields(
+    entry: KnowledgeEntry, tier: Tier, fields: frozenset[KnowledgeField]
+) -> str:
+    """Write one knowledge entry for a prompt, with only the fields allowed.
+
+    This is the only place knowledge fields are gated by Tier: a field
+    reaches the prompt only when the step reads it and the User's Tier
+    includes its stage (Reflect for `origins`, `reflection_questions`,
+    `misreadings`; Act for `steps`, `dose`, `signs_its_working`,
+    `obstacles`). `not_when` is always added: safety is never held back. It
+    names the knowledge version, so the Model Call Log shows which one a
+    prompt used.
+
+    Args:
+        entry: The published knowledge version.
+        tier: The User's Tier.
+        fields: The fields the step reads.
+
+    Returns:
         Its name, type and version, then each allowed field that is filled,
         one per line or list.
     """
+    allowed = allowed_fields(tier, fields)
     framework = f", {entry.framework}" if entry.framework else ""
     lines = [
         f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
-        f"v{entry.version}{framework})",
-        f"What it is: {entry.definition}",
-        f"More about it: {entry.explanation}",
+        f"v{entry.version}{framework})"
     ]
-    if entry.mechanism:
+    if KnowledgeField.DEFINITION in allowed:
+        lines.append(f"What it is: {entry.definition}")
+    if KnowledgeField.EXPLANATION in allowed:
+        lines.append(f"More about it: {entry.explanation}")
+    if KnowledgeField.MECHANISM in allowed and entry.mechanism:
         lines.append(f"How it works: {entry.mechanism}")
-    if entry.limitations:
+    if KnowledgeField.LIMITATIONS in allowed and entry.limitations:
         lines.append(f"When it doesn't fit: {' '.join(entry.limitations)}")
-    if entry.claims:
+    if KnowledgeField.APPLICABILITY in allowed and entry.applicability:
+        lines.append(f"When it fits: {' '.join(entry.applicability)}")
+    if KnowledgeField.CLAIMS in allowed and entry.claims:
         lines.append("Claims:")
         lines.extend(
             f"- {claim.statement} ({claim.type}, "
             f"{claim.epistemic_status.replace('_', ' ')})"
             for claim in entry.claims
         )
-    if entry.sources:
+    if KnowledgeField.SOURCES in allowed and entry.sources:
         lines.append(f"Sources: {'; '.join(entry.sources)}")
-    if tier.includes(Tier.REFLECT) and step_reads.includes(Tier.REFLECT):
-        lines.extend(describe_reflect_fields(entry))
-    if tier.includes(Tier.ACT) and step_reads.includes(Tier.ACT):
-        lines.extend(describe_act_fields(entry))
+    lines.extend(describe_reflect_fields(entry, allowed))
+    lines.extend(describe_act_fields(entry, allowed))
     if entry.not_when:
         lines.append("Not right when:")
         lines.extend(f"- {note.situation}: {note.why}" for note in entry.not_when)
     return "\n".join(lines)
 
 
-def describe_reflect_fields(entry: KnowledgeEntry) -> list[str]:
+def describe_reflect_fields(
+    entry: KnowledgeEntry, allowed: frozenset[KnowledgeField]
+) -> list[str]:
     """Write an entry's Reflect fields: origins, reflection questions, misreadings.
 
     Args:
         entry: The published knowledge version.
+        allowed: The fields that may be written.
 
     Returns:
-        The lines for the fields that are filled; none if none are.
+        The lines for the allowed fields that are filled; none if none are.
     """
     lines: list[str] = []
-    if entry.origins:
+    if KnowledgeField.ORIGINS in allowed and entry.origins:
         lines.append("Origins:")
         lines.extend(
             f"- {origin.route}: {origin.looked_like}" for origin in entry.origins
         )
-    if entry.reflection_questions:
+    if KnowledgeField.REFLECTION_QUESTIONS in allowed and entry.reflection_questions:
         lines.append("Reflection questions:")
         lines.extend(
             f"- {question.question} (about {question.about})"
             for question in entry.reflection_questions
         )
-    if entry.misreadings:
+    if KnowledgeField.MISREADINGS in allowed and entry.misreadings:
         lines.append("Misreadings:")
         lines.extend(
             f"- {misreading.misreading} What it says instead: {misreading.correction}"
@@ -135,31 +256,34 @@ def describe_reflect_fields(entry: KnowledgeEntry) -> list[str]:
     return lines
 
 
-def describe_act_fields(entry: KnowledgeEntry) -> list[str]:
+def describe_act_fields(
+    entry: KnowledgeEntry, allowed: frozenset[KnowledgeField]
+) -> list[str]:
     """Write an entry's Act fields: steps, dose, signs it's working, obstacles.
 
     Args:
         entry: The published knowledge version.
+        allowed: The fields that may be written.
 
     Returns:
-        The lines for the fields that are filled; none if none are.
+        The lines for the allowed fields that are filled; none if none are.
     """
     lines: list[str] = []
-    if entry.steps:
+    if KnowledgeField.STEPS in allowed and entry.steps:
         lines.append("Steps:")
         lines.extend(
             f"{number}. {step.do} ({step.how_long}). Notice: {step.notice}"
             for number, step in enumerate(entry.steps, start=1)
         )
-    if entry.dose is not None:
+    if KnowledgeField.DOSE in allowed and entry.dose is not None:
         lines.append(
             f"Dose: {entry.dose.how_long}, {entry.dose.how_often}; try it for "
             f"{entry.dose.try_for}"
         )
-    if entry.signs_its_working:
+    if KnowledgeField.SIGNS_ITS_WORKING in allowed and entry.signs_its_working:
         lines.append("Signs it's working:")
         lines.extend(f"- {sign}" for sign in entry.signs_its_working)
-    if entry.obstacles:
+    if KnowledgeField.OBSTACLES in allowed and entry.obstacles:
         lines.append("Obstacles:")
         lines.extend(
             f"- {obstacle.obstacle}: {obstacle.feels_like} Way through: "

@@ -268,6 +268,20 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def judge_journeys(self) -> None:
+        """Run the Conversation-end Journey judging step alone, on the newest one.
+
+        It judges the Journey steps raised in the made-up User's latest
+        Conversation as it does after the quiet gap, in its own
+        Conversation-end trace, with the Eval database's Platform Settings,
+        and applies the result. No other Conversation-end step runs.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
     def keep_formulations(self) -> None:
         """Run the Conversation-end Formulation step alone, for the made-up User.
 

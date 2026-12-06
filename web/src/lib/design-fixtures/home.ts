@@ -9,6 +9,30 @@ import { alex } from "@/lib/design-fixtures/shell";
  */
 const home: Home = {
   tier: "understand",
+  journeys: [
+    {
+      id: "design-journey-1",
+      stage: "reflect",
+      next_step: "origins",
+      hypothesis:
+        "Resting may feel risky because staying busy keeps the worry about falling behind quiet.",
+    },
+  ],
+  recognised: [
+    {
+      id: "design-recognised-1",
+      hypothesis:
+        "Resting may feel risky because staying busy keeps the worry about falling behind quiet.",
+      recognised_at: "2026-11-12T21:00:00+08:00",
+    },
+  ],
+  reflections: [
+    {
+      id: "design-reflection-1",
+      text: "I treat rest like something I have to earn first, and I'm the one setting the price.",
+      created_at: "2026-11-15T21:00:00+08:00",
+    },
+  ],
   name: alex.name,
   time_zone: alex.time_zone,
   telegram_connection: {
@@ -85,4 +109,5 @@ const home: Home = {
  */
 export const homeFixtures: Partial<ApiClient> = {
   getHome: async () => home,
+  deleteReflection: async () => undefined,
 };

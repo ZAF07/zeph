@@ -32,7 +32,10 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
-from companion.adapters.postgres.journeys import PostgresJourneyRepository
+from companion.adapters.postgres.journeys import (
+    PostgresJourneyRepository,
+    PostgresReflectionRepository,
+)
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
     check_in_kinds,
@@ -68,6 +71,7 @@ from companion.adapters.postgres.tables import (
     pending_auth_account_deletions,
     personal_stickers,
     platform_settings,
+    reflections,
     reply_plans,
     safeguard_events,
     shared_photos,
@@ -1017,6 +1021,14 @@ class PostgresUserRepository:
                     .group_by(journeys.c.user_id)
                 )
             }
+            reflection_counts = {
+                counted.user_id: counted.how_many
+                for counted in connection.execute(
+                    select(
+                        reflections.c.user_id, func.count().label("how_many")
+                    ).group_by(reflections.c.user_id)
+                )
+            }
         return [
             UserOverview(
                 user=_to_user(row),
@@ -1031,6 +1043,7 @@ class PostgresUserRepository:
                 formulation_counts=formulation_counts.get(row.id, {}),
                 journey_counts=journey_counts.get(row.id, {}),
                 journey_steps_reached=steps_reached.get(row.id, 0),
+                reflection_count=reflection_counts.get(row.id, 0),
             )
             for row in rows
         ]
@@ -3311,6 +3324,37 @@ class PostgresLifeThreadRepository:
         with self._database.connect() as connection:
             rows = connection.execute(statement).all()
         return [_to_life_thread(row) for row in rows]
+
+    def closest_with_closeness(
+        self, user_id: UUID, embedding: list[float]
+    ) -> tuple[LifeThread, float] | None:
+        """Find a User's one Thread closest in meaning, and how close it is.
+
+        Threads with no embedding are never found.
+
+        Args:
+            user_id: The User's ID; only their Threads are searched.
+            embedding: What the Threads are compared with.
+
+        Returns:
+            The closest Thread and its closeness, from 0 to 1 (cosine
+            similarity); None when they have no Thread with an embedding.
+        """
+        distance = life_threads.c.embedding.cosine_distance(embedding)
+        statement: Select[Any] = (
+            select(*LIFE_THREAD_COLUMNS, distance.label("distance"))
+            .where(
+                life_threads.c.user_id == user_id,
+                life_threads.c.embedding.is_not(None),
+            )
+            .order_by(distance, life_threads.c.started_at)
+            .limit(1)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        if not rows:
+            return None
+        return _to_life_thread(rows[0]), 1 - float(rows[0].distance)
 
 
 class PostgresLifeMapRepository:
@@ -7415,6 +7459,7 @@ def _build_repositories(
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),
         journeys=PostgresJourneyRepository(database),
+        reflections=PostgresReflectionRepository(database),
         observations=PostgresObservationRepository(database),
         patterns=PostgresPatternRepository(database),
         formulations=PostgresFormulationRepository(database),

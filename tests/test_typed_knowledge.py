@@ -109,8 +109,16 @@ def test_the_loader_writes_each_types_fields_and_the_links(
     assert mechanism.origins[0] == KnowledgeOrigin(
         route="Growing up around a lot of worry",
         looked_like=example_item()["version"]["origins"][0]["looked_like"],
+        fact_check_id="FC-004",
     )
     assert len(mechanism.origins) == 2
+    [origins_claim] = [
+        claim for claim in mechanism.claims if claim.fact_check_id == "FC-004"
+    ]
+    assert origins_claim.statement.startswith(
+        "Catastrophic thinking is thought to grow out of earlier experiences"
+    )
+    assert mechanism.applicability == tuple(example_item()["version"]["applicability"])
     assert (mechanism.steps, mechanism.dose, mechanism.not_when) == ((), None, ())
     assert (concept.slug, concept.type) == (CONCEPT, KnowledgeType.CONCEPT)
     assert concept.reflection_questions[0] == ReflectionQuestion(

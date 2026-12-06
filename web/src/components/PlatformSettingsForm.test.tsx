@@ -135,6 +135,7 @@ const settings: AdminSettings = {
   journey_asks_per_week: seeded(3),
   journey_pause_after_no_days: seeded(30),
   journey_follow_up_check_in_window_hours: seeded(24),
+  journey_origins_closeness_percent: seeded(60),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",

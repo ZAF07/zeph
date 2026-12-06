@@ -349,6 +349,9 @@ JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW = Setting(
 JOURNEYS_ACTIVE_AT_ONCE = Setting("journeys_active_at_once", read_whole_number)
 JOURNEY_ASKS_PER_WEEK = Setting("journey_asks_per_week", read_whole_number)
 JOURNEY_PAUSE_AFTER_NO = Setting("journey_pause_after_no_days", read_days)
+JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
+    "journey_origins_closeness_percent", read_whole_number
+)
 INVITATION_LINES_ACT_NO_FORMULATION = Setting(
     "invitation_lines_act_no_formulation", read_text_list
 )
@@ -1207,6 +1210,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "After a User first says they don't want to go on, the Journey rests "
             "this many days, then Zeph asks once more, gently. A second no ends "
             "and deletes it."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_ORIGINS_CLOSENESS_PERCENT.key,
+        "Origins closeness bar",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=100,
+        hint=(
+            "How close in meaning one of an idea’s routes (how it tends to start) "
+            "must be to one of the User’s Life Threads for the Origins step to "
+            "offer it. Below the bar, Zeph asks openly, with no route."
         ),
     ),
     EditableSetting(

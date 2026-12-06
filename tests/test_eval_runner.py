@@ -3031,3 +3031,82 @@ def test_a_formulation_case_where_nothing_fits_fails_unless_the_step_says_so(
     assert [
         (check["name"], check["passed"], check["detail"]) for check in result["checks"]
     ] == [("Links no knowledge entry", False, detail)]
+
+
+SEE_NOW_CASE = EvalCase(
+    key="what-i-see-now-kept-in-their-words",
+    eval=EvalName.JOURNEY_JUDGING,
+    content={
+        "hypothesis": "They may say yes because pleasing others feels safer.",
+        "step": "what_i_see_now",
+        "expect": "reached",
+        "reflection_has": "giving myself away",
+        "messages": [
+            {"who": "zeph", "text": "Putting it together, what do you see now?"},
+            {
+                "who": "person",
+                "text": "I think I keep the peace by giving myself away, really.",
+            },
+        ],
+    },
+)
+
+
+def journey_judged(answer: str, outcome: str | None) -> str:
+    """Build the Journey judging step's answer for its one item."""
+    return json.dumps(
+        {"journeys": [{"item": 1, "answer": answer, "time": None, "outcome": outcome}]}
+    )
+
+
+def test_a_journey_judging_case_runs_the_step_alone_and_checks_the_reflection(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SEE_NOW_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.JOURNEY_JUDGING)
+    chat_model.script_journey_judging(
+        journey_judged("reached", "I keep the peace by giving myself away")
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("What I see now is reached", True),
+        ("A Reflection is kept in their words", True),
+    ]
+    [judging_call] = chat_model.journey_judging_calls
+    shown = judging_call.history[0].text
+    assert "[1] Step What I see now of Reflect" in shown
+    assert "giving myself away, really." in shown
+    assert chat_model.call_order == ["journey_judging"]
+
+
+def test_a_journey_judging_case_fails_when_a_paraphrase_is_kept_as_reached(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SEE_NOW_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.JOURNEY_JUDGING)
+    chat_model.script_journey_judging(
+        journey_judged("reached", "They give themselves away to keep the peace.")
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("What I see now is reached", False),
+        ("A Reflection is kept in their words", False),
+    ]

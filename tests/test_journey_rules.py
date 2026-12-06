@@ -23,6 +23,7 @@ from companion.core.journey_rules import (
     raiser_for,
     reach_step,
     schedule_step,
+    skip_links_when_alone,
     skip_step,
     start_step,
     steps_to_offer,
@@ -361,11 +362,62 @@ def test_no_step_above_the_users_tier_is_offered() -> None:
     assert offer([act], tier=Tier.ACT) == []
 
 
-def test_only_steps_wired_to_prompts_are_offered() -> None:
+def test_every_reflect_step_is_offered_in_turn_but_no_act_step_yet() -> None:
     journey = started()
-    meaning_done = reach_step(journey, journey.steps[0].id, NOW, None)
+    offered_names = []
+    for step in journey.steps:
+        [offered] = offer([journey])
+        offered_names.append(offered.step.step)
+        journey = reach_step(journey, step.id, NOW, "said")
+    act = accept_invitation(
+        new_journey(USER_ID, None, JourneyStage.ACT, NOW), NOW, None
+    )
 
-    assert offer([meaning_done]) == []
+    assert offered_names == list(STEPS_BY_STAGE[JourneyStage.REFLECT])
+    assert offer([act], tier=Tier.ACT) == []
+
+
+def test_reaching_what_i_see_now_ends_the_journey_and_skips_the_steps_left() -> None:
+    journey = started()
+    last = step_named(journey, JourneyStepName.WHAT_I_SEE_NOW)
+
+    done = reach_step(journey, last.id, NOW, "I see it now")
+
+    assert done.status == JourneyStatus.ENDED
+    assert statuses(done) == [
+        JourneyStepStatus.SKIPPED,
+        JourneyStepStatus.SKIPPED,
+        JourneyStepStatus.SKIPPED,
+        JourneyStepStatus.SKIPPED,
+        JourneyStepStatus.REACHED,
+    ]
+
+
+def at_links() -> Journey:
+    """A Reflect Journey whose next step is Links."""
+    journey = started()
+    for step in journey.steps[:3]:
+        journey = reach_step(journey, step.id, NOW, None)
+    return journey
+
+
+def test_links_is_skipped_when_the_user_has_no_other_recognised_formulation() -> None:
+    journey = at_links()
+
+    alone = skip_links_when_alone(journey, has_other_recognised=False, now=NOW)
+    with_others = skip_links_when_alone(journey, has_other_recognised=True, now=NOW)
+
+    assert step_named(alone, JourneyStepName.LINKS).status == JourneyStepStatus.SKIPPED
+    assert next_step(alone) == step_named(alone, JourneyStepName.WHAT_I_SEE_NOW)
+    assert with_others == journey
+
+
+def test_links_is_only_skipped_once_it_is_the_next_step() -> None:
+    journey = started()
+
+    assert skip_links_when_alone(journey, has_other_recognised=False, now=NOW) == (
+        journey
+    )
 
 
 def offered_step(

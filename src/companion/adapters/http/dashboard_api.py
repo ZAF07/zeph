@@ -21,6 +21,8 @@ from companion.core.models import (
     ConnectionTokenStatus,
     DaySummary,
     Directness,
+    JourneyStage,
+    JourneyStepName,
     LifeArea,
     LifeThread,
     MemoryGroup,
@@ -224,6 +226,31 @@ class HomeCheckInsResponse(BaseModel):
     last_sent: RecentCheckInResponse | None
 
 
+class HomeJourneyResponse(BaseModel):
+    """An active Journey on Home: its stage, next step and possible reason."""
+
+    id: str
+    stage: JourneyStage
+    next_step: JourneyStepName
+    hypothesis: str
+
+
+class RecognisedFormulationResponse(BaseModel):
+    """A possible reason the User recognised about themselves."""
+
+    id: str
+    hypothesis: str
+    recognised_at: datetime
+
+
+class ReflectionResponse(BaseModel):
+    """What the User said they now see, in their own words."""
+
+    id: str
+    text: str
+    created_at: datetime
+
+
 class HomeResponse(BaseModel):
     """What the Dashboard home shows a User."""
 
@@ -236,6 +263,9 @@ class HomeResponse(BaseModel):
     goals: list[MemoryItemResponse]
     recently_remembered: list[RememberedItemResponse]
     tier: Tier
+    journeys: list[HomeJourneyResponse]
+    recognised: list[RecognisedFormulationResponse]
+    reflections: list[ReflectionResponse]
 
 
 class MemoryItemsResponse(BaseModel):
@@ -757,6 +787,32 @@ def build_dashboard_api_router(
                 for remembered in home.recently_remembered
             ],
             tier=home.tier,
+            journeys=[
+                HomeJourneyResponse(
+                    id=str(journey.id),
+                    stage=journey.stage,
+                    next_step=journey.next_step,
+                    hypothesis=journey.hypothesis,
+                )
+                for journey in home.journeys
+            ],
+            recognised=[
+                RecognisedFormulationResponse(
+                    id=str(formulation.id),
+                    hypothesis=formulation.hypothesis,
+                    recognised_at=formulation.recognised_at,
+                )
+                for formulation in home.recognised
+                if formulation.recognised_at is not None
+            ],
+            reflections=[
+                ReflectionResponse(
+                    id=str(reflection.id),
+                    text=reflection.text,
+                    created_at=reflection.created_at,
+                )
+                for reflection in home.reflections
+            ],
         )
 
     @router.get("/me")
@@ -1169,6 +1225,27 @@ def build_dashboard_api_router(
             CoreError: 404 if the User has no such Pattern.
         """
         user_memory_service.delete_pattern(user.id, pattern_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @router.delete(
+        "/reflections/{reflection_id}", status_code=status.HTTP_204_NO_CONTENT
+    )
+    def delete_reflection(
+        user: Annotated[User, Depends(current_user)], reflection_id: UUID
+    ) -> Response:
+        """Delete one of the User's Reflections.
+
+        Args:
+            user: The signed-in User.
+            reflection_id: The Reflection's ID.
+
+        Returns:
+            An empty response.
+
+        Raises:
+            CoreError: 404 if the User has no such Reflection.
+        """
+        user_memory_service.delete_reflection(user.id, reflection_id)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     @router.get("/life-map")

@@ -357,6 +357,11 @@ const fieldSections: {
         label: "Hours a Check-in waits after a Follow-up",
         unit: "hours",
       },
+      {
+        key: "journey_origins_closeness_percent",
+        label: "Origins closeness bar",
+        unit: "%",
+      },
     ],
   },
   {

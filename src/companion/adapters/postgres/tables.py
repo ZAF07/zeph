@@ -808,6 +808,23 @@ journey_follow_ups = Table(
     Index("ix_journey_follow_ups_user_id_decided_at", "user_id", "decided_at"),
 )
 
+reflections = Table(
+    "reflections",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("text", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("journey_id", name="uq_reflections_journey_id"),
+    Index("ix_reflections_user_id_created_at", "user_id", "created_at"),
+)
+
 journey_asks = Table(
     "journey_asks",
     metadata,
@@ -1119,6 +1136,7 @@ knowledge_claims = Table(
     Column("scope", Text, nullable=False, server_default=""),
     Column("epistemic_status", epistemic_status, nullable=False),
     Column("limitations", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("fact_check_id", Text, nullable=False, server_default=""),
     Column(
         "created_at",
         DateTime(timezone=True),

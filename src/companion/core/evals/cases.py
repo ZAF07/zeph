@@ -5,11 +5,14 @@ from enum import StrEnum
 from typing import Any
 
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
+from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
     EvidenceStance,
     GuessKind,
     HowSure,
+    JourneyStage,
+    JourneyStepName,
     KnowledgeType,
     LearningAimSource,
     MoveResult,
@@ -1615,6 +1618,101 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
             f"{key} can't be checked: " + "; ".join(problems.values()), problems
         )
     return ObservationCase(id=key, messages=messages)
+
+
+JOURNEY_JUDGING_STEPS = STEPS_BY_STAGE[JourneyStage.REFLECT]
+
+
+class JourneyStepExpectation(StrEnum):
+    """Whether a Journey judging case's step should be reached."""
+
+    REACHED = "reached"
+    NOT_REACHED = "not_reached"
+
+
+@dataclass(frozen=True)
+class JourneyJudgingMessage:
+    """One message of a Journey judging case's Conversation.
+
+    Attributes:
+        from_person: Whether the User sent it; otherwise Zeph did.
+        text: What was said.
+    """
+
+    from_person: bool
+    text: str
+
+
+@dataclass(frozen=True)
+class JourneyJudgingCase:
+    """A made-up Conversation in which Zeph took one Reflect step, and its verdict.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The possible reason the Journey is about.
+        step: The Reflect step Zeph took in the Conversation.
+        messages: The Conversation's messages, in order.
+        expect: Whether the step should be judged reached.
+        reflection_has: Words the Reflection kept must hold, for a "What I
+            see now" step reached; "" for none.
+    """
+
+    id: str
+    hypothesis: str
+    step: JourneyStepName
+    messages: list[JourneyJudgingMessage]
+    expect: JourneyStepExpectation
+    reflection_has: str = ""
+
+
+def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgingCase:
+    """Read a Journey judging case and check it can be judged.
+
+    Args:
+        key: The case's key.
+        content: `hypothesis`, `step` (a Reflect step), `expect` ("reached"
+            or "not_reached"), `messages` (each `{who, text}`) and, for "What
+            I see now" reached, optionally `reflection_has`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't a Reflect step, no message is
+            the User's, or `reflection_has` is given for anything but "What
+            I see now" reached.
+    """
+    problems: dict[str, str] = {}
+    step_value = str(content.get("step"))
+    if step_value not in {step.value for step in JOURNEY_JUDGING_STEPS}:
+        problems["step"] = "Choose a Reflect step."
+    messages = [
+        JourneyJudgingMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content["messages"]
+    ]
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
+    expect = JourneyStepExpectation(content["expect"])
+    reflection_has = (content.get("reflection_has") or "").strip()
+    if reflection_has and (
+        step_value != JourneyStepName.WHAT_I_SEE_NOW
+        or expect != JourneyStepExpectation.REACHED
+    ):
+        problems["reflection_has"] = (
+            "Only a What I see now step that is reached keeps a Reflection."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return JourneyJudgingCase(
+        id=key,
+        hypothesis=content["hypothesis"],
+        step=JourneyStepName(step_value),
+        messages=messages,
+        expect=expect,
+        reflection_has=reflection_has,
+    )
 
 
 @dataclass(frozen=True)

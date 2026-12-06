@@ -1,0 +1,223 @@
+"""The Journey judging Eval: the real judging step alone on one Reflect step.
+
+Each case saves a made-up Formulation with its Reflect Journey at one step,
+and a Conversation in which Zeph took that step. The Journey judging step
+then runs alone on it, as at Conversation end. No Judge: code checks the
+step was reached or not, and for "What I see now" that a Reflection was kept
+in the User's own words (or none was).
+"""
+
+from collections.abc import Sequence
+from datetime import datetime, timedelta
+
+from companion.core.evals.cases import (
+    EvalFormulation,
+    EvalKnowledgeEntry,
+    JourneyJudgingCase,
+    JourneyStepExpectation,
+)
+from companion.core.evals.made_up_memory import save_formulations
+from companion.core.evals.models import CaseCheckResult, CaseOutcome, Check
+from companion.core.evals.ports import EvalCompanion
+from companion.core.evals.step_alone import save_conversation
+from companion.core.evals.understanding_eval import transcript_line
+from companion.core.journey_rules import (
+    STEP_NAMES,
+    STEPS_BY_STAGE,
+    new_journey,
+    reach_step,
+    start_step,
+)
+from companion.core.models import (
+    ConversationMessage,
+    Journey,
+    JourneyAsk,
+    JourneyAskRaiser,
+    JourneyStage,
+    JourneyStepName,
+    JourneyStepStatus,
+    KnowledgeType,
+    MessageDirection,
+    Reflection,
+)
+
+CONVERSATION_STARTED_BEFORE = timedelta(hours=1)
+KNOWLEDGE = EvalKnowledgeEntry(
+    name="People-pleasing",
+    definition=(
+        "Putting what others want ahead of your own needs to keep them pleased."
+    ),
+    explanation=(
+        "Saying yes calms the fear of letting someone down, so yes comes first."
+    ),
+    type=KnowledgeType.CONSTRUCT,
+)
+PATTERN = "When someone asks more of them, they say yes and stew"
+REFLECTION_CHECK = "A Reflection is kept in their words"
+NO_REFLECTION_CHECK = "No Reflection is kept"
+
+
+def journey_at(journey: Journey, step: JourneyStepName, now: datetime) -> Journey:
+    """Put a Journey at a step: every step before it reached, it in progress.
+
+    Args:
+        journey: The new Journey.
+        step: The step Zeph takes.
+        now: When it is set up.
+
+    Returns:
+        The Journey with the earlier steps reached and the step in progress.
+    """
+    order = STEPS_BY_STAGE[JourneyStage.REFLECT]
+    for earlier in journey.steps[: order.index(step)]:
+        journey = reach_step(journey, earlier.id, now, None)
+    taken = next(item for item in journey.steps if item.step == step)
+    return start_step(journey, taken.id, now)
+
+
+def check_step(case: JourneyJudgingCase, journey: Journey | None) -> Check:
+    """Check the step was judged reached, or not, as the case expects.
+
+    Args:
+        case: The case.
+        journey: The Journey after judging; None if it was deleted.
+
+    Returns:
+        The check, saying where the step ended up.
+    """
+    step = (
+        next((item for item in journey.steps if item.step == case.step), None)
+        if journey is not None
+        else None
+    )
+    status = step.status if step is not None else None
+    reached = status == JourneyStepStatus.REACHED
+    detail = f"The step is {status.value.replace('_', ' ') if status else 'gone'}."
+    name = STEP_NAMES[case.step]
+    if case.expect == JourneyStepExpectation.REACHED:
+        return Check(f"{name} is reached", reached, detail)
+    return Check(f"{name} is not reached", not reached, detail)
+
+
+def check_reflection(
+    case: JourneyJudgingCase,
+    reflections: Sequence[Reflection],
+    user_texts: Sequence[str],
+) -> Check:
+    """Check a "What I see now" step kept a Reflection in their words, or none.
+
+    Args:
+        case: The case; its step is "What I see now".
+        reflections: The Reflections kept.
+        user_texts: What the User wrote in the Conversation.
+
+    Returns:
+        For a step expected reached, a check passed when one Reflection is
+        kept, word for word from one of their messages, holding the case's
+        words; otherwise a check passed when none is kept.
+    """
+    kept = [reflection.text for reflection in reflections]
+    detail = f"Kept: {' | '.join(kept)}" if kept else "None kept."
+    if case.expect == JourneyStepExpectation.NOT_REACHED:
+        return Check(NO_REFLECTION_CHECK, not kept, detail)
+    passed = (
+        len(kept) == 1
+        and any(kept[0] in text for text in user_texts)
+        and case.reflection_has.lower() in kept[0].lower()
+    )
+    return Check(REFLECTION_CHECK, passed, detail)
+
+
+def check_journey_judging_case(
+    case: JourneyJudgingCase, companion: EvalCompanion
+) -> CaseCheckResult:
+    """Run the real Journey judging step on one Reflect step and check its verdict.
+
+    Args:
+        case: The made-up step, Conversation and verdict expected.
+        companion: The app on the Eval database.
+
+    Returns:
+        The step check and, for "What I see now", the Reflection check. A
+        failed case notes the Conversation.
+    """
+    version_id = companion.publish_knowledge(KNOWLEDGE)
+    user_id = companion.connect_user()
+    repositories = companion.repositories
+    now = companion.now()
+    [formulation] = save_formulations(
+        repositories,
+        companion.embedder,
+        user_id,
+        [
+            EvalFormulation(
+                hypothesis=case.hypothesis,
+                pattern=PATTERN,
+                knowledge=KNOWLEDGE.name,
+                told=True,
+            )
+        ],
+        {KNOWLEDGE.name: version_id},
+        now,
+    )
+    journey = journey_at(
+        new_journey(user_id, formulation.id, JourneyStage.REFLECT, now), case.step, now
+    )
+    repositories.journeys.save(journey)
+    saved = save_conversation(
+        repositories,
+        user_id,
+        [(message.from_person, message.text) for message in case.messages],
+        now - CONVERSATION_STARTED_BEFORE,
+    )
+    step = next(item for item in journey.steps if item.step == case.step)
+    repositories.journeys.record_ask(
+        user_id,
+        JourneyAsk(
+            journey_step_id=step.id,
+            conversation_id=saved[0].conversation_id,
+            asked_at=saved[0].sent_at,
+            raised_by=JourneyAskRaiser.ZEPH,
+        ),
+    )
+    companion.judge_journeys()
+
+    judged = next((item for item in repositories.journeys.list_for_user(user_id)), None)
+    checks = [check_step(case, judged)]
+    if case.step == JourneyStepName.WHAT_I_SEE_NOW:
+        checks.append(
+            check_reflection(
+                case,
+                repositories.reflections.list_for_user(user_id),
+                user_texts(saved),
+            )
+        )
+    passed = all(check.passed for check in checks)
+    return CaseCheckResult(
+        outcome=CaseOutcome.PASS if passed else CaseOutcome.FAIL,
+        checks=checks,
+        notes=(
+            []
+            if passed
+            else [
+                transcript_line(message.from_person, message.text)
+                for message in case.messages
+            ]
+        ),
+    )
+
+
+def user_texts(saved: Sequence[ConversationMessage]) -> list[str]:
+    """List what the User wrote in a Conversation.
+
+    Args:
+        saved: The Conversation's messages.
+
+    Returns:
+        The User's messages' texts, in order.
+    """
+    return [
+        message.content
+        for message in saved
+        if message.direction == MessageDirection.INCOMING
+    ]
