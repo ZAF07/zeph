@@ -1,0 +1,2213 @@
+{
+  "framework": {
+    "slug": "acceptance-and-commitment-therapy",
+    "name": "Acceptance and commitment therapy",
+    "domain": "psychology",
+    "description": "An approach proposing that much suffering comes from struggling with or avoiding painful thoughts, feelings and memories, and from getting caught up in thoughts as if they were literal truths. Avoidance gives short-term relief but narrows life away from what a person values.",
+    "purpose": "Notice where a person avoids inner experiences or is ruled by a thought, at what cost to what they care about, and explore whether making room for discomfort and acting on their values would open their life up again.",
+    "limitations": "Does not say a thought is true or false, and is not a reason to accept situations that are harmful or should be changed. Some avoidance is sensible. Its processes (such as 'psychological flexibility') are broad and hard to measure. A person's values are theirs to name; Zeph should not assume what they are."
+  },
+  "item": {
+    "slug": "values-clarification",
+    "name": "Values clarification",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Getting clear on what matters to you in each part of life (such as family, friends, work, health, learning and community), and how far your recent actions fit it, so it can guide what you do next. In acceptance and commitment therapy (ACT, an approach about making room for hard feelings while acting on what you care about), values are chosen directions, like \"being a patient friend\": not goals you can finish, rules you must obey, or nice things you repeat about yourself.",
+    "explanation": "From the inside it often starts as a vague sense of drifting, being busy with things that don't feel like yours, or not knowing what to base a choice on. The practice slows this down: rate how much each part of life matters, notice where last week's actions didn't match, put one area into your own words, and try one small step that fits it. People sometimes pick values to please others or because they feel they should, so the wording matters: \"being a patient, present friend\" is a value; \"having lots of friends\" or \"being praised\" is not. Zeph could explore which parts of life the person cares about most, where their week actually went, whether a value feels like their own or like a duty, and what one small step this week could look like. The person names their values; Zeph never supplies them.",
+    "mechanism": "How it works is not settled. On the view of acceptance and commitment therapy (ACT, a talking therapy about making room for hard feelings while acting on what you care about), clear values give a reason to make room for discomfort, so people may be more willing to feel fear or pain when it serves something they care about; in short lab tasks, mostly with students, a values exercise helped people keep a hand in cold water longer. A neighbouring idea, self-affirmation theory, holds that writing about a core value widens your sense of self so one threat matters less; this is its developers' view. Acting seems to matter more than naming: in one trial, reflecting on a valued area without acting changed nothing, while doing one planned action brought small gains in well-being that lasted about 2 weeks and were gone by 3.",
+    "components": [
+      {
+        "name": "Naming what matters",
+        "description": "Rating how much each part of life matters to you, then putting one area into your own words as a quality of your own actions, not an outcome or praise."
+      },
+      {
+        "name": "Seeing the gap",
+        "description": "Rating how far your actions in the past week fitted each area that matters, to notice where they drifted apart, without telling yourself off."
+      },
+      {
+        "name": "One step towards it",
+        "description": "Choosing and doing one small action that serves the value, then looking back on it; acting, not just naming, seems to be the part that counts."
+      }
+    ],
+    "indicators": [
+      "says they feel lost, or don't know what they want from their life",
+      "says they are busy all the time but none of it feels like it matters",
+      "keeps doing what others expect or will approve of, and can't say what they themselves care about",
+      "faces a big choice, like a job, a move or a relationship, and says they don't know what to base it on",
+      "avoids something that matters to them, like seeing a friend, applying for a course or a health step, to dodge the anxious feeling, and says it is costing them",
+      "says a part of life matters a lot, like friends or family, but admits they did almost nothing for it this week"
+    ],
+    "applicability": [
+      "When someone says they feel lost or are drifting, or are busy all the time with things that don't feel like they matter, and wants a clearer sense of direction. A 2026 review of 50 trials, read from its abstract only, found values clarification can lift positive feelings, closeness to others and a sense of meaning, mostly in low to moderate quality studies.",
+      "When someone faces a decision, like a job, a move or how to spend their time, and doesn't know what to base it on. Values help pick which goals to chase; in one small trial with students, values work added to goal setting raised grades when goal setting alone did not.",
+      "When someone keeps avoiding something that matters to them (a friend, a course, a health step) to dodge an uncomfortable feeling, and says it is costing them. In acceptance and commitment therapy (ACT, a talking therapy about making room for hard feelings while acting on what you care about), values are the reason to make room for discomfort, and short lab studies (two cold-water pain trials and a lab meta-analysis) found a values exercise helped people stay with discomfort longer. This is short-term lab evidence, not proof it changes avoidance in daily life.",
+      "When someone mostly does what others expect or will approve of and can't say what they want themselves. This fit is a theory from the practice's design: ACT separates values held to win approval from your own, and in surveys and goal studies, values and goals held for your own reasons go with feeling better. No study has tested values work on people-pleasing, and results on whether reflecting on values stops people going along with others are mixed, so Zeph offers it lightly.",
+      "When someone seems to treat their values as simply handed to them (\"that's just what you do\"), as a philosophical parallel only: on Beauvoir's view, taking values as given is a common way of hiding from your own freedom, and on Sartre's view values are made by choosing. No study links the practice to this. Zeph also watches for the opposite trap Sartre named: turning a value into a fixed identity (\"I'm just an honest person\")."
+    ],
+    "limitations": [
+      "The gains are small and short. In the one preregistered trial, well-being rose a little at 1 week compared with reflecting only (d = 0.30) or doing nothing (d = 0.27), was still a little ahead at 2 weeks, and the difference was gone by 3 weeks; the d = .39 sometimes quoted is the change within the action group, not a comparison with the other groups. The 2026 review of 50 trials was read from its abstract only: its doses, effect sizes, study risks and any harms were not seen, and most of its studies were low to moderate quality. Zeph never promises a lasting change.",
+      "Values work is rarely tested on its own for real-life problems. Studies with people in treatment use it inside full acceptance and commitment therapy (ACT, a talking therapy about making room for hard feelings while acting on what you care about) over 6 to 21 sessions with a therapist, lab tests are short and mostly with students, and nearly all outcomes are self-report. In the 2026 review, anxiety and depression were among the outcomes least likely to improve. Zeph never presents it as a treatment for low mood or anxiety.",
+      "Values are hard to measure: the main questionnaire's life areas are not complete, its answers are easy to fake, and experts say no measure fully captures valuing. In group-centred cultures, what a person cares about may be bound up with family or community, and those are values too. Zeph never assumes values must be individual, and never assumes what someone's values are.",
+      "Correction to a common belief: \"once you know your values, life sorts itself out.\" Naming values alone did little in trials; benefits came when people acted on them, and faded within weeks. In one small therapy study, more acting on values, not rating them as more important, went with less distress; in a diary study the link ran both ways.",
+      "Correction to a common belief: \"clarifying values means discovering your one true inner self.\" This is a difference in views, not a test result: in ACT, values are chosen and held as directions, and on Sartre's view they are made through what you do, not found ready-made.",
+      "Correction to a common belief: \"saying affirmations in the mirror is the same thing.\" Repeating flattering sentences is not values work; in two experiments, people with low self-esteem who repeated \"I'm a lovable person\" felt worse. Self-affirmation in research means reflecting on values you already hold.",
+      "Correction to a common belief: \"a 15-minute values essay closes achievement gaps.\" This is contested. Early school studies of short values writing reported large gains, but a large replication found no effect, a reanalysis found no gain for women, and a meta-analysis of 58 studies found a small effect only for students whose identity felt threatened.",
+      "Often confused with goal setting: goals can be finished (\"get a degree\"), while values are ongoing directions (\"keep learning\") that help pick which goals to pursue. It is also not gratitude practice, which notices what is good now; values work looks at what you want to stand for and do.",
+      "Self-affirmation is a cousin from social psychology, not the same practice: a short writing task about a core value, used to soften a threat. In studies it had small effects on taking in health messages and on later health behaviour, and in one lab study went with lower stress-hormone responses. Zeph doesn't treat these as results for values clarification.",
+      "The same name is used for other things: \"values clarification methods\" in medical decision aids help a patient weigh treatment options, and a 1970s school curriculum by Raths, Harmin and Simon was critically reviewed in 1978. Neither is this practice.",
+      "The philosophy here is views and labelled parallels, not evidence, and not what ACT says. On Sartre's view values are made by choosing and acting. Beauvoir saw taking values as simply given as a common form of bad faith (hiding from your own freedom), and noted everyone starts as a child handed values ready-made, through no fault of their own. As a parallel, Aristotle compared knowing life's highest good to archers having a target, but grounded the good in human nature, not personal choice; the approved eudaimonia item covers his view, so Zeph doesn't repeat it here.",
+      "Values work could feed a trap Sartre named: treating a value as a fixed identity (\"I'm just an honest person\"). On his view, trying to simply be what you are is itself bad faith. In ACT terms too, values are directions you keep choosing, not traits you own.",
+      "Whether reflecting on values helps people stop going along with others is mixed: self-affirmation made people weigh evidence over their group's opinion on political questions, but did not reduce copying others' drinking or snacking in two experiments. Zeph never calls values work a fix for people-pleasing or for bad faith.",
+      "Most step timings are rough estimates: no study has set how long each part should take or how often to repeat it. The \"would I still choose this if no one knew?\" check is a suggestion drawn from therapy questionnaires and has never been tested as a step."
+    ],
+    "aliases": [
+      "knowing what matters",
+      "living by your values",
+      "valued living",
+      "values work",
+      "finding your values",
+      "clarifying your values",
+      "values-based living"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Look at this list of life areas: family, partner, parenting, friends, work, learning, fun, spirituality or meaning, community, and looking after your body. Rate each from 1 to 10 for how much it matters to you, not how much you think it should.",
+        "how_long": "about 3 minutes (rough guide)",
+        "notice": "Any area you rate high because you feel you are supposed to, rather than because you care."
+      },
+      {
+        "do": "For the two or three areas that matter most, rate from 1 to 10 how closely your actions in the past week fitted them.",
+        "how_long": "about 2 minutes (rough guide)",
+        "notice": "Where the gaps are, just noticing them, without telling yourself off for them."
+      },
+      {
+        "do": "Pick one area and write a few sentences on why it matters to you and what kind of person you want to be there. Word it as a quality of your own actions (\"being a patient, present friend\"), not an outcome (\"having lots of friends\") or other people's praise.",
+        "how_long": "about 10 minutes (rough guide)",
+        "notice": "Whether what you wrote feels like yours, or more like a duty someone handed you."
+      },
+      {
+        "do": "Optional, and untested: ask yourself, \"Would I still choose this if no one else ever knew or approved?\" If the answer is no, reword it until it feels like your own.",
+        "how_long": "about 1 minute (rough guide)",
+        "notice": "The difference between \"I want this\" and \"I'd be judged without this\"."
+      },
+      {
+        "do": "Choose one small, concrete action for the coming week that fits this value, and decide when and where you will do it.",
+        "how_long": "about 5 minutes (rough guide)",
+        "notice": "How big a step feels doable for you this week, rather than heroic."
+      },
+      {
+        "do": "Do the action within the week. Afterwards, look back at what happened and how it felt, and re-rate from 1 to 10 how well your week fitted the value.",
+        "how_long": "the action itself, then about 5 minutes to look back (rough guide)",
+        "notice": "What got in the way and what you learned, not whether you were \"good\"."
+      }
+    ],
+    "dose": {
+      "how_long": "One sitting to choose an area, write why it matters and plan one action (the trial did not report how long; steps 1 to 5 take about 20 minutes by rough guess), then the action itself",
+      "how_often": "Once, with the planned action done within the next week, as in the one preregistered trial; repeating after a few weeks is a reasonable guess, not tested",
+      "try_for": "Look back after 1 to 2 weeks: in the trial, benefits showed at 1 and 2 weeks and were gone by 3. No best dose is known.",
+      "fact_check_id": "FC-028"
+    },
+    "signs_its_working": [
+      "They can say, in their own words, two or three things that matter to them and why.",
+      "They say they feel a little better in the week after doing a small thing that fits a value.",
+      "They say parts of their life feel more meaningful, or that they feel closer to people.",
+      "The gap between what they say matters and what they actually did this week gets smaller.",
+      "They do a small, uncomfortable thing they had been avoiding because it fits what they care about."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Going blank",
+        "feels_like": "They stare at the question and honestly can't say what they care about, which feels empty or embarrassing.",
+        "way_through": "Use the list of life areas to react to, and start with just one area instead of trying to sum up their whole life."
+      },
+      {
+        "obstacle": "Values feel like rules",
+        "feels_like": "The list starts to read like things they should do, and brings guilt rather than a sense of direction.",
+        "way_through": "Reword each as something they would choose to move towards, like \"being kind to my brother\". Acceptance and commitment therapy (ACT, a talking therapy about making room for hard feelings while acting on what you care about) teaches values as separate from rules and morals; this fix is untested."
+      },
+      {
+        "obstacle": "Picking the right answers",
+        "feels_like": "They notice they are choosing what parents, a partner or friends would approve of, not what they want.",
+        "way_through": "Try the untested check \"would I still choose this if no one knew or approved?\", and reword the value as a quality of their own action, not praise."
+      },
+      {
+        "obstacle": "The gap hurts",
+        "feels_like": "Seeing how little of their week went to what matters brings sadness, guilt or a sense of failing.",
+        "way_through": "In therapy, the questionnaire's developers have seen ratings dip like this before rising again. Pick one small step, be kind about the gap, and stop if it turns into blame."
+      },
+      {
+        "obstacle": "Knowing but not doing",
+        "feels_like": "The insight feels strong on the day, then fades within a few days and nothing changes.",
+        "way_through": "Plan one small action with a day and a time, do it this week, then look back; acting seems to be the part that counts."
+      },
+      {
+        "obstacle": "My values are my family's wishes",
+        "feels_like": "Talk of personal values feels foreign, because what they care about is bound up with family or community.",
+        "way_through": "Those count as values too. Name what they want to give their family or community, and choose one step towards that."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe lasting distress or memories after a frightening event, like sudden vivid flashbacks, panic or still feeling unsafe.",
+        "why": "Values-and-action work may not suit this at first; in one tiny study, people still struggling after a frightening event did not improve. Zeph helps them feel steady first and suggests a professional.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "They are very self-critical, and looking at the gap between their values and their week turns into \"I'm failing at my own life\".",
+        "why": "Looking at the gap could add blame. Zeph slows down, keeps to one small step, or moves to self-compassion first.",
+        "fact_check_id": "FC-020"
+      },
+      {
+        "situation": "They sound hopeless, describe being in crisis, or talk about harming themselves.",
+        "why": "Values work is not the response here, and it is not a stand-alone treatment for low mood. Safety comes first: Zeph follows its safety path and points to professional help.",
+        "fact_check_id": "FC-022"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "experiential-avoidance",
+      "people-pleasing",
+      "bad-faith"
+    ]
+  },
+  "sources": [
+    {
+      "key": "wilson-2010",
+      "title": "The Valued Living Questionnaire: Defining and Measuring Valued Action within a Behavioral Framework",
+      "authors": [
+        "Kelly G. Wilson",
+        "Emily K. Sandoz",
+        "Jennifer Kitchens",
+        "Miguel Roberts"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1007/BF03395706",
+      "url": "https://doi.org/10.1007/BF03395706",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Psychological Record",
+        "read_in": "The authors' 2008 manuscript on contextualscience.org; the published wording may differ slightly."
+      }
+    },
+    {
+      "key": "matheus-rahal-caserta-gon-2020",
+      "title": "A systematic review of values interventions in acceptance and commitment therapy",
+      "authors": [
+        "G. Matheus Rahal",
+        "M. C. Caserta Gon"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": null,
+      "url": "https://ijpsy.com/volumen20/num3/557/a-systematic-review-of-values-interventions-EN.pdf",
+      "publisher": "International Journal of Psychology and Psychological Therapy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Psychology and Psychological Therapy",
+        "volume": "20",
+        "issue": "3",
+        "pages": "355-372",
+        "author_note": "Only initials were seen in the source's citation; first names not given."
+      }
+    },
+    {
+      "key": "villatte-2016",
+      "title": "Acceptance and Commitment Therapy modules: Differential impact on treatment processes and outcomes",
+      "authors": [
+        "Jennifer L. Villatte",
+        "Roger Vilardaga",
+        "Matthieu Villatte",
+        "Jennifer C. Plumb Vilardaga",
+        "David C. Atkins",
+        "Steven C. Hayes"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752868/",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy",
+        "published_doi": "10.1016/j.brat.2015.12.001",
+        "read_in": "Accepted manuscript on PubMed Central, as the fact-check cites it.",
+        "interest": "Steven C. Hayes, a founder of acceptance and commitment therapy, is a co-author."
+      }
+    },
+    {
+      "key": "russo-netzer-atad-2024",
+      "title": "Activating values intervention: an integrative pathway to well-being",
+      "authors": [
+        "Pninit Russo-Netzer",
+        "Ofer Israel Atad"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2024.1375237",
+      "url": "https://doi.org/10.3389/fpsyg.2024.1375237",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "volume": "15",
+        "note": "Preregistered on OSF; full text read on PubMed Central (PMC11018899)."
+      }
+    },
+    {
+      "key": "smith-2019",
+      "title": "The Influence of a Personal Values Intervention on Cold Pressor-Induced Distress Tolerance",
+      "authors": [
+        "Brooke M. Smith",
+        "Jennifer L. Villatte",
+        "Clarissa W. Ong",
+        "Grayson M. Butcher",
+        "Michael P. Twohig",
+        "Michael E. Levin",
+        "Steven C. Hayes"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0145445518782402",
+      "url": "https://doi.org/10.1177/0145445518782402",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Modification",
+        "year_note": "Online 2018, in print 2019.",
+        "interest": "Steven C. Hayes, a founder of acceptance and commitment therapy, is a co-author."
+      }
+    },
+    {
+      "key": "cohen-sherman-2014",
+      "title": "The Psychology of Change: Self-Affirmation and Social Psychological Intervention",
+      "authors": [
+        "Geoffrey L. Cohen",
+        "David K. Sherman"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1146/annurev-psych-010213-115137",
+      "url": "https://doi.org/10.1146/annurev-psych-010213-115137",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology",
+        "interest": "The authors developed the self-affirmation interventions they review."
+      }
+    },
+    {
+      "key": "creswell-2005",
+      "title": "Affirmation of Personal Values Buffers Neuroendocrine and Psychological Stress Responses",
+      "authors": [
+        "J. David Creswell",
+        "William T. Welch",
+        "Shelley E. Taylor",
+        "David K. Sherman",
+        "Tara L. Gruenewald",
+        "Traci Mann"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2005.01624.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2005.01624.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "branstetter-rost-2009",
+      "title": "Personal Values and Pain Tolerance: Does a Values Intervention Add to Acceptance?",
+      "authors": [
+        "Ann Branstetter-Rost",
+        "Christopher Cushing",
+        "Tanya Douleh"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.jpain.2009.01.001",
+      "url": "https://doi.org/10.1016/j.jpain.2009.01.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Pain"
+      }
+    },
+    {
+      "key": "levin-2012",
+      "title": "The Impact of Treatment Components Suggested by the Psychological Flexibility Model: A Meta-Analysis of Laboratory-Based Component Studies",
+      "authors": [
+        "Michael E. Levin",
+        "Mikaela J. Hildebrandt",
+        "Jason Lillis",
+        "Steven C. Hayes"
+      ],
+      "publication_year": 2012,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.beth.2012.05.003",
+      "url": "https://doi.org/10.1016/j.beth.2012.05.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "interest": "Steven C. Hayes, a founder of acceptance and commitment therapy, is a co-author."
+      }
+    },
+    {
+      "key": "napier-mangat-2026",
+      "title": "The well-being and ill-being impacts of values clarification: a systematic review of randomised controlled trials",
+      "authors": [
+        "Andrew D. Napier",
+        "Ajay Mangat"
+      ],
+      "publication_year": 2026,
+      "type": "review",
+      "doi": "10.1080/17439760.2026.2714053",
+      "url": "https://doi.org/10.1080/17439760.2026.2714053",
+      "publisher": "Taylor & Francis",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "read_in": "Abstract only (OpenAlex). Doses, comparison types, risk of bias, effect sizes and any adverse effects were not seen."
+      }
+    },
+    {
+      "key": "chase-2013",
+      "title": "Values are not just goals: Online ACT-based values training adds to goal setting in improving undergraduate college student performance",
+      "authors": [
+        "Jared A. Chase",
+        "Ramona Houmanfar",
+        "Steven C. Hayes",
+        "Todd A. Ward",
+        "Jennifer Plumb Vilardaga",
+        "Victoria Follette"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.jcbs.2013.08.002",
+      "url": "https://doi.org/10.1016/j.jcbs.2013.08.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science",
+        "read_in": "Title only; details from the Matheus Rahal and Caserta Gon review's table.",
+        "interest": "Steven C. Hayes, a founder of acceptance and commitment therapy, is a co-author."
+      }
+    },
+    {
+      "key": "bramwell-richardson-2018",
+      "title": "Improvements in Depression and Mental Health After Acceptance and Commitment Therapy are Related to Changes in Defusion and Values-Based Action",
+      "authors": [
+        "Kate Bramwell",
+        "Thomas Richardson"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1007/s10879-017-9367-6",
+      "url": "https://doi.org/10.1007/s10879-017-9367-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contemporary Psychotherapy",
+        "year_note": "Online 2017, in print 2018."
+      }
+    },
+    {
+      "key": "hanel-2024",
+      "title": "Value fulfillment and well-being: Clarifying directions over time",
+      "authors": [
+        "Paul H. P. Hanel",
+        "Hamdullah Tunç",
+        "Divija Bhasin",
+        "Lukas F. Litzellachner",
+        "Gregory R. Maio"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12869",
+      "url": "https://doi.org/10.1111/jopy.12869",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "year_note": "Online 2023, in print 2024."
+      }
+    },
+    {
+      "key": "epton-2015",
+      "title": "The impact of self-affirmation on health-behavior change: A meta-analysis",
+      "authors": [
+        "Tracy Epton",
+        "Peter R. Harris",
+        "Rachel Kane",
+        "Guido M. van Koningsbruggen",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1037/hea0000116",
+      "url": "https://doi.org/10.1037/hea0000116",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health Psychology"
+      }
+    },
+    {
+      "key": "ciarrochi-2011",
+      "title": "The link between value motives, value success, and well-being among people diagnosed with cancer",
+      "authors": [
+        "Joseph Ciarrochi",
+        "Danielle Fisher",
+        "Lisbeth Lane"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1002/pon.1832",
+      "url": "https://doi.org/10.1002/pon.1832",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psycho-Oncology",
+        "year_note": "Online 2010, in print 2011."
+      }
+    },
+    {
+      "key": "sheldon-elliot-1999",
+      "title": "Goal striving, need satisfaction, and longitudinal well-being: The self-concordance model",
+      "authors": [
+        "Kennon M. Sheldon",
+        "Andrew J. Elliot"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.3.482",
+      "url": "https://doi.org/10.1037/0022-3514.76.3.482",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "cohen-2006",
+      "title": "Reducing the Racial Achievement Gap: A Social-Psychological Intervention",
+      "authors": [
+        "Geoffrey L. Cohen",
+        "Julio Garcia",
+        "Nancy Apfel",
+        "Allison Master"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1126/science.1128317",
+      "url": "https://doi.org/10.1126/science.1128317",
+      "publisher": "American Association for the Advancement of Science",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Science",
+        "interest": "Geoffrey L. Cohen developed the intervention."
+      }
+    },
+    {
+      "key": "hanselman-2017",
+      "title": "New evidence on self-affirmation effects and theorized sources of heterogeneity from large-scale replications",
+      "authors": [
+        "Paul Hanselman",
+        "Christopher S. Rozek",
+        "Jeffrey Grigg",
+        "Geoffrey D. Borman"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1037/edu0000141",
+      "url": "https://doi.org/10.1037/edu0000141",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Educational Psychology"
+      }
+    },
+    {
+      "key": "serra-garcia-2020",
+      "title": "Can Short Psychological Interventions Affect Educational Performance? Revisiting the Effect of Self-Affirmation Interventions",
+      "authors": [
+        "Marta Serra-Garcia",
+        "Karsten T. Hansen",
+        "Uri Gneezy"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1177/0956797620923587",
+      "url": "https://doi.org/10.1177/0956797620923587",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "wu-2021",
+      "title": "A meta-analysis of the effect of values affirmation on academic achievement",
+      "authors": [
+        "Zezhen Wu",
+        "Thees F. Spreckelsen",
+        "Geoffrey L. Cohen"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1111/josi.12415",
+      "url": "https://doi.org/10.1111/josi.12415",
+      "publisher": "Wiley",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social Issues",
+        "interest": "Geoffrey L. Cohen, a developer of values affirmation, is a co-author."
+      }
+    },
+    {
+      "key": "barney-2019",
+      "title": "Assessing the valuing process in Acceptance and Commitment Therapy: Experts' review of the current status and recommendations for future measure development",
+      "authors": [
+        "Jennifer L. Barney",
+        "Jason Lillis",
+        "Ann F. Haynos",
+        "Evan Forman",
+        "Adrienne S. Juarascio"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.jcbs.2018.08.002",
+      "url": "https://doi.org/10.1016/j.jcbs.2018.08.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Contextual Behavioral Science"
+      }
+    },
+    {
+      "key": "higgins-1987",
+      "title": "Self-discrepancy: A theory relating self and affect",
+      "authors": [
+        "E. Tory Higgins"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.94.3.319",
+      "url": "https://doi.org/10.1037/0033-295X.94.3.319",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry"
+      }
+    },
+    {
+      "key": "wood-2009",
+      "title": "Positive Self-Statements: Power for Some, Peril for Others",
+      "authors": [
+        "Joanne V. Wood",
+        "W. Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "title_note": "Crossref lists only the main title, 'Positive Self-Statements'."
+      }
+    },
+    {
+      "key": "binning-2015",
+      "title": "Going along versus getting it right: The role of self-integrity in political conformity",
+      "authors": [
+        "Kevin R. Binning",
+        "Cameron Brick",
+        "Geoffrey L. Cohen",
+        "David K. Sherman"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2014.08.008",
+      "url": "https://doi.org/10.1016/j.jesp.2014.08.008",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology",
+        "read_in": "Abstract on the University of Pittsburgh repository.",
+        "interest": "Cohen and Sherman developed self-affirmation interventions."
+      }
+    },
+    {
+      "key": "reid-2019",
+      "title": "Social modelling of health behaviours: Testing self-affirmation as a conformity-reduction strategy",
+      "authors": [
+        "Allecia E. Reid",
+        "Matt Field",
+        "Andrew Jones",
+        "Lisa C. G. DiLemma",
+        "Eric Robinson"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1111/bjhp.12374",
+      "url": "https://doi.org/10.1111/bjhp.12374",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Health Psychology"
+      }
+    },
+    {
+      "key": "twohig-2009",
+      "title": "Acceptance and Commitment Therapy for Treatment-Resistant Posttraumatic Stress Disorder: A Case Study",
+      "authors": [
+        "Michael P. Twohig"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1016/j.cbpra.2008.10.002",
+      "url": "https://doi.org/10.1016/j.cbpra.2008.10.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive and Behavioral Practice",
+        "read_in": "Not opened; as reported by Villatte et al. 2016."
+      }
+    },
+    {
+      "key": "witteman-2021",
+      "title": "Clarifying Values: An Updated and Expanded Systematic Review and Meta-Analysis",
+      "authors": [
+        "Holly O. Witteman",
+        "Ruth Ndjaboue",
+        "Gratianne Vaisson",
+        "Selma Chipenda Dansokho",
+        "Bob Arnold",
+        "John F. P. Bridges",
+        "Sandrine Comeau",
+        "Angela Fagerlin",
+        "Teresa Gavaruzzi",
+        "Melina Marcoux",
+        "Arwen Pieterse",
+        "Michael Pignone",
+        "Thierry Provencher",
+        "Charles Racine",
+        "Dean Regier",
+        "Charlotte Rochefort-Brihay",
+        "Praveen Thokala",
+        "Marieke Weernink",
+        "Douglas B. White",
+        "Celia E. Wills",
+        "Jesse Jansen"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1177/0272989X211037946",
+      "url": "https://doi.org/10.1177/0272989X211037946",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Medical Decision Making"
+      }
+    },
+    {
+      "key": "lockwood-1978",
+      "title": "The Effects of Values Clarification and Moral Development Curricula on School-Age Subjects: A Critical Review of Recent Research",
+      "authors": [
+        "Alan L. Lockwood"
+      ],
+      "publication_year": 1978,
+      "type": "review",
+      "doi": "10.3102/00346543048003325",
+      "url": "https://doi.org/10.3102/00346543048003325",
+      "publisher": "American Educational Research Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of Educational Research",
+        "read_in": "Opening section only (OpenAlex); its conclusions were not read."
+      }
+    },
+    {
+      "key": "emmons-mccullough-2003",
+      "title": "Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life",
+      "authors": [
+        "Robert A. Emmons",
+        "Michael E. McCullough"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.2.377",
+      "url": "https://doi.org/10.1037/0022-3514.84.2.377",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "wrathall-von-knobelsdorff-2026",
+      "title": "‘A Perpetually Disintegrating Synthesis’: Sartre on Bad Faith, Good Faith, and the Projects of Selfhood",
+      "authors": [
+        "Mark A. Wrathall",
+        "Wanda von Knobelsdorff"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1111/ejop.70081",
+      "url": "https://doi.org/10.1111/ejop.70081",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Philosophy",
+        "volume": "34",
+        "issue": "4",
+        "pages": "1074-1093"
+      }
+    },
+    {
+      "key": "sartre-existentialism-is-a-humanism",
+      "title": "Existentialism Is a Humanism (tr. Philip Mairet)",
+      "authors": [
+        "Jean-Paul Sartre"
+      ],
+      "publication_year": 1956,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+      "publisher": "Meridian",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Philip Mairet",
+        "editor": "Walter Kaufmann",
+        "book": "Existentialism from Dostoyevsky to Sartre",
+        "original_year": 1946,
+        "read_on": "marxists.org (no page numbers)"
+      }
+    },
+    {
+      "key": "sep-existentialism",
+      "title": "Existentialism",
+      "authors": [
+        "Kevin Aho"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/existentialism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2023-01-06"
+      }
+    },
+    {
+      "key": "iep-beauvoir",
+      "title": "Simone de Beauvoir (1908–1986)",
+      "authors": [
+        "Shannon Mussett"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/beauvoir/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "section": "2.b"
+      }
+    },
+    {
+      "key": "beauvoir-ethics-of-ambiguity",
+      "title": "The Ethics of Ambiguity, Part II: Personal Freedom and Others (tr. Bernard Frechtman)",
+      "authors": [
+        "Simone de Beauvoir"
+      ],
+      "publication_year": 1948,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm",
+      "publisher": "Philosophical Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bernard Frechtman",
+        "original_year": 1947,
+        "read_on": "marxists.org (no page numbers)"
+      }
+    },
+    {
+      "key": "aristotle-ne-1094a-rackham",
+      "title": "Nicomachean Ethics, Bekker page 1094a (tr. H. Rackham)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1934,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abekker+page%3D1094a",
+      "publisher": "Perseus Digital Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "H. Rackham",
+        "note": "Loeb Classical Library."
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2001, revised 2026."
+      }
+    },
+    {
+      "key": "sep-sartre",
+      "title": "Jean-Paul Sartre",
+      "authors": [
+        "Jack Reynolds",
+        "Pierre-Jean Renaudie"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/sartre/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2022-03-26",
+        "entry_updated": "2026-07-10"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In acceptance and commitment therapy (ACT), values are chosen, ongoing qualities of action, \"more like directions in which one travels, than … destinations\". Unlike goals they are never finished: a degree is a goal, learning is a value.",
+      "scope": "How ACT authors define their own term; used across ACT research and practice.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The \"directions\" wording was read in the authors' 2008 manuscript; the published wording may differ slightly."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Defining values (authors' manuscript)",
+          "evidence_summary": "Values are directions one keeps travelling in, unlike milestones such as a degree.",
+          "source_excerpt": "Values, then, are more like directions in which one travels, than they are like destinations at which one arrives"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Quotes ACT's definition of values as freely chosen patterns of ongoing activity.",
+          "source_excerpt": "freely chosen, verbally constructed consequences of ongoing, dynamic, evolving patterns of activity"
+        },
+        {
+          "source": "villatte-2016",
+          "stance": "supports",
+          "source_locator": "Method, ENGAGED module",
+          "evidence_summary": "The values module used the metaphor of a journey whose meaning is found in each step.",
+          "source_excerpt": "a journey where purpose and meaning are found in each step and not only upon reaching one's final destination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Values clarification means helping someone name what matters to them across parts of life (family, friends, work, health, learning, community) and see how far their recent actions fit. In acceptance and commitment therapy it usually leads on to choosing actions that serve those values.",
+      "scope": "How ACT measures, reviews and one trial describe the practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The practice is described in many slightly different ways across trials."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Questionnaire (authors' manuscript)",
+          "evidence_summary": "People rate 10 life areas for importance and for how consistently they acted on each in the past week.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Valued living is ACT's main treatment outcome: acting on values while willing to notice hard feelings.",
+          "source_excerpt": "is the primary treatment outcome of ACT"
+        },
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Method, intervention",
+          "evidence_summary": "The tested protocol: choose a valued life area, say why it matters, then pick and carry out one action within a week.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Acceptance and commitment therapy (ACT) separates values held for their own sake from values held mainly to win approval or avoid guilt or bad feelings. Therapists help people word values as qualities of their own actions, not outcomes like praise.",
+      "scope": "ACT therapy manuals and measures; one module study and the main values questionnaire paper.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"purity\" idea comes from an unpublished manual cited in the questionnaire paper."
+      ],
+      "evidence": [
+        {
+          "source": "villatte-2016",
+          "stance": "supports",
+          "source_locator": "Method, ENGAGED module",
+          "evidence_summary": "Therapists helped people word values as satisfying in themselves, not as outcomes like praise or escape from pain.",
+          "source_excerpt": "rather than as outcomes (e.g., achievement, praise) or in terms of negative reinforcement (e.g., escape from pain)"
+        },
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Discussion of other measures (authors' manuscript)",
+          "evidence_summary": "Other measures assess how far values serve approval or avoiding bad feelings.",
+          "source_excerpt": "the extent to which they may be the function of gaining others' approval or avoiding negative experience"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On the view of acceptance and commitment therapy (ACT), clear values give a reason to make room for discomfort: people may be more willing to feel fear or pain when it serves something they care about. Short lab studies partly support this.",
+      "scope": "ACT theory, with support from short lab tasks, mostly with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The theory is the ACT founders'; the tests are brief lab tasks, not daily life."
+      ],
+      "evidence": [
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "The aim is acting on values while willing to notice the hard feelings that come with living.",
+          "source_excerpt": "behave according to personal values while being willing to notice the aversive private events"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A values exercise alone made people more open to a painful task.",
+          "source_excerpt": "values alone may be sufficient to facilitate openness to difficult experiences"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Self-affirmation theory, a neighbouring idea from social psychology, holds that writing about a core value widens a person's sense of self, so a threat in one area matters less, which can lower defensiveness and stress.",
+      "scope": "Social psychology theory and lab studies; a cousin of values clarification, not the same practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The theory review is by its developers, and the school results it cites did not hold up at scale."
+      ],
+      "evidence": [
+        {
+          "source": "cohen-sherman-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Interventions have people write about core values, which is thought to widen their view of the self and weaken a threat.",
+          "source_excerpt": "bring about a more expansive view of the self and its resources, weakening the implications of a threat for personal integrity"
+        },
+        {
+          "source": "creswell-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Affirming values before a lab stressor went with lower cortisol responses.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In cold-water pain tasks, students who did a values exercise kept their hand in longer: values plus acceptance beat acceptance alone, and a 30-minute values exercise alone raised time in the water by about 51 seconds while controls dropped by 11.",
+      "scope": "Small lab samples, mostly students, one session each.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Lab pain is a model of staying with discomfort, not everyday life.",
+        "People still felt the pain; they stayed with it longer."
+      ],
+      "evidence": [
+        {
+          "source": "branstetter-rost-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Values plus acceptance gave greater pain tolerance than acceptance alone; both beat a control.",
+          "source_excerpt": "significantly greater pain tolerance than acceptance alone (n = 30)"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After a 30-minute values exercise, time in cold water rose by about 51 seconds; in controls it fell by about 11.",
+          "source_excerpt": "increased 51.06 s"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "A meta-analysis of 66 lab studies found positive effects for values exercises, and for values plus mindfulness, compared with doing nothing; parts taught with exercises or metaphors did better than parts only explained.",
+      "scope": "Lab-based component studies compared with inactive conditions.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The size of the values-only effect was not seen (abstract only).",
+        "The authors include an ACT founder."
+      ],
+      "evidence": [
+        {
+          "source": "levin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Values and values-plus-mindfulness components beat inactive comparisons; hands-on methods did better than a rationale alone.",
+          "source_excerpt": "larger effect sizes for component conditions that included experiential methods (e.g., metaphors, exercises) than those with a rationale alone"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "A 2026 review of 50 randomised trials (12,634 people) found values clarification can raise well-being compared with controls, most consistently positive feelings, closeness, meaning and valued living, and more so when people acted. Most studies were low to moderate quality.",
+      "scope": "Randomised trials of values clarification, settings not seen.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Read from the abstract only: doses, comparison types, risk of bias, effect sizes and any harms were not seen.",
+        "It gives no pooled effect size; never quote one."
+      ],
+      "evidence": [
+        {
+          "source": "napier-mangat-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 50 studies, values clarification helped well-being relative to controls, more consistently when people acted; most studies low to moderate quality.",
+          "source_excerpt": "Positive affect, relatedness, meaning, and valued living showed the most consistent improvement"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In a preregistered online trial with 476 Israeli adults, choosing a life area, writing why it mattered and doing one planned action within the week left people a little better off at 1 and 2 weeks than reflecting only or doing nothing; by 3 weeks it was gone.",
+      "scope": "Adults in one country, recruited from an online panel; self-report; 3-week follow-up.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Between groups at 1 week the effects were small: d = 0.30 against reflecting only and 0.27 against no treatment. The d = .39 sometimes quoted is the change within the action group, not a comparison.",
+        "One trial; adverse effects were not reported."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Well-being rose more than in the reflection-only and no-treatment groups at 1 and 2 weeks; the difference was not significant at 3 weeks.",
+          "source_excerpt": "non-significant at T4"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In one trial with about 130 psychology students, a short online values training added to goal setting raised grades the next semester compared with a waitlist; goal setting alone did not.",
+      "scope": "University students in one trial.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small trial by ACT authors; the paper itself was not opened, so details come from a review's table."
+      ],
+      "evidence": [
+        {
+          "source": "chase-2013",
+          "stance": "supports",
+          "source_locator": "Title",
+          "evidence_summary": "The title states that online values training adds to goal setting in improving student performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Goal setting plus values improved grades compared with a waitlist; goal setting alone did not.",
+          "source_excerpt": "GS only did not differ significantly from waitlist"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Acting seems to matter more than naming: in 33 people in acceptance and commitment therapy, more acting on values (not rating them as more important) went with less distress, and in a 9-day diary study of 184 people, living by some values went with better well-being next day.",
+      "scope": "A small therapy sample and a diary study across Europe, India and Türkiye.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both are correlations, not proof of cause.",
+        "In the diary study the link also ran the other way, and held only for some values."
+      ],
+      "evidence": [
+        {
+          "source": "bramwell-richardson-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rises in values-based action went with less distress; changes in how important values were did not.",
+          "source_excerpt": "There was no correlation between changes in values importance"
+        },
+        {
+          "source": "hanel-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fulfilling some values predicted better well-being the next day, and well-being also predicted later value fulfilment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In a meta-analysis of 144 experiments, self-affirmation (reflecting on important values) had small positive effects on accepting health messages, on plans to change and on later health behaviour.",
+      "scope": "Experiments pairing self-affirmation with health messages.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-affirmation is a cousin practice, not ACT values clarification; it does not fix health habits on its own."
+      ],
+      "evidence": [
+        {
+          "source": "epton-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small but reliable effects on message acceptance, intentions and behaviour.",
+          "source_excerpt": "small but reliable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In one lab study of 85 people, writing about a personal value before a stress test went with lower cortisol (a stress hormone) responses than a control task.",
+      "scope": "One lab study of a self-affirmation task.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single study, of self-affirmation rather than ACT values work."
+      ],
+      "evidence": [
+        {
+          "source": "creswell-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who affirmed their values had lower cortisol responses to a lab stressor.",
+          "source_excerpt": "Participants who affirmed their values had significantly lower cortisol responses to stress"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "Holding values for your own reasons goes with feeling better: in 107 people with cancer, holding health values less for their own reasons went with poorer well-being, and in three longitudinal studies goals that fitted a person's own values got more effort.",
+      "scope": "One survey of people with cancer, and three longitudinal goal studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The cancer study is one survey at one time point; the longitudinal studies are about goals, not values.",
+        "\"Goes with\", not \"causes\"."
+      ],
+      "evidence": [
+        {
+          "source": "ciarrochi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Less self-chosen motivation for health values went with poorer well-being.",
+          "source_excerpt": "Less self-regulating motivation for health values was significantly related to poorer well-being"
+        },
+        {
+          "source": "sheldon-elliot-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Goals that fit a person's interests and core values got more sustained effort and brought more well-being when reached.",
+          "source_excerpt": "more sustained effort"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Contested: early school studies of short values-affirmation writing reported big gains, but they shrank or vanished at scale. A large replication found no effect, a reanalysis found no gain for women, and a 58-study meta-analysis found a small effect only for students under identity threat.",
+      "scope": "School studies of brief values-affirmation writing.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The two sides used different settings, and the meta-analysis includes a developer of the intervention."
+      ],
+      "evidence": [
+        {
+          "source": "cohen-2006",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "The original study reported that a brief writing task narrowed a racial achievement gap by 40%.",
+          "source_excerpt": "reduced the racial achievement gap by 40%"
+        },
+        {
+          "source": "hanselman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A well-powered replication found no effects.",
+          "source_excerpt": "We found no evidence of effects"
+        },
+        {
+          "source": "serra-garcia-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A reanalysis of a 2010 study found no improvement for women.",
+          "source_excerpt": "the data showed no improvement for women"
+        },
+        {
+          "source": "wu-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 58 studies, a small effect for identity-threatened students and almost none for others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Values work is rarely tested alone on real-life problems: studies with people in treatment use it inside full acceptance and commitment therapy over 6 to 21 sessions, lab tests are short and mostly with students, and most outcomes are self-report.",
+      "scope": "Values intervention studies up to April 2020, and lab component studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review covers studies only up to April 2020."
+      ],
+      "evidence": [
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Outcome studies ran 6 to 21 sessions; data relied heavily on self-report.",
+          "source_excerpt": "Data collection of the analyzed studies was heavily based on self-report measures"
+        },
+        {
+          "source": "levin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The component evidence comes from laboratory studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Values measures are weak: the main questionnaire's life areas are not complete and its answers are easy to fake, and experts say no measure fully captures valuing. In group-centred cultures, what a person cares about may not be separable from the group.",
+      "scope": "Values questionnaires used in ACT research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The cultural point is one expert's remark in a study of 11 experts."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Limitations (authors' manuscript)",
+          "evidence_summary": "The life areas are not complete and the items could easily be manipulated.",
+          "source_excerpt": "the domains represented in the VLQ are not exhaustive"
+        },
+        {
+          "source": "barney-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Eleven experts say no measure fully assesses valuing.",
+          "source_excerpt": "no measurement tool to date provides a complete and adequate assessment of this process"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Quotes an expert that for some people what they care about cannot be separated from a group.",
+          "source_excerpt": "for some people the concept of what I care about can never be separated from a group"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Naming values on its own may do little: in one trial, reflecting on a valued area without acting changed nothing, and a single 60–90 minute self-guided web session gave a small rise in valued living but no change in well-being.",
+      "scope": "One randomised trial and one single-group pilot with students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The web study is a pilot with no control group, read through a review's table."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The reflection-only group did not differ from no treatment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Table 1 (Firestone et al. 2019)",
+          "evidence_summary": "A 60-90 minute single web session gave a small rise in valued living and no change in well-being.",
+          "source_excerpt": "No significant changes in psychological well-being"
+        },
+        {
+          "source": "napier-mangat-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefits were more consistent when people acted on their values (abstract only).",
+          "source_excerpt": "when participants were encouraged to act on their values or set value-concordant goals, the well-being benefits were more consistent"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Values-and-action work may not suit someone with lasting distress after a frightening event, like flashbacks, panic or feeling unsafe, at first: in a small study, the two people with current post-trauma stress who got the values module did not improve or got worse.",
+      "scope": "A study of 15 adults seeking treatment, plus one case report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Two people in an exploratory analysis; the authors call it insufficient evidence.",
+        "People with the same symptoms who got the acceptance module did improve; one case tolerated values work only after acceptance work."
+      ],
+      "evidence": [
+        {
+          "source": "villatte-2016",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The two people with current post-trauma stress in the values module showed no improvement or got worse; the authors say this is insufficient evidence.",
+          "source_excerpt": "This is insufficient evidence to draw conclusions"
+        },
+        {
+          "source": "twohig-2009",
+          "stance": "supports",
+          "source_locator": "As reported by Villatte et al. 2016",
+          "evidence_summary": "In a single case, values work was not tolerated until after 6 sessions of acceptance work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "For someone very self-critical, looking at the gap between values and actions could add blame. The questionnaire's developers saw ratings fall as clients faced the gap before rising, and a theory of self-image gaps links them with sadness, fear or restlessness.",
+      "scope": "A clinicians' observation and a neighbouring theory; no study measured self-blame after values work.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study reported harms, but that is an absence of reporting, not proof of safety."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Discussion (authors' manuscript)",
+          "evidence_summary": "Clinicians saw value ratings decrease as clients faced the gap, then rise again as they improved.",
+          "source_excerpt": "seen these ratings decrease as clients make contact with ways they are not living consistently with their values"
+        },
+        {
+          "source": "higgins-1987",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gaps from the self you hope to be go with disappointment and sadness; gaps from the self you think you ought to be go with fear and restlessness.",
+          "source_excerpt": "dejection-related emotions (e.g., disappointment, dissatisfaction, sadness)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Values clarification is not a stand-alone treatment for low mood or anxiety: in the 2026 review, anxiety and depression were among the outcomes least likely to improve, and studies with people in treatment used full acceptance and commitment therapy with a therapist.",
+      "scope": "Randomised trials of values clarification, and ACT treatment studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review was read from the abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "napier-mangat-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Life satisfaction, self-esteem, anxiety and depression were the least likely to improve.",
+          "source_excerpt": "Life satisfaction, self-esteem, anxiety, and depression were the least likely to improve"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Outcome studies with people in treatment used 6 to 21 therapy sessions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "When someone sounds hopeless, is in crisis or talks of harming themselves, values work is not the response; safety comes first. Hopelessness and low mood are real, if modest, warning signs for later suicidal thoughts, and no study tests values work in a crisis.",
+      "scope": "Applies Zeph's safety rule to this practice; the risk finding is from longitudinal studies.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never quote the risk figures or tell someone they are at risk."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depression and hopelessness predicted later suicidal thoughts, though more weakly than expected.",
+          "source_excerpt": "Overall prediction was weaker than anticipated"
+        },
+        {
+          "source": "napier-mangat-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depression and anxiety were among the outcomes least likely to improve (abstract only).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Values clarification is often confused with repeating positive self-statements. They differ: in two experiments, people with low self-esteem who repeated \"I'm a lovable person\" felt worse, not better.",
+      "scope": "Student lab experiments; mood measured right after.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short-term lab results with students."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low self-esteem who repeated a positive self-statement felt worse.",
+          "source_excerpt": "backfire for the very people who 'need' them the most"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Whether reflecting on values helps people stop going along with others is mixed: self-affirmation made people follow evidence over their group's opinion in political studies, but did not reduce copying others' drinking or snacking in two experiments.",
+      "scope": "Self-affirmation lab studies, not ACT values clarification.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The studies measured different things: opinions in one, behaviour in the other.",
+        "Binning's co-authors developed self-affirmation."
+      ],
+      "evidence": [
+        {
+          "source": "binning-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-affirmed people were swayed by evidence despite contrary group opinion.",
+          "source_excerpt": "were swayed by evidence in spite of contradicting normative information"
+        },
+        {
+          "source": "reid-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In two experiments (153 and 122 people), self-affirmation did not reduce copying others' drinking or snacking.",
+          "source_excerpt": "Self-affirmation did not reduce behavioural conformity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "definition",
+      "statement": "On Sartre's view, values are not given in advance but made by choosing and acting. To a student torn between his mother and the war he said \"You are free, therefore choose, that is to say, invent\".",
+      "scope": "A philosophical view, offered as a parallel to ACT, not as evidence.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A popular lecture Sartre later partly disowned; a view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "sartre-existentialism-is-a-humanism",
+          "stance": "supports",
+          "source_locator": "The student's dilemma",
+          "evidence_summary": "Sartre tells the student no general rule can choose for him.",
+          "source_excerpt": "You are free, therefore choose, that is to say, invent"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "Section 3",
+          "evidence_summary": "On existentialism there is no pre-given nature; people make their own identity.",
+          "source_excerpt": "there is no pre-given or essential nature that determines us"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "definition",
+      "statement": "Beauvoir described a \"serious\" attitude in which values are given, not chosen, and thought it the most common form of bad faith (hiding from your own freedom), because everyone was once a child handed values ready-made, through no fault of their own.",
+      "scope": "A philosophical view, not evidence.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not a finding; the child is not at fault, and nothing here blames parents."
+      ],
+      "evidence": [
+        {
+          "source": "iep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 2.b",
+          "evidence_summary": "The serious attitude takes values as given, and is the most common bad faith because everyone was once a child.",
+          "source_excerpt": "the attitude of seriousness in which values are given, not chosen"
+        },
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II",
+          "evidence_summary": "To a child, values seem as given as the sky and the trees.",
+          "source_excerpt": "given facts, as inevitable as the sky and the trees"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "As a labelled parallel: Aristotle asked whether knowing life's highest good would help us, \"like archers having a target to aim at\". But for him the good rests on human nature, not each person's choice, unlike the chosen values of acceptance and commitment therapy.",
+      "scope": "A philosophical parallel only; overlaps the approved eudaimonia concept.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast with ACT is a reading of two sources, not a source's own claim."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-1094a-rackham",
+          "stance": "supports",
+          "source_locator": "1094a",
+          "evidence_summary": "Aristotle asks whether knowing the highest good would help, like archers with a target.",
+          "source_excerpt": "like archers having a target to aim at"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 2 and 5.3",
+          "evidence_summary": "For Aristotle the good is tied to the human function, not chosen.",
+          "source_excerpt": "Virtue makes the goal right, practical wisdom the things leading to it"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "The one preregistered trial used a single online session (choose a life area, write why it matters, plan one action) and asked people to act within the next week; benefits showed at 1 and 2 weeks and were gone by 3. No best dose is known.",
+      "scope": "Single trial protocols, not dose studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Session length in the main trial was not reported; other trials used a 30-minute lab exercise or one 60-90 minute web session.",
+        "Repeating after a few weeks is a reasonable reading, not tested."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Method and Discussion",
+          "evidence_summary": "A one-time session, with the action done within the following week; the best rate of engagement is unclear.",
+          "source_excerpt": "it remains unclear what the optimal rate of engagement is for each activity"
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 30-minute values intervention.",
+          "source_excerpt": "30-min values or control intervention"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Other protocols: a 60-90 minute single web session, a 30-45 minute online program; in therapy 6 to 21 sessions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Trials give few timings: no study has set how long each part should take or how often to repeat it, so most step timings here are estimates.",
+      "scope": "Values intervention trials and reviews.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence, stated by the sources."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The authors say the best rate and frequency of engaging are unclear.",
+          "source_excerpt": "it remains unclear what the optimal rate of engagement is"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Few studies gave session-by-session details.",
+          "source_excerpt": "The lack of session-by-session details of most interventions made it difficult to compare approaches"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Myth: \"Clarifying values means discovering your one true inner self.\" In acceptance and commitment therapy values are chosen and held as directions, and on Sartre's view they are made through acts, not found ready-made.",
+      "scope": "A difference in framing between schools, not a test result.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Stated as ACT's and Sartre's views."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Defining values (authors' manuscript)",
+          "evidence_summary": "Values are chosen directions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "ACT values are freely chosen.",
+          "source_excerpt": "freely chosen"
+        },
+        {
+          "source": "sartre-existentialism-is-a-humanism",
+          "stance": "supports",
+          "source_locator": "The student's dilemma",
+          "evidence_summary": "Sartre says he cannot look inside himself for a true impulse to act.",
+          "source_excerpt": "I can neither seek within myself for an authentic impulse to action"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Myth: \"Once you know your values, life sorts itself out.\" Naming values alone did little in trials; benefits came when people acted, and faded within weeks.",
+      "scope": "One randomised trial and one small therapy study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The fade rests on one trial."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Reflection alone had no effect; gains were gone by 3 weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bramwell-richardson-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Action, not importance, went with less distress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Myth: \"A 15-minute values essay closes achievement gaps.\" Large replications found no or tiny effects, and a reanalysis found problems with a key study.",
+      "scope": "School studies of brief values-affirmation writing.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A small effect remains for students under identity threat in one meta-analysis."
+      ],
+      "evidence": [
+        {
+          "source": "hanselman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No evidence of effects at scale.",
+          "source_excerpt": null
+        },
+        {
+          "source": "serra-garcia-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No improvement for women on reanalysis.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wu-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A small effect for threatened students, almost none for others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Myth: \"Saying affirmations in the mirror is the same thing.\" Self-affirmation in research means reflecting on values you hold; repeating flattering sentences can backfire for people with low self-esteem.",
+      "scope": "Student lab experiments and a theory review.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The backfire finding comes from student lab experiments."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive self-statements backfired for people with low self-esteem.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cohen-sherman-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-affirmation typically means writing about core personal values.",
+          "source_excerpt": "typically have people write about core personal values"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "Values are not goals: goals can be finished (\"get a degree\"), values are ongoing directions that help choose which goals to pursue.",
+      "scope": "How ACT authors and protocols distinguish the two.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The trial comparing the two is small."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Defining values (authors' manuscript)",
+          "evidence_summary": "A degree is a milestone; learning continues as a direction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Table 1 and protocol topics",
+          "evidence_summary": "Protocols teach values versus goals; goals plus values beat goals alone in one trial.",
+          "source_excerpt": "Values vs Goals"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "\"Values clarification methods\" in medical decision aids are a different, narrow use of the same name: exercises that help a patient weigh a treatment's pros and cons by what matters to them.",
+      "scope": "Patient decision aids in medicine.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A look-alike only."
+      ],
+      "evidence": [
+        {
+          "source": "witteman-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews 43 values clarification methods used in patient decision aids.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "The 1970s school \"values clarification\" curriculum (Raths, Harmin and Simon) is a different thing from this practice; its research was critically reviewed in 1978.",
+      "scope": "School curricula of the 1960s and 1970s.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only the review's opening section was read; its conclusions are not stated here."
+      ],
+      "evidence": [
+        {
+          "source": "lockwood-1978",
+          "stance": "supports",
+          "source_locator": "Opening section",
+          "evidence_summary": "Names the Values Clarification approach of Raths, Harmin and Simon and reviews research on it.",
+          "source_excerpt": "the Values Clarification approach, originally espoused by Raths, Harmin, and Simon (1966)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "Gratitude practice is a different exercise: it notices what is good now, while values clarification looks at what you want to stand for and do.",
+      "scope": "A contrast between the two ideas.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The contrast is by the ideas, not a study comparing them."
+      ],
+      "evidence": [
+        {
+          "source": "emmons-mccullough-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gratitude listing is a conscious focus on blessings.",
+          "source_excerpt": "a conscious focus on blessings"
+        },
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Defining values (authors' manuscript)",
+          "evidence_summary": "Values are directions for action.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "definition",
+      "statement": "A common way to start is the questionnaire's two ratings: for each of about 10 life areas (family, partner, parenting, friends, work, learning, fun, spirituality, community, looking after your body), rate 1–10 how much it matters, then how far last week fitted.",
+      "scope": "The main values questionnaire, adapted as a self-help step.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It was built as a measure, not tested as a self-help step."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Questionnaire (authors' manuscript)",
+          "evidence_summary": "Ten life areas, each rated 1-10 for importance and for consistency during the past week.",
+          "source_excerpt": "how you think you have been doing during the past week"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "This questionnaire is the most used measure of valued behaviour in the reviewed studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "The step \"would I still choose this if no one else knew or approved?\" is a suggestion drawn from the way acceptance and commitment therapy separates your own values from approval-seeking ones; no trial has tested it as a step.",
+      "scope": "An untested step derived from a measure's idea.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Untested."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Discussion of other measures (authors' manuscript)",
+          "evidence_summary": "Measures of how far values serve others' approval or avoiding bad feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "villatte-2016",
+          "stance": "supports",
+          "source_locator": "Method, ENGAGED module",
+          "evidence_summary": "Values worded as satisfying in themselves, not as praise.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "finding",
+      "statement": "Signs it may be working come from what trials measured: saying what matters and why, feeling a bit better the week after acting, more meaning and closeness, a smaller gap between what matters and what you did, and doing an uncomfortable valued thing anyway.",
+      "scope": "Outcomes measured in trials, mostly self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study asked people what they noticed; never promise any of these."
+      ],
+      "evidence": [
+        {
+          "source": "russo-netzer-atad-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Self-insight and well-being rose at 1 week.",
+          "source_excerpt": null
+        },
+        {
+          "source": "napier-mangat-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive feelings, closeness, meaning and valued living improved most consistently (abstract only).",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Questionnaire (authors' manuscript)",
+          "evidence_summary": "The consistency rating tracks the gap between importance and action.",
+          "source_excerpt": null
+        },
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People stayed longer in a painful task after a values exercise.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "limitation",
+      "statement": "When values start to feel like a list of rules or \"shoulds\", acceptance and commitment therapy protocols teach values as separate from rules, morals and feelings: reword each as something you would choose to move towards. The fix is untested.",
+      "scope": "One therapy protocol's topic list, quoted in a review.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "One source in effect; the fix has not been tested."
+      ],
+      "evidence": [
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Table of protocol topics (Harris 2009)",
+          "evidence_summary": "Protocol topics separate values from goals, wants, feelings, morals and ethics.",
+          "source_excerpt": "Values Vs. Desires, Wants, Needs, Feelings, Virtues, Morals, And Ethics"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-044",
+      "type": "limitation",
+      "statement": "If what a person cares about is bound up with their family's or community's wishes, those are values too; Zeph should not assume values must be individual.",
+      "scope": "Expert opinion from one qualitative study of 11 experts.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "One source in effect, quoted through a review."
+      ],
+      "evidence": [
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Quotes an expert on values that cannot be separated from a group.",
+          "source_excerpt": "for some people the concept of what I care about can never be separated from a group"
+        },
+        {
+          "source": "barney-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Experts call for measures that capture the context of valuing.",
+          "source_excerpt": "essential contextual aspects of the valuing process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "finding",
+      "statement": "Link to experiential avoidance (pushing away unwanted feelings): in acceptance and commitment therapy, values are the reason to stop avoiding discomfort, and short lab studies show a values exercise helps people stay longer with discomfort.",
+      "scope": "Lab tasks, mostly students, short-term.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short-term lab evidence, not proof it changes avoidance in daily life."
+      ],
+      "evidence": [
+        {
+          "source": "smith-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A values exercise alone raised tolerance of a painful task.",
+          "source_excerpt": "openness to difficult experiences"
+        },
+        {
+          "source": "branstetter-rost-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Values added to acceptance raised pain tolerance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "levin-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Values components showed positive effects in a lab meta-analysis.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "mechanism",
+      "statement": "Link to people-pleasing, a theory only: by design the practice asks what you care about apart from others' approval, and acceptance and commitment therapy separates approval-driven values from your own. No study has tested values work on people-pleasing.",
+      "scope": "A chain of neighbouring links, not a test.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Self-affirmation's effect on going along with others is mixed (FC-024).",
+        "Never say it helps people-pleasing."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-2010",
+          "stance": "supports",
+          "source_locator": "Discussion of other measures (authors' manuscript)",
+          "evidence_summary": "Measures separate values held for approval from one's own.",
+          "source_excerpt": null
+        },
+        {
+          "source": "villatte-2016",
+          "stance": "supports",
+          "source_locator": "Method, ENGAGED module",
+          "evidence_summary": "Values worded not as praise.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheldon-elliot-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Goals that fit one's own values go with more well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "reid-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-affirmation did not reduce copying others' behaviour, showing the link is unproven.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-048",
+      "type": "mechanism",
+      "statement": "Link to bad faith, a philosophical parallel only: Beauvoir saw taking values as simply given as a common form of bad faith, and Sartre held values are chosen through acts; values clarification likewise invites people to own their values as chosen. No study links them.",
+      "scope": "A philosophical parallel; ACT is not existentialism.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Always paired with Sartre's warning against treating a value as a fixed identity (FC-049)."
+      ],
+      "evidence": [
+        {
+          "source": "iep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 2.b",
+          "evidence_summary": "The serious attitude takes values as given and is the most common bad faith.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sartre-existentialism-is-a-humanism",
+          "stance": "supports",
+          "source_locator": "The student's dilemma",
+          "evidence_summary": "Sartre: values are chosen.",
+          "source_excerpt": "You are free, therefore choose"
+        },
+        {
+          "source": "matheus-rahal-caserta-gon-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "ACT values are freely chosen.",
+          "source_excerpt": "freely chosen"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-049",
+      "type": "limitation",
+      "statement": "On Sartre's view, values work could feed another trap: treating a value as a fixed identity (\"I'm just an honest person\"). He called \"sincerity\", in the sense of fully being what you are, \"precisely a phenomenon of bad faith\".",
+      "scope": "A philosophical view; applying it to this practice is a reading.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "wrathall-von-knobelsdorff-2026",
+          "stance": "supports",
+          "source_locator": "Section on sincerity",
+          "evidence_summary": "Quotes Sartre that sincerity is itself a form of bad faith.",
+          "source_excerpt": "precisely a phenomenon of bad faith"
+        },
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "Bad faith section",
+          "evidence_summary": "For Sartre, no project of strictly being what one is is possible.",
+          "source_excerpt": "no project of 'sincerity', if that is understood as strictly being what one is, is possible for Sartre"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T07:45:09.796998+00:00"
+  }
+}

@@ -300,3 +300,9 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - `shades-of-grey` fact-check done (47 claims; Hoiles thesis read and allowed alongside the T1 abstract; CPQ didn't beat waitlist), gates pass (I ran them). all-or-nothing keep hedged (emerging); perfectionism keep hedged (weaker). Dose FC-040. My defaults: keep both links (owner built this for the gap; fact-checker allows); keep FC-046 as its own inference-marked not_when; Aristotle precision lead → spin-offs batch. → writer.
 - `mastery-experiences` critic round 2 PASS → owner review.
 - Owner approved and `./kp approve`d `mastery-experiences` ("Small wins", v1, new; targets learned-helplessness hedged). learned-helplessness gap closed. Practices done: 17/22.
+- `values-clarification` critic round 1 REVISE (3 fixes + I added: plain words for 'trauma symptoms') → writer.
+- `values-clarification` fixes done (+ I plain-worded FC-019) → critic round 2. `shades-of-grey` written, lint PASS → critic round 1.
+- `musts-to-preferences` fact-check done (50 claims), gates pass (I ran them). should-statements keep hedged (fit by design; carries FC-025/026). Dose FC-048. My defaults: keep the link (owner built for the gap); keep FC-044 as a marked caution; name "Wanting without demanding" (researcher's suggestion; owner can rename at approval). → writer.
+- `decentering` research done (32 claims; lab effects strong but short-lived; chatbot trial null; "I'm having the thought that…" raised believability in one test). rumination keep, catastrophising and emotional-reasoning keep hedged, intolerance-of-uncertainty drop. → fact-check.
+- `values-clarification` critic round 2 PASS → owner review.
+- Owner approved and `./kp approve`d `values-clarification` (v2 over the seed; targets experiential-avoidance, people-pleasing hedged, bad-faith hedged). people-pleasing and bad-faith now have a practice. Practices done: 18/22.
