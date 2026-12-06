@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 6 Supported: 14 Contested: 1 Thin: 7 Myth: 3
-- Tier distribution: T1=71 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item. What expressive suppression is, and that hiding a feeling does not shrink it, are solid: the Gross lab's film studies are backed by an independent team (Kalokerinos et al., over 1,300 participants) and two independent reviews. Links between habitual suppression and poorer social life and mental health are solid as *links* (three meta-analyses), not as causes. Weak spots the item must carry: most data are US college students, self-report and correlational; the costs are weaker or absent in some East Asian / interdependent samples, but not all (contested); being able to suppress when the moment calls for it may be healthy (one study). No T2 handbook was opened; definitions rest on T1 papers and an independent T1 review. Re-run (2026-12-06), origins: TWO independent routes survive, both from teen-years longitudinal self-report studies. They are (1) controlling rather than autonomy-supportive parenting (FC-027, R-15 and R-16 merged as one self-determination-theory construct; three labs) and (2) a drop in felt parental support (FC-028, Thin, one study). Culture (FC-029) fails as an origin. Trauma is barred (FC-030). Effects run both ways (FC-031), so origins are possibilities, never parents causing it.
+- Solid: 6 Supported: 15 Contested: 1 Thin: 9 Myth: 3
+- Tier distribution: T1=72 T2=3 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item. What expressive suppression is, and that hiding a feeling does not shrink it, are solid: the Gross lab's film studies are backed by an independent team (Kalokerinos et al., over 1,300 participants) and two independent reviews. Links between habitual suppression and poorer social life and mental health are solid as *links* (three meta-analyses), not as causes. Weak spots the item must carry: most data are US college students, self-report and correlational; the costs are weaker or absent in some East Asian / interdependent samples, but not all (contested); being able to suppress when the moment calls for it may be healthy (one study). No T2 handbook was opened; definitions rest on T1 papers and an independent T1 review. Re-run (2026-12-06), origins: TWO independent routes survive, both from teen-years longitudinal self-report studies. They are (1) controlling rather than autonomy-supportive parenting (FC-027, R-15 and R-16 merged as one self-determination-theory construct; three labs) and (2) a drop in felt parental support (FC-028, Thin, one study). Culture (FC-029) fails as an origin. Trauma is barred (FC-030). Effects run both ways (FC-031), so origins are possibilities, never parents causing it. Follow-up (2026-12-06, owner-requested philosophy search): **0 philosophy origin routes survive**. Both Adam Smith routes fail: "among people who wouldn't go along with their feelings" (FC-032) rests on a passage about every child plus the researcher's own join (Smith's strangers passage is about any company at one moment, his least-sympathy line is advice), and "years of keeping a steady face" (FC-033) describes the feeling itself being calmed, not hidden, with no scholarly reading of the habit forming (Fleischacker §5 is about militias and markets). FC-034 records why Smith's self-command is not this item. Montes 2020 was not citable (abstract only plus a T4 essay). The item keeps its two psychology origins, FC-027 and FC-028; total origin routes stay at 2.
 
 ## Claim Ledger
 
@@ -418,6 +418,45 @@
 - Ruling: use with hedge
 - Notes: this is why every origin must be worded as a possibility and never blame a parent. Origins are what a person may recognise, not causes.
 
+### FC-032 — On Adam Smith's view, people tone down the show of a feeling more the less sympathy they expect, and someone whose life was spent among people who would not go along with their feelings (peers quick to mock, near-strangers) learned to show only what those people would accept and keep the rest out of sight.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the life-route step is the researcher's join. In Smith, I.i.4.9 is a general, in-the-moment point ("We expect still less sympathy from an assembly of strangers"; "the effect of sympathy is instantaneous"), not about a person's history; III.3.22 (the child going to school) describes every child; III.3.38 is advice to someone in adversity to seek out unsympathetic company. No passage says that people whose lives held less sympathy come to hide more, and the T2 reading does not discuss any of these three passages
+- Sources:
+  - T1 | https://www.marxists.org/reference/archive/smith-adam/works/moral/part03/part3b.htm | Smith, TMS (6th ed., 1790), Part III ch. 3 (marxists.org is CONTAINER holding a transcription of the primary text, written T1), read this run: the child at school "soon finds that they have no such indulgent partiality" and moderates "all its other passions" (III.3.22); "it is always from that spectator, from whom we can expect the least sympathy and indulgence, that we are likely to learn the most complete lesson of self-command" (III.3.38, said as advice in adversity). Part I sect. i ch. 4 (https://www.marxists.org/reference/archive/smith-adam/works/moral/part01/part1a.htm), read this run: acquaintance, then strangers, compose us more, a general point about any company, and "Nor is this only an assumed appearance"
+  - T2 | https://plato.stanford.edu/entries/smith-moral-political/ | Fleischacker, SEP, read this run: §4 the impartial spectator "develops within us as part of our efforts to align our feelings" with the people around us; §2 self-restraint means keeping from "feeling, or at least expressing" the full flood. No mention of school, strangers or the least-sympathetic spectator, and no sentence on how hiding feelings forms or deepens in a life (checked)
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-21 + R-22, offered as the origin "Among people who wouldn't go along with their feelings". Fails the owner's bar on three counts, the same way the all-or-nothing-thinking, personalisation and anxious-attachment philosophy routes failed and unlike emotional-reasoning (where four scholars read the passage as the habit forming in a life). (1) The school passage is something every child goes through, so it is not a route. (2) The tie "how much someone hides depends on how little sympathy their life offered" is not in Smith: I.i.4.9 is about everyone in any company at one moment, and III.3.38 is advice. The researcher's own step does not count. (3) Fleischacker's reading is about how the impartial spectator forms in everyone, not about this habit in some lives. Montes 2020 (https://doi.org/10.1017/S0265052520000072) was read only as an abstract, whose "origins" of self-command are unspecified (his T4 essay reads them through the Greek idea of enkrateia, an intellectual origin); a T4 essay cannot carry a claim, so Montes is not cited. III.3.22 also has parents frightening the child "into good temper": barred (FC-030, FC-031). Paragraph numbers: marxists.org prints none; only III.3.22 is matched by a scholar (Montes's T4 essay); I.i.4.9, III.3.23, III.3.25, III.3.28, III.3.37 and III.3.38 are the researcher's count, unverified against the Glasgow edition, so no `source_locator` may be written from them.
+
+### FC-033 — On Adam Smith's view, someone who for years had to stay composed in front of friends and enemies alike, through conflict and hardship, comes to wear nearly the same face alone as in company, until the habit is "perfectly familiar".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: wrong target. The III.3.25 passage is about the "wise and just man" at the height of self-command, who "does not merely affect" the calm sentiments but "really adopts them": the feeling itself is calmed, not hidden, which is not this item (FC-001, FC-004). The only scholarly line offered, Fleischacker §5, is about politics, not a person's habit of hiding feelings
+- Sources:
+  - T1 | https://www.marxists.org/reference/archive/smith-adam/works/moral/part03/part3b.htm | Smith, TMS III.3 (CONTAINER, written T1), read this run: the man "thoroughly bred in the great school of self-command ... whether in solitude or in society, wears nearly the same countenance"; habit needs "exercise and practice"; "Hardships, dangers, injuries, misfortunes, are the only masters under whom we can learn the exercise of this virtue" (III.3.37). Smith's middle case, the man not "well inured to the hard discipline of self-command" who "soon grows weary of this restraint", is the one that fits hiding, and it is about lacking the habit, not forming it
+  - T2 | https://plato.stanford.edu/entries/smith-moral-political/ | Fleischacker, SEP §5, read this run: "the habits of self-command inculcated by military service" can be had through market life; the paragraph argues the state need not teach virtue and a citizen militia is not needed. It does not mention hiding feelings or a person's life course
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-23, offered as the origin "Years of having to keep a steady face". Fails: (1) Smith's account of the deepened habit ends in a changed feeling, not a hidden one, so it describes the opposite of what this item says happens (hiding does not shrink the feeling, FC-004, FC-023); (2) no scholarly reading speaks to this habit forming: Fleischacker §5 is about commercial society versus militias, and his "feeling, or at least expressing" (§2) defines the virtue, not its formation; Montes not usable (see FC-032). The researcher's examples (a demanding job, constant conflict) are the researcher's. Smith frames this endurance as "manhood": never repeat.
+
+### FC-034 — Smith's "self-command" is wider than hiding a feeling: at its height he thinks the calm face goes with a really calmer feeling ("Nor is this only an assumed appearance"; "He really adopts them"), and only his middle case, a man who looks calm, tires of the restraint and gives way to grief when visitors leave, matches keeping a feeling from showing.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a reading of one philosopher's text; no data
+- Sources:
+  - T1 | https://www.marxists.org/reference/archive/smith-adam/works/moral/part03/part3b.htm | Smith, TMS III.3 (CONTAINER, written T1), read this run: "He does not merely affect ... He really adopts them"; the man who "soon grows weary of this restraint"
+  - T2 | https://plato.stanford.edu/entries/smith-moral-political/ | Fleischacker, SEP §2: the self-restrained "keep themselves from feeling, or at least expressing, the full flood of their grief or joy", i.e. Smith's virtue covers both feeling less and showing less
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: research R-24. Accurate, and it is the reason FC-033 fails. Not green-lit only because no Smith route is cleared, so the item has no Smith content for it to qualify. If Smith ever enters this item, this limitation must come with him, and Smith's claim that the composed face calms the feeling must not be repeated as fact (it runs against FC-004).
+
 ## Do-Not-Assert List
 
 - FC-026: never link suppression to cancer, heart disease, early death or any physical illness.
@@ -435,6 +474,12 @@
 - Never give trauma, abuse or neglect as an origin of suppression (FC-030).
 - Never say the drop-in-support route applies to girls or women in particular (FC-028: no significant gender interaction).
 - Do not offer "learning by example from a suppressing parent" (Bariola et al. 2012, measured at one time) or "boys are taught not to show feelings" (Gullone et al. 2010 does not measure it) as origins.
+
+- Never offer Adam Smith as an account of how a User came to hide their feelings (FC-032, FC-033): neither route is cleared.
+- Never repeat Smith's praise of self-command as "manhood" or as a virtue to aim for, and never gender the habit.
+- Never repeat Smith's (or Seneca's, On Anger 3.13) claim that keeping a composed face calms the feeling inside: it runs against FC-004 and FC-023.
+- Never use the parent-frightening line in TMS III.3.22 ("frighten it into good temper") or Seneca's story of Pastor hiding his grief at a tyrant's table (On Anger 2.33): parent blame and fear territory (FC-030, FC-031).
+- Never say "the Stoics taught people to suppress their feelings", and do not use Seneca's On Anger 3.13 advice to conceal anger's signs: no scholarly reading of it was opened this run.
 
 ## Corrections to the Research
 
@@ -462,6 +507,23 @@
 - Re-run R-19 → FC-030, limitation only; bars a trauma origin.
 - Re-run R-20 → FC-031, use with hedge.
 - Re-run origins draft: of the four routes offered, two survive. Merge the first two into one route (FC-027), keep "support fading" (FC-028) and drop "growing up where restraint was the norm".
+
+- Follow-up philosophy search (2026-12-06), one line per candidate and lead:
+  - R-21 + R-22 (route "Among people who wouldn't go along with their feelings") to FC-032, DO NOT USE: III.3.22 describes every child; the "how much depends on how little sympathy" tie is the researcher's join (I.i.4.9 is a general in-the-moment point, III.3.38 is advice in adversity); Fleischacker discusses none of these passages (checked).
+  - R-23 (route "Years of having to keep a steady face") to FC-033, DO NOT USE: III.3.25's endpoint is a feeling "really" adopted, not hidden; Fleischacker §5 is about the state, militias and markets, not hiding feelings (read in context this run).
+  - R-24 to FC-034, verified (Supported) but DO NOT USE: no Smith content left in the item for it to qualify.
+  - R-25 (Stoic myth nuance): not added. Seneca On Anger 3.13 verified in the Stewart text (Gutenberg 64576, Dialogue 5 = De Ira III: "Let us conceal its symptoms"; "Our inward thoughts gradually become influenced by our outward demeanour"), and SEP Seneca (Vogt) confirms the propatheiai point, but SEP says nothing about hiding emotions and Graver was not re-opened, so the half about Stoic hiding has no scholarly reading. Recorded in Do-Not-Assert only.
+  - R-26 (Smith is theory; school passage is universal; "manhood"): accepted; folded into FC-032's Notes and Do-Not-Assert, no separate claim since no Smith route survives.
+  - S34 Montes 2020: real (Cambridge Core, Social Philosophy and Policy 37(1)), but only the abstract is visible; its "origins" of self-command are unspecified and his T4 essay reads them as intellectual (enkrateia). Not cited as a source; a T4 essay cannot carry a claim.
+  - Glasgow paragraph numbers: marxists.org prints none; only III.3.22 is matched by a scholar; the rest are the researcher's count, unverified.
+  - Kopajtic 2020 (Adam Smith Review) lead: not opened; it would bear on FC-034 (self-command as changing feeling), not on any route.
+  - Stoics as origin (Seneca 2.4, 2.33, 3.13; propatheiai): rejected, agreed. A doctrine recommending something is not a route; 2.33 is fear-of-a-tyrant territory (FC-030).
+  - Nietzsche, Genealogy II.16: rejected, agreed. Humanity's history, not one life (same as personalisation FC-024).
+  - Rousseau, First and Second Discourses: rejected, agreed. Society as cause, humanity not a person; naming culture is barred (FC-029).
+  - La Rochefoucauld, Maxims 20 and 119: rejected, agreed. Maxim 119 is about disguising motives, and no T2 reading ties it to hiding feelings.
+  - Buddhist texts (MN 148, SN 36.6, MN 18, MN 20): rejected, agreed. Inner aversion, not keeping a feeling from showing; not re-read this run, relying on emotional-reasoning's reading.
+  - Confucian ritual, Xunzi (Goldin SEP): rejected, agreed. Ritual shapes and expresses feeling; offering it would name a culture as cause (FC-029).
+  - Kierkegaard, inclosing reserve: rejected, agreed. Secrecy about the self, a neighbouring idea, not researched.
 
 ## Green-Light
 
