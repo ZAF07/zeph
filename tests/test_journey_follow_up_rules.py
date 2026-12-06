@@ -170,9 +170,15 @@ def test_no_step_is_due_once_reached_or_not_wired_to_prompts() -> None:
             *reached.steps[2:],
         ),
     )
+    act = accept_invitation(
+        new_journey(USER_ID, None, JourneyStage.ACT, NOW - timedelta(days=3)),
+        NOW - timedelta(days=3),
+        NOW - timedelta(minutes=1),
+    )
 
     assert follow_up_step_of(reached, Tier.REFLECT, NOW) is None
-    assert follow_up_step_of(origins, Tier.REFLECT, NOW) is None
+    assert follow_up_step_of(origins, Tier.REFLECT, NOW) == origins.steps[1]
+    assert follow_up_step_of(act, Tier.ACT, NOW) is None
 
 
 def test_what_a_follow_up_covered_names_the_stage_step_and_possible_reason() -> None:

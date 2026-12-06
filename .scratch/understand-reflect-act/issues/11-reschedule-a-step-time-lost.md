@@ -37,3 +37,5 @@ In /run it skipped the step 3 times out of 4. Each time it was shown the step an
 - Prompts: build any prompt change on prod's text plus unrun migrations (see the issues README, "Build prompts on prod's text").
 
 ## Comments
+
+- 6 Dec 2026: issue 12 is the wider form of this (the Reply Plan passes over Journey invitations and steps when a Life Map Curiosity is due). Diagnose them together.
