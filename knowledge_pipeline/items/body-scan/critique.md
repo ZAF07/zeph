@@ -34,3 +34,35 @@ Note (not a failure): the kelly-garland evidence summaries say "high arousal" an
 
 ## Failures to fix
 None.
+
+---
+
+# Critique: body-scan — re-run (issue 02), round 1 — 2026-12-06
+Verdict: REVISE
+Lint: PASS (one WARN: Ussher 2014 year differs from Crossref's 2012, the online-first date; expected)
+
+## Checklist
+1. No overclaiming: PASS — mechanism is "one idea" (FC-005, emerging) and MBSR/MBCT's view (FC-035, theoretical); no "causes"; FC-017 is written as contested in the claim, limitations and not_when; sleep, stress, pain and avoidance are never claimed as effects.
+2. Claims match the ledger: PASS — all 25 claim ids are green-lit; type and epistemic_status copy the ledger (Myth FC-021 as limitation/supported); each claim cites only sources the ledger lists for it; none is stronger than its ledger line (FC-004 and FC-033 are trimmed, not widened). The NHS handout (T3) never stands alone: FC-024, FC-027, FC-029 and FC-035 each also cite T1 sources.
+3. Indicators: PASS — 6, in everyday words, grounded (FC-001/FC-006; FC-005/FC-009; FC-012/FC-031; FC-013/FC-021; FC-021; FC-035); "longer than a few breaths" and "can't make their body relax on command" separate it from the breathing space and progressive muscle relaxation.
+4. No diagnosis: FAIL — claim FC-030 statement says "some said their symptoms had not changed". Everything else avoids labels (crisis entry says "hearing or seeing things others don't"; "insomnia" appears only in a suggestion to see a doctor).
+5. Plain English: FAIL — "MBCT" is used unexplained in `mechanism` ("As MBSR and MBCT teach it") and `applicability` bullet 3 ("the MBCT version"); it is first explained only in `limitations` 3. All other terms are explained (MBSR, dissociation, post-traumatic stress, experiential avoidance, CBT for insomnia). No banned words.
+6. Limitations: PASS — 9; look-alikes named (progressive muscle relaxation, breathing space, affect labelling, yoga nidra, guided imagery); the three ledger Myths (FC-021, FC-022, FC-023) corrected as "A common belief is…"; Anālayo's history worded as his reading.
+7. Kindness: PASS — invitation-only framing, nothing blames; dozing, wandering and feeling nothing are "not a failure".
+8. Operational: PASS — applicability says when and how to offer it; limitations say what not to assume (no sleep, pain or avoidance claims; trauma contested; health worry untested); narrower than the mindfulness framework.
+9. Fit for Zeph (practice): PASS — clear steps, dose, choice and stopping points; Zeph can suggest it as something to try.
+10. Right type: PASS — practice.
+11. origins: n/a
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: PASS — 8 steps followable with no other source; every timing marked "a rough guide, not a timing from a study"; left-then-right order not called correct; no "breathe into" or "release" (handout lines the ledger dropped); stop/move-on step rests on FC-018/FC-037.
+15. dose: PASS — worded as the trials' use (about 18 to 20 minutes, once a day, 2 to 8 weeks) with "no everyday dose has been tested" and "no bigger than with guided imagery", matching FC-025; the 45-minute course version (FC-026) is not used and the 10-minute single go (FC-009) is not a dose.
+16. signs_its_working: PASS — 7 things a person could say; first carries "as some people who tried it describe"; FC-030 signs (less jumpy, reacting differently to discomfort that stays, pausing before snapping, more aware of breathing and posture); sleep sign is "If sleep was their reason…" only; no headache sign (FC-038).
+17. obstacles: PASS — 7, felt from the inside, each with a concrete next step; falling-asleep fix from FC-029 not called tested; no "more awake time of day"; no survey figure given as a rate.
+18. not_when: PASS — 6 entries Zeph can see in a chat, each with what to do instead, each on a green-lit limitation (FC-018, FC-033, FC-037, FC-019, FC-036, FC-037). Crisis goes to the safety path and says "may not suit right now"; trauma entry never says "harmful" and does not offer eyes open as a trauma fix; health-worry entry has no doctor line (owner's decision); FC-017 veterans result never presented as beating other practices.
+19. Links: PASS — `experiential-avoidance`, hedged as fit by design only (applicability 5, limitations 5) on FC-035/FC-005 with FC-034; no rumination link.
+20. No field of another type: PASS — no origins, reflection_questions or misreadings; content is {}; no spin-offs (no non-striving concept, mindful movement or sleep body scan); no Lindahl figures; no "spiritual bypass".
+
+## Failures to fix
+1. claims → FC-030 `statement`: "some said their symptoms had not changed but how they responded had" uses "symptoms" → write "some said what troubled them had not changed but how they responded to it had" (same meaning, under 300 characters).
+2. version.mechanism and version.applicability[2]: "MBCT" unexplained → explain on first use in each field, e.g. "MBCT (Mindfulness-Based Cognitive Therapy, an 8-week course that adds ideas from cognitive therapy)", or "the version used in MBCT, a related 8-week course".

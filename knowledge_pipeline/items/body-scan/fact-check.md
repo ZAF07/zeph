@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 1 Supported: 11 Contested: 1 Thin: 7 Myth: 3
-- Tier distribution: T1=69 T2=0 T3=1 T4=0 T5=0 T6=0 UNKNOWN=0
+- Solid: 1 Supported: 19 Contested: 1 Thin: 14 Myth: 3
+- Tier distribution: T1=97 T2=1 T3=5 T4=0 T5=0 T6=0 UNKNOWN=0
 - Overall: Enough cleared material for an honest, modest item. What the body scan is, is solid (four independent descriptions agree). What it does on its own is thin: the only meta-analysis of the body scan alone (14 randomised trials) found a small effect on mindfulness and no clear health benefit, and the single positive trials are small, short and mostly in students, often against passive controls. Against relaxing controls (relaxation, guided imagery, a documentary) it usually does no better. The stronger evidence people quote belongs to whole MBSR/MBCT courses, not to the body scan alone. Safety: side effects are known for meditation in general, not shown for the body scan specifically; childhood trauma and PTSD symptoms predicted more of them in one MBCT/MBP dataset, and whether the body scan itself is risky for trauma survivors is contested. The item can say what it is, offer it as something to try, and say clearly when it may not fit and when to stop.
+- Re-run overall (2026-12-06): the practice fields can be built, modestly. Steps rest on FC-024 (two T1 trial protocols plus the MBCT handout, T3, for detail). The dose (FC-025) exists only as trial protocols, about 20 minutes a day for 2 to 8 weeks in small young-adult samples, so it must be worded "the trials used…" with "no daily-life dose has been tested"; the 45-minute course version (FC-026) is about whole courses. Signs and obstacles come from one qualitative veterans study (FC-030), one self-selected survey (FC-027, FC-028), one 9-person focus group (FC-031) and a review of course interviews (FC-032), all Thin and worded as what some people describe. not_when: distress during practice (FC-018), crisis (FC-033, safety path), trauma (FC-037 with contested FC-017), health worry (FC-019), insomnia (FC-036), pressure from others (FC-037). Link `experiential-avoidance` KEEP hedged, by design only (FC-035, FC-034). "Noticing tension before a headache" does not clear (FC-038).
 
 ## Claim Ledger
 
@@ -244,7 +245,7 @@
   - T1 | https://doi.org/10.1371/journal.pone.0183137 | "The practice of body awareness was associated with UEs to a lesser extent, whereas focused attention was associated more with UEs" (87 respondents with unwanted effects, self-selected)
 - Corroboration: independent
 - Ruling: use with hedge
-- Notes: present both sides. Neither side is a direct test of body scan harm in trauma survivors. The research's line that "attention to the body is a proposed path to heightened arousal or dissociation" is not stated in any source opened in those words; Britton 2021 links lasting effects to hyperarousal and dissociation, not to body focus. Do not assert body focus as the cause.
+- Notes: present both sides. Neither side is a direct test of body scan harm in trauma survivors. The research's line that "attention to the body is a proposed path to heightened arousal or dissociation" is not stated in any source opened in those words; Britton 2021 links lasting effects to hyperarousal and dissociation, not to body focus. Do not assert body focus as the cause. Re-run correction (2026-12-06): the veterans result is within-group; Colgan et al. 2017 (10.1177/2156587216684999) report that the parent trial showed no meaningful between-group differences, so do not say the body scan beat the comparison practices.
 
 ### FC-018 — Signs to slow down, adapt or stop: lasting bad effects of meditation were linked with signs of dysregulated arousal (feeling flooded, panicky or on edge) and dissociation (feeling numb, unreal or far away); suggested trauma-sensitive changes include shorter practices, the clear choice to take part, smaller groups and talking through triggers with a teacher, and learning to spot dissociation.
 
@@ -331,6 +332,204 @@
 - Ruling: limitation only
 - Notes: see FC-007, FC-012, FC-014. The research's fourth myth ("meditation can't hurt") is covered by FC-015 and FC-016 and needs no separate block.
 
+### FC-024 — In the version used in MBCT and in trials, a person lies down or sits, eyes closed if comfortable, first feels the breath and the body's contact with the floor or bed, then moves attention slowly from the toes of one foot up through the legs, trunk, arms, neck and face, noticing any sensation (or none) with curiosity and without judging it, returns to the body part whenever the mind wanders, and ends by feeling the whole body.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the only full step-by-step script opened is a course handout reproduced by an NHS trust (T3); the T1 papers give the posture, order and stance but not every step; step timings are the researcher's own split
+- Sources:
+  - T1 | https://doi.org/10.3389/fnhum.2017.00452 | full text: 20-min recording; participants could "either sit on a chair or lay on the floor"; "eyes should be closed if possible"; attention guided "from the part of the feet to the hips", then the face (lips, mouth, eyes, forehead), then "the whole body", then a "wake up phase"; "every thought or experience should not be judged or criticized"
+  - T1 | https://doi.org/10.1177/2156587216684999 | full text: 20-minute recorded guided body scan, seated upright; participants told to return attention to the body part they were on when the mind wandered
+  - T3 | https://www.nbt.nhs.uk/sites/default/files/attachments/Session%201%20handout%202020.pdf | MBCT session 1 handout (pp. 3–5, read in full): lie down, eyes closed; contact with floor or bed; "Its aim is not to feel any different, relaxed, or calm"; breath in the lower abdomen; left toes, foot, leg, then right leg, pelvis, back, abdomen, chest, fingers, hands, arms, shoulders, neck, head and face; "a sense of tingling, warmth, or no particular sensation"; "The mind will inevitably wander ... That is entirely normal"; whole body and breath at the end
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Ulm (Fischer) and Portland (Colgan) are separate groups, and both agree with the handout on posture, order, non-judging and returning. The left-then-right order and the belly-breath start rest on the handout only: fine as detail, not as "the correct way". The handout's "breathing into" the toes (step 6) and "a sense of their letting go, or releasing" on tension (step 10) are left out: the second sits awkwardly with "not trying to change". Step timings must not be presented as tested.
+
+### FC-025 — The trials of the body scan on its own used a guided recording of about 18–20 minutes, once a day, for 2 weeks (people did about 12 of 14 sessions) or 8 weeks; no study has compared doses, and the body awareness gains at this dose were no bigger than with guided imagery. No dose has been tested for everyday life outside these trials.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: these are trial protocols, not a dose-finding result; small samples of healthy young adults (mean age about 22–23, mostly women), with lab-tested heartbeat tasks; benefit at this dose matched guided imagery
+- Sources:
+  - T1 | https://doi.org/10.1111/aphw.70073 | full text: recording "lasted approximately 18 minutes", daily for two weeks; mean sessions done: body scan 12.03 (Study 1) and 11.53 (Study 2); body scan vs guided imagery: both improved; no adverse events reported
+  - T1 | https://doi.org/10.3389/fnhum.2017.00452 | full text: "20 min each day" for 8 weeks; no adherence rate reported ("there is no guarantee that participants actually performed the BS every day")
+  - T1 | https://doi.org/10.1007/s12671-019-01222-7 | abstract: 20-min recording, 8 weeks, 47 students
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: this is the dose claim. Word it only as "the trials used about 20 minutes a day for 2 to 8 weeks" plus "no daily-life dose has been tested" (and FC-006, FC-011: gains no bigger than guided imagery). Graz (Schwerdtfeger) is independent of Ulm; Fischer and Schultchen share authors (Messner, Pollatos), so those two are same-origin with each other. The 10-minute single session (FC-009) is a quick-try format, not a dose. The research's line that "a shorter daily practice that gets done may be more realistic" is its own reading; do not assert it.
+
+### FC-026 — In taught MBSR and MBCT courses, formal practices such as the body scan usually last about 45 minutes; across 43 studies people did about 64% of the set home practice (about 30 minutes a day, six days a week), and more self-reported practice went with slightly better course outcomes (r = 0.26).
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: about whole courses, not the body scan alone; practice was self-reported and the link with outcomes is correlational; high heterogeneity
+- Sources:
+  - T1 | https://doi.org/10.1016/j.brat.2017.05.004 | abstract (Europe PMC): 43 studies (N = 1427): participants completed 64% of assigned home practice (95% CI 60–69%), "equating to about 30 minutes per day, six days per week"; 28 studies (N = 898): "a small but significant association between participants' self-reported home practice and intervention outcomes" (r = 0.26)
+  - T1 | https://doi.org/10.1186/s40359-020-00453-x | full text (Europe PMC): body scan, mindful movement and sitting practices "lasting typically around 45 min"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: Parsons and Masheder share an author (C. E. Parsons), so same-origin. Use only as the course version ("in an 8-week course the set practice is longer, about 45 minutes"), never as proof the body scan alone works at that dose. Do not say "more practice works better": the link is small and correlational.
+
+### FC-027 — In one self-selected online survey of mindfulness practitioners, falling asleep during formal practice was common, and the body scan was the practice most often named for it; the body scan was also the practice most often named as disliked or difficult.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one self-selected online survey (218 people, recruited through the author's networks and mindfulness websites; 24% teachers; mostly women); not a random sample, so no figure is a rate
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-018-0951-y | full text (PMC6320743): 112 of 198 current formal practitioners reported falling asleep; the body scan was named by 67 of those 112, breathing/sitting next (23); 76 reported a disliked or difficult practice, the body scan most often (27); abstract: "Common difficulties included finding time to practice formally and falling asleep during formal practice"
+  - T3 | https://www.nbt.nhs.uk/sites/default/files/attachments/Session%201%20handout%202020.pdf | patient account: "very bored with body scans ... my mind kept wandering off or sometimes I even fell asleep"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: never give any of these figures as a rate. Say "falling asleep is common, especially in the body scan, in one survey of practitioners". Backs the obstacles "falling asleep" and "boredom".
+
+### FC-028 — In the same survey, finding time was a common difficulty, some people described practice as boring or irritating, and one felt guilty for "not doing them right"; in course interviews, people tended to stop practising when it got harder and the benefits were less clear.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one self-selected survey (descriptors, not counted difficulties) and a narrative review quoting 9 course participants
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-018-0951-y | abstract: finding time a common difficulty; full text: some described practice as boring or irritating; one comment: "Sometimes guilt-inducing because I think I'm not doing them right and I should be better by now"; another: "sit and be with boredom or irritation and come back to focusing anchor"
+  - T1 | https://doi.org/10.1186/s40359-020-00453-x | full text: when practice was more challenging and benefits less obvious, participants tended to stop
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: the guilt line is one person's comment; use it only to name a common worry ("doing it wrong"), not as a finding about how many feel it. Backs the obstacles "no time", "boredom" and "mind keeps wandering".
+
+### FC-029 — Sitting up and keeping the eyes open are accepted ways to do the body scan: trials let people sit or lie with eyes closed only "if possible", and in one trial most people chose to sit; an MBCT course handout suggests sitting up, opening the eyes or propping the head on a pillow for anyone who keeps falling asleep.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the falling-asleep remedies themselves come from a T3 handout; the T1 sources show only that sitting and open eyes are allowed
+- Sources:
+  - T1 | https://doi.org/10.3389/fnhum.2017.00452 | "either sit on a chair or lay on the floor"; "eyes should be closed if possible"
+  - T1 | https://doi.org/10.1007/s12671-019-01259-8 | usually lying down; cites Ussher et al. that a "substantial majority" chose to sit rather than lie down
+  - T3 | https://www.nbt.nhs.uk/sites/default/files/attachments/Session%201%20handout%202020.pdf | step 13: "If you find yourself falling asleep, you might find it helpful to prop your head up with a pillow, open your eyes, or do the practice sitting up rather than lying down"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the "falling asleep" obstacle's fix. Do not present the remedies as tested. "Practise at a more awake time of day" (research) has no source; leave it out.
+
+### FC-030 — In interviews straight after 6 weeks of body scan practice, many of 27 veterans with PTSD described feeling less on edge, less angry and more aware of the present moment; some said their symptoms had not changed but how they responded to them had; none in this group described better sleep.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: qualitative, one small arm (n = 27) of veterans with PTSD, mostly white men from one city, interviewed straight after; percentages are of themes endorsed, not measured change; social desirability; the parent trial's numbers showed no meaningful between-group differences
+- Sources:
+  - T1 | https://doi.org/10.1177/2156587216684999 | full text (PMC5871168): body scan arm: decreased arousal and stress reactivity 72% (anger 66%; hypervigilance 22%, not significant); present-moment awareness 55%; nonreactivity 39%; sleep 0%; quotes: "Symptoms haven't changed but my response to them has changed", "I feel less jumpy", "more able to sit back and think of something before I do it", "more aware of personal breathing, sitting, and posture moment-to-moment"; no adverse experiences reported (few questions asked)
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs the signs "less jumpy or on edge", "reacting differently to discomfort that stays", "pausing before snapping" and "more aware of the body in the moment", worded as things some people describe, never as results. The authors say the qualitative findings diverged from the parent study's quantitative results; see the correction to FC-017.
+
+### FC-031 — In focus groups with 9 people with long-term insomnia after a whole 8-week MBSR course, the body scan was named as a tool that helped them fall asleep faster, and they described sleeping better rather than longer.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: 9 volunteers from 18 course completers, focus groups, whole MBSR course; no measurement of the body scan alone
+- Sources:
+  - T1 | https://doi.org/10.1186/1472-6882-14-50 | abstract (Europe PMC): 9 of 18 MBSR completers in two focus groups; body scan "identified as an effective tool to enable falling asleep faster"; "not sleeping more, but sleeping better"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: sits alongside FC-012 (weak sleep evidence) and FC-030 (no sleep change in veterans), and against MBCT's own stay-awake advice (FC-029). The sign may only say "if sleep was the reason they tried it, some people say it helps them drift off"; never "it helps sleep".
+
+### FC-032 — Mindfulness researchers suggest people keep up home practice more easily when they plan a set time and place, set a practice goal ("do the recording") rather than an outcome goal ("I will feel relaxed"), and notice what they get out of it.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a narrative review by course researchers with quotes from 9 interviewees; no test of these tips for the body scan
+- Sources:
+  - T1 | https://doi.org/10.1186/s40359-020-00453-x | full text: moving to "specifying times and places"; action plans for where and when to practise "have shown promise"; "I will feel relaxed at the end of this practice" given as an outcome goal avoided in MBPs; "I'm getting something from this so I'm going to stick with it"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: word as the authors' advice ("course teachers suggest"). Backs the obstacles "no time" and "expecting to relax", the sign "it has become a regular part of the day", and step 2 (the aim is to notice, not relax) together with FC-013 and FC-021.
+
+### FC-033 — Mindfulness courses usually screen out, or take extra care with, people who are suicidal, have psychosis, PTSD, severe depression or social anxiety, drug or alcohol dependence, or a recent bereavement or personal crisis, "subject to clinical judgement"; if problems arise, practice is adjusted, stopped or referred on, and people should feel invited, not pressured.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: these are course-screening recommendations made secondhand in a review, to be viewed "flexibly"; they show where courses are cautious, not that the body scan harms these groups
+- Sources:
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | full text (PMC6575147): exclusion lists "generally include substance dependence, suicidality, psychosis, PTSD, severe depression, severe social anxiety", recent bereavement, divorce or other crises; "subject to clinical judgement"; "exclusion criteria must be viewed flexibly"; preventing harm "may require adjustments in the participant's practice, discontinuing the program, or referral to other services"; "participants should feel invited, rather than pressured"
+  - T1 | https://doi.org/10.1371/journal.pone.0318499 | calls for screening and monitoring, and trauma-sensitive changes, in mindfulness programmes
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the crisis not_when entry: in crisis, talk of suicide or self-harm, hearing or seeing things others don't, or a very recent loss, this is not the moment for a practice and Zeph follows its safety path. Word as "may not suit right now", never "harmful". No diagnoses. The research's "never coerce" is Baer's line about exposure therapy; for mindfulness the wording is "invited, rather than pressured".
+
+### FC-034 — No study has tested whether the body scan on its own reduces experiential avoidance; a non-randomised trial of a whole MBCT course found lower experiential avoidance afterwards than in a comparison group of healthy volunteers, and in a practitioner survey the amount of formal practice was not linked with psychological flexibility once other factors were counted.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the absence of a test rests on searches (the researcher's two and one here), not a review; the MBCT trial was self-selected, not randomised, and compared with healthy volunteers; the survey is cross-sectional
+- Sources:
+  - T1 | https://doi.org/10.3390/brainsci12020285 | full text (Europe PMC): "There was no randomization of the groups and no blinding"; MBCT group (n = 89) mostly self-selected, controls (n = 59) healthy volunteers matched on age, gender and education; the "complete, standardized MBCT program"; total MEAQ experiential avoidance, behavioural avoidance, procrastination and distraction/suppression lower in MBCT than controls after the course (controlling for baseline); MEAQ shortened to 38 items
+  - T1 | https://doi.org/10.1007/s12671-018-0951-y | "neither frequency nor duration of formal mindfulness practice was significantly associated with psychological flexibility" (AAQ-II); informal practice frequency was the strongest predictor
+- Corroboration: independent
+- Ruling: use
+- Notes: the MBCT paper does not say outright that its course included the body scan (the standard MBCT course does), and it does not isolate it. This is the evidence side of the `experiential-avoidance` link; see Green-Light.
+
+### FC-035 — As MBSR and MBCT teach it (their view, not a tested mechanism), the body scan asks people to turn towards whatever sensations are there, including tension and discomfort, and stay with them with curiosity and acceptance instead of pushing them away.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a teaching stance described by MBSR teachers and the practice's founder; no study shows this is how it works
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-013-0212-z | abstract: the body scan "encourages awareness and acceptance of inner states, whether positive, negative or neutral"
+  - T1 | https://doi.org/10.1016/0163-8343(82)90026-3 | abstract: "an attentional stance towards proprioception known as detached observation"
+  - T3 | https://www.nbt.nhs.uk/sites/default/files/attachments/Session%201%20handout%202020.pdf | step 10: when aware of tension or intense sensations, "gently bring awareness right into the sensations"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: always word as MBSR/MBCT's view ("the practice is designed to…", "teachers describe it as…"). Kabat-Zinn founded MBSR (interested party). With FC-005 and FC-034 this is the idea-level fit for `experiential-avoidance`.
+
+### FC-036 — The body scan is not a replacement for proven insomnia treatment: on its own it did not significantly reduce sleep problems in one trial, mindfulness programmes did no better than established sleep treatments, and the main US sleep-medicine guideline strongly recommends CBT for insomnia for adults with chronic insomnia.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the body scan alone has only one sleep trial (adolescent athletes); the mindfulness comparison is for programmes in general
+- Sources:
+  - T1 | https://doi.org/10.1007/s12671-023-02149-w | sleep change "significantly so only for anxiety symptoms", not sleep problems
+  - T1 | https://doi.org/10.1111/nyas.13996 | mindfulness vs specific active controls such as evidence-based sleep treatments: ES 0.03 (low strength)
+  - T2 | https://doi.org/10.5664/jcsm.8986 | AASM clinical practice guideline (Edinger et al. 2021, J Clin Sleep Med), abstract: "We recommend that clinicians use multicomponent cognitive behavioral therapy for insomnia" (strong recommendation)
+- Corroboration: independent
+- Ruling: use
+- Notes: 10.5664 (Journal of Clinical Sleep Medicine, AASM) resolves as CONTAINER; it is a clinical guideline in a peer-reviewed journal, written T2 as the skill places guidelines. Backs the insomnia not_when: it can sit alongside proper sleep treatment but not replace it. "Talk to a doctor about insomnia" follows from the guideline (CBT-I is given by clinicians); word it as a suggestion.
+
+### FC-037 — The choice to try, pause or stop the body scan is the person's own: trauma-sensitive versions stress the choice to take part, shorter practices and talking triggers through with a teacher, and if problems arise practice is adjusted, swapped or stopped, with referral to trained help.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: expert recommendations and one pilot trial, not tested against standard practice
+- Sources:
+  - T1 | https://doi.org/10.1371/journal.pone.0318499 | "shorter durations of meditation practice, smaller group sizes, and one-on-one conversations with the mindfulness teacher about triggers"; "language was adopted to emphasize an individual's choice to participate"
+  - T1 | https://doi.org/10.1016/j.cpr.2019.01.001 | "adjustments in the participant's practice, discontinuing the program, or referral to other services"; "invited, rather than pressured"
+  - T1 | https://doi.org/10.1002/jclp.22273 | trauma-informed MBSR taught people to recognise dissociation and excess arousal
+- Corroboration: independent
+- Ruling: use
+- Notes: backs the trauma not_when entry (never push; shorter, optional, skip parts or stop, another practice, a trauma-informed professional) and the "someone else is pushing them" entry. Pair with FC-017 (contested): never say the body scan is harmful for survivors. "Keep the eyes open" is not a sourced trauma adaptation (Treleaven not opened); offer it only as an ordinary format choice (FC-029). "A different focus" is supported only as "adjustments in practice", so word it as "another practice", not a specific technique.
+
+### FC-038 — A sign the body scan is working is noticing tension, such as tight shoulders or a clenched jaw, earlier in the day before it turns into a headache.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no study measured this; FC-006 measured heartbeat detection in a lab, and one veteran's quote mentions posture awareness
+- Sources:
+  - T1 | https://doi.org/10.1111/aphw.70073 | heartbeat tracking and self-rated body awareness, not noticing tension in daily life
+  - T1 | https://doi.org/10.1177/2156587216684999 | one quote: "more aware of personal breathing, sitting, and posture moment-to-moment"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: the research's bridge from lab body awareness to catching tension before a headache is its own. The usable sign is the plainer one in FC-030: some people describe being more aware of their body and posture in the moment.
+
 ## Do-Not-Assert List
 
 - Never say the body scan reduces stress, anxiety or pain, or improves sleep, as a proven fact (FC-007, FC-008, FC-009, FC-012, FC-023). At most "in a few small studies people felt less stressed afterwards".
@@ -345,6 +544,14 @@
 - Never say the body scan reduces pain intensity (FC-009).
 - Never quote Kabat-Zinn's 1982 percentages (uncontrolled, whole programme).
 - Do not cite Treleaven 2018, Lustyk et al. 2009 (S26) or the MBSR Authorized Curriculum Guide: not read, or not citable.
+- Never give the survey figures on falling asleep or disliking the body scan as rates (FC-027, FC-028): one self-selected sample, a quarter of them teachers.
+- Never present step timings or the left-then-right order as tested (FC-024).
+- Never word the dose as a proven or recommended amount; only "the trials used…", with "no daily-life dose has been tested" (FC-025). Never credit the 45-minute course dose to the body scan alone (FC-026).
+- Never say the body scan helps sleep or makes people sleep longer (FC-012, FC-030, FC-031).
+- Never say the body scan reduces experiential avoidance or increases psychological flexibility (FC-034); the fit is by design only (FC-035).
+- Never say it helps people catch tension before a headache; no study measured that.
+- Never say the body scan is harmful or "proven to harm" for any group named in the course screening lists (FC-033); say it "may not suit" right now.
+- Never quote Lindahl 2017 figures as rates; no "spiritual bypass" label.
 
 ## Corrections to the Research
 
@@ -366,9 +573,37 @@
 - New claims: FC-004 (formats and lengths tested), FC-014 (alone vs full course), FC-020 (who was studied).
 - Myths: FC-021, FC-022, FC-023 kept as limitation only; "meditation can't hurt" folded into FC-015/FC-016.
 - tiers.yaml (not edited): suggest adding ggia.berkeley.edu as T3 (Greater Good Science Center's Greater Good in Action site), vc.bridgew.edu as CONTAINER (Bridgewater State University repository), mijn.bsl.nl as CONTAINER (Springer Nature's Dutch platform showing journal abstracts), and DOI prefix 10.4103 (Wolters Kluwer Medknow journals) as T1.
+- Re-run (2026-12-06), new claims FC-024 to FC-038:
+  - R-15 → FC-024: NHS handout (S36) opened and read in full (pp. 3–5); order, "aim is not to feel any different", "no particular sensation", "entirely normal" and step 13 confirmed. T1 support confirmed in Fischer 2017 (posture, order, non-judging) and Colgan 2017 (returning to the body part). Ruled use with hedge; the handout's "a sense of their letting go, or releasing" on tension is noted as cutting against "not trying to change".
+  - R-16 → FC-025: confirmed (S11: ~18 min, 2 weeks, 12.03 and 11.53 sessions; S12: 20 min, 8 weeks, no adherence rate). Schultchen 2019 added (same Ulm lab as Fischer). S11's methods give N = 80 and 91 analysed, its abstract 85 and 90.
+  - R-17 → FC-026: Parsons figures confirmed on the abstract (64%, about 30 min, six days, r = 0.26); "about 45 minutes" confirmed in Masheder's full text. Same-origin (shared author).
+  - R-18 → FC-027: confirmed from Birtwell full text. The 57% is 112 of 198 current formal practitioners, not of 198 "people practising"; "most took it calmly" not checked and not used.
+  - R-19 → FC-028: boredom and irritation were experience descriptors, not counted difficulties; the guilt line is a single comment. "Finding time" is in the abstract without a count.
+  - R-20 → FC-030: confirmed. Added: anger 66%, hypervigilance 22% (not significant), present-moment awareness 55%, and the authors' note that the qualitative findings diverged from the parent trial's quantitative results. FC-017's Notes amended accordingly.
+  - R-21 → FC-031: confirmed on the abstract (9 of 18 completers).
+  - R-22 → FC-032: confirmed. Masheder reports 9 participants but "25 interviews"; worded as 9 interviewees. Ruled a view (theoretical).
+  - R-23 → FC-033: confirmed in Baer's full text; list also includes severe social anxiety; "never coercing" is about exposure therapy, so the mindfulness wording "invited, rather than pressured" is used instead.
+  - R-24 → FC-034: confirmed. Added: the MBCT trial's controls were healthy volunteers and its MBCT group mostly self-selected, a large confound; the paper does not say outright that its course included the body scan. One extra search here found no body scan study with an AAQ-II or MEAQ outcome.
+  - R-25 → FC-035: worded as MBSR/MBCT's view; theoretical.
+  - R-26 → FC-036: AASM insomnia guideline (Edinger et al. 2021, 10.5664/jcsm.8986, T2) added so "not a replacement for proven treatment" names what proven treatment is; this also supports the research's own line "talk to a doctor about insomnia".
+  - New FC-037 (choice, adjust or stop, referral) backs the trauma and "pushed by someone else" not_when entries; "a different focus" narrowed to "another practice"; "eyes open" is a format choice, not a sourced trauma adaptation.
+  - New FC-038 (noticing tension before a headache) ruled DO NOT USE: the research's own bridge from FC-006.
+  - Health-worry not_when: "suggest a doctor for new or worrying symptoms" has no source in this ledger; FC-019 clears only "go gently or try a practice that does not focus on body sensations". Owner decision whether Zeph adds the doctor line as general safety wording.
+  - "Practise at a more awake time of day" (obstacle fix) has no source; left out.
+- tiers.yaml (not edited): suggest adding DOI prefix 10.5664 (Journal of Clinical Sleep Medicine, AASM) as T1/T2 (peer-reviewed journal; its guidelines are T2). Earlier suggestions (ggia.berkeley.edu T3, vc.bridgew.edu and mijn.bsl.nl CONTAINER, 10.4103 T1) still stand unless already added.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-004, FC-007, FC-011, FC-013, FC-014, FC-020
-- use with hedge: FC-003, FC-005, FC-006, FC-008, FC-009, FC-010, FC-012, FC-015, FC-016, FC-017, FC-018, FC-019
+- use: FC-001, FC-002, FC-004, FC-007, FC-011, FC-013, FC-014, FC-020, FC-034, FC-036, FC-037
+- use with hedge: FC-003, FC-005, FC-006, FC-008, FC-009, FC-010, FC-012, FC-015, FC-016, FC-017, FC-018, FC-019, FC-024, FC-025, FC-026, FC-027, FC-028, FC-029, FC-030, FC-031, FC-032, FC-033, FC-035
 - limitation only: FC-021, FC-022, FC-023
+
+Type needs (practice, re-run 2026-12-06): definitions FC-001, FC-013, FC-024. Steps rest on FC-024 (order, posture, non-judging, returning), with FC-029 (sitting or lying, eyes open allowed), FC-013 and FC-021 (aim is to notice, not relax), FC-018 and FC-037 (move on or stop if it is too much); step timings are the writer's split and must not be called tested. Dose: FC-025 (finding, use with hedge), worded as "the trials used a guided recording of about 20 minutes once a day for 2 to 8 weeks", plus "no daily-life dose has been tested" and "gains were no bigger than guided imagery" (FC-006, FC-011); the 45-minute course version is FC-026 (whole courses only) and the single 10-minute try is FC-009. Signs: less on edge, reacting differently to discomfort that stays, pausing before reacting, more aware of the body in the moment, FC-030 (with FC-009 and FC-005 for the discomfort sign); coming back without telling yourself off, FC-024 with FC-028; drifting off more easily if sleep was the reason, FC-031 with FC-012; becoming a regular part of the day, FC-032. Obstacles: falling asleep, FC-027 with FC-029; mind wandering, FC-024 with FC-028; boredom or restlessness, FC-027 and FC-028, shorter versions FC-004; expecting to relax, FC-013, FC-021, FC-032; feeling nothing, FC-024; no time, FC-028 and FC-032; discomfort gets louder, FC-035 with FC-018. Limitations backing each not_when entry: panic, flooded, numb, unreal or memories pushing in, FC-018 with FC-016 and FC-033; crisis, suicidal thoughts, self-harm, hearing or seeing things or a very recent loss, FC-033, pointing to Zeph's safety path; trauma history and the body feels unsafe, FC-037 with FC-017 and FC-018, worded "may not suit", never "harmful"; keeps checking the body for illness, FC-019; wants it to fix long-standing insomnia, FC-036 with FC-012; someone else is pushing them, FC-037 with FC-033.
+
+Links (targets): `experiential-avoidance` KEEP, hedged: FC-035 and FC-005 (the practice is designed to turn towards unwanted sensations rather than push them away; MBSR/MBCT's view) with FC-034 (no test of the body scan alone; only a non-randomised whole-MBCT trial, and practice amount was unlinked to flexibility in one survey). The item must say the fit rests on how the practice is designed, not on tests of it. `rumination` not supported (FC-010: all groups improved, no control).
+
+## Spin-off candidates
+
+- Lens (concept): non-striving, practising without a goal to feel different. Source: Masheder et al. 2020 (10.1186/s40359-020-00453-x), avoiding outcome goals such as "I will feel relaxed", and the MBCT handout (T3). Would pair with `perfectionism` and `experiential-avoidance`. Likely overlaps the existing `beginners-mind` concept; check before proposing. Word as MBSR/MBCT teachers' view.
+- Practice: mindful movement or mindful yoga, awareness of the body while moving and stretching. Source: Sauer-Zavala et al. 2013 (10.1007/s12671-012-0139-9) and Call et al. 2014 (10.1007/s12671-013-0218-6); Thin, students, no control in Sauer-Zavala. Might target `rumination`; a lead only.
+- Practice: a short sleep-time body scan. Source: Hubbling et al. 2014 (10.1186/1472-6882-14-50), focus groups, and Lundh 2024 (10.1007/s12124-024-09841-z, single case, not opened here). Thin; no construct or mechanism to target yet; probably not worth building.
