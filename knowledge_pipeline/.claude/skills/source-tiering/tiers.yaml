@@ -156,6 +156,7 @@ domains:
     - standardebooks.org # public-domain translations; tier the edition
     - thetedkarchive.com # unofficial copies of whole books; tier the book, cite the publisher's own page
     - thelatinlibrary.com # transcriptions of public-domain Latin texts; tier the edition
+    - penelope.uchicago.edu # LacusCurtius (Bill Thayer): transcriptions of public-domain Loeb editions; tier the edition
     - research-portal.uu.nl # Utrecht University repository: tier the deposited item
     - research.tue.nl # Eindhoven University of Technology research portal: tier the item it lists (a journal article = its journal's tier)
     - research.rug.nl # University of Groningen research portal: records and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
