@@ -493,6 +493,7 @@ def test_an_exploring_formulation_gets_an_explore_curiosity_after_the_wait(
     assert explore["aim"] == "explore_formulation"
     assert explore["question"] == EXPLORATION_QUESTION
     assert explore["formulation_id"] == formulation_id
+    assert explore["purpose"] == "journey"
     assert explore["not_before"] is not None
 
 

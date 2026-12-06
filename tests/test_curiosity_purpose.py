@@ -328,6 +328,6 @@ def test_the_reply_plan_sees_each_due_curiositys_purpose_and_target(
     shown = reply_plan_sees(client, chat_model, "hey")
 
     assert "Purpose: Life Map (work: Work and career)." in shown
-    assert "Purpose: Journey." in shown
+    assert "Purpose: Journey (a possible reason not told yet)." in shown
     assert "Life areas, by key, for a Life Map learning aim's area:" in shown
     assert "- money (Money)" in shown

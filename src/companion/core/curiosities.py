@@ -29,7 +29,7 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
-from companion.core.life_map import list_life_areas, whole_life_map
+from companion.core.life_map import list_life_areas, read_life_area, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
     REACTION_WORDS,
@@ -138,7 +138,7 @@ AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
 AIMS_FOR_THE_LIFE_MAP = frozenset(
     {CuriosityAim.COMMITMENT, CuriosityAim.LOOK_BACK, CuriosityAim.GUESS}
 )
-CURIOSITY_PURPOSE_OF_AIM = {
+CURIOSITY_PURPOSE_OF_LEARNING_AIM_PURPOSE = {
     LearningAimPurpose.LIFE_MAP: CuriosityPurpose.LIFE_MAP,
     LearningAimPurpose.JOURNEY: CuriosityPurpose.JOURNEY,
 }
@@ -623,8 +623,9 @@ def describe_purpose_and_target(
 
     Returns:
         E.g. " Purpose: Life Map (work: Work and career)." or " Purpose:
-        Journey (possible reason [2])."; " Purpose: Journey." when its
-        Formulation isn't listed; "" for one saved before purposes.
+        Journey (possible reason [2])."; " Purpose: Journey (a possible
+        reason not told yet)." when its Formulation isn't listed, so the
+        Formulation is never hinted at; "" for one saved before purposes.
     """
     if curiosity.purpose == CuriosityPurpose.LIFE_MAP and curiosity.life_area:
         area = curiosity.life_area
@@ -635,8 +636,12 @@ def describe_purpose_and_target(
             if curiosity.formulation_id
             else None
         )
-        target = f" (possible reason [{number}])" if number is not None else ""
-        return f" Purpose: Journey{target}."
+        target = (
+            f"possible reason [{number}]"
+            if number is not None
+            else "a possible reason not told yet"
+        )
+        return f" Purpose: Journey ({target})."
     return ""
 
 
@@ -1299,21 +1304,6 @@ def read_purpose(entry: dict[str, Any], aim: CuriosityAim) -> CuriosityPurpose |
     return None
 
 
-def read_life_area(value: Any) -> LifeArea | None:
-    """Read the life area a model named by its key.
-
-    Args:
-        value: The key, e.g. "work".
-
-    Returns:
-        The life area; None if it names none.
-    """
-    if not isinstance(value, str):
-        return None
-    key = value.strip().lower()
-    return LifeArea(key) if key in {area.value for area in LifeArea} else None
-
-
 def read_number(entry: dict[str, Any], key: str) -> int | None:
     """Read a number the model wrote for something it was shown.
 
@@ -1624,7 +1614,11 @@ def plan_curiosity_from_aim(
         or aim.purpose == LearningAimPurpose.NATURAL_CHAT
     ):
         return None
-    purpose = CURIOSITY_PURPOSE_OF_AIM.get(aim.purpose) if aim.purpose else None
+    purpose = (
+        CURIOSITY_PURPOSE_OF_LEARNING_AIM_PURPOSE.get(aim.purpose)
+        if aim.purpose
+        else None
+    )
     return Curiosity(
         id=uuid4(),
         user_id=context.user_id,

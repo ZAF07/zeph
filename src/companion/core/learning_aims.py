@@ -13,7 +13,7 @@ from uuid import UUID
 
 from companion.core.curiosities import NumberedCuriosity
 from companion.core.held_learning_aims import BRUSHED_OFF, describe_progress
-from companion.core.life_map import read_life_areas
+from companion.core.life_map import read_life_area
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
     Formulation,
@@ -39,7 +39,7 @@ PURPOSE_WORDS = {
 }
 
 
-def read_purpose(value: Any) -> LearningAimPurpose | None:
+def read_learning_aim_purpose(value: Any) -> LearningAimPurpose | None:
     """Read the purpose the model gave a Learning Aim.
 
     Args:
@@ -134,9 +134,9 @@ def read_learning_aim(
         if source == LearningAimSource.THREAD
         else None
     )
-    purpose = read_purpose(value.get("purpose"))
-    areas = read_life_areas([value.get("area")]) or ()
-    life_area = areas[0] if areas and purpose == LearningAimPurpose.LIFE_MAP else None
+    purpose = read_learning_aim_purpose(value.get("purpose"))
+    area = read_life_area(value.get("area"))
+    life_area = area if purpose == LearningAimPurpose.LIFE_MAP else None
     formulation = (
         find_listed(value.get("formulation"), dict(formulations_by_number or {}))
         if purpose == LearningAimPurpose.JOURNEY

@@ -202,6 +202,19 @@ def read_life_areas(value: Any) -> tuple[LifeArea, ...] | None:
     return tuple(area for area in LifeArea if area.value in named)
 
 
+def read_life_area(value: Any) -> LifeArea | None:
+    """Read the one life area a model named by its key.
+
+    Args:
+        value: The key, e.g. "work".
+
+    Returns:
+        The life area; None if it names none.
+    """
+    areas = read_life_areas([value]) or ()
+    return areas[0] if areas else None
+
+
 def describe_life_areas_to_tag(areas: Sequence[LifeAreaDetails], what: str) -> str:
     """Write the life areas for a model that tags what it saves.
 
