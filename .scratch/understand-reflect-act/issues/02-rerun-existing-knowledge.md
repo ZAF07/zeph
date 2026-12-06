@@ -366,4 +366,4 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 ### 2026-12-06 — resumed from HANDOFF 2
 - Made both items' round-1 fixes myself (python edit), lint PASS. FC-039 in decentering reworded to one chocolate study (no new source).
 - `tuning-your-feed` critic round 2 PASS; owner approved; `./kp approve` done (63 items published). 62 of 63 approved.
-- `decentering` critic round 2 running.
+- `decentering` critic round 2 REVISE (FC-020/FC-025 "non-clinical" → "adults not in treatment"), round 3 PASS; owner approved; `./kp approve` done. **All 63 of 63 approved.** Next: closing steps in HANDOFF 2.
