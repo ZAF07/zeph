@@ -16,6 +16,7 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 08 | Journey Follow-ups | B | 06 |
 | 09 | Act: Change Plans | A | 07, 08 |
 | 10 | Act Tier asks for help directly | B | 08 |
+| 11 | Bug: a step the User only reschedules loses its time (needs-triage) | B | — |
 
 Track A: 01 → 05 → 06 → 07 → 09. Track B: 03 → 04 → (wait for 06) → 08 → 10.
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.
