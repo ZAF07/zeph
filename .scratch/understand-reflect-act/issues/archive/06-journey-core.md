@@ -93,4 +93,4 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <filled in after merge>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed. Code: `141b7056` (Journeys and steps, rules, invitation, steering, judging, admin counts and settings), `fb90fff0` (code review fixes, CONTEXT.md, ADR-0043, message pipeline docs), `3f6fb629` (invitation weighed with Formulation Curiosities, found in /run), `c6b21598` (outcome in the User's own words, GRILL D28). Close-out: `2e714aca` (evidence, criteria ticked, issue archived).
