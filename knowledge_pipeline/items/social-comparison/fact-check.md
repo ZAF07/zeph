@@ -2,9 +2,11 @@
 
 ## Verdict Summary
 
-- Solid: 4 Supported: 9 Contested: 2 Thin: 3 Myth: 3
-- Tier distribution: T1=42 T2=2 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Solid: 4 Supported: 12 Contested: 3 Thin: 8 Myth: 3
+- Tier distribution: T1=60 T2=9 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
 - Overall: Enough cleared material for an honest item. The definition, the up/down/lateral and contrast/assimilation vocabulary, the comparison-orientation scale and "contrast is the usual reaction" all rest on T1 sources I read (abstracts, plus the full open-access INCOM paper and the visible part of the SAGE handbook chapter). Three of the flagged primaries could not be opened: Festinger 1954 (UBC copy 404, CORE 403), Wood 1989 (APA abstract withheld everywhere) and Lockwood & Kunda 1997 (not on PubMed; abstract elided by APA; seen only as a search-engine abstract summary). None of them is load-bearing now: Festinger is not quoted, Wood is dropped, and the inspiration claim built on Lockwood & Kunda is ruled Thin with a hedge. Two causal stories are contested and must be told both ways: social media as a cause of low mood, and downward comparison as comfort under threat. The clinical correlations hold only for patient samples. The two book chapters that kp tiers T1 by prefix (Smith 2000, Wheeler & Suls 2020) and the two UNKNOWN domains (psytests.org, scilit.com) are not cited.
+
+- Re-run (2026-12-06, origins for a mechanism): **two origin routes survive, one from each angle, both Thin.** Psychology: FC-022, growing up with competition and ranking (Butler's studies: one lab, Israeli children, short tasks and a kibbutz/urban school contrast; Thin/emerging). Philosophy: FC-027, on Rousseau's view being raised on rivalry (Emile Books II–III, read by SEP, IEP, Paiva & Lima 2023 and Neuhouser via the NDPR review; Thin/theoretical). Rejected as origins: teen social media (FC-024, contested, kept as a caution only), a mother's comparisons (FC-025, maybe same-time, perception, the non-hurtful type), the normal age change (FC-023, applies to every child, kept as context) and Rousseau's dazzling-lives passage (FC-028, no scholarly reading). FC-026 bridges Rousseau's amour-propre to this item; FC-029 binds the Rousseau claims as theory; FC-030 ("little is known") is green-lit as the hedge because both surviving routes are thin.
 
 ## Claim Ledger
 
@@ -283,6 +285,130 @@
 - Ruling: use with hedge
 - Notes: "can follow an upward comparison" links the two; the envy paper does not test comparison directly.
 
+### FC-022 — In a small set of studies from one lab, children's comparing was shaped by how competitive their setting was: making a task a contest led 7- and 10-year-olds to glance at other children's work more, and children in competitive urban Israeli schools came to explain their looking more as checking how able they were next to others, while children in cooperative kibbutz schools kept looking mainly to learn.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab (Butler, Hebrew University), Israeli children, short tasks lasting minutes; the outcome is how often and why children look at peers, not hurtful comparing or a habit that lasts into adult life; kibbutz and urban schools differ in many ways besides competition, and that comparison was not randomised
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-8624.1989.tb04008.x | Butler 1989, Child Development (abstract read this run on Europe PMC): children aged 5, 7 and 10 under competition or no competition; "competition enhanced glancing at peers, however, only at ages 7 and 10"; age shift toward observing others "primarily to assess relative ability", with "some costs older children may pay"
+  - T1 | https://doi.org/10.1111/j.1467-8624.1993.tb02926.x | Butler & Ruzany 1993, Child Development (abstract read this run on the Hebrew University portal, cris.huji.ac.il): 208 kibbutz and urban children aged 4–8; acquiring the normative idea of ability "was associated with a shift from mastery to ability explanations in urban, but not kibbutz, children"; "cooperative learning settings seem to maintain interest in using peers to promote mastery"
+  - T1 | https://doi.org/10.1111/j.2044-835x.1996.tb00690.x | Butler 1996, British Journal of Developmental Psychology (abstract read this run on cris.huji.ac.il): 294 children; mastery versus performance reasons for looking "depended on the experimental goal conditions" and on whether the school emphasised mastery (kibbutz) or performance (urban) goals
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs the origin "Growing up with competition and ranking" (research R-17, R-18). The one psychology route that survives: comparison itself is the outcome, part of the evidence is experimental, and it speaks to the self-judging kind of comparing the item is about, not a same-time correlate or a neighbouring idea. Still Thin: the looked_like must stay inside what was measured ("a lot of activities were set up as contests about who did best, and they found themselves checking others' work to see how they measured up"), say "is linked to" or "can", and must not claim it causes a lasting or painful habit. Never word it as what parents or teachers did to them. The "older children looked mainly to judge ability" part is an age difference, not an effect of competition; do not merge the two. Butler 1989's abstract was read on Europe PMC (PubMed blocked); the two portal abstracts are the author university's copies of the published abstracts.
+
+### FC-023 — Comparing yourself with other children shows up early and changes with age: even 4- to 5-year-olds rated themselves higher after doing better than another child, and in a 3-year classroom study open comparing was most common in younger children and quieter comparing in older ones, who came to see it as useful for judging themselves.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: lab tasks and classroom observation in Israeli and US children; it describes what most children do, so it says when comparing starts, not why one person comes to do it in a way that hurts
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-8624.1998.tb06160.x | Butler 1998, Child Development (abstract read this run on Europe PMC): 840 children aged 4–8; "Even 4- to 5-year-olds rated themselves higher after doing better versus worse than another"
+  - T1 | https://doi.org/10.1111/j.1467-8624.1995.tb00901.x | Pomerantz, Ruble, Frey & Greulich 1995, Child Development (abstract read this run on Europe PMC): 106 children observed and interviewed yearly for 3 years; "overt forms of social comparison were most frequent among younger children, whereas subtle forms ... among older children"; older children saw subtle forms "as useful in meeting self-evaluation goals"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-15, R-16. NOT an origin route: a normal age change seen in most children is not a personal route (owner rule). Usable only as context that comparing is an ordinary part of growing up (fits FC-017). Dropped from R-16: the claim that older work placed this "around 7–9", which rests on Ruble et al. 1980 (https://doi.org/10.1037/0012-1649.16.2.105), not opened; do not cite it or say the age is "contested".
+
+### FC-024 — Whether heavy social media use in the teen years builds a habit of comparing is unsettled. One Australian study of 1,911 teens over a year found more use predicted more comparing later and the reverse, mostly about looks; a Belgian study of 1,032 teens with a stricter design found that seeing idealised posts did not predict a teen's own later comparing; teens who saw more such posts simply compared more overall.
+
+- Kind: limitation
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: both are self-report; Jarman et al. used a cross-lagged model that does not separate change within a person from stable differences between people, and their focus is appearance and body satisfaction; Schreurs et al. used a single-item comparison measure with 4-month gaps
+- Sources:
+  - T1 | https://doi.org/10.1177/14614448211058468 | Jarman et al. 2021/2024, New Media & Society (abstract read this run via Crossref): three waves, 1,911 adolescents, one year; "Social comparisons mediated the relationships over time" between social media use and body satisfaction
+  - T1 | https://doi.org/10.1007/s12144-022-03893-3 | Schreurs, Meier & Vandenbosch 2022/2023, Current Psychology (full text read this run on PMC9638310): 1,032 Belgian teens, three waves 4 months apart, RI-CLPM; neither exposure to idealised appearance nor "perfect life" posts predicted later comparison within persons (β from −.050 to .068, none significant); between-person correlations about .32–.35
+- Corroboration: independent
+- Ruling: limitation only
+- Notes: research R-19, R-20. Rejected as an origin route: the stricter within-person design found nothing, the positive study cannot separate within-person change and runs both ways, and its comparison is mainly about appearance. Never clear a weak route to reach two. Use only as a caution, stated as the uncertainty: Zeph must not tell a User that social media gave them their comparing habit. Fits FC-015 and FC-020.
+
+### FC-025 — Teens who felt their mother held other children up as examples in an "encouraging" way reported comparing themselves upward more.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, abstract only; the link with the teen's own upward comparing is not stated as lagged (the 1-year lag is given only for the "critical" type's mood outcomes), so it may be a same-time correlate; teens rated their mothers, so it is perception, not what mothers did; the same "encouraging" type was linked to higher self-esteem, so it is not about a hurtful habit
+- Sources:
+  - T1 | https://doi.org/10.1111/jora.70216 | Ding, Yin, Li & Zhou 2026, Journal of Research on Adolescence (abstract read this run on Europe PMC): Study 3, 348 Chinese teens; "Perceived maternal encouraging comparison was positively associated with higher levels of self-esteem and adolescents' own tendency to make upward social comparisons"; critical comparison linked to more depression and anxiety "1 year later"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-21. Rejected as an origin: possibly a same-time correlate, perception only, and the type linked to comparing is the one the authors frame as less harmful, so it does not show how a hurtful habit develops. It would also put the origin on a parent. Liu et al. 2025 (S36) is cross-sectional and was not used. No longitudinal study found links a parent's comparisons to a child's later comparing.
+
+### FC-026 — On Rousseau's view in Emile, comparing begins when a young person first looks at their peers, and "the first feeling excited by this comparison is the desire to be first"; the kind of self-love that "is always comparing self with others, is never satisfied". Whether the passions that follow turn gentle or envious depends, he says, on what the young person believes their place among others to be.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a 1762 philosopher's account of an imagined pupil, not data; the Foxley translation renders amour-propre as "selfishness", so quotes should name amour-propre and stay close to the checked phrases
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/5427 | Rousseau, Emile (Foxley tr., Everyman 1911; gutenberg is CONTAINER holding a published translation, written T1), read this run: Book IV, "his first glance at his equals leads him to compare himself with them; and the first feeling excited by this comparison is the desire to be first"; whether his passions are "humane and gentle or harsh and cruel ... benevolence and pity or ... envy and covetousness, we must know what he believes his place among men to be"; Book IV, "selfishness, which is always comparing self with others, is never satisfied and never can be"
+  - T2 | https://plato.stanford.edu/entries/rousseau/ | Bertram, SEP (read this run): amour propre is "concerned with comparative success or failure as a social being"; in Emile "the male adolescent starts to think of himself as a sexual being with rivals"; there are "ways of organizing social life and individual education that allow it to take on a benign character"
+  - T2 | https://iep.utm.edu/rousseau/ | Delaney, IEP §5b (read this run): amour-propre "comes about in the ways in which human beings view themselves in comparison to other human beings"; in its corrupted form people "base their own self worth on their feeling of superiority over others"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-22. The bridge from Rousseau to this item: his amour-propre, in its inflamed form, is comparing yourself with others to feel superior. Not an origin route on its own: on Rousseau's view this first comparing happens to every young person (like FC-023), so it says when comparing starts, not why it turns hurtful for one person. Word as "on Rousseau's view" or "Rousseau thought". Use "amour-propre" or "self-love that depends on comparison", not "selfishness".
+
+### FC-027 — On Rousseau's view, raising children by setting them against other children, through rivalry, emulation and competition, plants envy and vanity; he wanted "no comparison with other children, no rivalry, no competition", comparing the child only with their own progress from year to year. Scholars read Emile as an education meant to keep comparative self-love from turning harmful, setting it on a non-competitive basis.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a philosopher's theory of education, not evidence; the encyclopedias read Emile's education in general as non-competitive but do not discuss the Book III passage itself; the one opened reading that speaks directly to competition in Emile (Paiva & Lima 2023) also shows Rousseau staging controlled races for his pupil, so his stance is "avoid rivalry, or use it with great care", not a flat ban; Foxley translation unchecked against a modern one
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/5427 | Rousseau, Emile (Foxley tr.; CONTAINER holding a published translation, written T1), read this run: Book II, educators have found "no other way of guiding children than emulation, jealousy, envy, vanity ... With every piece of precocious instruction ... you plant a vice"; Book III, "let there be no comparison with other children, no rivalry, no competition, not even in running races. I would far rather he did not learn anything than have him learn it through jealousy or self-conceit. Year by year I shall just note the progress he had made"
+  - T2 | https://plato.stanford.edu/entries/rousseau/ | Bertram, SEP §5 (read this run): the danger at this stage is "that excessive amour propre will extend to exacting recognition from others"; the tutor works so that amour propre is "established on a non-competitive basis"; §2, social life and "individual education" can let it "take on a benign character"
+  - T2 | https://iep.utm.edu/rousseau/ | Delaney, IEP §5b (read this run): Emile's education aims to "keep him from falling into the corrupted form of this type of self-love"
+  - T1 | https://doi.org/10.1590/1980-6248-2021-0120 | Paiva & Lima 2023, "O jogo na Pedagogia de Rousseau: uma leitura do episódio dos doces", Pro-Posições (doi.org is CONTAINER holding a peer-reviewed education journal article, written T1; English version read in full this run on scielo.br): "If self-love emerges from comparison and competition, natural education should avoid this type of activity"; competition "can ignite pride and vanity", and Rousseau's tutor uses it with care, the "poison" as a "remedy"
+  - T2 | https://ndpr.nd.edu/reviews/rousseau-s-theodicy-of-self-love-evil-rationality-and-the-drive-for-recognition/ | Martin's NDPR review of Neuhouser 2008 (read this run): on Neuhouser's reading the drive for recognition becomes "enflamed" where the need "is not satisfied (or is satisfied inappropriately)", and its costs can be avoided "If society is suitably ordered and educational practices suitably reformed"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "(philosophical) Being raised on rivalry" (research R-23, with R-22 as context). Passes the bar because the primary text is about exactly this pattern (comparing self with others) and how upbringing shapes it, and several scholarly readings independently read Emile as education designed to keep comparative self-love from becoming inflamed, one of them (Paiva & Lima) explicitly about comparison and competition in that education. Neuhouser's book (https://doi.org/10.1093/acprof:oso/9780199542673.001.0001, an OUP monograph kp tiers T1 by prefix, really T2) was not opened and is cited only through the review. Kolodny 2010's abstract (Rousseau's view that "present social conditions instill in us a restless craving for superiority") fits but speaks of society at large, not upbringing; used in FC-029. Word strictly as "on Rousseau's view", as something that "can" happen; the looked_like must describe the child's setting (lots of who-was-fastest, who-was-neatest contests), never what a named parent did. Do not present Butler's findings (FC-022) as confirming Rousseau or the reverse: they point the same way but are different kinds of source.
+
+### FC-028 — On Rousseau's view, showing a young person dazzling pictures of the rich and powerful plants pride, vanity and envy, and training youth to model themselves on great figures leaves each "regret that he is merely himself".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no opened scholarly reading discusses these Book IV passages or reads them as a route to a comparing habit; SEP places the toxic form of amour-propre in sexual rivalry combined with material interdependence and inequality, not in what a youth is shown
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/5427 | Rousseau, Emile Book IV (Foxley tr.; CONTAINER, written T1), read this run: "do not cause the seeds of pride, vanity, and envy to spring up in him through the misleading picture of the happiness of mankind; do not show him to begin with the pomp of courts"; on teaching through great lives, "to make every one regret that he is merely himself"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-24. Rejected: a primary text without a scholarly reading that speaks to these passages does not meet the philosophy bar. The SEP and IEP entries do not mention them; Kolodny (abstract) speaks of social conditions in general; a McLendon article on urban mores inflaming amour-propre (philarchive, 403) could not be opened. Never clear a weak route to reach two.
+
+### FC-029 — Rousseau's account is a 1762 theory of education written about an imagined pupil, not evidence; scholars disagree about how amour-propre arises and how it becomes harmful, and no study tests his routes.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the disagreement is shown through abstracts, an encyclopedia and a book review rather than the full monographs
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/5427 | Rousseau, Emile (CONTAINER, written T1): the pupil Emile is an imagined child raised by an imagined tutor
+  - T2 | https://plato.stanford.edu/entries/rousseau/ | Bertram, SEP §2 (read this run): amour propre "has its origins in sexual competition and comparison within small societies" and reaches "full toxicity" only combined with "a growth in material interdependence", a social account rather than an upbringing one
+  - T1 | https://doi.org/10.1215/00318108-2009-036 | Kolodny 2010, The Philosophical Review (doi.org is CONTAINER holding a peer-reviewed journal article, written T1; abstract read this run via Crossref): it is "surprisingly difficult" to articulate a psychology that explains Rousseau's view, and interpretations "have not fully engaged ... with the complications"
+  - T2 | https://ndpr.nd.edu/reviews/rousseau-s-theodicy-of-self-love-evil-rationality-and-the-drive-for-recognition/ | Martin's review of Neuhouser 2008 (read this run): Neuhouser, Dent and Cohen give different accounts of what inflames amour-propre (unmet need for recognition; inequality)
+- Corroboration: independent
+- Ruling: use
+- Notes: research R-25. Binds every Rousseau claim (FC-026, FC-027): theory, not evidence, and one reading among several.
+
+### FC-030 — Little is known about how a hurtful habit of comparing yourself with others develops in one person. The child studies track normal age changes and short lab or school conditions, the social media and parent evidence is thin or conflicting, and no study found follows comparing from childhood into adult life.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence claim, resting on what this re-run's searches found (PubMed, Crossref, Semantic Scholar, the web) rather than a review that says so
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1467-8624.1995.tb00901.x | Pomerantz et al. 1995: the longest child study found here follows 106 children for 3 years, in primary school only
+  - T1 | https://doi.org/10.1111/j.1467-8624.1989.tb04008.x | Butler 1989: competition effects measured in short sticker-picture tasks
+  - T1 | https://doi.org/10.1007/s12144-022-03893-3 | Schreurs et al. 2023: within-person, idealised posts did not predict later comparing (8 months)
+  - T1 | https://doi.org/10.1111/jora.70216 | Ding et al. 2026: the only parent study with a lag, and the lag is not shown for teens' own comparing
+- Corroboration: independent
+- Ruling: use
+- Notes: research R-26. Green-lit as the honest hedge: only two origin routes survive (FC-022, FC-027), both Thin, one from one lab and one a philosopher's theory. Zeph should offer any origin as a possibility, never an explanation of a User's history.
+
 ## Do-Not-Assert List
 
 - Do not quote Festinger's 1954 hypotheses word for word; the paper was not opened. Say "Festinger (1954) proposed" only for the general idea in FC-001.
@@ -295,6 +421,13 @@
 - Do not treat comparing often (a high INCOM-style tendency) as a problem in itself (FC-017).
 - Do not use "most for body image" as a quoted meta-analytic finding (FC-011).
 - Temporal comparison and social anxiety as look-alikes: no source opened; do not present them as researched distinctions.
+- Do not say competition, school or upbringing causes a lasting or painful comparing habit; FC-022 shows short-term and school-setting links in children from one lab (say "is linked to", "can").
+- Do not say social media gave someone their comparing habit, or that it builds one (FC-024).
+- Do not say a parent's comparisons made someone compare; do not word any origin as what a parent or teacher did (FC-025).
+- Do not treat the normal age change (FC-023) or Rousseau's adolescent "first glance" (FC-026) as a personal origin; they describe everyone.
+- Do not use Rousseau's "pomp of courts" or "merely himself" passages as an origin (FC-028).
+- Do not present Rousseau as evidence, or Butler as confirming Rousseau (FC-027, FC-029). Do not quote Foxley's "selfishness" for amour-propre.
+- Do not cite Ruble et al. 1980 or say the age when comparing starts is "contested" (not opened).
 
 ## Corrections to the Research
 
@@ -308,9 +441,17 @@
 - S24 (Smith 2000) and S25 (Wheeler & Suls 2020): book chapters that kp tiers T1 by prefix; not cited, so no mis-tiering enters the ledger.
 - S27 psytests.org (UNKNOWN, T6 copy of INCOM) and scilit.com (UNKNOWN index) dropped; item wording verified in Veleda et al. on PMC instead.
 - Temporal comparison and social anxiety look-alikes dropped (no opened source). Self-discrepancy is covered by the should-statements item.
+- Re-run R-15/R-16: merged into FC-023 and ruled context, not an origin. The "older work placed this around 7–9" part (Ruble et al. 1980, not opened) is dropped.
+- Re-run R-17/R-18: merged into FC-022. R-17's "older children looked mainly to judge their ability" is an age difference in Butler 1989, not a competition effect; kept separate in wording. Butler 1989, 1995 and 1998 abstracts re-read on Europe PMC (PubMed blocked this run); S31/S32 portal abstracts re-read and match.
+- Re-run R-19/R-20: Jarman et al.'s model does not separate within-person change; with Schreurs et al.'s null within-person result the route is DO NOT USE as an origin and kept only as the limitation FC-024.
+- Re-run R-21: DO NOT USE (FC-025). The abstract gives no lag for the upward-comparing link, and the same "encouraging" type goes with higher self-esteem.
+- Re-run R-22: ruled a mechanism bridge (FC-026), not an origin; the passage describes every adolescent. Added the passage that follows it ("we must know what he believes his place among men to be"), which ties the account to upbringing.
+- Re-run R-23: the researcher's join between the Book III passage and the encyclopedias was not left to stand alone. Added a peer-reviewed reading that speaks to comparison and competition in Emile's education (Paiva & Lima 2023, Pro-Posições, DOI 10.1590/1980-6248-2021-0120), which also shows Rousseau staging controlled races, now in FC-027's weakest link. Neuhouser cited only through the NDPR review (T2); the book (S41) is a T2 monograph, not opened.
+- Re-run R-24: DO NOT USE (FC-028), no scholarly reading of the passages. Kolodny 2010's full text could not be opened (paywall); its abstract speaks of social conditions in general, so it is used only in FC-029.
+- All Emile quotes in FC-026 to FC-028 checked against the Gutenberg Foxley text this run.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-004, FC-007, FC-015, FC-017
-- use with hedge: FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-016, FC-021
-- limitation only: FC-018, FC-019, FC-020
+- use: FC-001, FC-002, FC-003, FC-004, FC-007, FC-015, FC-017, FC-029, FC-030
+- use with hedge: FC-005, FC-006, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-016, FC-021, FC-022, FC-023, FC-026, FC-027
+- limitation only: FC-018, FC-019, FC-020, FC-024

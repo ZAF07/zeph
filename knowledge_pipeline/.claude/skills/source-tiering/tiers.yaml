@@ -172,6 +172,9 @@ domains:
     - myweb.rollins.edu # Rollins College faculty pages: teaching pages of page-cited quotations; tier the quoted work
     - merton.bellarmine.edu # Thomas Merton Center (Bellarmine University) digital files: scans of published books; tier the item
     - katjavogt.github.io # Katja Vogt (Columbia philosopher) own site: author copies of published papers and chapters; tier the item (a Brill volume chapter = T2)
+    - research-repository.st-andrews.ac.uk # University of St Andrews repository: author copies of papers; tier the deposited item (a journal article = its journal's tier)
+    - asset.library.wisc.edu # University of Wisconsin-Madison library assets: hosts PhD dissertations; tier the item (an unpublished dissertation = T4; a chapter later published in a journal = that journal's tier)
+    - web.ics.purdue.edu # Purdue University personal and course pages: hosts copies of papers; tier the item it holds
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
