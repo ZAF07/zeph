@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 1 Supported: 17 Contested: 3 Thin: 4 Myth: 4
-- Tier distribution: T1=54 T2=4 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, but it must be told as a revised theory. The definition is solid (APA Dictionary plus Maier & Seligman 2016). The animal finding is strong but comes from one research line; the human lab effect is real but weaker and has rival explanations; the brain account is rat work from one lab. The human "explaining style" link to low mood is real but small once earlier mood is counted (β = .10), so the item must never say pessimistic explaining causes depression. I read the 1978 reformulation in full text (Coyne's *Essential Papers on Depression* reprint), which confirms the internal → self-esteem part the researcher could not check. Re-run (2026-12-06): of six candidate origin routes, three survive for people, all hedged: uncontrollable setbacks in lab experiments (FC-023, contested, minutes-long), chronic aircraft noise in childhood (FC-024, one research group, group comparison) and a lasting gloomier explaining style after a low stretch (FC-028, one lab). Feedback/parenting routes and the rat route are dropped.
+- Solid: 1 Supported: 16 Contested: 3 Thin: 10 Myth: 4
+- Tier distribution: T1=59 T2=8 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, but it must be told as a revised theory. The definition is solid (APA Dictionary plus Maier & Seligman 2016). The animal finding is strong but comes from one research line; the human lab effect is real but weaker and has rival explanations; the brain account is rat work from one lab. The human "explaining style" link to low mood is real but small once earlier mood is counted (β = .10), so the item must never say pessimistic explaining causes depression. I read the 1978 reformulation in full text (Coyne's *Essential Papers on Depression* reprint), which confirms the internal → self-esteem part the researcher could not check. Re-run (2026-12-06): of six candidate origin routes, three survive for people, all hedged: uncontrollable setbacks in lab experiments (FC-023, contested, minutes-long), chronic aircraft noise in childhood (FC-024, one research group, group comparison) and a lasting gloomier explaining style after a low stretch (FC-028, one lab). Feedback/parenting routes and the rat route are dropped. Philosophy back-fill (2026-12-06): **no philosophy origin route survives.** Seneca, Tranq. 2.7–11 (FC-030) is read by Puccini and the IEP as boredom and self-dislike, which Seneca and Puccini trace to the person's own desires and temperament; McGeer 2004 (FC-031, FC-032) is about hope and despair, her despair account blames a style of hoping, and her parenting sketch is self-described speculation from a novel; Spinoza (FC-033) has no scholarly reading. The item keeps its three psychology origins (FC-023, FC-024, FC-028).
 
 ## Claim Ledger
 
@@ -385,6 +385,70 @@
 - Ruling: DO NOT USE
 - Notes: route 6 dropped. Animal-only evidence cannot back a human origin. The outcome measured was social exploration, not escape or persistence.
 
+### FC-030 — On Seneca's view, people who pour themselves into hopes and find their effort was in vain come to regret having started and to fear beginning again, and the mind grows torpid amid abandoned hopes; it deepens when, tired of fruitless effort, they withdraw into idleness, where despair of their own progress grows.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: neither reading speaks to this pattern. Seneca's subject in Tranq. 2 is taedium and self-dislike (displicentia sui), a restless state close to boredom, and the text puts its source in the person: "ab intemperie animi et cupiditatibus timidis aut parum prosperis" (2.7, an unbalanced mind and timid or unsuccessful desires). Puccini reads it the same way ("une souffrance qui vient non pas de l'objet, mais du sujet lui-même"; "âmes timides, craintives et irrésolues"). IEP never mentions fear of beginning again
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/64576 | Seneca, Of Peace of Mind 2.7–11 (Stewart tr.; gutenberg is a CONTAINER holding a published translation, written T1 as in emotional-reasoning). Checked against the Latin (thelatinlibrary.com, used only to check wording) this run: 2.7 "hoc oritur ab intemperie animi et cupiditatibus timidis aut parum prosperis"; 2.8 regret at starting and fear of beginning, torpor; 2.9–11 withdrawal, "suorum desperatione". The text does run from wasted effort to fear of starting again, but as one face of restless self-dislike, caused by the person's own desires
+  - T2 | https://doi.org/10.4000/books.pub.22468 | Puccini 2013 (Presses Universitaires de Bordeaux, via OpenEdition; read this run as page extracts in French, not in full): "des espoirs systématiquement ruinés" and "un état de torpeur" (§9); "à craindre de rater ses projets" (§10); the state belongs to "âmes timides, craintives et irrésolues" (§8); "C'est une souffrance qui vient non pas de l'objet, mais du sujet lui-même" (§13); "Le désir non satisfait est à la source de ce mal" (§27). A reading of boredom and self-disgust, not of coming to expect that effort won't matter
+  - T2 | https://iep.utm.edu/boredom/ | O'Brien, IEP "Boredom", Seneca section: quotes "the dullness of a soul that lies torpid amid abandoned hopes" and "disappointment renders melancholy" inside an account of boredom; does not mention fear of beginning again or giving up, and stresses that Seneca's cure is active engagement
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: research R-22 and R-23, merged (R-23 is a deepening of R-22, the same passage and the same readings). Ruled out because no scholarly reading ties the passage to this tendency: both readings treat it as boredom and self-dislike, a neighbouring state, and both, like the text, place its source in the person's temperament and wrong or unsuccessful desires. Carrying the route would mean either repeating that blame or using the researcher's own step from "afraid to begin again" to learned helplessness. Same bar as the dropped emotional-reasoning route FC-036 (one passage, no reading that ties it to forming this habit).
+
+### FC-031 — On McGeer's account, the sense that effort can change things is built in childhood when a child's attempts meet responsive help from others, and even adults need a somewhat responsive world and others' support to keep hope alive, or they "plunge into despair".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one paper whose subject is hope and despair, not giving up. The despair side is one unargued sentence (p. 108); the account of how despair actually comes about (pp. 111–116) is about "wishful" and "willful" hope collapsing, i.e. the person's own way of hoping, not effort meeting no response. The "too little response in childhood" side is the researcher's inference from her account of the good case. The developmental story leans on psychology (Bruner, Gergely, Meltzoff), so it is not an independent angle
+- Sources:
+  - T1 | https://doi.org/10.1177/0002716203261781 | McGeer 2004, read in full this run (JSTOR copy). p. 108: under "good enough scaffolding" effort becomes "an energizing sense that one can, through effortful interaction with a suitably responsive world, enhance one's own powers"; "hope is a deeply social phenomenon"; "The world must be somewhat responsive to keep our capacity to hope alive, or else we plunge into despair". p. 111: wishful and willful hope "are highly vulnerable to collapse, leading to the real possibility of despair and, eventually, of resignation"; recovery "usually depending once again on the generous scaffolding of others"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-24 and R-25 (raw routes 3 and 4), merged: one paper, one argument. The quotes are accurate, but the paper does not give an account of how the expectation that effort won't matter forms; its account of despair blames a style of hoping, and the adult route adds nothing the psychology route FC-023 does not already carry with data. The childhood side also sits next to the dropped feedback and parenting routes (FC-025, FC-027). Never word it as parents or carers causing someone's giving up.
+
+### FC-032 — McGeer speculates that a child who got recognition only when efforts succeeded, with little comfort when they failed, may grow up driven by fear of not mattering and be highly vulnerable to despair when goals are blocked.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the author calls it speculation, drawn from characters in a novel (Middlemarch); about despair, not giving up; blames parents
+- Sources:
+  - T1 | https://doi.org/10.1177/0002716203261781 | McGeer 2004, p. 116 (read this run): the willful-hoper sketch she introduces with "it is interesting to speculate"; her wishful-hoper sketch (p. 113) is likewise built on Fred and Rosamond Vincy
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-26 (raw route 5). A self-described speculation from fiction cannot back an origin, and it sits beside the dropped praise and parenting routes (FC-025, FC-026, FC-027).
+
+### FC-033 — Spinoza says that while a person imagines they cannot do something, they are not moved to do it, so for as long as they think so it really is impossible for them.
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: no scholarly reading found; the one checked (SEP) does not discuss the passage; it is about how the belief keeps itself going, not where it comes from
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/3800 | Spinoza, Ethics III, Definitions of the Affects 28, explanation (Elwes tr.; gutenberg is a CONTAINER holding a published translation, written T1): "so long as he conceives that he cannot do it, so long is he not determined to do it"
+  - T2 | https://plato.stanford.edu/entries/spinoza-psychological/ | LeBuffe, SEP "Spinoza's Psychological Theory": checked by the researcher; does not discuss DefAff 28 or 3P55, so it gives no reading
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-27. A primary text with no scholarly reading fails the philosophy bar, and as a mechanism it is not an origin. FC-007 already carries the self-keeping expectation from the 1978 theory.
+
+### FC-034 — The philosophical accounts found for this item are theories, not evidence: Seneca writes about restless self-dislike close to boredom and partly blames unwise desires, and McGeer argues from developmental psychology and a novel.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: moot; it limits routes that were not cleared
+- Sources:
+  - T1 | https://doi.org/10.1177/0002716203261781 | McGeer 2004: calls her parenting types speculation and builds them on Middlemarch
+  - T2 | https://doi.org/10.4000/books.pub.22468 | Puccini 2013: the state is "le propre des âmes timides, craintives et irrésolues" and comes "du sujet lui-même"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-28. True, but there is nothing for it to limit, since no philosophy origin was cleared (FC-030 to FC-033). Not needed by the item.
+
 ## Do-Not-Assert List
 
 - FC-022: never offer "egotism" as an explanation (unverified).
@@ -401,6 +465,9 @@
 - Never say childhood "chaos or disruption at home" leads to giving up; only chronic aircraft noise was studied (FC-024).
 - Never use the adolescent rat study as a human origin, or say early control "protects" a person (FC-029).
 - Never state an origin as a cause, or say it explains this person's history: the lab route is minutes-long and contested (FC-023), the noise route is a group comparison (FC-024), the low-mood route is one lab (FC-028).
+- Never cite Seneca's Tranq. 2 ("afraid to begin again", "torpid amid abandoned hopes") as a route into giving up, and never carry his blame of "timid or unsuccessful desires" (FC-030).
+- Never say a world or people that did not respond, or parents who praised only success, made someone give up, on McGeer's or anyone's authority (FC-031, FC-032).
+- Never present Spinoza's "while he thinks he cannot, he cannot" as a philosopher's account of this pattern (FC-033).
 
 ## Corrections to the Research
 
@@ -422,6 +489,24 @@
   - Route 5 (R-19) ledgered as FC-028, Thin, use with hedge: explaining style is the reformulated theory's own measure and S28 also measured helpless behaviour. S28 and S29 are same-origin (Seligman lab).
   - Route 6 (R-20) ruled DO NOT USE (FC-029): rats only.
   - Result: 3 human origin routes survive (FC-023, FC-024, FC-028). Each rests on one research line; only FC-023 has more than one lab behind it, and it is short-term and contested.
+
+- Philosophy back-fill (2026-12-06), one ruling per candidate and rejected lead:
+  - R-22 (Seneca, Tranq. 2.7–8): DO NOT USE (FC-030). Text checked against the Latin and Puccini extracts read this run: both put the source in the person ("intemperie animi et cupiditatibus timidis aut parum prosperis"; "du sujet lui-même"), and both readings are about boredom and self-dislike, not expecting effort won't matter. IEP never mentions fear of beginning again.
+  - R-23 (Seneca, Tranq. 2.9–11): merged into FC-030 as its deepening; DO NOT USE with it.
+  - R-24 (McGeer, childhood scaffolding): DO NOT USE (FC-031). Quotes confirmed in the full text; the "too little response" side is the researcher's inference, and it sits beside dropped parenting routes.
+  - R-25 (McGeer, adults need a responsive world): merged into FC-031; DO NOT USE. One unargued sentence on despair; her worked account of despair (pp. 111–116) blames wishful or willful hoping, and the route adds nothing FC-023 lacks.
+  - R-26 (McGeer, valued only on success): DO NOT USE (FC-032). Her own "speculation", from Middlemarch; blames parents.
+  - R-27 (Spinoza, DefAff 28): DO NOT USE (FC-033). No scholarly reading; a mechanism, not an origin.
+  - R-28 (limitation): ledgered as FC-034, DO NOT USE as moot, since no philosophy route cleared.
+  - Buddhist dullness and drowsiness (SN 46.51): rejection upheld. Sluggishness of mind, not expecting effort won't matter; no T1–T2 reading.
+  - Epictetus, Discourses 2.18 and 1.2: rejection upheld. Habit in general, and advice against giving up, not a route in.
+  - Aristotle, NE II.1–2 and III.5: rejection upheld. Character from repeated action; tying it here would be the researcher's own step.
+  - Spinoza 3P55 (sadness fostered by others' blame): rejection upheld; no reading, and about self-directed sadness, not giving up.
+  - Camus, The Myth of Sisyphus: rejection upheld. A view of the human condition answered by revolt; covered by `the-absurd`.
+  - Sartre, bad faith: rejection upheld. A different idea; covered by `bad-faith`.
+  - Not opened (Santideva, Bodhicaryavatara 7; Kierkegaard's despair of necessity; Lear, Radical Hope): no ruling possible; leads only.
+  - Result: 0 philosophy origin routes survive. Origins stay FC-023, FC-024, FC-028.
+  - Verdict Summary counts corrected: the ledger had 16 Supported and 5 Thin before this pass, not 17 and 4.
 
 ## Green-Light
 
