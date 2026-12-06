@@ -144,8 +144,18 @@ def test_fewer_than_two_origins_pass_when_a_limitation_says_little_is_known(
     assert problems == []
 
 
-def five_origins(item: dict[str, Any]) -> None:
+def six_origins(item: dict[str, Any]) -> None:
     item["version"]["origins"] *= 3
+
+
+def test_an_item_may_carry_every_origin_that_holds_up(tmp_path: Path) -> None:
+    item = example_item()
+    six_origins(item)
+    folder = write_item_folder(tmp_path, item)
+
+    problems, _ = lint_item(folder, None, EXAMPLE_TYPES)
+
+    assert problems == []
 
 
 def an_origin_in_a_few_words(item: dict[str, Any]) -> None:
@@ -279,7 +289,6 @@ def an_obstacle_without_how_it_feels(item: dict[str, Any]) -> None:
 @pytest.mark.parametrize(
     ("item_type", "thins_it", "expected"),
     [
-        ("mechanism", five_origins, "origins takes at most 4 entries; it has 6."),
         (
             "mechanism",
             an_origin_in_a_few_words,

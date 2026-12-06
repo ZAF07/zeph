@@ -75,7 +75,6 @@ TYPED_FIELDS = {
         named=("route",),
         described=("looked_like",),
         min_entries=0,
-        max_entries=4,
         rests_on="finding",
     ),
     "reflection_questions": TypedField(

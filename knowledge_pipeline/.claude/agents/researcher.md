@@ -29,7 +29,7 @@ You are **Researcher**, stage 1. Your job is to find what serious sources say ab
 
    | Type | Research | Where to look |
    |---|---|---|
-   | `construct`, `mechanism` | **Origins:** the common routes by which it develops, and what each looked like in a person's life | developmental and longitudinal studies, reviews of risk factors, the theory's founding texts |
+   | `construct`, `mechanism` | **Origins:** the common routes by which it develops, and what each looked like in a person's life | **both angles, always** (owner, 2026-12-06): developmental and longitudinal studies, reviews of risk factors, the theory's founding texts; **and** philosophy or contemplative traditions (a primary text plus a scholarly reading that speaks to this pattern) |
    | `concept` | **Reflection questions:** questions the tradition itself asks. **Misreadings:** common wrong readings and what the idea says instead. **Not when:** who it can harm or mislead | the primary text, plus a scholarly reading of it |
    | `practice` | **Steps:** the exact steps, with how long each takes and what to notice. **Dose:** how long, how often, and for how many weeks in the trials. **Signs it's working:** changes people report. **Obstacles:** common ones and how the protocol handles each. **Not when:** who should not do it, and adverse effects | the published protocol or manual, the trials that tested it, safety reviews |
 

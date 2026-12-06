@@ -51,7 +51,7 @@ Exactly the shape in `templates/fact-check.example.md`:
 
 | Type | Green-lit claims needed |
 |---|---|
-| `construct`, `mechanism` | `finding` claims for the origin routes that honestly survive (item-craft aims for 2–4). If fewer than 2 survive, say so plainly and green-light a `limitation` claim that little is known about how this develops — don't stop, and never clear a weak route to reach 2 |
+| `construct`, `mechanism` | `finding` claims for the origin routes that honestly survive (item-craft aims for at least 2, no upper limit). If fewer than 2 survive, say so plainly and green-light a `limitation` claim that little is known about how this develops — don't stop, and never clear a weak route to reach 2 |
 | `concept` | at least 1 `limitation` claim for `not_when` |
 | `practice` | 1 `finding` claim for the dose, and at least 1 `limitation` claim for `not_when` |
 

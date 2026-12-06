@@ -155,9 +155,11 @@ The exact shapes are in the templates: `item.example.json` (a mechanism, with `o
 
 ### `origins` (construct, mechanism) — read by Reflect, "where did this come from?"
 
-2 to 4 common routes by which this tends to develop.
+Every common route by which this tends to develop that holds up — aim for at least 2; there is no upper limit (owner's decision, 2026-12-06).
 
 **Fewer only when the evidence isn't there (owner's decision, 2026-12-06).** 0 or 1 entries is allowed only when the fact-check cleared no more. Never pad a route to reach 2. Then one of `limitations` must say **"Little is known about how this develops"**, followed by what that means for Zeph: it never suggests or guesses where the pattern came from beyond the routes listed. Rest that limitation on a green-lit `limitation` claim. Lint fails an item with fewer than 2 origins and no such limitation. Reflect skips its "where did this come from?" step when `origins` is empty, and offers only the listed routes when there is one.
+
+**Both angles, always (owner's decision, 2026-12-06).** Research origins from psychology (studies) **and** from philosophy or contemplative traditions, every time — not philosophy only as a fallback. Different perspectives give Zeph more awareness of where a pattern can come from. Include every cleared route from each angle; never drop one to make room. A route from either angle must meet the same bar below.
 
 What counts as a route: evidence about how **this** pattern develops — something earlier in life (longitudinal, developmental, experimental, or adults recalling childhood, hedged with the recall bias) linked to the pattern itself. Not a same-time correlate, not a chain of two separate links, not a neighbouring idea. A philosopher's account counts only with a primary text plus a scholarly reading that speaks to this pattern (Thin/theoretical, worded "on this philosopher's view…").
 
