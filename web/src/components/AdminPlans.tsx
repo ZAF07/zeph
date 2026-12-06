@@ -13,8 +13,7 @@ import type { EveryoneTier, Tier } from "@/lib/api-client";
 import type { Copy } from "@/lib/copy";
 import { lastChangeNote } from "@/lib/features";
 import { queryKeys, reloadUserPages } from "@/lib/queries";
-import { tierNames } from "@/lib/tier-names";
-import { tierPlan, tiers } from "@/lib/tiers";
+import { isTier, tierNames, tierPlan, tiers } from "@/lib/tiers";
 import { useApiClient } from "@/lib/use-api-client";
 
 const tierOptions = tiers.map((tier) => ({
@@ -84,8 +83,8 @@ export function AdminPlans({ copy }: { copy: Copy }) {
             value={everyone.tier}
             options={tierOptions}
             onChange={(tier) => {
-              if (tier !== everyone.tier) {
-                setForEveryone.mutate(tier as Tier);
+              if (isTier(tier) && tier !== everyone.tier) {
+                setForEveryone.mutate(tier);
               }
             }}
           />

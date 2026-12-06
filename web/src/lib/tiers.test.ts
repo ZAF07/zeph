@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { tierPlan } from "@/lib/tiers";
+import { isTier, isUserTierChoice, tierPlan } from "@/lib/tiers";
 import { seedCopy } from "@/test/copy";
 
 describe("tierPlan", () => {
@@ -21,5 +21,16 @@ describe("tierPlan", () => {
     expect(tierPlan(copy, "reflect").includes).toHaveLength(4);
     expect(tierPlan(copy, "act").name).toBe("Act");
     expect(tierPlan(copy, "act").price).toBe("S$19");
+  });
+});
+
+describe("isTier and isUserTierChoice", () => {
+  it("accept only the Tiers, and Default as a User's choice", () => {
+    expect(["understand", "reflect", "act"].every(isTier)).toBe(true);
+    expect(isTier("default")).toBe(false);
+    expect(isTier("pro")).toBe(false);
+    expect(isUserTierChoice("default")).toBe(true);
+    expect(isUserTierChoice("act")).toBe(true);
+    expect(isUserTierChoice("plus")).toBe(false);
   });
 });

@@ -269,6 +269,21 @@ def test_setting_a_user_back_to_default_drops_their_own_tier(
     assert user_tier(client, admin, user_id)["tier"] == "reflect"
 
 
+def test_choosing_everyones_tier_for_a_user_drops_their_own(
+    client: TestClient, auth_verifier: FakeAuthVerifier, engine: Engine
+) -> None:
+    admin = owner_headers(client, auth_verifier)
+    user_id = maya_id(client, auth_verifier)
+    set_user_tier(client, admin, user_id, "act")
+
+    matching = set_user_tier(client, admin, user_id, "understand")
+    set_everyone_tier(client, admin, "reflect")
+
+    assert matching["choice"] == "default"
+    assert own_tier_rows(engine, user_id) == 0
+    assert user_tier(client, admin, user_id)["tier"] == "reflect"
+
+
 def test_the_users_list_and_the_users_own_me_and_home_show_their_tier(
     client: TestClient, auth_verifier: FakeAuthVerifier
 ) -> None:

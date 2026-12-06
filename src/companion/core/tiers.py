@@ -45,6 +45,26 @@ def tier_status(everyone: Tier, own: OwnTier | None) -> UserTierStatus:
     )
 
 
+def tiers_for_users(
+    repositories: Repositories, user_ids: Sequence[UUID]
+) -> dict[UUID, Tier]:
+    """Say which Tier each of many Users has, in two queries.
+
+    Args:
+        repositories: Where Tiers are stored.
+        user_ids: The Users.
+
+    Returns:
+        Each User's Tier, by their ID.
+    """
+    everyone = everyone_tier_or_starting(repositories.tiers.get_for_everyone()).tier
+    own_tiers = repositories.tiers.list_for_users(user_ids)
+    return {
+        user_id: tier_status(everyone, own_tiers.get(user_id)).tier
+        for user_id in user_ids
+    }
+
+
 class TierService:
     """Keeps the Tier for everyone and each User's own Tier.
 
@@ -104,9 +124,13 @@ class TierService:
     ) -> UserTierStatus:
         """Set one User's own Tier, or drop it so they follow everyone's.
 
+        Setting them back to match everyone's Tier drops their own, like
+        Feature switches.
+
         Args:
             user_id: The User.
-            tier: Their own Tier; None to follow everyone's again.
+            tier: Their own Tier; None, or everyone's Tier, to follow
+                everyone's again.
             admin: The Admin making the change.
 
         Returns:
@@ -116,7 +140,7 @@ class TierService:
             UserNotFoundError: If there is no such User.
         """
         self._require_user(user_id)
-        if tier is None:
+        if tier is None or tier == self.for_everyone().tier:
             self._repositories.tiers.remove_for_user(user_id)
         else:
             self._repositories.tiers.save_for_user(
@@ -133,12 +157,7 @@ class TierService:
         Returns:
             Each User's Tier, by their ID.
         """
-        everyone = self.for_everyone().tier
-        own_tiers = self._repositories.tiers.list_for_users(user_ids)
-        return {
-            user_id: tier_status(everyone, own_tiers.get(user_id)).tier
-            for user_id in user_ids
-        }
+        return tiers_for_users(self._repositories, user_ids)
 
     def _status(self, user_id: UUID) -> UserTierStatus:
         """Work out a User's Tier status, without checking they exist.

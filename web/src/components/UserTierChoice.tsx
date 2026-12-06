@@ -9,8 +9,7 @@ import { SaveFailedNote } from "@/components/SaveFailedNote";
 import type { AdminUser, UserTier, UserTierChoice } from "@/lib/api-client";
 import { lastChangeNote } from "@/lib/features";
 import { queryKeys, reloadUserPages } from "@/lib/queries";
-import { tierNames } from "@/lib/tier-names";
-import { tiers } from "@/lib/tiers";
+import { isUserTierChoice, tierNames, tiers } from "@/lib/tiers";
 import { useApiClient } from "@/lib/use-api-client";
 import { displayNameOf } from "@/lib/users";
 
@@ -93,8 +92,8 @@ export function UserTierChoice({ user }: { user: AdminUser }) {
             value={userTier.choice}
             options={options}
             onChange={(choice) => {
-              if (choice !== userTier.choice) {
-                setChoice.mutate(choice as UserTierChoice);
+              if (isUserTierChoice(choice) && choice !== userTier.choice) {
+                setChoice.mutate(choice);
               }
             }}
           />

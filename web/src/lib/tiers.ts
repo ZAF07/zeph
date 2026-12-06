@@ -1,8 +1,36 @@
-import type { Tier } from "@/lib/api-client";
+import type { Tier, UserTierChoice } from "@/lib/api-client";
 import { readCopy, type Copy } from "@/lib/copy";
 
 /** Every Tier, lowest first. */
 export const tiers: Tier[] = ["understand", "reflect", "act"];
+
+/** Each Tier's name as Admins see it, the same in every Copy. */
+export const tierNames: Record<Tier, string> = {
+  understand: "Understand",
+  reflect: "Reflect",
+  act: "Act",
+};
+
+/**
+ * Tells whether a value, such as a chosen option, is a Tier.
+ *
+ * @param value - The value.
+ * @returns True when it is one of the Tiers.
+ */
+export function isTier(value: string): value is Tier {
+  return (tiers as string[]).includes(value);
+}
+
+/**
+ * Tells whether a value, such as a chosen option, is an Admin's choice of
+ * Tier for one User: "default" or a Tier.
+ *
+ * @param value - The value.
+ * @returns True when it is "default" or one of the Tiers.
+ */
+export function isUserTierChoice(value: string): value is UserTierChoice {
+  return value === "default" || isTier(value);
+}
 
 /**
  * Each Tier's Pricing Copy slots. The slots kept their keys from the

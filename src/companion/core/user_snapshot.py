@@ -12,7 +12,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.ports import Clock, Repositories
-from companion.core.tiers import everyone_tier_or_starting, tier_status
+from companion.core.tiers import tiers_for_users
 from companion.core.timing import local_now, users_today
 
 
@@ -101,10 +101,7 @@ class UserSnapshotLoader:
         )
         found_ids = [user.id for user in found]
         switches_by_user = self._repositories.feature_switches.list_for_users(found_ids)
-        everyone_tier = everyone_tier_or_starting(
-            self._repositories.tiers.get_for_everyone()
-        ).tier
-        own_tiers = self._repositories.tiers.list_for_users(found_ids)
+        tiers = tiers_for_users(self._repositories, found_ids)
         now = self._clock.now()
         return [
             UserSnapshot(
@@ -118,7 +115,7 @@ class UserSnapshotLoader:
                 ),
                 settings=settings,
                 trace=start_trace(trace_kind),
-                tier=tier_status(everyone_tier, own_tiers.get(user.id)).tier,
+                tier=tiers[user.id],
             )
             for user in found
         ]
