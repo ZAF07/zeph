@@ -60,4 +60,8 @@ In production, 84 look-backs have 6 Goals; 22 guesses have 4; none links to a Fo
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <to be filled in after merge>
+- Commits (merged into main by fast-forward, pushed 6 Dec 2026):
+  - `57f2963e` Curiosity purpose: every new Curiosity has a purpose, a Goal and a target; Learning Aims name theirs (URA issue 04)
+  - `cd275df1` Curiosity purpose: code review fixes (one life area reader, clearer names, an untold Formulation's due line still names a target, Explore saved as Journey) (URA issue 04)
+  - `9247e7c7` Tests: empty life_areas between tests so an Admin's area edit can't leak into later tests (URA issue 04)
+  - `6c81ca6e` Curiosity purpose issue 04: evidence, criteria ticked, issue archived
