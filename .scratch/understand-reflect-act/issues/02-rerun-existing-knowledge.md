@@ -130,3 +130,10 @@ No links: `savouring`, `three-kinds-of-friendship` (no clear fit). No gaps left 
 - Back-fill done: impostor-phenomenon gained 4 philosophy origins + FC-025 (ready to approve); no philosophy origin cleared for anxious-attachment, avoidant-attachment, emotional-suppression, intolerance-of-uncertainty, learned-helplessness, rejection-sensitivity (records only; items unchanged).
 - **General rules (owner decisions, 2026-12-06):** (1) views are worded as views in every field, not only origins (`item-craft`, new section); (2) spin-offs: in every item's research, a lens becomes a concept candidate and something to try a practice candidate, flagged as "Spin-off candidates" for the owner to pick (`item-craft`, `researcher`, `fact-checker`, `find-items`); (3) acceptance criteria cover all items, including ones added during this issue.
 - New frameworks approved and added to `frameworks.json` (synced locally): `rousseau`, `psychoanalytic-psychology`. Lens picks (owner default): build `amour-propre` (rousseau) and `ideal-self` (psychoanalytic-psychology); skip `assent` (overlaps examining-impressions).
+
+### 2026-12-06 — resume point (before context compact)
+
+- In flight when compacted (background agents; their results land in the item folders): fact-check `experiential-avoidance`, fact-check `catastrophising`, research `perfectionism`, `procrastination-as-mood-repair`, `rumination`.
+- Ready for its next stage: `people-pleasing` research done → needs fact-check (doubts: two Thin recalled-childhood psychology routes, one Rousseau/Wollstonecraft route with only general SEP readings; codependency claim lacks a T1/T2 source; fawning is "little tested", not "false").
+- For every seeded item: after research → fact-check (check gates myself: `./kp tier --audit` and `--dois`) → writer → critic (≤3 rounds) → `./kp lint` → owner approves → `./kp approve` → commit item folder + seed file (+ tiers.yaml).
+- Then concepts and practices per "Current state" and the link map; build `amour-propre` and `ideal-self` with the new frameworks.
