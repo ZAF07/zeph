@@ -18,7 +18,7 @@ from tests.fakes import (
     ScriptedChatModel,
     understanding_answer,
 )
-from tests.telegram_helpers import connect_telegram, owner_headers
+from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
 from tests.test_conversation import set_platform_setting
 from tests.test_curiosities import end_current_conversation, reply_plan_sees
 from tests.test_curiosity_pace_in_replies import send
@@ -30,6 +30,8 @@ from tests.test_formulation_sharing import (
 )
 
 ONLY_IF_THEY_RAISE = "Take it only if their own latest message raises this topic."
+OUTCOME = "it's always Dave, and honestly my mum too"
+THEIR_WORDS = f"hmm, {OUTCOME}. I just can't say no to them"
 
 
 @dataclass
@@ -287,20 +289,16 @@ def test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached(
     assert "Move a Journey forward in this reply" in (
         world.chat_model.calls[-1].instructions
     )
+    send(world.client, world.chat_model, world.clock, THEIR_WORDS)
 
     end_now(
         world,
-        {
-            "item": 1,
-            "answer": "reached",
-            "time": None,
-            "outcome": "They notice it most with their manager.",
-        },
+        {"item": 1, "answer": "reached", "time": None, "outcome": OUTCOME},
     )
 
     meaning = journey_steps(world)["meaning"]
     assert meaning["status"] == "reached"
-    assert meaning["outcome"] == "They notice it most with their manager."
+    assert meaning["outcome"] == OUTCOME
     assert meaning["reached_at"] is not None
     judged = world.chat_model.journey_judging_calls[-1].history[0].text
     assert "[1] Step Meaning of Reflect" in judged
@@ -487,17 +485,7 @@ def test_deleting_the_formulation_deletes_its_journey_and_steps(world: World) ->
 def test_admins_see_journey_counts_per_status_and_steps_reached_never_content(
     world: World,
 ) -> None:
-    started(world)
-    take_step(world, raised_by_user=False)
-    end_now(
-        world,
-        {
-            "item": 1,
-            "answer": "reached",
-            "time": None,
-            "outcome": "They notice it most with their manager.",
-        },
-    )
+    meaning_reached(world)
 
     response = world.client.get(
         "/api/admin/users", headers=owner_headers(world.client, world.auth_verifier)
@@ -506,5 +494,34 @@ def test_admins_see_journey_counts_per_status_and_steps_reached_never_content(
     user = next(row for row in response.json()["users"] if row["role"] == "user")
     assert user["journey_counts"] == {"active": 1, "paused": 0, "ended": 0}
     assert user["journey_steps_reached"] == 1
-    assert "manager" not in response.text
+    assert "Dave" not in response.text
     assert "shows up in their life" not in response.text
+
+
+def meaning_reached(world: World, outcome: str = OUTCOME) -> None:
+    """Take the Meaning step, have the User answer it, and judge it reached."""
+    started(world)
+    take_step(world, raised_by_user=False)
+    send(world.client, world.chat_model, world.clock, THEIR_WORDS)
+    end_now(world, {"item": 1, "answer": "reached", "time": None, "outcome": outcome})
+
+
+def test_an_outcome_not_in_the_users_own_words_is_not_kept(world: World) -> None:
+    meaning_reached(world, outcome="They notice it most with their manager.")
+
+    meaning = journey_steps(world)["meaning"]
+    assert meaning["status"] == "reached"
+    assert meaning["outcome"] is None
+
+
+def test_delete_my_data_removes_the_steps_and_their_outcomes(world: World) -> None:
+    meaning_reached(world)
+    assert journey_steps(world)["meaning"]["outcome"] == OUTCOME
+
+    response = world.client.delete(
+        "/api/me/data", headers=auth_headers(world.auth_verifier, "user_maya")
+    )
+
+    assert response.status_code == 204
+    assert rows(world, "SELECT * FROM journeys") == []
+    assert rows(world, "SELECT * FROM journey_steps") == []

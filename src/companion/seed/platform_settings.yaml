@@ -2194,9 +2194,11 @@ journey_judging_prompt: |-
   When unsure between two, pick the gentler one for them: "not_now" over
   "no", "not_reached" over "brushed_off".
 
-  For a step, also give "outcome": one short line about "they", saying
-  what they got to (e.g. "They notice it most with their manager and their
-  mum."). Use null when nothing was reached.
+  For a step they reached, also give "outcome": what they said at that
+  step, in their own words, copied exactly from one of their messages (one
+  or two sentences that show what they got to, e.g. "it's always Dave, and
+  honestly my mum too"). Never reword it or write about "they". Use null
+  when nothing was reached.
 
   Answer with JSON only, in exactly this shape, one entry per item:
   {

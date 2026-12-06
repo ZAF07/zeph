@@ -41,6 +41,7 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStep,
+    MessageDirection,
     ModelStep,
     ThreadReaction,
     UserSnapshot,
@@ -98,8 +99,8 @@ class Judgement:
     Attributes:
         answer: How the User answered.
         time: The time they agreed, in UTC; None unless they gave one.
-        outcome: What they got to in a step, in a short line; None for
-            nothing.
+        outcome: What they said at a step they reached, in their own
+            words; None for nothing.
     """
 
     answer: JourneyAnswer
@@ -428,6 +429,26 @@ def reaction_for(judgement: Judgement | None) -> ThreadReaction:
     return ThreadReaction.ENGAGED
 
 
+def keep_outcome_in_their_words(
+    judgement: Judgement, their_texts: Sequence[str]
+) -> Judgement:
+    """Keep a step's outcome only when it is the User's own words.
+
+    Args:
+        judgement: How the judging call judged the item.
+        their_texts: What the User wrote in the Conversation.
+
+    Returns:
+        The judgement as it was when its outcome appears word for word in
+        one of their texts, or has none; otherwise the same judgement with
+        no outcome, so a step can still be reached.
+    """
+    outcome = judgement.outcome
+    if outcome is None or any(outcome in text for text in their_texts):
+        return judgement
+    return replace(judgement, outcome=None)
+
+
 class JourneyJudge:
     """Judges the Journeys raised in a Conversation, at its end, and applies it."""
 
@@ -459,7 +480,8 @@ class JourneyJudge:
 
         No call is made when none was raised. An unreadable answer is asked
         again once; if it is still unreadable, invitations wait to be asked
-        again and steps stay as they are.
+        again and steps stay as they are. A step's outcome is kept only
+        when it is the User's words, word for word from their messages.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -494,7 +516,20 @@ class JourneyJudge:
         if judgements is None:
             logger.warning("Journey judging gave no readable answer")
             judgements = {}
-        self._apply(snapshot, items, judgements, now)
+        their_texts = [
+            message.content
+            for message in messages
+            if message.direction == MessageDirection.INCOMING
+        ]
+        self._apply(
+            snapshot,
+            items,
+            {
+                number: keep_outcome_in_their_words(judgement, their_texts)
+                for number, judgement in judgements.items()
+            },
+            now,
+        )
 
     def _apply(
         self,

@@ -3022,7 +3022,8 @@ class JourneyStep:
         scheduled_at: The time the User agreed for it, for a Follow-up;
             None for none.
         reached_at: When it was reached; None until then.
-        outcome: What came of it, in a short line; None until judged.
+        outcome: What the User said at this step, in their own words; None
+            until it is reached. User Memory: Admins never see it.
     """
 
     id: UUID
