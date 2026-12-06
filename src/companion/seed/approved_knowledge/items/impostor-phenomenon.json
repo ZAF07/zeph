@@ -54,6 +54,7 @@
       "How much it comes from the person versus the setting is debated. Some researchers see it partly as a response to stereotypes, being one of few, or unequal treatment; trait studies tie it closely to personality and self-esteem. Zeph should not say it is \"all in your head\" and the fix is just confidence, nor that it is all the setting's fault.",
       "Myth: \"70% of people feel like an impostor at some point.\" No study was found behind that figure. Zeph should never give a figure for how common it is or say \"most people\".",
       "Myth: only women feel it. Men feel it too; Zeph should not draw conclusions from someone's gender.",
+      "Where it comes from is not known. People who feel this often remember their parents as less warm or more controlling, but the links are modest, rest on memories, may run through self-esteem, and no study has followed children into adulthood. Zeph should treat any family route as a possibility to explore, never say a parent caused it.",
       "Most evidence comes from one-off surveys of students and easy-to-reach groups. A match is a possibility to explore, never a fact about the person."
     ],
     "aliases": [
@@ -65,8 +66,21 @@
       "impostor fears",
       "feeling like a fraud"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Parents remembered as less warm or more controlling",
+        "looked_like": "Looking back, people who feel this often remember their parents as less warm, or as more controlling or overprotective, while they were growing up. These are memories, which today's self-doubt can colour, and the link may run through how they came to see their own worth, so it is a possible route, never a cause or a reason to blame.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "route": "A big step up into a tougher setting",
+        "looked_like": "The doubt may have grown after moving somewhere much more demanding, such as a first year at a hard school, though for many people the feelings were already there before they started.",
+        "fact_check_id": "FC-024"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "clance-imes-1978",
@@ -349,6 +363,120 @@
       "metadata": {
         "journal": "Journal of Personality Assessment"
       }
+    },
+    {
+      "key": "yaffe-2023-review",
+      "title": "The Association between Familial and Parental Factors and the Impostor Phenomenon—A Systematic Review",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2023,
+      "type": "review",
+      "doi": "10.1080/01926187.2021.2019140",
+      "url": "https://doi.org/10.1080/01926187.2021.2019140",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The American Journal of Family Therapy"
+      }
+    },
+    {
+      "key": "li-hughes-thu-2014",
+      "title": "The Links Between Parenting Styles and Imposter Phenomenon",
+      "authors": [
+        "Sijia Li",
+        "Jennifer L. Hughes",
+        "Su Myat Thu"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.24839/2164-8204.jn19.2.50",
+      "url": "https://doi.org/10.24839/2164-8204.jn19.2.50",
+      "publisher": "Psi Chi, the International Honor Society in Psychology",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psi Chi Journal of Psychological Research"
+      }
+    },
+    {
+      "key": "yaffe-2021",
+      "title": "Students' recollections of parenting styles and impostor phenomenon: The mediating role of social anxiety",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2020.110598",
+      "url": "https://doi.org/10.1016/j.paid.2020.110598",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "rosenthal-2021",
+      "title": "Persistent Impostor Phenomenon Is Associated With Distress in Medical Students",
+      "authors": [
+        "Susan Rosenthal",
+        "Yvette Schlussel",
+        "Mary Bit Yaden",
+        "Jennifer DeSantis",
+        "Kathryn Trayes",
+        "Charles Pohl",
+        "Mohammadreza Hojat"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.22454/FamMed.2021.799997",
+      "url": "https://doi.org/10.22454/FamMed.2021.799997",
+      "publisher": "Society of Teachers of Family Medicine",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Family Medicine"
+      }
+    },
+    {
+      "key": "yaffe-2023-adolescents",
+      "title": "Maternal and Paternal Authoritarian Parenting and Adolescents' Impostor Feelings: The Mediating Role of Parental Psychological Control and the Moderating Role of Child's Gender",
+      "authors": [
+        "Yosi Yaffe"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.3390/children10020308",
+      "url": "https://doi.org/10.3390/children10020308",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Children"
+      }
+    },
+    {
+      "key": "leonhardt-2026",
+      "title": "Do They Already Feel Like Frauds? Exploring the Impostor Phenomenon in Children and Adolescents",
+      "authors": [
+        "Mona Leonhardt",
+        "Jane De Vries",
+        "Sonja Etzler",
+        "Sarah Peetz",
+        "Sonja Rohrmann"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.3390/children13010149",
+      "url": "https://doi.org/10.3390/children13010149",
+      "publisher": "MDPI",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Children"
+      }
     }
   ],
   "claims": [
@@ -609,10 +737,111 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "People who feel like impostors often remember their parents as less warm and more controlling or overprotective while growing up. The links are fairly consistent across countries but small to moderate, and rest on adults' memories, which today's self-doubt may colour.",
+      "scope": "Adults, mostly students, in the US, UK, Australia and Israel, rating their parents from memory in one-time surveys.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study follows children into adulthood, so the order and the cause are unknown.",
+        "The studies disagree on which parent's style matters more, so Zeph should not single out a parent."
+      ],
+      "evidence": [
+        {
+          "source": "yaffe-2023-review",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Systematic review of studies from 1991 to 2021: several studies show fairly consistent links between low parental care and over-control and a child's later impostor feelings.",
+          "source_excerpt": "7 studies showing somewhat consistent associations between parental (low) care and over-control and an offspring's impostor feelings"
+        },
+        {
+          "source": "li-hughes-thu-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 506 US students, recalled lack of parental care and parental overprotection were each linked with higher impostor scores; men were less responsive to parenting.",
+          "source_excerpt": "lack of parental care, r(444) = -.25 ... and parental overprotection, r(445) = .23 ... were linked with higher impostor scores"
+        },
+        {
+          "source": "yaffe-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 247 students, those who remembered their parents as less caring showed stronger impostor feelings, partly through social anxiety.",
+          "source_excerpt": "who perceived their parents as less caring exhibited greater impostor expressions"
+        },
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "pp. 83-86",
+          "evidence_summary": "Reviews UK and Australian studies linking recalled parental control and low care with impostor feelings, and notes the links are not strong.",
+          "source_excerpt": "correlations between family background variables and Impostorism were not strong"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "Moving into a much more demanding setting can go with impostor feelings growing: in one US medical school, the share of students with high scores rose from 29% at entry to 49% after the first year. Many already had these feelings before they started.",
+      "scope": "First-year students at a single US medical school, measured twice, with no comparison group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Only 182 of 257 entrants were measured again, so the rise may partly reflect who stayed in the study.",
+        "The cutoff for a high score has not been validated."
+      ],
+      "evidence": [
+        {
+          "source": "rosenthal-2021",
+          "stance": "supports",
+          "source_locator": "Results and Figure 3 (full text)",
+          "evidence_summary": "The share of students with high impostor scores rose over the first year of medical school; the authors note scores were already high at entry and the study was at one school.",
+          "source_excerpt": "greater at the end of the first year (spring 2017=49%) than at matriculation (fall 2016=29%"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "The family links are modest and come from one-time surveys in which people recall their parents. They may run through self-esteem: tested alongside self-esteem, parenting predicts impostor feelings less well. No study has followed children into adulthood.",
+      "scope": "The whole body of family research on impostor feelings, mostly adult recall studies plus a few studies of children.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The self-esteem point comes from a review and one one-time study of children, not from following people over time."
+      ],
+      "evidence": [
+        {
+          "source": "yaffe-2023-review",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "When tested together, parenting predicts impostor scores less well than self-esteem.",
+          "source_excerpt": "the parental variables are shown to be less predictive of impostor scores than some psychological variables such as self-esteem"
+        },
+        {
+          "source": "yaffe-2023-adolescents",
+          "stance": "supports",
+          "source_locator": "Discussion (full text)",
+          "evidence_summary": "Most studies rely on adults' memories of their parents, which may be inaccurate and cannot show what happened over time.",
+          "source_excerpt": "are at great risk of inaccuracy and must not be interpreted in longitudinal terms"
+        },
+        {
+          "source": "sakulku-alexander-2011",
+          "stance": "supports",
+          "source_locator": "p. 86",
+          "evidence_summary": "Family background links with impostor feelings are not strong.",
+          "source_excerpt": "correlations between family background variables and Impostorism were not strong"
+        },
+        {
+          "source": "leonhardt-2026",
+          "stance": "supports",
+          "source_locator": "Results and Discussion (full text)",
+          "evidence_summary": "In 286 children aged 8 to 18, adding self-esteem changed what predicted impostor feelings; the authors say their one-time design limits conclusions and call for long-term studies.",
+          "source_excerpt": "Future longitudinal research is essential"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

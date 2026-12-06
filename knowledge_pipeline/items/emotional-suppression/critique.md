@@ -1,25 +1,28 @@
-# Critique: emotional-suppression — round 2
+# Critique: emotional-suppression — round 2 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
-All four round 1 failures are fixed:
-1. The FC-015 scope now reads "A few small cross-cultural studies; culture was measured in different ways (country, ethnicity or values)." This is the ledger's own wording.
-2. Applicability 2 now reads "stayed calm on the outside but were just as upset inside". Indicator 2 now reads "says inside they were just as angry the whole time". Nothing claims the feeling lasts for hours or comes back.
-3. PTSD is now "signs of distress after trauma". The r values are gone from the hu-2014 summary. "Process model" is now glossed as "a model of the stages an emotion goes through" in the FC-002 and FC-007 scopes. "Observational" is now glossed as "watched what happened without changing anything, so it cannot show cause" in the FC-011 and FC-014 limitations.
-4. The FC-013 statement now says "score higher on questionnaires about low mood and anxiety". The moore-2008 summary now says "signs of distress after trauma, anxiety and low mood". "Symptoms" is left only in the published title of Moore et al. 2008, which cannot change.
-
-I re-audited every field and found no new failures. Kalokerinos et al. 2015 is unchanged and still matches Crossref: title, authors (Kalokerinos, Greenaway, Denson), year 2015, journal Emotion. The 11 claims are still justified, because each one supports an indicator or carries a hedge Zeph needs.
-
 ## Checklist
-1. No overclaiming: PASS — `definition` follows FC-001 and FC-002. `mechanism` keeps "is thought to take ongoing effort" (FC-007). It says the felt emotion "did not drop" (FC-004) and keeps body stress to "short-lived signs … during the task" (FC-005). It calls inauthenticity "one explanation researchers found … seems to go with" (FC-012) and ends with "These are links, not proven causes." Nothing says suppression causes anything, and nothing covers illness, "explode" or Webb's d. The Contested claim FC-015 gives both sides. The single-study results say "in one study", "one study suggests" or "in one experiment".
-2. Claims match the ledger: PASS — all 11 ids are green-lit. `type` and `epistemic_status` are copied correctly. Each claim cites only sources the ledger lists for it, all marked `supports`. No statement is stronger than its ledger entry. Every scope stays inside the ledger's samples: FC-004 "mostly with students", FC-011 the move to college, FC-013 the trauma-exposed women, FC-014 US college students, FC-015 now matching the ledger, FC-016 New York City students after 9/11.
-3. Indicators: PASS — there are 6. Each is something a person says or does, in everyday words, and none names the item or uses jargon. Each is grounded: 1 in FC-001; 2 in FC-004 (as angry inside the whole time); 3 in FC-011 and FC-004 (good feelings, Kalokerinos); 4 in FC-008; 5 in FC-012; 6 in FC-011. Each fits this item better than cognitive reappraisal. In each, the feeling is still there but hidden, or there is a cost (memory, feeling fake, distance) that reappraisal does not carry.
-4. No diagnosis: PASS — no labels are put on the person and no "symptoms" appears outside the published Moore et al. title. Depression and anxiety appear only as research measures, with "never say hiding feelings causes depression or anxiety".
-5. Plain English: PASS — none of the banned words, and no "patient" or "client". Meta-analysis, interdependent, inauthentic, response-focused, process model, observational and cognitive reappraisal are each explained where they appear. Each use of "correlational" in a claim's limitations comes with "not a proven cause" or "never say … causes" in the same sentence.
-6. Limitations: PASS — there are 5. The look-alikes are named and explained: cognitive reappraisal, thought suppression, experiential avoidance and surface acting. The calm-looking guard (FC-022) is there. All three myths are corrected (FC-023, FC-024, FC-025) with their hedges. The Do-Not-Assert points are respected.
-7. Kindness: PASS — the reasons people hide feelings are given without judging. The item says hiding a feeling can be the right call in some moments.
-8. Operational: PASS — `applicability` gives four clear triggers. `explanation` gives concrete things to explore with the person. `limitations` says what not to assume. The item is narrower than the emotion-regulation framework and does not repeat it.
-9. Fit for Zeph: PASS — Zeph could offer one gentle "maybe keeping a straight face hid it from them but not from you, and that takes effort". It knows not to push venting or say hiding is always bad.
+1. No overclaiming: PASS — the definition, explanation and mechanism stay hedged ("thought to", "seems to", "links, not proven causes"). FC-015 is written as contested in the limitations. The round-1 problem is fixed: origin 1 no longer gives the unsupported "felt safer" reason. It now says only that hiding feelings "can have grown alongside" the parenting, which is what FC-027 supports.
+2. Claims match the ledger: PASS — all 14 claims say the same as their ledger entries and no more. Kind and status are copied. FC-027 keeps "can run both ways". FC-028 keeps "often the teen's low mood came first" and leaves out the girls-only result. FC-031 matches the ledger.
+3. Indicators: PASS — 6 everyday signs, each grounded in FC-001/004/008/011/012. None names the item or uses jargon. "Inside they were just as angry" and "felt fake" set it apart from reappraisal and from simply being calm.
+4. No diagnosis: PASS — low mood and anxiety appear only as correlates (FC-013). There are no labels and no "symptoms", and trauma is barred as an origin.
+5. Plain English: PASS — "inauthentic", "reappraisal", "experiential avoidance" and "surface acting" are each explained where they appear. No banned words.
+6. Limitations: PASS — 6 limitations. Look-alikes are named, and three myths are corrected (hiding shrinks the feeling, venting, always unhealthy). The origins limitation covers FC-031: no blaming a parent, no early childhood, no trauma.
+7. Kindness: PASS — the explanation gives understandable reasons (keeping the peace, protecting others, family or culture) and does not judge.
+8. Operational: PASS — `applicability` gives concrete triggers. The explanation lists what to explore. The limitations say what not to assume. The item is narrower than the emotion-regulation framework.
+9. Fit for Zeph (mechanism): PASS — Zeph can offer one gentle "maybe hiding it kept the feeling going and left you feeling far from people".
+10. Right type: PASS — it is a causal "why" (a late strategy, the feeling stays, a cost to closeness), so `mechanism` fits.
+11. origins: PASS — both routes rest on green-lit `finding` claims about how this develops (FC-027 and FC-028, teen studies that followed people over time). Origin 1 is now framed as what the teen felt ("they may often have felt that a parent..."), not as charges against the parent. It hints that the link runs both ways ("parent and teen can shape each other"), drops the made-up motive, and is worded as a possibility. Origin 2 is unchanged and still fine: framed as the teen's own feeling, with their low mood often coming first. Neither blames anyone.
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: n/a
+19. Links: PASS — a mechanism has `"links": {}`, which is correct. The research's "Link candidates" says none.
+20. No field of another type: PASS — `content` is `{}`, and no concept or practice field appears anywhere.
 
 ## Failures to fix
 None.

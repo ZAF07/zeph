@@ -94,3 +94,46 @@ S27 | CONTAINER → T1 (peer-reviewed journal; 10.1207 is the old Lawrence Erlba
 - **Pop overreach sources are weak.** I found no peer-reviewed critique of social-media "attachment styles." S25 is T3 (context only). Levine & Heller's *Attached* (2010, trade book) is the popular source of the "anxious-avoidant trap" idea; not opened. S26 (one 1994 study, US dating couples) is the only data I found on anxious–avoidant pairing; it supports non-random pairing and stability, not a "trap". Anything beyond that is unsupported.
 - **Gender:** S17 found men higher in avoidance; I found no strong, consistent gender difference for anxiety in the sources I read. Not claimed.
 - **Look-alike to avoidant-attachment** (separate item being researched in parallel): keep wording consistent so the two items draw the anxiety/avoidance line the same way (S1, S13).
+
+## Re-run (2026-12-06)
+
+### Candidate claims (new)
+R-15 [finding] In a US cohort followed from birth to 18 (about 700 people), adult attachment anxiety was predicted by mothers' depressive symptoms rising over childhood and by social skills with peers falling over time; the authors call all effects relatively small. — sources: S28, S15
+R-16 [finding] In a small longitudinal study (36 people), the quality of mothers' caregiving at 18 months predicted, about 20 years later, how much the adults worried about their partners (anxiety) and avoided relying on partners and peers. — sources: S29, S15
+R-17 [finding] A twin study of 677 Italian young adults found genes accounted for about 45% of differences in attachment anxiety; the rest was experiences not shared by siblings, not the family both grew up in. — sources: S30, S34
+R-18 [finding] A meta-analysis (211 studies, 82,376 people) found childhood maltreatment linked to higher adult attachment anxiety (r = 0.23), more strongly for emotional maltreatment; mostly retrospective, correlational data. — sources: S31
+R-19 [finding] Adult relationships also shape attachment: warm, low-hostility romantic interactions at 25 predicted more security at 27 beyond earlier security, and newlyweds on average grew more secure over the first two years of marriage. — sources: S33, S32, S17
+R-20 [finding] Being in a relationship went with lower attachment anxiety over a 59-year span, and anxiety fell on average with age, so adult relationship history is one route by which the level rises or falls. — sources: S17, S19
+R-21 [limitation] No single route explains attachment anxiety: early care, later family stress, peer life, adult relationships and genes each predict it modestly, and most studies cannot separate cause from correlation. — sources: S28, S15, S30, S31
+
+### Type fields (raw)
+### Origins
+- Care that was hard to count on — a parent's warmth came and went, so a child may have learned to watch closely and push harder to be noticed; theory supported by modest longitudinal links (caregiving at 18 months predicted adult anxiety in one small study) — R-16, R-04 (theory part: S1)
+- A parent who was low or struggling, more so over time — a mother's depression grew through childhood, so the home may have felt less emotionally available and the child kept checking where they stood — R-15
+- Struggling to fit in with other kids — falling social confidence or peer difficulties through childhood and adolescence went with more worry about being left later — R-15
+- Harsh or emotionally hurtful treatment growing up — being belittled, rejected or emotionally neglected at home can leave a lasting sense that love may be withdrawn — R-18
+- Adult relationships that were cold, hostile or unstable — a partner who was critical or distant, or long stretches without a steady relationship, can raise the worry; a warm, steady partner can lower it — R-19, R-20
+- An inborn tilt toward worry — some people seem to start with more of a tendency to worry about closeness (heritability about 45%), which experiences then build on — R-17
+
+### Link candidates
+none
+
+### Sources (new)
+S28 | T1 | Fraley, R. C., Roisman, G. I., Booth-LaForce, C., Owen, M. T., & Holland, A. S. (2013). Interpersonal and genetic origins of adult attachment styles: A longitudinal study from infancy to early adulthood. Journal of Personality and Social Psychology, 104(5), 817–838. DOI: 10.1037/a0031435 | https://doi.org/10.1037/a0031435 (full text read at https://pmc.ncbi.nlm.nih.gov/articles/PMC3885143)
+S29 | T1 | Zayas, V., Mischel, W., Shoda, Y., & Aber, J. L. (2011; online 2010). Roots of adult attachment: Maternal caregiving at 18 months predicts adult peer and partner attachment. Social Psychological and Personality Science, 2(3), 289–297. DOI: 10.1177/1948550610389822 | https://doi.org/10.1177/1948550610389822
+S30 | T1 | Picardi, A., Fagnani, C., Nisticò, L., & Stazi, M. A. (2011). A twin study of attachment style in young adults. Journal of Personality, 79(5), 965–991. DOI: 10.1111/j.1467-6494.2010.00707.x | https://doi.org/10.1111/j.1467-6494.2010.00707.x
+S31 | T1 | Li, Ma, Cao, Liu, Qi, & Chen (2026). Childhood maltreatment and adult attachment: A three-level meta-analytic review. Trauma, Violence, & Abuse (online ahead of print, 2026-06-28). DOI: 10.1177/15248380261455767 | https://doi.org/10.1177/15248380261455767
+S32 | T1 | Davila, J., Karney, B. R., & Bradbury, T. N. (1999). Attachment change processes in the early years of marriage. Journal of Personality and Social Psychology, 76(5), 783–802. DOI: 10.1037/0022-3514.76.5.783 | https://doi.org/10.1037/0022-3514.76.5.783
+S33 | T1 | Dinero, R. E., Conger, R. D., Shaver, P. R., Widaman, K. F., & Larsen-Rife, D. (2008). Influence of family of origin and adult romantic partners on romantic attachment security. Journal of Family Psychology, 22(4), 622–632. DOI: 10.1037/a0012506 | https://doi.org/10.1037/a0012506
+S34 | T1 | Donnellan, M. B., Burt, S. A., Levendosky, A. A., & Klump, K. L. (2008). Genes, personality, and attachment in adults: A multivariate behavioral genetic analysis. Personality and Social Psychology Bulletin, 34(1), 3–16. DOI: 10.1177/0146167207309199 | https://doi.org/10.1177/0146167207309199
+(Reused: S1, S4, S15, S17, S19.)
+
+### Flags for the fact-checker
+- **R-15 runs against the textbook story.** In S28 (full text read), maternal sensitivity did NOT predict attachment anxiety once other factors were controlled; it mattered for avoidance. What predicted anxiety was rising maternal depression and falling social competence (betas about .12 to .20). Friendship-quality slope predicted romantic anxiety in the "wrong" direction (authors suspect suppression). So the "care that was hard to count on" origin rests on theory (S1, R-04) plus S29, not on S28.
+- **R-16 is one small study (N = 36,** per a Cornell news report; not in the abstract I read). Abstract only. Treat as thin support for the caregiving route.
+- **R-17**: Picardi (S30) calls its findings "preliminary". Shared family environment explaining near zero is my reading of "unshared environmental factors explained the remaining proportion" (an AE model). S34 (Donnellan) abstract says anxiety is heritable but gives no number; a search result cited about 25–46% across samples and Rg = .35 with neuroticism from a secondary review, not verified. Twin samples were volunteers, mostly young.
+- **R-18 is a 2026 meta-analysis, abstract only**, online ahead of print (no volume/pages yet). Maltreatment is mostly reported looking back, which inflates links. Phrase the origin as "can", never a cause. Be careful in chat: this origin touches abuse, so wording must stay gentle and non-diagnostic.
+- **R-19**: S33 used the Relationship Scales Questionnaire security score, not anxiety specifically; S32 measured attachment change generally. Both support "adult relationships shape attachment", less directly "anxiety" itself. US samples (S33 Iowa families, per my knowledge of the Conger studies — not checked in this read).
+- **R-20** overlaps with existing R-09 (same S17). Relationship status and anxiety are correlational and could run either way. The fact-checker may prefer to back that origin with R-09's existing FC id instead.
+- **"Origin" entries must stay possibilities.** S15 and S28 both say effects are small; R-21 is offered so the item can say no single route is enough and childhood is not destiny (consistent with existing R-11).
+- Parental divorce (Fraley & Heffernan 2013, PSPB, DOI 10.1177/0146167213491503, T1, abstract read) was linked more to insecurity with parents than with partners, so I did not make it an origin of romantic anxiety.

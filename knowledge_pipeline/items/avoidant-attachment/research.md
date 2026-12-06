@@ -93,3 +93,43 @@ S27 | T1 | Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an at
 - **UNKNOWN domains** not added to tiers.yaml (brief limited me to this file): labs.psychology.illinois.edu (suggest T4, researcher's own site, or CONTAINER when hosting a published chapter), adultattachment.faculty.ucdavis.edu (CONTAINER: lab hosting authors' copies), experts.umn.edu (CONTAINER: university research portal), theconversation.com (suggest T3). Also doi prefix 10.1207 (Lawrence Erlbaum journals, now T&F/SAGE) tiered CONTAINER; suggest adding as T1.
 - Hazan & Shaver (1987) metadata verified on Crossref only; abstract not read. Cited only as the origin of the three-category approach.
 - Fraley (2019), Annual Review of Psychology 70, 401–422 (DOI 10.1146/annurev-psych-010418-102813) is a strong recent review but only the abstract was readable (403 on full text); not cited in claims. Worth opening for R-03, R-11, R-12.
+
+## Re-run (2026-12-06)
+
+### Candidate claims (new)
+R-17 [finding] In a US cohort followed from birth (up to 707 people at age 18), those whose mothers were rated more sensitive over early childhood were somewhat less avoidant at 18 (multiple regression β = −.12). — sources: S17
+R-18 [finding] In a small longitudinal study (36 adults, about age 22), more sensitive maternal caregiving observed at 18 months predicted less discomfort relying on partners and peers (avoidance) about 20 years later. — sources: S28
+R-19 [finding] In the same US cohort, people who did not live consistently with their father were a little more likely to be avoidant at 18 (r = .17; β = .08 after other factors). — sources: S17
+R-20 [finding] In the same cohort, the strongest predictor of avoidance at 18 was a best friendship that got less close over time (β = −.33); lower social skills in childhood also predicted more avoidance (β = −.11). — sources: S17
+R-21 [finding] A three-level meta-analysis (211 studies, 82,376 people) found childhood maltreatment linked to adult attachment avoidance (r = .20) and anxiety (r = .23), more strongly for emotional maltreatment. — sources: S29, S30
+R-22 [finding] Observed warmth and sensitivity in family conversations at adolescence predicted more secure romantic attachment at 25 and 27; warm, low-hostility romantic interactions at 25 predicted more security at 27. — sources: S31
+R-23 [limitation] Early experiences explain only part of adult avoidance: in the US cohort, all the antecedents studied together explained at most 29% of the variation, so most of it is left unexplained by upbringing alone. — sources: S17
+
+### Type fields (raw)
+### Origins
+- Comfort that often didn't come — reaching out when upset was often met with distance, impatience or being left to cope alone, so handling things solo started to feel safer than asking — R-17, R-18 (theory: S1, deactivation forms when seeking comfort repeatedly did not work)
+- Care that was more controlling than tuned-in — a carer who often steered or took over play rather than following the child's lead, so closeness could come to feel like losing control — R-18 (flag: "sensitive, non-controlling" may be one combined rating; see flags)
+- Feelings that were ignored or put down — being brushed off, ignored or shamed when sad or scared (emotional neglect or emotional abuse), so needs learned to stay hidden — R-21 (Höltge et al. S30: emotional neglect tied specifically to avoidance)
+- A parent who wasn't consistently around — a father who didn't live with them, or came and went, so not counting on a parent became normal — R-19
+- Friendships that drifted or stayed shallow — growing up with friendships that grew less close over the years, or finding it hard to make friends, so there was little practice in leaning on someone outside home — R-20
+- Cold or hostile close relationships later on — a family or partner relationship short on warmth and heavy on criticism in the teens or twenties — R-22 (measured as security, not avoidance; hedge)
+
+### Link candidates
+none
+
+### Sources (new)
+S28 | T1 | Zayas, V., Mischel, W., Shoda, Y., & Aber, J. L. (2011). Roots of adult attachment: Maternal caregiving at 18 months predicts adult peer and partner attachment. Social Psychological and Personality Science, 2(3), 289–297. DOI: 10.1177/1948550610389822 | https://doi.org/10.1177/1948550610389822
+S29 | T1 | Li, S., Ma, Y., Cao, X., Liu, J., Qi, Y., & Chen, X. (2026). Childhood maltreatment and adult attachment: A three-level meta-analytic review. Trauma, Violence, & Abuse (online 2026-06-28). DOI: 10.1177/15248380261455767 | https://doi.org/10.1177/15248380261455767
+S30 | T1 | Höltge, J., Rohner, S. L., Heim, E., Nater, U. M., & Thoma, M. V. (2022). Differential pathways from child maltreatment types to insecure adult attachment styles via psychological and social resources: A Bayesian network analysis. Journal of Interpersonal Violence, 38(11–12), 7089–7114. DOI: 10.1177/08862605221140039 | https://doi.org/10.1177/08862605221140039
+S31 | T1 | Dinero, R. E., Conger, R. D., Shaver, P. R., Widaman, K. F., & Larsen-Rife, D. (2008). Influence of family of origin and adult romantic partners on romantic attachment security. Journal of Family Psychology, 22(4), 622–632. DOI: 10.1037/a0012506 | https://doi.org/10.1037/a0012506 ; full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC2689376/
+(S17 reused for R-17, R-19, R-20, R-23; result details read from the PMC full text https://pmc.ncbi.nlm.nih.gov/articles/PMC3885143/ , T1.)
+
+### Flags for the fact-checker
+- **All origins are correlational and modest.** Effects in S17 are small (β about .08 to .33); R-23 (29% at most explained) should travel with every origin, worded "can", "often", never as a cause. Existing FC-014 and FC-023 already forbid "set in childhood" and "childhood doesn't matter".
+- **S17 numbers came via WebFetch summary of the PMC full text** (first 100k characters only). β values and the 29% figure should be checked in the paper's tables. Maternal depression predicted avoidance on its own (β = .12) but not after other factors, so I left it out of origins.
+- **S28 is tiny (n = 36)** and I read only the Crossref abstract (SAGE page 403). Press coverage (Cornell news, not cited) said caregiving was rated "sensitive, non-controlling" and that it did NOT predict adult attachment to the mother. Whether "controlling" is a separate measure or one end of one scale is unverified, so the "more controlling than tuned-in" origin needs the paper or should be dropped/merged into route 1.
+- **S29 is very new (2026) and I read only the Crossref abstract.** Moderator details (emotional maltreatment stronger) are from the abstract; whether most included studies used retrospective self-report of maltreatment is not stated there, and is likely.  Metadata (authors, title) checked on Crossref; no volume or pages yet (online first).
+- **S30 is one cross-sectional, retrospective online survey of a special sample** (604 former members of fundamentalist Christian communities). Its "emotional neglect → avoidance, emotional abuse → anxiety" split is a single-study result; use only as support beside S29.
+- **S31 measured "attachment security" (Relationship Scales Questionnaire), not avoidance separately.** It supports route 6 only loosely; treat as hedge or drop. It also partly backs FC-013 (later relationships shape attachment).
+- **Fraley & Heffernan (2013), PSPB, DOI 10.1177/0146167213491503 (T1, abstract read on Europe PMC):** parental divorce was linked mainly to insecure attachment with parents in adulthood, not with partners or friends, and most when it happened in early childhood. I did not use it as an origin because the abstract says "insecure", not avoidance; it suggests the father-absence route (R-19) may show more with parents than partners.
+- **Theory-only point:** the "seeking comfort didn't work, so needs get switched off" story is S1 (Mikulincer & Shaver chapter, theory). It frames the routes but is not itself a finding; origins' fact_check_ids should rest on R-17 to R-22, not on FC-004.

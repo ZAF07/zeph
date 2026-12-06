@@ -1,37 +1,39 @@
-# Critique: impostor-phenomenon — round 2
+# Critique: impostor-phenomenon — round 1 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
-All six round-1 failures are fixed:
-1. There are now 8 claims (FC-001, 002, 005, 007, 015, 017, 021, 022) and 14 sources. The 12 claims I named were dropped. The 7 sources left uncited are gone: Tewfik, Yip & Martin, Leary, Ferrari & Thompson, Price, Neureiter & Traut-Mattausch, Para and Fassl. Every remaining source is cited by at least one kept claim. The version text that rested on dropped claims is reworked:
-   - The exam-study and self-presentation sentences are out of `mechanism`.
-   - `explanation` now says "students and working adults".
-   - Limitations 3, 4, 8 and 9 are plain guidance.
-   - The self-presentation limitation is deleted.
-   - The last limitation is trimmed.
-   The 70% and only-women myth lines (limitations 8 and 9) still state their corrections, but both are green-lit in the ledger as "limitation only" (FC-011, FC-013). Item-craft asks for myths to be corrected in `limitations`, so this is right.
-2. `mechanism` now ends "In this account, the short-term gain is relief; the cost is that success is not counted as evidence…", with no "lower expectations". `explanation` sentence 2 now opens "Clinicians describe success bringing relief…".
-3. Limitation 4 now reads "Comparing oneself with others is not the same thing; comparing alone does not mean someone feels like a fraud". It no longer says anything about cause.
-4. Indicator 3 now reads "waves away praise for a clear win, like a top mark or a promotion, saying they just fooled people". It rests on FC-001 (Clance's "fooled anyone") and no longer fits plain low self-esteem.
-5. FC-017 explains "neuroticism" and "low mood (depression)" in the statement itself. The Bernard summary explains neuroticism too. The Cokley summary now says "more closely linked to". "Cutoff", "d", "postdocs" and "self-efficacy" left with the dropped claims. "Predictors" survives only in Cokley's verbatim `source_excerpt` and a source title, the same allowance as anxious-attachment round 2.
-6. `applicability[3]` now needs someone "who has done well in a team or field" and says "some researchers think the setting can be part of the story".
+The first `./kp lint` run crashed on a Crossref HTTP 429 (rate limit). The re-run gave `impostor-phenomenon: PASS`.
 
-FC-017's clause "though not their bigger drop after a felt failure" moved into that claim's `limitations` to stay under 300 characters. The claim still says everything the ledger statement says, so the meaning is unchanged. The ruled-out Tewfik FC-019 paper is not cited, and its content does not appear. Tewfik, Yip & Martin left with FC-003, so the round-1 year slip goes with it. The DOIs are the same as round 1, which I checked by hand on Crossref then: titles and authors match. `./kp tier --dois impostor-phenomenon` gives PASS again this round.
+This re-run added `version.origins` (2 entries), claims FC-023, FC-024 and FC-027, one limitation, six sources and `"links": {}`. The rest of the item is unchanged from the approved round 2. I audited the whole item again.
 
 ## Checklist
-1. No overclaiming: PASS — `definition` follows FC-001, FC-002 and FC-017. In `mechanism`, the cycle is "clinical theory and has not been tested as a whole" (FC-005), the gain and cost sit "in this account", and the only finding is FC-007, stated as one study using made-up stories. `explanation` gives the relief point to clinicians. The one Contested claim (FC-015) and limitation 7 are written as debated. There is no "causes" or "leads to". Every Do-Not-Assert line is respected: no prevalence figure, no "upside", no treatment claim, no "just for show", no cycle-as-finding.
-2. Claims match the ledger: PASS — all 8 ids are green-lit. `type` and `epistemic_status` match the ledger's Kind and status. Each claim cites only sources the ledger lists for it, with at least one `supports`. No statement is stronger than its ledger entry. FC-005, FC-007, FC-015 and FC-022 carry their hedges. Scopes add no country, sample type or size beyond the ledger. FC-007's "164 undergraduates" and FC-015's "240 ethnic minority college students" are both in the ledger. 8 claims is one over the target, and each one backs a field Zeph acts on.
-3. Indicators: PASS — there are 6, each something a person says or does, in everyday words, with no jargon and no item name. Grounding: 1, 2 and 3 in FC-001; 4 in FC-005 and FC-007; 5 in FC-001 ("sheer hard work") and FC-005; 6 in FC-007. Against look-alikes, each ties the doubt to past success or to fear of exposure:
-   - Low self-esteem: none is a general low view of oneself.
-   - A real skill gap or being new: none applies to someone without a track record.
-   - Perfectionism: indicator 5 adds crediting the result to overwork or luck.
-   - Social comparison: none is about comparing with others.
-4. No diagnosis: PASS — no labels, no "symptoms", no "patients". Limitation 1 says it is not a disorder or diagnosis, and that Zeph should never say someone "has impostor syndrome" or is "an impostor".
-5. Plain English: PASS — no banned words, "patient" or "client" in item text. Vignettes, neuroticism, perfectionism and low self-esteem are each explained where they appear.
-6. Limitations: PASS — there are 10. Low self-esteem and neuroticism, perfectionism, social comparison, and being new or having a real gap are each named and told apart. The three myths are corrected: feeling it proves competence, 70%, and only women. The person-versus-setting debate and the "a match is a possibility, never a fact" line are there.
-7. Kindness: PASS — success "feels borrowed" from the inside. There is no blame, and the item warns against both "all in your head" and "just impostor syndrome".
-8. Operational: PASS — `applicability` gives four specific triggers, and each needs past success. `explanation` lists four things to explore. `limitations` says what not to assume. The item is narrower than the interpersonal-psychology framework and does not repeat it.
-9. Fit for Zeph: PASS — Zeph could offer one gentle "maybe it feels like luck because the success hasn't been allowed to count as yours yet; what would you accept as proof you earned it?" without labelling anyone.
+1. No overclaiming: PASS — The definition, explanation and mechanism are unchanged and still hedged ("clinicians describe", "clinical theory and has not been tested as a whole"). The new limitation ("Where it comes from is not known… never say a parent caused it") stays within FC-027. No "causes" rests on correlational data. FC-015, the contested claim, is written as a debate in limitation 7.
+2. Claims match the ledger: PASS — Type and status match the ledger for all 11 claims. FC-023: same meaning as the ledger, with "small to moderate" and the recall caveat kept, and "don't single out a parent" in its limitations. FC-024: same meaning plus "Many already had these feelings before they started". That comes from the ledger Notes ("unexpectedly high" before entry), and it weakens the claim, not strengthens it. FC-027 is close to word for word. The evidence for each claim cites only sources the ledger lists for that claim, and each has at least one `supports`.
+3. Indicators: PASS — There are 6, each something the person says or does, in everyday words. All are grounded in FC-001, FC-004, FC-005 and FC-007. None names the item. "Credits the good result to luck or overwork" and "waves away praise… saying they just fooled people" tell it apart from low self-esteem and perfectionism.
+4. No diagnosis: PASS — It says "not a disorder or a diagnosis" twice. Zeph is told never to say "you have impostor syndrome" or to call someone "an impostor". The word "symptom" does not appear.
+5. Plain English: PASS — Neuroticism, low self-esteem and perfectionism are each explained where they appear. No banned words. "Disorder" appears only in "It is not a disorder".
+6. Limitations: PASS — There are 11. Look-alikes are named: low self-esteem, neuroticism, perfectionism, comparing yourself with others, and accurate doubt when new or lacking a skill. Three myths are corrected: the 70% figure, women only, and "the feeling proves you are competent". The new family-origin limitation carries FC-027.
+7. Kindness: PASS — Nothing blames the person or their parents. Origin 1 says outright "never a cause or a reason to blame".
+8. Operational: PASS — `applicability` gives concrete triggers. `explanation` lists what to explore. `limitations` say what not to assume (a real skill gap, no prevalence figures, person versus setting, no parent blame). It is narrower than the interpersonal-psychology framework.
+9. Fit for Zeph (construct): PASS — Zeph can offer one gentle "maybe this is why", for example "success gets put down to luck, so it never counts as proof". Origins give a soft "where it might have come from" with the caveats built in.
+10. Right type: PASS — `construct`. It is a lasting pattern measured as something people have more or less of.
+11. origins: PASS —
+    - Origin 1 (FC-023, a Supported `finding`, use with hedge). It is the best evidence there is on how this develops: recall studies from several independent labs whose questionnaires ask about childhood. The ledger accepted it as an origin with a hedge. `looked_like` is worded as a possibility ("often remember", "a possible route"). It names recall bias ("memories, which today's self-doubt can colour") and the self-esteem path (FC-027). It blames no parent and does not single one out. It adds no reasons or details beyond the claim, so it is not the researcher's draft that added "rarely got to feel a success was truly their own". A person can recognise it from their own past.
+    - Origin 2 (FC-024, a Thin/emerging `finding`, use with hedge). It is the only before-and-after data. It is worded "may have grown" and says the feelings were often there before. It blames no one. One small stretch: "a first year at a hard school" generalises "medical school" (see notes). That stays within the claim's own wording, "much more demanding setting", so it is not a fail.
+    - FC-025 (Thin) was rightly left out, and FC-026 (DO NOT USE) is absent.
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: n/a
+15. dose: n/a
+16. signs_its_working: n/a
+17. obstacles: n/a
+18. not_when: n/a
+19. Links: PASS — `"links": {}`, which is correct for a construct. The research's "Link candidates" says none.
+20. No field of another type: PASS — The version keys are the standard fields plus `origins`. `content` is `{}`. No `reflection_questions`, `not_when` or similar is hidden anywhere.
 
 ## Failures to fix
 None.
+
+## Optional polish (not failures)
+- `origins[1].looked_like`: "a first year at a hard school" could read as a childhood school, but the evidence is from adults at a medical school. "Such as a first year at medical school or on a very demanding course" would track FC-024 more closely.
+- FC-023 evidence (yaffe-2023-review) `evidence_summary`: "a child's later impostor feelings". The word "later" suggests a time order the review does not show. "An adult child's impostor feelings" would be exact.

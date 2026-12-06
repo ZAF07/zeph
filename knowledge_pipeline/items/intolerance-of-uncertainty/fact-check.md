@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 6 Supported: 6 Contested: 2 Thin: 9 Myth: 3
-- Tier distribution: T1=56 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item. The core definition (a lasting tendency to find not knowing hard to bear), the IUS / IUS-12 measures, the link with worry and anxiety, and the fact that treatment lowers IU are all well backed by independent T1 sources. Two things must be hedged throughout: (1) the evidence that IU *causes* worry or anxiety is thin and inconsistent (a few small experiments and one prospective study), and (2) what IU looks like in everyday behaviour (over-preparing, avoiding, rash choices) is an early-stage model from one group, not an established finding. Whether IU is about not knowing in general, or about possible *bad* outcomes, is a live definitional dispute and must be presented as such. All sources were read at abstract level or better (Europe PMC / NCBI records; full text for Freeston et al. 2020 and Hale et al. 2016).
+- Solid: 6 Supported: 7 Contested: 2 Thin: 13 Myth: 3
+- Tier distribution: T1=66 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item. The core definition (a lasting tendency to find not knowing hard to bear), the IUS / IUS-12 measures, the link with worry and anxiety, and the fact that treatment lowers IU are all well backed by independent T1 sources. Two things must be hedged throughout: (1) the evidence that IU *causes* worry or anxiety is thin and inconsistent (a few small experiments and one prospective study), and (2) what IU looks like in everyday behaviour (over-preparing, avoiding, rash choices) is an early-stage model from one group, not an established finding. Whether IU is about not knowing in general, or about possible *bad* outcomes, is a live definitional dispute and must be presented as such. All sources were read at abstract level or better (Europe PMC / NCBI records; full text for Freeston et al. 2020, Hale et al. 2016, Zdebik et al. 2022 and O'Connor et al. 2011). Re-run (2026-12-06, origins): evidence on how IU develops is thin. Three origin claims clear, all Thin and hedged, from only two independent cohorts: early temperament (FC-029, US, N = 559; FC-027, Montreal, N = 60) and unsettled early attachment (FC-028, same Montreal cohort). Early temperament is the only route with support from two independent cohorts. The teen anxiety finding (FC-030) is ruled maintenance, not origin. FC-031 records the gaps.
 
 ## Claim Ledger
 
@@ -350,6 +350,71 @@
 - Ruling: use with hedge
 - Notes: grounds the "everyday signs" list. Item texts read only in Hale et al.; Carleton et al. 2007 is the scale's source, so same-origin. Signs not grounded in an item or in FC-007 (e.g. "the relief from reassurance does not last") must be hedged as a CBT idea (FC-023).
 
+### FC-027 — In one small Canadian study that followed about 60 children for 15 years, children who were shy and wary in a new situation at age 5 to 7 (behavioural inhibition, observed by researchers) tended to report more intolerance of uncertainty at 21, even after allowing for their neuroticism and their mother's anxiety.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cohort of 60 to 62 people (129 at the start, about half lost to follow-up), one lab, inhibition coded from about two minutes of play in an unfamiliar room; a link of modest size (r = .31), not a cause
+- Sources:
+  - T1 | https://doi.org/10.1017/S0954579417001614 | abstract: 60 children; behavioural inhibition at 6 positively linked to IU at 21 after controlling for neuroticism and maternal anxiety
+  - T1 | https://doi.org/10.3389/fpsyg.2022.933213 | full text (open access): same Montreal daycare cohort (N = 62); inhibition coded from videotaped free play at 5 to 7; IU by IUS-12 at 21; inhibition with IU r = 0.31; authors note small sample from attrition, cannot infer causality, call for replication
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: S28 re-analyses the same children, so it confirms details but adds no independent evidence. "Age 6" in the research is really ages 5 to 7. Word as "can go with" / "in one small study". Fits with FC-029 (another cohort, a related but different early temperament measure), which is the only independent support for an early-temperament route.
+
+### FC-028 — In the same small study, two insecure attachment patterns seen at age 5 to 7 went with more intolerance of uncertainty at 21: an "ambivalent" pattern (clingy, fretful closeness) and a "controlling" pattern, in which the child takes charge of the parent, either by bossing them or by looking after them. Temperament and attachment did not combine to strengthen each other.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the same single cohort of about 60 as FC-027; attachment groups are small; links of modest size (r = .33 ambivalent, r = .30 controlling); no independent replication found
+- Sources:
+  - T1 | https://doi.org/10.1017/S0954579417001614 | abstract: ambivalent and disorganized-controlling attachment at 6 positively linked to IU at 21, controlling for neuroticism and maternal anxiety; attachment and inhibition did not interact
+  - T1 | https://doi.org/10.3389/fpsyg.2022.933213 | full text: attachment classified from observed separation-reunion; ambivalent with IU r = 0.33, disorganized-controlling r = 0.30; controlling children try to control the parent through role reversal, acting caregiving or punitive; the behaviourally disorganised group was not linked to IU (r = -0.10)
+  - T1 | https://doi.org/10.1002/imhj.20305 | full text (independent group, Lyons-Ruth/NICHD): controlling children "actively attempt to control or direct the parent's attention and behavior"; punitive ones direct the parent with hostility, caregiving ones by being overly cheerful and attentive
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: the finding rests on one cohort (same-origin); the third source independently confirms only the meaning of "controlling" attachment, so the researcher's gloss ("takes charge of the parent by bossing or caretaking") is verified and may be used. The "ambivalent" gloss ("clung and fretted when unsure of a parent's attention") is the standard meaning of the category but is not spelled out in these abstracts; keep it light ("clingy, unsettled closeness"). Kept as a separate route from FC-027: attachment is a relationship pattern, temperament a trait of the child, they were measured separately and did not interact; but both come from the same 60 people, so they are two routes from one piece of evidence, not two independent findings. Blame-free wording only: never say a parent caused this.
+
+### FC-029 — In a US study of 559 children, 3-year-olds who were more easily upset (higher negative emotionality) and showed less cheer and outgoingness (lower positive emotionality) tended to have more intolerance of uncertainty at ages 12 and 15; the authors read early temperament as a possible marker of risk, not a cause.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: a single cohort; abstract only (not in PMC, no effect sizes seen); the abstract notes mother and child reports of IU did not always agree
+- Sources:
+  - T1 | https://doi.org/10.1016/j.janxdis.2021.102390 | abstract: temperament at 3 by lab observation and mother report (N = 559); IU by mother and child report at 12 (N = 432) and 15 (N = 415); higher negative and lower positive emotionality predicted higher IU; temperament "may mark risk"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: the strongest origin study (large, prospective, multi-method), but still one study whose effect sizes were not seen, so Thin, not Supported. A related, not identical, temperament measure to FC-027 in an independent cohort: together they make early temperament the best-backed route. Word as "can go with" / "tended to", never "caused".
+
+### FC-030 — In 7,434 Chinese teenagers measured twice six months apart, worry-type anxiety and intolerance of uncertainty predicted each other, with anxiety (above all feeling nervous) more often coming before later rises in intolerance of uncertainty than the other way round.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, two waves only six months apart, both measures self-report questionnaires in a non-clinical school sample; shows teenagers who already have some IU, so it describes the two feeding each other, not where IU first comes from
+- Sources:
+  - T1 | https://doi.org/10.1186/s13034-025-00912-6 | abstract: 7,434 non-clinical adolescents aged 11 to 19 (Guangzhou, China), IUSC-12 and GAD-7 at two waves six months apart; links both ways, anxiety symptoms predicting IU parts more often; nervousness the strongest predictor
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: ruled maintenance, not origin. The design tracks change over six months in teenagers who already differ in IU, so it says anxiety and IU can keep each other going, not how IU develops. Do not back an `origins` entry with it. S18 (Osmanağaoğlu et al.) dropped as a source: its studies are almost all cross-sectional and say nothing about direction. Ye, Bu et al. (2026) not read, not cited.
+
+### FC-031 — Little is known about how intolerance of uncertainty develops: the prospective evidence is a handful of studies, one with only about 60 people, and they show links, not causes. In that small study the mother's anxiety did not predict the child's later intolerance of uncertainty.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the "mother's anxiety" null is one small study with maternal anxiety measured only once, in adolescence; absence of evidence on parenting or adversity is from the researcher's search, not a review
+- Sources:
+  - T1 | https://doi.org/10.1017/S0954579417001614 | abstract: maternal anxiety related to the child's inhibition and insecure attachment but not to IU
+  - T1 | https://doi.org/10.3389/fpsyg.2022.933213 | full text, limitations: small sample from attrition, cannot infer causality, maternal anxiety measured only in adolescence, replication needed
+  - T1 | https://doi.org/10.1016/j.janxdis.2021.102390 | abstract: temperament described as a possible risk marker; calls for further research
+- Corroboration: same-origin
+- Ruling: limitation only
+- Notes: S15 (Rosser) dropped as a source here: it reviews IU as a cause of problems, not how IU develops. The researcher found no prospective study of parenting style, a parent's own IU, childhood adversity or unpredictability, or twin heritability of IU; these must not appear as origins (see Do-Not-Assert).
+
 ## Do-Not-Assert List
 
 - Never say IU *causes* worry, anxiety, depression, OCD or indecision. Say "is linked to" or "may contribute to" (FC-012, FC-013, FC-014, FC-016).
@@ -363,6 +428,10 @@
 - Never treat distress in a genuinely uncertain situation as evidence of IU (FC-020).
 - Never claim IU's link to depression "runs through anxiety" as settled (FC-017).
 - Do not cite Kobori & Salkovskis 2013 for IU (it never measures IU), Freeston et al. 1994 (not read), Bottesi et al. 2019a, Sankar et al. 2017, Clifford 2014, or Webster & Kruglanski 1994 (none read).
+- Never present parenting style, a parent's own IU or anxiety, childhood adversity or unpredictability, or genes as origins of IU; no prospective evidence was found, and the mother's anxiety did not predict IU in the one test (FC-031).
+- Never say temperament or attachment *causes* IU, or that a parent caused it; say "can go with" / "in one small study" (FC-027, FC-028, FC-029).
+- Never present the attachment route (FC-028) or shy temperament route (FC-027) as replicated; both rest on one cohort of about 60.
+- Never use FC-030 as an origin; it shows anxiety and IU feeding each other in teenagers over six months, not how IU starts.
 
 ## Corrections to the Research
 
@@ -379,9 +448,14 @@
 - MYTH "people who hate uncertainty are just pessimists": not ledgered as a myth; folded into the contested definition (FC-002).
 - New claims: FC-005 (bifactor), FC-011 (how treatment changes IU; little evidence on behaviour), FC-014 (indecisiveness experiment), FC-022 (self-report vs behaviour across age).
 - Everyday signs: those tied to IUS-12 items are grounded (FC-026). "Relief from reassurance does not last" and "quick, rash choice then regret" rest only on S2's early-stage proposal (FC-007, FC-023) and must be hedged.
+- Re-run R-15: kept as FC-027 (Thin). "Age 6" corrected to "age 5 to 7" (per S28 full text). S28 is the same cohort, so same-origin, not independent.
+- Re-run R-16: kept as FC-028 (Thin). The "disorganised-controlling" gloss is verified: S28 full text (role reversal, caregiving or punitive) and an independent source, O'Connor et al. 2011 (Infant Mental Health Journal, DOI 10.1002/imhj.20305), added. Kept as a separate route from R-15 but flagged as the same evidence.
+- Re-run R-17: kept as FC-029 (Thin, not Supported: single study, abstract only, no effect sizes seen).
+- Re-run R-18: kept as FC-030 but ruled maintenance, not origin; must not back an `origins` entry. Country confirmed as China from the Europe PMC record. S18 dropped as a source (cross-sectional; says nothing about direction).
+- Re-run R-19: kept as FC-031, reworded to what the sources show. S15 dropped as a source (about IU as a cause, not its development); S28 added (authors' own limitations).
 
 ## Green-Light
 
 - use: FC-001, FC-003, FC-004, FC-005, FC-008, FC-015, FC-016, FC-020
-- use with hedge: FC-002, FC-006, FC-007, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-017, FC-018, FC-019, FC-021, FC-022, FC-026
-- limitation only: FC-023, FC-024, FC-025
+- use with hedge: FC-002, FC-006, FC-007, FC-009, FC-010, FC-011, FC-012, FC-013, FC-014, FC-017, FC-018, FC-019, FC-021, FC-022, FC-026, FC-027, FC-028, FC-029, FC-030
+- limitation only: FC-023, FC-024, FC-025, FC-031

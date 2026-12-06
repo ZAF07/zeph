@@ -87,3 +87,41 @@ S22 | T1 (kp tier; arguably a T2 clinical manual) | American Psychiatric Associa
 - RSD "99%" figure: only seen in T5/T6 summaries (Simply Psychology, Substack); not traced to Dodson's own text. Keep out of claims. S21 is a 5-person qualitative study – context only.
 - Interventions: I found no RCT that targets RS directly. S6 (delay-of-gratification buffering) and S5's summary of supportive relationships are the only "what helps" evidence; treat any claim about changing RS as thin.
 - Could not open full text of Downey & Feldman 1996 (scanned PDF) – sample sizes and its own discriminant-validity data were not read.
+
+## Re-run (2026-12-06)
+
+Light re-run for the new `origins` field (type: construct). Nothing above was changed. Only evidence where the earlier experience was measured before the rejection sensitivity (or, for one route, adults' hedged recall of childhood) is used. All new abstracts were read on PubMed or Crossref; no full texts were read.
+
+### Candidate claims (new)
+R-17 [finding] In 150 US middle-schoolers measured twice, being disliked by classmates (peer nominations) predicted a rise in anxious and angry expectations of rejection, but only for boys; being liked by classmates predicted a fall in anxious expectations for boys and girls. — sources: S8
+R-18 [finding] In a high-risk US sample (N = 227) followed from age 12 months to eighth grade, family conflict and harsh mothering earlier in life predicted higher rejection sensitivity in adolescence. — sources: S24
+R-19 [finding] In 601 Australian 9- to 13-year-olds surveyed twice 14 months apart, children who reported more coercive parenting (pressure, threats or punishment to make them comply) showed rising rejection sensitivity over time, after allowing for being bullied by peers. — sources: S23
+R-20 [finding] A meta-analysis of 16 studies (N = 5,335) found a small link (r = .23) between child maltreatment and later rejection sensitivity, stronger for emotional abuse (r = .28) than physical abuse (r = .16); in one study, 212 students who recalled more family violence in childhood scored higher on rejection sensitivity. — sources: S14, S10
+R-21 [limitation] Not every expected route held up: in two longitudinal samples of young teens (233 Dutch, 711 Australian), more-bullied teens had higher rejection sensitivity overall, but within a teen, being bullied did not predict later rises in it. — sources: S25
+R-22 [limitation] The links between early experiences and rejection sensitivity are small to moderate and mostly self-reported, so most people high in rejection sensitivity did not have these experiences, and the studies do not show cause. — sources: S14, S23, S24, S25
+
+### Type fields (raw)
+### Origins
+- Being left out or disliked by classmates — at school, other children often did not pick them or did not want to be with them; for boys this came before a rise in expecting rejection, while being liked by classmates came before it easing (boys and girls) — R-17
+- A tense, harsh home in early childhood — growing up with a lot of conflict in the family and a mother who was often harsh with them, years before the teenage years; in one high-risk sample this came before higher rejection sensitivity as a teen — R-18
+- Being pushed into line by pressure or punishment — as a child they felt their parents often made them do things through pressure, threats or punishment rather than talking it through (child's own report); this came before rejection sensitivity rising over the next year — R-19
+- Abuse or violence at home, especially emotional abuse — looking back, some people recall emotional or physical abuse as a child, or violence in the family; this recall is linked to higher rejection sensitivity, a small link that rests mostly on memories, which can be coloured by how someone feels now — R-20
+(Peer bullying as a route was considered and NOT included: S25 found no within-person prediction; see R-21.)
+
+### Link candidates
+none
+
+### Sources (new)
+(Reused: S8 London et al. 2007, S10 Feldman & Downey 1994, S14 Gao et al. 2024.)
+S23 | T1 | Rowe, S. L., Zimmer-Gembeck, M. J., Rudolph, J., & Nesdale, D. (2015). A longitudinal study of rejecting and autonomy-restrictive parenting, rejection sensitivity, and socioemotional symptoms in early adolescents. Journal of Abnormal Child Psychology, 43(6), 1107–1118. DOI: 10.1007/s10802-014-9966-6 | https://doi.org/10.1007/s10802-014-9966-6
+S24 | T1 | Godleski, S. A., Eiden, R. D., Kachadourian, L., & Lucke, J. F. (2019). Etiological pathways to rejection sensitivity in a high-risk sample. Personality and Social Psychology Bulletin, 45(5), 715–727. DOI: 10.1177/0146167218795486 | https://doi.org/10.1177/0146167218795486
+S25 | T1 | Kellij, S., Lodder, G. M. A., Giletta, M., Zimmer-Gembeck, M. J., Güroğlu, B., & Veenstra, R. (2024). Are there negative cycles of peer victimization and rejection sensitivity? Testing ri-CLPMs in two longitudinal samples of young adolescents. Development and Psychopathology, 36(2), 844–856. DOI: 10.1017/S0954579423000123 | https://doi.org/10.1017/S0954579423000123
+
+### Flags for the fact-checker
+- R-17 (S8) is already in the ledger as part of FC-012 (a mechanism claim). Origins need a `finding` claim, so it is restated here as its own finding. Key caveat: the rise after peer rejection was boys only; one sample of 150, Downey's lab.
+- R-18 (S24): abstract only (paywalled, no open copy found). I could not see how family conflict and maternal harshness were measured (observed or reported), the effect sizes, which factors did NOT predict, or what "high-risk" means for this sample. Do not add detail beyond the abstract. Single study.
+- R-19 (S23): parenting was the child's own report, so "coercive parenting" is the child's view, not a fact about the parents. Parent rejection itself was linked only to RS at the same time (Time 1), not to later change, so I did NOT use "rejecting parents" as a longitudinal route. My gloss of "coercion" (pressure, threats or punishment) is a general definition, not the paper's item wording; check or soften.
+- R-20: the maltreatment meta-analysis (S14) calls maltreatment a "risk factor" but I could not see how many of its 16 studies were prospective; most are likely retrospective self-report. S10 is a one-time survey of students recalling childhood family violence. Treat this route as recall-based and hedged; keep the existing FC-012 rule that Zeph never suggests someone was abused.
+- R-21 (S25) and S23 share an author (Zimmer-Gembeck, Griffith); S25's Australian sample (711, mean age 10.8) may overlap with S23's sample (601, age 9-13, Australian schools). Not confirmed.
+- Only 4 routes, and only 2 (R-18, R-19) are clean prospective tests of family factors; R-17 is prospective but sex-limited. If the fact-checker downgrades R-20, 3 routes remain, which still meets the minimum of 2.
+- All origin evidence is from children and teens in the US and Australia; no adult longitudinal origin data found.

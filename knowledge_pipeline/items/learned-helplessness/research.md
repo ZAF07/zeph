@@ -84,3 +84,50 @@ S21 | T1 | Frankel, A., & Snyder, M. L. (1978). Poor performance following unsol
 - **Peterson et al. (1982), Attributional Style Questionnaire (doi 10.1007/bf01173577, T1)** is the measure behind the "it's me / always / everything" signs. I did not open it; the three dimensions are confirmed via S3/S4 summaries.
 - **Pop-psych drift not traced.** I did not find T1–T3 sources for the elephant story or for wider uses (e.g. "learned helplessness" in abusive relationships, Walker's "battered woman syndrome", or in poverty and workplaces). These are common in pop writing and contested; I left them out rather than cite T5/T6.
 - **Look-alike distinctions for S17, S18, S19** (self-efficacy, locus of control, hopelessness scale) come from my knowledge of these well-known papers plus S4's discussion. PubMed has no abstracts for them, so check the wording.
+
+## Re-run (2026-12-06)
+
+### Candidate claims (new)
+R-15 [finding] Children at the noisiest Los Angeles airport-corridor schools were more likely than children at matched quiet schools to fail a hard task and to give up before time ran out; the authors tied this to uncontrollable noise and helplessness. — sources: S22, S23
+R-16 [finding] Munich children living with chronic aircraft noise showed poorer persistence on challenging tasks than children in quiet areas, alongside raised stress hormones. — sources: S23
+R-17 [finding] In role-play studies, 5–6-year-olds criticised as a person ("you're not good at this") after a setback showed more helpless responses on the next setback (less persistence, more self-blame) than children given criticism aimed at their strategy. — sources: S24, S25
+R-18 [finding] In 289 children followed from infancy to age 10–11, negative life events predicted a more pessimistic explaining style mainly when mothers expressed more anger or gave more negative feedback after the child failed a task. — sources: S27
+R-19 [finding] In a 5-year study of schoolchildren, a pessimistic explaining style got worse during a period of low mood and stayed pessimistic after the low mood lifted; depressed children also showed helpless behaviour at school and with friends. — sources: S28, S29
+R-20 [finding] In rats, having control over a stressor in adolescence protected against the passivity caused by uncontrollable stress in adulthood. — sources: S30, S3 (same lab)
+R-21 [limitation] The praise and feedback findings are contested: a close replication of the intelligence-praise study in 624 Chinese children found no effect on motivation or attribution measures after failure. — sources: S26, S25
+
+### Type fields (raw)
+### Origins
+- Repeated setbacks nothing could fix — a stretch where efforts kept making no difference (e.g. a long illness in the family, rejections that came whatever they did), so not trying started to feel sensible — R-03, R-04, R-10 (experimental; adult and animal samples, short lab tasks)
+- Living with stress that couldn't be switched off — growing up with constant noise, chaos or disruption at home or school that no one could stop, and later tending to give up quicker on hard tasks — R-15, R-16 (group comparisons of children; exposure came first but groups not randomly assigned)
+- Being judged as a person after failing — when things went wrong, adults often said "you're bad at this" or reacted with anger, rather than talking about what to try next, so failure came to feel like a verdict on who they are — R-17, R-18 (R-21: contested)
+- Many hard events plus harsh reactions — a childhood with many difficult events (moves, losses, family stress) where mistakes also met criticism, so "it's me, it'll always be like this" became the usual explanation — R-18
+- A low stretch that left its mark — an earlier period of feeling low (often in childhood or teens) after which a gloomy way of explaining setbacks stayed, even once the mood lifted — R-19
+- Few early chances to be in control — little experience, growing up, of tackling something hard and seeing their own effort change the result (rat evidence only; weakest route) — R-20, R-06
+
+Note on origins: 6 candidate routes; the strongest for people are routes 2, 3/4 and 5. Route 1 is the theory's own experimental route but is adult/animal lab evidence, not a developmental study. Route 6 is rat-only.
+
+### Link candidates
+none
+
+### Sources (new)
+S22 | T1 | Cohen, S., Evans, G. W., Krantz, D. S., & Stokols, D. (1980). Physiological, motivational, and cognitive effects of aircraft noise on children: Moving from the laboratory to the field. American Psychologist, 35(3), 231–243. DOI: 10.1037/0003-066x.35.3.231 | https://doi.org/10.1037/0003-066x.35.3.231
+S23 | T1 | Evans, G. W., Hygge, S., & Bullinger, M. (1995). Chronic noise and psychological stress. Psychological Science, 6(6), 333–338. DOI: 10.1111/j.1467-9280.1995.tb00522.x | https://doi.org/10.1111/j.1467-9280.1995.tb00522.x
+S24 | T1 | Kamins, M. L., & Dweck, C. S. (1999). Person versus process praise and criticism: Implications for contingent self-worth and coping. Developmental Psychology, 35(3), 835–847. DOI: 10.1037/0012-1649.35.3.835 | https://doi.org/10.1037/0012-1649.35.3.835
+S25 | T1 | Mueller, C. M., & Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. Journal of Personality and Social Psychology, 75(1), 33–52. DOI: 10.1037/0022-3514.75.1.33 | https://doi.org/10.1037/0022-3514.75.1.33
+S26 | T1 | Li, Y., & Bates, T. C. (2019). You can't change your basic ability, but you work at things, and that's how we get hard things done: Testing the role of growth mindset on response to setbacks, educational attainment, and cognitive ability. Journal of Experimental Psychology: General, 148(9), 1640–1655. DOI: 10.1037/xge0000669 | https://doi.org/10.1037/xge0000669
+S27 | T1 | Mezulis, A. H., Hyde, J. S., & Abramson, L. Y. (2006). The developmental origins of cognitive vulnerability to depression: Temperament, parenting, and negative life events in childhood as contributors to negative cognitive style. Developmental Psychology, 42(6), 1012–1025. DOI: 10.1037/0012-1649.42.6.1012 | https://doi.org/10.1037/0012-1649.42.6.1012
+S28 | T1 | Nolen-Hoeksema, S., Girgus, J. S., & Seligman, M. E. P. (1992). Predictors and consequences of childhood depressive symptoms: A 5-year longitudinal study. Journal of Abnormal Psychology, 101(3), 405–422. DOI: 10.1037/0021-843x.101.3.405 | https://doi.org/10.1037/0021-843x.101.3.405
+S29 | T1 | Nolen-Hoeksema, S., Girgus, J. S., & Seligman, M. E. P. (1986). Learned helplessness in children: A longitudinal study of depression, achievement, and explanatory style. Journal of Personality and Social Psychology, 51(2), 435–442. DOI: 10.1037/0022-3514.51.2.435 | https://doi.org/10.1037/0022-3514.51.2.435
+S30 | T1 | Kubala, K. H., Christianson, J. P., Kaufman, R. D., Watkins, L. R., & Maier, S. F. (2012). Short- and long-term consequences of stressor controllability in adolescent rats. Behavioural Brain Research, 234(2), 278–284. DOI: 10.1016/j.bbr.2012.06.027 | https://doi.org/10.1016/j.bbr.2012.06.027
+Reused for origins: S1, S2, S3, S5 (via R-03, R-04), S12, S13 (via R-10), S6 (via R-06).
+
+### Flags for the fact-checker
+- **What I read.** PubMed abstracts for S24, S25, S26, S27, S28, S29, S30; Crossref abstract for S23. S22: PubMed record has no abstract; its content (fail more, give up before time, tied to helplessness) comes from search-result quotes of the abstract, not the page itself. All DOIs copied from Crossref; Crossref showed no retraction notice for any.
+- **Route 1 is not developmental.** R-03/R-04/R-10 are the theory's experimental route (uncontrollable events → giving up), so it is about how the pattern develops, but in adults and animals over minutes to days. It does not show that childhood runs of uncontrollable events lead to lasting adult giving up. FC-004 and FC-010 are already "use with hedge"; keep the hedge.
+- **Noise route (R-15, R-16) is group comparison, not randomised.** Exposure came first and was chronic, and groups were matched on background, but they were not assigned. S23 is the baseline of the Munich study; the 1998 prospective paper (doi 10.1111/1467-9280.00014) reports stress and quality of life, not persistence, so I did not use it. A 1-year follow-up of S22 (Cohen et al. 1981, doi 10.1037/0022-3514.40.2.331) was not opened; a search summary said it found little adaptation to noise. Same research group (Evans) across S22 and S23: same-origin.
+- **Feedback route (R-17) is short role-play studies in small samples (67 and 64 children aged 5–6), one lab.** The related praise study (S25) failed a close replication (S26, R-21). Treat R-17 as Contested or Thin; I would word the route as a possibility only. Dweck, Davidson, Nelson & Enna (1978, doi 10.1037/0012-1649.14.3.268, classroom feedback and helplessness) is the classic source here, but I could not open its abstract; a UVic thesis reported it did not replicate in kindergarten.
+- **R-18 and R-19 measure explaining style (the 1978 attributional part, R-02), not giving-up behaviour itself**, except that S28 also reports helpless behaviour in depressed children. Mezulis (S27) is about "negative cognitive style" from hopelessness theory, which FC-011 notes is often confused with helplessness. The fact-checker should decide whether this counts as the pattern itself or a neighbouring idea. R-18 is an interaction effect (events x maternal anger/feedback), not a main effect of parenting; paternal parenting showed little effect.
+- **R-19 is a "scar" finding from one group (Seligman's lab, same-origin with S3–S5).** Explaining style was self-reported by children.
+- **R-20 is rats only, one lab (Maier), same-origin with S3/S6/FC-006.** Weakest route; drop it if four stronger ones are enough.
+- **Honest count.** Routes with developmental evidence in people: noise (2), person-focused feedback/harsh reactions (3, contested), many events plus harsh reactions (4, one longitudinal study), low-mood scar (5, one lab). Routes 3 and 4 both lean on S27 and could be merged. No route has independent replication from more than one lab.

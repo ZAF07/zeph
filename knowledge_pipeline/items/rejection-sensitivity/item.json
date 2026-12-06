@@ -49,7 +49,8 @@
       "Myth: expecting rejection protects you from being hurt. In one lab's couple studies, expecting rejection went with behaviour that drew more rejection and more break-ups, at least for women. Zeph must never tell anyone they are driving a partner away.",
       "\"Rejection sensitive dysphoria\" (RSD) is a popular online label, not a research finding or a diagnosis. The claim that it affects nearly everyone with ADHD and is inborn does not come from research. If a person uses the term, Zeph can talk about rejection sensitivity instead, and must not suggest the person has any condition.",
       "Much of the evidence comes from one lab with US students, often found in one sex only, and levels may differ between cultures. A match is a possibility to explore, not a fact about the person; sometimes the other person really is pulling away.",
-      "No trial that we know of has tested a way to lower rejection sensitivity. It isn't known to be fixed, and supportive relationships seem to matter, but Zeph should not promise it can be trained away. It is only weakly linked to past mistreatment, so Zeph must never suggest someone was mistreated because they seem rejection-sensitive."
+      "No trial that we know of has tested a way to lower rejection sensitivity. It isn't known to be fixed, and supportive relationships seem to matter, but Zeph should not promise it can be trained away. It is only weakly linked to past mistreatment, so Zeph must never suggest someone was mistreated because they seem rejection-sensitive.",
+      "Where it comes from is only partly known. The links with earlier experiences are small to moderate, mostly from questionnaires, and do not show cause; many people high in rejection sensitivity will not have had any of these experiences. Being bullied often goes with it, but studies have not shown bullying comes first, so it is not an origin."
     ],
     "aliases": [
       "sensitivity to rejection",
@@ -57,7 +58,29 @@
       "rejection anxiety",
       "expecting rejection"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Being left out or disliked by classmates",
+        "looked_like": "At school, classmates may often have left them out or made clear they did not want them around; in one study of young teens, this came before worries about rejection growing, though only in boys.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "route": "A home with a lot of conflict and harshness",
+        "looked_like": "Early childhood may have been spent in a home with a lot of conflict and harshness; in one study this came before stronger worries about rejection in the teen years.",
+        "fact_check_id": "FC-026"
+      },
+      {
+        "route": "Feeling parents were forcefully controlling",
+        "looked_like": "As a child, they may have felt their parents were forcefully controlling; in one study, children who saw their parents this way showed worries about rejection growing over the next 14 months.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "route": "Recalled hard treatment in childhood",
+        "looked_like": "Looking back, some people recall being mistreated as children, especially emotionally. The link is small, memory can be coloured by how someone feels now, and Zeph raises this only if the person brings it up.",
+        "fact_check_id": "FC-028"
+      }
+    ]
   },
   "sources": [
     {
@@ -286,6 +309,109 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "london-2007",
+      "title": "Social causes and consequences of rejection sensitivity",
+      "authors": [
+        "Bonita London",
+        "Geraldine Downey",
+        "Cheryl Bonica",
+        "Iris Paltin"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1111/j.1532-7795.2007.00531.x",
+      "url": "https://doi.org/10.1111/j.1532-7795.2007.00531.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research on Adolescence"
+      }
+    },
+    {
+      "key": "godleski-2019",
+      "title": "Etiological pathways to rejection sensitivity in a high-risk sample",
+      "authors": [
+        "Stephanie A. Godleski",
+        "Rina D. Eiden",
+        "Lorig Kachadourian",
+        "Joseph F. Lucke"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0146167218795486",
+      "url": "https://doi.org/10.1177/0146167218795486",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "rowe-2015",
+      "title": "A longitudinal study of rejecting and autonomy-restrictive parenting, rejection sensitivity, and socioemotional symptoms in early adolescents",
+      "authors": [
+        "Susan L. Rowe",
+        "Melanie J. Zimmer-Gembeck",
+        "Julia Rudolph",
+        "Drew Nesdale"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1007/s10802-014-9966-6",
+      "url": "https://doi.org/10.1007/s10802-014-9966-6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Child Psychology",
+        "author_note": "Crossref splits the second author's surname as given name 'Melanie J. Zimmer', family name 'Gembeck'; her surname is the hyphenated Zimmer-Gembeck, as in the article and her other papers (e.g. Kellij et al. 2024)."
+      }
+    },
+    {
+      "key": "gao-2024",
+      "title": "Child maltreatment as a risk factor for rejection sensitivity: A three-level meta-analytic review",
+      "authors": [
+        "Shuling Gao",
+        "Mark Assink",
+        "Chongzeng Bi",
+        "Ko Ling Chan"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.1177/15248380231162979",
+      "url": "https://doi.org/10.1177/15248380231162979",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trauma, Violence, & Abuse"
+      }
+    },
+    {
+      "key": "kellij-2024",
+      "title": "Are there negative cycles of peer victimization and rejection sensitivity? Testing ri-CLPMs in two longitudinal samples of young adolescents",
+      "authors": [
+        "Sanne Kellij",
+        "Gerine M. A. Lodder",
+        "Matteo Giletta",
+        "Melanie J. Zimmer-Gembeck",
+        "Berna Güroğlu",
+        "René Veenstra"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1017/S0954579423000123",
+      "url": "https://doi.org/10.1017/S0954579423000123",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Development and Psychopathology"
       }
     }
   ],
@@ -517,10 +643,157 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "In one study of 150 US middle-schoolers measured twice, being liked by classmates came before worries about rejection easing, for boys and girls; being disliked by classmates came before those worries rising, but only for boys.",
+      "scope": "One sample of young teens in US middle schools, from the lab that developed the idea.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, not yet repeated by another team.",
+        "The rise after being disliked was found in boys only, so it is not a general rule."
+      ],
+      "evidence": [
+        {
+          "source": "london-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Classmates rated who they liked and disliked; being liked came before a drop in anxious expectations of rejection, being disliked before a rise in boys only.",
+          "source_excerpt": "predicted a reduction in anxious rejection expectations in both boys and girls"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "In one US study that followed 227 children from a high-risk sample from 12 months old to eighth grade, more conflict and harshness at home in early childhood went with higher rejection sensitivity in the teen years.",
+      "scope": "One high-risk US sample followed from infancy to early adolescence.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, read as abstract only.",
+        "The home measures came years earlier, but this still shows a link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "godleski-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Following children from 12 months to eighth grade, family conflict and harsh parenting earlier in childhood predicted rejection sensitivity in adolescence.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "In one Australian study of 601 children aged 9 to 13, surveyed twice 14 months apart, those who described their parents as more forcefully controlling showed rising rejection sensitivity over time, even after allowing for being bullied.",
+      "scope": "One sample of Australian children aged 9 to 13, two time points.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Parenting was the child's own report, so this is how the child saw their parents.",
+        "One sample, two time points; a link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "rowe-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children's reports of parental coercion predicted rising rejection sensitivity, even after accounting for peer victimisation.",
+          "source_excerpt": "even after accounting for peer victimisation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "People who report childhood maltreatment, especially emotional, tend to score somewhat higher on rejection sensitivity; across 16 studies the link was small. Most of this rests on looking back, which can be coloured by how someone feels now.",
+      "scope": "Teens and adults in community and clinical samples, mostly recalling childhood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link is small, so most people high in rejection sensitivity were not maltreated.",
+        "Zeph raises this only if the person brings up such experiences, and never suggests someone was mistreated."
+      ],
+      "evidence": [
+        {
+          "source": "gao-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 16 studies, a small positive link between childhood maltreatment and rejection sensitivity, stronger for emotional than physical abuse.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Being bullied is not shown to raise rejection sensitivity: in two samples of young teens, more-bullied teens scored higher overall, but within a teen, being bullied did not predict a later rise.",
+      "scope": "Young teens in the Netherlands and Australia.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One paper; some of its extra checks did show an effect, and other ages or time gaps may differ."
+      ],
+      "evidence": [
+        {
+          "source": "kellij-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Between teens, bullying and rejection sensitivity went together in both samples; within a teen, neither predicted later change in the main models.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rowe-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The link with children's view of parents held after accounting for peer victimisation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Links between earlier experiences and rejection sensitivity are small to moderate, mostly from questionnaires, and do not show cause. Many people high in rejection sensitivity will not have had these experiences.",
+      "scope": "All origin research; long-term data are from children and teens in the US and Australia.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Many will not have had these experiences\" is inferred from small links, not counted in a study."
+      ],
+      "evidence": [
+        {
+          "source": "gao-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The pooled link with maltreatment is small.",
+          "source_excerpt": null
+        },
+        {
+          "source": "godleski-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The one infancy-to-adolescence study is a single high-risk sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rowe-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parenting was rated by the child, at two time points.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kellij-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An expected route, bullying, did not hold within a teen.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
+  "links": {},
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

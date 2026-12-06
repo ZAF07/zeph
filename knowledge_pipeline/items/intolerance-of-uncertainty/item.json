@@ -46,7 +46,8 @@
       "Close to, but proposed to differ from, intolerance of ambiguity (roughly, discomfort with unclear information now), need for closure (roughly, wanting any firm answer) and simple indecisiveness; these differences are mostly argued, not yet tested.",
       "A common belief is \"if I just get enough information or reassurance, the anxiety will go away\". Researchers suggest checking and reassurance bring short relief but may keep the intolerance going, and therapy works by building tolerance of not knowing. This is a theory, so Zeph should not tell someone reassurance makes things worse.",
       "It was first studied in people who worry a lot, but it is linked to many kinds of struggle (social anxiety, panic, OCD (obsessive-compulsive disorder: unwanted repeating thoughts and urges to check or repeat things), low mood, eating problems). The link with low mood is debated, and most evidence is one-off questionnaires, so Zeph should say it may contribute to worry or anxiety, never that it causes them.",
-      "What people say on questionnaires and how they act under uncertainty may not match, so Zeph should not read the trait off one sign. A match is a possibility to explore, not a fact about the person."
+      "What people say on questionnaires and how they act under uncertainty may not match, so Zeph should not read the trait off one sign. A match is a possibility to explore, not a fact about the person.",
+      "Little is known about where this comes from. The early routes rest on two studies, and two of the three come from the same small group of about 60 people; they show links, not causes. In that small study the mother's anxiety did not predict it, so Zeph should never suggest a parent caused it."
     ],
     "aliases": [
       "IU",
@@ -55,8 +56,26 @@
       "need for certainty",
       "hating uncertainty"
     ],
+    "origins": [
+      {
+        "route": "An easily upset, less cheerful toddler",
+        "looked_like": "As a small child they may have got upset or frustrated quickly and shown less cheer and eagerness to join in than other children; in one US study this temperament can go with finding not knowing harder to bear as a teenager.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "route": "A shy, wary young child",
+        "looked_like": "Around starting school they may have hung back and watched in a new room or with new people before joining in; in one small study this can go with more trouble with uncertainty as a young adult.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "route": "A child who took charge of the parent",
+        "looked_like": "As a young child they may have often steered the grown-up, either bossing them around or looking after them; in one small study this pattern can go with more trouble with uncertainty later on.",
+        "fact_check_id": "FC-028"
+      }
+    ],
     "content": {}
   },
+  "links": {},
   "sources": [
     {
       "key": "freeston-2020",
@@ -370,6 +389,67 @@
       "metadata": {
         "journal": "Behavior Therapy"
       }
+    },
+    {
+      "key": "zdebik-2017",
+      "title": "Childhood attachment and behavioral inhibition: Predicting intolerance of uncertainty in adulthood",
+      "authors": [
+        "Magdalena A. Zdebik",
+        "Ellen Moss",
+        "Jean-François Bureau"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1017/S0954579417001614",
+      "url": "https://doi.org/10.1017/S0954579417001614",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Development and Psychopathology"
+      }
+    },
+    {
+      "key": "zdebik-2022",
+      "title": "Childhood behavioral inhibition and attachment: Links to generalized anxiety disorder in young adulthood",
+      "authors": [
+        "Magdalena A. Zdebik",
+        "Katherine Pascuzzo",
+        "Jean-François Bureau",
+        "Ellen Moss"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2022.933213",
+      "url": "https://doi.org/10.3389/fpsyg.2022.933213",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "hawes-2021",
+      "title": "Early childhood temperament predicts intolerance of uncertainty in adolescence",
+      "authors": [
+        "Mariah T. Hawes",
+        "McKenna R. Farrell",
+        "Jessica L. Cannone",
+        "Megan C. Finsaas",
+        "Thomas M. Olino",
+        "Daniel N. Klein"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.janxdis.2021.102390",
+      "url": "https://doi.org/10.1016/j.janxdis.2021.102390",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Anxiety Disorders"
+      }
     }
   ],
   "claims": [
@@ -671,10 +751,117 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "finding",
+      "statement": "In one small Canadian study of about 60 children, those who were shy and wary in a new situation at age 5 to 7 tended to report more intolerance of uncertainty at 21. This is a link, not proof of a cause.",
+      "scope": "One Montreal group of about 60 children followed to age 21; not yet repeated elsewhere.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Small sample, about half lost over the years; the link is of modest size.",
+        "Shyness was judged from a short spell of play in an unfamiliar room."
+      ],
+      "evidence": [
+        {
+          "source": "zdebik-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Behavioural inhibition at about age 6 was linked to higher IU at 21, after allowing for neuroticism and the mother's anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zdebik-2022",
+          "stance": "supports",
+          "source_locator": "Results; Limitations",
+          "evidence_summary": "Same cohort (N = 62): inhibition coded from free play at 5 to 7 correlated with IU at 21 (r = 0.31); authors note small sample and that causes cannot be inferred.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "In the same small study, children with a clingy, unsettled closeness to a parent, or who took charge of the parent by bossing or looking after them, at age 5 to 7 tended to report more intolerance of uncertainty at 21.",
+      "scope": "The same Montreal group of about 60 children; no independent repeat found.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Rests on the same small group as the shyness finding, so it is not separate support.",
+        "Links were modest; this says nothing about a parent being to blame."
+      ],
+      "evidence": [
+        {
+          "source": "zdebik-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Ambivalent and disorganized-controlling attachment at about 6 were linked to higher IU at 21; attachment and inhibition did not interact.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zdebik-2022",
+          "stance": "supports",
+          "source_locator": "Introduction; Results",
+          "evidence_summary": "Ambivalent (r = 0.33) and controlling (r = 0.30) attachment correlated with IU at 21; controlling children take charge of the parent by caregiving or punitive behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "statement": "In a US study of 559 children, 3-year-olds who were more easily upset and less cheerful and outgoing tended to have more intolerance of uncertainty at 12 and 15. The authors see this early temperament as a possible sign of risk, not a cause.",
+      "scope": "One US group followed from age 3 to 15; about 415 to 432 still in the study as teenagers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single study; effect sizes were not seen.",
+        "Mother and child reports of IU did not always agree."
+      ],
+      "evidence": [
+        {
+          "source": "hawes-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Higher negative and lower positive emotionality at 3, by lab observation and mother report, predicted higher IU at 12 and 15; temperament may mark risk.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Little is known about how intolerance of uncertainty develops. The few long-term studies are small and show links, not causes. In one small study the mother's anxiety did not predict the child's later intolerance of uncertainty.",
+      "scope": "The prospective research on how IU develops, as of 2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The mother's anxiety was measured once, in the teenage years, in one small study."
+      ],
+      "evidence": [
+        {
+          "source": "zdebik-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Maternal anxiety was related to the child's inhibition and insecure attachment but not to IU.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zdebik-2022",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Small sample from attrition, causes cannot be inferred, maternal anxiety measured only in adolescence, replication needed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawes-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes temperament as a possible risk marker and calls for further research.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T06:58:26.009267+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 9 Contested: 0 Thin: 10 Myth: 3
-- Tier distribution: T1=51 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, with clear limits. The definition and the questionnaire are solid and used by independent teams. The links with low mood, anxiety and loneliness rest on a large independent meta-analysis (links, not causes). Most of the "how it works" and couple findings come from one lab (Downey and colleagues) with US students, are often found in one sex only, and have not been independently repeated: they go in only as hedged, "one lab found" claims. Nothing here tests a way to reduce rejection sensitivity. The DSM wording could not be checked on the official text and is dropped; the item must stay clear of any diagnosis, and the popular "RSD" label goes in only as a limitation.
+- Solid: 2 Supported: 11 Contested: 0 Thin: 14 Myth: 3
+- Tier distribution: T1=62 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item, with clear limits. The definition and the questionnaire are solid and used by independent teams. The links with low mood, anxiety and loneliness rest on a large independent meta-analysis (links, not causes). Most of the "how it works" and couple findings come from one lab (Downey and colleagues) with US students, are often found in one sex only, and have not been independently repeated: they go in only as hedged, "one lab found" claims. Nothing here tests a way to reduce rejection sensitivity. The DSM wording could not be checked on the official text and is dropped; the item must stay clear of any diagnosis, and the popular "RSD" label goes in only as a limitation. Re-run (2026-12-06), origins: four routes survive, each from a different team, all hedged and none causal: being liked or disliked by classmates (FC-025, one sample, rise boys only), a home with much conflict and harshness in early childhood (FC-026, one prospective high-risk sample), feeling that parents were forcefully controlling (FC-027, child's report, one sample) and recalled childhood maltreatment, especially emotional abuse (FC-028, meta-analysis, mostly recall). Bullying did not predict within-person rises (FC-029) and is not an origin; the links are small and not causal (FC-030).
 
 All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Berenson et al. 2009 (PMC2771869) and Innamorati et al. 2014 (PMC4109080). Not read in full: Downey & Feldman 1996, Downey et al. 1998, the startle study, Sato et al. 2014, Ayduk et al. 2001, Downey et al. 2000, London et al. 2007 (abstracts only).
 
@@ -325,6 +325,83 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - Ruling: DO NOT USE
 - Notes: dropped for two reasons: unverified wording, and it pulls the item into diagnostic territory. The item must not mention the DSM or any diagnosis.
 
+### FC-025 — In one study of 150 US middle-schoolers measured twice, being liked by classmates came before anxious expectations of rejection easing, for boys and girls; being disliked by classmates came before such expectations rising, but only for boys.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one sample of 150 from Downey's lab, not repeated by another team; the rise after being disliked held for boys only
+- Sources:
+  - T1 | https://doi.org/10.1111/j.1532-7795.2007.00531.x | peer nominations, two time points: being liked "predicted a reduction in anxious rejection expectations in both boys and girls"; peer rejection predicted increases "only for boys"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. The same source already sits in FC-012 (a mechanism claim); this is the finding form an origin needs. Peer liking and disliking were rated by classmates, not self-report, which is a strength. Word the origin as a possibility ("being left out by classmates can come before..."), say it was one study of young teens, and do not state the boys-only rise as a general rule.
+
+### FC-026 — In one US study that followed 227 children from a "high-risk" sample from 12 months old to eighth grade, more family conflict and harsher mothering earlier in childhood went with higher rejection sensitivity in adolescence.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, read as abstract only; how conflict and harshness were measured, the effect sizes and what "high-risk" means were not seen
+- Sources:
+  - T1 | https://doi.org/10.1177/0146167218795486 | abstract (Crossref): N = 227 high-risk sample, prospective data from 12 months to eighth grade; family conflict and maternal harshness predicted adolescent RS; authors read it as support for social learning and attachment theories
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. Prospective, so the early family measures came years before the RS score, but it is still correlational: "came before" or "went with", never "caused". Do not add any detail beyond the abstract (no measures, no sizes, no meaning of "high-risk"). "Harsh mothering" must not become blame of a mother: word the origin as "a home with a lot of conflict and harshness" and as something that "can come before", not a parent causing it.
+
+### FC-027 — In one Australian study of 601 children aged 9 to 13 surveyed twice, 14 months apart, those who described their parents as more coercive (forcefully controlling) showed rising rejection sensitivity over time, even after allowing for being bullied by peers; feeling rejected by parents went only with higher rejection sensitivity at the same time, not with later change.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: parenting was the child's own report, so it is the child's view of the parents; one sample, two time points, read as abstract only
+- Sources:
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | abstract (PubMed 25520298): 601 early adolescents, 9-13, three Australian schools, 14-month lag; "parental coercion" predicted increasing RS and social anxiety, "even after accounting for peer victimisation"; parental rejection and psychological control linked only to Time 1 RS
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: re-run, origins. The researcher's gloss "pressure, threats or punishment" is not in the abstract and the item wording was not seen; softened to "forcefully controlling" (the study groups coercion with "autonomy-restrictive parenting"). Do not mention threats or punishment. Say "felt their parents were forcefully controlling" (the child's view), never "coercive parents caused it". Do not use parent rejection as a route (same-time link only). Shares an author (Zimmer-Gembeck) with Kellij et al. 2024 (FC-029); the abstracts describe different-sized Australian samples (601 aged 9-13 vs 711 mean age 10.8), overlap not confirmed. This does not matter for corroboration, since FC-029 is a limitation, not support for FC-027.
+
+### FC-028 — Adults and teens who report childhood maltreatment, especially emotional abuse, tend to score somewhat higher on rejection sensitivity: across 16 studies the link was small (r = .23; emotional abuse .28, physical abuse .16); most of this rests on looking back, which can be coloured by how someone feels now.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the abstract does not say how many of the 16 studies were prospective; most are likely one-time surveys where people recall childhood, so timing and accuracy are unknown
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380231162979 | meta-analysis, 16 studies, N = 5,335, 41 effect sizes: small positive link (r = .23), stronger for emotional than physical abuse; not moderated by age, gender or community vs clinical sample; design breakdown not given in the abstract
+  - T1 | https://doi.org/10.1017/s0954579400005976 | 212 undergraduates, one-time survey: recalled childhood family violence went with higher RS
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: re-run, origins. Feldman & Downey 1994 is very likely one of the 16 studies in the meta-analysis, so the two are same-origin. Could not check how many studies were prospective (abstract silent; no full text). The meta-analysis's "risk factor" wording is causal and is not carried over. As an origin it must say "looking back, some people recall..." and state that recall can be coloured by present feelings; never "abuse causes it". Keeps FC-012's rule: Zeph never suggests a person was abused or maltreated because they seem rejection-sensitive, and only uses this route if the user has raised such experiences themselves.
+
+### FC-029 — Being bullied is not shown to raise rejection sensitivity: in two samples of young teens (233 Dutch, 711 Australian), more-bullied teens had higher rejection sensitivity overall, but within a teen, being bullied did not predict a later rise.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one paper; the authors note cycles may form at other ages or time lags, and some sensitivity analyses did show cross-lagged effects
+- Sources:
+  - T1 | https://doi.org/10.1017/S0954579423000123 | ri-CLPM in two samples (Dutch n = 233, mean age 12.7, four waves; Australian n = 711, mean age 10.8, three waves): between-person link present in both; within-person cross-lagged effects not significant "except in some sensitivity analyses"
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | parental coercion predicted rising RS after accounting for peer victimisation, i.e. bullying did not explain the family link
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: re-run. Same-origin because both papers share Zimmer-Gembeck and may share Australian data. Bullying must not be listed as an origin. Zeph can say bullied young people often score higher, but studies have not shown bullying comes first.
+
+### FC-030 — The links between earlier experiences and rejection sensitivity are small to moderate, mostly from questionnaires, and do not show cause; many people high in rejection sensitivity will not have had these experiences, and all the long-term data are from children and teens in the US and Australia.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: "many people lack these experiences" is an inference from small effect sizes, not something a study counted
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380231162979 | pooled link with maltreatment is "small" (r = .23)
+  - T1 | https://doi.org/10.1177/0146167218795486 | the one infancy-to-adolescence study is a single high-risk sample
+  - T1 | https://doi.org/10.1007/s10802-014-9966-6 | parenting rated by the child; two waves; correlational
+  - T1 | https://doi.org/10.1017/S0954579423000123 | an expected route (bullying) did not hold within persons
+- Corroboration: independent
+- Ruling: use
+- Notes: re-run. The researcher's "most high-RS people lacked these experiences" is softened to "many will not have had", since no study counted this. Zeph presents origins as possibilities the user can test against their own life, never as an explanation of them. No adult longitudinal origin data were found.
+
 ## Do-Not-Assert List
 
 - FC-024: never mention the DSM, "atypical depression" or any diagnosis in connection with rejection sensitivity.
@@ -337,6 +414,11 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - Never say "rejection sensitivity causes depression / rumination / loneliness": these are links.
 - Never present the couple, startle, hot-sauce or ingratiation findings as general rules: one lab, mostly US students, often one sex.
 - Never claim a proven way to reduce rejection sensitivity (FC-023).
+- Never word an origin as a parent causing rejection sensitivity, or blame a mother or parent (FC-026, FC-027); parenting in FC-027 is the child's report.
+- Never list bullying as a cause or origin of rejection sensitivity (FC-029).
+- Never mention "threats or punishment" as the meaning of coercive parenting (FC-027); never add measures, effect sizes or the meaning of "high-risk" for Godleski et al. 2019 (FC-026).
+- Never raise the maltreatment route (FC-028) unless the user has brought up such experiences; never use the meta-analysis's "risk factor" wording.
+- Never say most or all rejection-sensitive people had a hard childhood (FC-030).
 - Do not say "Japan vs the US" (FC-018); do not use the A-RSQ reliability figure from the unpublished 2006 Columbia report.
 
 ## Corrections to the Research
@@ -354,10 +436,15 @@ All abstracts were read on PubMed (E-utilities) or Crossref. Full texts read: Be
 - S22 (DSM-5): wording not verifiable on the official text; dropped (FC-024, DO NOT USE).
 - Startle study (R-04): sample size still unseen; ruled Thin.
 - Myth "RS is fixed for life": not ruled as a myth; the counter-evidence is one adolescent study. Folded into FC-023 as a hedge.
+- Re-run R-19: the gloss of coercion as "pressure, threats or punishment" is not in the abstract; softened to "forcefully controlling" in FC-027.
+- Re-run R-20: the abstract does not say how many of the 16 studies were prospective; FC-028 states the recall design as a caution. S10 is likely one of the 16 studies, so same-origin.
+- Re-run R-21: "did not predict later rises" holds for the main models; the abstract notes some sensitivity analyses did show cross-lagged effects (added to FC-029).
+- Re-run R-22: "most people high in RS did not have these experiences" softened to "many will not have"; no study counted it.
+- Re-run S23 and S25: share Zimmer-Gembeck; abstracts give different Australian samples (601 aged 9-13, three schools; 711 mean age 10.8); overlap unconfirmed.
 - Look-alikes "mind-reading / personalisation" had no source beyond the construct definition: not ledgered, so not for the item.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-014, FC-017
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-023
+- use: FC-001, FC-002, FC-014, FC-017, FC-030
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-023, FC-025, FC-026, FC-027, FC-028, FC-029
 - limitation only: FC-020, FC-021, FC-022

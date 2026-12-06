@@ -10,12 +10,12 @@
   "item": {
     "slug": "bad-faith",
     "name": "Bad faith",
-    "type": "concept"
+    "type": "mechanism"
   },
   "version": {
     "definition": "Bad faith is Jean-Paul Sartre's name for a way of lying to yourself about your own situation. Sartre argued that people are both shaped by facts they did not choose (their body, past and circumstances, which he called \"facticity\") and able to choose what to make of those facts (which he called \"transcendence\"); bad faith hides one side, either by treating yourself as a fixed thing (\"this is just who I am\") or by acting as if your past and limits don't count. It is about how a person relates to their own room for choice, not about lying to others.",
-    "explanation": "Sartre and Beauvoir both held that a person's situation is real: some limits, like money, health, caring duties or other people's power, cannot be wished away, and Beauvoir held that people kept in ignorance or oppression are not in bad faith at all. Within those limits, Sartre thought it is tempting to hide whatever room for choice is left, because seeing it brings the weight of deciding and of being responsible; he called this an ordinary pull everyone feels, not a rare flaw. From the inside it can sound like \"I have to\", \"I had no choice\" or \"that's just how I am\", or the reverse, \"none of my past matters, I can be anyone\". Only after asking about and acknowledging the real limits, Zeph could offer a question the person can take or leave: which parts of this are truly fixed, is there any room for choice left, and does seeing that room feel like relief or like a weight? The person decides what, if anything, they want to take responsibility for, and what a good life looks like for them.",
-    "mechanism": "Sartre held that the given facts of a life are real and cannot be changed at will. Where some room for choice is still there, he thought noticing it brings the weight of choosing and of being answerable for it. Treating a role, a habit or a label as a fixed fact that decides for you lifts that weight for now, and so does leaving a decision hanging so that it seems to make itself; in one of Sartre's own examples, the aim is to put off the moment of decision. The cost, on his view, is denying a real part of your own situation: either the room you have, or the limits you have. This is a philosopher's account of how it works, not a tested process.",
+    "explanation": "Sartre and Beauvoir both held that a person's situation is real: some limits, like money, health, caring duties or other people's power, cannot be wished away, and Beauvoir held that people kept in ignorance or oppression are not in bad faith at all. Within those limits, Sartre thought it is tempting to hide whatever room for choice is left, because seeing it brings the weight of deciding and of being responsible; he called this an ordinary pull everyone feels, not a rare flaw. From the inside it can sound like \"I have to\", \"I had no choice\" or \"that's just how I am\", or the reverse, \"none of my past matters, I can be anyone\". Only after asking about and acknowledging the real limits, Zeph could offer this as a possible why, in a question the person can take or leave: which parts of this are truly fixed, is there any room for choice left, and does seeing that room feel like relief or like a weight? The person decides what, if anything, they want to take responsibility for, and what a good life looks like for them.",
+    "mechanism": "Sartre held that the given facts of a life are real and cannot be changed at will. Where some room for choice is still there, he thought noticing it brings the weight of choosing and of being answerable for it. Treating a role, a habit or a label as a fixed fact that decides for you lifts that weight for now, and so does leaving a decision hanging so that it seems to make itself; in one of Sartre's own examples, the aim is to put off the moment of decision. The cost, on his view, is denying a real part of your own situation: either the room you have, or the limits you have. One philosopher adds that small moments of letting things decide, repeated over years, can settle into a habit with its own weight, which can change, but only slowly. This is a philosopher's account of how it works, not a tested process.",
     "components": [
       {
         "name": "Facticity (the given)",
@@ -47,7 +47,7 @@
       "When the person says \"I have to\" or \"I had no choice\", seems unsure whether that is fully true, and is open to looking at it.",
       "When they use \"that's just who I am\" or a role (\"as a mum\", \"as the boss\") to close off a choice they have said they would like to think about.",
       "When they keep leaving a decision hanging and say that choosing feels too heavy.",
-      "When they ask about Sartre, \"bad faith\" or authenticity and want to talk it through.",
+      "When they wonder why they keep saying \"I have to\" or keep leaving a choice to drift, and want to understand what might be going on, or ask about Sartre's \"bad faith\".",
       "Always as a question the person can take or leave. The person, not Zeph, decides what they want to take responsibility for and what a meaningful life is for them."
     ],
     "limitations": [
@@ -60,7 +60,7 @@
       "Often mistaken for \"existentialism says you are always completely free, so if you're stuck it's your own fault\". The slogan has a root in the early Sartre's strongest wording, but Beauvoir, Merleau-Ponty, Marcuse and the later Sartre all put a person's situation and any oppression first. No existentialist view licenses blaming someone for what they suffer.",
       "Often mistaken for \"the cure is to be sincere about who you really are\". Sartre called sincerity, in the sense of fixing yourself as a thing (\"I'm just honest about being a coward\"), another form of bad faith; scholars disagree on what he offered instead.",
       "Not the same as self-deception in psychology, which is mostly explained as believing what you want through biased handling of evidence (Mele) or as a way to deceive others better (von Hippel and Trivers). Bad faith is narrower: hiding one's own room for choice or one's limits. Not learned helplessness either: in animal research, giving up after long, uncontrollable stress turned out to be the default reaction, so someone who seems stuck after long hardship is not showing bad faith (use the learned-helplessness item). Not the absurd (Camus): that is a clash between the wish for meaning and a silent world, not a question of owning one's choices.",
-      "This is philosophy, not psychology. There is no established psychological test or scale of bad faith, and no study testing it was found, so Zeph never presents it as a finding. One scholar (Edwards) argues the early Sartre reduced women's oppression to self-deception, a view the later Sartre moved away from; Zeph never uses Sartre's examples to judge a person's relationships or romantic choices."
+      "This is philosophy, not psychology. There is no established psychological test or scale of bad faith, and no study testing it was found, so Zeph never presents it as a finding. One scholar (Edwards) argues the early Sartre reduced women's oppression to self-deception, a view the later Sartre moved away from; Zeph never uses Sartre's examples to judge a person's relationships or romantic choices. Where this might come from (growing up where rules were simply given, or a long habit of letting things decide) is a philosopher's view with no data behind it, and a setting the person once responded to, never a cause; Zeph never says \"your upbringing made you this way\"."
     ],
     "aliases": [
       "mauvaise foi",
@@ -68,8 +68,21 @@
       "bad faith (existentialism)",
       "living in bad faith"
     ],
-    "content": {}
+    "content": {},
+    "origins": [
+      {
+        "route": "Growing up where rules were simply given",
+        "looked_like": "Home or school may have been a place where the adults' rules and values came ready-made and a child could only respect and obey. Beauvoir thought that for a child those values really are given, so the child is not at fault, but that an adult can keep living as if values are handed to them rather than chosen.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "route": "A habit of letting things decide, repeated over years",
+        "looked_like": "Small moments of going along, letting a role, a rule or other people settle things, can repeat in thought and action until that feels like the natural way to be. One philosopher argues such a habit gains its own weight, so it can change, but often only slowly.",
+        "fact_check_id": "FC-026"
+      }
+    ]
   },
+  "links": {},
   "sources": [
     {
       "key": "sartre-being-and-nothingness",
@@ -339,6 +352,44 @@
         "issue": "215",
         "pages": "23-31",
         "read": "First page only"
+      }
+    },
+    {
+      "key": "webber-2018-ch4",
+      "title": "Why Xavière is a Threat to Françoise",
+      "authors": [
+        "Jonathan Webber"
+      ],
+      "publication_year": 2018,
+      "type": "book_chapter",
+      "doi": "10.1093/oso/9780198735908.003.0004",
+      "url": "https://doi.org/10.1093/oso/9780198735908.003.0004",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Rethinking Existentialism",
+        "chapter": "4",
+        "read": "Abstract only (Crossref)"
+      }
+    },
+    {
+      "key": "sep-merleau-ponty",
+      "title": "Maurice Merleau-Ponty",
+      "authors": [
+        "Ted Toadvine"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/merleau-ponty/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2016-09-14",
+        "entry_updated": "2023-09-28"
       }
     }
   ],
@@ -670,10 +721,119 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "Beauvoir argued that a child meets adults' rules and values as given facts they can only obey, and for a child they really are given, so the child is not at fault. On her view an adult can keep living as if values were ready-made rather than chosen.",
+      "scope": "A philosopher's account of growing up, not data; no study has tested it.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Beauvoir's view, not an observed pattern in people.",
+        "\"The most common form of bad faith\" is the IEP's reading of her, not her own sentence.",
+        "A setting a person once lived in, never a cause."
+      ],
+      "evidence": [
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "The child meets adults' values as given facts and can only respect and obey; for the child they really are given; adolescence brings the need to choose.",
+          "source_excerpt": "to the child the values are really given"
+        },
+        {
+          "source": "iep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 2.b",
+          "evidence_summary": "Reads the serious attitude, where values are given rather than chosen, as the most common form of bad faith because each person was once a child.",
+          "source_excerpt": "the attitude of seriousness in which values are given, not chosen"
+        },
+        {
+          "source": "sep-beauvoir",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Children know the joys but not the anxieties of freedom; adolescence is the time of moral decision.",
+          "source_excerpt": "To choose to remain a child is an act of bad faith"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "One philosopher (Webber) argues that, on Beauvoir's view, a way of acting repeated in thought and action gains its own inertia and changes only slowly, so some self-deception is a settled habit, not a fresh choice. Merleau-Ponty also held that habits have inertia.",
+      "scope": "A philosopher's argument, read from abstracts, not data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The step from habit to bad faith is Webber's alone, and his reading of Beauvoir is debated.",
+        "Habits having weight does not remove a person's freedom to change them, slowly."
+      ],
+      "evidence": [
+        {
+          "source": "webber-2018-ch4",
+          "stance": "supports",
+          "source_locator": "Chapter 4 abstract",
+          "evidence_summary": "A project repeated in thought and action gains its own inertia and can be revised only through a long process.",
+          "source_excerpt": "a project that gains its own inertia and influence over one's cognition through one's repeated affirmation of it in thought and action"
+        },
+        {
+          "source": "webber-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sartre's bad faith needs Beauvoir's idea of project sedimentation, which brings a non-purposeful form of self-deception.",
+          "source_excerpt": "requires instead Simone de Beauvoir's theory of project sedimentation"
+        },
+        {
+          "source": "sep-merleau-ponty",
+          "stance": "supports",
+          "source_locator": "Section on freedom",
+          "evidence_summary": "Acquired habits and settled choices have their own inertia, without removing freedom.",
+          "source_excerpt": "the acquired habits and the sedimented choices of our lives have their own inertia"
+        },
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "A person decides what to be on the basis of what they have been.",
+          "source_excerpt": "it is always on the basis of what he has been that a man decides upon what he wants to be"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "On Sartre's view the past does not cause what a person does now: it means what the person makes of it, and explaining the present as a mere result of the past is itself a kind of self-delusion. So any origin is a setting once responded to, not a cause.",
+      "scope": "Sartre's philosophy; it binds how this item's origins are worded.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Beauvoir and, on Webber's reading, the later Sartre give the past more weight, so how much the past binds is debated."
+      ],
+      "evidence": [
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Past events mean what a subject makes of them; determinist explanations of the present come from a kind of self-delusion.",
+          "source_excerpt": "Past events bear no other meaning than the one given by a subject"
+        },
+        {
+          "source": "sep-sartre-flynn",
+          "stance": "supports",
+          "source_locator": "Section 4, Ethics",
+          "evidence_summary": "Freedom works on what one has been made into.",
+          "source_excerpt": "you can always make something out of what you've been made into"
+        },
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II, Personal Freedom and Others",
+          "evidence_summary": "A person decides what to be on the basis of what they have been.",
+          "source_excerpt": "it is always on the basis of what he has been that a man decides upon what he wants to be"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:04:59.056091+00:00"
+    "approved_at": "2026-12-06T02:10:46.320296+00:00"
   }
 }

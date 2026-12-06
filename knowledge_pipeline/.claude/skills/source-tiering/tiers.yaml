@@ -73,6 +73,7 @@ domains:
     - nps.gov # US National Park Service history pages (e.g. a Lincoln speech excerpt); context only
     - sciencedaily.com # reposts university press releases; context only
     - news.ku.edu # University of Kansas news office press releases; context only
+    - news.cornell.edu # Cornell Chronicle news office press releases; context only
     - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
   "4":
     - modernstoicism.com # Modern Stoicism: runs and reports on its own Stoic Week programme
@@ -96,6 +97,7 @@ domains:
     - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
     - buddhistinquiry.org # Barre Center for Buddhist Studies: practitioner study centre; its Insight Journal is not academically peer-reviewed
+    - newleftreview.org # New Left Review: editor-run political and cultural journal, not peer-reviewed; essays are an interested reading
     - minerva.mic.ul.ie # Minerva: An Internet Journal of Philosophy (ISSN 1393-614X); closed open-access journal, review policy not stated on its site
   "5":
     - wikipedia.org
@@ -141,6 +143,7 @@ domains:
     - standardebooks.org # public-domain translations; tier the edition
     - research-portal.uu.nl # Utrecht University repository: tier the deposited item
     - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
+    - postprint.nivel.nl # NIVEL (Dutch health research institute) postprint repository: tier the deposited item
     - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
     - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
     - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
@@ -152,7 +155,13 @@ domains:
     - cuke.com # Suzuki Roshi archive run by his biographer: hosts Zen Mind, Beginner's Mind text and talk transcripts; tier the item (the trade book = T4)
     - otani.repo.nii.ac.jp # Otani University repository: hosts The Eastern Buddhist journal PDFs; tier the item (a journal translation = T1)
     - warwick.ac.uk # University of Warwick pages: tier the item (e.g. a teaching compilation of quotations = tier of the quoted work)
+    - muse.jhu.edu # Project MUSE: hosts university-press books and journals; tier the item (a scholarly translation of a primary text = T1, a university-press book = T2)
+    - so06.tci-thaijo.org # ThaiJO journal hosting (Thai Journals Online): many Thai journals of mixed standing; tier the journal (e.g. International Journal of Behavioral Science, peer-reviewed = T1)
     - opus.lib.uts.edu.au # University of Technology Sydney repository: hosts author copies; tier the deposited item (a journal article = its journal's tier)
+    - econlib.org # Liberty Fund's Library of Economics and Liberty: hosts transcriptions of classic editions (e.g. Smith's Theory of Moral Sentiments, 6th ed. 1790); tier the edition
+    - klinikum.uni-heidelberg.de # Heidelberg University Hospital pages: hosts staff author copies of published papers (e.g. Fuchs); tier the item (a journal article = its journal's tier)
+    - scielo.br # SciELO Brazil: hosts many open-access journals of mixed standing; tier the journal (e.g. Archai, peer-reviewed = T1)
+    - e-revistas.uc3m.es # Universidad Carlos III de Madrid journal hosting; tier the journal (e.g. PEGE/FONS, peer-reviewed = T1)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
@@ -197,6 +206,10 @@ doi_prefixes:
     - "10.4259" # Journal of Indian and Buddhist Studies (Japanese Association of Indian and Buddhist Studies, J-STAGE)
     - "10.5465" # Academy of Management journals (e.g. Academy of Management Review)
     - "10.7717" # PeerJ (peer-reviewed open-access journal)
+    - "10.1006" # Academic Press journals, now Elsevier (e.g. Contemporary Educational Psychology)
+    - "10.22454" # Family Medicine (Society of Teachers of Family Medicine), peer-reviewed, MEDLINE-indexed
+    # 10.24839 (Psi Chi) is deliberately NOT listed: it covers the peer-reviewed Psi Chi Journal (T1)
+    # and the Eye on Psi Chi magazine. Its doi.org links resolve as CONTAINER; write the item's own tier.
   "2":
     - "10.4324" # Routledge books
     # 10.1525 (University of California Press) is deliberately NOT listed: it covers UC Press books (T2)

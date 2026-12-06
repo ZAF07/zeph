@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 3 Supported: 10 Contested: 2 Thin: 4 Myth: 3
-- Tier distribution: T1=51 T2=0 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0 (the T1 lines include 2 doi.org CONTAINER links with the 10.5465 prefix, not in the map, and 3 links to S10's journal page on so06.tci-thaijo.org, not in the map, classified T1 in FC-001 Notes; the T4 line is mitsloan.mit.edu, not yet in the map, classified in FC-019 Notes)
-- Overall: Enough cleared material for an honest item. What the impostor phenomenon is, that it is not a diagnosis, and that it goes with anxiety, depression, low self-esteem, neuroticism and perfectionism are well supported by independent sources. The weak spots the item must carry: almost all data are cross-sectional self-report from students and convenience samples; the main scale has an unsettled structure and no validated cutoff, so prevalence figures (9% to 82%) mostly reflect the scale and cutoff; it overlaps heavily with low self-esteem and neuroticism; the "impostor cycle" is clinical theory with only partial lab support; there is no established treatment; and how much it comes from the person versus the setting is debated. The "70% of people" figure is a myth (no study behind it). The one "upside" paper (Tewfik 2022) could not be opened and is ruled out.
+- Solid: 3 Supported: 12 Contested: 2 Thin: 7 Myth: 3
+- Tier distribution: T1=64 T2=0 T3=0 T4=1 T5=0 T6=0 UNKNOWN=0 (the T1 lines include 2 doi.org CONTAINER links with the 10.5465 prefix, not in the map, and 8 links to S10's journal page on so06.tci-thaijo.org, now in the map as CONTAINER (re-run), classified T1 in FC-001 Notes; the re-run adds 13 T1 links on FC-023 to FC-027, including 10.22454 (now T1 in the map) and one 10.24839 CONTAINER link classified T1 in FC-023 Notes; the T4 line is mitsloan.mit.edu, not yet in the map, classified in FC-019 Notes)
+- Overall: Enough cleared material for an honest item. What the impostor phenomenon is, that it is not a diagnosis, and that it goes with anxiety, depression, low self-esteem, neuroticism and perfectionism are well supported by independent sources. The weak spots the item must carry: almost all data are cross-sectional self-report from students and convenience samples; the main scale has an unsettled structure and no validated cutoff, so prevalence figures (9% to 82%) mostly reflect the scale and cutoff; it overlaps heavily with low self-esteem and neuroticism; the "impostor cycle" is clinical theory with only partial lab support; there is no established treatment; and how much it comes from the person versus the setting is debated. The "70% of people" figure is a myth (no study behind it). The one "upside" paper (Tewfik 2022) could not be opened and is ruled out. Re-run (2026-12-06, origins): two independent origin routes clear, both hedged: parents remembered as less warm and more controlling (FC-023, Supported, several labs, but adults' recall) and stepping into a much more demanding setting (FC-024, Thin, one medical school, the only before-and-after data). A third, an achievement-first family (FC-025), is Thin and weak. Family labels (FC-026) are clinical theory only and ruled out. FC-027 must travel with the origins: the links are modest, rest on recall, may run through self-esteem, and no study follows children into adulthood.
 
 ## Claim Ledger
 
@@ -302,6 +302,74 @@
 - Ruling: use with hedge
 - Notes: Zeph must not tell someone their doubt is "just impostor syndrome" when it may be an accurate read of a real gap.
 
+### FC-023 — People who feel like impostors often remember their parents as less warm and more controlling or overprotective while they were growing up. Across studies in several countries the links are fairly consistent but small to moderate, and they rest on adults' memories, which today's self-doubt may colour.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: every study is a one-time survey in which adults (mostly students) rate their parents from memory alongside a current impostor score; no study follows children into adulthood, so the order and the cause are unknown, and recall may be biased by current mood and self-image
+- Sources:
+  - T1 | https://doi.org/10.1080/01926187.2021.2019140 | Yaffe 2022/2023 systematic review abstract (studies 1991–2021): familial and parental factors "generally found to be moderately correlated" with the impostor phenomenon; "7 studies showing somewhat consistent associations between parental (low) care and over-control and an offspring's impostor feelings"
+  - T1 | https://doi.org/10.24839/2164-8204.jn19.2.50 | Li, Hughes & Thu 2014 abstract (506 US students, 105 men, 401 women): "lack of parental care, r(444) = -.25 ... and parental overprotection, r(445) = .23 ... were linked with higher impostor scores"; "Men were overall less responsive to parenting variables"
+  - T1 | https://doi.org/10.1016/j.paid.2020.110598 | Yaffe 2021 abstract (247 students, Parental Bonding Instrument): students "who perceived their parents as less caring exhibited greater impostor expressions", via social anxiety; same for perceived paternal overprotection
+  - T1 | https://so06.tci-thaijo.org/index.php/IJBS/article/view/521 | Sakulku & Alexander 2011 full text pp. 83–86: Sonnak & Towell (117 UK undergraduates) found control/overprotection r = .27 and care r = −.41; Want & Kleitman (115 working adults) found control by mothers r = .25 and fathers r = .34, father's care r = −.30, mother's care r = −.10 (not significant); "correlations between family background variables and Impostorism were not strong"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin route "parents remembered as cold and controlling". Retrospective recall is allowed as an origin here because the questionnaires ask about childhood ("as I was growing up"; the Parental Bonding Instrument covers up to age 16), but word it only as "people who feel this often remember…", never "cold parents cause it", and do not blame parents. Do not say which parent matters: Li et al. found mother's care mattered most (and only it in men), Want & Kleitman found the father's style mattered most. Independent labs: Li/Hughes (US), Sonnak & Towell (UK) and Want & Kleitman (Australia), both read through S10, and Yaffe (Israel); the review and Yaffe 2021 are same-origin. Sonnak & Towell and Want & Kleitman are cited only through S10 (their own abstracts were not opened). The Westminster repository summary of Sonnak & Towell, seen only in a search summary, says care was not significant in the main regression and control plus low self-esteem were the predictors; that fits S10's r = −.41 being a simple correlation, but no Sonnak & Towell number may be quoted on its own. Psi Chi Journal (10.24839) is a peer-reviewed student-research journal with faculty mentors; classed T1 here, left as CONTAINER in tiers.yaml because the same prefix also carries Psi Chi's non-peer-reviewed magazine. Yaffe 2023's study of 308 teenagers (S31) is not used as support for this origin: the teens rated parents they live with now, so it is a same-time link.
+
+### FC-024 — Starting somewhere much more demanding can go with impostor feelings growing: in one US medical school, the share of students with high impostor scores rose from 29% at entry to 49% at the end of the first year.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one school, no comparison group, and only 182 of 257 entrants measured again, so the rise may reflect who stayed in the study rather than the setting; "high" uses Clance's unvalidated cutoff (61+)
+- Sources:
+  - T1 | https://doi.org/10.22454/FamMed.2021.799997 | Rosenthal et al. 2021 (full text PDF read, journals.stfm.org/media/3648/schlussel-2020-0024.pdf): 257 entering students; "the percent of students with high IP scores (61 to >80) was greater at the end of the first year (spring 2017=49%) than at matriculation (fall 2016=29%; χ2=20.73; P<.001)"; limitations: "only first-year students measured at two points in time at a single medical school"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: backs the origin route "stepping into a much tougher pond". It is the only before-and-after design in the research, but it is one site. The authors note impostor feelings were already "unexpectedly high" before entry, which they put down partly to the pressure of getting in, so the setting may strengthen feelings already there rather than create them. Word it as "can", never "will". Do not quote the abstract's "87% high or very high" (it lumps moderate in; the full text says 32% high at entry in the full 257, 29% in the comparison).
+
+### FC-025 — Some people who feel like impostors describe a family where achievement and competition came first, but the link is weak and not every child from such a family develops these feelings.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the only numeric study is one survey of 127 undergraduates (r = .21), read through a review; the systematic review groups it with stronger family factors
+- Sources:
+  - T1 | https://so06.tci-thaijo.org/index.php/IJBS/article/view/521 | Sakulku & Alexander 2011 full text pp. 85–86: King & Cooley (1995), 127 undergraduates, "weak positive relationship between impostor fears and family orientation that emphasised achievement value and competition ... r = .21"; "This provides little support for Clance's (1985) observation"; "not every child from a family that has strong achievement values becomes an impostor"
+  - T1 | https://doi.org/10.1080/01926187.2021.2019140 | Yaffe systematic review abstract: "familial achievement orientation" is one of four family factors "generally found to be moderately correlated with the impostor phenomenon"
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: backs the weak origin route "a family where achievement came first"; if the writer uses it, it goes last and is worded softly ("for some people…"). The two sources disagree on strength (S10 "weak", the review "moderately"); go with the weaker reading. King & Cooley's own abstract was not opened, so it is not cited directly. Students rated their family, which for undergraduates is also the family they grew up in; treat as recall, with the same bias as FC-023.
+
+### FC-026 — Clance's clinical accounts trace impostor feelings to family labels, such as a sibling cast as "the clever one" while the person is praised as sensitive or charming, or a family that calls the child effortlessly brilliant.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: therapy observations by the people who named the phenomenon; no tested data that could be checked
+- Sources:
+  - T1 | https://doi.org/10.1037/h0086006 | Clance & Imes 1978 abstract: "certain early family dynamics" contribute; the labels themselves are not in the abstract
+  - T1 | https://so06.tci-thaijo.org/index.php/IJBS/article/view/521 | Sakulku & Alexander 2011 full text p. 86: Clance (1985) "asserted" the family may send the message "that the child is a sensitive or socially adept person (Clance & Imes, 1978)"; the only data cited, Dinnel et al. 2002 (r = .33), could not be found in Crossref
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: an origin must rest on a finding from data; this is clinical theory, and the one data point could not be traced to a published, checkable source. Not an origin route. Also covers the dissertation-only route (Bussotti 1990, a tense and unsupportive home, 302 students, 12% of variance, seen only via S10): no T1 primary, dropped.
+
+### FC-027 — The family links are modest, come from one-time surveys in which people recall their parents, and may work through self-esteem: tested alongside self-esteem, parenting predicts impostor feelings less well. No study has followed children into adulthood.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the self-esteem point comes from a review abstract and one cross-sectional child study, not from a test of mediation over time
+- Sources:
+  - T1 | https://doi.org/10.1080/01926187.2021.2019140 | Yaffe review abstract: "when considered simultaneously, the parental variables are shown to be less predictive of impostor scores than some psychological variables such as self-esteem"
+  - T1 | https://doi.org/10.3390/children10020308 | Yaffe 2023 full text (PMC9955030): "the vast majority of studies in this body of research employed adults' retrospective reports on their family and parents' patterns"; such recollections "are at great risk of inaccuracy and must not be interpreted in longitudinal terms"; "more longitudinal data must be obtained"
+  - T1 | https://so06.tci-thaijo.org/index.php/IJBS/article/view/521 | Sakulku & Alexander 2011 full text p. 86: "correlations between family background variables and Impostorism were not strong"
+  - T1 | https://doi.org/10.3390/children13010149 | Leonhardt et al. 2026 full text (PMC12839583; 286 children aged 8 to 18): once self-esteem was added, "age was no longer a significant predictor of IP"; "the cross-sectional design of the study limits the ability to draw broad conclusions"; "Future longitudinal research is essential"
+- Corroboration: independent
+- Ruling: use
+- Notes: the item's origins must carry this: family settings are possible routes, not causes, and low self-esteem may be the path they run through. Leonhardt et al. also show impostor feelings can be present by primary-school age (cross-sectional), which is context, not an origin.
+
 ## Do-Not-Assert List
 
 - FC-019: never say impostor thoughts make people more interpersonally effective or have a proven "upside"; the paper was not opened.
@@ -317,6 +385,11 @@
 - Never say a person's self-doubt is "just strategic" or "for show" (FC-009).
 - Do not cite Want & Kleitman 2006 (S14), Badawy et al. 2018 (S20), the Chronicle article (Gravois 2007), Harvey & Katz (1985), Matthews & Clance (1985), Clance (1985) directly, or the 2024 BMC Medical Education review: none was opened.
 - Never reproduce CIPS item wording verbatim (copyrighted); paraphrase only.
+- FC-026: never say family labels ("the smart one", "the sensitive one") cause or are known to lead to impostor feelings; it is clinical theory only. Do not use the tense-home (Bussotti) route either.
+- Never say cold, controlling or achievement-focused parents cause impostor feelings, or blame a parent; say "people who feel this often remember…" (FC-023, FC-025, FC-027).
+- Never say which parent matters more (FC-023: the studies disagree).
+- Never say a demanding new setting will make someone feel like an impostor, or quote the 87% figure (FC-024).
+- Do not quote any Sonnak & Towell (2001) number on its own: the paper's abstract was not opened and summaries conflict (FC-023).
 
 ## Corrections to the Research
 
@@ -340,8 +413,17 @@
 - S10 is cited by its journal article page, not its doi.org link: its DOI (10.14456/ijbs.2011.6) is registered with DataCite, and the DOI checks use Crossref only. S10 is kept on FC-001, FC-005 and FC-011, where it carries something no other cleared source does (effort attribution; the cycle; the 70% citation trail), and dropped from FC-002, FC-013 and FC-016, where other cleared sources already carry the claim.
 - Everyday signs based on CIPS items are grounded only by FC-001 and FC-004; keep them paraphrased. The "I don't belong here" sign rests on FC-014 and FC-015 and must be hedged.
 
+- Re-run (2026-12-06): the earlier line "family-origin and parenting points stay out of the item" is replaced for the new origins field: parenting now enters through FC-023, FC-025 and FC-027, hedged, with S14 (Want & Kleitman) and Sonnak & Towell read through S10's full text, not cited directly.
+- R-15, R-16, R-17: merged into one origin claim, FC-023. Li et al. numbers confirmed in the abstract (506 students; r = −.25 care, .23 overprotection; men less responsive, only maternal care in men). Want & Kleitman numbers (115 adults; .25, .34, −.30, mother's care −.10 n.s.; father's path) confirmed in S10's full text. Sonnak & Towell: S10 gives 117 students, r = .27 and −.41; the 107 figure and "care not significant" come from an unopened repository abstract seen in search results; the two can both be true (simple correlation vs. regression), but no Sonnak & Towell number is used on its own.
+- R-18: kept as FC-025, Thin, use with hedge; King & Cooley (10.1006) cited only through S10, since its abstract was not opened. S10 itself calls it "little support".
+- R-19: DO NOT USE (FC-026): clinical theory; the only data (Dinnel et al. 2002) is untraceable. The Bussotti dissertation route is dropped (no T1 primary).
+- R-20: kept as FC-024, Thin. The 29%→49% figures are now verified in the full text PDF (Figure 3 and Results; cutoff 61+). Added the authors' point that feelings were already high before entry.
+- R-21: not used as an origin or as support for one: the teenagers rate parents they live with now (same-time). Its retrospective-recall warning is used in FC-027.
+- R-22: kept as FC-027 (limitation), with the Yaffe 2023 recall warning and Leonhardt et al.'s self-esteem result added.
+- tiers.yaml: added 10.1006 (Academic Press journals, now Elsevier) and 10.22454 (Family Medicine, Society of Teachers of Family Medicine) as T1. 10.24839 (Psi Chi) left as CONTAINER: the prefix covers both the peer-reviewed journal and a magazine.
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-004, FC-016, FC-017, FC-018
-- use with hedge: FC-003, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-014, FC-015, FC-020, FC-022
+- use: FC-001, FC-002, FC-004, FC-016, FC-017, FC-018, FC-027
+- use with hedge: FC-003, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-014, FC-015, FC-020, FC-022, FC-023, FC-024, FC-025
 - limitation only: FC-011, FC-013, FC-021

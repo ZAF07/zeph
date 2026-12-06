@@ -1,29 +1,33 @@
-# Critique: learned-helplessness — round 2
+# Critique: learned-helplessness — round 2 (re-run 2026-12-06)
 Verdict: PASS
 Lint: PASS
 
-All seven round 1 failures are fixed:
-
-1. `mechanism` now says "what is learned (in rats) is control".
-2. `explanation` now says "the theory says that seeing the cause as … leads to…".
-3. Limitation 8 now follows FC-016. It says "I can't, though others could" and "nothing anyone does changes the outcome" are two kinds of helplessness, and that what marks this item is a history of setbacks the person could not control plus no longer trying when an option is now open.
-4. The FC-009 scope no longer says "adults and young people". The FC-002 scope now says "people".
-5. "Passivity" is explained wherever it appears. The β figure is explained as "a weak effect". "Anagrams (word puzzles)" and "depression diagnosed by a doctor" are in place.
-6. FC-003, FC-011 and FC-021 were dropped, which leaves 10 claims. Their two now-unused sources (Seligman & Maier 1967, Liu et al. 2015) were removed too.
-7. The APA source metadata now has `entry_updated: 2018-04-19`, which matches the live page's "Updated on 04/19/2018".
-
-I re-audited every field and found no new failures.
+Light re-run, round 2. The only change since round 1 is `version.origins[2]` (FC-028): its `route` is now "A low stretch in childhood", and its `looked_like` is now tied to "as a child or at school". I re-audited the whole item. `./kp lint` passes. `./kp tier --audit` passes, with the same two same-origin warnings as before (FC-002, FC-005).
 
 ## Checklist
-1. No overclaiming: PASS. `definition` follows FC-001. `explanation` presents the explaining-style part as what the 1978 theory says (FC-002). `mechanism` hedges FC-007 with "The theory suggests…", marks the brain account as rat-only (FC-005) and ends by saying how far it explains people is unknown (FC-012). There is no "causes" claim. FC-009 is "predicted … only weakly". FC-015, the one Contested claim, gives both sides: "It is debated … Others show the effect in students."
-2. Claims match the ledger: PASS. There are 10 claims (FC-001, 002, 004, 005, 007, 009, 010, 012, 014, 015), all green-lit. Each statement keeps the ledger's meaning and is no stronger. `type` and `epistemic_status` are copied exactly. Each claim cites only sources the ledger lists for it, with at least one `supports`. Each scope stays within the ledger. "Israel and Australia" (FC-010) and "1970s" (FC-004) come from the ledger's notes and dates. There is at least one definition claim and one limitation claim. Ten is above the 4–7 target. That is justified here, because the item has to carry a revised theory, a contested human effect, a rat-only brain account and its own limits. No two remaining claims repeat each other.
-3. Indicators: PASS. There are 6. Each is something a person says or does, in everyday words, and none names the item. Each is grounded: 1 in FC-001/FC-004, 2 and 5 in FC-001, 3 and 4 in FC-002, and 6 in FC-010/FC-015. "Even when a new opening comes up" and "without trying it" set this apart from plain low mood or realistic acceptance.
-4. No diagnosis: PASS. Limitation 1 and FC-014 say outright that this is not a diagnosis. "Symptoms" appears only in claims about what studies measured, never about the person.
-5. Plain English: PASS. There are no banned words, and no "patient" or "client". PTSD, self-efficacy, locus of control, hopelessness theory, meta-analysis, the medial prefrontal cortex, passivity, β and anagrams are all explained in the same sentence.
-6. Limitations: PASS. There are 10. Look-alikes are named: depression, low self-efficacy, external locus of control, hopelessness theory, and stopping when nothing can be changed. The myths (FC-018 to FC-021) are corrected, along with the elephant story and stretching the idea to abuse and poverty. Limitation 8 now agrees with FC-002 and indicator 4.
-7. Kindness: PASS. "It can feel like plain realism" and "not a flaw in character" are kind. Nothing blames the person.
-8. Operational: PASS. `applicability` gives three clear triggers. `explanation` gives five things to explore. `limitations` says what not to assume. The item is narrower than the CBT framework and does not repeat it.
-9. Fit for Zeph: PASS. Zeph could offer one gentle "after so many knock-backs, stopping makes sense; I wonder whether this new option is different", and the item tells Zeph to check what has changed.
+1. No overclaiming: PASS. `definition` follows FC-001. `explanation` gives explaining style as what the theory says (FC-002). `mechanism` hedges FC-007 and says FC-005 is from rats only. Nothing says "causes". The two Contested claims, FC-015 and FC-023, each give both sides.
+2. Claims match the ledger: PASS. All 13 claims are green-lit, and each type and status matches the ledger. FC-023 is `contested` and words it as "some find… others question". FC-024 is `supported`, with "a link, not proof of cause". FC-028 is `emerging`, with "one 5-year study" and the scope "children". Each claim cites only the sources the ledger lists for it.
+3. Indicators: PASS. There are 6. Each is an everyday thing a person says or does, and each rests on a claim (FC-001, FC-002, FC-004, FC-010, FC-015). None names the item. "Even when a new opening comes up" and "without trying it" set this apart from plain low mood and from realistic acceptance.
+4. No diagnosis: PASS. Limitation 1 and FC-014 rule out diagnosis. The origins say "feeling low", never "depression".
+5. Plain English: PASS. There are no banned words and every term is explained. The revised origin is in plain words.
+6. Limitations: PASS. There are 10. They name look-alikes (depression, self-efficacy, locus of control, hopelessness theory) and correct four myths.
+7. Kindness: PASS. Nothing judges the person, and no origin blames a parent, a school or anyone else.
+8. Operational: PASS. `applicability` gives clear triggers, `explanation` gives things to explore and `limitations` says what not to assume. The item is narrower than the CBT framework.
+9. Fit for Zeph (mechanism): PASS. Zeph can offer one gentle "maybe this is why", and the origins give hedged "where it may have started" scenes to explore.
+10. Right type: PASS. It is a causal "why" (setbacks no one could control, then no longer trying), so `mechanism` fits.
+11. origins: PASS. Each entry in turn:
+    - FC-023: PASS. This comes from experiments with people. It is worded as a possibility, stays inside "short lab tests" and "straight afterwards", says the evidence is debated and blames no one. Unchanged.
+    - FC-024: PASS. The noise came before the giving up. It is worded as "may have" and "tended to", is limited to aircraft noise as the ledger requires and blames no one. Unchanged.
+    - FC-028: PASS (fixed). The `looked_like` now says "as a child or at school", which matches the claim's schoolchildren scope. A person can now place it in their own past. It keeps "can", follows the ledger's wording ("can leave behind a gloomier way of explaining setbacks"), does not say low mood causes giving up and blames no one. The new `route` is accurate.
+12. reflection_questions: n/a.
+13. misreadings: n/a.
+14. steps: n/a.
+15. dose: n/a.
+16. signs_its_working: n/a.
+17. obstacles: n/a.
+18. not_when: n/a.
+19. Links: PASS. `"links": {}`, which is correct for a mechanism.
+20. No field of another type: PASS. No concept or practice fields are present, `content` is `{}`, and nothing was moved into another field.
 
 ## Failures to fix
 None.

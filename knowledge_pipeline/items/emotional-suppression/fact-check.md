@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 6 Supported: 12 Contested: 1 Thin: 4 Myth: 3
-- Tier distribution: T1=59 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item. What expressive suppression is, and that hiding a feeling does not shrink it, are solid: the Gross lab's film studies are backed by an independent team (Kalokerinos et al., over 1,300 participants) and two independent reviews. Links between habitual suppression and poorer social life and mental health are solid as *links* (three meta-analyses), not as causes. Weak spots the item must carry: most data are US college students, self-report and correlational; the costs are weaker or absent in some East Asian / interdependent samples, but not all (contested); being able to suppress when the moment calls for it may be healthy (one study). No T2 handbook was opened; definitions rest on T1 papers and an independent T1 review.
+- Solid: 6 Supported: 14 Contested: 1 Thin: 7 Myth: 3
+- Tier distribution: T1=71 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Overall: Enough cleared material for an honest item. What expressive suppression is, and that hiding a feeling does not shrink it, are solid: the Gross lab's film studies are backed by an independent team (Kalokerinos et al., over 1,300 participants) and two independent reviews. Links between habitual suppression and poorer social life and mental health are solid as *links* (three meta-analyses), not as causes. Weak spots the item must carry: most data are US college students, self-report and correlational; the costs are weaker or absent in some East Asian / interdependent samples, but not all (contested); being able to suppress when the moment calls for it may be healthy (one study). No T2 handbook was opened; definitions rest on T1 papers and an independent T1 review. Re-run (2026-12-06), origins: TWO independent routes survive, both from teen-years longitudinal self-report studies. They are (1) controlling rather than autonomy-supportive parenting (FC-027, R-15 and R-16 merged as one self-determination-theory construct; three labs) and (2) a drop in felt parental support (FC-028, Thin, one study). Culture (FC-029) fails as an origin. Trauma is barred (FC-030). Effects run both ways (FC-031), so origins are possibilities, never parents causing it.
 
 ## Claim Ledger
 
@@ -353,6 +353,71 @@
 - Ruling: DO NOT USE
 - Notes: recorded so it is not used. Never say "bottling up feelings causes cancer" or shortens life.
 
+### FC-027 — In teenagers followed for one to two years, those who felt their parent pressured them through guilt, withdrawn affection or shame, or rarely let them make their own choices or took their feelings seriously, were more likely to hide their feelings later. The link can run both ways.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: all three studies rely on the teen's own report, start at age 12 to 16 and cover at most two years; S24 and S25 were read as abstracts only, so their suppression measure (named "expressive suppression", probably the ERQ or ERQ-CA) is unchecked; S23 measured hiding sadness only (ERI suppression scale), not the ERQ
+- Sources:
+  - T1 | https://doi.org/10.1111/sode.12107 | Brenning et al. 2015, abstract confirmed (Crossref): N = 311, mean age 12.04, two waves one year apart; "perceived maternal autonomy support predicted ... decreases in suppressive regulation"; the researcher read the full text: β = −.24, reverse path n.s.
+  - T1 | https://doi.org/10.1007/s10964-025-02191-y | Wang et al. 2025, abstract confirmed (Europe PMC, PMID 40327222): 719 students, mean age 12.1, south-west China, three yearly waves, RI-CLPM (within-person); "Parental psychological control predicted decreased prosocial behavior through increased expressive suppression"
+  - T1 | https://doi.org/10.1002/jad.70007 | Chen et al. 2025, abstract confirmed (Crossref, Europe PMC): 1,692 boarding-school students, mean age 15.96, three waves; "a reciprocal association between PPC [parental psychological control] and expressive suppression"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: MERGED route (R-15 + R-16). In self-determination theory, autonomy support and psychological control are two ends of one idea: whether the parent respects the child's own view, feelings and choices, or pressures them from the inside (guilt, love withdrawal, shame). They count as ONE origin route, not two. The writer may describe both faces of it in one `looked_like`. Three labs in two countries (Belgium, China) agree. Effects run both ways (S25), so word it as a possibility ("can", "often"), never as a parent causing it. Say "in the teen years" or "growing up", not "early childhood": no study follows young children to adult suppression.
+
+### FC-028 — In about 2,000 Dutch teenagers followed for two years, feeling less supported by their parents went with more hiding of feelings a year later; often the teen's low mood came first and support dropped after.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study, small effects, self-report; support predicted later suppression in only one of the two lags (T2 to T3, not T1 to T2); 29% dropout
+- Sources:
+  - T1 | https://doi.org/10.1007/s10964-012-9782-7 | Larsen et al. 2012, abstract confirmed (Europe PMC, PMC3492695): n = 2,051, three waves; "Depressive symptoms preceded decreases in perceived parental support"; "Decreases in parental support mediated the relationship between depressive symptoms and increases in expressive suppression"; "some evidence for a unidirectional relationship from parental support to increases in suppression"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: a separate route from FC-027. Support (warmth, being able to turn to a parent) is a different parenting dimension from psychological control. DO NOT green-light the girls-only result: the authors report the mediation was significant for girls and not boys, but the researcher read in the full text that the overall gender test was not significant. Never say it applies to girls or women in particular. Word it as "can", and note the teen's own low mood often came first.
+
+### FC-029 — People who grow up in cultures that put social order and hierarchy first tend to suppress more, so growing up in such a culture is an origin of suppression.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: a one-time comparison of country averages across 23 countries; nothing follows a person over time, and a country average says nothing about any one person (ecological fallacy)
+- Sources:
+  - T1 | https://doi.org/10.1037/0022-3514.94.6.925 | Matsumoto et al. 2008, abstract confirmed (Europe PMC): "Cultures that emphasized the maintenance of social order ... tended to have higher scores on suppression"; country-level correlations only
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: fails as an ORIGIN. An origin must be something earlier in a person's life that is linked to the pattern later. This is a between-country link measured at one time. The culture and ethnicity averages already in FC-018 (use with hedge, never applied to a User) and the contested costs in FC-015 stay as they are. Do not write a "growing up where restraint was the norm" origin.
+
+### FC-030 — In one US sample followed from age 14 to 20, childhood abuse and neglect predicted more trouble managing emotions but not how much the young people used suppression. Suppression should not be assumed to come from trauma.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study of 167 people; maltreatment was recalled at 18 to 19, not recorded at the time
+- Sources:
+  - T1 | https://doi.org/10.1037/emo0001568 | Clinchard et al. 2026, abstract confirmed (Europe PMC, PMC12373007): 167 adolescents, six waves from ages 14 to 20; abuse and neglect predicted emotion regulation difficulties; "emotion regulation strategy is relatively unaffected by childhood abuse and neglect"
+- Corroboration: none
+- Ruling: limitation only
+- Notes: bars any trauma, abuse or neglect origin for this item. Never suggest a User's suppression comes from trauma.
+
+### FC-031 — Parenting and a teenager's emotion habits shape each other: in long-term studies the teen's effect on the parent was as common as the parent's effect on the teen, or more common, and most measures were the teen's own report.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: S29 measured emotion regulation broadly, not suppression in particular; all are adolescent samples
+- Sources:
+  - T1 | https://doi.org/10.1037/dev0000612 | Van Lissa et al. 2019, abstract confirmed (Europe PMC): N = 480, four years, from age 15; "Child effects outnumbered parent effects"; "adolescent-perceived parenting was a stronger correlate of emotion regulation than parent-reports"
+  - T1 | https://doi.org/10.1002/jad.70007 | Chen et al. 2025: "reciprocal association between PPC and expressive suppression"
+  - T1 | https://doi.org/10.1007/s10964-012-9782-7 | Larsen et al. 2012: teen depressive symptoms came before drops in parental support
+  - T1 | https://doi.org/10.1111/sode.12107 | Brenning et al. 2015: emotional dysregulation predicted later drops in perceived autonomy support
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: this is why every origin must be worded as a possibility and never blame a parent. Origins are what a person may recognise, not causes.
+
 ## Do-Not-Assert List
 
 - FC-026: never link suppression to cancer, heart disease, early death or any physical illness.
@@ -364,6 +429,12 @@
 - Never apply the gender, ethnicity or culture averages to a particular User (FC-017, FC-018).
 - Do not use Hu et al. 2014's culture split (r = −.11 / .19 / .06) until the full text is checked.
 - Do not describe repressive coping (Weinberger et al. 1979), Gross 1998 (Review of General Psychology), Gross 2015 (Psychological Inquiry) or Le & Impett 2013: not read by the researcher or by me.
+
+- Origins: never word an origin as a parent causing suppression; use "can" or "often" (FC-031). Never say "from early childhood"; the evidence starts at age 12.
+- Never give culture, "a family or culture that prized restraint", or ethnicity as an origin (FC-029).
+- Never give trauma, abuse or neglect as an origin of suppression (FC-030).
+- Never say the drop-in-support route applies to girls or women in particular (FC-028: no significant gender interaction).
+- Do not offer "learning by example from a suppressing parent" (Bariola et al. 2012, measured at one time) or "boys are taught not to show feelings" (Gullone et al. 2010 does not measure it) as origins.
 
 ## Corrections to the Research
 
@@ -385,8 +456,15 @@
 - Myths: all three verified (FC-023, FC-024, FC-025). Bushman is one experiment.
 - S22 (mortality): recorded as FC-026, DO NOT USE, as the researcher advised.
 
+- Re-run R-15 + R-16 → FC-027, MERGED: autonomy support and psychological control are two ends of one self-determination-theory construct, so they make one origin route, not two. Abstracts of S23, S24 and S25 confirmed. The suppression measures of S24 and S25 are still unchecked (paywalled; the abstracts say "expressive suppression"). S23 measured hiding sadness only.
+- Re-run R-17 → FC-028, Thin, use with hedge. The girls-only mediation is not green-lit.
+- Re-run R-18 → FC-029, DO NOT USE as an origin: a between-country link measured at one time, not something earlier in a person's life.
+- Re-run R-19 → FC-030, limitation only; bars a trauma origin.
+- Re-run R-20 → FC-031, use with hedge.
+- Re-run origins draft: of the four routes offered, two survive. Merge the first two into one route (FC-027), keep "support fading" (FC-028) and drop "growing up where restraint was the norm".
+
 ## Green-Light
 
 - use: FC-001, FC-002, FC-003, FC-004, FC-011, FC-013, FC-014, FC-020, FC-022
-- use with hedge: FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-015, FC-016, FC-017, FC-018, FC-019, FC-021
-- limitation only: FC-023, FC-024, FC-025
+- use with hedge: FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-015, FC-016, FC-017, FC-018, FC-019, FC-021, FC-027, FC-028, FC-031
+- limitation only: FC-023, FC-024, FC-025, FC-030

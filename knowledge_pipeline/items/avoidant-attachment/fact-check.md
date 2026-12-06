@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 0 Supported: 17 Contested: 1 Thin: 3 Myth: 5
-- Tier distribution: T1=43 T2=6 T3=1 T4=1 T5=0 T6=0 UNKNOWN=0 (7 source lines sit on UNKNOWN domains and are written at the tier of what they hold; see Notes)
-- Overall: Enough cleared material for an honest item, with hedges. What attachment avoidance is (discomfort with closeness and with depending on others, measured as a score), that it is separate from attachment anxiety, and that adult attachment is a matter of degree rather than a type are all supported by peer-reviewed sources, but the definition sources all come from one research network (Shaver and colleagues), so no claim is rated Solid. The couple and lab findings are single studies, mostly with student or dating-couple samples. Whether avoidant calm is real or hides distress is contested and must be shown as two sides. The strongest material for Zeph is the limitations: attachment is only moderately stable, differs across relationships, is a score not a type, self-report and interview measures barely agree, and the pop "avoidant type" talk goes past the research.
+- Solid: 0 Supported: 22 Contested: 1 Thin: 5 Myth: 5
+- Tier distribution: T1=53 T2=6 T3=2 T4=1 T5=0 T6=0 UNKNOWN=0 (7 source lines sit on UNKNOWN domains and are written at the tier of what they hold; see Notes)
+- Overall: Enough cleared material for an honest item, with hedges. What attachment avoidance is (discomfort with closeness and with depending on others, measured as a score), that it is separate from attachment anxiety, and that adult attachment is a matter of degree rather than a type are all supported by peer-reviewed sources, but the definition sources all come from one research network (Shaver and colleagues), so no claim is rated Solid. The couple and lab findings are single studies, mostly with student or dating-couple samples. Whether avoidant calm is real or hides distress is contested and must be shown as two sides. The strongest material for Zeph is the limitations: attachment is only moderately stable, differs across relationships, is a score not a type, self-report and interview measures barely agree, and the pop "avoidant type" talk goes past the research. Re-run (2026-12-06): four origin routes cleared, all as possibilities from correlational or longitudinal data with small effects (sensitive care over childhood, FC-027; friendships that grew closer or did not, FC-030; maltreatment, especially emotional, FC-031; warm or hostile family and partner relationships, hedged as security, FC-032), each to travel with FC-033 (upbringing explains at most about 29%). The "controlling care" and "father not around" routes were dropped.
 
 ## Claim Ledger
 
@@ -345,6 +345,94 @@
 - Ruling: DO NOT USE
 - Notes: the researcher flagged the "healthy independence" look-alike as their own inference. The item may describe avoidance by FC-001 and contrast it with introversion (FC-017), but must not claim a researched difference from "healthy independence".
 
+### FC-027 — In two studies that followed children into adulthood, people whose mothers gave more sensitive, better-quality care in early childhood were somewhat less avoidant as young adults; the links were small.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: small effects (β = −.12 in the large cohort) and a tiny second sample (36 people); both correlational, so care is linked to later avoidance, not shown to cause it
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031435 | Fraley et al. 2013 (full text, PMC3885143), NICHD SECCYD cohort, up to 707 at age 18: participants "who experienced greater maternal sensitivity over time were less avoidant at age 18 (β = −.12)" for global (RSQ) avoidance; romantic (ECR-R) avoidance likewise linked to decreases in parental sensitivity (β = −.12)
+  - T1 | https://doi.org/10.1177/1948550610389822 | Zayas et al. 2011 (Crossref abstract): "quality of maternal caregiving experienced at 18 months of age predicted" how uncomfortable the same people were "relying on partners and peers (avoidance)" more than 20 years later (mean age 22)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: two separate cohorts and labs. Merges R-17 and R-18. Fraley's sensitivity predictor is the change over childhood (sensitivity that fell over time went with more avoidance), not one early rating; say "care over childhood", not "care at one moment". Zayas's n = 36 comes from Cornell press coverage (T3), not the abstract. Always pair with FC-033 (most variation unexplained) and never word as a cause. Backs the "comfort that often didn't come" origin.
+
+### FC-028 — Controlling care (a carer who steers or takes over rather than following the child's lead) specifically predicts adult avoidance.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: "controlling" is not in the paper's abstract; it comes only from press coverage, and it is unclear whether it is a separate measure or one end of a single caregiving-quality rating
+- Sources:
+  - T1 | https://doi.org/10.1177/1948550610389822 | Zayas et al. 2011 abstract speaks only of "quality of maternal caregiving"; no separate controlling measure named
+  - T3 | https://www.news.cornell.edu/stories/2011/01/mothering-styles-predict-nature-adult-relationships | press release describes the care as "sensitive, non-controlling"; context only
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: researcher's doubt (1) upheld. Full paper not obtained; the press wording cannot carry a separate origin. Merged into FC-027 as "better-quality care"; the "care that was more controlling than tuned-in" route is dropped.
+
+### FC-029 — Not living consistently with one's father is linked to being more avoidant as a young adult.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one cohort, a very small effect (β = .08), and it held only for avoidance in close relationships in general, not romantic avoidance
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031435 | Fraley et al. 2013 full text: individuals "who did not live consistently with their fathers were more likely to be avoidant than those who did (β = .08)" for global avoidance (r = .17 on its own); for romantic (ECR-R) avoidance the father-absence coefficient was not significant (β = −.02)
+  - T1 | https://doi.org/10.1177/0146167213491503 | Fraley & Heffernan 2013 (abstract): parental divorce linked mainly to insecure attachment with parents in adulthood, not with romantic partners or friends
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: too small and too narrow to offer someone as a reason for how they are; Fraley & Heffernan suggests the link shows with parents, not partners. Drop the "a parent who wasn't consistently around" origin.
+
+### FC-030 — In a large US cohort followed from birth, the strongest predictor of being less avoidant at 18 was a best friendship that grew closer over childhood; lower social skills in childhood also went with more avoidance.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one cohort (NICHD SECCYD, up to 707 people), correlational; effects are modest and other routes were not ruled out
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031435 | Fraley et al. 2013 full text: those who "experienced an increasingly high-quality best friendship over time (β = −.33) were less likely to be avoidant at age 18"; romantic avoidance β = −.41 for friendship-quality change; social competence early (β = −.11) and rising (β = −.11) predicted less global avoidance
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: β values checked by me in the full text (BioC copy of PMC3885143), not only from the summary; they match. Researcher's doubt (2) cleared. Partly echoed by FC-014. Word as "friendships that drifted or stayed shallow can go with…", never as a cause. Backs the "friendships that drifted" origin.
+
+### FC-031 — A meta-analysis of 211 studies (82,376 people) found childhood maltreatment linked to adult attachment avoidance (r = .20) and anxiety (r = .23), with stronger links for emotional maltreatment.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: maltreatment in such studies is very likely recalled in adulthood by questionnaire, and the data are mainly cross-sectional, so it is a link, not proof of cause; only the abstract was read
+- Sources:
+  - T1 | https://doi.org/10.1177/15248380261455767 | Li et al. 2026, Trauma, Violence, & Abuse (Crossref abstract): 1,304 effect sizes, 228 samples, 211 studies, 82,376 participants; maltreatment correlated with anxiety r = 0.23 and avoidance r = 0.20; stronger for emotional maltreatment and multidimensional measures
+  - T1 | https://doi.org/10.1177/08862605221140039 | Höltge et al. 2022 (Crossref abstract): one cross-sectional retrospective online survey of 604 former members of fundamentalist Christian communities; only emotional maltreatment linked directly to insecure attachment, emotional neglect to avoidance
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: researcher's doubt (3) partly upheld. Höltge et al. is likely among the meta-analysis's studies, so not independent. The "emotional maltreatment stronger" result in the abstract is for attachment overall, not avoidance alone; do not say emotional neglect specifically leads to avoidance (one unusual sample). Word the origin as "being ignored, brushed off or treated harshly, especially emotionally, is linked to…". The meta-analysis authors' "enduring impact" is causal wording the design cannot carry; do not repeat it. Backs the "feelings that were ignored or put down" origin.
+
+### FC-032 — Warm, sensitive family interactions observed in the teens were linked to more secure romantic attachment at 25 and 27, and warm, low-hostility interactions with a partner at 25 predicted more security at 27.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: measured overall attachment security, not avoidance on its own; one rural, mostly white Iowa sample (about 269 people with the same partner at both ages)
+- Sources:
+  - T1 | https://doi.org/10.1037/a0012506 | Dinero et al. 2008 (full text, PMC2689376): observer-rated warmth and sensitivity in family conversations at 15–16 related to self-reported (RSQ) security; romantic warmth and low hostility at 25 predicted security at 27 controlling for security at 25
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: longitudinal and observer-rated, which is stronger than self-report alone, but the outcome is security. If it backs an origin, say "less secure" or "less at ease relying on others", not "more avoidant", and keep it a possibility. Also supports FC-013 / FC-014 (later relationships matter).
+
+### FC-033 — Upbringing explains only part of adult avoidance: in the large US cohort, all the early experiences studied together explained at most about 29% of the variation, so most of it is not accounted for by early life.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one cohort; the figure depends on which predictors were measured (with anxiety added as a covariate the model reached 41%)
+- Sources:
+  - T1 | https://doi.org/10.1037/a0031435 | Fraley et al. 2013 full text: "Collectively, the antecedents we examined explained, at most, 29% of the variation in global avoidance"; the authors call the associations "relatively small" and say adult attachment differences are not "largely" set by these experiences
+- Corroboration: none
+- Ruling: use
+- Notes: quote checked by me in the full text. Should go with every origin. Never say "childhood doesn't matter" either (FC-014).
+
 ## Do-Not-Assert List
 
 - FC-010: do not say avoidance is more linked to low satisfaction and support and anxiety more to conflict; unverified.
@@ -359,6 +447,11 @@
 - Do not attribute the "anxious–avoidant trap" or other specific advice to *Attached*; not read.
 - Do not say the Overall et al. 2013 couples were from New Zealand.
 - Do not state sample sizes for Fraley & Shaver 1997, Carvallo & Gabriel 2006 or Fraley et al. 2015; not in the abstracts read.
+- FC-028: do not name "controlling" care as its own origin; only press coverage says it.
+- FC-029: do not offer a father not living at home as a reason for someone's avoidance.
+- Never word an origin as a cause ("made you avoidant", "because your mother…"); origins are links (FC-027, FC-030, FC-031, FC-032), always with FC-033.
+- Do not say emotional neglect specifically leads to avoidance (and abuse to anxiety); one unusual sample (FC-031).
+- Do not say FC-032 measured avoidance; it measured overall security.
 
 ## Corrections to the Research
 
@@ -372,9 +465,15 @@
 - S1 tier: the published chapter is 10.1016 (T1 in the map); the UC Davis draft is a container copy.
 - S2 / S4: labs.psychology.illinois.edu written at the tier of the work each page holds (T2 chapter abstract, T1 ECR-R items), not T4.
 - R-01 definition is single-network (Shaver and colleagues), so it is Supported, not Solid.
+- R-17 / R-18: merged as FC-027. Fraley et al.'s maternal-sensitivity predictor is change over childhood, and it held for romantic avoidance too (β = −.12); Zayas et al.'s abstract says "quality of maternal caregiving", not "sensitive"; n = 36 is from press only.
+- Origin "care that was more controlling": dropped (FC-028); "non-controlling" appears only in press coverage.
+- R-19: father absence predicted global avoidance only (β = .08); for romantic avoidance it was not significant (β = −.02). Ruled DO NOT USE (FC-029).
+- R-20: β values confirmed in the full text; friendship-quality change also predicted romantic avoidance (β = −.41).
+- R-21: Höltge et al. is likely inside the meta-analysis, so corroboration is same-origin; "stronger for emotional maltreatment" is for attachment overall.
+- R-23: "at most 29%" confirmed verbatim; with anxiety as a covariate the global-avoidance model reached R² = .41.
 
 ## Green-Light
 
-- use: FC-001, FC-002, FC-015, FC-016
-- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-011, FC-012, FC-013, FC-014, FC-017, FC-018, FC-019, FC-020
+- use: FC-001, FC-002, FC-015, FC-016, FC-033
+- use with hedge: FC-003, FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-011, FC-012, FC-013, FC-014, FC-017, FC-018, FC-019, FC-020, FC-027, FC-030, FC-031, FC-032
 - limitation only: FC-021, FC-022, FC-023, FC-024
