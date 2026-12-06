@@ -92,3 +92,8 @@ Before changing any prompt, start from the prompt as it is on prod, plus the cha
 - **Linking none:** the issue says "linking one shown entry, or none"; GRILL D4 and the acceptance criteria say none fits means no Formulation. Built per D4: a Formulation always links one entry; with none, Zeph says so and offers practices.
 - **Limits:** if the Reply Plan's quote isn't word for word in their texts, "another time" keeps no Observation and makes no Understand Journey (logged), and "now" tells the reply Zeph wants to think more. An Observation kept at once makes the Intelligence backfill skip that Conversation (`exist_for_conversation`), which only matters for a backfill run later. The made-at-once Formulation skips the Exploring-at-once limit and the open-per-User limit, since the User asked.
 - **Struggling:** a struggling Act User isn't shown the direct-ask section (D27: listen first; the issue doesn't say). Their ask gets today's reply.
+
+## Completion
+
+- Completed: 2026-12-06
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed. Code: `c3b62849` (direct ask in the Reply Plan, Formulation made at once, Understand Journey for another time, Act Journey at pick a practice, hear a theory, migration, docs), `2dd94044` (code review fixes), `e8f36522` (fixes found in /run: words kept at once are the Conversation's own Observations, the choice offered is shown to later Reply Plans, none fits is part of the plan), `fceba966` (after rebase on issue 07: migration 0147, Understand steps beside Reflect ones, Home shows an Understand Journey), `275d8443` (07's prompt fixture kept in place). Close-out: `470d12ef` (evidence, criteria ticked, issue archived).
