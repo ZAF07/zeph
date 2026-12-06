@@ -44,7 +44,7 @@ PREVIOUS_SEED_HASHES = {
 
 
 def upgrade() -> None:
-    """Add the Follow-up table and the two step columns; reload the prompt."""
+    """Add the Follow-up table and the two step columns; reload two prompts."""
     op.execute(
         "ALTER TABLE journey_steps "
         "ADD COLUMN follow_up_held boolean NOT NULL DEFAULT false, "

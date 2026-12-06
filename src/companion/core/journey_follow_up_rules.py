@@ -9,10 +9,18 @@ Mid-Conversation it waits to be woven into a reply.
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from uuid import UUID, uuid4
 
 from companion.core.check_in_decision import REFUSED_CHECK_IN_RETRY_GAP
 from companion.core.journey_rules import STEP_NAMES
-from companion.core.models import CheckInSettings, Conversation, Journey, JourneyStep
+from companion.core.models import (
+    CheckInSettings,
+    Conversation,
+    Formulation,
+    Journey,
+    JourneyFollowUp,
+    JourneyStep,
+)
 from companion.core.timing import is_open
 
 
@@ -110,3 +118,40 @@ def describe_covered(
     """
     about = f", on the possible reason: {hypothesis}" if hypothesis else ""
     return f"{journey.stage.value.capitalize()}, step {STEP_NAMES[step.step]}{about}"
+
+
+def new_follow_up(
+    journey: Journey,
+    step: JourneyStep,
+    formulation: Formulation | None,
+    decided_at: datetime,
+    message: str | None = None,
+    conversation_id: UUID | None = None,
+) -> JourneyFollowUp:
+    """Make a Journey Follow-up, sent on its own or woven into a reply.
+
+    Args:
+        journey: Its Journey.
+        step: Its step.
+        formulation: The Journey's Formulation; None for none.
+        decided_at: When it was sent, or woven in.
+        message: The message sent on its own; None when woven in.
+        conversation_id: The Conversation it was woven into; None for one
+            sent on its own.
+
+    Returns:
+        The Follow-up, with what it covered; woven in when it has no
+        message.
+    """
+    return JourneyFollowUp(
+        id=uuid4(),
+        user_id=journey.user_id,
+        journey_step_id=step.id,
+        covered=describe_covered(
+            journey, step, formulation.hypothesis if formulation else None
+        ),
+        decided_at=decided_at,
+        message=message,
+        woven_in=message is None,
+        conversation_id=conversation_id,
+    )

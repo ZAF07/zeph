@@ -206,6 +206,39 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         )
 
 
+def step_time_is_still(
+    connection: Connection, step_id: UUID, read_at: datetime
+) -> bool:
+    """Lock a step and say whether its agreed time is still the one read.
+
+    Args:
+        connection: The transaction.
+        step_id: The step.
+        read_at: Its agreed time as read.
+
+    Returns:
+        True if the step is still there with that time.
+    """
+    scheduled_at = connection.execute(
+        select(journey_steps.c.scheduled_at)
+        .where(journey_steps.c.id == step_id)
+        .with_for_update()
+    ).scalar_one_or_none()
+    return scheduled_at == read_at
+
+
+def delete_follow_up(connection: Connection, follow_up_id: UUID) -> None:
+    """Delete one Follow-up in an open transaction.
+
+    Args:
+        connection: The transaction.
+        follow_up_id: The Follow-up.
+    """
+    connection.execute(
+        delete(journey_follow_ups).where(journey_follow_ups.c.id == follow_up_id)
+    )
+
+
 class PostgresJourneyRepository:
     """Stores each User's Journeys, their steps and their asks in Postgres."""
 
@@ -435,7 +468,7 @@ class PostgresJourneyRepository:
     def add_follow_up(
         self, follow_up: JourneyFollowUp, journey: Journey, read_at: datetime
     ) -> bool:
-        """Save a Follow-up about to be sent, with its step started, at once.
+        """Save a Follow-up, sent on its own or woven in, with its step started.
 
         Args:
             follow_up: The Follow-up.
@@ -484,17 +517,6 @@ class PostgresJourneyRepository:
                 delete(journey_follow_ups).where(
                     journey_follow_ups.c.id == follow_up_id
                 )
-            )
-
-    def add_woven_follow_up(self, follow_up: JourneyFollowUp) -> None:
-        """Keep a Follow-up a reply wove in mid-Conversation.
-
-        Args:
-            follow_up: The Follow-up, woven in.
-        """
-        with self._database.begin() as connection:
-            connection.execute(
-                insert(journey_follow_ups).values(**follow_up_values(follow_up))
             )
 
     def list_follow_ups_for_users(
@@ -568,24 +590,3 @@ class PostgresJourneyRepository:
                 .returning(*journey_follow_ups.c)
             ).one_or_none()
         return follow_up_from_row(row) if row is not None else None
-
-
-def step_time_is_still(
-    connection: Connection, step_id: UUID, read_at: datetime
-) -> bool:
-    """Lock a step and say whether its agreed time is still the one read.
-
-    Args:
-        connection: The transaction.
-        step_id: The step.
-        read_at: Its agreed time as read.
-
-    Returns:
-        True if the step is still there with that time.
-    """
-    scheduled_at = connection.execute(
-        select(journey_steps.c.scheduled_at)
-        .where(journey_steps.c.id == step_id)
-        .with_for_update()
-    ).scalar_one_or_none()
-    return scheduled_at == read_at

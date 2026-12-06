@@ -1069,7 +1069,7 @@ class CheckInService:
         if isinstance(plan, SkipForDailyLimit):
             self._skip_for_daily_limit(snapshot.user, plan, now)
         elif isinstance(plan, SkipForFollowUp):
-            self._skip_for_follow_up(snapshot, plan, now)
+            self._skip_for_follow_up(snapshot.user, plan, now)
         elif isinstance(plan, AskAboutFewer):
             self._ask_about_fewer(snapshot.user, plan, fewer_message, now)
         elif isinstance(plan, AskModel):
@@ -1211,7 +1211,7 @@ class CheckInService:
         )
 
     def _skip_for_follow_up(
-        self, snapshot: UserSnapshot, plan: SkipForFollowUp, now: datetime
+        self, user: User, plan: SkipForFollowUp, now: datetime
     ) -> None:
         """Record a Skipped Check-in: a Journey Follow-up went out within the window.
 
@@ -1219,13 +1219,11 @@ class CheckInService:
         it.
 
         Args:
-            snapshot: The due User, as read for this tick.
-            plan: Their next Due Time.
+            user: The due User, as read for this tick.
+            plan: Their next Due Time and the window.
             now: The current time.
         """
-        user = snapshot.user
-        window = snapshot.settings.get(JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW)
-        hours = int(window.total_seconds() // 3600)
+        hours = int(plan.window.total_seconds() // 3600)
         skipped = CheckIn(
             id=uuid4(),
             user_id=user.id,
@@ -1431,7 +1429,7 @@ class CheckInService:
         due_curiosities: list[Curiosity],
         last_talked_at: datetime | None,
         unfinished_aim: HeldAim | None,
-        recent_follow_ups: Sequence[JourneyFollowUp] = (),
+        recent_follow_ups: Sequence[JourneyFollowUp],
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
 

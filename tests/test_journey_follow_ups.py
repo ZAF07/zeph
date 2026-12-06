@@ -457,3 +457,44 @@ def test_a_reply_plan_wont_take_a_held_step_twice_after_it_was_sent(
     shown = reply_plan_sees(world.client, world.chat_model, "hi")
 
     assert FOLLOW_UP_DUE not in shown
+
+
+def test_a_follow_up_sent_while_a_reply_is_planned_is_not_woven_in_too(
+    world: World,
+) -> None:
+    onboard(world)
+    at = singapore(2, 19)
+    agreed_for(world, at)
+    move_clock_to(world, at)
+
+    def the_job_sends_it_meanwhile() -> None:
+        with world.engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO journey_follow_ups (id, user_id, journey_step_id, "
+                    "covered, decided_at, message) SELECT gen_random_uuid(), "
+                    "j.user_id, s.id, 'Reflect, step Meaning', now(), 'sent' FROM "
+                    "journey_steps s JOIN journeys j ON j.id = s.journey_id "
+                    "WHERE s.step = 'meaning'"
+                )
+            )
+            connection.execute(
+                text(
+                    "UPDATE journey_steps SET scheduled_at = NULL "
+                    "WHERE step = 'meaning'"
+                )
+            )
+
+    world.chat_model.before_next_reply = the_job_sends_it_meanwhile
+
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "back again",
+        journey_step={"number": 1, "raised_by_user": False},
+    )
+
+    [follow_up] = follow_ups(world)
+    assert not follow_up["woven_in"]
+    assert journey_steps(world)["meaning"]["scheduled_at"] is None

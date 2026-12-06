@@ -117,9 +117,11 @@ class SkipForFollowUp:
 
     Attributes:
         next_due_at: Their next Due Time, never before the window ends.
+        window: The Admin-set window, for the skip reason.
     """
 
     next_due_at: datetime
+    window: timedelta
 
 
 @dataclass(frozen=True)
@@ -233,7 +235,8 @@ def decide_check_in(
             next_due_at=max(
                 next_due_after_decision(previous_due_at, facts.last_sent_at, gap, now),
                 follow_up.decided_at + rules.follow_up_window,
-            )
+            ),
+            window=rules.follow_up_window,
         )
     if facts.used_up_daily_message_limit:
         if facts.limit_skip_today:

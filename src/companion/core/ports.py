@@ -1461,7 +1461,7 @@ class JourneyRepository(Protocol):
     def add_follow_up(
         self, follow_up: JourneyFollowUp, journey: Journey, read_at: datetime
     ) -> bool:
-        """Save a Follow-up about to be sent, with its step started, at once.
+        """Save a Follow-up, sent on its own or woven in, with its step started.
 
         Args:
             follow_up: The Follow-up.
@@ -1489,14 +1489,6 @@ class JourneyRepository(Protocol):
 
         Args:
             follow_up_id: The Follow-up.
-        """
-        ...
-
-    def add_woven_follow_up(self, follow_up: JourneyFollowUp) -> None:
-        """Keep a Follow-up a reply wove in mid-Conversation.
-
-        Args:
-            follow_up: The Follow-up, woven in.
         """
         ...
 

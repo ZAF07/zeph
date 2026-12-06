@@ -8,15 +8,13 @@ is sent, so it is never sent twice.
 """
 
 import logging
-from collections.abc import Mapping
 from datetime import datetime
-from uuid import UUID, uuid4
 
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
     SendFollowUp,
     decide_follow_up,
-    describe_covered,
+    new_follow_up,
     retry_after_refusal,
 )
 from companion.core.journey_rules import (
@@ -27,13 +25,13 @@ from companion.core.journey_rules import (
     start_step,
     wait_to_retry_follow_up,
 )
+from companion.core.journeys import formulations_by_id
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChatLine,
     ChatRole,
     Formulation,
     Journey,
-    JourneyFollowUp,
     JourneyStep,
     JourneyStepStatus,
     ModelStep,
@@ -239,18 +237,11 @@ class JourneyFollowUps:
         Raises:
             InvalidFollowUpAnswerError: If the model gave no message.
         """
-        formulation = formulation_of(journey, self._formulations(journey.user_id))
-        message = self._write(snapshot, journey, step, formulation)
-        follow_up = JourneyFollowUp(
-            id=uuid4(),
-            user_id=journey.user_id,
-            journey_step_id=step.id,
-            covered=describe_covered(
-                journey, step, formulation.hypothesis if formulation else None
-            ),
-            decided_at=now,
-            message=message,
+        formulation = formulation_of(
+            journey, formulations_by_id(self._repositories, journey.user_id)
         )
+        message = self._write(snapshot, journey, step, formulation)
+        follow_up = new_follow_up(journey, step, formulation, now, message=message)
         store = self._repositories.journeys
         if step.scheduled_at is None or not store.add_follow_up(
             follow_up, start_step(journey, step.id, now), step.scheduled_at
@@ -270,20 +261,6 @@ class JourneyFollowUps:
             )
         except Exception:
             logger.exception("Could not tell if a Follow-up arrived; it counts as sent")
-
-    def _formulations(self, user_id: UUID) -> Mapping[UUID, Formulation]:
-        """Read a User's Formulations, by ID.
-
-        Args:
-            user_id: The User.
-
-        Returns:
-            Their Formulations, by ID.
-        """
-        return {
-            formulation.id: formulation
-            for formulation in self._repositories.formulations.list_for_user(user_id)
-        }
 
     def _write(
         self,

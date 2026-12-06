@@ -650,7 +650,7 @@ def test_a_check_in_due_within_the_window_after_a_follow_up_is_skipped() -> None
 
     plan = decide_check_in(facts(recent_follow_ups=(sent,)), RULES, NOW)
 
-    assert plan == SkipForFollowUp(next_due_at=NEXT_DUE)
+    assert plan == SkipForFollowUp(next_due_at=NEXT_DUE, window=ONE_DAY)
 
 
 def test_the_skip_keeps_the_next_due_time_until_the_window_ends() -> None:
@@ -658,7 +658,9 @@ def test_the_skip_keeps_the_next_due_time_until_the_window_ends() -> None:
 
     plan = decide_check_in(facts(recent_follow_ups=(sent,)), RULES, NOW)
 
-    assert plan == SkipForFollowUp(next_due_at=NOW + timedelta(hours=24))
+    assert plan == SkipForFollowUp(
+        next_due_at=NOW + timedelta(hours=24), window=ONE_DAY
+    )
 
 
 def test_outside_the_window_the_check_in_model_is_asked() -> None:

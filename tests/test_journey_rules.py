@@ -277,9 +277,12 @@ def offer(
     tier: Tier = Tier.REFLECT,
     struggling: bool = False,
     cap_reached: bool = False,
+    check_ins_paused: bool = False,
 ) -> list[OfferedStep]:
     """The steps a reply may take, as the rules give them."""
-    return steps_to_offer(journeys, tier, NOW, struggling, cap_reached)
+    return steps_to_offer(
+        journeys, tier, NOW, struggling, cap_reached, check_ins_paused
+    )
 
 
 def test_a_started_journeys_next_step_is_offered() -> None:
@@ -430,6 +433,16 @@ def test_taking_a_step_at_its_agreed_time_uses_the_time_up() -> None:
     [offered] = offer([taken], cap_reached=True)
     assert not offered.follow_up_due
     assert offered.only_if_they_raise
+
+
+def test_during_a_check_in_pause_a_time_come_asks_for_a_new_time_not_woven_in() -> None:
+    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+
+    [offered] = offer([due], check_ins_paused=True)
+
+    assert offered.follow_up_due
+    assert offered.ask_new_time
+    assert not is_woven_follow_up(offered, raised_by_user=False)
 
 
 def test_taking_a_step_before_its_agreed_time_keeps_the_time() -> None:

@@ -19,7 +19,7 @@ from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
 )
-from companion.core.journey_follow_up_rules import describe_covered
+from companion.core.journey_follow_up_rules import new_follow_up
 from companion.core.journey_rules import (
     STEP_NAMES,
     WEEK,
@@ -55,7 +55,6 @@ from companion.core.models import (
     FormulationStatus,
     Journey,
     JourneyAsk,
-    JourneyFollowUp,
     JourneyStage,
     LearningAim,
     LearningAimPurpose,
@@ -369,7 +368,7 @@ def describe_offered_step(
     formulation: Formulation | None,
     knowledge: str,
     life_map_known: str,
-    time_zone: str | None = None,
+    time_zone: str | None,
 ) -> str:
     """Write one Journey step as the Reply Plan reads it.
 
@@ -574,6 +573,24 @@ def read_taken_step(value: object, steps: JourneySteps) -> TakenJourneyStep | No
     )
 
 
+def formulations_by_id(
+    repositories: Repositories, user_id: UUID
+) -> dict[UUID, Formulation]:
+    """Read a User's Formulations, by ID.
+
+    Args:
+        repositories: Where Formulations are stored.
+        user_id: The User.
+
+    Returns:
+        Their Formulations, by ID.
+    """
+    return {
+        formulation.id: formulation
+        for formulation in repositories.formulations.list_for_user(user_id)
+    }
+
+
 def journey_cap_reached(
     repositories: Repositories, snapshot: UserSnapshot, now: datetime
 ) -> bool:
@@ -667,13 +684,11 @@ class JourneySteering:
             now,
             struggling,
             journey_cap_reached(self._repositories, snapshot, now),
+            snapshot.user.check_ins.is_paused_at(now),
         )
         if not offered:
             return NO_JOURNEY_STEPS
-        formulations = {
-            formulation.id: formulation
-            for formulation in self._repositories.formulations.list_for_user(user_id)
-        }
+        formulations = formulations_by_id(self._repositories, user_id)
         ordered = order_steps(offered, self._closeness(offered, formulations, means))
         knowledge = self._knowledge(snapshot, ordered, formulations)
         life_map_known = self._life_map_known(user_id)
@@ -704,7 +719,9 @@ class JourneySteering:
 
         A step Zeph brought up because its agreed time had come is also kept
         as a Follow-up woven into the reply, so it isn't sent on its own and
-        Check-ins don't ask it again.
+        Check-ins don't ask it again. Both are saved only if the step's time
+        is still the one read: if the scheduled job sent it meanwhile, that
+        Follow-up stands and nothing more is saved.
 
         Args:
             snapshot: The User the reply went to.
@@ -730,32 +747,22 @@ class JourneySteering:
         journey = start_step(offered.journey, offered.step.id, now)
         if taken.raised_by_user:
             journey = apply_user_raised(journey, now)
-        self._repositories.journeys.save(journey)
-        if is_woven_follow_up(offered, taken.raised_by_user):
-            formulation = formulation_of(
+        store = self._repositories.journeys
+        if not is_woven_follow_up(offered, taken.raised_by_user):
+            store.save(journey)
+            return
+        follow_up = new_follow_up(
+            offered.journey,
+            offered.step,
+            formulation_of(
                 offered.journey,
-                {
-                    item.id: item
-                    for item in self._repositories.formulations.list_for_user(
-                        snapshot.user.id
-                    )
-                },
-            )
-            self._repositories.journeys.add_woven_follow_up(
-                JourneyFollowUp(
-                    id=uuid4(),
-                    user_id=snapshot.user.id,
-                    journey_step_id=offered.step.id,
-                    covered=describe_covered(
-                        offered.journey,
-                        offered.step,
-                        formulation.hypothesis if formulation else None,
-                    ),
-                    decided_at=now,
-                    woven_in=True,
-                    conversation_id=conversation_id,
-                )
-            )
+                formulations_by_id(self._repositories, snapshot.user.id),
+            ),
+            now,
+            conversation_id=conversation_id,
+        )
+        if offered.step.scheduled_at is not None:
+            store.add_follow_up(follow_up, journey, offered.step.scheduled_at)
 
     def _closeness(
         self,

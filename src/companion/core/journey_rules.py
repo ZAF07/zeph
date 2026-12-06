@@ -252,6 +252,18 @@ def with_step(
     return changed
 
 
+def clear_follow_up(step: JourneyStep) -> JourneyStep:
+    """Clear any hold or retry wait of a step's Follow-up.
+
+    Args:
+        step: The step.
+
+    Returns:
+        The step neither held nor waiting to retry.
+    """
+    return replace(step, follow_up_held=False, follow_up_retry_at=None)
+
+
 def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
     """Mark a step in progress, as a reply or Follow-up takes it.
 
@@ -270,16 +282,16 @@ def start_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
         journey,
         step_id,
         now,
-        lambda step: replace(
-            step,
-            status=JourneyStepStatus.IN_PROGRESS,
-            scheduled_at=(
-                step.scheduled_at
-                if step.scheduled_at is not None and step.scheduled_at > now
-                else None
-            ),
-            follow_up_held=False,
-            follow_up_retry_at=None,
+        lambda step: clear_follow_up(
+            replace(
+                step,
+                status=JourneyStepStatus.IN_PROGRESS,
+                scheduled_at=(
+                    step.scheduled_at
+                    if step.scheduled_at is not None and step.scheduled_at > now
+                    else None
+                ),
+            )
         ),
     )
 
@@ -303,12 +315,8 @@ def schedule_step(
         journey,
         step_id,
         now,
-        lambda step: replace(
-            step,
-            status=JourneyStepStatus.IN_PROGRESS,
-            scheduled_at=at,
-            follow_up_held=False,
-            follow_up_retry_at=None,
+        lambda step: clear_follow_up(
+            replace(step, status=JourneyStepStatus.IN_PROGRESS, scheduled_at=at)
         ),
     )
 
@@ -351,14 +359,14 @@ def reach_step(
         journey,
         step_id,
         now,
-        lambda step: replace(
-            step,
-            status=JourneyStepStatus.REACHED,
-            reached_at=now,
-            scheduled_at=None,
-            follow_up_held=False,
-            follow_up_retry_at=None,
-            outcome=outcome,
+        lambda step: clear_follow_up(
+            replace(
+                step,
+                status=JourneyStepStatus.REACHED,
+                reached_at=now,
+                scheduled_at=None,
+                outcome=outcome,
+            )
         ),
     )
     return replace(reached, brush_offs=0)
@@ -379,12 +387,8 @@ def skip_step(journey: Journey, step_id: UUID, now: datetime) -> Journey:
         journey,
         step_id,
         now,
-        lambda step: replace(
-            step,
-            status=JourneyStepStatus.SKIPPED,
-            scheduled_at=None,
-            follow_up_held=False,
-            follow_up_retry_at=None,
+        lambda step: clear_follow_up(
+            replace(step, status=JourneyStepStatus.SKIPPED, scheduled_at=None)
         ),
     )
 
@@ -596,7 +600,11 @@ def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:
 
 
 def offered_step_of(
-    journey: Journey, tier: Tier, now: datetime, cap_reached: bool
+    journey: Journey,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    check_ins_paused: bool,
 ) -> OfferedStep | None:
     """Say whether a reply may take a Journey's next step, and on what terms.
 
@@ -605,6 +613,8 @@ def offered_step_of(
         tier: The User's Tier.
         now: The current time.
         cap_reached: Whether Zeph used up its weekly asks.
+        check_ins_paused: Whether the User paused Check-ins: then a time
+            come is held, and the reply asks for a new one instead.
 
     Returns:
         The offered step; None for a Journey ended, paused after a "no",
@@ -637,7 +647,7 @@ def offered_step_of(
         step=step,
         only_if_they_raise=held or (cap_reached and not follow_up_due),
         follow_up_due=follow_up_due,
-        ask_new_time=follow_up_due and step.follow_up_held,
+        ask_new_time=follow_up_due and (step.follow_up_held or check_ins_paused),
     )
 
 
@@ -647,6 +657,7 @@ def steps_to_offer(
     now: datetime,
     struggling: bool,
     cap_reached: bool,
+    check_ins_paused: bool,
 ) -> list[OfferedStep]:
     """List the Journey steps a reply may take.
 
@@ -656,6 +667,7 @@ def steps_to_offer(
         now: The current time.
         struggling: Whether the User is struggling: then none is offered.
         cap_reached: Whether Zeph used up its weekly asks.
+        check_ins_paused: Whether the User paused Check-ins.
 
     Returns:
         One offered step per Journey that has one, in the Journeys' order.
@@ -665,7 +677,12 @@ def steps_to_offer(
     return [
         offered
         for journey in journeys
-        if (offered := offered_step_of(journey, tier, now, cap_reached)) is not None
+        if (
+            offered := offered_step_of(
+                journey, tier, now, cap_reached, check_ins_paused
+            )
+        )
+        is not None
     ]
 
 
