@@ -15,7 +15,7 @@
   "version": {
     "definition": "Small things people do, out loud or in their head, during or around a situation they fear, to stop a feared outcome or to feel less afraid, often while still staying in the situation (like rehearsing lines or avoiding eye contact). It is the purpose that makes it one: the same act can be ordinary coping, and fully staying away from the situation is usually called avoidance instead.",
     "explanation": "From the inside, these habits feel like sensible ways to get through: prepare every word, keep quiet, sit by the door, check once more. People usually see them as helpful and use them to try to feel less afraid. Zeph could explore what the person is afraid would happen without the habit, whether they believe the habit is what kept it from happening, and whether a situation they have faced many times still feels just as scary. The aim is to understand the habit with them, not to tell them to drop it.",
-    "mechanism": "In the short term the habit feels helpful and seems to prevent the feared outcome. Researchers think it keeps fear going in two ways: when nothing bad happens, the person credits the habit (\"I only got through because I rehearsed\") rather than learning the situation was safer than feared; and doing the habit may itself signal that the situation is dangerous. In social situations, the quieter holding-back kinds can also make someone seem more distant, at least in short lab conversations. The crediting step has been tested directly only rarely.",
+    "mechanism": "In the short term the habit feels helpful and seems to prevent the feared outcome. Researchers think it keeps fear going in two ways: when nothing bad happens, the person credits the habit (\"I only got through because I rehearsed\") rather than learning the situation was safer than feared; and doing the habit may itself signal that the situation is dangerous. In social situations, the quieter holding-back kinds can also make someone seem more anxious and less likeable to the other person, at least in short lab conversations. The crediting step has been tested directly only rarely.",
     "components": [],
     "indicators": [
       "rehearses exactly what to say before a call, meeting or party, then says it only went fine \"because I prepared\"",
@@ -38,7 +38,8 @@
       "The one study in ordinary students that tried to cut safety behaviours found no benefit, and hinted some felt more anxious. Zeph should not promise that dropping a habit will lower anxiety.",
       "Often confused with avoidance (not going at all, or leaving). The two overlap; safety behaviours are usually the subtler acts done while staying.",
       "The finding that it can make someone seem less likeable applies only to holding-back kinds (talking less, keeping still) in short lab chats. Zeph should never say a person's habits make others dislike them.",
-      "Most evidence comes from small studies of people with strong social fears, panic, contamination fears or phobias. Using these habits is not a sign of an anxiety problem, and a match is a possibility to explore, not a fact about the person."
+      "Most evidence comes from small studies of people with strong social fears, panic, contamination fears or phobias. Using these habits is not a sign of an anxiety problem, and a match is a possibility to explore, not a fact about the person.",
+      "Little is known about how this develops. Researchers haven't really studied how people come to use these habits; no studies were found, which is not the same as showing there is nothing to find. So Zeph never suggests or guesses where a person's safety habits came from. It never blames their parents or upbringing, and never says the habits started with a first panic attack or a first bad experience."
     ],
     "aliases": [
       "safety behaviors",
@@ -47,8 +48,10 @@
       "subtle avoidance",
       "just-in-case habits"
     ],
-    "content": {}
+    "content": {},
+    "origins": []
   },
+  "links": {},
   "sources": [
     {
       "key": "blakey-abramowitz-2016",
@@ -299,6 +302,45 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Cognitive Behaviour Therapy"
+      }
+    },
+    {
+      "key": "leigh-clark-2018",
+      "title": "Understanding Social Anxiety Disorder in Adolescents and Improving Treatment Outcomes: Applying the Cognitive Model of Clark and Wells (1995)",
+      "authors": [
+        "Eleanor Leigh",
+        "David M. Clark"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1007/s10567-018-0258-5",
+      "url": "https://doi.org/10.1007/s10567-018-0258-5",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Child and Family Psychology Review"
+      }
+    },
+    {
+      "key": "evans-2021",
+      "title": "Safety behaviours in social anxiety: An examination across adolescence",
+      "authors": [
+        "Rachel Evans",
+        "Kenny Chiu",
+        "David M. Clark",
+        "Polly Waite",
+        "Eleanor Leigh"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2021.103931",
+      "url": "https://doi.org/10.1016/j.brat.2021.103931",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
       }
     }
   ],
@@ -670,10 +712,36 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Little is known about how safety behaviours develop. A 2018 review found no studies yet of what shapes their use as young people grow up, and later work compares age groups at one time rather than tracing routes from earlier life. No evidence was found; that is not proof there is none.",
+      "scope": "Research on social anxiety in young people, mostly from one Oxford group; nothing comparable was found for panic or contamination fears.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests mainly on one 2018 statement, and the re-run search was not a full systematic search, so say \"little is known\", never \"there is no research\"."
+      ],
+      "evidence": [
+        {
+          "source": "leigh-clark-2018",
+          "stance": "supports",
+          "source_locator": "Section \"Use of Safety Behaviours\"",
+          "evidence_summary": "States that no studies had yet looked at developmental influences on the use of safety behaviours in young people.",
+          "source_excerpt": "developmental influences on the use of safety behaviours"
+        },
+        {
+          "source": "evans-2021",
+          "stance": "supports",
+          "source_locator": "Abstract (design)",
+          "evidence_summary": "Compares safety behaviours across age groups in adolescence at one point in time; an age difference, not a route from earlier life.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T11:18:44.657464+00:00"
+    "approved_at": "2026-12-06T02:34:58.852109+00:00"
   }
 }

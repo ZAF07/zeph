@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 14 Contested: 1 Thin: 4 Myth: 0
-- Tier distribution: T1=47 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
+- Solid: 2 Supported: 15 Contested: 1 Thin: 6 Myth: 0
+- Tier distribution: T1=52 T2=0 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0
 - Overall: Enough cleared material for an honest item. The definition is solid across three independent labs (UNC, UBC, Milwaukee) plus the Oxford originators. The "it keeps fear going" mechanism is supported by small experiments, but the exact step ("I credit the behaviour") has been tested directly only rarely, and whether safety behaviours must be dropped is genuinely contested. Nearly all evidence is from social anxiety, panic/agoraphobia, contamination fear and specific phobia, often in clinical or high-anxiety samples; applying it to an ordinary adult's everyday nerves is an extrapolation the item must say out loud. The one study in ordinary students that tried to cut safety behaviours did not help.
+- Re-run (2026-12-06, origins): **no origin route survives (0 routes).** Research has studied what safety behaviours do once in use, not how a person comes to use them; a 2018 review says no developmental studies existed, and nothing found since fills the gap. The researcher's doubtful candidate (Gerull & Rapee 2002, toddlers avoiding a toy after a mother's fearful face) is fear learning, a neighbouring idea, and is ruled DO NOT USE (FC-024). The parent and age-shift proposals are ruled DO NOT USE (FC-023). Per the owner's rule, no weak route is cleared to reach 2; FC-022 is the green-lit limitation that little is known about how this develops.
 
 ## Claim Ledger
 
@@ -286,6 +287,44 @@
 - Ruling: use
 - Notes: This is the correction for the pop-psych drift "any habit that makes you feel safe is a harmful safety behaviour". No T5–T6 source for that drift was traced, so it is recorded as a limitation, not a Myth claim. It also confirms the researcher's "real vs unlikely threat" synthesis, which Blakey & Abramowitz state directly.
 
+### FC-022 — Little is known about how this develops: a 2018 review of social anxiety in young people found no studies yet of what shapes the use of safety behaviours as people grow up, and the later work found compares age groups at one point in time rather than tracing routes from earlier life. That means no evidence was found, not that it has been shown there is nothing to find.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: rests mainly on one 2018 statement, scoped to social anxiety in young people; the re-run search was not a systematic database search, and nothing comparable was found for panic or contamination safety behaviours
+- Sources:
+  - T1 | https://doi.org/10.1007/s10567-018-0258-5 | Leigh & Clark 2018, read by me in the PMC full text (PMC6447508), section "Use of Safety Behaviours": "there are as yet no studies examining the putative sub-types of safety behaviours, their effects amongst adolescents or developmental influences on the use of safety behaviours"
+  - T1 | https://doi.org/10.1016/j.brat.2021.103931 | Evans et al. 2021: a same-time comparison across adolescence (older teens reported more impression-management safety behaviours); an age difference, not an earlier-life route. I could not open the full text (PMC and repository bot walls); design taken from the researcher's reading plus search-result summaries
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: R-15. Both sources come from the same Oxford group (Leigh, Clark). The hedge: say "little is known" or "researchers haven't really studied this", never "there is no research" or "it has no known cause". Chiu et al. 2021 (S27) was not opened by me and is not cited: per the researcher it uses safety behaviours only as a predictor of later anxiety, which is the maintenance direction, not an origin. This is the required "Little is known about how this develops" limitation for the empty `origins` field.
+
+### FC-023 — Two ideas about where safety behaviours come from are untested proposals: that parents who step in for a shy child act as the child's "proxy safety behaviours", and that young people move from avoidance towards impression management as they grow.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: both ideas are one review's proposals; the age idea has since had only one cross-sectional look (Evans et al. 2021), so "untested" is no longer quite right for it
+- Sources:
+  - T1 | https://doi.org/10.1007/s10567-018-0258-5 | read by me (PMC6447508): "Parental behaviours will become proxy safety behaviours for the young person" (Parenting Factors section), with "These proposals provide a number of testable hypotheses that have not yet been examined"; the age shift is described only as "conceivable"
+  - T1 | https://doi.org/10.1016/j.brat.2021.103931 | later tested the age part, cross-sectionally only
+- Corroboration: same-origin
+- Ruling: DO NOT USE
+- Notes: R-16. Accurate as a statement about the literature, but no claim about parents or age-shifts reaches the item, so there is nothing for it to qualify, and naming the parent idea in the item risks Zeph raising "maybe your parents did this" with a User. FC-022 already carries "little is known". Also slightly wrong as drafted: the age part is no longer wholly untested.
+
+### FC-024 — Safety-seeking can be learned from a parent early in life: toddlers avoided a novel toy (a rubber snake or spider) more after seeing their mother react to it with a fearful or negative face.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the study measured a toddler's fear and avoidance of a novel object minutes after a lab demonstration; it never measured safety behaviours (subtle in-situation acts to prevent a feared disaster), lasting habits, or adults
+- Sources:
+  - T1 | https://doi.org/10.1016/s0005-7967(01)00013-4 | Gerull & Rapee 2002. I could not open it (Elsevier redirect; PubMed cookie wall). Secondary summaries: about 30 toddlers, rubber snake and spider paired with the mother's negative or positive face; more fear and avoidance after negative faces. Read as support for modelling as one route to early fear learning
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Researcher's doubt, ruled: this is a neighbouring idea (fear learning and object avoidance by modelling), not this pattern. FC-005 says early accounts count avoidance as a form of safety-seeking, but the overlap runs one way: the item's subject is the subtler acts done while staying in the situation, and a toddler not approaching a toy is plain avoidance of a learned fear. Stretching FC-005 to turn every fear-learning study into a safety-behaviour origin would clear a weak route to reach a count. Caution for anyone re-checking: the Macquarie "Maternal modeling and the acquisition of fear and avoidance in toddlers" page (71 toddlers, fear-relevant and fear-irrelevant objects) is the follow-up by Dubi et al. 2008, not this paper. Same ruling for infant social-referencing, Askew & Field vicarious-learning and parental-overprotection studies, none of which measured safety behaviours.
+
 ## Do-Not-Assert List
 
 - FC-014: do not say McManus et al. (2008) showed partners found safety-behaviour users less likeable; it is second-hand only. Use FC-013.
@@ -297,6 +336,12 @@
 - Do not state that Deacon & Maack found no change in general anxiety; not verified.
 - Do not cite Salkovskis 1991, the Clark & Wells 1995 chapter, NICE CG159, Kobori & Salkovskis 2013, Rachman 1984 or Helbig-Lang & Petermann 2010 as having been read; none was opened by me.
 - Do not treat using safety behaviours as a sign of an anxiety disorder; no diagnosis.
+
+- FC-022: never say "there is no research" or "no one knows" as a proven absence; say little is known, or researchers haven't really studied it.
+- FC-023: never suggest a User's parents, upbringing or childhood caused their safety behaviours; the parent idea is an untested proposal.
+- FC-024: never offer Gerull & Rapee (2002) or other fear-learning, social-referencing or overprotection studies as where safety behaviours come from.
+- Never say safety behaviours usually start during a first panic attack or a first bad experience; that is clinical theory with no developmental data (Salkovskis 1991, not read).
+- Never guess for a User where their safety habits came from.
 
 ## Corrections to the Research
 
@@ -313,7 +358,15 @@
 - Myth 1 ("must stop all at once") is folded into FC-017 as a contested clinical rule, not a Myth. Myth 2 is the mechanism (FC-006). Myth 3 is recorded as limitation FC-021.
 - S15, S17, S20, S21, S23 dropped as uncited (not read).
 
+- Re-run R-15 to FC-022, use with hedge: confirmed in the Leigh & Clark PMC full text; reworded so "no studies found" cannot read as "proved there are none". S27 dropped (not opened by me; maintenance direction anyway).
+- Re-run R-16 to FC-023, DO NOT USE: the quote is real, but the age part was later looked at cross-sectionally (Evans 2021), so "untested" is only right for the parent part; and with no parent claim in the item there is nothing for it to qualify.
+- Re-run flag on Gerull & Rapee 2002 (S26) to FC-024, DO NOT USE: researcher's exclusion confirmed. Could not open the paper; a Macquarie summary page that looks like it is actually Dubi et al. 2008. Either way the outcome is object fear and avoidance, not safety behaviours.
+- Re-run: the other rejected candidates (Deacon & Maack 2008, lab avoidance-learning tasks, Chiu 2021, Salkovskis 1991) are rightly excluded; they show maintenance or are theory.
+- Result of the re-run: zero origin routes.
+- Targeted philosophy and mindfulness origin search (2026-12-06), R-17 to R-20: R-17 (Aristotle, NE II.1–2) DO NOT USE as an origin: it is about running from danger (avoidance, a neighbouring idea the item keeps separate), and the T2 reading (SEP) supports only a general habit-forms-character reading. R-18 (Seneca, Letter 13 / On Providence 4) DO NOT USE: no scholarly (T2) reading was found, so it fails the primary-plus-reading bar. R-19 (Epictetus, Discourses 2.1) DO NOT USE as an origin: it speaks to what keeps a fear going (maintenance), not how the habit forms. R-20 needs no new claim: the existing FC-022 already covers 'little is known about how this develops'. Origins stay empty.
+
 ## Green-Light
 
 - use: FC-001, FC-002, FC-003, FC-005, FC-011, FC-017, FC-020, FC-021
-- use with hedge: FC-004, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019
+- use with hedge: FC-004, FC-006, FC-007, FC-008, FC-009, FC-010, FC-012, FC-013, FC-015, FC-016, FC-018, FC-019, FC-022
+- origins: none (0 routes). No origin `finding` survives; the one candidate route was ruled DO NOT USE (see Do-Not-Assert). Per the owner's 2026-12-06 decision, FC-022 is the green-lit limitation that little is known about how this develops; the item writer uses it in place of origins.

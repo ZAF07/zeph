@@ -2,9 +2,10 @@
 
 ## Verdict Summary
 
-- Solid: 2 Supported: 8 Contested: 2 Thin: 12 Myth: 2
-- Tier distribution: T1=50 T2=0 T3=0 T4=0 T5=0 T6=3 UNKNOWN=0 (four T1s are CONTAINER DOIs written as T1: PNAS, Collabra, Social Behavior and Personality; Deonna et al. not cited)
+- Solid: 2 Supported: 13 Contested: 3 Thin: 15 Myth: 2
+- Tier distribution: T1=70 T2=0 T3=0 T4=0 T5=0 T6=3 UNKNOWN=0 (four T1s are CONTAINER DOIs written as T1: PNAS, Collabra, Social Behavior and Personality; Deonna et al. not cited)
 - Overall: Enough cleared material for an honest item, with a clear "it's more mixed than you've heard" shape. The core distinction (shame is about the whole self, guilt about one act) is Solid in the research tradition and is used by independent teams (Tangney, Tracy and Robins, Cohen et al.). The link between shame and low mood is Solid as a link (independent meta-analysis of 108 studies), never as a cause. "Guilt good, shame bad" is Contested: the clean contrast mostly comes from one lab using its own questionnaire, while independent meta-analyses show shame can lead to repair when the damage is fixable and guilt can be harmful when it is exaggerated or free-floating. The "shame is public, guilt is private" idea is also Contested, and a 2023 registered replication found that being exposed raises both feelings. Most single-study claims (evolution, rumination, culture, prison reoffending, self-compassion) go in only as hedged "one study found" claims. Nothing here supports Zeph treating shame: PTSD, physiology and therapy outcomes stay out.
+- Re-run (2026-12-06, origins): two independent origin routes survive, both hedged and both small: harsh discipline in childhood linked to teen shame-proneness (FC-027, one 8-year study plus an independent review) and adults recalling being ignored or put down (FC-030, recall only). The toddler parenting route is Contested (FC-028), neglect is one sensitive study (FC-029) and toddler guilt is a neighbouring idea (FC-031): none cleared. Heritability (FC-032), inconsistent parenting findings (FC-033), "little is known" (FC-034) and "small links, so shame-prone does not mean a hard childhood" (FC-035) are cleared as limitations.
 
 Read directly: Tangney, Stuewig & Mashek 2007 (full text, PMC3083636), Montes Sánchez 2014 (full text, PMC4114200), and abstracts on PubMed E-utilities or Crossref for Niedenthal 1994, Tangney 1996, Tangney 1992 (both papers), Cohen 2011 (GASP), Sznycer 2016, Kim 2011, Tangney 2014, Orth 2006, Leach & Cidam 2015, de Hooge 2008, Tignor & Colvin 2017, Breines & Chen 2012, Bagozzi 2003, Fontaine 2001, Fontaine 2006, Elison 2006, Gilbert 1997, Tracy & Robins 2006 and Zhang et al. 2023. Goffnett et al. 2020 abstract read on the publisher-licensed em-consulte page. Not read: Luyten 2002 (seen only through Montes Sánchez's summary), Johnson & O'Brien 2013 (no abstract found anywhere), the GASP item wording (CMU PDF 404), Deonna et al. 2011, Tangney & Dearing 2002, Brené Brown's own words.
 
@@ -349,6 +350,125 @@ Read directly: Tangney, Stuewig & Mashek 2007 (full text, PMC3083636), Montes S�
 - Ruling: DO NOT USE
 - Notes: never repeat. It mixes clinical conditions and overstates correlational, partly same-origin evidence. FC-006 is the safe version for low mood only.
 
+### FC-027 — Growing up with harsh discipline is linked to being more shame-prone later: in one study that followed children for 8 years, harsh parenting in childhood went with more shame-proneness in adolescence, and that link ran through still feeling rejected by a parent as a teenager; teens who felt rejected were more shame-prone and less guilt-prone.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one longitudinal study in a sample chosen to study maltreatment and family violence; the teen "rejection" step was measured at the same time as shame, so only the harsh childhood parenting is truly earlier; links in this area are small (FC-035)
+- Sources:
+  - T1 | https://doi.org/10.1177/1077559505279308 | abstract read: "longitudinal study of children followed for 8 years into adolescence"; "harsh parenting in childhood was related to shame proneness in adolescence, this relationship was mediated by parental rejection in adolescence"; "youth with rejecting parents were more shame-prone and less guilt-prone"
+  - T1 | https://doi.org/10.1177/1077559510379634 | full text (PMC3771652) read: describes the Stuewig & McCloskey rejection measure as "parental criticism and embarrassment of the child", and lists harsh, rejecting and authoritarian parenting among known risks for children's shame
+  - T1 | https://doi.org/10.1007/s43076-025-00441-3 | independent systematic review (14 studies from the last decade, so not including the 2005 study): "small but significant positive correlations between developmental trauma and shame-proneness"; abstract summary only, designs not checked
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: origin route 1. Word it as a possibility: "growing up with harsh discipline is linked to being more shame-prone as a teenager", never "a parent's harshness made you shame-prone". The teen part ("often feeling criticised or embarrassed by a parent") may be described only as how the link showed up in the teens, not as an earlier cause. Do not cite the sample size (363) or the ages 9 and 15: these come from citing papers, not from text I read. Who reported harsh parenting is unchecked. The review is a T1 by publisher prefix but Trends in Psychology is a younger journal and only its summary was seen; it backs the general direction, not this exact route.
+
+### FC-028 — As toddlers, children whose mothers gave more negative comments about what they did or made, or whose parents had a strict, demanding style, showed more shame a year or two later.
+
+- Kind: finding
+- Verdict: Contested
+- Epistemic status: contested
+- Weakest link: two small studies (75 toddlers; 88 girls only) of shame observed in lab tasks at ages 3 and 5, not adult shame-proneness; a larger study (446 children) found no effect of authoritarian style
+- Sources:
+  - T1 | https://doi.org/10.1111/1467-8624.00209 | abstract read: 75 toddlers; "negative maternal evaluations at age two related to children's later shame, especially when feedback was linked to children's actions or products"
+  - T1 | https://doi.org/10.1002/icd.308 | abstract read (OpenAlex): 88 girls; "more likely to show shame at age 5 when both their mothers and fathers had been relatively authoritarian at age 3"; parenting parent-reported
+  - T1 | https://doi.org/10.1080/15374416.2015.1063430 | full text (PMC4854809) read: in 446 children, mothers' and fathers' authoritarian style at 3 did not predict shame/guilt at 6 (r = −.02 and .08, ps ≥ .15); the authors note this is "unlike Mills (2003)"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: not cleared as an origin. It measures toddler shame in a task, a neighbouring idea rather than adult shame-proneness, and the authoritarian part did not replicate in a larger sample. Its honest use is inside the limitation FC-033 (parenting findings are inconsistent).
+
+### FC-029 — Children with a child protective services allegation of neglect reported more shame-proneness at age 7 than comparison children; guilt-proneness was unrelated to neglect.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one study of 111 children; a group comparison at one age (neglect came earlier, but no shame measure before it), with allegations including unsubstantiated ones; group differences may reflect many other hardships
+- Sources:
+  - T1 | https://doi.org/10.1177/1077559510379634 | full text read: 111 children, 52 with a CPS allegation of neglect, seen at age 7; "Neglected children reported more shame-proneness"; guilt-proneness "unrelated to neglect"; CPS records coded as neglect history yes/no
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: not cleared as an origin route. Single study, and offering "maybe you were neglected" to a User is the kind of guess Zeph must never make. The broader, safer statement that hard childhoods have small links with shame-proneness is covered by FC-027 and FC-035. If a User themselves describes neglect, Zeph follows their lead and does not use this study.
+
+### FC-030 — Looking back, adults who remember a mother who often ignored them or seemed to leave them alone emotionally, or remember being put down or psychologically mistreated as children, tend to report more shame now; in one study those memories went with shame but not with guilt.
+
+- Kind: finding
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: adults recalling childhood at one point in time (students and non-clinical adults); present shame can colour what people remember, so this shows memories that go together with shame, not what happened
+- Sources:
+  - T1 | https://doi.org/10.1002/cpp.331 | abstract read (OpenAlex): two samples (N = 62, N = 122), Internalized Shame Scale; "An association between memories of an ignoring, abandoning mother and shame was replicated in both samples"; authors note the non-clinical samples demand caution
+  - T1 | https://doi.org/10.1016/j.chiabu.2007.09.003 | independent lab, abstract read: 280 college and university students; reported history of psychological maltreatment "positively correlated with depression and with shame, but not with guilt"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: origin route 2, recall-based. Word it as memory, hedged: "some people who are prone to shame remember feeling ignored or put down growing up; memories like this go with more shame, though how we feel now can colour what we remember". Never say a parent caused it. Gilbert, Allan & Goss (1996) is not cited: its abstract frames recalled put-down/shaming as linked to "vulnerability to interpersonal problems and psychopathology", not to shame-proneness directly.
+
+### FC-031 — More fearful toddlers showed more guilt after thinking they had broken something, and children of mothers who used more forceful, punishing discipline showed less guilt.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one lab, 106 toddlers aged 22 to 45 months in lab tasks; it is about early guilt and conscience, not adult guilt-proneness or the shame-versus-guilt pattern
+- Sources:
+  - T1 | https://doi.org/10.1111/1467-8624.00418 | abstract read: 106 children; "Children who were more fearful ... also displayed more guilt"; "Children of mothers who relied on more power-assertive discipline ... displayed less guilt"; "Fearful temperament contributed to guilt proneness"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: not cleared as an origin. Toddler guilt in a lab task is a neighbouring idea (early conscience) rather than how adult shame- versus guilt-proneness develops, and nothing links it forward to adulthood. It also frames the route around what a mother did.
+
+### FC-032 — Part of how shame-prone someone is seems to be inherited: in one twin and sibling study of teenagers, about 42% of the differences in shame-proneness were linked to genes, with a large share from experiences siblings do not share, and no clear effect of the family environment siblings share.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one twin and sibling study (2,685 UK adolescents), shame measured by a shortened 12-item questionnaire that does not separate shame from guilt; first estimate of its kind
+- Sources:
+  - T1 | https://doi.org/10.1111/jcpp.13465 | full text (PMC9292396) read: "The heritability of shame (42%)"; "substantial nonshared environmental influence"; "Shared environmental influence was not significant"; shame-proneness measured with an adapted Andrews et al. (2002) scale
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: a limitation, not an origin: it cannot be written as something that happened earlier in life. Say "one twin study of teenagers" and "partly inherited", never "genetic". Its null shared-environment result sits awkwardly with parenting routes (parenting that differs between siblings could still matter, which the authors suggest). Used in FC-035.
+
+### FC-033 — Findings on parenting and shame are not consistent: small early studies found critical or strict parenting went with more shame in young children, but a larger study of 446 children found parenting styles at age 3 mostly did not predict shame and guilt at age 6.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: all three studies observe shame in young children in lab tasks, so none speaks directly to adult shame-proneness; the larger study combined shame and guilt into one score
+- Sources:
+  - T1 | https://doi.org/10.1080/15374416.2015.1063430 | full text read: N = 446; only fathers' permissive parenting (r = .14) and parents' marital dissatisfaction predicted shame/guilt at 6; mothers' styles and authoritarian style did not; "shame and guilt were not distinguished in this study"
+  - T1 | https://doi.org/10.1002/icd.308 | 88 girls: authoritarian parenting at 3 predicted shame at 5
+  - T1 | https://doi.org/10.1111/1467-8624.00209 | 75 toddlers: negative maternal evaluations at 2 predicted shame at 3
+- Corroboration: independent
+- Ruling: use
+- Notes: present both sides; do not say "strict parents make shame-prone children".
+
+### FC-034 — Little is known about how shame-proneness and guilt-proneness develop into adulthood: most studies are small, look at young children in lab tasks or ask adults to recall childhood, and few follow people from childhood to adult shame-proneness.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the "few follow people into adulthood" part is my reading of the studies reviewed here, stated by the sources only for children and teens
+- Sources:
+  - T1 | https://doi.org/10.1080/15374416.2015.1063430 | full text: "little is known about the factors that contribute to these emotions in young children"; "no longitudinal studies to date have examined a range of parent factors"
+  - T1 | https://doi.org/10.1111/jcpp.13465 | independent team: "Little is known, however, about the aetiology of shame"
+  - T1 | https://doi.org/10.1007/s10567-013-0137-z | review: discusses variables "thought to increase young people's proneness" to self-conscious emotions (children and adolescents only)
+- Corroboration: independent
+- Ruling: use
+- Notes: green-lit alongside the two surviving origins so the item says plainly how thin this evidence is.
+
+### FC-035 — The links between hard childhoods and shame-proneness are small, and part of shame-proneness is inherited, so being shame-prone does not mean someone was treated harshly or neglected as a child.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the review's "small" is from its summary only; the inheritance figure is from one twin study
+- Sources:
+  - T1 | https://doi.org/10.1007/s43076-025-00441-3 | systematic review summary: "small but significant positive correlations between developmental trauma and shame-proneness"
+  - T1 | https://doi.org/10.1111/jcpp.13465 | shame-proneness moderately heritable (42%) in teens
+  - T1 | https://doi.org/10.1080/15374416.2015.1063430 | most parenting styles did not predict later shame/guilt
+- Corroboration: independent
+- Ruling: use
+- Notes: binding for Zeph: never infer a User's childhood from their shame. Origins are offered only as "for some people", never as an explanation of this User.
+
 ## Do-Not-Assert List
 
 - FC-018: do not cite the self-compassion writing study or its d = .53, two-week figures; unverified.
@@ -361,6 +481,12 @@ Read directly: Tangney, Stuewig & Mashek 2007 (full text, PMC3083636), Montes S�
 - Keep out: shame and PTSD or trauma (López-Castro et al. 2019), shame and cortisol, inflammation or health (Dickerson et al. 2004). Context only; Zeph does not go there.
 - Never imply a User is at risk of offending, aggression or a disorder because they feel shame.
 - Do not present the GASP items as quoted: their wording was not read.
+- Origins (re-run): never say a parent caused someone's shame-proneness; never infer a User's childhood from their shame (FC-035).
+- FC-028: do not say strict or authoritarian parents make shame-prone children; it did not replicate.
+- FC-029: never raise neglect or child protective services; do not cite the neglect study.
+- FC-031: do not offer fearful temperament or a mother's forceful discipline as an origin of guilt-proneness.
+- FC-027: do not cite "363 families" or "ages 9 and 15"; unverified details.
+- FC-032: do not say shame-proneness is "genetic"; say "partly inherited, in one twin study of teenagers".
 
 ## Corrections to the Research
 
@@ -376,9 +502,19 @@ Read directly: Tangney, Stuewig & Mashek 2007 (full text, PMC3083636), Montes S�
 - Everyday signs: the GASP-based signs are paraphrases of subscale definitions, not item wording. The "kept extra change" example may be used only as an illustration, not as a GASP item. Signs must ground on green-lit claims: "keeps replaying" → FC-010 (hedged); "they must think I'm pathetic" → FC-006 external shame (as a feeling, not a mood claim); "guilty about things not in their control" → FC-007.
 - Regret look-alike: not researched; leave out or mark as plain-language contrast with no claim.
 - S2 (Tangney & Dearing 2002) and S27/S28 not opened; not used as evidence.
+- Re-run R-16: abstract of Stuewig & McCloskey (2005) now read; it confirms the 8-year design and the findings. "Criticism and embarrassment" is kept only as Bennett et al. (2010)'s description (full text read). The n = 363 and ages 9 and 15 remain unverified and are dropped. The teen rejection step is same-time, so only harsh childhood parenting counts as earlier (FC-027).
+- Re-run R-17: Contested, not cleared as an origin (FC-028); Parisette-Sparks full text confirms authoritarian style did not predict shame/guilt (r = −.02 mothers, .08 fathers), and the authors flag the clash with Mills (2003). Moved into the limitation FC-033.
+- Re-run R-18: single study, sensitive; DO NOT USE as an origin (FC-029).
+- Re-run R-19: Gilbert et al. (1996) dropped as support: its abstract links recalled put-down to vulnerability and interpersonal problems, not to shame-proneness. Claesson & Sohlberg (two samples) and Webb et al. carry the route (FC-030).
+- Re-run R-20: toddler guilt is a neighbouring idea (early conscience), not this pattern's development; DO NOT USE (FC-031).
+- Re-run R-21: confirmed in full text (42%, shared environment not significant); a limitation, not an origin (FC-032). Note the measure is a shortened shame scale that does not separate shame from guilt.
+- Re-run R-23, R-24: cleared as limitations (FC-034, FC-035). Muris & Meesters' abstract does not itself say "little is known"; FC-034 rests on Parisette-Sparks and Nikolić et al.
+- Re-run origins map: origins rest on FC-027 (harsh discipline in childhood) and FC-030 (adults recalling being ignored or put down); the "little is known about how this develops" limitation is FC-034, backed by FC-035, FC-032 and FC-033.
+- Re-run: Flach & Cariola (2025) seen only as the Edinburgh record summary (14 studies, "small but significant" correlations, last decade); designs and effect sizes unchecked.
+- Targeted origin search, philosophy and mindfulness (2026-12-06), R-25 to R-31: R-25 to R-30 are DO NOT USE as origins; no ledger claims added. Fuchs (R-25 to R-28): describes how shame and guilt form in every child, not why someone leans to one; it is one author's own account built on psychoanalytic and developmental writers, not a primary text plus a scholarly reading, and R-28 rests on clinical cases. Aristotle (R-29): his shame is about voluntary acts, closer to the item's guilt; he gives no account of how the "bashful" excess forms, and the scholarly readings (Jimenez, Raymond) were not opened. Buddhist (R-30): hiri and ottappa are healthy qualities; the source says nothing about how harmful shame forms. R-31 is already covered by FC-034.
 
 ## Green-Light
 
-- use: FC-001, FC-006, FC-007, FC-014, FC-021
-- use with hedge: FC-002, FC-003, FC-004, FC-005, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-017, FC-019, FC-020, FC-025
+- use: FC-001, FC-006, FC-007, FC-014, FC-021, FC-033, FC-034, FC-035
+- use with hedge: FC-002, FC-003, FC-004, FC-005, FC-008, FC-009, FC-010, FC-011, FC-012, FC-013, FC-015, FC-016, FC-017, FC-019, FC-020, FC-025, FC-027, FC-030, FC-032
 - limitation only: FC-022
