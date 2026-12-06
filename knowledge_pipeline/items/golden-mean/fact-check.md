@@ -4,6 +4,8 @@
 
 - Solid: 8 Supported: 7 Contested: 2 Thin: 3 Myth: 4
 - Tier distribution: T1=38 T2=20 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0 (T1 includes container sources tiered by hand (the MIT Ross translation and two doi.org links) and university-press chapters mapped T1 by DOI prefix but carrying T2 weight: Gottlieb x2, Curzer)
+- Re-run (2026-12-06, issue 02), FC-025 to FC-035: Supported 5, Thin 6 (three of them DO NOT USE: FC-026, FC-032, FC-033). Totals now: Solid 8, Supported 12, Contested 2, Thin 9, Myth 4. New source lines: T1=17 T2=6 (T1 includes the MIT Book IV container, written T1 as the Ross translation it holds, and Curzer, mapped T1 by the 10.1093 prefix but carrying T2 weight); totals T1=55 T2=26.
+- Re-run overall: the concept fields can be built. Four not_when points rest on Aristotle's own text plus a scholarly reading (FC-028, FC-029, FC-024, FC-011). The health-risk point (R-24) had no direct source and is rewritten as a cautious limitation (FC-034, Thin). Neither Curzer's nor Vaccarezza's abstract speaks to excessive pleasing, so the obsequious person rests on the primary text, worded as Aristotle's view. Links: `people-pleasing` supported (FC-002, FC-025, FC-027, with FC-035 as the caveat); `perfectionism` supported by the idea, on Aristotle's view only (FC-029); `all-or-nothing-thinking` supported by the idea only, weakly (FC-002, FC-031). The psychology parallels offered for perfectionism (FC-032, FC-033) are not cleared.
 - Overall: Enough cleared material for an honest item, as a **philosophy concept**, not as tested advice. What Aristotle taught is well grounded: every definition and the practical rules were checked against the primary text (Nicomachean Ethics II.6-9, Rackham on Perseus and Ross on the MIT archive) and against two independent scholarly readings (SEP, by Richard Kraut, confirmed in the page metadata; IEP, by Joe Sachs). The psychology "too much of a good thing" work is a parallel, not a test of Aristotle, and its statistical basis is shaky (Simonsohn 2018). The single-study strengths-overuse paper (VIA co-author, new self-made questionnaire, sample from positive-psychology websites) is kept only with a heavy hedge. Hursthouse 1981 could not be read, so the claim attributing a specific argument to her is dropped. "Relative to us" is genuinely disputed in the scholarship, so the item must say what Aristotle's example shows and not pick a reading. Using the mean for "nice vs pushover" choices is a modern reframe; no study tests it as advice.
 
 ## Claim Ledger
@@ -330,6 +332,150 @@
 - Ruling: use with hedge
 - Notes: Added from the researcher's flag. Keep it to "his list comes from his time and place"; do not make broader claims about Athenian values.
 
+### FC-025 — On Aristotle's view, the good way of getting along with people is a nameless middle state close to friendliness. Too much is the obsequious person, who "to give pleasure praise[s] everything and never oppose[s]", thinking it their duty to give no pain; too little is the quarrelsome (churlish, contentious) person, who opposes everything and does not care about giving pain.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the description of the obsequious extreme rests on the primary text alone; the one scholarly reading opened (Curzer, abstract only) speaks to the middle state, not to the excess, and no scholarly reading of the obsequious person was found
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container (MIT Internet Classics Archive), tiered as the primary text it holds: NE IV.6, W. D. Ross translation: "those who to give pleasure praise everything and never oppose, but think it their duty 'to give no pain to the people they meet'"; "those who, on the contrary, oppose everything and care not a whit about giving pain are called churlish and contentious"; of the middle state, "no name has been assigned to it, though it most resembles friendship"
+  - T1 | https://doi.org/10.1093/acprof:oso/9780199693726.003.0009 | Curzer (2012), Aristotle and the Virtues, ch. 9 "Friendliness and Civility (NE IV.6)", OUP chapter abstract: "The friendly person accepts the right words and deeds of others." Mapped T1 by the 10.1093 prefix; it is an OUP monograph chapter, so its weight is T2; abstract only; it does not mention obsequiousness, flattery or excess
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | sec. 5.1: every ethical virtue is "intermediate ... between two other states, one involving excess, and the other deficiency" (the structure FC-002 already clears, including friendliness)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Word as Aristotle's view ("On Aristotle's view ..."). Vaccarezza (2012, Acta Philosophica, abstract read) reads friendliness, truthfulness and wit as social virtues of shared civic life; it does not discuss the excess or deficiency, so it is not listed as support. Aristotle says the middle state differs from friendship in that it involves no affection for the people one meets; the item should not call it "being a good friend".
+
+### FC-026 — Aristotle separates two kinds of too-much pleasing by motive: the obsequious person pleases with no further aim, the flatterer pleases to gain money or what money buys.
+
+- Kind: definition
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: primary text only; the researcher's scholarly support (Vaccarezza 2012) does not address it in its abstract, and her fuller reading is an uncitable draft
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container, tiered as the primary text: NE IV.6 (Ross): the obsequious man "aims at being pleasant with no ulterior object", the flatterer "in order that he may get some advantage in the direction of money or the things that money buys"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: The text says it, but no scholarly reading was found, and no item field needs it. Reading motive into a person's pleasing ("you do it to get something") would also risk judging them.
+
+### FC-027 — On Aristotle's view, the person in the friendly middle does not go along with everything: where it is not honourable, or is harmful, to add to someone's pleasure, they refuse. The middle state "will put up with, and will resent, the right things and in the right way".
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the refusing part rests on the primary text alone; Curzer's abstract fits it ("accepts the right words and deeds", so not all of them) but does not speak to refusing
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container, tiered as the primary text: NE IV.6 (Ross): the middle state is "that in virtue of which a man will put up with, and will resent, the right things and in the right way"; "wherever it is not honourable, or is harmful, for him to contribute pleasure, he will refuse"; the sentence goes on to declining to go along with an action that would bring disgrace
+  - T1 | https://doi.org/10.1093/acprof:oso/9780199693726.003.0009 | Curzer (2012), abstract: friendliness is accepting "the right words and deeds of others" (selective acceptance); weight T2; does not address refusing
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Worded strictly as what Aristotle says, not as advice that refusing is good for someone. This is what makes the golden mean useful next to people-pleasing: on his view the fix for too much pleasing is not caring less but pleasing where it fits and refusing where it harms. Translation wording varies ("not honourable" / "dishonourable").
+
+### FC-028 — On Aristotle's view, too little anger is also a fault: people who are not angry at what they should be angry at "are thought to be fools", and putting up with insult to oneself or one's friends is "slavish". Circumstances can call for great anger.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the scholarly reading confirms that strong anger can fit and names the anger mean, but does not repeat the "fools"/"slavish" lines, which rest on the primary text
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container, tiered as the primary text: NE IV.5 (Ross): "those who are not angry at the things they should be angry at are thought to be fools"; "to endure being insulted and put up with insult to one's friends is slavish"
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | sec. 5.1: "Sometimes only a small degree of anger is appropriate; but at other times, circumstances call for great anger"; the mean state about anger "has no name in Greek"; anger "should never reach the point at which it undermines reason"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Backs the not_when point about mistreatment: "find the middle" must never be heard as "tone it down". Zeph never uses "fools" or "slavish" about a person; those are Aristotle's words for a vice, quoted at most. Keep SEP's caveat that anger should not undermine reason (as FC-003).
+
+### FC-029 — On Aristotle's view, someone who strays a little from the mean, toward too much or too little, is not blamed; how far is too far cannot be fixed by a rule, and "the decision rests with perception".
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the "not blamed" line rests on the primary text (said twice, II.9 and IV.5); the scholarly readings confirm the perception and no-rule parts, not the "not blamed" wording
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | container, tiered as the primary text: NE II.9 (Ross): "The man, however, who deviates little from goodness is not blamed, whether he do so in the direction of the more or of the less"; "the decision rests with perception"
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container, tiered as the primary text: NE IV.5 (Ross): "the man who strays a little from the path, either towards the more or towards the less, is not blamed"; "the decision depends on the particular facts and on perception"
+  - T2 | https://iep.utm.edu/aristotle-ethics/ | Sachs: "such things are among particulars, and the judgment is in the act of sense-perception" (1109b23-4)
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | sec. 5.2: no "series of rules ... that collectively solve every practical problem"
+- Corroboration: independent
+- Ruling: use
+- Notes: Backs the not_when point for people very hard on themselves, and the `perfectionism` link. Pair it with FC-010 ("virtue is an extreme in how good it is"), which a perfectionist could hear as "always aim for the best". Aristotle's own view, not a finding about perfectionism.
+
+### FC-030 — Aristotle says finding the mean is "no easy task", like finding the middle of a circle, which "is not for every one but for him who knows"; when it is hard to hit, the second best is to "take the least of the evils".
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a philosophical recommendation, untested; translations differ ("centre"/"middle" of a circle)
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | container, tiered as the primary text: NE II.9 (Ross): "it is no easy task to be good"; "to find the middle of a circle is not for every one but for him who knows"; "as a second best, as people say, take the least of the evils"
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:book=2:chapter=9 | II.9.2 (Rackham): "not everybody can find the center of a circle" (independent translation; already cited in FC-007)
+  - T2 | https://iep.utm.edu/aristotle-ethics/ | Sachs: "aiming away from the worse extreme" (1109a30-b9), the passage of the second-best advice (as in FC-006)
+- Corroboration: independent
+- Ruling: use
+- Notes: Overlaps FC-006 and FC-007; adds the "lesser of the evils" line for the reflection question "what would be the lesser mistake here?". Kind mechanism in the FC-006 sense: how Aristotle says you get there.
+
+### FC-031 — Aristotle says the extremes distort how the middle looks: the brave person "appears rash relatively to the coward, and cowardly relatively to the rash man", so "the people at the extremes push the intermediate man each over to the other".
+
+- Kind: mechanism
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: primary text only; SEP and IEP do not discuss this passage, and no other scholarly reading was found
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html | container, tiered as the primary text: NE II.8 (Ross), quoted as in the claim
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Use only as what Aristotle says ("Aristotle noticed that ..."), never as a finding about how people perceive. Supports the reflection question "how might where you stand change what the middle looks like?" and, by the idea only, the `all-or-nothing-thinking` link. It is not evidence about thinking in categories.
+
+### FC-032 — A theory paper separates perfectionism (aiming for flawless) from "excellencism" (aiming for high but reachable standards) and proposes testing whether aiming for perfection adds anything beyond aiming for excellence.
+
+- Kind: definition
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: a theory paper with hypotheses, not data; it does not mention Aristotle
+- Sources:
+  - T1 | https://doi.org/10.1177/1745691618797940 | Gaudreau (2019; online 2018), Perspectives on Psychological Science, abstract (Crossref): "excellence and perfection are defined as distinct goals"; "the term excellencism is introduced"; three competing hypotheses; "excellence rather than perfection should be promoted" if perfectionism adds nothing
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Kind changed from the researcher's "finding" to definition: no data. Not a test of, or a reading of, Aristotle; putting it beside the mean would make a loose parallel sound like evidence. A lead for the `perfectionism` item, not this one.
+
+### FC-033 — In two samples of employees, a scoring method that allows curves showed a curvilinear link between conscientiousness and job performance (more was not always better); standard scoring hid it.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: one team, workplace samples, a measurement-method argument; the abstract does not give the shape past the peak; same caution about curve tests as FC-017
+- Sources:
+  - T1 | https://doi.org/10.1037/a0034688 | Carter et al. (2014), Journal of Applied Psychology, abstract (OpenAlex): ideal point scoring in "two samples of job incumbents" exposed a curvilinear relation; dominance scoring fit worse and gave "mixed results"
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: Researcher's "after which performance fell" is not confirmed by the abstract. Conscientiousness is not perfectionism, and the study is not about Aristotle. FC-013 already carries the "too much of a good thing" parallel; this adds nothing the item needs.
+
+### FC-034 — The mean has not been tested as advice for anyone, and on Aristotle's own view it does not apply to everything (some acts have no right amount). So it should not be stretched to risks to health or safety, where talk of "balance" could make the risk sound minor.
+
+- Kind: limitation
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: an absence claim plus a cautious inference; no source checked speaks directly to health risks (the NICE alcohol guideline lead could not be opened)
+- Sources:
+  - T1 | https://doi.org/10.1177/1745691610393523 | Grant & Schwartz propose the mean "may serve as a useful guide": a proposal, not a test (as FC-018)
+  - T1 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0054:book=2:chapter=6 | II.6.18: "Not every action or emotion however admits of the observance of a due mean" (as FC-009)
+  - T2 | https://plato.stanford.edu/entries/aristotle-ethics/ | sec. 5.1: critics find the doctrine "in many cases inapplicable or unilluminating" (as FC-011)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Rewrites R-24 into what FC-018, FC-009 and FC-011 support. Do not say self-harm, not eating or heavy drinking are among Aristotle's "no mean" acts; he does not list them. Do not say "abstinence, not moderation, is the safe answer"; that rests on the unread NICE guideline. Suggesting professional help is Zeph's own safety policy, not a claim of this item.
+
+### FC-035 — Aristotle's obsequious person is not the same as the modern people-pleasing pattern. His is a vice of social manner (praising everything to give pleasure); the research construct nearest to people-pleasing, unmitigated communion, is about caring for others to the point of self-neglect and is linked with distress.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the contrast is the fact-checker's, drawn from each side's definition; no source compares the two
+- Sources:
+  - T1 | https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html | container, tiered as the primary text: NE IV.6 (Ross): the obsequious praise everything to give pleasure; the middle state "implies no passion or affection for one's associates"
+  - T1 | https://doi.org/10.1037/0022-3514.75.1.121 | Fritz & Helgeson (1998): unmitigated communion goes with "overinvolvement with others and a neglect of the self" and distress (as FC-015)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Added by the fact-checker from the researcher's caveat on the `people-pleasing` link. The item may say the two "overlap" or that Aristotle described something like it, never that he described people-pleasing, and never that people-pleasing is a vice.
+
 ## Do-Not-Assert List
 
 - FC-012: never say what Hursthouse argued in "A False Doctrine of the Mean"; the paper was not read.
@@ -343,6 +489,13 @@
 - Never claim the Confucian "Doctrine of the Mean" (Zhongyong) or Kant's critique of the mean as part of this item; neither was sourced.
 - Never attribute "nothing in excess" or "aurea mediocritas" origins as fact; not checked.
 - Do not quote Williams as if read first-hand; attribute "better forgotten" as reported by Gottlieb, or leave it out.
+
+- FC-026: never say why a person pleases others (to gain something or not); Aristotle's motive split is not cleared.
+- Never call a person obsequious, a flatterer, a fool or slavish; these are Aristotle's names for vices, quoted at most (FC-025, FC-028).
+- Never say Aristotle described people-pleasing, perfectionism or all-or-nothing thinking, or that the mean treats them (FC-035; links are by the idea only).
+- FC-032, FC-033: never present excellencism or the conscientiousness curve as evidence for the golden mean.
+- Never use "find the middle" with someone describing mistreatment, insult or danger as if it meant "tone it down" or "meet them halfway" (FC-028, FC-009).
+- Never say self-harm, not eating or heavy drinking are acts with "no mean" in Aristotle, and never say abstinence is the safe answer on this item's sources (FC-034).
 
 ## Corrections to the Research
 
@@ -359,8 +512,30 @@
 - Added FC-008 (one extreme more opposed) and FC-024 (list reflects Aristotle's society) from the researcher's flags.
 - Delphic "nothing in excess" and Latin "mediocritas" origins are unsourced; kept out of claims.
 
+- Re-run (2026-12-06, issue 02):
+- R-15 → FC-025: verified in Ross IV.6. Curzer's abstract speaks to the middle state ("accepts the right words and deeds of others"), not to the obsequious extreme; ruled Supported, use with hedge, worded as Aristotle's view.
+- R-16 → FC-026: verified in the text, but Vaccarezza's abstract does not address it (it reads the three social virtues as civic, not their excesses); DO NOT USE.
+- R-17 → FC-027: verified; quote trimmed to what was checked ("he will refuse"). Curzer's abstract does not speak to refusing, as the researcher feared; Thin, use with hedge.
+- R-18 → FC-028: verified in IV.5; SEP corroborates that circumstances can call for great anger. Supported, use with hedge.
+- R-19 → FC-031: verified in II.8 (Ross wording corrected: "relatively to the rash man", "the people at the extremes"); no scholarly reading found; Thin, use with hedge.
+- R-20 → FC-029: verified in II.9 and IV.5; IEP and SEP corroborate perception and no rules. Supported, use.
+- R-21 → FC-030: verified; Ross says "middle of a circle", not "centre" (Rackham says "center"). Supported, use.
+- R-22 → FC-032: Kind changed from finding to definition (theory paper, no data); does not mention Aristotle; DO NOT USE in this item.
+- R-23 → FC-033: abstract confirms a curvilinear link but not "after which performance fell"; DO NOT USE in this item.
+- R-24 → FC-034: no source speaks to health risks; rewritten from FC-018, FC-009 and FC-011 as a cautious limitation, Thin, use with hedge. The NICE CG115 lead stays unread (403 and captcha again).
+- Added FC-035 (Aristotle's obsequious person is not the modern people-pleasing pattern) from the researcher's caveat.
+- Answer to the people-pleasing fact-check's FC-029 ("needs a scholarly reading"): still no scholarly reading of the obsequious extreme. Curzer's abstract covers the friendly middle only. The link here stands on FC-002 (Solid, already names obsequiousness with SEP for the structure) and on FC-025/FC-027 worded as Aristotle's view; that ruling in the people-pleasing item is not changed by this file.
+- Eylon & Heyd (2008), "Flattery": the author-hosted PDF now redirects to a home page; still unread, lead only.
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-004, FC-006, FC-007, FC-008, FC-009, FC-010, FC-017, FC-018
-- use with hedge: FC-005, FC-011, FC-013, FC-014, FC-015, FC-016, FC-023, FC-024
+- use: FC-001, FC-002, FC-003, FC-004, FC-006, FC-007, FC-008, FC-009, FC-010, FC-017, FC-018, FC-029, FC-030
+- use with hedge: FC-005, FC-011, FC-013, FC-014, FC-015, FC-016, FC-023, FC-024, FC-025, FC-027, FC-028, FC-031, FC-034, FC-035
 - limitation only: FC-019, FC-020, FC-021, FC-022
+
+Type needs (concept, re-run 2026-12-06): definitions FC-001, FC-002, FC-003, FC-025. Limitations backing each not_when entry: mistreated, insulted or in danger and asking "am I overreacting?", FC-028 with FC-009 and FC-003; very hard on themselves, treating the mean as one more exact target, FC-029 with FC-030 and FC-007; the "extreme" is a health or safety risk (cautious wording only), FC-034 with FC-018; their sense of good qualities differs from Aristotle's list, FC-024; a clash between two duties, FC-011. Links: `people-pleasing` supported, as Aristotle's view, by FC-002, FC-025 and FC-027, with FC-035 and FC-015 as the caveat that the two are not the same; `perfectionism` supported by the idea, on Aristotle's view, by FC-029 (pair with FC-010), no scholarly or empirical source ties them; `all-or-nothing-thinking` supported by the idea only, weakly, by FC-002 and FC-031, with FC-018 ("is there an option between these two?" as a way of looking); the item text must say why each link helps and never present it as evidence. Every Aristotle point is worded as his view.
+
+## Spin-off candidates
+
+- Concept (lens), low priority: Aristotle's good temper (NE IV.5): anger at the right things, toward the right people, in the right way, and too little anger is also a fault, on his view (FC-028; primary text plus SEP sec. 5.1). Would pair with `people-pleasing` and any anger-related item. Word as Aristotle's view.
+- Lens "Aristotle's mean for pleasing others" (NE IV.6): kept folded into this item through `pairs_with: people-pleasing` (FC-025, FC-027). A separate concept would need a full scholarly reading of IV.6 first (Curzer ch. 9 in full, or Eylon & Heyd 2008); neither abstract opened speaks to the obsequious extreme.

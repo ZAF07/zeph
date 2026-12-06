@@ -27,15 +27,15 @@
       },
       {
         "name": "Not the same for everybody",
-        "description": "The right amount is not the halfway point; what is little for a champion wrestler is a lot for a beginner."
+        "description": "For Aristotle, the right amount is not the halfway point; what is little for a champion wrestler is a lot for a beginner."
       },
       {
         "name": "Practical wisdom",
-        "description": "The judgement that finds the fitting point in a particular situation, since no rule can do it."
+        "description": "On Aristotle's view, the judgement that finds the fitting point in a particular situation, since no rule can do it."
       },
       {
         "name": "Your own leaning",
-        "description": "Knowing which extreme you tend to slip toward, so you can pull yourself the other way."
+        "description": "Aristotle's advice to notice which extreme you tend to slip toward and pull yourself the other way (his recommendation, not a tested method)."
       }
     ],
     "indicators": [
@@ -51,19 +51,23 @@
       "When a person frames a choice as only two extremes, such as being nice or being a pushover, being brave or being reckless, keeping quiet or exploding.",
       "When they worry a quality they value (kindness, honesty, effort, caution) has gone too far, or that they have too little of it.",
       "When they keep swinging from one extreme to the other after feedback, or ask how much anger, giving or effort is \"enough\".",
-      "When they want to reflect on the kind of person they want to be in a recurring situation, and which way they tend to slip."
+      "When they want to reflect on the kind of person they want to be in a recurring situation, and which way they tend to slip.",
+      "When someone who is very hard on themselves treats every small miss as failure: on Aristotle's view small misses either way are not blamed, which can loosen the demand to be exact (it pairs with perfectionism, as his view, not as evidence).",
+      "When someone feels they must either please everyone or stop caring: on Aristotle's view the friendly middle still pleases where it fits and refuses where pleasing would be harmful (it pairs with people-pleasing, as his view, not as evidence).",
+      "When someone sees how to respond as only two extremes (\"blow up or say nothing\"): on Aristotle's view a fitting response lies between two faults, and from one extreme the middle can look like the other extreme, which may be why it feels invisible (it pairs with all-or-nothing thinking by the idea only, not as evidence)."
     ],
     "limitations": [
-      "Not \"everything in moderation\" or \"always pick the middle\". The fitting response can be strong (sometimes great anger fits, though for Aristotle even fitting anger should not take over your reasoning), and Aristotle says some feelings and acts, like spite, envy, theft or murder, have no right amount at all.",
+      "Not \"everything in moderation\" or \"always pick the middle\". On Aristotle's view the fitting response can be strong (sometimes great anger fits, though for Aristotle even fitting anger should not take over your reasoning), and Aristotle says some feelings and acts, like spite, envy, theft or murder, have no right amount at all.",
       "Not being average or mediocre: Aristotle says a good quality is a mean in what it is, but an extreme in how good it is.",
       "Not a formula you can calculate. Aristotle uses the 10-and-2 food example to show what the mean is not; finding it rests on judgement of the case.",
       "\"Relative to us\" does not mean whatever feels right to me. Scholars read the phrase differently, but on every reading the mean is set by reason, and Aristotle warns that what feels pleasant skews our judgement.",
       "The extremes are not always equally bad: Aristotle says cowardice is further from courage than rashness is, so the mean is not always the exact middle.",
       "The idea is disputed: critics say it gives little help with many real choices, such as two clashing duties; defenders say it was never meant as a rule. Aristotle's list of qualities also comes from his own time and place.",
       "Psychology has a related \"too much of a good thing\" idea: reviews argue many good traits help up to a point and then harm, assertiveness at either extreme has been linked to lower ratings as a leader, and caring for others while neglecting yourself has been linked to distress. These are parallels, mostly from studies that show links rather than causes, not tests of Aristotle, and many of the curves rest on a statistical test that can find a curve that is not there.",
-      "Not the same as people-pleasing (caring for others while neglecting yourself). In psychology that pattern sits on one side of kindness and has been linked to distress; the mean instead asks what response fits, which can be firmer or softer.",
+      "Not the same as people-pleasing. Aristotle's \"obsequious\" person, who praises everything to please, is his name for a fault of social manner; the modern pattern nearest people-pleasing, caring for others while neglecting yourself, has been linked to distress. The two overlap, but Aristotle did not describe people-pleasing, and it is not a vice. The mean instead asks what response fits, which can be firmer or softer.",
       "Not the same as compromise or splitting the difference between two people; the mean is about one person's own feelings and actions. Also not the Buddhist \"middle way\", which in the Buddha's first sermon is the path between sensual indulgence and self-punishment.",
-      "A match is a way of looking at a choice, never proof that balance will fix things. Zeph should not moralise or suggest the person lacks good character."
+      "A match is a way of looking at a choice, never proof that balance will fix things. Zeph should not moralise or suggest the person lacks good character.",
+      "The pairing with all-or-nothing thinking is by the idea only; Aristotle did not describe it. The mean is about how to feel and act in a situation, not about judging a result or yourself in two boxes (\"I got a B+, so I failed\", \"I'm a total failure\"); for those, don't offer the mean."
     ],
     "aliases": [
       "doctrine of the mean",
@@ -72,7 +76,93 @@
       "golden middle",
       "virtue as a mean"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What would too much look like here, and what would too little look like?",
+        "about": "The two faults on either side of a good quality, one of too much and one of too little."
+      },
+      {
+        "question": "What response would fit this exact moment, these people and your reason for acting?",
+        "about": "The fitting response: the right time, people, reason and way, not a medium amount."
+      },
+      {
+        "question": "Which way do you usually slip when this kind of moment comes up?",
+        "about": "Aristotle's advice to know your own usual leaning and pull the other way."
+      },
+      {
+        "question": "How might where you usually stand change what the middle looks like to you?",
+        "about": "Aristotle's point that from one extreme, the middle can look like the other extreme."
+      },
+      {
+        "question": "When would going along with this cause harm, to them or to you?",
+        "about": "On Aristotle's view the friendly middle refuses to please where pleasing would be harmful."
+      },
+      {
+        "question": "What would be the smaller mistake here, if no option feels exactly right?",
+        "about": "Aristotle's second-best advice: when the mean is hard to hit, take the lesser of the evils."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "The golden mean means everything in moderation, so always pick the middle.",
+        "correction": "On Aristotle's view the right response fits the case and can be strong, and some acts, like theft or spite, have no right amount at all."
+      },
+      {
+        "misreading": "Aiming for the mean means settling for being average or mediocre.",
+        "correction": "Aristotle says a good quality is a mean in what it is, but an extreme in how good it is."
+      },
+      {
+        "misreading": "You can work out the mean like a sum, halfway between two numbers.",
+        "correction": "Aristotle uses the 10-and-2 food example to show what the mean is not; finding it takes judgement of the case."
+      },
+      {
+        "misreading": "\"Relative to us\" means whatever feels right to me in the moment.",
+        "correction": "On Aristotle's view the mean is set by reason, as a wise person would see it, and what feels pleasant skews our judgement."
+      },
+      {
+        "misreading": "A person in the mean stays calm and never gets really angry.",
+        "correction": "On Aristotle's view too little anger is also a fault: not being angry at real wrongs, or putting up with insult, misses the mean."
+      },
+      {
+        "misreading": "If I'm too nice, the fix is to care less about people.",
+        "correction": "On Aristotle's view the friendly middle still pleases where it fits; what changes is refusing where pleasing would be harmful or dishonourable."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe being mistreated, insulted or put in danger and ask \"am I overreacting?\"",
+        "why": "\"Find the middle\" can sound like \"tone it down\" or \"meet them halfway\". On Aristotle's view some acts have no right amount and too little anger at real wrongs is itself a fault. Take the wrong seriously, put safety first, and don't offer the mean.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "situation": "They are very hard on themselves and treat hitting the mean as one more exact target they keep missing.",
+        "why": "Aristotle says the mean is hard to find, can't be fixed by rule, and small misses either way are not blamed. Use it only loosely, as a way of looking, or set it aside for a kinder lens.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "The \"extreme\" they describe is a risk to their health or safety.",
+        "why": "The mean has not been tested as advice, and talk of balance could make a real risk sound minor. Don't reframe it as finding a balance; take the risk seriously and follow Zeph's safety steps instead.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "Their sense of which qualities are good differs from Aristotle's list.",
+        "why": "His list comes from his own time and place. Ask what they value instead of bringing in his qualities, and never suggest they lack good character.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "They face a clash between two duties, like a wedding and another commitment.",
+        "why": "Critics say the mean gives little help with choices that are not about how much; this one is disputed. Use another lens that helps weigh the two duties.",
+        "fact_check_id": "FC-011"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "people-pleasing",
+      "perfectionism",
+      "all-or-nothing-thinking"
+    ]
   },
   "sources": [
     {
@@ -193,6 +283,41 @@
       "publication_status": "published",
       "metadata": {
         "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "aristotle-ne-4-ross",
+      "title": "Nicomachean Ethics, Book IV (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.4.iv.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross"
+      }
+    },
+    {
+      "key": "fritz-helgeson-1998",
+      "title": "Distinctions of unmitigated communion from communion: Self-neglect and overinvolvement with others",
+      "authors": [
+        "Heidi L. Fritz",
+        "Vicki S. Helgeson"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.75.1.121",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.121",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
       }
     }
   ],
@@ -337,6 +462,39 @@
       ]
     },
     {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Aristotle says hitting the mean is hard and can't be done by rule. It rests on judgement of the particular case and on practical wisdom; the idea is not a step-by-step way to decide.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Scholars differ on how far this judgement is trained reasoning or something closer to intuition."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-9-rackham",
+          "stance": "supports",
+          "source_locator": "II.9.2, II.9.8",
+          "evidence_summary": "Finding the middle is hard, like finding the center of a circle; questions of degree are decided by perception.",
+          "source_excerpt": "the decision lies with perception"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "No series of rules, however complicated, solves every practical problem.",
+          "source_excerpt": "there is no possibility of stating a series of rules"
+        },
+        {
+          "source": "gottlieb-2009",
+          "stance": "supports",
+          "source_locator": "Chapter 1 (publisher's summary)",
+          "evidence_summary": "Most unkind comments wrongly treat the doctrine as a decision procedure.",
+          "source_excerpt": "construing the doctrine of the mean as a decision procedure, and a useless one at that"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-008",
       "type": "limitation",
       "epistemic_status": "supported",
@@ -357,6 +515,58 @@
           "source_locator": "II.9.3",
           "evidence_summary": "Of the two extremes, one is the more serious error.",
           "source_excerpt": "of the two extremes one is a more serious error than the other"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "On Aristotle's view some feelings and acts have no mean at all: spite, shamelessness and envy, and adultery, theft and murder are wrong in any amount. So \"everything in moderation\" is not his view.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Translations differ (\"malice\" or \"spite\")."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.18",
+          "evidence_summary": "Not every action or feeling admits of a mean; some are always wrong.",
+          "source_excerpt": "It is impossible therefore ever to go right in regard to them"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "Certain emotions and actions are always wrong, regardless of circumstances.",
+          "source_excerpt": "are always wrong, regardless of the circumstances"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "On Aristotle's view the mean is not mediocrity or a lukewarm compromise: a good quality is a mean in what it is, but in how good it is, it is an extreme (the best).",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Someone very hard on themselves could hear \"the best\" as \"always be perfect\"; pair it with Aristotle's point that small misses are not blamed (FC-029)."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.17",
+          "evidence_summary": "In essence virtue is the mean; in excellence and rightness it is an extreme.",
+          "source_excerpt": "in point of excellence and rightness it is an extreme"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "The doctrine endorses having strong feelings when the situation calls for them.",
+          "source_excerpt": null
         }
       ]
     },
@@ -446,10 +656,222 @@
           "source_excerpt": "his methodology allows him to recognize states for which no names exist"
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "On Aristotle's view, the good way of getting along with people is a nameless middle close to friendliness. Too much is the obsequious person, who praises everything to please; too little is the quarrelsome person, who opposes everything.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "The account of the obsequious person rests on Aristotle's text alone; no scholarly reading of it was found.",
+        "Aristotle says this middle involves no affection for the people one meets, so it is not \"being a good friend\"."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-4-ross",
+          "stance": "supports",
+          "source_locator": "Book IV, ch. 6",
+          "evidence_summary": "Describes those who praise everything and never oppose to give pleasure, and the churlish and contentious who oppose everything; the middle state has no name.",
+          "source_excerpt": "those who to give pleasure praise everything and never oppose"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "Every ethical virtue is intermediate between a state of excess and one of deficiency.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "On Aristotle's view, the person in the friendly middle does not go along with everything: where pleasing would be dishonourable or harmful, they refuse. They put up with, and object to, the right things in the right way.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Rests on Aristotle's text alone; worded as his view, not as advice that refusing is good for someone.",
+        "Translations differ (\"not honourable\" or \"dishonourable\")."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-4-ross",
+          "stance": "supports",
+          "source_locator": "Book IV, ch. 6",
+          "evidence_summary": "The middle state puts up with and resents the right things; where it is not honourable or is harmful to give pleasure, the person refuses.",
+          "source_excerpt": "wherever it is not honourable, or is harmful, for him to contribute pleasure, he will refuse"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "On Aristotle's view too little anger is also a fault: not being angry at what you should be angry at, and putting up with insult to yourself or your friends, misses the mean. Circumstances can call for great anger.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Zeph never calls a person a \"fool\" or \"slavish\"; those are Aristotle's words for a fault.",
+        "For Aristotle, even fitting anger should not take over a person's reasoning."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-4-ross",
+          "stance": "supports",
+          "source_locator": "Book IV, ch. 5",
+          "evidence_summary": "Those not angry at what they should be are thought fools; enduring insult to oneself or one's friends is slavish.",
+          "source_excerpt": "those who are not angry at the things they should be angry at are thought to be fools"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "Sometimes circumstances call for great anger, though anger should never undermine reason.",
+          "source_excerpt": "at other times, circumstances call for great anger"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "On Aristotle's view, someone who strays a little from the mean, toward too much or too little, is not blamed. How far is too far can't be fixed by a rule; \"the decision rests with perception\".",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Aristotle's own view, not a finding about people who are hard on themselves."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 9",
+          "evidence_summary": "A person who deviates a little from goodness, either way, is not blamed; the decision rests with perception.",
+          "source_excerpt": "The man, however, who deviates little from goodness is not blamed"
+        },
+        {
+          "source": "aristotle-ne-4-ross",
+          "stance": "supports",
+          "source_locator": "Book IV, ch. 5",
+          "evidence_summary": "The person who strays a little either way is not blamed; the decision depends on the facts and on perception.",
+          "source_excerpt": "the man who strays a little from the path, either towards the more or towards the less, is not blamed"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "No series of rules solves every practical problem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Aristotle says finding the mean is \"no easy task\", like finding the middle of a circle. When it is hard to hit, his second best is to \"take the least of the evils\".",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "A philosophical recommendation, not a tested method."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 9",
+          "evidence_summary": "Being good is no easy task; finding the middle of a circle is for one who knows; as a second best, take the least of the evils.",
+          "source_excerpt": "as a second best, as people say, take the least of the evils"
+        },
+        {
+          "source": "aristotle-ne-2-9-rackham",
+          "stance": "supports",
+          "source_locator": "II.9.2",
+          "evidence_summary": "Not everybody can find the center of a circle.",
+          "source_excerpt": "not everybody can find the center of a circle"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Aristotle noticed that the extremes change how the middle looks: the brave person seems rash to the coward and cowardly to the rash, so each extreme pushes the middle person toward the other.",
+      "scope": "What Aristotle taught in the Nicomachean Ethics, as read in translation and by modern scholars.",
+      "limitations": [
+        "Rests on Aristotle's text alone; what he says, not a finding about how people see things.",
+        "Not evidence about thinking in all-or-nothing categories."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, ch. 8",
+          "evidence_summary": "The brave man appears rash relative to the coward and cowardly relative to the rash.",
+          "source_excerpt": "the people at the extremes push the intermediate man each over to the other"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "The mean has not been tested as advice for anyone, and on Aristotle's own view it does not fit everything. So it should not be stretched to risks to health or safety, where talk of balance could make the risk sound minor.",
+      "scope": "The sources checked for this item; a cautious inference, not a direct finding about health risks.",
+      "limitations": [
+        "Aristotle's list of acts with no mean does not name health risks; do not say it does."
+      ],
+      "evidence": [
+        {
+          "source": "grant-schwartz-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes Aristotle's mean as a possible guide: a proposal, not a test.",
+          "source_excerpt": "Aristotle's idea of the mean may serve as a useful guide"
+        },
+        {
+          "source": "aristotle-ne-2-6-rackham",
+          "stance": "supports",
+          "source_locator": "II.6.18",
+          "evidence_summary": "Not every action or feeling admits of a mean.",
+          "source_excerpt": "Not every action or emotion however admits of the observance of a due mean"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 5.1",
+          "evidence_summary": "Critics find the doctrine in many cases inapplicable or unilluminating.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Aristotle's obsequious person is not the modern people-pleasing pattern. His is a fault of social manner, praising everything to please; the research idea nearest people-pleasing is caring for others to the point of neglecting yourself, linked with distress.",
+      "scope": "A contrast drawn from each side's definition; no source compares the two directly.",
+      "limitations": [
+        "The two may overlap; never say Aristotle described people-pleasing, or that people-pleasing is a vice."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-4-ross",
+          "stance": "supports",
+          "source_locator": "Book IV, ch. 6",
+          "evidence_summary": "The obsequious praise everything to give pleasure; the middle state implies no affection for one's associates.",
+          "source_excerpt": "implies no passion or affection for one's associates"
+        },
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Caring for others to the exclusion of the self goes with overinvolvement with others, neglect of the self and distress.",
+          "source_excerpt": "overinvolvement with others and a neglect of the self"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T04:05:29.675200+00:00"
   }
 }

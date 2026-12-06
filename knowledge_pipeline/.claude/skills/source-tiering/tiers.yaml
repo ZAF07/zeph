@@ -160,6 +160,8 @@ domains:
     - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
     - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
     - suicideinfo.ca # Centre for Suicide Prevention library: abstract records of published papers; tier the paper
+    - research.gold.ac.uk # Goldsmiths, University of London repository: records and author copies; tier the deposited item (a journal article = its journal's tier)
+    - era.ed.ac.uk # Edinburgh Research Archive (University of Edinburgh): tier the deposited item (an unpublished PhD thesis = T4; a journal article = its journal's tier)
     - pure.royalholloway.ac.uk # Royal Holloway repository: tier the deposited item (e.g. an author's copy of a book chapter, or an unpublished PhD thesis = T4)
     - foucault.info # fan-run archive of Foucault lecture transcripts: tier the item (an unedited transcript = T4; prefer the published university-press edition)
     - buddhismuskunde.uni-hamburg.de # Hamburg Numata Center: hosts Analayo's author copies; tier the item (a journal article = its journal's tier)
