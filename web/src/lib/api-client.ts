@@ -440,10 +440,11 @@ export type HomeCheckIns = {
 };
 
 /** The stage a Journey is in. */
-export type JourneyStage = "reflect" | "act";
+export type JourneyStage = "understand" | "reflect" | "act";
 
 /** A fixed step of a Journey. */
 export type JourneyStepName =
+  | "start_understanding"
   | "meaning"
   | "origins"
   | "costs_and_gains"

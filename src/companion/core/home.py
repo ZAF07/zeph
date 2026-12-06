@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
@@ -13,6 +14,7 @@ from companion.core.journey_rules import (
 from companion.core.models import (
     Feature,
     Formulation,
+    Journey,
     JourneyStage,
     JourneyStepName,
     MemoryItem,
@@ -173,7 +175,9 @@ class HomeService:
             formulations: Their Formulations.
 
         Returns:
-            Each Journey's stage, next step and possible reason.
+            Each Journey's stage, next step and what it is about: its
+            possible reason, or for an Understand Journey what they asked
+            help with.
         """
         hypotheses = {item.id: item.hypothesis for item in formulations}
         shown: list[HomeJourney] = []
@@ -190,12 +194,28 @@ class HomeService:
                     id=journey.id,
                     stage=journey.stage,
                     next_step=step.step,
-                    hypothesis=hypotheses.get(journey.formulation_id, "")
-                    if journey.formulation_id
-                    else "",
+                    hypothesis=self._about(journey, hypotheses),
                 )
             )
         return shown
+
+    def _about(self, journey: Journey, hypotheses: Mapping[UUID, str]) -> str:
+        """Say what a Journey on Home is about.
+
+        Args:
+            journey: The Journey.
+            hypotheses: The User's Formulations' hypotheses, by ID.
+
+        Returns:
+            Its Formulation's hypothesis; for an Understand Journey, what
+            they asked help with; "" for neither.
+        """
+        if journey.formulation_id is not None:
+            return hypotheses.get(journey.formulation_id, "")
+        if journey.observation_id is not None:
+            observation = self._repositories.observations.get(journey.observation_id)
+            return observation.description if observation is not None else ""
+        return ""
 
     def _goals_and_recently_remembered(
         self, user: User, settings: PlatformSettings

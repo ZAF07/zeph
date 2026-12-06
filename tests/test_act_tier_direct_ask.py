@@ -25,6 +25,7 @@ from tests.test_journey_follow_ups import (
     singapore,
 )
 from tests.test_journeys import World, end_now, give_tier, rows, world
+from tests.test_reflect_steps import home
 
 __all__ = ["world"]
 
@@ -532,3 +533,29 @@ def test_the_next_reply_plan_sees_the_choice_it_offered(world: World) -> None:
         f"Direct ask for help (no_formulation) about: {ABOUT} Offered them the "
         "choice; nothing chosen yet."
     ) in shown
+
+
+def test_home_shows_an_understand_journey_with_what_they_asked_help_with(
+    world: World,
+) -> None:
+    give_tier(world, "act")
+    ask_for_help(world)
+    send(
+        world.client,
+        world.chat_model,
+        world.clock,
+        "another time",
+        act_ask=act_ask(understand="another_time"),
+    )
+
+    shown = home(world)
+
+    [journey] = rows(world, "SELECT id FROM journeys")
+    assert shown["journeys"] == [
+        {
+            "id": str(journey["id"]),
+            "stage": "understand",
+            "next_step": "start_understanding",
+            "hypothesis": ABOUT,
+        }
+    ]

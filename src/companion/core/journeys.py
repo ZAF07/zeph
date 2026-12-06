@@ -713,8 +713,12 @@ class JourneySteering:
         ordered = order_steps(offered, self._closeness(offered, formulations, means))
         numbered = dict(enumerate(ordered, start=1))
         details = {
-            number: self._reflect_steps.describe(
-                snapshot, item.journey, item.step.step, formulations
+            number: (
+                self._reflect_steps.describe(
+                    snapshot, item.journey, item.step.step, formulations
+                )
+                if item.journey.stage == JourneyStage.REFLECT
+                else ""
             )
             for number, item in numbered.items()
         }

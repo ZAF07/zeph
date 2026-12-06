@@ -1155,6 +1155,10 @@
       max_length: 80
       placeholders: [stage, step]
       text: "{stage} · Next: {step}"
+    - key: home.journey.stage.understand
+      name: "Your journey: Understand stage"
+      max_length: 30
+      text: Understand
     - key: home.journey.stage.reflect
       name: "Your journey: Reflect stage"
       max_length: 30
@@ -1163,6 +1167,10 @@
       name: "Your journey: Act stage"
       max_length: 30
       text: Act
+    - key: home.journey.step.start_understanding
+      name: "Your journey: Start understanding step"
+      max_length: 60
+      text: looking at why, at the time you picked
     - key: home.journey.step.meaning
       name: "Your journey: Meaning step"
       max_length: 60
