@@ -67,4 +67,4 @@ Left as they are: the repository's two upserts build the same values (matches th
 ## Completion
 
 - Completed: 2026-12-06
-- Commit: <to be filled in after merge>
+- Commit: merged to `main` by fast-forward on 6 Dec 2026 and pushed. Code: `fc9f9d32` (backend: Tier, admin API, gating, Pricing Copy), `043f6bcf` (Dashboard pages and reference edits), `6790c64b` (docs), `31453c1d` (code review fixes), `82fbdd3a` (decisions and review notes), `e381d2ce` (migrations renumbered to 0142 and 0143). Close-out: `802293bc` (evidence, criteria ticked, issue archived).
