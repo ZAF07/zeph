@@ -121,6 +121,7 @@ domains:
     - ted.com # popular talks, not peer-reviewed
     - positivepsychology.com # commercial blog selling therapist courses and worksheets; leads and myths only
     - barrypopik.com # independent etymology/quote-origin blog; leads on where sayings come from
+    - ethicalpolitics.org # Andy Blunden's personal site: unreviewed commentaries on philosophers; leads only
   CONTAINER:
     - doi.org
     - archive.org
@@ -170,6 +171,7 @@ domains:
     - e-revistas.uc3m.es # Universidad Carlos III de Madrid journal hosting; tier the journal (e.g. PEGE/FONS, peer-reviewed = T1)
     - books.openedition.org # OpenEdition Books: hosts books from many academic publishers, mostly university presses; tier the book (e.g. Presses Universitaires de Bordeaux = T2)
     - repository.essex.ac.uk # University of Essex open repository: author copies of papers and theses; tier the item it holds (a journal article = its journal's tier)
+    - phil.uu.nl # Utrecht University philosophy staff pages: author copies of published texts (e.g. J. Anderson's translator's introduction to Honneth, MIT Press); tier the item it holds
     - people.clas.ufl.edu # University of Florida faculty pages: hosts author copies (e.g. B. J. Paris, chapters of his NYU Press / Yale UP Horney books); tier the item (a university-press book = T2)
     - myweb.rollins.edu # Rollins College faculty pages: teaching pages of page-cited quotations; tier the quoted work
     - merton.bellarmine.edu # Thomas Merton Center (Bellarmine University) digital files: scans of published books; tier the item

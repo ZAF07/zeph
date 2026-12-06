@@ -2,9 +2,9 @@
 
 ## Verdict Summary
 
-- Solid: 3 Supported: 7 Contested: 2 Thin: 4 Myth: 1
-- Tier distribution: T1=35 T2=0 T3=0 T4=2 T5=0 T6=0 UNKNOWN=0
-- Overall: Enough cleared material for an honest item, but a narrower one than the brief. The definition now rests on two independent T1 scale papers (Covin et al. 2011 item text; Kaplan et al. 2017), with Leahy (T4) only for everyday wording. Evidence on "shoulds" *as their own thing* is weak: rigid demands have small links to distress in the best meta-analysis, and the questionnaires cannot cleanly separate shoulds from other distortions. The brief's "why" (self-shoulds bring guilt, other-shoulds bring resentment) has **no direct study**: the guilt half is a theory prediction whose specific emotion pairing did not hold up in a meta-analysis; the resentment half has no T1/T2 support at all. That pairing is on the Do-Not-Assert list. Both UNKNOWN sources (CD-Quest form copy, Horney quote page) are dropped; no domains added to tiers.yaml.
+- Solid: 3 Supported: 11 Contested: 2 Thin: 7 Myth: 1
+- Tier distribution: T1=42 T2=6 T3=0 T4=3 T5=0 T6=0 UNKNOWN=0 (source lines; the re-run's T1 includes CONTAINER lines written T1: the Rollins study page of Horney 1950 quotations, twice, and the Gutenberg Seneca translation, twice; its T2 includes Paris's author copy of an NYU Press chapter, three times, and Vogt's author copy of a Brill chapter, twice)
+- Overall: Enough cleared material for an honest item, but a narrower one than the brief. The definition now rests on two independent T1 scale papers (Covin et al. 2011 item text; Kaplan et al. 2017), with Leahy (T4) only for everyday wording. Evidence on "shoulds" *as their own thing* is weak: rigid demands have small links to distress in the best meta-analysis, and the questionnaires cannot cleanly separate shoulds from other distortions. The brief's "why" (self-shoulds bring guilt, other-shoulds bring resentment) has **no direct study**: the guilt half is a theory prediction whose specific emotion pairing did not hold up in a meta-analysis; the resentment half has no T1/T2 support at all. That pairing is on the Do-Not-Assert list. Both UNKNOWN sources (CD-Quest form copy, Horney quote page) are dropped; no domains added to tiers.yaml. Re-run (2026-12-06, retyped to mechanism, `origins` only): **one origin route survives, from the philosophy/psychoanalytic angle; none from psychology.** Horney's "tyranny of the should" (FC-018: a childhood short on warmth or safety, basic anxiety, an idealised self, and shoulds as its rules) passes as a theorist's account held at Thin/theoretical: page-cited primary-text quotes plus Paris's NYU Press reading, about this pattern by name. Seneca's "rarely told no" route (FC-020) is DO NOT USE: the join to shoulds is the researcher's, its only reading is an unpublished thesis, and it sits next to FC-016 and blames the household. The only psychology candidate, recalled childhood maltreatment (FC-022), is DO NOT USE: its supplementary table, opened this run, shows demandingness was *not* significantly linked (r = .08, .04). Because fewer than 2 routes survive, the "little is known" limitation (FC-023) and the "theory, not evidence" limitation (FC-024) are green-lit and bind.
 
 ## Claim Ledger
 
@@ -232,6 +232,97 @@
 - Ruling: limitation only
 - Notes: belief: pop-CBT and self-help tip to "stop shoulding" or swap "should" for "could". Origin: simplified self-help versions of CBT. Correction as stated. Only usable as the correction.
 
+### FC-018 — On Karen Horney's psychoanalytic view (Neurosis and Human Growth, 1950), when a child's need for warmth, care and safety goes badly unmet, a deep insecurity can follow ("basic anxiety"). To cope, the person may build an idealised picture of who they should be, and the "shoulds" ("this is how you should be") are the inner rules for turning into that picture. Horney called their hold "the tyranny of the should".
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: one clinician's theory, built from her psychoanalytic practice and never tested as an account of how shoulds develop; the primary text was seen only through page-cited quotations (a study page and Paris), not opened directly
+- Sources:
+  - T1 | https://myweb.rollins.edu/jsiry/HorneyTyranny.html | CONTAINER (tiers.yaml) holding page-cited quotations from the primary text, Horney 1950 (W. W. Norton), written T1 as a theorist's primary text under the owner's 2026-12-06 rule; read this run: "Forget about the disgraceful creature you actually are; this is how you should be" (p. 65); "Since they are inexorable, I call them 'the tyranny of the should'" (p. 65); the child "needs warmth, feeling welcome, care, protection, an atmosphere of confidence"; "a combination of injurious influences prevents a child's healthy growth"; "the neurotic development, initiated by the early unfavorable constellation" (pp. 86–87)
+  - T2 | https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/ | CONTAINER holding the author's copy of Paris 1997, Imagined Human Beings, ch. 2 (New York University Press; the page says it may differ slightly from print), written T2; read this run: basic anxiety, "a profound insecurity and vague apprehensiveness" (p. 18), arises when psychological needs are seriously frustrated; the idealized image is created "to compensate for feelings of self-hate and inadequacy" (p. 22); the shoulds "are generated by the idealized image" and serve "to make oneself over into one's idealized self"; "the tyranny of the should" (pp. 68, 85)
+  - T2 | https://doi.org/10.4324/9781315010526 | the primary text (Routledge reprint of Horney 1950), ch. 1 "The Search for Glory" and ch. 3 "The Tyranny of the Should"; listed for the record, not opened
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: backs the origin "A childhood that felt unsafe, and a picture of who they should be" (research R-15). It passes the owner's bar for a theorist's account: the primary text (seen through page-cited quotes) plus a university-press scholarly reading (Paris), and it is about this pattern by name, not a neighbour. Psychoanalytic theory is accepted on the same terms as philosophy (precedent: bad-faith, Beauvoir), so it is held at Thin/theoretical and must be worded as Horney's view ("on Horney's view…", "for some people it may have begun…"), never as a finding or a cause. The setting is "a childhood that felt short on warmth or safety", never "your parents caused this" or anything parents did: neither source lets us say what any particular family did. Do not use Horney's words "neurotic" or "disgraceful creature" with a user, and do not use her character types (perfectionistic, narcissistic, compliant) to label anyone. Pair with FC-023 and FC-024. The study page names no author (it sits on a Rollins faculty site); its quotes match Paris's where they overlap. Horney's 1950 "The search for glory" in Pastoral Psychology (doi 10.1007/bf01785639) and Penn & Neumann's encyclopedia entry "Shoulds (Horney)" (doi 10.1007/978-3-319-24612-3_630) were found but are paywalled and not opened, so not cited.
+
+### FC-019 — Horney held that the shoulds disregard what is actually possible (their premise is that "nothing should be, or is, impossible for oneself"), that people also expect others to live up to their shoulds, and that the threat of self-hate when one falls short is what makes the shoulds so harsh.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: a claim about what Horney's text says, well attested by two readers; the theory itself is untested
+- Sources:
+  - T2 | https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/ | read this run: the shoulds show a "disregard for feasibility"; "the premise on which they operate is that nothing should be, or is, impossible for oneself" (p. 68); "We expect others to live up to our shoulds"; "It is the threat of a punitive self-hate" that "truly makes them a regime of terror" (p. 85)
+  - T1 | https://myweb.rollins.edu/jsiry/HorneyTyranny.html | CONTAINER holding the primary text's quotations, written T1 as in FC-018: "The inner dictates, exactly like political tyranny in a police state, operate with a supreme disregard" (p. 67)
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: research R-16. A bridge from Horney's route (FC-018) to this item's definition (FC-001: things "should or must be a certain way", judged against what is). State as Horney's view only. The "others" half must not be turned into "other-shoulds cause anger" (FC-016 stays on the Do-Not-Assert list); Paris's "displace onto them our rage" wording is not to be used. Prefer "harsh" or "hard to live with" over Horney's "regime of terror".
+
+### FC-020 — On Seneca's view, a child who is rarely refused anything, or praised too much, comes to expect things to go their way and later feels that bad treatment "ought not" to happen to them; this is an origin of rigid demands on other people and the world.
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: theoretical
+- Weakest link: the join between Seneca's upbringing passage (2.21) and "ought not" demands (2.31) is the researcher's, not Seneca's or any scholar's; the only reading of 2.21 is an unpublished thesis
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/64576 | CONTAINER holding Stewart's published translation (1900), written T1; read this run: On Anger 2.21, "nothing makes children more prone to anger than a soft and fond bringing-up"; "He to whom nothing is ever denied, will not be able to endure a rebuff"; praise leads a boy "to conceive great expectations of itself: yet this same treatment produces arrogance and quickness of temper". 2.31: "Men think some things unjust because they ought not to suffer them"
+  - T4 | https://ora.ox.ac.uk/objects/uuid:c64a2fba-8ba0-4f14-919f-f59ce11cfe34 | unpublished Oxford DPhil thesis (Smith 2016), per research: 2.18–2.21 is Seneca's section on preventing anger in children; not opened this run
+  - T2 | https://doi.org/10.1163/9789047409366_009 | Vogt 2006 (author's copy read this run): reads anger as joining "the damage ought not to have been done" with "punishment must be inflicted" (On Anger 2.1.4); does not discuss 2.21, children or upbringing
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: research R-17. Fails the bar on three counts. (a) 2.21 is about how upbringing makes a person quick to anger, not about rigid shoulds; the link to "ought not" demands needs 2.31 and the researcher's join, which no scholarly reading makes. (b) No T2 reading of 2.21 (the thesis is T4). (c) It frames other-directed demands as anger, which is next to FC-016 (Do-Not-Assert), and the passage blames the household directly ("whose anxious mother always wipes away his tears"), which the owner forbids. It also drifts toward entitlement, a neighbouring idea.
+
+### FC-021 — Seneca held that people feel unjustly treated by what they think they "ought not to suffer" or did not expect ("we think that we ought to remain uninjured even by our enemies"); Vogt reads his anger as joining "the damage ought not to have been done" with a wish for payback.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: accurate as a claim about the texts, but it is about anger, not "should" thinking in general
+- Sources:
+  - T1 | https://www.gutenberg.org/ebooks/64576 | On Anger 2.31 (Stewart tr.), read this run: "Men think some things unjust because they ought not to suffer them, and some because they did not expect to suffer them"; "we think that we ought to remain uninjured even by our enemies: every man bears within his breast the mind of a despot"
+  - T2 | https://doi.org/10.1163/9789047409366_009 | Vogt 2006, read this run: quotes 2.1.4, anger is "to connect the two, that the damage ought not to have been done and that punishment must be inflicted"; anger "arises out of assent to a single impression—that one has been unjustly harmed"
+- Corroboration: independent
+- Ruling: DO NOT USE
+- Notes: research R-18. Verified, but it only bridges to the Seneca origin route, which is dropped (FC-020), and on its own it reads as "demands on others bring anger", which FC-016 forbids. Not needed by the item.
+
+### FC-022 — Adults who recall more childhood maltreatment hold more rigid "musts" (demandingness).
+
+- Kind: finding
+- Verdict: Thin
+- Epistemic status: emerging
+- Weakest link: the only study found measured demandingness separately and found no clear link; one Romanian student sample, recall and beliefs measured at one sitting
+- Sources:
+  - T1 | https://doi.org/10.3390/ijms25084206 | Chiș et al. 2024 (full text via Europe PMC, PMC11050227; Supplementary Table S2 opened this run): N about 450 students; recalled maltreatment went with total irrational beliefs at r = .12 to .15, but ABS-2 demandingness was r = .08 with the CTQ-SF and r = .04 with the Risky Families Questionnaire, both not significant, and GABS "demands for fairness" was r = .05 and .04, not significant; self-downing (r = .24) and other beliefs carried the link
+- Corroboration: none
+- Ruling: DO NOT USE
+- Notes: the research's "rejected: childhood maltreatment" route, now checked against the supplementary table it could not open. The table shows the opposite of a demandingness route, so it cannot back an origin. The null result is used only inside FC-023, hedged (one sample, small, uncorrected for multiple tests, "preliminary until independent replication" in the authors' words). Childhood maltreatment is also too sensitive for Zeph to offer as a "where did this come from?" guess.
+
+### FC-023 — Little is known about how rigid "should" and "must" thinking develops. No study we found follows it over time, and REBT researchers themselves say "very limited work" looks at how such thinking develops. In the one study we found that looked at demandingness on its own, adults' memories of a harsh childhood were not clearly linked to it.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: an absence of evidence, judged from one search plus authors' statements; the null result is one Romanian student sample, self-report at one sitting
+- Sources:
+  - T1 | https://doi.org/10.3390/ijms25084206 | abstract: "very limited work has addressed the factors that contribute to the development of maladaptive thinking"; discussion: "very limited empirical evidence" on stressful events in the genesis of maladaptive beliefs; Supplementary Table S2: demandingness not significantly linked to recalled maltreatment (r = .08, .04); results "preliminary until independent replication"
+  - T1 | https://doi.org/10.1159/000441231 | Vîslă et al. 2016: the evidence on irrational beliefs is mostly cross-sectional, so it shows links with distress, not how the beliefs form
+- Corroboration: same-origin
+- Ruling: use with hedge
+- Notes: research R-19. Required by the owner's rule because fewer than 2 origin routes survive (only FC-018). Word as "little is known" or "no study has yet followed", not "it is proven to have no cause". Same-origin because Daniel David is an author of both papers. Do not quote the r values to a user.
+
+### FC-024 — Horney's account of where shoulds come from is a theory, not evidence: it grew out of her psychoanalytic clinical work and no study has tested it. It was written about neurosis, so it describes a possible path, not a label for anyone.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: "never tested" is judged from Paris's chapter and this run's search, not from a review that says so
+- Sources:
+  - T2 | https://people.clas.ufl.edu/bjparis/books/imagined/chapter02/ | Paris presents Horney's types as composites "drawn from her experience with people" (clinical observation) and reports no empirical test; he applies the theory to literary characters
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: research R-20, narrowed to Horney because the Seneca route is dropped (FC-020). Must sit next to FC-018 wherever the origin is used.
+
 ## Do-Not-Assert List
 
 - FC-016: never say self-shoulds cause guilt and other-shoulds cause resentment or anger, or that "research shows" this. It is untested; the guilt half is a theory whose emotion match did not hold up.
@@ -242,7 +333,11 @@
 - Never tell someone to just swap "should" for "could" as the fix (FC-017).
 - Never label someone a perfectionist or diagnose anything (FC-015).
 - Do not quote CD-Quest example wording ("I should have been a better mother", "I shouldn't have made so many mistakes") from the unofficial form copy (psytests.org); use the CDS examples in FC-001 instead.
-- Do not cite Horney's "tyranny of the should" as a source; only a quote study page was seen.
+- Do not cite Horney's "tyranny of the should" as a source except through FC-018 and FC-019, worded as Horney's view (re-run 2026-12-06: the quote page now tiers as a CONTAINER and has a T2 reading). Never say a user's parents or family caused their shoulds, never call shoulds "neurotic", and never use Horney's character types to label anyone.
+- Never present Horney's route as a finding or as how shoulds "actually" develop (FC-024); never offer it without FC-023.
+- Never say Ellis or CBT took the idea of shoulds from Horney; that lineage is not verified in this ledger.
+- FC-020, FC-021: do not use Seneca's "rarely told no" or "ought not to suffer" passages for this item.
+- FC-022: never say a harsh or abusive childhood leads to rigid demands; the one study that measured demandingness found no clear link.
 
 ## Corrections to the Research
 
@@ -263,8 +358,27 @@
 - The "MYTH: holding high standards always makes you miserable" is folded into FC-013's Notes rather than a separate claim.
 - Everyday signs: drop the ones grounded in S17 wording; re-ground "I should never make mistakes like this" on the CDS achievement example (FC-001). Signs about anger at others must not cite R-08 as support for anger (FC-010 says the opposite for state anger).
 
+- Re-run (2026-12-06), rulings on every candidate and lead in research.md's "## Re-run" section:
+  - R-15 (Horney origin): cleared as FC-018, Thin/theoretical, use with hedge. Primary text verified only through page-cited quotes (Rollins study page, re-read; Paris); the book itself was not opened. Research cited the "warmth" passage as ch. 3; the study page gives pp. 86–87, which is past ch. 3 (pp. 64–85), so cite it as Horney 1950, not ch. 3. Paris's p. 18 basic-anxiety passage ties it to frustrated needs; the childhood setting comes from Horney's own pp. 86–87 words.
+  - R-16 (Horney mechanism): cleared as FC-019, Supported, use with hedge; "displace onto them our rage" left out (FC-016).
+  - R-17 (Seneca origin): FC-020, DO NOT USE. Quotes verified in the Gutenberg text (2.21, 2.31); the join to shoulds is the researcher's, the 2.21 reading is T4 only, and the passage blames the household.
+  - R-18 (Seneca mechanism): FC-021, DO NOT USE. Quotes verified (2.31; Vogt quotes 2.1.4 and does not discuss 2.21, checked this run); only bridges to the dropped route.
+  - R-19 (little is known): cleared as FC-023, Supported, use with hedge, and strengthened: the research said demandingness results were in a table it could not open; Supplementary Table S2 (opened via Europe PMC) shows demandingness was not significantly linked to recalled maltreatment (r = .08 CTQ-SF, .04 RFQ), nor were "demands for fairness" (.05, .04).
+  - R-20 (theory, not evidence): cleared as FC-024, narrowed to Horney since Seneca is dropped.
+  - S25 Chiș 2024 as an origin route: FC-022, DO NOT USE (see R-19 above). The paper's single twin study mention (genes explain about a third of irrational beliefs) is about irrational beliefs overall; not used.
+  - Horney's perfectionist child (Paris paraphrasing Horney 1939, parents' demands): agree, DO NOT USE. Second-hand, about perfectionism (FC-015), and blames parents directly.
+  - S26 Hua et al. 2022 (parenting style): agree, DO NOT USE. Same-time self-report; "absolute requirements" ran against the authors' conclusion. Not re-opened.
+  - S27 Shmueli et al. 2022 (family belief similarity): agree, DO NOT USE. Shared beliefs within families at the same times is not development. Not re-opened.
+  - S28 Denoff 1988 (adolescent drug use): agree, DO NOT USE. Same-time, about approval beliefs. Not re-opened.
+  - Controlling parenting to perfectionism, introjection, "unrelenting standards" schemas: agree, DO NOT USE; neighbouring constructs (FC-006, FC-015), not this pattern.
+  - S29 Epictetus 3.19 (the nurse beating the stone): agree, DO NOT USE. About blaming outside things, not rigid demands, and no scholarly reading found.
+  - Buddhist texts: agree, not pursued; no canonical account found.
+  - Penn & Neumann, "Shoulds (Horney)" (Springer encyclopedia, doi 10.1007/978-3-319-24612-3_630) and Horney 1950 "The search for glory" (Pastoral Psychology, doi 10.1007/bf01785639): found this run, paywalled, not opened, not cited. Either would strengthen FC-018 if opened later.
+  - Seneca translations: moot, since the route is dropped.
+  - For the writer: FC-018 is the only origin route (0 from psychology, 1 from the philosophy/psychoanalytic angle). Fewer than 2 survive, so FC-023 must back the required "Little is known about how this develops" limitation, and FC-024 must sit next to FC-018. FC-019 bridges FC-018 to the definition.
+
 ## Green-Light
 
 - use: FC-001, FC-002, FC-003, FC-013, FC-014
-- use with hedge: FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-015
+- use with hedge: FC-004, FC-005, FC-006, FC-007, FC-008, FC-009, FC-010, FC-011, FC-012, FC-015, FC-018, FC-019, FC-023, FC-024
 - limitation only: FC-017
