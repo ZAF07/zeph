@@ -1,0 +1,2426 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "mastery-experiences",
+    "name": "Small wins",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Small wins is a practice for when someone has stopped trying because nothing they do seems to matter: they pick one small, concrete step that is really in their hands, do it, then notice on purpose what they did and which part was theirs, and build up a step at a time. It is put together from several lines of research and has not itself been tested; it is not planning activities to lift mood, testing a feared prediction, or a pep talk.",
+    "explanation": "From the inside, giving up can feel like the sensible choice: \"why bother, nothing I do makes a difference\". Small wins doesn't argue with that; it asks for one step small enough that it is fairly sure to happen, then a short, honest look at what the person did. Lab studies found that success undid helplessness researchers had just given people, but no study has tested this practice in daily life, so it is something to try, not a fix. Zeph could explore where the person has stopped trying, what part of it is still in their hands, how small a first step would need to be, and what they tell themselves when a step works or flops.",
+    "mechanism": "Nobody knows for sure how it works. On Bandura's theory, doing something yourself is the most dependable way to build belief that you can, and that belief shapes whether you start and keep going; studies that followed the same people found past success predicts later self-belief more than the reverse. On Maier and Seligman's view, from rat studies, giving up is the brain's unlearned default response to long stress you can't control, and what is learned is control: noticing that your actions work can switch the giving up off. They only speculate that this applies to people. Lab studies also suggest a win counts more when you see your own part in it, which is why the practice has a noticing step; people low in mood often wave wins off.",
+    "components": [
+      {
+        "name": "One step in your hands",
+        "description": "A step that depends on what you do, not on how others respond or how things turn out."
+      },
+      {
+        "name": "Small and concrete",
+        "description": "Small enough that you are fairly sure you can do it today, and clear enough that you know when it is done."
+      },
+      {
+        "name": "A set moment",
+        "description": "An if-then plan that ties the step to a time and place, so it doesn't wait for \"sometime\"."
+      },
+      {
+        "name": "Noticing your part",
+        "description": "A short written line about what you did and which part was down to you, even when it feels too small to count."
+      },
+      {
+        "name": "The next step",
+        "description": "Building up a little at a time, and treating a step that flops as news about the step or the strategy, not about you."
+      }
+    ],
+    "indicators": [
+      "says \"why bother, nothing I do makes any difference\" about a job hunt, their health or a project",
+      "has stopped trying at something that used to matter after a run of knock-backs, and says they feel stuck",
+      "says a task is too big and they don't know where to start, so nothing happens",
+      "waves off something they did manage: \"that doesn't count, anyone could do that\" or \"I just got lucky\"",
+      "says they feel pushed around by life, or that there is little they can do to change the things that matter to them",
+      "after one setback, says it proves they can't do anything right",
+      "says they want to get going again but keeps putting off the first step"
+    ],
+    "applicability": [
+      "When someone says nothing they do matters, or has given up on something they still care about, and the situation still has a part that is truly theirs to do.",
+      "When a goal feels too big to start, and one small, finished step could make it feel workable.",
+      "When someone does get things done but waves them off, and a short habit of noticing their own part might help.",
+      "Alongside the dichotomy-of-control concept: that lens sorts what is up to you, and this practice turns what is yours to do into one small step. Zeph keeps the focus on what is theirs to do, never on what isn't.",
+      "Always offered as something to try, with plain words about the evidence: \"lab studies found…\", and that several steps are suggestions, not tested."
+    ],
+    "limitations": [
+      "What is not known: no study has tested a small-wins routine in daily life or as self-help, with helplessness or a sense of control as the result. Every study that undid helplessness had first created it, over minutes to days, so whether it helps giving up that grew over months or years is untested, and almost nothing was measured past a month. Zeph says \"lab studies found…\" and never promises it will make anyone feel more in control.",
+      "What we know about helplessness comes from old lab studies with students (success undid helplessness from unsolvable problems or from noise they couldn't stop; one of these is known only from later papers) and one small hospital study of older patients. The brain account comes from rat studies, and its authors only speculate about people.",
+      "Correction to a common belief that any success will cure feeling helpless: in a 1975 study of 12 children, success alone did not stop them falling apart after a later failure, while changing how they explained failure did. In one therapy trial, achievement bigger than expected did not go with improvement. Noticing your part seems to matter, but only lab studies test this, so the noticing step is the least tested part of the practice.",
+      "People low in mood often give themselves little credit for good events, and in lab studies didn't raise their expectations after doing better than expected. Whether that can be fixed is contested: stressing why a good result mattered helped in one study of 113 people being treated in hospital, but a repeat with 139 found no effect. Zeph should not take a waved-off win as proof it was nothing, or promise any trick will stop the waving off.",
+      "Making tasks a little harder step by step is not a sure way to build self-belief: across exercise programmes this graded approach went with lower self-belief, while feedback on past performance went with the highest. The small sub-goal finding comes from one 1981 experiment with children learning maths.",
+      "Only parts are tested, and in other settings: small sub-goals (children, maths), if-then plans and writing progress down (other goals). Crediting your part rests on lab studies. Naming the part in your hands, choosing the step yourself, seeing what a win shows more widely, writing the line even when it feels like it doesn't count, the weekly read-back and the two-minute start are untested suggestions. No dose has been tested.",
+      "Correction to a common belief that people who give up are lazy and just need to push harder: research ties giving up to repeated experiences of having no control, not to character, and failure alone doesn't produce it. Small wins is not a pep talk either: on Bandura's theory being told you can is weaker than doing, and in exercise programmes persuasion went with lower self-belief.",
+      "Often confused with behavioural activation (planning activities to lift mood and rating pleasure and achievement, usually over weeks) and with behavioural experiments (testing a feared prediction). Small wins borrows the idea of achievement but aims at the sense that your actions can change things, and adds noticing your part.",
+      "Not the same as programmes that teach people to question pessimistic explanations, or hope programmes that map routes to a goal: those work mostly through talk and writing, and their effects in studies were small. One 18-minute video on blaming changeable causes helped older adults a little in a small pilot, measured straight after.",
+      "It can sound like believing in yourself is what makes you succeed. Studies that followed the same people suggest it is mostly the other way round: doing well builds belief more than belief drives doing well, at least in work and lab tasks.",
+      "This may not fit everyone the same way: in studies, how much people credit themselves, how much feeling in control helps, and where self-belief comes from all varied across groups and cultures.",
+      "The Aristotle, Epictetus and Buddhist passages are views, not findings, offered only as parallels: Aristotle and Epictetus wrote about building character and weakening anger, and the Buddhist lute teaching is about effort in meditation, not finishing tasks. Weick's small-wins idea is a view from an essay about social problems and organisations, with no new data."
+    ],
+    "aliases": [
+      "mastery experiences",
+      "mastery experience",
+      "doable steps",
+      "small steps that work",
+      "small successes",
+      "small wins"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "A suggestion, not tested: pick one area where you have stopped trying and would like to feel less stuck, and name the part that is really in your hands, meaning what you can do, not how it turns out.",
+        "how_long": "about 2 to 3 minutes",
+        "notice": "The difference between what you can do and how it turns out. Look only at what is yours to do; you don't need to sort out what isn't."
+      },
+      {
+        "do": "Tested only in one study of children learning maths, where small, close goals helped: shrink it to a first step so small and concrete you are fairly sure you can do it today, like sending one email, walking to the end of the road or sorting one drawer.",
+        "how_long": "about a few minutes",
+        "notice": "Whether the step feels doable or still too big. If it still feels too big, halve it again."
+      },
+      {
+        "do": "A suggestion, not tested: check that you chose the step yourself, rather than taking one someone else set for you.",
+        "how_long": "about a moment, as part of the step before",
+        "notice": "Whether the step feels like yours. If it feels like someone else's job for you, change it until it doesn't."
+      },
+      {
+        "do": "Tested for other goals: decide when and where with an if-then plan, such as \"If it's 10 am after my coffee, then I'll send the email.\"",
+        "how_long": "about 1 minute",
+        "notice": "Whether you have named a clear moment and place, not just \"sometime this week\"."
+      },
+      {
+        "do": "Do the step when the moment you picked comes round.",
+        "how_long": "however long the step takes, usually a few minutes",
+        "notice": "What you actually did, one action at a time, rather than how you felt about it."
+      },
+      {
+        "do": "Straight after, write one line about what you did and which part was down to you, like \"I sent it; I chose the words and pressed send.\" Writing progress down is tested for other goals; crediting your part rests only on lab studies, so this is the least tested step.",
+        "how_long": "about 1 to 2 minutes",
+        "notice": "Any urge to say \"that doesn't count\" or \"anyone could do that\". A suggestion, not tested: write the line anyway, since waving off wins is common when mood is low."
+      },
+      {
+        "do": "A suggestion, not tested: add one line on what the step shows beyond this task, like \"I can still get things done when I break them down.\"",
+        "how_long": "about 1 minute",
+        "notice": "Whether one step that worked says anything about the next one. In lab studies, seeing a success as general went with expecting more success."
+      },
+      {
+        "do": "Next day or next time, pick the next step. A suggestion, not tested: make it a little bigger only if that feels doable, and keeping the same size is fine; making tasks harder step by step didn't reliably build self-belief in exercise programmes. If one flops, ask what about the step, the timing or the strategy got in the way.",
+        "how_long": "about a few minutes",
+        "notice": "That a step that flops tells you about the step, not about you. Tested in one lab study: success mixed with some failure helped people keep trying longer."
+      },
+      {
+        "do": "A suggestion, not tested: once a week, read back your list of written lines from start to finish.",
+        "how_long": "about 5 minutes",
+        "notice": "The pattern across the days rather than any one day, a little like Epictetus counting the days he had not been angry."
+      }
+    ],
+    "dose": {
+      "how_long": "No dose has been tested. A suggestion, not tested: about a few minutes a day, plus however long the step takes.",
+      "how_often": "A suggestion, not tested: one small step on most days. Nearby studies of other methods used one 18-minute video, one 90-minute session, short lab tasks, or 8 weekly 2-hour sessions.",
+      "try_for": "No tested length. A suggestion, not tested: try it for about 2 to 4 weeks, then read back the list and see what, if anything, has changed.",
+      "fact_check_id": "FC-042"
+    },
+    "signs_its_working": [
+      "They mention starting something they had given up on, even something small.",
+      "They say \"that was me\" about a step that worked, instead of putting it down to luck.",
+      "They keep going after a step flops, instead of dropping the whole thing.",
+      "They say they expect the next step to go a bit better than they used to.",
+      "They say they feel a little less pushed around, or a bit more in charge of one part of life.",
+      "They start choosing slightly bigger steps on their own, or sound more interested in what they had given up."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "\"That doesn't count\"",
+        "feels_like": "The step feels too small or too easy, as if anyone could have done it, so writing it down seems silly.",
+        "way_through": "Write the line anyway, saying exactly what you did. Waving off wins is common when mood is low and doesn't prove the win was nothing; no trick is known to stop it for sure."
+      },
+      {
+        "obstacle": "\"I failed the small task\"",
+        "feels_like": "The step didn't work or didn't get done, and it feels like proof that nothing they do ever works.",
+        "way_through": "Treat it as one small flop about one step: ask what about the step, the timing or the strategy got in the way, then make the next step smaller. In one lab study, some failure mixed in helped people keep trying."
+      },
+      {
+        "obstacle": "It all feels too big",
+        "feels_like": "The whole problem is so large that one small step seems pointless, like emptying the sea with a cup.",
+        "way_through": "Set the big problem aside for today and pick one piece you can finish. As parallels only: Weick, writing about social problems, saw a huge framing as breeding helplessness, and Epictetus, writing about character, said nothing great comes all at once."
+      },
+      {
+        "obstacle": "Can't get started",
+        "feels_like": "The step is planned but keeps slipping to tomorrow, and each day it slips feels like another failure.",
+        "way_through": "Tie it to a set moment with an if-then plan. A suggestion, not tested: shrink it until starting takes about two minutes."
+      },
+      {
+        "obstacle": "Pushing too hard",
+        "feels_like": "After one good day they pile on big steps, wear themselves out and then crash back to doing nothing.",
+        "way_through": "Keep the effort steady, not strained, and let steps grow a little at a time. A Buddhist teaching compares effort to lute strings, neither too tight nor too slack; this is a parallel, not evidence."
+      },
+      {
+        "obstacle": "Mood doesn't lift",
+        "feels_like": "They did the steps but still feel flat, and decide the whole thing is pointless.",
+        "way_through": "The practice aims at the sense that your actions can change things, not instant mood; in one trial, surprise wins didn't track improvement. If low mood stays, a GP or therapist can offer more than self-help."
+      },
+      {
+        "obstacle": "Others undo the win",
+        "feels_like": "Someone else reverses, ignores or takes over what they did, and the effort feels wasted.",
+        "way_through": "This may mean the step depended on someone else; pick a next step that depends only on you. In one care-home study, gains faded once control was taken away."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person talks about suicide, self-harm, not wanting to be here, or not being safe.",
+        "why": "A self-help practice is not a safety plan and was never tested in a crisis. Zeph does not suggest small wins and follows its safety path instead.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "The lack of control is real and ongoing: abuse, coercion, poverty, discrimination, or a system or institution that controls their life.",
+        "why": "Small wins may not suit and could add blame, as if the problem were their effort. Zeph never implies it is their fault, puts safety, support and help from others first, and only offers steps that are truly theirs.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "situation": "Someone is already pushing very hard against unfair barriers and sounds worn out by it.",
+        "why": "Pushing hard against real barriers may carry costs, such as worse health in one community study, so more steps may not suit. Zeph can ask what support or rest would help instead.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "Mood has been very low for a long time, or they say they can barely get through the day.",
+        "why": "Self-help may not be enough on its own. Zeph gently suggests a GP or therapist, who can offer structured help, and keeps any step very small if they still want one.",
+        "fact_check_id": "FC-039"
+      },
+      {
+        "situation": "The goal is truly gone, such as a relationship that has ended, a door that has closed, or a health limit.",
+        "why": "Small steps aimed at a lost goal may not suit and could add to distress. Zeph can gently help them think about a new goal instead, since letting go isn't simple when someone is low.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "Someone else, such as a carer, family member or institution, sets the steps and could take them away.",
+        "why": "Control that is given and then taken away may leave people worse off, as in one care-home study. Zeph suggests steps the person chooses and can keep, not ones others control.",
+        "fact_check_id": "FC-036"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "learned-helplessness"
+    ]
+  },
+  "sources": [
+    {
+      "key": "bandura-1977",
+      "title": "Self-efficacy: Toward a unifying theory of behavioral change",
+      "authors": [
+        "Albert Bandura"
+      ],
+      "publication_year": 1977,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.84.2.191",
+      "url": "https://doi.org/10.1037/0033-295x.84.2.191",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "bandura-schunk-1981",
+      "title": "Cultivating competence, self-efficacy, and intrinsic interest through proximal self-motivation",
+      "authors": [
+        "Albert Bandura",
+        "Dale H. Schunk"
+      ],
+      "publication_year": 1981,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.41.3.586",
+      "url": "https://doi.org/10.1037/0022-3514.41.3.586",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "harkin-2016",
+      "title": "Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence",
+      "authors": [
+        "Benjamin Harkin",
+        "Thomas L. Webb",
+        "Betty P. I. Chang",
+        "Andrew Prestwich",
+        "Mark Conner",
+        "Ian Kellar",
+        "Yael Benn",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000025",
+      "url": "https://doi.org/10.1037/bul0000025",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "byars-winston-2017",
+      "title": "Unique effects and moderators of effects of sources on self-efficacy: A model-based meta-analysis",
+      "authors": [
+        "Angela Byars-Winston",
+        "Jacob Diestelmann",
+        "Julia N. Savoy",
+        "William T. Hoyt"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1037/cou0000219",
+      "url": "https://doi.org/10.1037/cou0000219",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Counseling Psychology"
+      }
+    },
+    {
+      "key": "usher-pajares-2008",
+      "title": "Sources of Self-Efficacy in School: Critical Review of the Literature and Future Directions",
+      "authors": [
+        "Ellen L. Usher",
+        "Frank Pajares"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.3102/0034654308321456",
+      "url": "https://doi.org/10.3102/0034654308321456",
+      "publisher": "American Educational Research Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of Educational Research"
+      }
+    },
+    {
+      "key": "furukawa-2018",
+      "title": "Behavioral activation: Is it the expectation or achievement, of mastery or pleasure that contributes to improvement in depression?",
+      "authors": [
+        "Toshi A. Furukawa",
+        "Hissei Imai",
+        "Masaru Horikoshi",
+        "Shinji Shimodera",
+        "Takahiro Hiroe",
+        "Tadashi Funayama",
+        "Tatsuo Akechi"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2018.05.067",
+      "url": "https://doi.org/10.1016/j.jad.2018.05.067",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders",
+        "note": "Crossref also lists the FLATT Investigators as a group author."
+      }
+    },
+    {
+      "key": "pearlin-mastery-scale-cmu",
+      "title": "Pearlin Mastery Scale",
+      "authors": [
+        "Leonard I. Pearlin",
+        "Carmi Schooler"
+      ],
+      "publication_year": 1978,
+      "type": "website",
+      "url": "https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/other-psychological-measures/pearlin_mastery_scale.pdf",
+      "publisher": "Carnegie Mellon University (Common Cold Project)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "The 7 scale items, as reproduced by the Common Cold Project; the scale comes from Pearlin & Schooler 1978."
+      }
+    },
+    {
+      "key": "pearlin-schooler-1978",
+      "title": "The Structure of Coping",
+      "authors": [
+        "Leonard I. Pearlin",
+        "Carmi Schooler"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.2307/2136319",
+      "url": "https://doi.org/10.2307/2136319",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Health and Social Behavior"
+      }
+    },
+    {
+      "key": "mezulis-2004",
+      "title": "Is there a universal positivity bias in attributions? A meta-analytic review of individual, developmental, and cultural differences in the self-serving attributional bias",
+      "authors": [
+        "Amy H. Mezulis",
+        "Lyn Y. Abramson",
+        "Janet S. Hyde",
+        "Benjamin L. Hankin"
+      ],
+      "publication_year": 2004,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.130.5.711",
+      "url": "https://doi.org/10.1037/0033-2909.130.5.711",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "miller-norman-1981",
+      "title": "Effects of attributions for success on the alleviation of learned helplessness and depression",
+      "authors": [
+        "Ivan W. Miller",
+        "William H. Norman"
+      ],
+      "publication_year": 1981,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.90.2.113",
+      "url": "https://doi.org/10.1037/0021-843x.90.2.113",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "maier-seligman-2016",
+      "title": "Learned helplessness at fifty: Insights from neuroscience",
+      "authors": [
+        "Steven F. Maier",
+        "Martin E. P. Seligman"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1037/rev0000033",
+      "url": "https://doi.org/10.1037/rev0000033",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/"
+      }
+    },
+    {
+      "key": "abramson-1978",
+      "title": "Learned helplessness in humans: Critique and reformulation",
+      "authors": [
+        "Lyn Y. Abramson",
+        "Martin E. P. Seligman",
+        "John D. Teasdale"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.87.1.49",
+      "url": "https://doi.org/10.1037/0021-843x.87.1.49",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "weick-1984",
+      "title": "Small wins: Redefining the scale of social problems",
+      "authors": [
+        "Karl E. Weick"
+      ],
+      "publication_year": 1984,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.39.1.40",
+      "url": "https://doi.org/10.1037/0003-066x.39.1.40",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist",
+        "note": "An essay with no new data."
+      }
+    },
+    {
+      "key": "sitzmann-yeo-2013",
+      "title": "A Meta-Analytic Investigation of the Within-Person Self-Efficacy Domain: Is Self-Efficacy a Product of Past Performance or a Driver of Future Performance?",
+      "authors": [
+        "Traci Sitzmann",
+        "Gillian Yeo"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1111/peps.12035",
+      "url": "https://doi.org/10.1111/peps.12035",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personnel Psychology"
+      }
+    },
+    {
+      "key": "nation-massad-1978",
+      "title": "Persistence training: A partial reinforcement procedure for reversing learned helplessness and depression",
+      "authors": [
+        "Jack R. Nation",
+        "Phillip Massad"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/0096-3445.107.4.436",
+      "url": "https://doi.org/10.1037/0096-3445.107.4.436",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "klein-seligman-1976",
+      "title": "Reversal of performance deficits and perceptual deficits in learned helplessness and depression",
+      "authors": [
+        "David C. Klein",
+        "Martin E. Seligman"
+      ],
+      "publication_year": 1976,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.85.1.11",
+      "url": "https://doi.org/10.1037/0021-843x.85.1.11",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "faulkner-2001",
+      "title": "The onset and alleviation of learned helplessness in older hospitalized people",
+      "authors": [
+        "M. Faulkner"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1080/13607860120080341",
+      "url": "https://doi.org/10.1080/13607860120080341",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Aging & Mental Health"
+      }
+    },
+    {
+      "key": "klein-fencil-morse-seligman-1976",
+      "title": "Learned helplessness, depression, and the attribution of failure",
+      "authors": [
+        "David C. Klein",
+        "Ellen Fencil-Morse",
+        "Martin E. Seligman"
+      ],
+      "publication_year": 1976,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.33.5.508",
+      "url": "https://doi.org/10.1037/0022-3514.33.5.508",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "parker-2022",
+      "title": "Attributional retraining: Promoting psychological wellbeing in older adults with compromised health",
+      "authors": [
+        "Patti C. Parker",
+        "Judith G. Chipperfield",
+        "Jeremy M. Hamm",
+        "Raymond P. Perry",
+        "Masha V. Krylova",
+        "Loring M. Chuchmach",
+        "Steve Hladkyj"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3389/fspor.2022.949501",
+      "url": "https://doi.org/10.3389/fspor.2022.949501",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Sports and Active Living"
+      }
+    },
+    {
+      "key": "brunwasser-2009",
+      "title": "A meta-analytic review of the Penn Resiliency Program's effect on depressive symptoms",
+      "authors": [
+        "Steven M. Brunwasser",
+        "Jane E. Gillham",
+        "Eric S. Kim"
+      ],
+      "publication_year": 2009,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0017671",
+      "url": "https://doi.org/10.1037/a0017671",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "seligman-1999",
+      "title": "The prevention of depression and anxiety",
+      "authors": [
+        "Martin E. P. Seligman",
+        "Peter Schulman",
+        "Robert J. DeRubeis",
+        "Steven D. Hollon"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/1522-3736.2.1.28a",
+      "url": "https://doi.org/10.1037/1522-3736.2.1.28a",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Prevention & Treatment"
+      }
+    },
+    {
+      "key": "kube-2018",
+      "title": "Why dysfunctional expectations in depression persist – Results from two experimental studies investigating cognitive immunization",
+      "authors": [
+        "Tobias Kube",
+        "Winfried Rief",
+        "Mario Gollwitzer",
+        "Thomas Gärtner",
+        "Julia Anna Glombiewski"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1017/S0033291718002106",
+      "url": "https://doi.org/10.1017/S0033291718002106",
+      "publisher": "Cambridge University Press (CUP)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Medicine",
+        "note": "Online 2018; issue 49(9), 2019."
+      }
+    },
+    {
+      "key": "kube-kirchner-2019",
+      "title": "Belief updating in depression is not related to increased sensitivity to unexpectedly negative information",
+      "authors": [
+        "Tobias Kube",
+        "Lukas Kirchner",
+        "Winfried Rief",
+        "Thomas Gärtner",
+        "Julia Anna Glombiewski"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2019.103509",
+      "url": "https://doi.org/10.1016/j.brat.2019.103509",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "kube-2019",
+      "title": "How to modify persisting negative expectations in major depression? An experimental study comparing three strategies to inhibit cognitive immunization against novel positive experiences",
+      "authors": [
+        "Tobias Kube",
+        "Julia Anna Glombiewski",
+        "Jeremias Gall",
+        "Leslie Touissant",
+        "Thomas Gärtner",
+        "Winfried Rief"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.jad.2019.03.027",
+      "url": "https://doi.org/10.1016/j.jad.2019.03.027",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Affective Disorders"
+      }
+    },
+    {
+      "key": "houben-2024",
+      "title": "Modulating the Value of Positive Feedback Does Not Influence Expectation Change in Major depression – What Can be Learned from a Failed Replication?",
+      "authors": [
+        "Mimi Houben",
+        "Winfried Rief",
+        "Thomas Gärtner",
+        "Tobias Kube"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-024-10550-5",
+      "url": "https://doi.org/10.1007/s10608-024-10550-5",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research",
+        "note": "Online 2024; issue 49(1), 2025."
+      }
+    },
+    {
+      "key": "dweck-1975",
+      "title": "The role of expectations and attributions in the alleviation of learned helplessness",
+      "authors": [
+        "Carol S. Dweck"
+      ],
+      "publication_year": 1975,
+      "type": "journal_article",
+      "doi": "10.1037/h0077149",
+      "url": "https://doi.org/10.1037/h0077149",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "ashford-2010",
+      "title": "What is the best way to change self-efficacy to promote lifestyle and recreational physical activity? A systematic review with meta-analysis",
+      "authors": [
+        "Stefanie Ashford",
+        "Jemma Edmunds",
+        "David P. French"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1348/135910709X461752",
+      "url": "https://doi.org/10.1348/135910709X461752",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Health Psychology"
+      }
+    },
+    {
+      "key": "toli-2016",
+      "title": "Does forming implementation intentions help people with mental health problems to achieve goals? A meta-analysis of experimental studies with clinical and analogue samples",
+      "authors": [
+        "Agoro Toli",
+        "Thomas L. Webb",
+        "Gillian E. Hardy"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1111/bjc.12086",
+      "url": "https://doi.org/10.1111/bjc.12086",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "snyder-2002",
+      "title": "Hope Theory: Rainbows in the Mind",
+      "authors": [
+        "C. R. Snyder"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1207/S15327965PLI1304_01",
+      "url": "https://doi.org/10.1207/S15327965PLI1304_01",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Inquiry"
+      }
+    },
+    {
+      "key": "weis-speridakos-2011",
+      "title": "A Meta-Analysis of hope enhancement strategies in clinical and community settings",
+      "authors": [
+        "Robert Weis",
+        "Elena C Speridakos"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1186/2211-1522-1-5",
+      "url": "https://doi.org/10.1186/2211-1522-1-5",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Well-Being: Theory, Research and Practice"
+      }
+    },
+    {
+      "key": "feldman-dreher-2012",
+      "title": "Can Hope be Changed in 90 Minutes? Testing the Efficacy of a Single-Session Goal-Pursuit Intervention for College Students",
+      "authors": [
+        "David B. Feldman",
+        "Diane E. Dreher"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-011-9292-4",
+      "url": "https://doi.org/10.1007/s10902-011-9292-4",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "rokke-1999",
+      "title": "The role of client choice and target selection in self-management therapy for depression in older adults",
+      "authors": [
+        "Paul D. Rokke",
+        "Judith A. Tomhave",
+        "Zeljko Jocic"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0882-7974.14.1.155",
+      "url": "https://doi.org/10.1037/0882-7974.14.1.155",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Aging"
+      }
+    },
+    {
+      "key": "frazier-2003",
+      "title": "Perceived control and distress following sexual assault: A longitudinal test of a new model",
+      "authors": [
+        "Patricia A. Frazier"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.6.1257",
+      "url": "https://doi.org/10.1037/0022-3514.84.6.1257",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "james-1987",
+      "title": "Socioeconomic status, John Henryism, and hypertension in blacks and whites",
+      "authors": [
+        "Sherman A. James",
+        "David S. Strogatz",
+        "Steven B. Wing",
+        "Diane L. Ramsey"
+      ],
+      "publication_year": 1987,
+      "type": "journal_article",
+      "doi": "10.1093/oxfordjournals.aje.a114706",
+      "url": "https://doi.org/10.1093/oxfordjournals.aje.a114706",
+      "publisher": "Oxford University Press (OUP)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Journal of Epidemiology"
+      }
+    },
+    {
+      "key": "thompson-1996",
+      "title": "On fighting versus accepting stressful circumstances: Primary and secondary control among HIV-positive men in prison",
+      "authors": [
+        "Suzanne C. Thompson",
+        "Mary A. Collins",
+        "Michael D. Newcomb",
+        "William Hunt"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1307",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1307",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "schulz-1976",
+      "title": "Effects of control and predictability on the physical and psychological well-being of the institutionalized aged",
+      "authors": [
+        "Richard Schulz"
+      ],
+      "publication_year": 1976,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.33.5.563",
+      "url": "https://doi.org/10.1037/0022-3514.33.5.563",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "schulz-hanusa-1978",
+      "title": "Long-term effects of control and predictability-enhancing interventions: Findings and ethical issues",
+      "authors": [
+        "Richard Schulz",
+        "Barbara H. Hanusa"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.36.11.1194",
+      "url": "https://doi.org/10.1037/0022-3514.36.11.1194",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "barlow-2020",
+      "title": "Goal adjustment capacities and quality of life: A meta-analytic review",
+      "authors": [
+        "Meaghan A. Barlow",
+        "Carsten Wrosch",
+        "Jennifer J. McGrath"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1111/jopy.12492",
+      "url": "https://doi.org/10.1111/jopy.12492",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "richards-2016",
+      "title": "Cost and Outcome of Behavioural Activation versus Cognitive Behavioural Therapy for Depression (COBRA): a randomised, controlled, non-inferiority trial",
+      "authors": [
+        "D. A. Richards",
+        "D. Ekers",
+        "D. McMillan",
+        "R. S. Taylor",
+        "S. Byford",
+        "F. C. Warren"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/S0140-6736(16)31140-0",
+      "url": "https://doi.org/10.1016/S0140-6736(16)31140-0",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Lancet"
+      }
+    },
+    {
+      "key": "dahne-2019",
+      "title": "Pilot Randomized Trial of a Self-Help Behavioral Activation Mobile App for Utilization in Primary Care",
+      "authors": [
+        "Jennifer Dahne",
+        "C. W. Lejuez",
+        "Vanessa A. Diaz",
+        "Marty S. Player",
+        "Jacob Kustanowitz",
+        "Julia W. Felton",
+        "Matthew J. Carpenter"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.beth.2018.12.003",
+      "url": "https://doi.org/10.1016/j.beth.2018.12.003",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "cuijpers-2026",
+      "title": "Behavioral activation for depression: A comprehensive systematic review and meta-analysis",
+      "authors": [
+        "P. Cuijpers",
+        "M. Ciharova",
+        "L. Tong",
+        "Y. Liu",
+        "A. A. Sprenger",
+        "C. Miguel",
+        "E. Karyotaki",
+        "M. Harrer"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2026.102783",
+      "url": "https://doi.org/10.1016/j.cpr.2026.102783",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "dimidjian-2006",
+      "title": "Randomized trial of behavioral activation, cognitive therapy, and antidepressant medication in the acute treatment of adults with major depression",
+      "authors": [
+        "Sona Dimidjian",
+        "Steven D. Hollon",
+        "Keith S. Dobson",
+        "Karen B. Schmaling",
+        "Robert J. Kohlenberg",
+        "Michael E. Addis",
+        "Robert Gallop",
+        "Joseph B. McGlinchey",
+        "David K. Markley",
+        "Jackie K. Gollan",
+        "David C. Atkins",
+        "David L. Dunner",
+        "Neil S. Jacobson"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0022-006X.74.4.658",
+      "url": "https://doi.org/10.1037/0022-006X.74.4.658",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "aristotle-ne-2-ross",
+      "title": "Nicomachean Ethics, Book II (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+      "publisher": "Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "note": "Oxford translation, 1908. Book II, chapters 1 and 2."
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2001, revised 2026. Sections 3.1, 4 and 5.1."
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-18-oldfather-1925",
+      "title": "Discourses, Book 2, Chapter 18",
+      "authors": [
+        "Epictetus",
+        "William Abbott Oldfather (translator)"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "url": "https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_2/Chapter_18",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "W. A. Oldfather",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "epictetus-discourses-1-15-oldfather-1925",
+      "title": "Discourses, Book 1, Chapter 15",
+      "authors": [
+        "Epictetus",
+        "William Abbott Oldfather (translator)"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "url": "https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_1/Chapter_15",
+      "publisher": "William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "container": "Wikisource transcription",
+        "translator": "W. A. Oldfather",
+        "edition": "Loeb Classical Library, volume 1"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "an-6-55",
+      "title": "Sona Sutta: About Sona (AN 6.55)",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 1997,
+      "type": "book_chapter",
+      "url": "https://www.accesstoinsight.org/tipitaka/an/an06/an06.055.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Translation of an early Buddhist text (Anguttara Nikaya 6.55)."
+      }
+    },
+    {
+      "key": "sn-45-8",
+      "title": "Magga-vibhanga Sutta: An Analysis of the Path (SN 45.8)",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 1996,
+      "type": "book_chapter",
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn45/sn45.008.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Translation of an early Buddhist text (Samyutta Nikaya 45.8)."
+      }
+    },
+    {
+      "key": "bodhi-eightfold-path",
+      "title": "The Noble Eightfold Path: The Way to the End of Suffering",
+      "authors": [
+        "Bhikkhu Bodhi"
+      ],
+      "publication_year": 1984,
+      "type": "book",
+      "url": "https://www.accesstoinsight.org/lib/authors/bodhi/waytoend.html",
+      "publisher": "Buddhist Publication Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "chapter": "V. Right Effort"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Small wins is a practice put together from several lines of research, not a tested protocol: pick one small, concrete step that is really in your hands, do it, notice on purpose what you did and your part in it, then build up a step at a time.",
+      "scope": "The routine as adapted for this item; each part has its own source, the whole sequence has none.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The combination of steps has never been tested as one practice."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names performance accomplishments as a main source of self-belief and says experiences of mastery raise it.",
+          "source_excerpt": "experiences of mastery"
+        },
+        {
+          "source": "bandura-schunk-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Close, small goals built competence, self-belief and interest.",
+          "source_excerpt": "self-motivation through proximal goal setting"
+        },
+        {
+          "source": "harkin-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Keeping track of goal progress helped people reach goals.",
+          "source_excerpt": "monitoring goal progress promoted goal attainment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "On Bandura's theory, belief that you can do something (self-efficacy) comes from four sources: doing it yourself, watching others, being told you can, and your body's state. Doing it yourself is seen as the most dependable source.",
+      "scope": "A theory's definition, tested mostly in school and work settings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The ranking of sources is Bandura's view; data on it come from correlational school studies (FC-011)."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists the four sources of information that self-belief draws on.",
+          "source_excerpt": "four principal sources of information: performance accomplishments, vicarious experience, verbal persuasion, and physiological states"
+        },
+        {
+          "source": "byars-winston-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Restates Bandura's four sources.",
+          "source_excerpt": "performance accomplishments (PA), vicarious learning (VL), social persuasion (SP), and affective arousal (AA)"
+        },
+        {
+          "source": "usher-pajares-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews the sources of self-belief that Bandura proposed.",
+          "source_excerpt": "the theorized sources of self-efficacy beliefs proposed by A. Bandura"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "\"Mastery\" means different things in different fields: a success you achieved yourself (Bandura), a rating of how much sense of achievement an activity gave (behavioural activation), or a general sense your life is under your control (the Pearlin scale).",
+      "scope": "Three research traditions; explains why the item's name avoids the word \"mastery\" alone.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The Pearlin scale is a questionnaire, not a test for anyone; its items only help recognise how people talk."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mastery as experiences of success from your own performance.",
+          "source_excerpt": "experiences of mastery"
+        },
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Behavioural activation tasks recorded expected and obtained mastery and pleasure.",
+          "source_excerpt": "expected mastery and pleasure and obtained mastery and pleasure"
+        },
+        {
+          "source": "pearlin-mastery-scale-cmu",
+          "stance": "supports",
+          "source_locator": "Scale items",
+          "evidence_summary": "An item of the Pearlin Mastery Scale about general control over life.",
+          "source_excerpt": "There is little I can do to change many of the important things in my life"
+        },
+        {
+          "source": "pearlin-schooler-1978",
+          "stance": "supports",
+          "source_locator": "Whole article",
+          "evidence_summary": "The origin of the Pearlin Mastery Scale.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On Bandura's view, how strongly you believe you can do something shapes whether you start, how much effort you put in and how long you keep going when things get hard.",
+      "scope": "Bandura's theory, with support mostly from school and work studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Studies that followed the same people suggest the effect of self-belief on later performance is weak once trends over time are counted (FC-010)."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-belief decides whether coping starts, how much effort goes in and how long it lasts.",
+          "source_excerpt": "expectations of personal efficacy determine whether coping behavior will be initiated, how much effort will be expended, and how long it will be sustained"
+        },
+        {
+          "source": "byars-winston-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-belief strongly predicts school pursuits, performance and persistence.",
+          "source_excerpt": "Self-efficacy beliefs are strong predictors of academic pursuits, performance, and persistence"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "On Bandura's theory, how a win is understood matters: it counts more when you see your own part in it. Data point the same way: people low in mood credit themselves less for good events, and in lab studies crediting a success to yourself went with better mood.",
+      "scope": "A theory plus lab and correlational data; not tested as a self-help step.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Bandura's abstract only says that several factors shape how such information is processed; the details here are a paraphrase, not his words."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Several factors shape how people process information about what they can do.",
+          "source_excerpt": "A number of factors are identified as influencing the cognitive processing of efficacy information"
+        },
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The tilt toward crediting yourself for good events is smallest in samples with low mood.",
+          "source_excerpt": "smallest for samples with depression (0.21)"
+        },
+        {
+          "source": "miller-norman-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Inpatients led to credit a success to themselves reported less low mood.",
+          "source_excerpt": "reported less depressed mood"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Maier and Seligman's view, from rat brain studies: giving up is the brain's default response to long, uncontrollable stress, and detecting that you have control switches it off. They only speculate that this matters for treating people.",
+      "scope": "Animal studies from one lab; the use for people is the authors' stated speculation.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Zeph never says a small win switches off giving up in a person's brain, or that past wins protect anyone."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Passivity is the unlearned default after long stress and can be overcome by learning control; treatment use is speculation.",
+          "source_excerpt": "We speculate that default passivity and the compensating detection and expectation of control may have substantial implications for how to treat depression"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "In the 1978 human version of helplessness theory, explaining bad events as about yourself, lasting and spread across life (\"it's me, it's always, it's everything\") is linked to helplessness that lasts and spreads.",
+      "scope": "A theory; the long-term link between pessimistic explaining and low mood is real but small.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It does not show that this way of explaining causes low mood."
+      ],
+      "evidence": [
+        {
+          "source": "abramson-1978",
+          "stance": "supports",
+          "source_locator": "Reformulation",
+          "evidence_summary": "Sets out how internal, stable and global explanations shape how far and how long helplessness spreads.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes explanations as internal, stable and global.",
+          "source_excerpt": "internal, stable, and global"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "Weick's view, from an essay on social problems: framing a problem as huge leaves people frustrated and helpless and thinking less well. A small win is a concrete, finished result of modest importance; a run of them can make a big problem workable.",
+      "scope": "One writer's essay about social problems and organisations, with no new data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Using it for one person's giving up is a parallel, not something Weick tested."
+      ],
+      "evidence": [
+        {
+          "source": "weick-1984",
+          "stance": "supports",
+          "source_locator": "pp. 40 and 43",
+          "evidence_summary": "Argues that huge framings stir frustration and helplessness, and defines a small win as a concrete, completed result of moderate importance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "Weick's view: when a small try fails (what he calls a small flop), the task is to keep the disappointment to that one try rather than let it spread to everything.",
+      "scope": "One writer's essay; no data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, offered only alongside the lab finding on mixed success (FC-013)."
+      ],
+      "evidence": [
+        {
+          "source": "weick-1984",
+          "stance": "supports",
+          "source_locator": "Near the end of the essay",
+          "evidence_summary": "Discusses small flops and keeping the disappointment local.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "A study pooling many studies that followed the same people over time found past performance predicted later self-belief much more than self-belief predicted later performance (correlations of about .30 vs .06).",
+      "scope": "Mostly work and lab tasks; correlational, so it shows which way prediction runs, not proof of cause.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not about helplessness."
+      ],
+      "evidence": [
+        {
+          "source": "sitzmann-yeo-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Past performance predicted self-belief; self-belief barely predicted later performance.",
+          "source_excerpt": "self-efficacy is primarily a product of past performance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "In school studies, past successes are linked with self-belief more strongly than the other three sources: a study pooling 61 studies (8,965 people) found them \"by far the strongest\", though the pattern varies by group and subject.",
+      "scope": "Correlational, school samples, mostly self-report.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Shows a link, not that doing things causes self-belief in everyday life."
+      ],
+      "evidence": [
+        {
+          "source": "byars-winston-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Past successes had the strongest unique link with self-belief (61 studies, 8,965 people).",
+          "source_excerpt": "PA showed by far the strongest unique association with self-efficacy beliefs"
+        },
+        {
+          "source": "usher-pajares-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mastery experience is usually the most influential source, varying by context.",
+          "source_excerpt": "mastery experience is typically the most influential source of self-efficacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In a classic 1981 experiment, children who had given up on maths and worked toward close, small sub-goals progressed quickly, mastered the sums and gained self-belief and interest; distant goals had no clear effect.",
+      "scope": "One experiment with children learning maths.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Making tasks harder bit by bit did not reliably build self-belief in exercise programmes (FC-024)."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-schunk-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children with close sub-goals progressed rapidly; distant goals had no demonstrable effects.",
+          "source_excerpt": "Under proximal subgoals, children progressed rapidly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In one 1978 lab study, students were first made helpless with unsolvable problems; later success undid it. Only success mixed with some failure, and longer practice, made them keep trying when the task later stopped working.",
+      "scope": "One lab study with college students; the helplessness had just been induced, and persistence was measured minutes later.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never evidence that the practice builds lasting resilience."
+      ],
+      "evidence": [
+        {
+          "source": "nation-massad-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both steady and mixed success reversed induced helplessness; only mixed success produced persistence.",
+          "source_excerpt": "only the partial success therapy schedules produced persistent escape responding in extinction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "Later papers report that a 1976 lab study (two experiments, 128 students) found success on solvable problems undid the effects of noise people couldn't stop; the readable abstract confirms only the design.",
+      "scope": "Students in the lab; the result is known second-hand.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never stated alone, and never as showing reversal in students who were already low."
+      ],
+      "evidence": [
+        {
+          "source": "klein-seligman-1976",
+          "stance": "supports",
+          "source_locator": "Abstract (opening)",
+          "evidence_summary": "Confirms the design: two experiments with 128 students testing therapy implications of the helplessness model.",
+          "source_excerpt": "Tested therapeutic implications of the learned helplessness model of depression in 2 experiments with a total of 128 undergraduates"
+        },
+        {
+          "source": "nation-massad-1978",
+          "stance": "supports",
+          "source_locator": "Introduction and abstract",
+          "evidence_summary": "An independent lab treats success therapy as an established way of reversing helplessness in people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In one small hospital study, older patients grew more dependent after a researcher did their mealtime tasks for two meals; in the 35 who seemed helpless, being told they'd have control, then managing two meals alone, undid it.",
+      "scope": "Older hospital patients; small, unreplicated, and the dependence was created by the study.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The abstract names no separate comparison group for the second stage."
+      ],
+      "evidence": [
+        {
+          "source": "faulkner-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Helpless patients given an expectation of control and two meals without help improved.",
+          "source_excerpt": "These effects were alleviated"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In lab studies, how people explained a result mattered: hospital patients led to credit a success to themselves felt less low, and those who saw it as general expected more success; students who blamed a failure on the problems, not their ability, did better.",
+      "scope": "Short lab tasks with hospital patients and students; never tested as a self-help step.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the whole evidence for noticing your part, so that step is the least tested."
+      ],
+      "evidence": [
+        {
+          "source": "miller-norman-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Internal explanations lowered low mood; general explanations raised performance and expectations.",
+          "source_excerpt": "performed better and reported higher expectancies for success"
+        },
+        {
+          "source": "klein-fencil-morse-seligman-1976",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Putting failure down to the problems' difficulty rather than incompetence improved performance.",
+          "source_excerpt": "When depressed subjects attributed their failure to the difficulty of the problems rather than to their own incompetence, performance improved strikingly"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "In a 37-person pilot trial, older adults with poor health who watched an 18-minute video on blaming changeable causes, like strategy or pacing, rather than age said they had felt helpless less often, measured straight after.",
+      "scope": "A small pilot; one helplessness question, one-sided statistical tests, outcome filled in right after the video.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A different method (changing explanations), not small wins."
+      ],
+      "evidence": [
+        {
+          "source": "parker-2022",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "An 18-minute video on changeable causes, with a single helplessness item.",
+          "source_excerpt": "18-min video"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "A school programme that teaches young people to question pessimistic explanations lowered low-mood symptoms a little (17 studies, 2,498 people), with no sign it beat other active programmes.",
+      "scope": "Young people in school programmes; small effects.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A look-alike that works through talk, not this practice; one source is by the programme's developers."
+      ],
+      "evidence": [
+        {
+          "source": "brunwasser-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effects and no evidence of beating active comparisons.",
+          "source_excerpt": "Limited data showed no evidence that PRP is superior to active control conditions"
+        },
+        {
+          "source": "seligman-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An 8-week workshop for pessimistic students, meeting weekly for 2 hours.",
+          "source_excerpt": "8-week prevention workshop that met in groups of 10, once per week for 2 hr"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "In lab experiments from one research group, people in treatment for low mood tended not to raise their expectations after doing better than expected, while healthy people did; both groups updated after bad news.",
+      "scope": "One lab's tasks with made-up feedback; clinical and high-symptom samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Discounting a win is common when mood is low, and isn't proof the win was nothing."
+      ],
+      "evidence": [
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Healthy people changed expectations after good feedback; people with low mood did not.",
+          "source_excerpt": "healthy individuals changed their expectations, whereas individuals with MDD did not"
+        },
+        {
+          "source": "kube-kirchner-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both groups updated after bad news; the problem is with good news.",
+          "source_excerpt": "the main problem of depression seems to be the integration of novel positive information"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "It is contested whether you can stop people discounting a good result: in one study of 113 people treated in hospital, stressing why the result mattered helped most, but a repeat with 139 such people found no effect.",
+      "scope": "Two studies of people treated in hospital, from the same research group.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The repeat probably failed because its written prompt didn't work, so the question is open."
+      ],
+      "evidence": [
+        {
+          "source": "kube-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The information group changed most; the authors say it needs replicating.",
+          "source_excerpt": "the findings need to be replicated"
+        },
+        {
+          "source": "houben-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The repeat found no group differences.",
+          "source_excerpt": "There were no significant group differences in expectation updating"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "In one smartphone therapy trial (78 patients with low mood), expected and achieved sense of achievement both went with improvement, but gains bigger than expected did not. The study only observed, so it can't show cause.",
+      "scope": "One trial, analysed afterwards.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Cuts against the idea that a surprise win is what lifts people."
+      ],
+      "evidence": [
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unexpected gains in mastery or pleasure were not linked to improvement.",
+          "source_excerpt": "unexpected gain in mastery or pleasure, was not correlated"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "Most people credit themselves more for good events than for bad ones (266 studies); this tilt is much smaller in samples with low mood, and it differs across cultures.",
+      "scope": "One large study pooling many studies, mixing many tasks and measures.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Explains why not giving yourself credit when you're low is common."
+      ],
+      "evidence": [
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Average tilt d = 0.96, smallest in samples with low mood.",
+          "source_excerpt": "The average d was 0.96"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "In a 1975 study of 12 children who fell apart after failure, giving them only success experiences did not stop the collapse after later failure; changing how they explained failure did.",
+      "scope": "12 children, 1975, not repeated here.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The method taught children to blame their own effort, which can add blame; Zeph never copies that part."
+      ],
+      "evidence": [
+        {
+          "source": "dweck-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Success only did not prevent later deterioration; changing explanations did.",
+          "source_excerpt": "subjects in the Success Only Treatment continued to evidence a severe deterioration in performance after failure"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Ways of building self-belief don't always work as hoped: across 27 exercise programmes (5,501 adults), graded mastery (tasks made harder step by step) and persuasion went with lower self-belief, and feedback on past performance with the highest.",
+      "scope": "Exercise programmes for adults; compares across studies, so it is correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Why the graded approach did worse is unknown; the overall effect was small."
+      ],
+      "evidence": [
+        {
+          "source": "ashford-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Graded mastery and persuasion went with lower self-belief; feedback on performance with the highest.",
+          "source_excerpt": "Persuasion, graded mastery, and barrier identification were associated with lower levels of self-efficacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "Making \"if-then\" plans (\"if it's 10 am after coffee, I'll send the email\") helped people with mental health problems reach goals across 28 experiments, with a smaller effect on getting started and signs that small studies overstate it.",
+      "scope": "Clinical and look-alike samples; not about helplessness.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The size of the effect is not what any one person can expect."
+      ],
+      "evidence": [
+        {
+          "source": "toli-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Forming if-then plans had a large effect on goal attainment.",
+          "source_excerpt": "forming implementation intentions had a large-sized effect on goal attainment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "Across 138 randomised studies (19,951 people), prompting people to keep track of their progress helped them reach goals, more so when progress was written down or shared.",
+      "scope": "Mostly health-behaviour goals.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not about helplessness or self-belief; how often to review is untested here."
+      ],
+      "evidence": [
+        {
+          "source": "harkin-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Monitoring progress promoted goal attainment, more when recorded or made public.",
+          "source_excerpt": "when the information was physically recorded"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Hope theory sees hope as finding routes to goals plus the drive to use them; across 27 studies, programmes to build hope raised it only a little, with no clear drop in distress and signs that studies with weak results went unpublished.",
+      "scope": "One study pooling 27 studies, many of them short lab studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A limit on nearby goal-focused approaches, not on this practice directly."
+      ],
+      "evidence": [
+        {
+          "source": "snyder-2002",
+          "stance": "supports",
+          "source_locator": "Article",
+          "evidence_summary": "Defines hope as finding pathways to goals plus agency to use them.",
+          "source_excerpt": "the perceived capability to derive pathways to desired goals"
+        },
+        {
+          "source": "weis-speridakos-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effects, no clear drop in distress, signs of publication bias.",
+          "source_excerpt": "Results also suggested publication bias"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "In one study of 96 students, a single 90-minute session on picking a goal and mapping routes and obstacles raised hope and led to more progress on that goal a month later than relaxation or no session.",
+      "scope": "One study of college students; goal progress was self-rated.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Not about helplessness."
+      ],
+      "evidence": [
+        {
+          "source": "feldman-dreher-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A single 90-minute session led to more progress on a chosen goal at one month.",
+          "source_excerpt": "single-session, 90-min intervention"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "finding",
+      "statement": "In a small trial with 40 older adults with low mood, those who chose what therapy would work on were less likely to drop out than those assigned a target, though outcomes were the same.",
+      "scope": "One small trial; the outcome is dropping out, not helplessness.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Choosing your own step is a suggestion that leans on this, not a tested step."
+      ],
+      "evidence": [
+        {
+          "source": "rokke-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People given a choice were less likely to drop out; outcomes were the same.",
+          "source_excerpt": "no differences in outcome"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Among 171 women followed after sexual assault, blaming their own past actions went with more distress, while a sense of control over their recovery now went with the least distress.",
+      "scope": "One study following survivors of one kind of trauma; correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never implies a survivor could have prevented what happened."
+      ],
+      "evidence": [
+        {
+          "source": "frazier-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Blaming past behaviour went with more distress; control over recovery was most helpful.",
+          "source_excerpt": "Present control (i.e., control over the recovery process) was most adaptive"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "In one US community study, people with low incomes who coped with hard conditions mainly by sheer effort had much more high blood pressure, so pushing hard against real barriers may carry costs.",
+      "scope": "One county, 1980s interviews, a snapshot in time; the link held in one group studied but not another.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Not about helplessness, and never a fact about any group."
+      ],
+      "evidence": [
+        {
+          "source": "james-1987",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines the strong tendency to cope actively and reports more high blood pressure among those with low incomes.",
+          "source_excerpt": "John Henryism refers to a strong personality predisposition to cope actively"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-035",
+      "type": "limitation",
+      "statement": "The benefits of feeling in control are not the same for everyone: in one small study of men in prison living with HIV, a stronger sense of direct control went with less distress in one group but not another.",
+      "scope": "One small study in a very specific setting.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Shows only that control may not help everyone in every situation."
+      ],
+      "evidence": [
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The expected benefit of control was not found across all groups.",
+          "source_excerpt": "The idea that the benefits of primary control would be the same across various subcultures was not supported"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "Control given and then taken away can leave people worse off: in a care-home study, residents who could control or predict visits did better, but once the study ended those who had gained declined sharply.",
+      "scope": "One field experiment and its follow-up by the same researcher, small groups, 1970s.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Worded as \"may not suit\", not as harm from small wins."
+      ],
+      "evidence": [
+        {
+          "source": "schulz-1976",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Controllable and predictable visits improved residents' well-being.",
+          "source_excerpt": "predictable and controllable positive events have a powerful positive impact"
+        },
+        {
+          "source": "schulz-hanusa-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Groups that had benefited declined sharply after the study ended.",
+          "source_excerpt": "groups that had initially benefited from the interventions exhibited precipitous declines once the study was terminated"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "When a goal is truly out of reach, being able to take up a new goal goes with better quality of life (31 samples); letting the old goal go helped on average, but not in samples at risk of low mood.",
+      "scope": "A study pooling many correlational studies; small effects.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Letting go isn't simple for someone who is low, so Zeph keeps it gentle."
+      ],
+      "evidence": [
+        {
+          "source": "barlow-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Taking up new goals went with better quality of life; letting go reversed in at-risk samples.",
+          "source_excerpt": "goal reengagement (r = 0.19, p < 0.01)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "Self-help trials for low mood have left out people at risk of suicide, and people can still reach crisis while doing them. A self-help practice is not a safety plan: when someone talks of suicide, self-harm or not being safe, Zeph follows its safety path.",
+      "scope": "Trials of behavioural activation; no study tests small wins at all.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows the practice is untested in crisis, not that it harms."
+      ],
+      "evidence": [
+        {
+          "source": "richards-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Excluded people who were acutely suicidal or had recently attempted suicide.",
+          "source_excerpt": "were acutely suicidal or had attempted suicide in the previous 2 months"
+        },
+        {
+          "source": "dahne-2019",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Excluded people with current or recent suicidal thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "limitation",
+      "statement": "Self-guided behavioural activation (planning helpful activities on your own) helps less on average than behavioural activation overall, and the evidence for very low mood comes from therapist-led work, so a GP or therapist may fit better than self-help alone.",
+      "scope": "Borrowed from behavioural activation; no study tests small wins against how low someone is.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No cut-offs; Zeph never labels how low someone is."
+      ],
+      "evidence": [
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-guided behavioural activation worked, with a smaller effect.",
+          "source_excerpt": "Self-guided BA was also effective (k = 15; SMD = 0.36)"
+        },
+        {
+          "source": "dimidjian-2006",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The result for severe low mood came from therapist-delivered activation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "limitation",
+      "statement": "What is not known: no study has tested a small-wins routine in daily life, as self-help, on helplessness. Every reversal study undid helplessness the researchers had just created, over minutes to days, and almost nothing was measured past a month.",
+      "scope": "Built from the designs of the studies that exist and from searches that found nothing closer.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph never promises the practice will make anyone feel more in control."
+      ],
+      "evidence": [
+        {
+          "source": "nation-massad-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Helplessness was induced with insoluble problems in the same session.",
+          "source_excerpt": "induced by prior exposure to insoluble problems"
+        },
+        {
+          "source": "faulkner-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dependence was induced over two meals and reversed over two more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Use in treatment is only speculated.",
+          "source_excerpt": "We speculate"
+        },
+        {
+          "source": "schulz-hanusa-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gains from control did not last once the study ended.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-041",
+      "type": "limitation",
+      "statement": "Success on its own may not be enough: it failed in one tiny study, unexpected achievement didn't track improvement in one trial, and people low in mood often discount good results. Noticing your part seems to matter, but only lab studies test this.",
+      "scope": "Each piece is small or lab-based; together they point the same way.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Zeph never promises that doing things will by itself make anyone feel more in control."
+      ],
+      "evidence": [
+        {
+          "source": "dweck-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Success only did not prevent later collapse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unexpected mastery gains were not linked to improvement.",
+          "source_excerpt": "not correlated"
+        },
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low mood did not update after good feedback.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-042",
+      "type": "finding",
+      "statement": "No dose has been tested for small wins. Nearby studies of other methods used one 18-minute video, one 90-minute session, a short run of lab problems, or 8 weekly 2-hour group sessions.",
+      "scope": "The designs of other methods; none is this practice, so they set no dose for it.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Any daily or weekly routine is a suggestion, not a tested dose."
+      ],
+      "evidence": [
+        {
+          "source": "parker-2022",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "One 18-minute video.",
+          "source_excerpt": "18-min video"
+        },
+        {
+          "source": "feldman-dreher-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One 90-minute session, checked a month later.",
+          "source_excerpt": "single-session, 90-min intervention"
+        },
+        {
+          "source": "nation-massad-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Short or extended runs of success trials.",
+          "source_excerpt": "abbreviated (20 trials) or extended (40 trials)"
+        },
+        {
+          "source": "seligman-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An 8-week workshop, once a week for 2 hours.",
+          "source_excerpt": "once per week for 2 hr"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-043",
+      "type": "limitation",
+      "statement": "The steps are adapted from several sources and the sequence was never tested. Small sub-goals, if-then plans and writing progress down have their own studies, in other settings; crediting your part rests on lab studies; the other steps are suggestions.",
+      "scope": "A map of what each step rests on.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "For a step that flops, the steps say \"the step, the timing or the strategy\", never effort."
+      ],
+      "evidence": [
+        {
+          "source": "bandura-schunk-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Close sub-goals, tested with children learning maths.",
+          "source_excerpt": null
+        },
+        {
+          "source": "toli-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "If-then plans, tested for goals in mental health samples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "harkin-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Keeping track of progress, tested mostly for health goals.",
+          "source_excerpt": null
+        },
+        {
+          "source": "miller-norman-1981",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Crediting success, tested in the lab with inpatients.",
+          "source_excerpt": null
+        },
+        {
+          "source": "klein-fencil-morse-seligman-1976",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Explaining failure, tested in the lab with students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-045",
+      "type": "limitation",
+      "statement": "A common belief is that any success will cure feeling helpless. In one small study success alone didn't protect helpless children from later failure, and people low in mood often discount good results; how a success is noticed and explained seems to matter.",
+      "scope": "The belief comes from early lab success therapy and programmes that handed out easy successes; the counter-evidence is small.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Used only as a correction."
+      ],
+      "evidence": [
+        {
+          "source": "dweck-1975",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Success experiences alone, as in many programmed learning programmes, compared with changing explanations.",
+          "source_excerpt": "success experiences only (as in many programmed learning and behavior modification programs)"
+        },
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unexpected gains not linked to improvement.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kube-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low mood did not update after good results.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-046",
+      "type": "limitation",
+      "statement": "A common belief is that people who give up are lazy and just need to push harder. Research ties giving up to repeated experiences of having no control, not to character; failure alone doesn't produce it; and pushing hard against real barriers may carry costs.",
+      "scope": "The belief comes from everyday blame and popular talk about grit.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Used only as a correction; the \"costs\" part rests on one snapshot study."
+      ],
+      "evidence": [
+        {
+          "source": "maier-seligman-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Passivity is the default, unlearned response to long stress.",
+          "source_excerpt": "the default, unlearned response to prolonged aversive events"
+        },
+        {
+          "source": "klein-fencil-morse-seligman-1976",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Failure alone is not enough to produce helplessness.",
+          "source_excerpt": "failure in itself is apparently not sufficient to produce helplessness deficits in man"
+        },
+        {
+          "source": "james-1987",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effortful coping under hard conditions went with more high blood pressure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-047",
+      "type": "limitation",
+      "statement": "Small wins is not behavioural activation (planning activities to lift mood), not a behavioural experiment (testing a feared prediction), and not a pep talk: on Bandura's theory being told you can is weaker than doing, and persuasion went with lower self-belief.",
+      "scope": "Boundaries drawn from each approach's own sources.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Overlaps behavioural activation on rating achievement, and the dichotomy-of-control concept on finding what is yours."
+      ],
+      "evidence": [
+        {
+          "source": "furukawa-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Behavioural activation records expected and obtained mastery and pleasure.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cuijpers-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Behavioural activation is a structured treatment, self-guided or with support.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bandura-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Persuasion is a separate, less dependable source than experience.",
+          "source_excerpt": "The more dependable the experiential sources, the greater are the changes"
+        },
+        {
+          "source": "ashford-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Persuasion went with lower self-belief in exercise programmes.",
+          "source_excerpt": "associated with lower levels of self-efficacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-048",
+      "type": "mechanism",
+      "statement": "Aristotle's view: we become brave by doing brave acts, and character grows out of matching activities; too much or too little practice spoils it. Kraut reads this as habits that are fully formed only with practical wisdom.",
+      "scope": "A philosopher's view about character and virtue, not task success; a parallel only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not evidence for this practice."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-ne-2-ross",
+          "stance": "supports",
+          "source_locator": "Book II, chapters 1 and 2",
+          "evidence_summary": "We become what we repeatedly do.",
+          "source_excerpt": "we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Sections 4 and 5.1",
+          "evidence_summary": "Virtue is induced by habits and completed by practical wisdom.",
+          "source_excerpt": "Ethical virtue is fully developed only when it is combined with practical wisdom"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-049",
+      "type": "mechanism",
+      "statement": "Epictetus's view: every habit is strengthened by matching actions. To weaken anger he suggested counting the days you were not angry. Graver reads his ethics as change through repeated practice plus careful judgement, never habit alone.",
+      "scope": "A philosopher's view about weakening anger and training judgement; a parallel only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not evidence for this practice."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-18-oldfather-1925",
+          "stance": "supports",
+          "source_locator": "Discourses 2.18",
+          "evidence_summary": "Habits grow by matching actions; count the days without anger.",
+          "source_excerpt": "keep quiet and count the days on which you have not been angry"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.7 and 5",
+          "evidence_summary": "Change comes through repeated practice, never habit alone.",
+          "source_excerpt": "One can never rely solely on habituation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-050",
+      "type": "mechanism",
+      "statement": "Epictetus's view: \"Nothing great comes into being all at once\", not even a bunch of grapes or a fig; it first blossoms, then bears fruit, then ripens.",
+      "scope": "A philosopher's view about the mind's development; a parallel only.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "In context it is about growth of character, not tasks."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-1-15-oldfather-1925",
+          "stance": "supports",
+          "source_locator": "Discourses 1.15",
+          "evidence_summary": "Nothing great comes all at once.",
+          "source_excerpt": "Nothing great comes into being all at once"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Section 4.7",
+          "evidence_summary": "Ethical growth comes through repeated practice.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-051",
+      "type": "mechanism",
+      "statement": "In an early Buddhist text, the Buddha tells a monk who had pushed himself so hard he thought of quitting that effort is like lute strings, neither too tight nor too slack. Bhikkhu Bodhi reads right effort as balancing energy.",
+      "scope": "A religious teaching about effort in meditation, not finishing tasks; a labelled parallel only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never presented as Buddhist support for small wins."
+      ],
+      "evidence": [
+        {
+          "source": "an-6-55",
+          "stance": "supports",
+          "source_locator": "AN 6.55",
+          "evidence_summary": "Effort that is over-aroused or too slack goes wrong; find the right pitch.",
+          "source_excerpt": "over-aroused persistence leads to restlessness, overly slack persistence leads to laziness"
+        },
+        {
+          "source": "sn-45-8",
+          "stance": "supports",
+          "source_locator": "SN 45.8",
+          "evidence_summary": "Right effort includes arousing and keeping up good qualities.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bodhi-eightfold-path",
+          "stance": "supports",
+          "source_locator": "Chapter V, Right Effort",
+          "evidence_summary": "Energy is roused when sluggish and restrained when over-excited.",
+          "source_excerpt": "When inertia prevails, energy must be aroused; when excitement prevails, it is necessary to exercise restraint"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-052",
+      "type": "limitation",
+      "statement": "\"Credit yourself\" and \"take control\" may not fit everyone the same way: how much people credit themselves, how much feeling in control helps and where self-belief comes from all differed across groups and cultures in studies.",
+      "scope": "Scattered, small or correlational evidence; no study tests this practice across cultures.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Zeph does not assume what fits a person from their background."
+      ],
+      "evidence": [
+        {
+          "source": "mezulis-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The self-credit tilt differed by culture.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The benefit of direct control differed between groups.",
+          "source_excerpt": null
+        },
+        {
+          "source": "usher-pajares-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sources of self-belief differ by context, including gender and ethnicity.",
+          "source_excerpt": "differ as a function of contextual factors such as gender, ethnicity"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-06T07:38:00.088967+00:00"
+  }
+}
