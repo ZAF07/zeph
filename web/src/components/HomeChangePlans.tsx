@@ -64,7 +64,7 @@ export function HomeChangePlans({
                 <span className="text-[12px] text-soft">
                   {changePlanDetails(copy, changePlan, timeZone).map(
                     (part, index) => (
-                      <span key={part}>
+                      <span key={index}>
                         {index > 0 ? <span aria-hidden="true"> · </span> : null}
                         {part}
                       </span>

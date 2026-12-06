@@ -550,7 +550,7 @@ def keep_next_try(
     review_at: datetime | None,
     now: datetime,
 ) -> Journey:
-    """Schedule Try and follow up at the next agreed time, when it has none to come.
+    """Move Try and follow up on when a try time passed with no try said.
 
     Args:
         journey: The Act Journey.
@@ -559,17 +559,36 @@ def keep_next_try(
         now: The current time.
 
     Returns:
-        The Journey with an open Try and follow up step that has no time
-        to come scheduled at the next agreed time; else as it was.
+        The Journey with an open Try and follow up step that has no time to
+        come scheduled at the next agreed time; with agreed times but none
+        left before the Review, the step reached, so the Review comes at its
+        time; else as it was (no times agreed: it waits for an opening).
     """
     trying = step_of(journey, JourneyStepName.TRY_AND_FOLLOW_UP)
     upcoming = trying.scheduled_at is not None and trying.scheduled_at > now
-    if trying.status not in OPEN_STEP_STATUSES or upcoming:
+    if trying.status not in OPEN_STEP_STATUSES or upcoming or not times:
         return journey
     later = next_try_time(times, review_at, now)
     if later is None:
-        return journey
+        return reach_step(journey, trying.id, now, None)
     return schedule_step(journey, trying.id, later, now)
+
+
+def finish_change(journey: Journey, now: datetime) -> Journey:
+    """End an Act Journey whose practice became part of the User's life.
+
+    Args:
+        journey: The Act Journey.
+        now: When the Review found it.
+
+    Returns:
+        The Journey with the Review reached, any step left open skipped,
+        and so ended.
+    """
+    review = step_of(journey, JourneyStepName.REVIEW)
+    return reach_step(
+        skip_open_steps_but(journey, review.id, now), review.id, now, None
+    )
 
 
 def record_try(

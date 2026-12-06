@@ -15,6 +15,7 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
+    understanding_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
@@ -756,3 +757,50 @@ def test_admins_see_only_a_count_of_change_plans(world: World) -> None:
     ]
     assert maya["change_plan_count"] == 1
     assert GOAL_SAID not in response.text
+
+
+def test_a_missed_last_try_closes_the_step_so_the_review_comes_at_its_time(
+    world: World, chat_channel: FakeChatChannel
+) -> None:
+    [first] = planned(world, 3)
+    world.clock.advance(first - world.clock.now())
+    take(world)
+    send(world.client, world.chat_model, world.clock, "anyway what's new with you")
+    judge_act(world, "brushed_off", outcome=None)
+
+    steps = act_steps(world)
+    assert steps["try_and_follow_up"]["status"] == "reached"
+    review_at = the_change_plan(world)["review_at"]
+    chat_channel.sent.clear()
+    world.clock.advance(review_at - world.clock.now())
+    world.scheduler.tick()
+    [follow_up] = rows(
+        world, "SELECT covered FROM journey_follow_ups ORDER BY decided_at DESC LIMIT 1"
+    )
+    assert follow_up["covered"].startswith("Act, step Review")
+
+
+def test_a_review_judged_only_reached_keeps_it_open_with_no_result(
+    world: World,
+) -> None:
+    at_review(world)
+    send(world.client, world.chat_model, world.clock, "it's been fine")
+
+    judge_act(world, "reached", outcome=None)
+
+    assert the_change_plan(world)["review_result"] is None
+    assert act_steps(world)["review"]["status"] == "in_progress"
+    assert act_journey(world)["status"] == "active"
+
+
+def test_an_act_invitation_followed_up_while_struggling_keeps_the_start_act_lines(
+    world: World,
+) -> None:
+    reflected(world)
+    world.clock.advance(timedelta(days=1))
+    ask_act_invitation(world)
+    world.chat_model.script_understanding(understanding_answer(struggling=True))
+
+    shown = send(world.client, world.chat_model, world.clock, "ugh, awful day")
+
+    assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown

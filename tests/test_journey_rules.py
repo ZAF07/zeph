@@ -12,6 +12,7 @@ from companion.core.journey_rules import (
     apply_brush_off,
     apply_no,
     apply_user_raised,
+    finish_change,
     follow_up_step_of,
     hold_follow_up,
     is_due_to_ask_again,
@@ -692,3 +693,17 @@ def test_going_back_reopens_that_step_and_every_later_one(
         if step.step in reopened
     )
     assert next_step(back) == step_named(back, back_to)
+
+
+def test_part_of_life_ends_the_journey_even_with_a_step_left_open() -> None:
+    planned = plan_follow_ups(at_plan(), (NOW + timedelta(days=1),), REVIEW_AT, NOW)
+
+    done = finish_change(planned, NOW)
+
+    assert done.status == JourneyStatus.ENDED
+    assert step_named(done, JourneyStepName.REVIEW).status == (
+        JourneyStepStatus.REACHED
+    )
+    assert step_named(done, JourneyStepName.TRY_AND_FOLLOW_UP).status == (
+        JourneyStepStatus.SKIPPED
+    )

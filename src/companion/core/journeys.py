@@ -808,10 +808,9 @@ class JourneySteering:
 
         Returns:
             The steps, numbered from 1, most to weigh first, each with what
-            the Reply Plan is shown; none when there are none.
+            the Reply Plan is shown, and each of the User's steps' stage;
+            no steps when there are none or they are struggling.
         """
-        if struggling:
-            return NO_JOURNEY_STEPS
         user_id = snapshot.user.id
         journeys = self._repositories.journeys.list_for_user(user_id)
         if not journeys:
@@ -819,6 +818,8 @@ class JourneySteering:
         stage_by_step = {
             step.id: journey.stage for journey in journeys for step in journey.steps
         }
+        if struggling:
+            return JourneySteps(stage_by_step=stage_by_step)
         now = self._clock.now()
         formulations = formulations_by_id(self._repositories, user_id)
         journeys = self._skip_links_when_alone(journeys, formulations, now)

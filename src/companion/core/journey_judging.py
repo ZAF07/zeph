@@ -32,6 +32,7 @@ from companion.core.journey_rules import (
     accept_invitation,
     apply_brush_off,
     apply_no,
+    finish_change,
     formulation_of,
     is_held_by_brush_offs,
     keep_next_try,
@@ -639,10 +640,11 @@ def apply_to_act_step(
         plan keeps it and schedules the tries and the Review; a try is kept
         and moves on to the next time; a Review's result is kept, and part
         of life ends the Journey, needs adjusting goes back to Plan, not
-        working back to Pick a practice, unsure stays open. Without what a
-        step needs it isn't reached. Anything else is applied as for any
-        step, and an open Try and follow up with no time to come is
-        scheduled at the next agreed time.
+        working back to Pick a practice, unsure stays open; a Review only
+        "reached", with no result, stays as it is. Without what a step
+        needs it isn't reached. Anything else is applied as for any step,
+        and an open Try and follow up whose time passed moves on to the
+        next agreed time, or is reached when none is left.
     """
     step = item.step
     answer = judgement.answer if judgement else None
@@ -697,9 +699,11 @@ def apply_to_act_step(
             change_plan=with_try(change_plan, outcome or "", now),
         )
     result = REVIEW_ANSWERS.get(answer) if answer is not None else None
+    if step.step == JourneyStepName.REVIEW and reached:
+        return AppliedJudgement(journey=journey)
     if step.step == JourneyStepName.REVIEW and result is not None and change_plan:
         if result == ReviewResult.PART_OF_LIFE:
-            moved = reach_step(journey, step.id, now, outcome)
+            moved = finish_change(journey, now)
         elif result in REVIEW_GOES_BACK_TO:
             moved = reopen_from(journey, REVIEW_GOES_BACK_TO[result], now)
         else:
