@@ -14,8 +14,8 @@
   },
   "version": {
     "definition": "An imagination exercise from ancient philosophy: you picture yourself raised high above the earth, and stretched across long spans of time, and look back at human affairs, your own worry included, as one small part of a much larger whole. It changes the scale you look from, not the story you tell about the event, and it still looks straight at the problem.",
-    "explanation": "From the inside, a worry can fill the whole view: one awkward meeting, one bad comment or one row with a friend seems to be all there is. The view from above asks someone to rise, in their mind, over the room, the city and the whole earth, and to look forward and back in time, then see where the worry sits in that bigger picture. People reach for it when they feel stuck too close to something and want to see it in proportion. Zeph could explore, gently and only if the person is open to it: how this might look in a few years, who will still be thinking about it, what still matters when seen from far away, and what part of it they can still act on. The aim is proportion and connection to a bigger whole, never telling someone their trouble does not count.",
-    "mechanism": "In the notes of Marcus Aurelius (a Roman emperor who wrote down Stoic exercises for himself), the exercise is meant to loosen the grip of opinions, above all about fame, praise and things that disturb you: he writes that many troubles lie wholly in your own judgement, and that you gain \"ample room\" by taking in the whole cosmos and all of time. No study tests the exercise itself. Related techniques studied today suggest possible routes: looking back at an upsetting memory as an observer, rather than reliving it, goes with weaker reactions, and imagining how a stressor will look in the distant future seems to ease distress mainly by drawing attention to how it will pass.",
+    "explanation": "From the inside, a worry can fill the whole view: one awkward meeting, one bad comment or one row with a friend seems to be all there is. The view from above asks someone to rise, in their mind, over the room, the city and the whole earth, and to look across long spans of time, then see where the worry sits in that bigger picture before coming back down to what is theirs to do. People reach for it when they feel stuck too close to something and want to see it in proportion. Zeph could explore, gently and only if the person is open to it: who will still be thinking about this in a hundred years, what still matters when seen from far away, and what part of it they can still act on today. The aim is proportion and connection to a bigger whole, never telling someone their trouble does not count.",
+    "mechanism": "In the notes of Marcus Aurelius (a Roman emperor who wrote down Stoic exercises for himself), the exercise is meant to loosen the grip of opinions, above all about fame, praise and things that disturb you: he writes that many troubles lie wholly in your own judgement, and that you gain \"ample room\" by taking in the whole cosmos and all of time. On the Stoic view, this serves letting go of what is not up to you, such as what other people say of you; that is a view, and no study tests it. No study tests the exercise itself either. Related techniques studied today suggest possible routes: looking back at an upsetting memory as an observer, rather than reliving it, goes with weaker reactions, and imagining how a stressor will look in the distant future seems to ease distress mainly by drawing attention to how it will pass.",
     "components": [
       {
         "name": "Rising in space",
@@ -24,6 +24,10 @@
       {
         "name": "Stretching time",
         "description": "Picturing the long stretches of time before and after now, so that this week, and the praise or blame in it, sits as one short moment in a much longer story."
+      },
+      {
+        "name": "Coming back down",
+        "description": "Returning to the room and asking what part of the worry is still yours to do or care about today, so the wider view ends in action, not in shrugging it off."
       }
     ],
     "indicators": [
@@ -41,10 +45,11 @@
     ],
     "limitations": [
       "Don't sound dismissive. Marcus's own Greek in Meditations 12.24 says that from above you would \"look down on\" human affairs, and ends \"these are what our vanity is about\"; 6.36 says \"all things are small\", so the exercise can slide into contempt. Zeph offers it as an invitation the person can turn down, and lets them do the zooming out. Zeph never says their worry is small or \"doesn't matter in the grand scheme\".",
-      "When it may not fit, and when to stop. Don't offer it for fresh grief or pain, danger, or real harm or injustice the person can act on. Don't push it on someone who describes replaying the event as if it's happening again: in one study of students, after an awe video, people who tend to relive upsetting events from the inside reacted to a later stressful task as if it was more than they could handle (a \"threat\" response), and awe at threatening things brings fear and powerlessness. If the person says picturing something vast makes them feel scared, powerless, smaller or more alone, stop and go back to how they feel.",
+      "When it may not fit, and when to stop. See `not_when`: crisis, already feeling small or very low, a real wrong, a problem they can still change, trauma or feeling detached, fresh grief, and problems with no end in sight. Feeling small is not always calming: in one study of students, after an awe video, people who tend to relive upsetting events from the inside reacted to a later stressful task as if it was more than they could handle (a \"threat\" response), and awe at threatening things brings fear and powerlessness. If the person says picturing something vast makes them feel scared, powerless, smaller or more alone, stop and go back to how they feel.",
       "A common misreading is \"it's all tiny anyway, so nothing matters\" or \"Stoics shouldn't care\". In fact Marcus tells himself to live as a citizen of the cosmic city (a member of one shared world with everyone in it) and act justly, and Hadot reads people as parts of one whole who do good to each other. The aim is proportion and connection, not indifference to people.",
       "Often confused with look-alikes. Stoic \"examining impressions\" questions one judgement up close (\"is this bad, or is it my opinion of it?\"); the view from above changes the scale of the whole scene. Cognitive reappraisal, in the sense of finding a new meaning for an event, changes the story; distancing changes where you look from. Looking back at one memory as an observer is a near view, not a cosmic one, and \"this too shall pass\" is only the time half. Avoidance means not looking at the problem; this exercise still looks at it.",
-      "No controlled study tests the view from above itself. The evidence comes from related moves (an observer view, a future view, imagined distance, awe, vast time), mostly short one-session lab studies using people's own ratings, often with students. Zeph should say related techniques suggest it may help, never that it is proven.",
+      "No controlled study tests the view from above itself, and no dose has been tested. The evidence comes from related moves (an observer view, a future view, imagined distance, awe, vast time), mostly short one-session lab studies using people's own ratings, often with students, with effects measured straight after. Zeph should say related techniques suggest it may help, never that it is proven.",
+      "It is linked to trying to control the uncontrollable only as a Stoic view (Marcus aims it at fame, praise and what lies in opinion); no study tests that. Whether calming yourself suits only problems you can't change is contested: one study found it, a later replication of a related finding did not. For a problem the person can still change, Zeph helps them name what to do first.",
       "A match is a hypothesis, not a fact about the person. Worry about what others think can be about a real cost, like a job or a friendship, that deserves practical attention rather than perspective."
     ],
     "aliases": [
@@ -55,7 +60,127 @@
       "seeing the bigger picture",
       "Marcus Aurelius's view from above"
     ],
-    "content": {}
+    "content": {},
+    "steps": [
+      {
+        "do": "Sit comfortably, take a few slow breaths, and say the worry to yourself in one plain sentence.",
+        "how_long": "about 1 minute",
+        "notice": "How big and close the worry feels right now, without judging it."
+      },
+      {
+        "do": "Picture yourself from just outside, as if watching from the ceiling: where you sit and how you look.",
+        "how_long": "about 1 minute",
+        "notice": "That you have to actively try to picture it; one modern teacher says a sharp picture isn't needed, only the intention."
+      },
+      {
+        "do": "Let the view rise slowly above the roof, your street, your town, the country and the clouds, until the whole Earth looks like a small point far below.",
+        "how_long": "about 2 minutes",
+        "notice": "The many other people below, each busy with work, families, arguments, celebrations and losses of their own."
+      },
+      {
+        "do": "Widen time too: picture the people who lived where you are hundreds and thousands of years ago, and those who will live there long after you.",
+        "how_long": "about 2 minutes",
+        "notice": "Which parts of today's worry will have passed, and which may still matter."
+      },
+      {
+        "do": "Come back down slowly into the room and your body, and ask what one part of this is yours to do or care about today.",
+        "how_long": "about 1 minute",
+        "notice": "Whether the problem feels closer to its real size, not wiped away; a real wrong or loss still matters."
+      },
+      {
+        "do": "If you like, write two or three sentences on how the wider view changes how you see the worry.",
+        "how_long": "about 2 minutes",
+        "notice": "Any shift in how you feel towards yourself or the people involved."
+      }
+    ],
+    "dose": {
+      "how_long": "about 7 minutes (about 9 with the optional writing step); this is the length of the steps, not a tested amount",
+      "how_often": "once, when a worry looms large",
+      "try_for": "No dose for this practice has been tested. A related lab study used one short session (about 10 slides and 2 minutes of writing), with effects measured straight after, so no number of days or weeks can be given.",
+      "fact_check_id": "FC-022"
+    },
+    "signs_its_working": [
+      "Says a worry feels closer to its real size, or that they can now see past this week.",
+      "Says one bad comment or \"what people will think\" stings a little less than it did.",
+      "Talks about forgiving themselves or someone else a little more easily.",
+      "Talks about the other person's side of a conflict, not only their own hurt.",
+      "Says they feel part of something bigger and connected to other people, not crushed.",
+      "Feels calmer and still does the one thing they need to do about the problem."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Feeling insignificant",
+        "feels_like": "They come out thinking \"I'm a speck, nothing I do matters\" and feel flat or empty.",
+        "way_through": "Shift attention from how small you are to how vast and connected the whole is, then end on one thing that is yours to do today; if it keeps leaving them low, stop."
+      },
+      {
+        "obstacle": "Can't picture it",
+        "feels_like": "The images stay fuzzy or they \"just see black\" and think they're doing it wrong.",
+        "way_through": "Keep gently trying without needing a sharp picture; a photo of Earth from space or a map zoomed out step by step can carry the image."
+      },
+      {
+        "obstacle": "Slides into contempt",
+        "feels_like": "It turns into \"people are ants, it's all pathetic\" and looking down on others.",
+        "way_through": "Bring it back to seeing your own worry in proportion; Marcus's note to himself is to stand among it all kindly, not looking down on it."
+      },
+      {
+        "obstacle": "Feels like brushing off something real",
+        "feels_like": "They ask \"so my pain, or this unfairness, doesn't matter?\" and feel dismissed.",
+        "way_through": "It doesn't say that; the view is for proportion, and the last step asks what is still theirs to do or say about it."
+      },
+      {
+        "obstacle": "The long view sets off worry",
+        "feels_like": "Picturing years ahead brings a run of \"what ifs\" instead of calm.",
+        "way_through": "Keep the time step short, stay with the space part, and come back to the room; stop if the worry builds."
+      },
+      {
+        "obstacle": "The calm doesn't last",
+        "feels_like": "It feels good in the moment, but the worry is back an hour later.",
+        "way_through": "Expect a short effect, since studies measured only right after, and repeat it briefly when the worry returns."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They sound hopeless, talk about wanting to die or harming themselves, or are in crisis.",
+        "why": "This is not a crisis tool; don't suggest it, and follow Zeph's safety path instead.",
+        "fact_check_id": "FC-038"
+      },
+      {
+        "situation": "They already say they feel small, worthless, pointless or very low.",
+        "why": "Picturing how small they are may not suit and could deepen feeling insignificant; try something kind and grounding first.",
+        "fact_check_id": "FC-031"
+      },
+      {
+        "situation": "They are facing a real wrong, abuse or unfairness from someone.",
+        "why": "Shrinking it may not suit, could feel dismissive and might dull the push to act; help them name what they can do first.",
+        "fact_check_id": "FC-032"
+      },
+      {
+        "situation": "The worry is about a problem they can still change or act on.",
+        "why": "Whether calming yourself suits only unchangeable problems is contested; it may suit better to name what can be done first.",
+        "fact_check_id": "FC-033"
+      },
+      {
+        "situation": "The upset is about a trauma, or they say they already feel detached or as if watching themselves from outside.",
+        "why": "An outside view may not suit and can work as a way of avoiding; suggest they talk to a professional instead.",
+        "fact_check_id": "FC-034"
+      },
+      {
+        "situation": "They are in fresh grief after a loss.",
+        "why": "Hearing \"it's small\" or \"it will pass\" could add blame for still feeling sad; offer support and listen instead.",
+        "fact_check_id": "FC-037"
+      },
+      {
+        "situation": "They describe a long-term illness or a problem with no end in sight.",
+        "why": "Researchers caution, untested, that the long view may add distress by showing years more of it; stay with support instead.",
+        "fact_check_id": "FC-036"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "trying-to-control-the-uncontrollable"
+    ]
   },
   "sources": [
     {
@@ -323,6 +448,347 @@
       "metadata": {
         "journal": "Journal of Experimental Social Psychology"
       }
+    },
+    {
+      "key": "robertson-view-from-above",
+      "title": "Stoicism: The View from Above",
+      "authors": [
+        "Donald Robertson"
+      ],
+      "publication_year": 2019,
+      "type": "website",
+      "doi": null,
+      "url": "https://donaldrobertson.name/2019/09/08/stoicism-the-view-from-above/",
+      "publisher": "Donald Robertson (author's website)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "interest": "Written by an author who sells books and courses on Stoicism and CBT; never the only support for a claim."
+      }
+    },
+    {
+      "key": "stoic-week-handbook-2015",
+      "title": "Stoic Week 2015 Handbook",
+      "authors": [
+        "Christopher Gill",
+        "Patrick Ussher",
+        "John Sellars",
+        "Tim Lebon",
+        "Jules Evans",
+        "Gill Garratt",
+        "Donald Robertson"
+      ],
+      "publication_year": 2015,
+      "type": "website",
+      "doi": null,
+      "url": "https://modernstoicism.com/wp-content/uploads/2015/11/Stoic-Week-2015-Handbook-Stoicism-Today.pdf",
+      "publisher": "Modern Stoicism (Stoicism Today)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "section": "Terms of use (p. 4); timing (p. 5); Sunday: Nature and the View from Above (pp. 41-43)",
+        "interest": "Written by the organisers of Stoic Week, who promote Stoic practice; its advice is untested and it is never the only support for a claim."
+      }
+    },
+    {
+      "key": "davis-2011",
+      "title": "Psychological distance and emotional experience: What you see is what you get",
+      "authors": [
+        "Joshua Ian Davis",
+        "James J. Gross",
+        "Kevin N. Ochsner"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021783",
+      "url": "https://doi.org/10.1037/a0021783",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "hornsey-2025",
+      "title": "The cosmic calendar: being reminded of the vastness of time can improve wellbeing",
+      "authors": [
+        "Matthew J. Hornsey",
+        "Courtney Tyson",
+        "Laura J. Ferris",
+        "Charlie R. Crimston",
+        "Callum Faulkner",
+        "Fiona Kate Barlow"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2025.2481039",
+      "url": "https://doi.org/10.1080/17439760.2025.2481039",
+      "publisher": "Informa UK Limited (Taylor & Francis)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "full_text": "https://openresearch-repository.anu.edu.au/bitstreams/2c75a6ba-2230-4f70-811b-41ac87d3b314/download"
+      }
+    },
+    {
+      "key": "hornsey-2018",
+      "title": "A microscopic dot on a microscopic dot: Self-esteem buffers the negative effects of exposure to the enormity of the universe",
+      "authors": [
+        "Matthew J. Hornsey",
+        "Callum Faulkner",
+        "Daniel Crimston",
+        "Sam Moreton"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2018.02.009",
+      "url": "https://doi.org/10.1016/j.jesp.2018.02.009",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology",
+        "read": "abstract only"
+      }
+    },
+    {
+      "key": "edwards-2023",
+      "title": "The impact of awe on existential isolation: Evidence for contrasting pathways",
+      "authors": [
+        "Megan E. Edwards",
+        "Peter J. Helm",
+        "Steven Pratscher",
+        "B. Ann Bettencourt",
+        "Jamie Arndt"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/01461672221144597",
+      "url": "https://doi.org/10.1177/01461672221144597",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "issue": "50(5), 2024; online 2023"
+      }
+    },
+    {
+      "key": "grossmann-2021",
+      "title": "Training for wisdom: The distanced-self-reflection diary method",
+      "authors": [
+        "Igor Grossmann",
+        "Anna Dorfman",
+        "Harrison Oakes",
+        "Henri C. Santos",
+        "Kathleen D. Vohs",
+        "Abigail A. Scholer"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1177/0956797620969170",
+      "url": "https://doi.org/10.1177/0956797620969170",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "sturm-2022",
+      "title": "Big smile, small self: Awe walks promote prosocial positive emotions in older adults",
+      "authors": [
+        "Virginia E. Sturm",
+        "Samir Datta",
+        "Ashlin R. K. Roy",
+        "Isabel J. Sible",
+        "Eena L. Kosik",
+        "Christina R. Veziris",
+        "Tiffany E. Chow",
+        "Nathaniel A. Morris",
+        "John Neuhaus",
+        "Joel H. Kramer",
+        "Bruce L. Miller",
+        "Sarah R. Holley",
+        "Dacher Keltner"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1037/emo0000876",
+      "url": "https://doi.org/10.1037/emo0000876",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion",
+        "pmc": "PMC8034841"
+      }
+    },
+    {
+      "key": "ford-2019",
+      "title": "Using reappraisal to regulate negative emotion after the 2016 U.S. Presidential election: Does emotion regulation trump political action?",
+      "authors": [
+        "Brett Q. Ford",
+        "Matthew Feinberg",
+        "Phoebe Lam",
+        "Iris B. Mauss",
+        "Oliver P. John"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000200",
+      "url": "https://doi.org/10.1037/pspp0000200",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "troy-2013",
+      "title": "A person-by-situation approach to emotion regulation: Cognitive reappraisal can either help or hurt, depending on the context",
+      "authors": [
+        "Allison S. Troy",
+        "Amanda J. Shallcross",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613496434",
+      "url": "https://doi.org/10.1177/0956797613496434",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "willroth-2025",
+      "title": "Preregistered direct replication and extension of \"The wisdom to know the difference: Strategy-situation fit in emotion regulation in daily life is associated with well-being\"",
+      "authors": [
+        "Emily C. Willroth",
+        "Gerald Young",
+        "Brett Q. Ford",
+        "Allison Troy",
+        "Dorota Swierzewicz",
+        "Iris B. Mauss"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1177/09567976251335567",
+      "url": "https://doi.org/10.1177/09567976251335567",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "kenny-2009",
+      "title": "Distant memories: A prospective study of vantage point of trauma memories",
+      "authors": [
+        "Lucy M. Kenny",
+        "Richard A. Bryant",
+        "Derrick Silove",
+        "Mark Creamer",
+        "Meaghan O'Donnell",
+        "Alexander C. McFarlane"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02393.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02393.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "kenny-bryant-2007",
+      "title": "Keeping memories at an arm's length: Vantage point of trauma memories",
+      "authors": [
+        "Lucy M. Kenny",
+        "Richard A. Bryant"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2006.09.004",
+      "url": "https://doi.org/10.1016/j.brat.2006.09.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "mcisaac-eich-2004",
+      "title": "Vantage point in traumatic memory",
+      "authors": [
+        "Heather K. McIsaac",
+        "Eric Eich"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.0956-7976.2004.00660.x",
+      "url": "https://doi.org/10.1111/j.0956-7976.2004.00660.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "bastian-2012",
+      "title": "Feeling bad about being sad: The role of social expectancies in amplifying negative mood",
+      "authors": [
+        "Brock Bastian",
+        "Peter Kuppens",
+        "Matthew J. Hornsey",
+        "Joonha Park",
+        "Peter Koval",
+        "Yukiko Uchida"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0024755",
+      "url": "https://doi.org/10.1037/a0024755",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "baer-2019",
+      "title": "Doing no harm in mindfulness-based programs: Conceptual issues and empirical findings",
+      "authors": [
+        "Ruth Baer",
+        "Catherine Crane",
+        "Edward Miller",
+        "Willem Kuyken"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2019.01.001",
+      "url": "https://doi.org/10.1016/j.cpr.2019.01.001",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review",
+        "pmc": "PMC6575147"
+      }
     }
   ],
   "claims": [
@@ -455,6 +921,26 @@
       ]
     },
     {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In three lab studies, imagining a negative picture moving away and shrinking made reactions less negative and less aroused. People said they had to actively imagine the change for it to work. These were pictures, not people's own worries.",
+      "scope": "One paper, lab picture ratings; closest in form to imagined distance, but not the view from above.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One paper; sample sizes not checked.",
+        "About pictures shown in a lab, not a person's own problem."
+      ],
+      "evidence": [
+        {
+          "source": "davis-2011",
+          "stance": "supports",
+          "source_locator": "Studies 1-3, results",
+          "evidence_summary": "Negative scenes imagined moving away and shrinking brought less negative and less aroused responses; people had to explicitly imagine the change.",
+          "source_excerpt": "negative scenes generally elicited less negative responses and lower levels of arousal when imagined moving away from participants and shrinking"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-011",
       "type": "limitation",
       "statement": "No controlled study tests the Stoic view from above itself. The evidence comes from related moves (observer view, future view, imagined distance, awe, vast time), mostly in short, one-session lab studies using people's own ratings, often with students.",
@@ -549,6 +1035,25 @@
       ]
     },
     {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "In one note (7.3), looking at the busy trivia of human life, Marcus tells himself to stand among it kindly and not haughtily. That is what this note says on its own; it does not use the from-above image.",
+      "scope": "One line of Marcus's notes, read on its own.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No scholar was found who reads 7.3 as a guard on the view from above, so it is not presented as one."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 7.3 (Leopold's Greek text)",
+          "evidence_summary": "In the midst of these things, stand kindly and not puffed up.",
+          "source_excerpt": "χρὴ οὖν ἐν τούτοις εὐμενῶς μὲν καὶ μὴ καταφρυαττόμενον ἑστάναι"
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-015",
       "type": "limitation",
       "statement": "Emotion researchers class distancing as one of two main reappraisal tactics (ways of changing how you see an event): reinterpretation changes what an event means, while distancing changes where you look at it from, farther away in space or time, or as an observer.",
@@ -606,10 +1111,447 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "No dose for the view from above has been tested. A related lab study on how vast time is used one short session: about 10 slides and two minutes of writing, with effects measured straight after. A related \"this too shall pass\" study used a one-minute reflection.",
+      "scope": "Two related lab studies (students and US online adults; Berkeley undergraduates), single sessions; not the imagined rise above the Earth.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "These are what related studies used, not a tested dose for this practice.",
+        "No follow-up, so how long any effect lasts is unknown."
+      ],
+      "evidence": [
+        {
+          "source": "hornsey-2025",
+          "stance": "supports",
+          "source_locator": "Study 1 and Study 2 methods (pp. 256-257, 259); limitations (p. 264)",
+          "evidence_summary": "Study 1: a short video then 10 slides, then two minutes of writing; Study 2: slides and writing only; outcomes were self-report soon after.",
+          "source_excerpt": "Please use the next two minutes to write at least three sentences about how this perspective affects your thoughts about your life"
+        },
+        {
+          "source": "bruehlman-senecal-ayduk-2015",
+          "stance": "supports",
+          "source_locator": "Study 6 instructions (p. 371); Study 1a (p. 359)",
+          "evidence_summary": "A one-minute, eyes-closed reflection on what about a problem may be temporary; earlier studies compared 1 week and 10 years ahead.",
+          "source_excerpt": "Close your eyes and take the next minute to reflect on the aspects of your problem that"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "No study has tested how long, how often or for how many weeks to do the view from above. Schedules used for other, different practices in other studies are parallels only, never its dose.",
+      "scope": "All the dose evidence near this practice; the other schedules belong to different practices.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study\" rests on two searches.",
+        "A Stoic course suggests about 15 minutes per practice slot, or five or ten minutes; that is untested advice."
+      ],
+      "evidence": [
+        {
+          "source": "grossmann-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A month-long and a week-long daily third-person diary raised wise reasoning; a different, near-view practice.",
+          "source_excerpt": "month-long experiment (Study 1)"
+        },
+        {
+          "source": "sturm-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sixty older adults took weekly 15-minute walks for 8 weeks; daily distress fell, but anxiety, depression and life-satisfaction scores did not change.",
+          "source_excerpt": "Sixty participants took weekly 15-min outdoor walks for 8 weeks"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 5",
+          "evidence_summary": "Suggests about 15 minutes per slot, or five or ten minutes if that is all you have; no time is given for the view from above itself.",
+          "source_excerpt": "Some people have told us they can only spare five or ten minutes, and that's absolutely fine."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "definition",
+      "statement": "On Marcus Aurelius's view the exercise runs: look down from above on the crowds of people and their lives, see the whole earth as a point, take in all of time, then \"look at things ... as a citizen\" and act justly. Arranging these moves as guided steps is modern.",
+      "scope": "Marcus's private notes, read with two scholarly encyclopedias; a philosopher's view, not a tested method.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Marcus's notes are reminders to himself, not a script.",
+        "The return-to-action move is read from 4.3 and 9.31, which sit near the from-above passages, not inside them."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-long",
+          "stance": "supports",
+          "source_locator": "Books 9.30, 9.31, 9.32 and 4.3 (George Long's 1862 translation)",
+          "evidence_summary": "9.30: look down from above on countless people, and on lives before and after yours; 9.32: take in the whole universe and all of time; 4.3: the earth is a point, look at things as a citizen; 9.31: justice in social acts.",
+          "source_excerpt": "Look down from above on the countless herds of men"
+        },
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 9.30, 7.48, 12.24, 4.3 (Leopold's Greek text)",
+          "evidence_summary": "The looking-down-from-above image appears in 9.30, 7.48 and 12.24; 4.3 says the earth is a point.",
+          "source_excerpt": "Ἄνωθεν ἐπιθεωρεῖν"
+        },
+        {
+          "source": "iep-hadot",
+          "stance": "supports",
+          "source_locator": "Section 5d, The View from Above",
+          "evidence_summary": "Students reconsider how small their lives and actions look from a cosmic perspective; the exercise also aims at wonder and calm.",
+          "source_excerpt": "an enlarged, or cosmic, perspective"
+        },
+        {
+          "source": "sep-marcus-aurelius",
+          "stance": "supports",
+          "source_locator": "Marcus's techniques; x.15",
+          "evidence_summary": "Marcus places each thing back in its cosmic context and tells himself to live as a citizen of the cosmic city.",
+          "source_excerpt": "the reintegration of each thing into its cosmic context"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "definition",
+      "statement": "A modern guided script by Donald Robertson runs: settle; picture yourself from outside; float upward, looking down, to the whole planet; consider spans of time; then sink back into the room and carry the wider view into the day. On his view, how vividly you see it matters less than the intention.",
+      "scope": "One modern teacher's script, an interested party; the order of the steps rests on it and on Marcus 12.24, not on a test.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The author sells books and courses on Stoicism, so his script is never the only support.",
+        "\"A clear picture isn't needed\" is his view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "robertson-view-from-above",
+          "stance": "supports",
+          "source_locator": "Script (dated 2010, posted 2019)",
+          "evidence_summary": "Settle, picture yourself from outside, float higher while looking down, widen time scales, then sink back down to Earth; vividness matters less than the intention.",
+          "source_excerpt": "it really doesn't matter how vividly you can see yourself, it's just the intention"
+        },
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 12.24 (Leopold's Greek text)",
+          "evidence_summary": "The rise is in Marcus's own text: if you were suddenly lifted up on high and looked down on human affairs.",
+          "source_excerpt": "μετέωρος ἐξαρθεὶς"
+        },
+        {
+          "source": "davis-2011",
+          "stance": "supports",
+          "source_locator": "Studies 1-3, participant reports",
+          "evidence_summary": "People said they had to actively imagine scenes moving farther away for the effect to work.",
+          "source_excerpt": "participants reported it necessary to explicitly imagine scenes moving closer or farther"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "qualifies",
+          "source_locator": "pp. 41-43",
+          "evidence_summary": "Calls the view from above a guided visualisation for seeing the bigger picture and links to a recording, but gives no step-by-step script of its own.",
+          "source_excerpt": "a guided visualization that is aimed at instilling a sense of the 'bigger picture'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "statement": "Possible signs, on the Stoic view: a worry feels closer to its real size, and praise or blame stings less. In related studies (parallels only), a vast-time reminder raised forgiveness, a far-future view lowered distress, and a distancing study raised weighing other people's views in conflicts.",
+      "scope": "Stoic signs are views and untested; the study signs come from related exercises, mostly single lab sessions with self-report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Signs are things a person may notice, not proof the practice worked.",
+        "The diary study is a near view, not the view from above."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-long",
+          "stance": "supports",
+          "source_locator": "Books 9.32, 4.3, 9.30 (George Long's 1862 translation)",
+          "evidence_summary": "9.32: you gain ample space; 4.3: the emptiness of applause; 9.30: those praising you now will soon blame you.",
+          "source_excerpt": "the emptiness of applause"
+        },
+        {
+          "source": "hornsey-2025",
+          "stance": "supports",
+          "source_locator": "Results, both studies",
+          "evidence_summary": "Forgiveness of others and self-forgiveness rose after the vast-time reminder in both studies.",
+          "source_excerpt": "forgiveness of others ... was reliably improved through the temporal induction in both studies"
+        },
+        {
+          "source": "bruehlman-senecal-ayduk-2015",
+          "stance": "supports",
+          "source_locator": "Seven studies; general discussion",
+          "evidence_summary": "A distant-future view of recent stressors reduced emotional distress.",
+          "source_excerpt": "reduces emotional distress"
+        },
+        {
+          "source": "grossmann-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Wise reasoning, which the diary raised, includes considering and trying to bring together different viewpoints.",
+          "source_excerpt": "consideration of and attempts to integrate diverse viewpoints"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "Feeling small has parts. In awe and vast-time studies, sensing something vast went with benefits and feeling more connected, while feeling small and insignificant went with lower self-esteem, less connection and more sense of being alone.",
+      "scope": "Awe induced by VR, recall, videos or slides, not the imagined Stoic rise; the self-esteem link is correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The self-esteem link comes from an earlier study (Tyson et al., 2021) known here only as Hornsey et al. (2025) describe it."
+      ],
+      "evidence": [
+        {
+          "source": "edwards-2023",
+          "stance": "supports",
+          "source_locator": "Abstract (three studies)",
+          "evidence_summary": "Awe linked to less existential isolation through a sense of vastness, but to more isolation through feeling small, which predicted lower connectedness.",
+          "source_excerpt": "higher feelings of existential isolation via increased sense of feeling small"
+        },
+        {
+          "source": "hornsey-2025",
+          "stance": "supports",
+          "source_locator": "Introduction (pp. 255-256, describing Tyson et al. 2021); discussion (p. 263)",
+          "evidence_summary": "As Hornsey et al. describe it, vastness went with positive self-views, while feeling small and insignificant had strong negative links with self-esteem; vastness relative to the self carried several benefits.",
+          "source_excerpt": "vastness relative to the self was a significant mediator"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "It may not suit someone who already feels small or worthless. In two studies, people with low self-esteem shown videos on the universe's size felt worse than people shown other videos; people with high self-esteem did not. A later vast-time study found no net harm in general samples.",
+      "scope": "Videos of cosmic scale, not the imagined exercise; the 2018 paper read as abstract only. A caution for people who already feel low about themselves, not a general harm.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Effect sizes and the exact videos are unknown.",
+        "No study tests the practice itself in people with low mood; never say it harms them."
+      ],
+      "evidence": [
+        {
+          "source": "hornsey-2018",
+          "stance": "supports",
+          "source_locator": "Abstract (two studies, N = 294 and 409)",
+          "evidence_summary": "Low self-esteem participants shown videos of the universe's vastness reported more negative feeling and less identification with others than controls; high self-esteem participants did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hornsey-2025",
+          "stance": "supports",
+          "source_locator": "Discussion and limitations",
+          "evidence_summary": "The vast-time reminder raised feelings of insignificance, but their weak negative effects were cancelled out by other paths; no evidence of harm to wellbeing.",
+          "source_excerpt": "no evidence that the time perspective induction had negative effects on wellbeing"
+        },
+        {
+          "source": "le-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "After an awe video, people who tend to relive events from the inside showed a threat response to a stressful task.",
+          "source_excerpt": "for participants who self-immersed, awe predicted relative threat (less manageable stressor)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Calming yourself about a wrong can lower the drive to act on it. In studies after the 2016 US election, reappraisal lowered bad feeling, which went with less intended political action. This is reappraisal in general; for the view from above it is an analogy.",
+      "scope": "Clinton voters after the 2016 US election (N = 1,552), including experiments; reappraisal in general, not this practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Political action intentions in one context.",
+        "Applies to the view from above only by analogy."
+      ],
+      "evidence": [
+        {
+          "source": "ford-2019",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 3a and 3b",
+          "evidence_summary": "Reappraisal predicted lower negative feeling, which accounted for lower intentions to take political action; two experiments supported this.",
+          "source_excerpt": "reappraisal predicted lower negative emotion which in turn accounted for lower intentions to engage in political action"
+        },
+        {
+          "source": "webb-2012",
+          "stance": "supports",
+          "source_locator": "Classification of strategies",
+          "evidence_summary": "Perspective taking sits under cognitive change with reappraisal, which gives the analogy a basis.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Whether calming reframes suit only problems you can't change is contested. One study of 170 people linked better reappraisal to less depression when stress was uncontrollable and more when it was controllable; a careful repeat study of a related finding found no support.",
+      "scope": "Reappraisal in general, not distancing or the view from above; the first study is a one-time survey.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Neither study tests this practice.",
+        "A 2016 correction to the first study was not read."
+      ],
+      "evidence": [
+        {
+          "source": "troy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract (N = 170)",
+          "evidence_summary": "Higher reappraisal ability went with less depression under uncontrollable stress and more under controllable stress.",
+          "source_excerpt": "For participants with uncontrollable stress, higher cognitive-reappraisal ability was associated with lower levels of depression"
+        },
+        {
+          "source": "willroth-2025",
+          "stance": "supports",
+          "source_locator": "Abstract (285 US adults)",
+          "evidence_summary": "A preregistered replication of a related daily-life finding found no evidence for the strategy-situation fit idea.",
+          "source_excerpt": "found no evidence for the strategy-situation fit hypothesis"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-034",
+      "type": "limitation",
+      "statement": "In trauma survivors, recalling the trauma from an outside view went with more avoidance and worse trauma symptoms, then and a year later. So an outside view may work as avoidance; the view from above may not suit trauma, or someone already feeling detached (an analogy).",
+      "scope": "Spontaneous memory viewpoints in trauma survivors, not a chosen exercise; the detachment part is by analogy only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational; never say distancing causes trauma symptoms.",
+        "No study links distancing exercises to feeling detached or unreal."
+      ],
+      "evidence": [
+        {
+          "source": "kenny-2009",
+          "stance": "supports",
+          "source_locator": "Abstract (N = 947)",
+          "evidence_summary": "Recalling the trauma first from an observer viewpoint went with more severe symptoms then and 12 months later; the observer view may work as avoidance.",
+          "source_excerpt": "may function as a form of avoidance"
+        },
+        {
+          "source": "kenny-bryant-2007",
+          "stance": "supports",
+          "source_locator": "Abstract (60 trauma survivors)",
+          "evidence_summary": "Avoidant people were more likely to remember their trauma from an observer view.",
+          "source_excerpt": "Avoidant individuals were more likely to remember their trauma from an observer perspective"
+        },
+        {
+          "source": "mcisaac-eich-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trauma memories recalled as a detached spectator felt less emotional and less anxiety-provoking.",
+          "source_excerpt": "from the perspective of a detached spectator"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "limitation",
+      "statement": "The authors of the \"this too shall pass\" studies speculate, untested, that the long view could add distress for problems with no clear end, such as long-term illness, and could set off worry in people prone to constant worry about the future.",
+      "scope": "The researchers' own caution in a discussion section; untested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A speculation, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "bruehlman-senecal-ayduk-2015",
+          "stance": "supports",
+          "source_locator": "Future research (p. 373)",
+          "evidence_summary": "Taking a distant view of chronic stressors may amplify distress by highlighting years more of the burden; for chronic worriers it may trigger worry or rumination.",
+          "source_excerpt": "may amplify distress by highlighting the possibility that one will continue to be burdened by them for years to come"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "No source tests the view from above in grief. When people feel others expect them not to be sad, they feel sad more often and more strongly, partly by judging themselves. Saying \"it's small\" or \"it will pass\" to fresh grief could add to that. An inference.",
+      "scope": "Studies of social pressure not to feel sad; the step to this practice is untested.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "An inference from a neighbouring finding, not a test of the practice in grief."
+      ],
+      "evidence": [
+        {
+          "source": "bastian-2012",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 3 and 4",
+          "evidence_summary": "When people think others expect them to feel happy and not sad, they feel sad more often and more intensely, through judging themselves negatively.",
+          "source_excerpt": "when people perceive that others think they should feel happy, and not sad, this leads them to feel sad more frequently and intensely"
+        },
+        {
+          "source": "marcus-meditations-leopold",
+          "stance": "supports",
+          "source_locator": "Meditations 12.24 (Leopold's Greek text)",
+          "evidence_summary": "The text's own tone, \"you will look down on\" human affairs, can sound dismissive.",
+          "source_excerpt": "ὅτι καταφρονήσεις"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-038",
+      "type": "limitation",
+      "statement": "The view from above is not a crisis tool. When someone sounds hopeless or talks about dying or harming themselves, Zeph does not suggest it and follows its safety path. Expert exclusion lists for reflective programmes include suicidality and recent personal crisis.",
+      "scope": "A policy entry borrowed from mindfulness programmes and a Stoic course's terms of use; no study tests this practice in a crisis.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Says what to do, not that the practice harms; Zeph never screens or diagnoses."
+      ],
+      "evidence": [
+        {
+          "source": "baer-2019",
+          "stance": "supports",
+          "source_locator": "Participant-related factors in harm",
+          "evidence_summary": "Exclusion lists generally include suicidality, severe depression and recent bereavement, divorce or other personal crisis.",
+          "source_excerpt": "recent bereavement, divorce, or other personal crisis"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 4, Terms of use",
+          "evidence_summary": "The Stoic Week course says it is not suitable for anyone with severe mental health problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "mechanism",
+      "statement": "On the Stoic view, the exercise helps let go of what is not up to you: Marcus says many troubles lie in your opinion, that taking in all of space and time gives \"ample space\", and aims it at fame and praise. Hadot reads it as serving acceptance of outside events. Untested.",
+      "scope": "A philosophical view plus one scholarly reading; no study tests whether it helps someone trying to control what they can't.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Hadot's reviewer doubts his neat pairing of this view with desire alone.",
+        "Whether calming reframes suit only what you can't change is contested."
+      ],
+      "evidence": [
+        {
+          "source": "marcus-meditations-long",
+          "stance": "supports",
+          "source_locator": "Books 9.31, 9.32, 4.3 (George Long's 1862 translation)",
+          "evidence_summary": "9.31: freedom from disturbance about outside things; 9.32: troubles lie in your opinion, and taking in the universe gives ample space; 4.3: fame and the people who praise you.",
+          "source_excerpt": "lie entirely in thy opinion"
+        },
+        {
+          "source": "kamtekar-bmcr-1998",
+          "stance": "supports",
+          "source_locator": "Review of The Inner Citadel, BMCR 1998.11.35",
+          "evidence_summary": "On Hadot's reading the discipline of desire concerns outside events in nature and is a lived physics; the reviewer questions his pairing of physics with desire alone.",
+          "source_excerpt": "the discipline of desire is a lived physics"
+        },
+        {
+          "source": "stoic-week-handbook-2015",
+          "stance": "supports",
+          "source_locator": "p. 41",
+          "evidence_summary": "Frames the view as purging over-attachment to trivial things by widening a narrow perspective.",
+          "source_excerpt": "a way to purge us of our over-attachment to trivial things"
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:51:53.694504+00:00"
+    "approved_at": "2026-12-06T07:26:38.418542+00:00"
   }
 }

@@ -34,3 +34,38 @@ FC-012's shortened statement leaves out "did not raise wellbeing as positive awe
 
 ## Failures to fix
 None.
+
+---
+
+# Critique: view-from-above — re-run round 1 (2026-12-06, issue 02, practice fields)
+Verdict: REVISE
+Lint: PASS
+
+`./kp lint view-from-above` passes. I checked all 25 claims against the ledger with a script: every id is green-lit, no DO NOT USE id is used (FC-019, 020, 021, 024, 040, 041 absent), `type` and `epistemic_status` match the ledger, and every cited source is one the ledger lists for that claim, with at least one `supports` each. All 31 sources are cited. Crossref confirms Hornsey 2018's author is Daniel Crimston (not Charlie, who is on Hornsey 2025) and Edwards et al. was issued online 2023-01-11, so both author/year choices are right. The hand-edited FC-023 (drops the diary and awe-walk numbers) and FC-029 are narrower than the ledger, apart from one dropped scope word in FC-029 (failure 3). The nulled excerpts (hornsey-2018, webb-2012 in FC-032, stoic-week in FC-038) are allowed; the rest are short quotes.
+
+## Checklist
+1. No overclaiming: PASS — no "causes" and no effect sizes. "Related techniques studied today suggest possible routes", "no study tests the exercise itself", the trying-to-control link is "a view, and no study tests it". FC-033 is written as contested on both sides (limitation 6). Stoic and Hadot views are worded as views.
+2. Claims match the ledger: FAIL — all ids, kinds and statuses match, but FC-029 says a related study "raised weighing other people's views". The ledger says "considering other people's views in conflicts" (the outcome was wise reasoning about conflicts). Without "in conflicts" the claim is broader than the ledger.
+3. Indicators: PASS — 5 everyday signs. Each is grounded in FC-001, FC-003 or FC-006, and none names the item. The scale-of-time-and-scene focus sets it apart from examining impressions and reappraisal well enough. Indicators 3–4 sit near catastrophising look-alikes, but limitation 4 draws the line.
+4. No diagnosis: PASS — PTSD has been taken out of the fields, "trauma symptoms" stays inside a claim about studies, and "a match is a hypothesis" is there.
+5. Plain English: FAIL — "preregistered replication" (FC-033) and "than controls" (FC-031) are unexplained study jargon, and "not haughtily" (obstacle 3) is a hard word. Everything else is glossed at first use: threat response, reappraisal tactics, meta-analysis, citizen of the cosmic city. No banned words.
+6. Limitations: PASS — 7. Look-alikes are named (examining impressions, reappraisal, observer view, "this too shall pass", avoidance), the myth is corrected (FC-016), and "no controlled study, no dose tested" is there.
+7. Kindness: PASS — "Zeph never says their worry is small", it is offered as an invitation, and there is no blame.
+8. Operational: PASS — applicability gives the triggers, including "calm enough to try"; the explanation gives questions to explore; the limitations say what not to say and when to stop. The item is narrower than the Stoicism framework.
+9. Fit for Zeph (practice): PASS — Zeph can suggest it with clear steps, and knows when to hold back.
+10. Right type: PASS — something to try, so `practice`.
+11. origins: n/a
+12. reflection_questions: n/a
+13. misreadings: n/a
+14. steps: PASS — six steps a newcomer can follow without looking anything up. Each rests on Marcus as his view (FC-025) and Robertson (FC-026), never Robertson alone (the rise rests on 12.24, the effort to imagine on Davis/FC-007). "One modern teacher says" marks Robertson's view. There is no 0–10 rating. The ceiling view is one light minute. The time step is centuries and millennia, not a few years. All times are "about". Step 5 keeps "a real wrong or loss still matters".
+15. dose: FAIL — `try_for` copies the ledger wording ("No dose for this practice has been tested… so no number of days or weeks can be given"), it rests on FC-022 (FC-023 is in the claims and limitation 5), and no diary or awe-walk schedule is used. But `how_long: "a few minutes"` doesn't match the steps, which add up to about 7 minutes (about 9 with the optional writing step). A person can't plan around two different lengths.
+16. signs_its_working: PASS — six changes a person could say. The study-based ones are parallels per FC-029 and FC-030; "calmer and still does the one thing" is FC-025 as a view.
+17. obstacles: PASS — six, each with an inside view and a concrete next step. FC-014 is allowed for the contempt obstacle by the ledger's Obstacles line. "Repeat it briefly when the worry returns" fits "when a worry looms large".
+18. not_when: PASS — all seven ledger safety points are covered: crisis to the safety path (FC-038); already feels small or low (FC-031, never "harms"); real wrong (FC-032); still changeable (FC-033, contested); trauma or detached (FC-034); fresh grief (FC-037, "could add blame"); no end in sight (FC-036, "researchers caution, untested"). Each is a `limitation` claim, says what Zeph does instead and uses "may not suit"/"could".
+19. Links: PASS — `targets: ["trying-to-control-the-uncontrollable"]` only, explained in the mechanism and limitation 6 as a Stoic view (FC-039) with FC-033 contested. social-comparison and personalisation are dropped.
+20. No field of another type: PASS — no origins, reflection_questions or misreadings, and `content` is `{}`. No spin-off (awe walk, third-person diary, "fame is narrow", cosmic calendar) appears in a field Zeph reads. They appear only in source titles and in one claim limitation that calls it "the diary study", which is fine.
+
+## Failures to fix
+1. `version.dose.how_long`: "a few minutes" doesn't match the steps (about 7 minutes, 9 with writing) → say "about 7 minutes (about 9 with the optional writing step); this is the length of the steps, not a tested amount". Or trim the step times so they add up to what "a few minutes" means. Don't add a daily or weekly number.
+2. Plain English: in FC-033's statement, "a preregistered replication" → "a replication planned and logged in advance" (or "a careful repeat study"); in FC-031's statement, "than controls" → "than people shown other videos"; in obstacle 3's `way_through`, "kindly, not haughtily" → "kindly, not looking down on it".
+3. FC-029 `statement`: "raised weighing other people's views" → "raised weighing other people's views in conflicts", to match the ledger's scope (keep it under 300 characters; it is 289 now, so trim elsewhere, e.g. "a related distancing study" → "a distancing study").

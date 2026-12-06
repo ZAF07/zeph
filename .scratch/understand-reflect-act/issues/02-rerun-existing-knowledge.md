@@ -287,3 +287,5 @@ You are the agent working on this issue. You keep this file accurate yourself; t
 - Owner approved and `./kp approve`d `savouring` (v2, no targets). Practices done: 14/21.
 - `urge-surfing` critic round 2 PASS → owner review. Started social-comparison + personalisation gap search.
 - Owner approved and `./kp approve`d `urge-surfing` (v2, targets experiential-avoidance hedged). Practices done: 15/21.
+- `view-from-above` critic round 1: 3 small fixes (dose length to match steps, plain words, FC-029 'in conflicts'); I made them, lint PASS → owner review. Started `decentering` research (last practice).
+- Owner approved and `./kp approve`d `view-from-above` (v2, targets trying-to-control hedged). Practices done: 16/21.
