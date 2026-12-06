@@ -141,7 +141,7 @@ Rule: **every field has a reader.** A column exists only if a Journey step reads
 
 | Column | Filled for | Read by |
 |---|---|---|
-| `origins` | construct, mechanism | Reflect: Origins |
+| `origins` | construct, mechanism | Reflect: Origins (D28) |
 | `reflection_questions` | concept | Reflect |
 | `misreadings` | concept | Reflect |
 | `steps` | practice | Act |
@@ -342,6 +342,28 @@ Same slots; plans renamed and lines rewritten. Prices stay placeholders (no bill
 - **"Not now" is not a brush-off**: Zeph asks when and schedules a Follow-up (D2).
 - **Stopping**: the first "no, I don't want to go on" pauses the Journey for an Admin-set time (e.g. 30 days), then Zeph brings it up once more, gently. A second "no" ends the Journey and deletes it and its steps. The Reflection or Change Plan it produced is kept (the User's own words); they can delete it on the Dashboard.
 - **Origins (Reflect)** is high sensitivity: asked only when things are calm, dropped at the first sign they don't want to go there.
+
+### D28. Origins from any domain, one route at a time, carried into Act
+
+Added 6 Dec 2026, after the origins backfill found one for `personalisation` from Nietzsche: a person in pain learns to look for the fault in themselves, and after that reads every new hurt as their own doing. Two scholars read it as the psychology of self-blame.
+
+No new column or table. Each part has a home already:
+
+| Part of the finding | Where it goes |
+|---|---|
+| How it tends to start | `origins` on the construct or mechanism (one route) |
+| Who proposed it, and the sources | the `finding` claim its `fact_check_id` names; replies already see claims and sources |
+| A way of seeing it ("not every hurt is a verdict on you") | its own concept item, `pairs_with` the construct or mechanism (D5's split rule) |
+| Ways to act on it | practice items that `target` the construct or mechanism |
+| What the User said at each step | `journey_steps.outcome` |
+
+Rules:
+
+- **Philosophy can back an origin** (D6). Its claim is worded as a proposal ("Nietzsche proposed…; X and Y read it as…"), never as proof of how the habit develops.
+- **An origin that also gives a lens is split**: `find-items` proposes a concept item paired with the construct or mechanism.
+- **The Origins step offers one route at a time**, as a question, never as a cause. Code picks the route closest in meaning to the User's Life Threads; with no close one, Zeph asks openly. A linked concept that fits can come in straight after, as the lens.
+- **Step outcomes are kept in the User's words** on `journey_steps.outcome`. They are User Memory: removed with the Journey, Delete My Data and Account Deletion; Admins never see them.
+- **Later steps read earlier outcomes**: "What I see now" reads the Reflect steps' outcomes; Act's "pick a practice" reads the Reflection and the Origins outcome, so Zeph can say why a practice fits what they found ("since hurts tend to point back at you, this one…").
 
 ## Open questions
 

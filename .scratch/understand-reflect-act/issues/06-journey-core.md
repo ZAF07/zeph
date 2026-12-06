@@ -17,6 +17,7 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 **Tables**
 - `journeys`: user, formulation (nullable: an Act goal with no Formulation, issue 09/10), stage (`reflect`, `act`), status (`active`, `paused`, `ended`), pause-until, "no" count, brush-offs since the User last raised it, created/updated.
 - `journey_steps`: journey, stage, step, status (`pending`, `in_progress`, `reached`, `skipped`), goal, scheduled time (for Follow-ups, issue 08), reached time, outcome.
+- `outcome` is what the User said at that step, in their own words (GRILL D28). Later steps read it (issues 07, 09). It is User Memory: removed with its Journey, by Delete My Data and by Account Deletion; Admins never see it.
 - Curiosities with purpose `journey` link to a Journey Step (fill the nullable link from 04). Share/Explore Formulation Curiosities keep working as today.
 
 **Rules module (plain code, tested exhaustively)**
@@ -44,6 +45,7 @@ Zeph has no destination. This issue gives each Formulation a Journey with fixed 
 - [ ] Rules module tests cover every rule above (step order, early reach, skip, cap counting only Zeph-raised asks, struggling, brush-offs, first and second "no", limits, Tier, ordering)
 - [ ] A Formulation turning Supported for a Reflect User writes a "start Reflect" Curiosity; for an Understand User it doesn't (webhook test)
 - [ ] User says yes → a Reflect Journey starts with "meaning" in progress; at the next opening the Reply Plan is shown that step and takes it; at Conversation end a reply that reached it marks it reached (webhook tests with the scripted model)
+- [ ] A reached step stores the User's words in `outcome`; Delete My Data removes it (tests)
 - [ ] "Not now, Thursday 7pm" stores the time on the step; "no" pauses; a second "no" deletes the Journey (tests)
 - [ ] The weekly cap stops a 4th Zeph-raised ask in a week but not a User-raised one (test)
 - [ ] No step is shown to the Reply Plan while the User is struggling (test)

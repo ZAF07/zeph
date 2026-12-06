@@ -6,7 +6,7 @@ Blocked by: 07, 08
 
 ## Parent
 
-`../PRD.md`: "Journey" (Act), "Dashboard" (Home); user stories 51–63, 101 (Change Plans part), 103. `../GRILL.md`: D14 (example), D17, D19, D25.
+`../PRD.md`: "Journey" (Act), "Dashboard" (Home); user stories 51–63, 101 (Change Plans part), 103. `../GRILL.md`: D14 (example), D17, D19, D25, D28 (earlier outcomes carried into Act).
 
 ## What to build
 
@@ -22,6 +22,7 @@ Blocked by: 07, 08
 | review (about 2 weeks in; Admin-set days) | `signs_its_working` | the result |
 
 - 1–2 practices offered; the User chooses. `not_when` is always checked before offering.
+- **Pick a practice also reads what they found in Reflect (D28)**: the Reflection and the Origins step's `outcome`, when there is one. Zeph says why a practice fits ("since hurts tend to point back at you, this one…"). An Act Journey with no Reflect behind it (issue 10) has neither, and works without them.
 - **Review judged by meaning, never exact words**: made part of life (plan complete), needs adjusting (back to plan), not working (back to pick a practice), unsure (review stays open; Zeph asks). Judged by the Journey judging step.
 - **"Practices now" entry point**: an Act Journey can start at "pick a practice", with or without a Formulation (with none: practices found by meaning). Issue 10 calls this.
 - **Change Plan** table: user, journey, goal, chosen practice version, plan, follow-up times, tries (with how each went), review result, status. User Memory: the User sees and deletes it; Delete My Data and Account Deletion remove it; Admins see only counts.
@@ -32,6 +33,7 @@ Blocked by: 07, 08
 
 - [ ] A Reflection for an Act User leads to a "start Act" invitation; for a Reflect User it doesn't (webhook test)
 - [ ] Pick a practice is shown linked practices with steps, dose and not_when; a practice whose not_when fits the User's situation isn't offered (tests on model input)
+- [ ] Pick a practice's model input carries the Reflection and the Origins outcome when they exist, and works without them (tests)
 - [ ] The plan stores Follow-up times that 08 sends (webhook + scheduler test)
 - [ ] Each Review result moves the Journey as agreed; "unsure" keeps it open and Zeph asks (tests)
 - [ ] Home shows Change Plans; deleting works (Vitest + API test + `run-dashboard` 1280/390; pixel test passes)
