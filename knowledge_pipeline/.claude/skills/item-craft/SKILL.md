@@ -81,6 +81,9 @@ The same three questions run through every level: **when to use it**, **what to 
 
 Anything that rests on a philosopher's, a tradition's or a theorist's account, not on tested evidence, is worded as their view, in **every** field: `definition`, `mechanism`, `explanation`, `applicability`, `origins`, `limitations`, the per-type fields and each claim's `statement`. Say whose view it is ("On Seneca's view…", "Horney argued…", "The early Buddhist texts teach…"), never state it as fact, and keep its claim at the epistemic status the ledger gives (usually `theoretical`). A limitation says it is a view, not a finding. Tested findings keep the evidence wording rules in "Claims".
 
+- Good: "On Epictetus's view, some things are up to us and some are not; Graver reads this as a way to spend effort where it can count."
+- Bad: "Some things are up to us and some are not, so worrying about the rest is wasted effort." (states a philosopher's view as fact)
+
 ## Plain English
 
 - Write for a bright 15-year-old. Any term you can't avoid is explained in the same sentence.

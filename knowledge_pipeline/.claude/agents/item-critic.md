@@ -19,7 +19,7 @@ First run `./kp lint <slug>`. A lint FAIL is an automatic REVISE; list it.
 ## Checklist (one line each: PASS or FAIL with the reason)
 
 1. **No overclaiming.** Do the definition, explanation and mechanism say only what green-lit claims support? Does any "causes" rest on correlational evidence? Is each Contested claim written as contested?
-2. **Claims match the ledger.** Same meaning as the ledger statement, no stronger. Status copied.
+2. **Claims match the ledger.** Same meaning as the ledger statement, no stronger. Status copied. Anything resting on a philosopher's, tradition's or theorist's account says whose view it is and is worded as a view, never as fact, in every field (item-craft, "Views are worded as views").
 3. **Indicators.**
    - At least 3
    - Each one something a person says or does, in everyday words

@@ -37,3 +37,5 @@ Issue 02 (`02-rerun-existing-knowledge.md`). Owner decisions (2026-12-06): spin-
 - [ ] `./kp lint` passes on every changed item; `./kp items --gaps` lists only accepted gaps.
 
 ## Comments
+
+- 2026-12-06 (from issue 02 merge): issue 02 had asked Reflect to **skip** the origins step for an item with 0 origins. Main's archived issue 07 instead has Zeph **ask openly, with no route**, when no route is close. Owner chose to keep main's rule. Both never invent a cause. Revisit only if open asking misbehaves for 0-origin items (all-or-nothing-thinking has 1; mind-reading, safety-behaviours, personalisation have 0).
