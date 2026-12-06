@@ -46,6 +46,7 @@ domains:
     - suttacentral.net
     - accesstoinsight.org
     - journals.vu.lt # Vilnius University Press open journals (e.g. Problemos, a peer-reviewed philosophy journal)
+    - rrh.org.au # Rural and Remote Health: peer-reviewed, MEDLINE-indexed journal
   "2":
     - plato.stanford.edu
     - iep.utm.edu
@@ -156,6 +157,8 @@ domains:
     - thetedkarchive.com # unofficial copies of whole books; tier the book, cite the publisher's own page
     - thelatinlibrary.com # transcriptions of public-domain Latin texts; tier the edition
     - research-portal.uu.nl # Utrecht University repository: tier the deposited item
+    - research.tue.nl # Eindhoven University of Technology research portal: tier the item it lists (a journal article = its journal's tier)
+    - research.rug.nl # University of Groningen research portal: records and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
     - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
     - users.manchester.edu # Manchester University (Indiana) course readers hosting public-domain translations; tier the edition
     - postprint.nivel.nl # NIVEL (Dutch health research institute) postprint repository: tier the deposited item
@@ -244,6 +247,8 @@ doi_prefixes:
     - "10.7717" # PeerJ (peer-reviewed open-access journal)
     - "10.1006" # Academic Press journals, now Elsevier (e.g. Contemporary Educational Psychology)
     - "10.22454" # Family Medicine (Society of Teachers of Family Medicine), peer-reviewed, MEDLINE-indexed
+    - "10.1556" # Akademiai Kiado journals (e.g. Journal of Behavioral Addictions)
+    - "10.22605" # Rural and Remote Health (peer-reviewed, MEDLINE-indexed)
     # 10.24839 (Psi Chi) is deliberately NOT listed: it covers the peer-reviewed Psi Chi Journal (T1)
     # and the Eye on Psi Chi magazine. Its doi.org links resolve as CONTAINER; write the item's own tier.
   "2":

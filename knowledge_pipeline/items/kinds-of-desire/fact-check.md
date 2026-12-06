@@ -5,6 +5,8 @@
 - Solid: 7 Supported: 11 Contested: 2 Thin: 0 Myth: 2
 - Tier distribution: T1=46 T2=16 T3=0 T4=0 T5=0 T6=0 UNKNOWN=0 (T1 includes two containers tiered by hand as the primary texts they hold: Bailey's Oxford edition on archive.org and Carter's Epictetus on classics.mit.edu)
 - Overall: Enough cleared material for an honest item, as a **philosophy concept**, not as tested advice. What Epicurus taught is very well grounded: every definition and mechanism was checked against the primary text (Hicks's Loeb translation of Diogenes Laertius X on Perseus, and Bailey's 1926 Oxford edition, whose Vatican Sayings and commentary I read in the archive.org OCR text) and against two independent scholarly readings (SEP by Konstan, IEP by O'Keefe), plus a peer-reviewed Apeiron paper on the classification. The psychology is an analogue only: materialism and extrinsic-goal research is correlational self-report, and the extrinsic-goal link depends on how goals are scored (r = -.22 for "predominance" scoring, r = .02 otherwise). The $75,000 income plateau is a myth after the 2023 adversarial collaboration. The income-rank finding is contested by a 2021 re-test. Money-priming "causes" claims are unreliable. Cooper (1999) and Nussbaum (1994) were not read and are not used as sources. The Buddhist look-alike and the "epicure" etymology are dropped (no T1/T2 source checked); the Stoic look-alike is now sourced.
+- Re-run (2026-12-06, issue 02), FC-023 to FC-030: Solid 1, Supported 7. Totals now: Solid 8, Supported 18, Contested 2, Thin 0, Myth 2. New source lines: T1=15 T2=5 (T1 includes the classics.mit.edu Lucretius container, written T1 as Leonard's translation, and Bailey on archive.org); totals T1=61 T2=21.
+- Re-run overall: the concept fields can be built. All five not_when points rest on green-lit limitation claims (FC-023, FC-024, FC-018, FC-008, FC-014). Vatican Saying 53 matches Bailey (1926) word for word. The compulsive-buying point clears only as "may be" plus a professional, with the treatment evidence named as weak. The `social-comparison` link is kept as a fit by idea: Epicurus's "envy no one" (FC-027) and Lucretius's envy passage (FC-026), both as their view, plus a psychology definition of envy (FC-029) as the bridge, with FC-030 as the caveat. FC-017 stays contested and is not needed for the link. The "monk" and "need no one" misreadings may only be worded as "it can sound like".
 
 ## Claim Ledger
 
@@ -312,6 +314,114 @@
 - Ruling: DO NOT USE
 - Notes: The research's lead. No causal claim from priming work may reach the item. The correlational findings (FC-012, FC-013) stand on their own.
 
+### FC-023 — The sort does not tell someone short of money for rent, food or bills to want less. On Epicurus's view, what removes the pain of want is natural and necessary, and studies link low income to lower life satisfaction and lower everyday well-being.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: joining Epicurus's category to the income studies is our pairing; the income studies are US, correlational
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=10:chapter=1 | LM 127: some necessary desires are necessary "for the very life"; PD 21: the one who knows the limits of life knows how easy it is "to procure enough to remove the pain of want"
+  - T1 | https://doi.org/10.1073/pnas.1011492107 | Kahneman & Deaton (2010), abstract: "low income is associated both with low life evaluation and low emotional well-being"
+  - T1 | https://doi.org/10.1073/pnas.2208661120 | Killingsworth, Kahneman & Mellers (2023), abstract: happiness rises with log(income); flattening only among the least happy
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Backs not_when "short of money for basics". PD 21 says enough is "easy to procure"; that is Epicurus's view for his time and must never be turned on a User ("meeting your needs should be easy"). The item says Zeph helps with the money worry itself and leaves the sort aside. Builds on FC-003 and FC-015.
+
+### FC-024 — When buying feels out of control (urges felt as irresistible, buying again and again, and money, work or relationship trouble or distress), it may be more than a habit of wanting: reviews describe a pattern linked to serious problems, and a reflection lens is not a treatment. Talking to a professional may help; the treatment evidence is still weak, with group therapy looking most promising.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: treatment studies are few and mostly low quality (5 of 29 high quality); the descriptions come largely from people seeking treatment
+- Sources:
+  - T1 | https://doi.org/10.1111/ajad.12111 | Müller, Mitchell & de Zwaan (2015), Am J Addictions, PubMed abstract (PMID 25864601): defined by "preoccupation with buying and shopping, by frequent buying episodes, or overpowering urges to buy that are experienced as irresistible and senseless"; "associated with serious psychological, social, occupational, and financial problems"; "group cognitive behavioral therapy has been shown to be effective"; calls for its "recognition ... as mental disorder"
+  - T1 | https://doi.org/10.1556/2006.5.2016.064 | Hague, Hall & Kellett (2016), J Behavioral Addictions, Crossref abstract: 29 treatment studies, "only 5 studies have been tested under conditions of high methodological quality"; effects "undermined by poor study quality and risk of publication bias"; "Group psychotherapy currently appears the most promising treatment option"
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Backs not_when "buying that feels out of control". Wording must be "may be" and "it might help to talk to a professional"; never name a disorder or say the User has one (Müller's own call for recognition shows it is not a settled diagnosis). Do not say therapy "works": S22 says the evidence is weak. The two reviews disagree on drug treatment; say nothing about drugs. "Hiding purchases" in the research's raw not_when is not in either abstract; drop it. Do not use the 6-7% prevalence figure (surveys, not checked).
+
+### FC-025 — On Epicurus's view, a good life is not one of needing no one: of all that wisdom provides for a happy life, "by far the most important is the acquisition of friends", and nothing adds to our security so much as friendship.
+
+- Kind: limitation
+- Verdict: Solid
+- Epistemic status: well_established
+- Weakest link: scholars differ on whether Epicurean friendship is valued for its own sake or for one's own pleasure; the claim does not depend on that
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=10:chapter=1 | Hicks PD 27: "by far the most important is the acquisition of friends"; PD 28: "nothing enhances our security so much as friendship"
+  - T1 | https://archive.org/details/EpicurusTheExtantRemainsBaileyOxford1926_201309 | Bailey PD 27 (checked in OCR): "far the greatest is the possession of friendship"; commentary: of the necessary desires "requisite for happiness ... friendship is easily the most important"; friendship "always played a large part both in the teaching and the practice of Epicurus" (Bailey adds it has "no altruistic element")
+  - T2 | https://plato.stanford.edu/entries/epicurus/ | section 6: "Epicurus placed an extremely high value on friendship"; "Epicureans were encouraged to form communities"; his advice on politics is to "avoid it where possible" (section 1), which concerns public life, not withdrawal from people
+- Corroboration: independent
+- Ruling: use
+- Notes: Corrects the "need nothing and no one" reading, which may only be worded as "it can sound like" (no source shows people hold it). Do not repeat Bailey's "no altruistic element" as settled; it is one reading. Supports the reflection question about who would be with you if you had less.
+
+### FC-026 — On Lucretius's view (an Epicurean poet), greed and "the blind lust of honours" are kept "festering and open" by fear of death, and envy torments people when they see another man "gazed upon" and honoured while they feel they live in obscurity.
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the 1916 Leonard e-text has no line numbers (matched to the Latin through the Dickinson notes); Konstan's reading is known only through a review
+- Sources:
+  - T1 | https://classics.mit.edu/Carus/nature_things.3.iii.html | CONTAINER holding Leonard's published translation, written T1 as the primary text. Book III proem: "And greed, again, and the blind lust of honours ... These wounds of life in no mean part are kept / Festering and open by this fright of death"; "Likewise, through this same terror, envy oft / Makes them to peak because before their eyes / That man is lordly, that man gazed upon / Who walks begirt with honour glorious, / Whilst they in filth and darkness roll around"
+  - T2 | https://dcc.dickinson.edu/es/node/27779 | Hansen, Dickinson College Commentaries on DRN 3.41-93: fear of death can be said to nourish greed and desire for honour ("aluntur", line 64); "macerat invidia", "envy tortures" (line 75); line 77 describes "passing one's life in obscurity and even disgrace"
+  - T2 | https://bmcr.brynmawr.edu/?p=26936 | Shearin (2009), BMCR review of Konstan (2008): Konstan reads irrational fear as leading to "irrational desire (e.g. greed and ambition)"; fear of death "nourishes" (Lucretius 3.64) greed or the desire for office
+- Corroboration: independent
+- Ruling: use with hedge
+- Notes: Word as Lucretius's view, always with his cause (fear of death). Do not cite Konstan's book; if mentioned at all, "as a reviewer summarises Konstan". "Feel they live in obscurity" is the Dickinson gloss of "in filth and darkness". The poem does not speak of comparison as a measuring process.
+
+### FC-027 — Epicurus advises against envy: "We must envy no one: for the good do not deserve envy and the bad, the more they prosper, the more they injure themselves" (Vatican Saying 53).
+
+- Kind: mechanism
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one translation checked; the Vatican collection mixes Epicurus's sayings with followers' (VS 53 is not marked as a follower's in Bailey), and VS numbering differs between editions
+- Sources:
+  - T1 | https://archive.org/details/EpicurusTheExtantRemainsBaileyOxford1926_201309 | Bailey (1926), VS LIII, checked in the archive.org OCR text: wording exactly as above; Bailey's note calls it "A straightforward argument against envy"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Doubt 3 settled: the research's wording matches Bailey (1926) word for word. Attribute as "a saying of Epicurus's school (Vatican Saying 53, Bailey's translation)" or "Epicurus advised". It is advice about envy, not a theory of comparison.
+
+### FC-028 — On Epicurus's view, a strong craving does not make a desire natural or necessary: some desires pursued "vehemently" are still due to illusory opinion, and false opinion, not the stomach, makes appetite seem limitless.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: scholars find the class boundaries unclear, so "strong but empty" cannot be applied as a rule to a given want
+- Sources:
+  - T1 | http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0258:book=10:chapter=1 | Hicks PD 30: natural desires that bring no pain when unmet, "though their objects are vehemently pursued, are also due to illusory opinion"
+  - T1 | https://archive.org/details/EpicurusTheExtantRemainsBaileyOxford1926_201309 | Bailey VS 59: "It is not the stomach that is insatiable, as is generally said, but the false opinion that the stomach needs an unlimited amount to fill it"
+  - T1 | https://doi.org/10.1515/apeiron-2020-0048 | Robitzsch (2022), Apeiron, abstract: "which desires fall into which class is not" clear
+  - T2 | https://plato.stanford.edu/entries/epicurus/ | empty desires come from "kenodoxia or empty belief"
+- Corroboration: independent
+- Ruling: use
+- Notes: Backs the misreading "if I crave it strongly, it must be natural". Rests on FC-005 and FC-010 and may be worded with them. Zeph must not tell a User that a particular craving is empty; the point is that strength alone does not settle it.
+
+### FC-029 — In psychology, envy is defined as an unpleasant, often painful feeling of inferiority and resentment that comes from seeing someone else enjoy something you want.
+
+- Kind: definition
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: one review; it separates hostile envy from benign envy, which this short definition blurs
+- Sources:
+  - T1 | https://doi.org/10.1037/0033-2909.133.1.46 | Smith & Kim (2007), Psychological Bulletin, PubMed abstract (PMID 17201570): envy is "an unpleasant, often painful emotion characterized by feelings of inferiority, hostility, and resentment caused by an awareness of a desired attribute enjoyed by another person or group of persons"; distinguishes "envy proper" from "benign envy"
+- Corroboration: none
+- Ruling: use with hedge
+- Notes: Added by me as the bridge for the social-comparison link: envy, which Epicurus and Lucretius speak of, starts from looking at what another has. Use only to explain why the link helps, not as a claim about Epicurus.
+
+### FC-030 — Neither Epicurus nor Lucretius discusses social comparison as such; Lucretius ties envy mainly to fear of death. Joining this concept to social comparison is a fit by idea: the sort gives a person a question to bring to a comparison ("is this want mine and limited, or set by someone else's life?"), not an explanation of comparison.
+
+- Kind: limitation
+- Verdict: Supported
+- Epistemic status: supported
+- Weakest link: the pairing is ours; no source joins Epicurus's sort to social-comparison research
+- Sources:
+  - T1 | https://classics.mit.edu/Carus/nature_things.3.iii.html | CONTAINER (Leonard translation, T1): envy arises "through this same terror", the fear of death
+  - T2 | https://dcc.dickinson.edu/es/node/27779 | Hansen: fear of death nourishes greed and desire for honour; envy (line 75) follows in the same chain
+  - T1 | https://archive.org/details/EpicurusTheExtantRemainsBaileyOxford1926_201309 | Bailey VS 53: advice not to envy, with reasons about the envied person's character, not about measuring oneself against others
+- Corroboration: independent
+- Ruling: use
+- Notes: The caveat that must travel with the `social-comparison` link. FC-017 (contested) may be added only as "comparing with others seems to matter for how satisfied people feel".
+
 ## Do-Not-Assert List
 
 - FC-022: never say experiments show money reminders or materialistic goals cause selfishness or unhappiness.
@@ -325,6 +435,13 @@
 - Never say Bailey's reading of PD 30 (romantic love) as fact (FC-010).
 - Never compare Epicurus to Buddhist craving (tanha), and never explain where the English word "epicure" came from: neither was sourced.
 - Never cite Cooper (1999) or Nussbaum (1994) for any claim: neither was read.
+
+- Re-run (2026-12-06): never name a disorder or tell a User they have one; buying that feels out of control "may be" worth raising with a professional, and never say therapy is proven to fix it (FC-024).
+- Never tell someone short of money that meeting their needs is easy, even though PD 21 says so (FC-023).
+- Never say Epicurus or Lucretius explained social comparison, or that the sort is a treatment for it (FC-030).
+- Never cite Konstan's book (2008) directly; only the BMCR review was read (FC-026).
+- Never say people commonly read Epicurus as "live like a monk" or "need no one"; word these only as "it can sound like" (FC-008, FC-025).
+- Never mention "hiding purchases" or a prevalence figure for compulsive buying; neither was checked.
 
 ## Corrections to the Research
 
@@ -344,8 +461,30 @@
 - Bailey quotes (VS 21, 25, 59, 68, 71, 81 and the PD 29-30 commentary) checked in the archive.org djvu OCR text; wording matches the research apart from OCR noise. Page numbers for the commentary are 367-368.
 - Hicks quotes checked on Perseus (LM 127-132; PD 6, 7, 15, 21, 26, 29 with scholion, 30).
 
+- Re-run (2026-12-06, issue 02):
+- R-15 → FC-023: verified (LM 127, PD 21 on Perseus; both PNAS abstracts). Added the PD 21 "easy to procure" caution. Supported, use with hedge.
+- R-16 → FC-024: both abstracts verified. "Hiding purchases" removed (not in either source). Hague et al. name the evidence as weak and disagree with Müller et al. on drugs; reworded to "may be" plus a professional, no diagnosis. 10.1556 (Akademiai Kiado) added to tiers.yaml as T1. Supported, use with hedge.
+- R-17 → FC-025: verified in Hicks PD 27-28 and Bailey PD 27 with commentary; SEP section 6 corroborates. The research's origin for the "need no one" reading (politics advice read as a call to be alone) is unsourced; SEP's advice concerns public life. Correction kept, origin dropped. Solid, use.
+- R-18 → FC-026: verified in Leonard's translation and the Dickinson notes (editor Wells Hansen). Exact Leonard wording added ("festering and open", "in filth and darkness roll around"); "stuck in obscurity" is the Dickinson gloss, softened to "feel they live in obscurity". The BMCR review does not mention envy; it supports only fear feeding greed and ambition. Supported, use with hedge, as Lucretius's view.
+- R-19 → FC-027: doubt settled. Wording checked in Bailey (1926) OCR, VS LIII: matches exactly. Not marked as a follower's saying. Supported, use with hedge.
+- R-20 → FC-028: verified (PD 30 Hicks, VS 59 Bailey, Robitzsch abstract, SEP). Supported, use.
+- Added FC-029 (psychology definition of envy, Smith & Kim 2007) as the bridge between the texts and `social-comparison`.
+- Added FC-030 (the link is a fit by idea; Lucretius ties envy to fear of death) from the researcher's caveat.
+- Link `social-comparison`: KEEP. Doubt 1 ruling: the texts are enough for a concept link worded as a fit by idea and as each author's view (FC-027, FC-026), with FC-004 (empty desires have no limit) and FC-029 (envy starts from what another has), and FC-030 as the caveat. FC-017 stays Contested and may appear only hedged; the link does not rest on it.
+- Misreadings: only the luxury reading is shown to be held (LM 131 itself complains of it; FC-009), and the $75,000 one (FC-016). The "monk", "need no one", "three neat boxes", "necessary only means survival", "craving means natural" and "wanting status makes you shallow" readings have no source showing people hold them; the writer words each as "it can sound like", resting on FC-008, FC-025, FC-010, FC-003, FC-028 and FC-018.
+- Not_when "guilt about treats" (FC-008) is a misuse risk read from the text, not a tested safety finding; word it as a caution. The researcher's eating-restriction idea stays out (no source).
+- Reflection questions: all rest on green-lit claims (FC-003, FC-002/FC-008, FC-004, FC-007, FC-005, FC-006, FC-025, and FC-030 with FC-027 for the comparison question).
+
 ## Green-Light
 
-- use: FC-001, FC-002, FC-003, FC-004, FC-005, FC-007, FC-008, FC-010, FC-014
-- use with hedge: FC-006, FC-011, FC-012, FC-013, FC-015, FC-017, FC-018, FC-019, FC-020, FC-021
+- use: FC-001, FC-002, FC-003, FC-004, FC-005, FC-007, FC-008, FC-010, FC-014, FC-025, FC-028, FC-030
+- use with hedge: FC-006, FC-011, FC-012, FC-013, FC-015, FC-017, FC-018, FC-019, FC-020, FC-021, FC-023, FC-024, FC-026, FC-027, FC-029
 - limitation only: FC-009, FC-016
+
+Type needs (concept, re-run 2026-12-06): definitions FC-001, FC-002, FC-003. Limitations backing each not_when entry: short of money for rent, food or bills, FC-023 with FC-015; buying that feels out of control ("may be", suggest a professional, no diagnosis), FC-024; wants fair pay, respect or earned recognition, FC-018; already guilty about any treat or pleasure, FC-008 (worded as a caution); wants proof or a treatment, FC-014. Link: `social-comparison` supported as a fit by idea, by FC-027 and FC-026 (each worded as Epicurus's or Lucretius's view), FC-004 and FC-029, with FC-030 as the caveat; FC-017 only hedged. Every Epicurus and Lucretius point is worded as his view.
+
+## Spin-off candidates
+
+- Practice, low priority: "Weighing a desire": before acting on a want, ask what happens if you get it and what if you don't, then weigh gain against cost (VS 71, LM 129-130; FC-007, Bailey, Hicks, SEP). Would link `kinds-of-desire`, `social-comparison`. No trial exists, so a practice item has no dose finding and would likely fail; overlaps `values-clarification`.
+- Concept (lens): "Death is nothing to us": Epicurus's view that death is not bad for the one who dies (LM 124-127, PD 2), with Lucretius's view that fear of death feeds greed, ambition and envy (FC-026; Leonard, Dickinson notes, BMCR). Would link `kinds-of-desire`, `social-comparison`. Needs its own research on LM 124-127 and a T2 reading.
+- Concept (lens), low priority: "Friends as the surest security": Epicurus's view that friendship, not wealth or fame, gives the safety people seek (FC-025; PD 27-28, Bailey commentary, SEP section 6). Would link `kinds-of-desire`, `people-pleasing` (by idea only). May overlap `three-kinds-of-friendship`.

@@ -14,24 +14,24 @@
   },
   "version": {
     "definition": "Epicurus's way of sorting wants into three kinds: natural and necessary (food, shelter, freedom from pain, what we need to live well), natural but not necessary (fancier versions of those, like expensive food), and empty (wants with no limit, such as for fame or ever more wealth, that come from a mistaken belief about what we need). Unlike a rule to want less, it is a question to ask of each want: does meeting it end a real pain, or does the wanting just move on?",
-    "explanation": "From the inside, an empty want can feel like a need: \"once I hit the next salary, the bigger flat, the promotion, I'll be fine\", and then the finish line moves. Epicurus thought the trouble lies in the belief behind the want, not in the body or in wanting as such. Wanting food, comfort or respect is not the problem in itself; the question is whether a want ever has a finish line. Zeph could explore what the person thinks getting the thing would give them, whether they already have the basics it is meant to protect, and what would happen if they got it, or didn't. The aim is to help someone see which wants add to a calm life and which keep them chasing, never to judge what they want.",
+    "explanation": "From the inside, an empty want can feel like a need: \"once I hit the next salary, the bigger flat, the promotion, I'll be fine\", and then the finish line moves. Epicurus thought the trouble lies in the belief behind the want, not in the body or in wanting as such. Wanting food, comfort or respect is not the problem in itself; on his view, the question is whether a want ever has a finish line. Zeph could explore what the person thinks getting the thing would give them, whether they already have the basics it is meant to protect, and what would happen if they got it, or didn't. The aim is to help someone see which wants add to a calm life and which keep them chasing, never to judge what they want.",
     "mechanism": "In Epicurus's view, natural wants have a built-in limit: once thirst is quenched, it is quenched. Empty wants, he thought, rest on a belief (that more money, status or admiration will finally be enough or make you safe), and since the belief sets no limit, each gain is followed by a new target. He held that this keeps the mind unsettled. His remedy is to question the belief, not to fight the want.",
     "components": [
       {
         "name": "Natural and necessary",
-        "description": "Wants that remove real pain or are needed for life and a good life, such as food when hungry, shelter, rest and, scholars usually add, friendship. They have a limit and are fairly easy to meet."
+        "description": "In Epicurus's sort, wants that remove real pain or are needed for life and a good life, such as food when hungry, shelter, rest and, scholars usually add, friendship. On his view, they have a limit and are fairly easy to meet."
       },
       {
         "name": "Natural but not necessary",
-        "description": "Wants that add variety to a pleasure but don't remove pain, such as expensive food. Fine to enjoy if they do no harm; the risk is coming to depend on them."
+        "description": "In Epicurus's sort, wants that add variety to a pleasure but don't remove pain, such as expensive food. On his view, fine to enjoy if they do no harm; the risk is coming to depend on them."
       },
       {
         "name": "Empty",
-        "description": "Wants with no limit that come from a mistaken belief, such as for fame, honours or ever more wealth. An ancient note on the text gives crowns and statues in one's honour as the example."
+        "description": "In Epicurus's sort, wants with no limit that, on his view, come from a mistaken belief, such as for fame, honours or ever more wealth. An ancient note on the text gives crowns and statues in one's honour as the example."
       },
       {
         "name": "The weighing question",
-        "description": "Asking of any want: what will happen if I get it, and what if I don't? If going without brings no real pain, it is not necessary."
+        "description": "Epicurus's advice to ask of any want: what will happen if I get it, and what if I don't? On his view, if going without brings no real pain, it is not necessary."
       }
     ],
     "indicators": [
@@ -45,16 +45,18 @@
     "applicability": [
       "When a person describes chasing a goal (pay, possessions, followers, status) where each success is followed by a new target.",
       "When they ask whether something they want is worth it, or say they don't know why getting it didn't feel better.",
-      "When they feel guilty about any treat at all, as if all wanting were bad: the idea can show that Epicurus allowed harmless pleasures."
+      "When they feel guilty about any treat at all, as if all wanting were bad: the idea can show that Epicurus allowed harmless pleasures.",
+      "When the person keeps measuring what they want against someone else's pay, home or success. Epicurus advised envying no one, and Lucretius, an Epicurean poet, held that envy torments people who see another honoured (each his own view). Using the sort here is a fit by idea, not their claim: it gives a question to bring to the comparison (is this want mine and limited, or set by someone else's life?), not an explanation of why they compare."
     ],
     "limitations": [
-      "Not for someone short of money for rent, food or bills. Those are natural and necessary wants, and in large US studies higher income goes with more everyday happiness for most people (a link, not proof of cause); telling them to want less would be unkind and wrong.",
+      "Not for someone short of money for rent, food or bills. On Epicurus's own view, those are natural and necessary wants, and in large US studies higher income goes with more everyday happiness for most people (a link, not proof of cause); telling them to want less would be unkind and wrong.",
       "Never call a wish for fair pay, respect or recognition \"empty\". Wanting respect from others looks like a basic human motive, and even Epicurus allowed that seeking standing for safety was natural if it really brought safety. The point is aimed at limitless, belief-driven chasing.",
       "The three kinds have fuzzy edges, so Zeph should not sort a person's wants for them. The sort is a question the person can ask themselves, and a match is a hypothesis, not a verdict on what they want.",
       "Often mistaken for: \"Epicurean means living for food, wine and luxury.\" Epicurus said his pleasure was not \"the pleasures of the prodigal\" (people who waste money on excess) but freedom from bodily pain and mental trouble, and he was famously content with little.",
       "Often mistaken for: \"Science shows money stops making you happier above $75,000.\" That plateau was overstated; later US work, including one of its own authors, found everyday happiness keeps rising with income for most people, flattening only among the least happy.",
       "Often confused with Stoic advice, as Epictetus (one Stoic, writing centuries later) gives it. He treats wealth and reputation as neither good nor bad and tells beginners to hold back desire for now; Epicurus aims at pleasure as freedom from pain and worry and allows harmless natural pleasures. The two are not the same, and Epictetus rejected Epicureanism.",
       "Overlaps with materialism and with goals about money, fame and image (what psychologists call extrinsic goals), but is not the same: research links putting wealth, fame and image above relationships and growth with lower well-being, while wanting those things on its own shows no clear link. None of this research tests Epicurus's sort, and it only shows that things go together, not that one causes the other. Comparing yourself with others seems to matter for how satisfied people feel, though whether income itself still matters is debated.",
+      "Neither Epicurus nor Lucretius (an Epicurean poet) wrote about comparing yourself with others as such; Lucretius tied envy mainly to fear of death. Using the sort alongside comparison is a fit by idea, not their claim, and it is not a treatment for comparing.",
       "A philosophy idea, not tested advice. Offer it as one way of seeing things."
     ],
     "aliases": [
@@ -64,7 +66,91 @@
       "Epicurean classification of desires",
       "natural vs empty desires"
     ],
-    "content": {}
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What do you need to be free of pain in your body and calm in your mind, and how much of that do you already have?",
+        "about": "The natural and necessary wants, the ones Epicurus thought remove real pain."
+      },
+      {
+        "question": "Which pleasures do you enjoy that you could go without and not feel real pain?",
+        "about": "The natural but not necessary wants, which are fine to enjoy but not needed."
+      },
+      {
+        "question": "Which of your wants seemed to move further away each time you reached the last goal?",
+        "about": "The mark of an empty want on Epicurus's view: it has no natural limit."
+      },
+      {
+        "question": "What would happen to you if you got this, and what would happen if you didn't?",
+        "about": "Epicurus's own weighing question, asked of each want in turn."
+      },
+      {
+        "question": "What do you expect getting this would give you, or keep you safe from?",
+        "about": "His view that empty wants rest on a mistaken belief, not on the body."
+      },
+      {
+        "question": "When you picture \"enough\", whose life are you measuring it against?",
+        "about": "Whether a want is your own and limited, or set by someone else's life."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Being Epicurean means living for good food, wine and luxury.",
+        "correction": "Epicurus said his pleasure was freedom from pain in the body and trouble in the mind, not the pleasures of people who waste money on excess, and he was famously content with little."
+      },
+      {
+        "misreading": "Science proves money stops making you happier above $75,000, so Epicurus was right.",
+        "correction": "That plateau was overstated: later US work found everyday happiness keeps rising with income for most people, and none of this research tests Epicurus's sort."
+      },
+      {
+        "misreading": "It can sound like it means killing every desire and living like a monk.",
+        "correction": "On Epicurus's view, you meet necessary wants, and natural ones too if they do no harm; he said those who need luxury least enjoy it most."
+      },
+      {
+        "misreading": "It can sound like the ideal is to need nothing and no one.",
+        "correction": "Epicurus held that friendship is by far the most important thing wisdom gives for a happy life, and that nothing adds more to our security."
+      },
+      {
+        "misreading": "It can sound like a want you crave strongly must be natural, so you need it.",
+        "correction": "On Epicurus's view, some wants chased very hard still come from a mistaken belief, so how strong a want feels does not settle what kind it is."
+      },
+      {
+        "misreading": "It can sound like wanting money, status or recognition makes you shallow.",
+        "correction": "Wanting respect looks like a basic human motive, and Epicurus allowed that seeking standing for safety was natural if it really brought safety; his target is limitless chasing."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person is short of money for rent, food, bills or other basics.",
+        "why": "On Epicurus's own view, those are natural and necessary wants, and studies link low income to lower well-being. Never suggest they want less or that needs are easy to meet; help with the money worry itself and leave the sort aside.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "The person describes buying they feel they cannot stop: urges that feel irresistible, buying again and again, and money, work or relationship trouble.",
+        "why": "This may be more than a habit of wanting, and a reflection lens is not a treatment. Leave the sort aside and gently say it might help to talk to a professional.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "The person wants fair pay, respect or recognition they have earned, or is being treated unfairly.",
+        "why": "Wanting respect is an ordinary human motive, so never call it empty; help them with the unfairness or the goal itself instead.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "The person already feels guilty about any treat or small pleasure and wants to cut back harder.",
+        "why": "Using the sort here could feed harsh self-denial. Epicurus allowed harmless natural pleasures, so correct the strict reading or leave the idea aside.",
+        "fact_check_id": "FC-008"
+      },
+      {
+        "situation": "The person asks for proof that this way of thinking works, or wants it as a treatment.",
+        "why": "No study tests the sort or shows that using it helps; say so plainly and offer it only as one way of seeing things.",
+        "fact_check_id": "FC-014"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "social-comparison"
+    ]
   },
   "sources": [
     {
@@ -175,6 +261,227 @@
       "metadata": {
         "journal": "Journal of Personality and Social Psychology"
       }
+    },
+    {
+      "key": "kahneman-deaton-2010",
+      "title": "High income improves evaluation of life but not emotional well-being",
+      "authors": [
+        "Daniel Kahneman",
+        "Angus Deaton"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.1011492107",
+      "url": "https://doi.org/10.1073/pnas.1011492107",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "107",
+        "issue": "38",
+        "pages": "16489-16493"
+      }
+    },
+    {
+      "key": "killingsworth-2021",
+      "title": "Experienced well-being rises with income, even above $75,000 per year",
+      "authors": [
+        "Matthew A. Killingsworth"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.2016976118",
+      "url": "https://doi.org/10.1073/pnas.2016976118",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "118",
+        "issue": "4"
+      }
+    },
+    {
+      "key": "killingsworth-kahneman-mellers-2023",
+      "title": "Income and emotional well-being: A conflict resolved",
+      "authors": [
+        "Matthew A. Killingsworth",
+        "Daniel Kahneman",
+        "Barbara Mellers"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.2208661120",
+      "url": "https://doi.org/10.1073/pnas.2208661120",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "120",
+        "issue": "10"
+      }
+    },
+    {
+      "key": "anderson-2015",
+      "title": "Is the desire for status a fundamental human motive? A review of the empirical literature",
+      "authors": [
+        "Cameron Anderson",
+        "John Angus D. Hildreth",
+        "Laura Howland"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1037/a0038781",
+      "url": "https://doi.org/10.1037/a0038781",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "141",
+        "issue": "3",
+        "pages": "574-601"
+      }
+    },
+    {
+      "key": "kasser-2016",
+      "title": "Materialistic Values and Goals",
+      "authors": [
+        "Tim Kasser"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1146/annurev-psych-122414-033344",
+      "url": "https://doi.org/10.1146/annurev-psych-122414-033344",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology",
+        "volume": "67",
+        "pages": "489-514"
+      }
+    },
+    {
+      "key": "muller-2015",
+      "title": "Compulsive buying",
+      "authors": [
+        "Astrid Müller",
+        "James E. Mitchell",
+        "Martina de Zwaan"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1111/ajad.12111",
+      "url": "https://doi.org/10.1111/ajad.12111",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The American Journal on Addictions",
+        "volume": "24",
+        "issue": "2",
+        "pages": "132-137",
+        "note": "Abstract read via PubMed (PMID 25864601)."
+      }
+    },
+    {
+      "key": "hague-2016",
+      "title": "Treatments for compulsive buying: A systematic review of the quality, effectiveness and progression of the outcome evidence",
+      "authors": [
+        "Ben Hague",
+        "Jo Hall",
+        "Stephen Kellett"
+      ],
+      "publication_year": 2016,
+      "type": "review",
+      "doi": "10.1556/2006.5.2016.064",
+      "url": "https://doi.org/10.1556/2006.5.2016.064",
+      "publisher": "Akademiai Kiado",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavioral Addictions",
+        "volume": "5",
+        "issue": "3",
+        "pages": "379-394"
+      }
+    },
+    {
+      "key": "leonard-lucretius-1916",
+      "title": "Of the Nature of Things, Book III (tr. William Ellery Leonard)",
+      "authors": [
+        "Lucretius"
+      ],
+      "publication_year": 1916,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Carus/nature_things.3.iii.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "William Ellery Leonard",
+        "note": "The e-text has no line numbers; the proem passage is about lines 3.59-77 of the Latin, matched through the Dickinson notes."
+      }
+    },
+    {
+      "key": "hansen-dcc-lucretius-3",
+      "title": "Lucretius, De Rerum Natura 3.41-93 (notes)",
+      "authors": [
+        "Wells Hansen"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://dcc.dickinson.edu/es/node/27779",
+      "publisher": "Dickinson College Commentaries",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Editor of the notes. Undated online entry; the year given is the year it was read."
+      }
+    },
+    {
+      "key": "shearin-2009",
+      "title": "Review of David Konstan, A Life Worthy of the Gods: The Materialist Psychology of Epicurus",
+      "authors": [
+        "W. H. Shearin"
+      ],
+      "publication_year": 2009,
+      "type": "website",
+      "doi": null,
+      "url": "https://bmcr.brynmawr.edu/?p=26936",
+      "publisher": "Bryn Mawr Classical Review",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "BMCR 2009.10.39. Konstan's book itself was not read."
+      }
+    },
+    {
+      "key": "smith-kim-2007",
+      "title": "Comprehending envy",
+      "authors": [
+        "Richard H. Smith",
+        "Sung Hee Kim"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1037/0033-2909.133.1.46",
+      "url": "https://doi.org/10.1037/0033-2909.133.1.46",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin",
+        "volume": "133",
+        "issue": "1",
+        "pages": "46-64",
+        "note": "Abstract read via PubMed (PMID 17201570)."
+      }
     }
   ],
   "claims": [
@@ -219,34 +526,60 @@
       ]
     },
     {
-      "fact_check_id": "FC-007",
+      "fact_check_id": "FC-002",
       "type": "definition",
-      "statement": "Epicurus's method is to weigh each desire by asking what will happen if you get it and what will happen if you don't. Not every pleasure is worth choosing, and some pains are worth bearing.",
+      "statement": "An ancient note on Epicurus's text gives the classic examples: drink when thirsty is natural and necessary; expensive food is natural but not necessary, since it varies pleasure but removes no pain; wanting crowns and statues in your honour is neither.",
       "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
       "epistemic_status": "well_established",
       "limitations": [
-        "The question comes from the Vatican Sayings, some of which may be by Epicurus's followers; the Letter to Menoeceus makes the same point about weighing."
+        "The examples come from an ancient note (a scholion) on the text, not from Epicurus's own words."
       ],
       "evidence": [
         {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Scholion to Principal Doctrines 29",
+          "evidence_summary": "Gives drink in thirst, costly food, and crowns and statues as the three examples.",
+          "source_excerpt": "by the neither natural nor necessary he means desires for crowns and the erection of statues in one's honour"
+        },
+        {
           "source": "bailey-1926-extant-remains",
           "stance": "supports",
-          "source_locator": "Vatican Saying 71",
-          "evidence_summary": "Every desire should be met with the question of what follows if it is, or is not, fulfilled.",
-          "source_excerpt": "what will happen to me, if the object of my desire is accomplished and what if it is not?"
+          "source_locator": "Commentary on PD 29, pp. 367-368",
+          "evidence_summary": "Translates the scholion: necessary desires end pain, as drink in thirst; expensive foods only vary the pleasure.",
+          "source_excerpt": "merely vary the pleasure but do not remove pain"
         },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "Gives the same pattern: food and shelter, luxury food, and power, wealth and fame.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "On Epicurus's view, a desire is necessary if it is needed for happiness, for the body to be free of discomfort, or for life itself. His test: if leaving a desire unmet brings no pain, it is not necessary.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Epicurus does not list what is needed for happiness; scholars usually place friendship and philosophy there."
+      ],
+      "evidence": [
         {
           "source": "hicks-dl-10-epicurus",
           "stance": "supports",
-          "source_locator": "Letter to Menoeceus 129",
-          "evidence_summary": "Not every pleasure is chosen, and not every pain is avoided.",
-          "source_excerpt": "not all pleasure is choiceworthy, just as all pain is an evil and yet not all pain is to be shunned"
+          "source_locator": "Letter to Menoeceus 127; Principal Doctrines 26",
+          "evidence_summary": "Necessary desires are needed for happiness, for the body's ease or for life; desires that bring no pain when unmet are unnecessary.",
+          "source_excerpt": "All such desires as lead to no pain when they remain ungratified are unnecessary"
         },
         {
           "source": "konstan-sep-epicurus",
           "stance": "supports",
           "source_locator": "Section 4",
-          "evidence_summary": "Pleasures and pains are weighed; Epicurus urged limiting desires rather than increasing them.",
+          "evidence_summary": "Ties necessary desires to happiness, bodily well-being and life.",
           "source_excerpt": null
         }
       ]
@@ -254,7 +587,7 @@
     {
       "fact_check_id": "FC-004",
       "type": "mechanism",
-      "statement": "Natural desires have a built-in limit and are easy to meet. Empty desires have no limit, so getting more does not end the wanting: \"the wealth of vain fancies recedes to an infinite distance.\"",
+      "statement": "On Epicurus's view, natural desires have a built-in limit and are easy to meet, while empty desires have no limit, so getting more does not end the wanting: \"the wealth of vain fancies recedes to an infinite distance.\"",
       "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
       "epistemic_status": "well_established",
       "limitations": [
@@ -287,7 +620,7 @@
     {
       "fact_check_id": "FC-005",
       "type": "mechanism",
-      "statement": "Empty desires come from false beliefs, not from the body. Epicurus says it is not the stomach that can never be filled, but \"the false opinion that the stomach needs an unlimited amount to fill it.\"",
+      "statement": "On Epicurus's view, empty desires come from false beliefs, not from the body. He says it is not the stomach that can never be filled, but \"the false opinion that the stomach needs an unlimited amount to fill it.\"",
       "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
       "epistemic_status": "well_established",
       "limitations": [
@@ -325,6 +658,79 @@
       ]
     },
     {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Epicurus held that people often chase fame, wealth or power to feel safe from others. He allowed that if this really brought safety it would be a natural good, but doubted that wealth or honour from the crowd can end the mind's unrest.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Principal Doctrines 7 is conditional; the stronger reading that wealth and power cannot give security is the scholars', not the text's."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 7",
+          "evidence_summary": "Some sought fame to be safe from other men; if their life really was secure, they attained a natural good.",
+          "source_excerpt": "If, then, the life of such persons really was secure, they attained natural good"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 81",
+          "evidence_summary": "The soul's disturbance is not ended by great wealth or by honour in the eyes of the mob.",
+          "source_excerpt": "The disturbance of the soul cannot be ended nor true joy created either by the possession of the greatest wealth"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Wealth and power cannot provide the security that is the real object of the desire.",
+          "source_excerpt": null
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Types of Desire",
+          "evidence_summary": "The belief that power brings security from others is one of the false beliefs behind vain desires.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "definition",
+      "statement": "Epicurus's method is to weigh each desire by asking what will happen if you get it and what will happen if you don't. Not every pleasure is worth choosing, and some pains are worth bearing.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The question comes from the Vatican Sayings, some of which may be by Epicurus's followers; the Letter to Menoeceus makes the same point about weighing."
+      ],
+      "evidence": [
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 71",
+          "evidence_summary": "Every desire should be met with the question of what follows if it is, or is not, fulfilled.",
+          "source_excerpt": "what will happen to me, if the object of my desire is accomplished and what if it is not?"
+        },
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus 129",
+          "evidence_summary": "Not every pleasure is chosen, and not every pain is avoided.",
+          "source_excerpt": "not all pleasure is choiceworthy, just as all pain is an evil and yet not all pain is to be shunned"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Pleasures and pains are weighed; Epicurus urged limiting desires rather than increasing them.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
       "fact_check_id": "FC-008",
       "type": "limitation",
       "statement": "The sort is not a call to give up pleasure. Epicurus says to meet necessary desires, and natural ones too \"if they bring no harm\", and that people who need luxury least enjoy it most. Scholars add that he warns against coming to depend on luxuries.",
@@ -354,6 +760,39 @@
           "source_locator": "Types of Desire",
           "evidence_summary": "Extravagant food need not be spurned when available, but depending on such goods leads to unhappiness.",
           "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Epicurean does not mean living for food, wine and luxury. Epicurus said his pleasure was not \"the pleasures of the prodigal\" but freedom from bodily pain and mental trouble, and he was famously content with little.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Where the modern English sense of \"epicure\" came from was not checked and is not claimed."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus 131",
+          "evidence_summary": "Pleasure as the goal does not mean the pleasures of the prodigal but the absence of pain in body and trouble in soul.",
+          "source_excerpt": "we do not mean the pleasures of the prodigal or the pleasures of sensuality"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Entry text (section not recorded in the fact-check)",
+          "evidence_summary": "Epicurus was famously content with little; opponents spread slanderous stories.",
+          "source_excerpt": "Epicurus was famously content with little"
+        },
+        {
+          "source": "okeefe-iep-epicurus",
+          "stance": "supports",
+          "source_locator": "Entry text (section not recorded in the fact-check)",
+          "evidence_summary": "Despite his hedonism, Epicurus recommends a surprisingly simple way of life.",
+          "source_excerpt": "a surprisingly ascetic way of life"
         }
       ]
     },
@@ -422,10 +861,338 @@
           "source_excerpt": null
         }
       ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In large US studies, higher income goes with more everyday happiness for most people, with no general plateau at $75,000; it flattens only among the least happy. Low income goes with lower well-being in every study here.",
+      "scope": "Large US samples, mostly employed adults. Correlational: it shows a link, not that income causes happiness.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Happiness rises with the log of income, so each extra dollar does less. Never use this to argue for Epicurus."
+      ],
+      "evidence": [
+        {
+          "source": "killingsworth-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 1.7 million reports from 33,391 employed US adults, well-being rose with log income, with no plateau above $75,000.",
+          "source_excerpt": "no evidence for an experienced well-being plateau above $75,000/y"
+        },
+        {
+          "source": "killingsworth-kahneman-mellers-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A joint reanalysis found flattening only for the least happy; the earlier paper overstated it.",
+          "source_excerpt": "confirmed the flattening pattern only for the least happy people"
+        },
+        {
+          "source": "kahneman-deaton-2010",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reported a plateau in emotional well-being near $75,000, later found overstated, and that low income goes with low well-being.",
+          "source_excerpt": "low income is associated both with low life evaluation and low emotional well-being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Science does not show that money stops making you happier above $75,000. That plateau was overstated; later US work, including one of its own authors, found everyday happiness keeps rising with income for most people.",
+      "scope": "Large US samples, mostly employed adults. Correlational: it shows a link, not that income causes happiness.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "US data only. Both later papers share an author, so they are not fully independent."
+      ],
+      "evidence": [
+        {
+          "source": "killingsworth-kahneman-mellers-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The earlier paper overstated the flattening; a plateau shows only among the least happy.",
+          "source_excerpt": "overstated the flattening pattern"
+        },
+        {
+          "source": "killingsworth-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no plateau above $75,000.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Wanting respect and admiration from others looks like a basic human motive across cultures, and materialistic aims are an ordinary part of human values. So wanting recognition is not in itself \"empty\"; the Epicurean point is aimed at limitless, belief-driven chasing.",
+      "scope": "A review of mostly correlational research across cultures, ages and genders, plus Epicurus's text. The pairing with Epicurus is ours, not the sources'.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"Status\" here means respect and admiration, not fame or wealth."
+      ],
+      "evidence": [
+        {
+          "source": "anderson-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Status, the respect and admiration others give, appears to be a fundamental human desire across cultures.",
+          "source_excerpt": "the desire for status is indeed fundamental"
+        },
+        {
+          "source": "kasser-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Materialistic aims are a basic part of the human value and goal system.",
+          "source_excerpt": "a fundamental aspect of the human value/goal system"
+        },
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 7",
+          "evidence_summary": "Seeking renown for safety attained a natural good if it really brought security.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The sort does not tell someone short of money for rent, food or bills to want less. On Epicurus's view, what removes the pain of want is natural and necessary, and US studies link low income to lower life satisfaction and everyday well-being.",
+      "scope": "Epicurus's texts plus large US correlational studies. Joining the two is our pairing.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Epicurus also said enough is easy to get; that was his view for his time and must never be said to someone short of money."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus 127; Principal Doctrines 21",
+          "evidence_summary": "Some necessary desires are necessary for life itself; enough can be got to remove the pain of want.",
+          "source_excerpt": "to procure enough to remove the pain of want"
+        },
+        {
+          "source": "kahneman-deaton-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low income goes with low life evaluation and low emotional well-being.",
+          "source_excerpt": "low income is associated both with low life evaluation and low emotional well-being"
+        },
+        {
+          "source": "killingsworth-kahneman-mellers-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Happiness rises with log income; flattening only among the least happy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "When buying feels out of control (irresistible urges, buying again and again, money, work or relationship trouble), it may be more than a habit of wanting. A reflection lens is not a treatment; talking to a professional may help, though treatment evidence is still weak.",
+      "scope": "Two reviews, drawn largely from people seeking treatment. Not a diagnosis of anyone.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Treatment studies are few and mostly low quality (5 of 29 rated high quality); group therapy looks most promising so far."
+      ],
+      "evidence": [
+        {
+          "source": "muller-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes preoccupation with buying and urges felt as irresistible, linked to serious psychological, social, work and money problems.",
+          "source_excerpt": "overpowering urges to buy that are experienced as irresistible and senseless"
+        },
+        {
+          "source": "hague-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "29 treatment studies, only 5 of high quality; group psychotherapy looks the most promising option.",
+          "source_excerpt": "Group psychotherapy currently appears the most promising treatment option"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "On Epicurus's view, a good life is not one of needing no one: of all that wisdom provides for a happy life, \"by far the most important is the acquisition of friends\", and nothing adds to our security so much as friendship.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Scholars differ on whether Epicurean friendship is valued for its own sake or for one's own pleasure."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 27-28",
+          "evidence_summary": "Friendship is by far the most important thing wisdom provides, and nothing adds more to security.",
+          "source_excerpt": "by far the most important is the acquisition of friends"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 27 and commentary",
+          "evidence_summary": "Friendship is easily the most important of the desires needed for happiness.",
+          "source_excerpt": "far the greatest is the possession of friendship"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 6",
+          "evidence_summary": "Epicurus placed an extremely high value on friendship.",
+          "source_excerpt": "Epicurus placed an extremely high value on friendship"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "mechanism",
+      "statement": "On Lucretius's view (an Epicurean poet), greed and \"the blind lust of honours\" are kept \"festering and open\" by fear of death, and envy torments people who see another honoured and \"gazed upon\" while they feel they live in obscurity.",
+      "scope": "A poem's view, read in a 1916 translation and in scholarly notes. Not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Lucretius gives fear of death as the cause; the poem does not describe comparison as a measuring process."
+      ],
+      "evidence": [
+        {
+          "source": "leonard-lucretius-1916",
+          "stance": "supports",
+          "source_locator": "Book III, proem",
+          "evidence_summary": "Greed and lust for honours are kept open by fear of death; envy wastes those who see another honoured.",
+          "source_excerpt": "These wounds of life in no mean part are kept / Festering and open by this fright of death"
+        },
+        {
+          "source": "hansen-dcc-lucretius-3",
+          "stance": "supports",
+          "source_locator": "Notes on lines 64, 75, 77",
+          "evidence_summary": "Fear of death nourishes greed and desire for honour; envy tortures; line 77 describes a life in obscurity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "shearin-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "As the reviewer summarises Konstan, irrational fear leads to irrational desire such as greed and ambition.",
+          "source_excerpt": "irrational desire (e.g. greed and ambition)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "mechanism",
+      "statement": "Epicurus advised against envy: \"We must envy no one: for the good do not deserve envy and the bad, the more they prosper, the more they injure themselves\" (Vatican Saying 53, Bailey's translation).",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One translation checked; Vatican Saying numbers differ between editions. It is advice about envy, not a theory of comparison."
+      ],
+      "evidence": [
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 53",
+          "evidence_summary": "Advises envying no one; Bailey calls it a straightforward argument against envy.",
+          "source_excerpt": "We must envy no one"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "On Epicurus's view, a strong craving does not make a desire natural or necessary: some desires pursued \"vehemently\" are still due to illusory opinion, and false opinion, not the stomach, makes appetite seem limitless.",
+      "scope": "What Epicurus taught, read in translation (Hicks, Bailey) and by modern scholars. A philosophical view, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Scholars find the class edges unclear, so Zeph never tells someone a particular craving is empty."
+      ],
+      "evidence": [
+        {
+          "source": "hicks-dl-10-epicurus",
+          "stance": "supports",
+          "source_locator": "Principal Doctrines 30",
+          "evidence_summary": "Some natural desires pursued vehemently are also due to illusory opinion.",
+          "source_excerpt": "though their objects are vehemently pursued, are also due to illusory opinion"
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 59",
+          "evidence_summary": "False opinion, not the stomach, is insatiable.",
+          "source_excerpt": "It is not the stomach that is insatiable"
+        },
+        {
+          "source": "robitzsch-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Which desires fall into which class is not clear.",
+          "source_excerpt": "which desires fall into which class is not"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Empty desires come from empty belief.",
+          "source_excerpt": "kenodoxia or empty belief"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "definition",
+      "statement": "In psychology, envy is an unpleasant, often painful feeling of inferiority and resentment that comes from seeing someone else enjoy something you want.",
+      "scope": "One review of psychology research on envy.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review separates hostile envy from milder benign envy, which this short definition blurs."
+      ],
+      "evidence": [
+        {
+          "source": "smith-kim-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines envy as a painful emotion of inferiority, hostility and resentment caused by another's desired advantage.",
+          "source_excerpt": "an unpleasant, often painful emotion characterized by feelings of inferiority, hostility, and resentment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "Neither Epicurus nor Lucretius discusses social comparison as such; Lucretius ties envy mainly to fear of death. Using the sort with comparison is a fit by idea: it gives a question to bring to a comparison, not an explanation of it.",
+      "scope": "The ancient texts and scholarly notes. The pairing is ours; no source joins the sort to comparison research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No source joins Epicurus's sort to social-comparison research."
+      ],
+      "evidence": [
+        {
+          "source": "leonard-lucretius-1916",
+          "stance": "supports",
+          "source_locator": "Book III, proem",
+          "evidence_summary": "Envy arises through the same terror, the fear of death.",
+          "source_excerpt": "through this same terror, envy oft"
+        },
+        {
+          "source": "hansen-dcc-lucretius-3",
+          "stance": "supports",
+          "source_locator": "Notes on lines 64-75",
+          "evidence_summary": "Fear of death nourishes greed and desire for honour; envy follows in the same chain.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bailey-1926-extant-remains",
+          "stance": "supports",
+          "source_locator": "Vatican Saying 53",
+          "evidence_summary": "The advice against envy gives reasons about the envied person's character, not about measuring oneself against others.",
+          "source_excerpt": null
+        }
+      ]
     }
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-04T09:38:56.660719+00:00"
+    "approved_at": "2026-12-06T04:29:56.819558+00:00"
   }
 }
