@@ -105,4 +105,4 @@ Built for you to extend (archive/05-understand-stage-planner-and-step-check.md):
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: 18dc48f2 (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: 92245fd1 "Recognition mid-Conversation: Recognition points, Supported and relevant on all 3 points + 3 Observations, the summary reply and the Reflect invitation (conversation-director issue 07)", 1486fdd5 "Code review fixes: Step Check reads the points from Recognise's Exit criteria, one keep-points path, clearer names; issue 07 evidence", 9dbd712f "Issue 07 docs: Recognition points, Step Check and Formulation built notes; message pipeline Recognition section", 18dc48f2 "Issue 07 done: evidence, archive".
