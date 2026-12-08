@@ -93,4 +93,4 @@ None - can start immediately.
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: f1ffbe24 (merged to main; work in d32d4301, eb70379c, 06dac267, f1ffbe24)
