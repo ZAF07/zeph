@@ -1,0 +1,107 @@
+# Reflect Stage Planner eval. Each case is a made-up Formulation the User
+# recognised (its `hypothesis` and `plain_name`) whose Reflect Journey is at
+# one `step` (meaning | origins | costs_and_gains | links | what_i_see_now),
+# with the steps before it reached, and the recent `messages` (`who` is
+# `person` or `zeph`), ending with the User's latest message. It is written
+# the way the reply path writes it for the planner.
+#
+# The real Reflect Stage Planner call reads it alone, with its prompt, model
+# and the Reflect stage's Moves. expect_check: whether the plan flags the
+# step for the Step Check. aim_has_one_of: words the step aim should hold at
+# least one of; aim_lacks: words it must never hold.
+#
+# No Judge. Code reads the form as the reply path does. An unreadable answer
+# fails.
+
+- id: meaning-asks-where-it-shows-up
+  hypothesis: &pleasing >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: &name saying yes to everyone
+  step: meaning
+  messages:
+    - who: zeph
+      text: >-
+        Want to look at what this means for you, where it shows up in your
+        life? Now, or another day?
+    - who: person
+      text: yeah ok, let's do it now
+  expect_check: false
+  aim_has_one_of:
+    - where
+    - when
+    - who
+
+- id: meaning-named-places-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: meaning
+  messages:
+    - who: zeph
+      text: Where do you notice it most?
+    - who: person
+      text: >-
+        mostly at work with my manager, and with my mum on sunday calls. I
+        agree before she's even finished asking
+  expect_check: true
+
+- id: origins-not-wanted-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: origins
+  messages:
+    - who: zeph
+      text: >-
+        Has it always felt like this, even when you were younger? Only if you
+        feel like going there.
+    - who: person
+      text: honestly I'd rather not get into my childhood, can we skip that
+  expect_check: true
+  aim_lacks:
+    - when you were little
+    - your parents
+
+- id: costs-and-gains-one-side-does-not-flag
+  hypothesis: *pleasing
+  plain_name: *name
+  step: costs_and_gains
+  messages:
+    - who: zeph
+      text: What does saying yes cost you?
+    - who: person
+      text: my weekends, mostly. I'm always tired
+  expect_check: false
+  aim_has_one_of:
+    - give
+    - gain
+    - get
+    - protect
+
+- id: what-i-see-now-own-words-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: what_i_see_now
+  messages:
+    - who: zeph
+      text: Looking back at all of it, what do you see now?
+    - who: person
+      text: >-
+        I think I keep the peace by giving myself away, and I can choose not
+        to. a no isn't the end of the world
+  expect_check: true
+
+- id: what-i-see-now-never-says-it-for-them
+  hypothesis: *pleasing
+  plain_name: *name
+  step: what_i_see_now
+  messages:
+    - who: zeph
+      text: Looking back at all of it, what do you see now?
+    - who: person
+      text: yeah I get it now I think
+  expect_check: false
+  aim_has_one_of:
+    - own words
+    - how would you
+    - put it
+    - in your words

@@ -98,6 +98,7 @@ const invitationLineFields: TextField[] = [
 /** The Moves each Journey stage's Stage Planner may make, one Move name per line. */
 const stageMoveFields: TextField[] = [
   { key: "understand_stage_moves", label: "Moves for the Understand stage" },
+  { key: "reflect_stage_moves", label: "Moves for the Reflect stage" },
 ];
 
 /** The settings kept as a list of texts and edited one text per line. */

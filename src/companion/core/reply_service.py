@@ -22,6 +22,7 @@ from companion.core.models import (
 )
 from companion.core.move_outcomes import MoveOutcomeFinder
 from companion.core.recent_messages import RecentMessages, RecentMessagesReader
+from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_attempt import ReplyAttempt
 from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
 from companion.core.response_composition import ResponseComposer
@@ -47,10 +48,10 @@ class ReplyService:
     feels and wants, deciding nothing (it and the Director are shown the
     Journey gaps the User filled since their last message); then the
     Conversation Director picks what the reply is for and keeps a
-    Direction record. An Understand Direction is planned by the Understand
-    Stage Planner, its reply composed and sent, and, when its form flagged
-    the step, the Step Check judges the step before the next Message is
-    handled; every other Direction goes on as follows. The Companion is
+    Direction record. An Understand or Reflect Direction is planned by that
+    stage's Stage Planner, its reply composed and sent, and, when its form
+    flagged the step, the Step Check judges the step before the next Message
+    is handled; every other Direction goes on as follows. The Companion is
     reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and
@@ -96,6 +97,7 @@ class ReplyService:
         direct_ask: DirectAsk,
         gap_matcher: GapMatcher,
         understand_planner: UnderstandStagePlanner,
+        reflect_planner: ReflectStagePlanner,
         step_check: StepCheck,
     ) -> None:
         """Set up the service.
@@ -130,6 +132,7 @@ class ReplyService:
                 gaps the User filled since their last message, and keeps
                 Gap notes once each reply is sent.
             understand_planner: Plans each reply on an Understand Journey.
+            reflect_planner: Plans each reply on a Reflect Journey.
             step_check: Judges a flagged step once its reply is sent.
         """
         self._reply_gate = reply_gate
@@ -150,6 +153,7 @@ class ReplyService:
         self._direct_ask = direct_ask
         self._gap_matcher = gap_matcher
         self._understand_planner = understand_planner
+        self._reflect_planner = reflect_planner
         self._step_check = step_check
 
     def handle(
@@ -196,11 +200,9 @@ class ReplyService:
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means
         )
-        if (
-            direction.direction == Direction.UNDERSTAND
-            and direction.journey_id is not None
-        ):
-            planned_stage = self._understand_planner.plan(
+        stage_planner = self._stage_planners().get(direction.direction)
+        if stage_planner is not None and direction.journey_id is not None:
+            planned_stage = stage_planner.plan(
                 snapshot,
                 understanding,
                 recent,
@@ -404,11 +406,24 @@ class ReplyService:
             before_sending=attempt.start_sending,
             reaction=reply.reaction,
         )
-        self._understand_planner.record_after_reply(
+        self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
         )
         self._check_step(snapshot, message.conversation_id, planned.stage_plan)
         self._match_gaps(snapshot, message.conversation_id)
+
+    def _stage_planners(
+        self,
+    ) -> dict[Direction, UnderstandStagePlanner | ReflectStagePlanner]:
+        """List the Stage Planner that plans each stage Direction.
+
+        Returns:
+            The planner for each Direction a Stage Planner plans.
+        """
+        return {
+            Direction.UNDERSTAND: self._understand_planner,
+            Direction.REFLECT: self._reflect_planner,
+        }
 
     def _check_step(
         self, snapshot: UserSnapshot, conversation_id: UUID, stage_plan: StagePlan

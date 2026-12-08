@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, insert, text
 
 from companion.adapters.postgres.tables import life_threads
+from companion.core.reflect_steps import ORIGINS_GUIDANCE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -31,6 +32,7 @@ from tests.test_journeys import (
     journey_steps,
     rows,
     started,
+    take_step,
     the_journey,
 )
 
@@ -227,14 +229,12 @@ def ready(world: World, step: str, **outcomes: str) -> UUID:
 
 
 def take(world: World, message: str = "hello again") -> str:
-    """Send a message whose Casual Plan takes the first Journey step."""
-    return send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        message,
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    """Send a message the Director puts on the Reflect Journey.
+
+    Returns:
+        What the Reflect Stage Planner was shown; "" when it wasn't called.
+    """
+    return take_step(world, message)
 
 
 def judged(world: World, answer: str, outcome: str | None = None) -> None:
@@ -282,7 +282,7 @@ def test_origins_offers_the_one_route_closest_to_their_life_threads_and_its_clai
     assert "High sensitivity" in shown
     assert "When it fits:" not in shown
     assert not any(heading in shown for heading in ACT_HEADINGS)
-    assert FAMILY_ROUTE in world.chat_model.calls[-1].instructions
+    assert ORIGINS_GUIDANCE in world.chat_model.calls[-1].instructions
 
 
 def test_origins_with_no_close_life_thread_offers_no_route_and_asks_openly(
@@ -332,7 +332,7 @@ def test_origins_is_never_offered_while_they_are_struggling(world: World) -> Non
 
     shown = take(world)
 
-    assert "Journey next steps" not in shown
+    assert shown == ""
     assert journey_steps(world)["origins"]["status"] == "pending"
 
 
@@ -468,7 +468,7 @@ def test_reaching_what_i_see_now_keeps_a_reflection_in_their_words_and_ends_it(
     assert reflection["text"] == SEE_NOW
     assert reflection["journey_id"] == journey["id"]
     assert journey_steps(world)["what_i_see_now"]["outcome"] == SEE_NOW
-    assert "Journey next steps" not in take(world)
+    assert take(world) == ""
 
 
 def test_what_i_see_now_not_in_their_words_is_not_reached_and_keeps_nothing(

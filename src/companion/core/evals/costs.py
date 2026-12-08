@@ -34,6 +34,7 @@ ROUGH_TOKENS_PER_CASE: dict[EvalName, ModelTokens] = {
     EvalName.CONVERSATION_DIRECTOR: ModelTokens(2_000, 150),
     EvalName.UNDERSTAND_STAGE_PLANNER: ModelTokens(4_000, 600),
     EvalName.STEP_CHECK: ModelTokens(2_500, 400),
+    EvalName.REFLECT_STAGE_PLANNER: ModelTokens(4_500, 600),
 }
 
 

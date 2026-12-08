@@ -69,6 +69,10 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
+from companion.core.reflect_planner import (
+    ask_reflect_stage_planner_model,
+    reflect_moves,
+)
 from companion.core.understand_planner import understand_moves
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
@@ -785,6 +789,32 @@ class InProcessCompanion:
                 f"{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}"
             ),
             history=[ChatLine(role=ChatRole.USER, text=describe(snapshot, moves))],
+        )
+        return answer, moves
+
+    def ask_reflect_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Reflect Stage Planner's model call alone, on a described moment.
+
+        It is made by the reply path's own call, with the Reflect stage's
+        Moves, the Model Call Log keeping full content, in its own Message
+        trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        moves = reflect_moves(snapshot, self._repositories.moves.list_all())
+        answer = ask_reflect_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
         )
         return answer, moves
 

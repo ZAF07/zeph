@@ -268,6 +268,10 @@ UNDERSTAND_STAGE_PLANNER_THINKING = Setting(
 )
 UNDERSTAND_STAGE_PLANNER_PROMPT = Setting("understand_stage_planner_prompt", read_text)
 UNDERSTAND_STAGE_MOVES = Setting("understand_stage_moves", read_text_list)
+REFLECT_STAGE_PLANNER_MODEL = Setting("reflect_stage_planner_model", read_text)
+REFLECT_STAGE_PLANNER_THINKING = Setting("reflect_stage_planner_thinking", read_on_off)
+REFLECT_STAGE_PLANNER_PROMPT = Setting("reflect_stage_planner_prompt", read_text)
+REFLECT_STAGE_MOVES = Setting("reflect_stage_moves", read_text_list)
 STEP_CHECK_MODEL = Setting("step_check_model", read_text)
 STEP_CHECK_THINKING = Setting("step_check_thinking", read_on_off)
 STEP_CHECK_PROMPT = Setting("step_check_prompt", read_text)
@@ -945,6 +949,29 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        REFLECT_STAGE_PLANNER_PROMPT.key,
+        "Reflect Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Reflect Stage Planner plans a reply on one Reflect Journey: "
+            "the step aim, the Read, the Moves and concept Knowledge, and whether "
+            "to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        REFLECT_STAGE_PLANNER_MODEL.key,
+        "Reflect Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        REFLECT_STAGE_PLANNER_THINKING.key,
+        "Reflect Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         STEP_CHECK_PROMPT.key,
         "Step Check prompt",
         SettingKind.TEXT,
@@ -1550,6 +1577,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "The Moves the Understand Stage Planner may make, one Move name per "
             "line, as named on the Moves page. Other Moves are never offered on "
             "an Understand Journey."
+        ),
+    ),
+    EditableSetting(
+        REFLECT_STAGE_MOVES.key,
+        "Moves for the Reflect stage",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Reflect Stage Planner may make, one Move name per "
+            "line, as named on the Moves page. Other Moves are never offered on "
+            "a Reflect Journey."
         ),
     ),
     EditableSetting(
@@ -2345,6 +2383,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=UNDERSTAND_STAGE_PLANNER_PROMPT.key,
         model_key=UNDERSTAND_STAGE_PLANNER_MODEL.key,
         thinking_key=UNDERSTAND_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Reflect Stage Planner",
+        runs_when="Every Message on a Reflect Journey · after the Director",
+        description=(
+            "Plans a reply on one Reflect Journey (Meaning, Origins, Costs and "
+            "gains, Links, What I see now): the step aim, the Read, the Moves "
+            "and concept Knowledge. It sees the Journey's step, Exit criteria, "
+            "earlier outcomes and Gap notes, never Curiosities or Learning "
+            "Aims, and flags when the step should be checked."
+        ),
+        prompt_key=REFLECT_STAGE_PLANNER_PROMPT.key,
+        model_key=REFLECT_STAGE_PLANNER_MODEL.key,
+        thinking_key=REFLECT_STAGE_PLANNER_THINKING.key,
     ),
     CoreService(
         name="Step Check",

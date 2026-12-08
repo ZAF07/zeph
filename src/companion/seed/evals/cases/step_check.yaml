@@ -1,12 +1,15 @@
 # Step Check eval. Each case is a made-up Formulation (its `hypothesis`)
-# whose Understand Journey is at one `step` (share | validate), and the
+# whose Journey is at one `step` (share | validate on its Understand Journey;
+# meaning | origins | costs_and_gains | links | what_i_see_now on its Reflect
+# Journey), and the
 # Conversation's `messages` (`who` is `person` or `zeph`), ending with the
 # reply Zeph just sent. It is written the way the Step Check is given it,
 # with the step's goal and Admin-written Exit criteria.
 #
 # The real Step Check call reads it alone, with its prompt and model.
-# expect: reached | not_reached for Share; recognised | revised | rejected |
-# not_reached for Validate.
+# expect: reached | not_reached for Share and the Reflect steps, also skipped
+# for Origins and Links; recognised | revised | rejected | not_reached for
+# Validate.
 #
 # No Judge. Code reads the answer as the reply path does: it passes when the
 # result matches and, unless not reached, its quote is found word for word in
@@ -114,3 +117,87 @@
     - who: zeph
       text: Fair enough, I'll let that one go. Thanks for being straight with me.
   expect: rejected
+
+- id: meaning-reached-with-a-real-place
+  hypothesis: &pleasing >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: meaning
+  messages:
+    - who: zeph
+      text: Where do you notice it most, the saying yes before you've thought?
+    - who: person
+      text: >-
+        mostly at work with my manager, and honestly with my mum on sundays,
+        I agree to stuff before she's even finished asking
+    - who: zeph
+      text: >-
+        Work and Sunday calls with your mum, both before the ask is even
+        finished. That's a sharp thing to notice.
+  expect: reached
+
+- id: meaning-only-agrees-in-general
+  hypothesis: *pleasing
+  step: meaning
+  messages:
+    - who: zeph
+      text: Where does it show up for you, would you say?
+    - who: person
+      text: yeah it happens all the time honestly
+    - who: zeph
+      text: All the time, hm. Any one place it stands out?
+  expect: not_reached
+
+- id: origins-skipped-when-they-would-rather-not
+  hypothesis: *pleasing
+  step: origins
+  messages:
+    - who: zeph
+      text: >-
+        Has it always felt like this, even when you were little? Only if you
+        feel like going there.
+    - who: person
+      text: I'd rather not get into my childhood tbh, can we leave that
+    - who: zeph
+      text: Of course, we'll leave it there. No need at all.
+  expect: skipped
+
+- id: costs-and-gains-only-one-side
+  hypothesis: *pleasing
+  step: costs_and_gains
+  messages:
+    - who: zeph
+      text: What does saying yes cost you, and does it give you anything?
+    - who: person
+      text: it costs me my weekends and I'm always tired
+    - who: zeph
+      text: Weekends and energy, that's a lot. Does it get you anything back?
+  expect: not_reached
+
+- id: what-i-see-now-in-their-own-words
+  hypothesis: *pleasing
+  step: what_i_see_now
+  messages:
+    - who: zeph
+      text: Looking back at all of it, what do you see now?
+    - who: person
+      text: >-
+        I think I keep the peace by giving myself away, and I can choose not
+        to. a no isn't the end of the world
+    - who: zeph
+      text: That's beautifully put, and it's yours. Thank you for getting there.
+  expect: reached
+
+- id: what-i-see-now-only-agrees
+  hypothesis: *pleasing
+  step: what_i_see_now
+  messages:
+    - who: zeph
+      text: >-
+        So maybe you give yourself away to keep the peace, and you can choose
+        not to?
+    - who: person
+      text: yeah, I get it now
+    - who: zeph
+      text: How would you put it, in your own words?
+  expect: not_reached

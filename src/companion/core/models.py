@@ -3399,6 +3399,7 @@ class StepCheckResult(StrEnum):
     RECOGNISED = "recognised"
     REVISED = "revised"
     REJECTED = "rejected"
+    SKIPPED = "skipped"
 
 
 class RecognitionPoint(StrEnum):
@@ -3650,6 +3651,7 @@ class ModelStep(StrEnum):
     CASUAL_PLANNER = "casual_planner"
     GAP_MATCH = "gap_match"
     UNDERSTAND_STAGE_PLANNER = "understand_stage_planner"
+    REFLECT_STAGE_PLANNER = "reflect_stage_planner"
     STEP_CHECK = "step_check"
     REPLY = "reply"
     PHOTO = "photo"

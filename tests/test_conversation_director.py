@@ -55,6 +55,13 @@ def started_reflect_journey(world: World) -> UUID:
     return journey.id
 
 
+def say(world: World, message: str) -> None:
+    """Send a message a minute after the last, on a Reflect Direction."""
+    world.clock.advance(timedelta(minutes=1))
+    world.chat_model.script("mm, tell me more")
+    send_to_webhook(world.client, telegram_text_update(message))
+
+
 def directions(world: World) -> list[dict[str, Any]]:
     """Every Direction record, oldest first."""
     return rows(world, "SELECT * FROM directions ORDER BY position")
@@ -84,13 +91,13 @@ def test_a_user_with_an_active_journey_gets_a_director_call_and_its_pick_is_kept
     journey_id = started_reflect_journey(world)
     world.chat_model.script_director(director_answer("reflect", 1, REASON))
 
-    send(world.client, world.chat_model, world.clock, "Dave asked again, ugh")
+    say(world, "Dave asked again, ugh")
 
     order = world.chat_model.call_order
     assert (
         order.index("understanding")
         < order.index("conversation_director")
-        < order.index("casual_planner")
+        < order.index("reflect_stage_planner")
     )
     shown = director_sees(world)
     assert f"[1] {PLAIN_NAME}: Reflect, step Meaning, active." in shown
@@ -116,8 +123,8 @@ def test_the_director_sees_its_earlier_records_and_the_turns_held_count_on(
         director_answer("reflect", 1, "Still on it."),
     )
 
-    send(world.client, world.chat_model, world.clock, "Dave asked again, ugh")
-    send(world.client, world.chat_model, world.clock, "and I said yes, again")
+    say(world, "Dave asked again, ugh")
+    say(world, "and I said yes, again")
 
     shown = director_sees(world)
     assert (
@@ -164,15 +171,15 @@ def test_a_failed_director_call_keeps_the_current_direction(world: World) -> Non
         director_answer("reflect", 1, REASON), RuntimeError("model down")
     )
 
-    send(world.client, world.chat_model, world.clock, "Dave asked again, ugh")
-    send(world.client, world.chat_model, world.clock, "and I said yes, again")
+    say(world, "Dave asked again, ugh")
+    say(world, "and I said yes, again")
 
     last = directions(world)[-1]
     assert last["direction"] == "reflect"
     assert last["journey_id"] == journey_id
     assert last["reason"] == FAILED_KEEP_REASON
     assert last["turns_held"] == 2
-    assert len(world.chat_model.casual_planner_calls) == 2
+    assert len(world.chat_model.reflect_stage_planner_calls) == 2
 
 
 def test_a_pick_it_was_not_shown_falls_back_to_casual(world: World) -> None:

@@ -22,6 +22,9 @@ describe("model call labels", () => {
     expect(modelStepLabel("understand_stage_planner")).toBe(
       "Understand Stage Planner",
     );
+    expect(modelStepLabel("reflect_stage_planner")).toBe(
+      "Reflect Stage Planner",
+    );
     expect(modelStepLabel("step_check")).toBe("Step Check");
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
     expect(modelStepLabel("observations")).toBe("Observations");

@@ -1069,24 +1069,38 @@ def may_start_another(journeys: Collection[Journey], active_at_once: int) -> boo
 
 
 def zeph_asks_this_week(
-    asks: Sequence[JourneyAsk], invitations_raised: Sequence[datetime], now: datetime
+    asks: Sequence[JourneyAsk],
+    invitations_raised: Sequence[datetime],
+    now: datetime,
+    journey_by_step: Mapping[UUID, UUID] | None = None,
 ) -> int:
     """Count the Journey asks Zeph raised on its own in the last 7 days.
 
-    Steps the User raised and agreed Follow-ups don't count.
+    Steps the User raised and agreed Follow-ups don't count. Steps of one
+    Journey asked in one Conversation count once, e.g. a Stage Planner
+    working through several Reflect steps in one chat.
 
     Args:
         asks: The User's recent Journey asks.
         invitations_raised: When each recent stage invitation was asked.
         now: The current time.
+        journey_by_step: Each step's Journey, by step ID; a step not in it
+            counts as a Journey of its own.
 
     Returns:
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
-    steps = sum(
-        ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
-        for ask in asks
+    journeys = journey_by_step or {}
+    steps = len(
+        {
+            (
+                ask.conversation_id,
+                journeys.get(ask.journey_step_id, ask.journey_step_id),
+            )
+            for ask in asks
+            if ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
+        }
     )
     invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
     return steps + invitations
@@ -1112,6 +1126,32 @@ def offered_step_of(
     cap_reached: bool,
     check_ins_paused: bool,
 ) -> OfferedStep | None:
+    """Say whether the Casual Planner may take a Journey's next step, and how.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its weekly asks.
+        check_ins_paused: Whether the User paused Check-ins.
+
+    Returns:
+        The step on the terms `step_terms_of` gives; None for a Reflect
+        Journey, which its Stage Planner plans, and wherever
+        `step_terms_of` gives none.
+    """
+    if journey.stage == JourneyStage.REFLECT:
+        return None
+    return step_terms_of(journey, tier, now, cap_reached, check_ins_paused)
+
+
+def step_terms_of(
+    journey: Journey,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    check_ins_paused: bool,
+) -> OfferedStep | None:
     """Say whether a reply may take a Journey's next step, and on what terms.
 
     Args:
@@ -1123,12 +1163,11 @@ def offered_step_of(
             come is held, and the reply asks for a new one instead.
 
     Returns:
-        The offered step; None for a Journey ended, paused after a "no",
-        above the Tier, a Formulation's Understand Journey, not started
-        (unless brush-offs pause it), or with a next step not wired to
-        prompts yet. A step whose agreed time is
-        still to come is offered only if they raise it, e.g. to move the
-        time.
+        The step and its terms; None for a Journey ended, paused after a
+        "no", above the Tier, a Formulation's Understand Journey, not
+        started (unless brush-offs pause it), or with a next step not wired
+        to prompts yet. A step whose agreed time is still to come is taken
+        only if they raise it, e.g. to move the time.
     """
     if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
         return None

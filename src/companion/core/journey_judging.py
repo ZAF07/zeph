@@ -228,7 +228,8 @@ def list_items_raised(
         The items by number from 1, a Journey's invitation before its step;
         an invitation or step whose Journey is gone or ended is left out,
         e.g. an Understand Journey ended when its Formulation was made, and
-        so is a step already reached, e.g. by a Step Check mid-Conversation.
+        so is a step already reached or skipped, e.g. by a Step Check
+        mid-Conversation.
     """
     by_step: dict[UUID, Journey] = {
         step.id: journey
@@ -250,7 +251,10 @@ def list_items_raised(
                 )
             )
     for step_id in dict.fromkeys(steps_asked):
-        if step_id in by_step and steps[step_id].status != JourneyStepStatus.REACHED:
+        if step_id in by_step and steps[step_id].status not in (
+            JourneyStepStatus.REACHED,
+            JourneyStepStatus.SKIPPED,
+        ):
             journey = by_step[step_id]
             items.append(
                 JourneyItem(

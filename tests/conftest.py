@@ -313,6 +313,7 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         understand_stage_planner_prompt=seeded_settings[
             "understand_stage_planner_prompt"
         ],
+        reflect_stage_planner_prompt=seeded_settings["reflect_stage_planner_prompt"],
         step_check_prompt=seeded_settings["step_check_prompt"],
     )
 

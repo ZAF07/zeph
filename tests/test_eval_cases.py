@@ -180,6 +180,18 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
         ],
         "expect": "recognised",
     },
+    EvalName.REFLECT_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "meaning",
+        "messages": [
+            {"who": "zeph", "text": "Where do you notice it most?"},
+            {"who": "person", "text": "at work, and with my mum"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
 }
 
 
@@ -207,6 +219,7 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
     EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
     EvalName.STEP_CHECK: {"expect": "not_reached"},
+    EvalName.REFLECT_STAGE_PLANNER: {"expect_check": False},
 }
 
 
@@ -575,6 +588,18 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             {"messages": [{"who": "zeph", "text": "Want to hear my theory?"}]},
             "messages",
             "End with the User's latest message.",
+        ),
+        (
+            EvalName.REFLECT_STAGE_PLANNER,
+            {"messages": [{"who": "zeph", "text": "Where do you notice it?"}]},
+            "messages",
+            "End with the User's latest message.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"step": "origins", "expect": "recognised"},
+            "expect",
+            "Origins is judged not_reached, reached, skipped.",
         ),
         (
             EvalName.STEP_CHECK,

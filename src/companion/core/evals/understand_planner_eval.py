@@ -3,9 +3,10 @@
 An Understand Stage Planner case is a made-up Formulation whose Understand
 Journey is at one step, and the recent messages. It is written the way the
 reply path writes it for the planner, and the real planner call runs alone
-on it. A Step Check case is a made-up Conversation on Share or Validate,
-ending with Zeph's reply just sent, written the way the Step Check is given
-it. No Judge: code reads each answer as the reply path does and checks it.
+on it. A Step Check case is a made-up Conversation on Share, Validate or a
+Reflect step, ending with Zeph's reply just sent, written the way the Step
+Check is given it. No Judge: code reads each answer as the reply path does
+and checks it.
 """
 
 from collections.abc import Sequence
@@ -14,6 +15,7 @@ from uuid import UUID, uuid4
 
 from companion.core.evals.cases import (
     DirectorCaseMessage,
+    ReflectPlannerCase,
     StepCheckCase,
     UnderstandPlannerCase,
 )
@@ -22,6 +24,7 @@ from companion.core.evals.ports import EvalCompanion
 from companion.core.evals.understanding_eval import transcript_line
 from companion.core.journey_rules import (
     STEPS_BY_STAGE,
+    new_journey,
     reach_step,
     step_of,
     understand_journey_for,
@@ -134,19 +137,24 @@ def case_formulation(
 def journey_at(
     formulation: Formulation, step: JourneyStepName, now: datetime
 ) -> Journey:
-    """Make the Formulation's Understand Journey, at one step.
+    """Make the Formulation's Journey of the step's stage, at that step.
 
     Args:
         formulation: The Formulation.
-        step: The step it is at.
+        step: The step it is at: an Understand or Reflect step.
         now: The case's time.
 
     Returns:
         The Journey with every step before it reached, keeping no quote.
     """
-    journey = understand_journey_for(formulation, now)
+    stage = next(stage for stage, steps in STEPS_BY_STAGE.items() if step in steps)
+    journey = (
+        understand_journey_for(formulation, now)
+        if stage == JourneyStage.UNDERSTAND
+        else new_journey(formulation.user_id, formulation.id, stage, now)
+    )
     assert journey is not None
-    for name in STEPS_BY_STAGE[JourneyStage.UNDERSTAND]:
+    for name in STEPS_BY_STAGE[stage]:
         if name == step:
             break
         journey = reach_step(journey, step_of(journey, name).id, now, None)
@@ -212,11 +220,13 @@ def describe_planner_case(
     )
 
 
-def check_plan(case: UnderstandPlannerCase, form: StagePlanForm | None) -> list[Check]:
-    """Check the planner's form against the case.
+def check_plan(
+    case: UnderstandPlannerCase | ReflectPlannerCase, form: StagePlanForm | None
+) -> list[Check]:
+    """Check a Stage Planner's form against the case.
 
     Args:
-        case: The case.
+        case: The Understand or Reflect Stage Planner case.
         form: The form as the reply path reads it; None when unreadable.
 
     Returns:

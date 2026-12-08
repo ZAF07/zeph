@@ -3,13 +3,15 @@
 A Stage Planner never marks its own work. When it flags "check step exit",
 this runs after the reply is sent and before the User's next Message is
 handled (on their line of replies). Explore is judged by code's "ready to
-share" rule, with no model call. Share, Validate and Recognise are judged by
-one model call against the step's Admin-written Exit criteria, and code
-applies the verdict only when its quote is the User's own words, word for
-word, keeping it with the exchange around it and a note. At Validate
-recognised and at Recognise the Recognition points met are kept the same
-way, and recognition decides whether the Formulation is recognised. At
-Conversation end it runs once more as the final sweep, at Recognise.
+share" rule, with no model call. Share, Validate, Recognise and each Reflect
+step are judged by one model call against the step's Admin-written Exit
+criteria, and code applies the verdict only when its quote is the User's
+own words, word for word, keeping it with the exchange around it and a
+note. At Validate recognised and at Recognise the Recognition points met
+are kept the same way, and recognition decides whether the Formulation is
+recognised. At Conversation end it runs once more as the final sweep, at
+Recognise. A Reflect step is reached or, for Origins and Links, skipped;
+What I see now keeps their words as the Reflection.
 """
 
 import logging
@@ -50,8 +52,10 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Repositories
 from companion.core.recognition import Recognition, is_at_recognise
 from companion.core.recognition_rules import describe_points
+from companion.core.reflect_planner import open_reflect_journey
 from companion.core.step_check_rules import (
     StepVerdict,
+    apply_reflect_verdict,
     checked_points,
     evidence_for,
     needs_model_call,
@@ -110,7 +114,7 @@ def describe_for_step_check(
             f"\n\n{points_section}"
         )
     return (
-        f"The step: Understand, {STEP_NAMES[step]}.\n"
+        f"The step: {journey.stage.value.title()}, {STEP_NAMES[step]}.\n"
         f"Its goal: {STEP_GOALS[step]}\n"
         f"Its Exit criteria:\n"
         f"{snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step])}\n\n"
@@ -166,11 +170,13 @@ class StepCheck:
         """
         if not stage_plan.form.check_step_exit:
             return
-        opened = open_understand_journey(
-            self._repositories.journeys.list_for_user(snapshot.user.id),
-            formulations_by_id(self._repositories, snapshot.user.id),
-            stage_plan.journey_id,
-        )
+        journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
+        formulations = formulations_by_id(self._repositories, snapshot.user.id)
+        reflect = open_reflect_journey(journeys, formulations, stage_plan.journey_id)
+        if reflect is not None:
+            self._check_reflect(snapshot, conversation_id, stage_plan, *reflect)
+            return
+        opened = open_understand_journey(journeys, formulations, stage_plan.journey_id)
         if opened is None:
             return
         journey, formulation = opened
@@ -273,6 +279,64 @@ class StepCheck:
                 conversation_id,
                 checked_points(verdict.points, messages, context_messages),
             )
+
+    def _check_reflect(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        stage_plan: StagePlan,
+        journey: Journey,
+        formulation: Formulation,
+    ) -> None:
+        """Judge and apply a flagged Reflect step.
+
+        Nothing happens when the Journey has moved on from that step, the
+        verdict is "not reached" or unreadable, or its quote isn't their
+        words. The Journey and any Reflection are saved together.
+
+        Args:
+            snapshot: The User the reply went to.
+            conversation_id: The Conversation it was sent in.
+            stage_plan: The Reflect Stage Planner's form for the reply.
+            journey: The Reflect Journey.
+            formulation: Its Formulation.
+        """
+        step = next_step(journey)
+        if step is None or step.step != stage_plan.step:
+            return
+        messages = self._repositories.conversations.list_messages(conversation_id)
+        verdict = self._ask(
+            snapshot,
+            describe_for_step_check(
+                snapshot, journey, step.step, formulation, messages, []
+            ),
+            step.step,
+        )
+        if verdict is None or verdict.result == StepCheckResult.NOT_REACHED:
+            return
+        context = evidence_for(
+            verdict,
+            messages,
+            snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES),
+        )
+        if context is None:
+            logger.warning(
+                "Refused a Step Check whose quote isn't in the User's messages"
+            )
+            return
+        moved, reflection = apply_reflect_verdict(
+            journey,
+            step.step,
+            verdict.result,
+            verdict.quote or "",
+            context,
+            self._clock.now(),
+        )
+        with self._repositories.transaction() as transaction:
+            repositories = transaction.repositories
+            repositories.journeys.save(moved)
+            if reflection is not None:
+                repositories.reflections.add(reflection)
 
     def _apply(
         self,

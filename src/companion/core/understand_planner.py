@@ -34,6 +34,7 @@ from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
+    OfferedStep,
     next_step,
     start_step,
 )
@@ -126,6 +127,9 @@ class PlannedStage:
             reply on a step.
         invitation: The waiting Reflect invitation the summary offers; None
             for none.
+        step_terms: The terms its step may be taken on (an agreed time
+            come or to come, or only if they raise it); None when the
+            planner keeps no such terms.
     """
 
     stage_plan: StagePlan
@@ -134,6 +138,7 @@ class PlannedStage:
     journey: Journey
     summed_up: Formulation | None = None
     invitation: Curiosity | None = None
+    step_terms: OfferedStep | None = None
 
 
 def understand_moves(
@@ -446,6 +451,29 @@ def understand_reply_brief(
     )
 
 
+def knowledge_lookup(
+    form: StagePlanForm, knowledge_entries: Mapping[int, KnowledgeEntry]
+) -> KnowledgeLookup | None:
+    """List the Knowledge a Stage Planner's form picked, for recall.
+
+    Args:
+        form: The form, its Knowledge already held to the entries shown.
+        knowledge_entries: The entries it was shown, by number.
+
+    Returns:
+        The picked entries by version and name, in order; None for none.
+    """
+    if not form.knowledge:
+        return None
+    names = {entry.version_id: entry.name for entry in knowledge_entries.values()}
+    return KnowledgeLookup(
+        entries=tuple(
+            ChosenKnowledge(version_id=version_id, name=names[version_id])
+            for version_id in form.knowledge
+        )
+    )
+
+
 def mood_lines(understanding: Understanding) -> tuple[str, ...]:
     """Write how the User seems, for the Reply Brief's tone.
 
@@ -695,21 +723,7 @@ class UnderstandStagePlanner:
             made_at=now,
         )
         self._repositories.stage_plans.add(stage_plan)
-        entries_by_version = {
-            entry.version_id: entry for entry in knowledge_entries.values()
-        }
-        knowledge = (
-            KnowledgeLookup(
-                entries=tuple(
-                    ChosenKnowledge(
-                        version_id=version_id, name=entries_by_version[version_id].name
-                    )
-                    for version_id in stage_plan.form.knowledge
-                )
-            )
-            if stage_plan.form.knowledge
-            else None
-        )
+        knowledge = knowledge_lookup(stage_plan.form, knowledge_entries)
         return PlannedStage(
             stage_plan=stage_plan,
             brief=understand_reply_brief(

@@ -3,9 +3,10 @@
 When a Formulation becomes Supported and relevant for a User whose Tier
 includes Reflect, code makes its Reflect Journey (every step pending) and a
 "start Reflect" invitation Curiosity targeting the first step. Before each
-reply, code lists the active Journeys' next steps in order for the Reply
-Plan, which takes one at an opening or none; the step taken is kept for the
-weekly cap and moves to in progress. The rules are in `journey_rules`.
+Casual reply, code lists the active Act Journeys' next steps in order for
+the Casual Planner, which takes one at an opening or none; the step taken is
+kept for the weekly cap and moves to in progress. Reflect steps are planned
+by the Reflect Stage Planner instead. The rules are in `journey_rules`.
 """
 
 import logging
@@ -70,10 +71,9 @@ from companion.core.models import (
 from companion.core.platform_settings import (
     INVITATION_LINES_FOLLOW_UP_TIME,
     INVITATION_LINES_START_ACT,
-    INVITATION_LINES_START_REFLECT,
 )
 from companion.core.ports import Clock, Embedder, Repositories
-from companion.core.reflect_steps import ReflectStepReader, has_other_recognised
+from companion.core.reflect_steps import has_other_recognised
 from companion.core.timing import local_now
 
 logger = logging.getLogger(__name__)
@@ -497,6 +497,30 @@ def upcoming_note(upcoming_at: datetime, time_zone: str | None) -> str:
     )
 
 
+def step_notes(offered: OfferedStep, time_zone: str | None) -> list[str]:
+    """Write the notes on when a reply may take a step.
+
+    Args:
+        offered: The step and its terms.
+        time_zone: The User's IANA time zone, for an agreed time.
+
+    Returns:
+        Whether its agreed time has come (or came during a pause), is still
+        to come, or it may be taken only if they raise it; empty for none.
+    """
+    if offered.upcoming_at is not None:
+        return [upcoming_note(offered.upcoming_at, time_zone)]
+    return [
+        note
+        for note, applies in (
+            (ASK_NEW_TIME, offered.ask_new_time),
+            (FOLLOW_UP_DUE, offered.follow_up_due and not offered.ask_new_time),
+            (ONLY_IF_THEY_RAISE, offered.only_if_they_raise),
+        )
+        if applies
+    ]
+
+
 def describe_offered_step(
     number: int,
     offered: OfferedStep,
@@ -510,8 +534,8 @@ def describe_offered_step(
         number: The number the Casual Plan takes it by.
         offered: The step.
         formulation: The Journey's Formulation; None for none.
-        details: What the step reads (its knowledge, a lens and the User's
-            memory), from `reflect_steps`; "" for nothing.
+        details: What the step reads (its knowledge and the User's
+            memory), from `act_steps`; "" for nothing.
         time_zone: The User's IANA time zone, for an agreed time.
 
     Returns:
@@ -521,22 +545,10 @@ def describe_offered_step(
         then the details.
     """
     about = f", on the possible reason: {formulation.hypothesis}" if formulation else ""
-    if offered.upcoming_at is not None:
-        notes = [upcoming_note(offered.upcoming_at, time_zone)]
-    else:
-        notes = [
-            note
-            for note, applies in (
-                (ASK_NEW_TIME, offered.ask_new_time),
-                (FOLLOW_UP_DUE, offered.follow_up_due and not offered.ask_new_time),
-                (ONLY_IF_THEY_RAISE, offered.only_if_they_raise),
-            )
-            if applies
-        ]
     line = (
         f"[{number}] {offered.journey.stage.value.capitalize()}, step "
         f"{STEP_NAMES[offered.step.step]}{about}. Goal: {offered.step.goal}"
-        + "".join(f" {note}" for note in notes)
+        + "".join(f" {note}" for note in step_notes(offered, time_zone))
     )
     return f"{line}\n{details}" if details else line
 
@@ -550,15 +562,16 @@ def describe_journey_steps(
 
     Args:
         steps: The Journey steps offered.
-        settings_lines: The invitation lines, by moment: "start_reflect",
-            "start_act" and "follow_up_time".
+        settings_lines: The invitation lines, by moment: "start_act" and
+            "follow_up_time".
         invited: The stages of the stage invitations due or being followed
             up in this reply; none for none.
 
     Returns:
         The section with a blank line before it: the steps, then the
-        example lines for each stage invited and for picking a time; ""
-        when there is neither a step nor an invitation.
+        example lines for a start Act invitation and for picking a time
+        (a Reflect invitation is worded from its Curiosity alone); "" when
+        there is neither a step nor an invitation.
     """
     if not steps.offered and not invited:
         return ""
@@ -567,16 +580,12 @@ def describe_journey_steps(
         parts.append(
             f"{JOURNEY_STEPS_HEADER}\n" + "\n\n".join(steps.descriptions.values())
         )
-    for stage in (JourneyStage.REFLECT, JourneyStage.ACT):
-        if stage in invited:
-            parts.append(
-                f"Example lines for a start {stage.value.capitalize()} invitation "
-                "(a Curiosity above): never say them word for word; word it in "
-                "your own voice, in their spirit:\n"
-                + "\n".join(
-                    f"- {line}" for line in settings_lines[f"start_{stage.value}"]
-                )
-            )
+    if JourneyStage.ACT in invited:
+        parts.append(
+            "Example lines for a start Act invitation (a Curiosity above): never "
+            "say them word for word; word it in your own voice, in their spirit:\n"
+            + "\n".join(f"- {line}" for line in settings_lines["start_act"])
+        )
     parts.append(
         "If they say not now to a Journey, ask when would suit them, a day "
         "and time, in the spirit of:\n"
@@ -595,7 +604,6 @@ def invitation_lines(snapshot: UserSnapshot) -> dict[str, list[str]]:
         The example lines, by moment.
     """
     return {
-        "start_reflect": snapshot.settings.get(INVITATION_LINES_START_REFLECT),
         "start_act": snapshot.settings.get(INVITATION_LINES_START_ACT),
         "follow_up_time": snapshot.settings.get(INVITATION_LINES_FOLLOW_UP_TIME),
     }
@@ -750,6 +758,11 @@ def journey_cap_reached(
                 snapshot.user.id, since
             ),
             now,
+            {
+                step.id: journey.id
+                for journey in store.list_for_user(snapshot.user.id)
+                for step in journey.steps
+            },
         ),
         limits_from(snapshot.settings).asks_per_week,
     )
@@ -792,7 +805,6 @@ class JourneySteering:
         self._repositories = repositories
         self._embedder = embedder
         self._clock = clock
-        self._reflect_steps = ReflectStepReader(repositories, embedder)
         self._act_steps = ActStepReader(repositories, embedder)
 
     def next_steps(
@@ -841,10 +853,6 @@ class JourneySteering:
                     snapshot, item.journey, item.step.step, formulations
                 )
                 if item.journey.stage == JourneyStage.ACT
-                else self._reflect_steps.describe(
-                    snapshot, item.journey, item.step.step, formulations
-                )
-                if item.journey.stage == JourneyStage.REFLECT
                 else ""
             )
             for number, item in numbered.items()

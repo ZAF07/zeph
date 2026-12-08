@@ -3,9 +3,10 @@
 The Step Check model judges a step against its Admin-written Exit criteria.
 These functions read its verdict, keep it only when its quote is the User's
 own words, and apply it: Explore by code's "ready to share" rule, Share once
-the possible reason was sent, and Validate as recognised, revised or
-rejected. At Validate recognised and at Recognise it also reads the
-Recognition points met, each with its own quote.
+the possible reason was sent, Validate as recognised, revised or rejected,
+and each Reflect step reached or, for Origins and Links, skipped. At
+Validate recognised and at Recognise it also reads the Recognition points
+met, each with its own quote.
 """
 
 import json
@@ -13,6 +14,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
+from uuid import uuid4
 
 from companion.core.formulation_rules import mark_shared
 from companion.core.journey_evidence import evidence_context_for
@@ -21,6 +23,7 @@ from companion.core.journey_rules import (
     end_journey,
     reach_step,
     reopen_from,
+    skip_step,
     step_of,
     understand_journey_for,
 )
@@ -33,9 +36,12 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     RecognitionPoint,
+    Reflection,
     StepCheckResult,
 )
 
+REACHED_OR_NOT = frozenset({StepCheckResult.REACHED, StepCheckResult.NOT_REACHED})
+REACHED_SKIPPED_OR_NOT = frozenset({*REACHED_OR_NOT, StepCheckResult.SKIPPED})
 RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
     JourneyStepName.SHARE: frozenset(
         {StepCheckResult.REACHED, StepCheckResult.NOT_REACHED}
@@ -49,6 +55,11 @@ RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
         }
     ),
     JourneyStepName.RECOGNISE: frozenset({StepCheckResult.NOT_REACHED}),
+    JourneyStepName.MEANING: REACHED_OR_NOT,
+    JourneyStepName.ORIGINS: REACHED_SKIPPED_OR_NOT,
+    JourneyStepName.COSTS_AND_GAINS: REACHED_OR_NOT,
+    JourneyStepName.LINKS: REACHED_SKIPPED_OR_NOT,
+    JourneyStepName.WHAT_I_SEE_NOW: REACHED_OR_NOT,
 }
 
 
@@ -111,7 +122,7 @@ def needs_model_call(step: JourneyStepName) -> bool:
         step: The step.
 
     Returns:
-        True for Share, Validate and Recognise.
+        True for Share, Validate, Recognise and every Reflect step.
     """
     return step in RESULTS_BY_STEP
 
@@ -381,4 +392,45 @@ def revised_into_new(
         old=set_aside,
         new=revised_new,
         new_journey=new_journey,
+    )
+
+
+def apply_reflect_verdict(
+    journey: Journey,
+    step: JourneyStepName,
+    result: StepCheckResult,
+    quote: str,
+    context: EvidenceContext | None,
+    now: datetime,
+) -> tuple[Journey, Reflection | None]:
+    """Apply a checked verdict on a Reflect step.
+
+    Args:
+        journey: The Reflect Journey.
+        step: The step judged.
+        result: Reached or skipped (any other result changes nothing).
+        quote: Their words it rests on, found in their messages.
+        context: The exchange around the quote and the note.
+        now: The current time.
+
+    Returns:
+        Reached: the step reached with their words and context; at What I
+        see now their words are also kept as the Reflection, word for word,
+        and the Journey ends. Skipped: the step skipped, keeping nothing of
+        what they said. The Reflection is None but at What I see now.
+    """
+    target = step_of(journey, step)
+    if result == StepCheckResult.SKIPPED:
+        return skip_step(journey, target.id, now), None
+    if result != StepCheckResult.REACHED:
+        return journey, None
+    reached = reach_step(journey, target.id, now, quote, context)
+    if step != JourneyStepName.WHAT_I_SEE_NOW:
+        return reached, None
+    return reached, Reflection(
+        id=uuid4(),
+        user_id=journey.user_id,
+        journey_id=journey.id,
+        text=quote,
+        created_at=now,
     )

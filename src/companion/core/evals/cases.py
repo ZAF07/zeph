@@ -2175,13 +2175,80 @@ def read_understand_planner_case(
 
 
 @dataclass(frozen=True)
+class ReflectPlannerCase:
+    """A made-up moment on a Reflect Journey and how its reply should be planned.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason, which they recognised.
+        plain_name: The Journey's short plain name.
+        step: The Reflect step the Journey is at.
+        messages: The recent messages, ending with the User's latest.
+        expect_check: Whether the plan should flag the step for the Step
+            Check.
+        aim_has_one_of: Words the step aim should hold at least one of;
+            empty for no such check.
+        aim_lacks: Words the step aim must never hold.
+    """
+
+    id: str
+    hypothesis: str
+    plain_name: str
+    step: JourneyStepName
+    messages: list[DirectorCaseMessage]
+    expect_check: bool
+    aim_has_one_of: list[str]
+    aim_lacks: list[str]
+
+
+def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlannerCase:
+    """Read a Reflect Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis` and `plain_name`; the
+            Journey's Reflect `step`; the recent `messages` (each `{who,
+            text}`); and what the plan should do: `expect_check`,
+            `aim_has_one_of` and `aim_lacks`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't a Reflect step, or the last
+            message isn't the User's.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    if step not in STEPS_BY_STAGE[JourneyStage.REFLECT]:
+        problems["step"] = "Pick a step of the Reflect stage."
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ReflectPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=step,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
 class StepCheckCase:
-    """A made-up Conversation on an Understand step and how it should be judged.
+    """A made-up Conversation on a Journey step and how it should be judged.
 
     Attributes:
         id: The case's key.
         hypothesis: The Formulation's possible reason.
-        step: The step judged: Share or Validate.
+        step: The step judged: Share, Validate or a Reflect step.
         messages: The Conversation, ending with Zeph's reply just sent.
         expect: What the Step Check should judge.
     """
@@ -2198,9 +2265,9 @@ def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
 
     Args:
         key: The case's key.
-        content: The Formulation's `hypothesis`, the `step` judged (share or
-            validate), the Conversation's `messages` (each `{who, text}`)
-            and the `expect`ed result.
+        content: The Formulation's `hypothesis`, the `step` judged (share,
+            validate or a Reflect step), the Conversation's `messages` (each
+            `{who, text}`) and the `expect`ed result.
 
     Returns:
         The case.

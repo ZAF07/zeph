@@ -246,7 +246,7 @@ def keep_gap_note_on(world: World, journey_id: UUID, quote: str) -> None:
 
 def test_gap_notes_on_a_judged_journey_reach_journey_judging(world: World) -> None:
     started(world)
-    take_step(world, raised_by_user=False)
+    take_step(world)
     keep_gap_note_on(world, the_journey(world)["id"], "it's always Dave")
 
     end_now(world, {"item": 1, "answer": "not_reached", "time": None})

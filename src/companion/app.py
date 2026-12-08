@@ -88,6 +88,7 @@ from companion.core.post_conversation import PostConversationProcessor
 from companion.core.reactions import ReactionKeeper
 from companion.core.recent_messages import RecentMessagesReader
 from companion.core.recognition import Recognition
+from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_gate import ReplyGate
 from companion.core.reply_service import ReplyService
 from companion.core.response_composition import ResponseComposer
@@ -340,6 +341,12 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         understand_planner=UnderstandStagePlanner(
             repositories=dependencies.repositories,
             chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
+        reflect_planner=ReflectStagePlanner(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
         step_check=step_check,

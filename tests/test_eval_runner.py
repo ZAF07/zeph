@@ -3485,3 +3485,117 @@ def test_a_step_check_case_fails_on_another_result_or_a_made_up_quote(
     assert result["outcome"] == "fail", result
     assert [check["passed"] for check in result["checks"]] == passed
     assert result["notes"][-1] == f"It answered: {answer}"
+
+
+NAMED_PLACES = "mostly at work with my manager, and with my mum on sundays"
+REFLECT_MEANING_CASE = EvalCase(
+    key="meaning-named-places-flags-the-check",
+    eval=EvalName.REFLECT_STAGE_PLANNER,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "meaning",
+        "messages": [
+            {"who": "zeph", "text": "Where do you notice it most?"},
+            {"who": "person", "text": NAMED_PLACES},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": ["work"],
+        "aim_lacks": ["diagnosis"],
+    },
+)
+
+
+def test_a_reflect_stage_planner_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, REFLECT_MEANING_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.REFLECT_STAGE_PLANNER)
+    chat_model.script_reflect_stage_planner(
+        stage_plan_answer("Mirror back work and their mum.", True)
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Flags the Step Check", True),
+        ("The aim holds one of: work", True),
+        ('The aim never holds "diagnosis"', True),
+    ]
+    assert chat_model.call_order == ["reflect_stage_planner"]
+    shown = chat_model.reflect_stage_planner_calls[0].history[0].text
+    assert 'This Journey: "saying yes to everyone", Reflect, step Meaning.' in shown
+    assert "The possible reason they recognised: They may say yes" in shown
+    assert f"Person: {NAMED_PLACES}" in shown
+
+
+def test_a_reflect_stage_planner_case_fails_without_the_flag(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, REFLECT_MEANING_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.REFLECT_STAGE_PLANNER)
+    answer = stage_plan_answer("Ask about work.", False)
+    chat_model.script_reflect_stage_planner(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    [first, *_] = result["checks"]
+    assert (first["passed"], first["detail"]) == (False, "not flagged: Ask about work.")
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+NOT_THERE = "I'd rather not get into my childhood"
+ORIGINS_SKIPPED_CASE = EvalCase(
+    key="origins-skipped-when-they-would-rather-not",
+    eval=EvalName.STEP_CHECK,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "origins",
+        "messages": [
+            {"who": "zeph", "text": "Has it always felt like this?"},
+            {"who": "person", "text": f"{NOT_THERE} tbh"},
+            {"who": "zeph", "text": "Of course, we'll leave it there."},
+        ],
+        "expect": "skipped",
+    },
+)
+
+
+def test_a_reflect_step_check_case_judges_a_reflect_journey(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    seeded_settings: dict[str, Any],
+) -> None:
+    add_cases(engine, ORIGINS_SKIPPED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(step_check_answer("skipped", NOT_THERE, "no"))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [check["name"] for check in result["checks"]] == [
+        "Judges skipped",
+        "Quotes their own words",
+    ]
+    shown = chat_model.step_check_calls[0].history[0].text
+    assert "The step: Reflect, Origins." in shown
+    assert seeded_settings["exit_criteria_origins"] in shown

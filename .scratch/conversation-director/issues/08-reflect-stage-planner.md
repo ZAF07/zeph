@@ -43,3 +43,15 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 Gap Match is built (archive/06-gap-match.md, `core/gap_match.py`, `core/gap_rules.py`):
 - A Reflect or Act Journey's gap is only its current step's goal today (`journey_gaps` in `core/gap_rules.py`). The spec also wants "what's still missing" for the step. When this Stage Planner keeps what's missing, add it there as a gap kind, so casual chat can fill it too.
 - Gap notes on this Journey are kept with their quote and `EvidenceContext` in `gap_notes`. The Stage Planner could be shown the notes on its Journey (`GapNoteRepository.list_for_journeys`, written with `core/gap_notes.py`).
+
+## Comments
+
+### Plan (8 Dec 2026)
+
+- **Reflect Stage Planner** (`core/reflect_planner.py`): own prompt, model, thinking and log step `reflect_stage_planner`, copying `core/understand_planner.py`. Runs when the Director's record is Reflect with a Journey. Its form is saved in `stage_plans` (issue 05's table) and it sees its own earlier forms for that Journey.
+  - **Input:** the shared base, the step with its goal and Exit criteria, earlier steps' outcomes with context, the Journey's Gap notes, whether the Journey has started yet, the Formulation, what the step reads today (`ReflectStepReader`: the Formulation item's fields for the step, the lens and the User's memory), concept Knowledge only to pick from, and the Reflect stage's Moves (new Admin setting `reflect_stage_moves`).
+  - **"What's missing"** for Reflect is the step's goal and Exit criteria (as Gap Match uses).
+- **Step Check** judges Reflect steps too: Meaning, Costs and gains and What I see now are reached or not; Origins and Links may also be **skipped** (their Exit criteria say so). Every result needs the User's words, checked word for word. What I see now keeps the quote as the **Reflection**, and the Journey ends (as Conversation-end judging does). The Step Check prompt is reloaded with `reload_prompt_unless_edited`.
+- **Asks:** a Reflect step worked on is kept as a Journey ask raised by Zeph once per Conversation, so the weekly cap counts it as before and Conversation-end judging is still the final sweep (a time, "no", brush-offs, Origins avoided).
+- **Casual Planner:** Reflect steps are no longer offered (`offered_step_of`), and the "start Reflect" example lines are no longer shown. The invitation Curiosity stays. Scheduled Reflect Follow-ups still send on their own as today.
+- **Evals:** a "Reflect Stage Planner" Eval set and Reflect cases for the Step Check (not run).

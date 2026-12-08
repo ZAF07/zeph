@@ -26,6 +26,7 @@ EVAL_TITLES = {
     EvalName.CONVERSATION_DIRECTOR: "Conversation Director",
     EvalName.UNDERSTAND_STAGE_PLANNER: "Understand Stage Planner",
     EvalName.STEP_CHECK: "Step Check",
+    EvalName.REFLECT_STAGE_PLANNER: "Reflect Stage Planner",
 }
 OUTCOME_MARKS = {
     CaseOutcome.PASS: "PASS",
@@ -261,6 +262,9 @@ SCORES: dict[EvalName, Callable[[Sequence[CaseResult]], str]] = {
         "Understand Stage Planner", "checks passed"
     ),
     EvalName.STEP_CHECK: checks_score("Step Check", "checks passed"),
+    EvalName.REFLECT_STAGE_PLANNER: checks_score(
+        "Reflect Stage Planner", "checks passed"
+    ),
 }
 
 

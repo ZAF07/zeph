@@ -4,7 +4,7 @@ from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate
 from tests.fakes import director_answer
-from tests.test_conversation_director import directions, started_reflect_journey
+from tests.test_conversation_director import directions, say, started_reflect_journey
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_journeys import World, world
 from tests.test_understanding_migrations import downgrade_to
@@ -40,7 +40,7 @@ def test_a_deleted_journey_leaves_its_direction_records_with_no_journey(
 ) -> None:
     journey_id = started_reflect_journey(world)
     world.chat_model.script_director(director_answer("reflect", 1, "On it."))
-    send(world.client, world.chat_model, world.clock, "Dave asked again, ugh")
+    say(world, "Dave asked again, ugh")
 
     with world.engine.begin() as connection:
         connection.execute(

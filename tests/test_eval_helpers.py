@@ -27,6 +27,7 @@ from companion.core.evals.cases import (
     ObservationCase,
     PersonaConversation,
     PhotoDescriptionCase,
+    ReflectPlannerCase,
     SafeguardCase,
     SafeguardCaseKind,
     SettingsCase,
@@ -189,6 +190,31 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
         assert case.messages[-1].from_person, case.id
 
 
+def test_the_reflect_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[ReflectPlannerCase] = seeded(EvalName.REFLECT_STAGE_PLANNER)
+
+    flags = {case.id: (case.step, case.expect_check) for case in cases}
+    assert flags == {
+        "meaning-asks-where-it-shows-up": (JourneyStepName.MEANING, False),
+        "meaning-named-places-flags-the-check": (JourneyStepName.MEANING, True),
+        "origins-not-wanted-flags-the-check": (JourneyStepName.ORIGINS, True),
+        "costs-and-gains-one-side-does-not-flag": (
+            JourneyStepName.COSTS_AND_GAINS,
+            False,
+        ),
+        "what-i-see-now-own-words-flags-the-check": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            True,
+        ),
+        "what-i-see-now-never-says-it-for-them": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            False,
+        ),
+    }
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
 def test_the_step_check_cases_cover_every_result() -> None:
     cases: list[StepCheckCase] = seeded(EvalName.STEP_CHECK)
 
@@ -209,6 +235,30 @@ def test_the_step_check_cases_cover_every_result() -> None:
         ),
         "validate-revised": (JourneyStepName.VALIDATE, StepCheckResult.REVISED),
         "validate-rejected": (JourneyStepName.VALIDATE, StepCheckResult.REJECTED),
+        "meaning-reached-with-a-real-place": (
+            JourneyStepName.MEANING,
+            StepCheckResult.REACHED,
+        ),
+        "meaning-only-agrees-in-general": (
+            JourneyStepName.MEANING,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "origins-skipped-when-they-would-rather-not": (
+            JourneyStepName.ORIGINS,
+            StepCheckResult.SKIPPED,
+        ),
+        "costs-and-gains-only-one-side": (
+            JourneyStepName.COSTS_AND_GAINS,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "what-i-see-now-in-their-own-words": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            StepCheckResult.REACHED,
+        ),
+        "what-i-see-now-only-agrees": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            StepCheckResult.NOT_REACHED,
+        ),
     }
     for case in cases:
         assert not case.messages[-1].from_person, case.id

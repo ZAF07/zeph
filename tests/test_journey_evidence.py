@@ -28,7 +28,7 @@ NOTE = "names who it happens with: Dave and their mum"
 def meaning_reached_with_a_note(world: World) -> None:
     """Take the Meaning step, have the User answer it, and judge it reached."""
     started(world)
-    take_step(world, raised_by_user=False)
+    take_step(world)
     send(world.client, world.chat_model, world.clock, THEIR_WORDS)
     end_now(
         world,

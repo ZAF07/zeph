@@ -18,6 +18,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "gap_match", label: "Gap Match" },
   { id: "casual_planner", label: "Casual Planner" },
   { id: "understand_stage_planner", label: "Understand Stage Planner" },
+  { id: "reflect_stage_planner", label: "Reflect Stage Planner" },
   { id: "step_check", label: "Step Check" },
   { id: "photo", label: "Photo" },
   { id: "reply", label: "Reply" },

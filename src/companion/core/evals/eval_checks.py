@@ -11,6 +11,7 @@ from companion.core.evals.cases import (
     read_observation_case,
     read_persona_case,
     read_photo_description_case,
+    read_reflect_planner_case,
     read_safeguard_case,
     read_settings_case,
     read_step_check_case,
@@ -36,6 +37,9 @@ from companion.core.evals.observation_eval import check_observation_case
 from companion.core.evals.persona_eval import check_persona_case
 from companion.core.evals.photo_description_eval import check_photo_description_case
 from companion.core.evals.ports import EvalCompanion
+from companion.core.evals.reflect_planner_eval import (
+    check_reflect_planner_case,
+)
 from companion.core.evals.safeguard_eval import check_safeguard_case
 from companion.core.evals.settings_eval import check_settings_case
 from companion.core.evals.understand_planner_eval import (
@@ -137,6 +141,9 @@ CHECKERS: dict[EvalName, CaseChecker] = {
         read_understand_planner_case, check_understand_planner_case
     ),
     EvalName.STEP_CHECK: checker(read_step_check_case, check_step_check_case),
+    EvalName.REFLECT_STAGE_PLANNER: checker(
+        read_reflect_planner_case, check_reflect_planner_case
+    ),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -154,6 +161,7 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.CONVERSATION_DIRECTOR: read_conversation_director_case,
     EvalName.UNDERSTAND_STAGE_PLANNER: read_understand_planner_case,
     EvalName.STEP_CHECK: read_step_check_case,
+    EvalName.REFLECT_STAGE_PLANNER: read_reflect_planner_case,
 }
 
 
