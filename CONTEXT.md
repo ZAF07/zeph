@@ -353,8 +353,14 @@ _Avoid_: Self-assessment, validation
 The three things a User must show, in their own words, before a Formulation is recognised: they understand it, they recognise it in their own experiences, and they can connect it to specific behaviours, thoughts or emotions.
 _Avoid_: Agreement, confirmation
 
+**Gap Match**:
+The check, after each reply, of whether what the User just said fills a gap in one of their Journeys that the reply wasn't working on. Most messages are near no gap and are not checked further. It only ever writes Gap notes.
+*(Built 8 Dec 2026, conversation-director issue 06: an Understand Journey's gaps are its Formulation's missing evidence and exploration questions; a Reflect or Act Journey's gap is its current step's goal. Each sentence of the User's latest texts is compared by meaning with each gap, against an Admin-set closeness bar; only a gap that close is judged by the model, and only words that answer what that gap asks fill it.)*
+_Avoid_: Matching, gap filling (it decides nothing about steps)
+
 **Gap note**:
-Something a User said outside a Journey that fills a gap in one (missing evidence or what a step still needs), kept with their exact words and the Conversation around them.
+Something a User said outside a Journey that fills a gap in one (missing evidence or what a step still needs), kept with their exact words and the Conversation around them. It never moves a step or a status: the next reply's Understanding and Director are told of it, once, as a reason to switch to that Journey's stage, and at Conversation end it is evidence for the Observations, Formulations and Journey judging. It is never a reason on its own to judge a step Zeph didn't raise.
+*(Built 8 Dec 2026, conversation-director issue 06: kept as evidence with its context, as step outcomes are, so it outlives Message Retention and goes with Delete My Data and Account Deletion.)*
 _Avoid_: Observation (made at Conversation end), match
 
 **Drift**:

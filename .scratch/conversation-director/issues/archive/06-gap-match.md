@@ -1,6 +1,6 @@
 # 06 — Gap Match: casual chat fills Journey gaps
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: 03, 04
 
@@ -19,12 +19,12 @@ What the User says outside a Journey that fills one of its gaps is caught and ke
 
 ## Acceptance criteria
 
-- [ ] Seam 2: the closeness bar decides whether the call is made (test).
-- [ ] Seam 1: a casual message that answers a Formulation's missing evidence writes a Gap note with its context; the next Understanding and Director calls are shown it.
-- [ ] A casual message near no gap makes no Gap Match call (test).
-- [ ] Gap notes reach the Conversation-end steps as evidence (test on what the scripted calls received).
-- [ ] The bar and the Gap Match model are Admin-set; its step shows in the Model Call Log.
-- [ ] `/run`: in casual chat, say something that fills a Journey gap; the next reply's Director picks that stage, and the log shows Gap Match.
+- [x] Seam 2: the closeness bar decides whether the call is made (test).
+- [x] Seam 1: a casual message that answers a Formulation's missing evidence writes a Gap note with its context; the next Understanding and Director calls are shown it.
+- [x] A casual message near no gap makes no Gap Match call (test).
+- [x] Gap notes reach the Conversation-end steps as evidence (test on what the scripted calls received).
+- [x] The bar and the Gap Match model are Admin-set; its step shows in the Model Call Log.
+- [x] `/run`: in casual chat, say something that fills a Journey gap; the next reply's Director picks that stage, and the log shows Gap Match.
 
 ## Blocked by
 
@@ -96,3 +96,8 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 **`/code-review`**
 - Standards: fixed the docstring order in `_close_enough`, the duplicated "Stage on name" label (`stage_label`), unclear names (`context_size`, `filled_gap`), a long `match` (note keeping split into `_keep_notes`), and the three Conversation-end steps importing the service just to write notes (now `core/gap_notes.py`). Left as they are: the one-line "optional section" in each input builder (each sits in a different place); passing the written notes as text to the Understanding and Director (writing happens once, in `describe_gap_notes`, and keeps those steps free of the repositories); `GapNote` copying the gap's fields (it is a snapshot on purpose).
 - Spec: its findings are the choices listed above (Reflect/Act "what's missing", judging and Formulation only when they run anyway, which Journeys are matched, a partly sent reply). The `/run` criterion is now covered.
+
+## Completion
+
+- Completed: 2026-12-08
+- Commit: <to be filled in after merge>
