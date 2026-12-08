@@ -1,6 +1,6 @@
 # 06 — Gap Match: casual chat fills Journey gaps
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 03, 04
 

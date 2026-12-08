@@ -121,6 +121,7 @@ def describe_for_director(
     listed: Sequence[ListedJourney],
     names: Mapping[UUID, str],
     recent: RecentMessages,
+    gaps_filled: str = "",
 ) -> str:
     """Write what the Director is given.
 
@@ -135,19 +136,24 @@ def describe_for_director(
         listed: The Journeys it may pick.
         names: The Journeys' plain names, by ID.
         recent: The Recent Messages.
+        gaps_filled: The Journey gaps their words filled since their last
+            message, written out; "" for none.
 
     Returns:
-        The time, the Understanding, the current Direction, the earlier
-        Directions, the Journeys it may pick and the recent messages.
+        The time, the Understanding, any Journey gaps filled since their
+        last message, the current Direction, the earlier Directions, the
+        Journeys it may pick and the recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
     )
     journey_lines = "\n".join(describe_listed_journey(item) for item in listed)
+    gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
+        f"{gaps_section}"
         f"{describe_current_direction(earlier[-1] if earlier else None, names)}\n\n"
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
@@ -210,13 +216,19 @@ class ConversationDirector:
         snapshot: UserSnapshot,
         understanding: Understanding,
         recent: RecentMessages,
+        gaps_filled: str = "",
     ) -> DirectionRecord:
         """Pick and save the Direction for the reply to the newest Message.
+
+        A Journey gap their words filled since their last message is shown
+        to the Director as a reason to change to that Journey's stage.
 
         Args:
             snapshot: The User being answered.
             understanding: The Understanding of their latest message.
             recent: The Recent Messages, ending with the Message.
+            gaps_filled: The Journey gaps their words filled since their
+                last message, written out; "" for none.
 
         Returns:
             The saved Direction record.
@@ -242,7 +254,7 @@ class ConversationDirector:
             choice = DirectionChoice(Direction.CASUAL, None, reason)
         else:
             description = describe_for_director(
-                snapshot, understanding, earlier, listed, names, recent
+                snapshot, understanding, earlier, listed, names, recent, gaps_filled
             )
             asked = self._ask(snapshot, description, listed)
             choice = asked if asked is not None else fallback_choice(current, listed)

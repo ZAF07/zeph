@@ -108,6 +108,7 @@ def describe_message_for_understanding(
     portrait: str | None,
     earlier: Sequence[Understanding],
     recent: RecentMessages,
+    gaps_filled: str = "",
 ) -> str:
     """Write what the Understanding model is given about the Message.
 
@@ -120,19 +121,24 @@ def describe_message_for_understanding(
         earlier: This Conversation's earlier Understandings, oldest first.
         recent: The Recent Messages: every message from the last hours,
             across Conversations.
+        gaps_filled: The Journey gaps their words filled since their last
+            message, written out; "" for none.
 
     Returns:
-        The time, User Portrait, earlier Understandings, earlier messages
-        across Conversations and latest message.
+        The time, User Portrait, earlier Understandings, any Journey gaps
+        filled since their last message, earlier messages across
+        Conversations and latest message.
     """
     earlier_lines = "\n".join(
         format_earlier_understanding(understanding) for understanding in earlier
     )
+    gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"Their User Portrait:\n{portrait or 'Not written yet.'}\n\n"
         f"Earlier Understandings in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
+        f"{gaps_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
 
@@ -307,7 +313,11 @@ class UnderstandingService:
         self._clock = clock
 
     def understand(
-        self, snapshot: UserSnapshot, recent: RecentMessages, portrait: str | None
+        self,
+        snapshot: UserSnapshot,
+        recent: RecentMessages,
+        portrait: str | None,
+        gaps_filled: str = "",
     ) -> Understanding:
         """Make and save the Understanding of the Conversation's newest Message.
 
@@ -319,6 +329,8 @@ class UnderstandingService:
             snapshot: The User being answered.
             recent: The Recent Messages, ending with the Message.
             portrait: The User Portrait; None if it isn't written yet.
+            gaps_filled: The Journey gaps their words filled since their
+                last message, written out; "" for none.
 
         Returns:
             The saved Understanding.
@@ -329,7 +341,9 @@ class UnderstandingService:
         )
         model_form = self._ask(
             snapshot,
-            describe_message_for_understanding(snapshot, portrait, earlier, recent),
+            describe_message_for_understanding(
+                snapshot, portrait, earlier, recent, gaps_filled
+            ),
         )
         form = model_form if model_form is not None else fallback_form()
         understanding = Understanding(

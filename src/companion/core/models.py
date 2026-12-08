@@ -3122,6 +3122,78 @@ class EvidenceContext:
     note: str
 
 
+class GapKind(StrEnum):
+    """What a Journey gap is (ADR-0044).
+
+    An Understand Journey's gaps are its Formulation's missing evidence and
+    exploration questions; a Reflect or Act Journey's gap is its current
+    step's goal.
+    """
+
+    MISSING_EVIDENCE = "missing_evidence"
+    EXPLORATION_QUESTION = "exploration_question"
+    STEP_GOAL = "step_goal"
+
+
+@dataclass(frozen=True)
+class JourneyGap:
+    """Something a Journey still needs to hear from the User.
+
+    Attributes:
+        journey_id: The Journey it belongs to.
+        journey_step_id: The Journey's current step.
+        stage: The Journey's stage.
+        journey_name: The Journey's plain name, in the User's terms.
+        kind: What the gap is.
+        text: The gap, in words.
+    """
+
+    journey_id: UUID
+    journey_step_id: UUID
+    stage: JourneyStage
+    journey_name: str
+    kind: GapKind
+    text: str
+
+
+@dataclass(frozen=True)
+class GapNote:
+    """The User's words that filled a Journey gap, kept by the Gap Match.
+
+    It never moves a step or a status. It is shown to the next Understanding
+    and Director, and to the Conversation-end steps as evidence. The
+    context is a copy, so it outlives Message Retention; it goes with
+    Delete My Data and Account Deletion.
+
+    Attributes:
+        id: The note's ID.
+        user_id: The User it is about.
+        journey_id: The Journey whose gap it filled.
+        journey_step_id: The Journey's step when it was kept.
+        conversation_id: The Conversation the words were said in.
+        direction_id: The Direction record of the reply it came after;
+            None for none.
+        kind: What the gap was.
+        gap: The gap, in words, as it was then.
+        quote: The User's words, word for word.
+        context: The exchange around the quote and the note on what it
+            shows.
+        made_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    journey_step_id: UUID | None
+    conversation_id: UUID
+    direction_id: UUID | None
+    kind: GapKind
+    gap: str
+    quote: str
+    context: EvidenceContext
+    made_at: datetime
+
+
 @dataclass(frozen=True)
 class JourneyStep:
     """One step of a Journey: what Zeph wants to reach with the User.
@@ -3462,6 +3534,7 @@ class ModelStep(StrEnum):
     UNDERSTANDING = "understanding"
     CONVERSATION_DIRECTOR = "conversation_director"
     CASUAL_PLANNER = "casual_planner"
+    GAP_MATCH = "gap_match"
     REPLY = "reply"
     PHOTO = "photo"
     CHECK_IN = "check_in"

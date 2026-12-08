@@ -255,6 +255,10 @@ UNDERSTANDING_PROMPT = Setting("understanding_prompt", read_text)
 CONVERSATION_DIRECTOR_MODEL = Setting("conversation_director_model", read_text)
 CONVERSATION_DIRECTOR_THINKING = Setting("conversation_director_thinking", read_on_off)
 CONVERSATION_DIRECTOR_PROMPT = Setting("conversation_director_prompt", read_text)
+GAP_MATCH_MODEL = Setting("gap_match_model", read_text)
+GAP_MATCH_THINKING = Setting("gap_match_thinking", read_on_off)
+GAP_MATCH_PROMPT = Setting("gap_match_prompt", read_text)
+GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_number)
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
@@ -864,6 +868,29 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        GAP_MATCH_PROMPT.key,
+        "Gap Match prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Gap Match decides whether what the User just said fills "
+            "a gap in one of their Journeys. It runs after a reply is sent, "
+            "only when their words pass the Gap Match closeness bar."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        GAP_MATCH_MODEL.key,
+        "Gap Match model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        GAP_MATCH_THINKING.key,
+        "Gap Match thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         CASUAL_PLANNER_PROMPT.key,
         "Casual Planner prompt",
         SettingKind.TEXT,
@@ -1319,6 +1346,19 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "How many messages, both sides, are kept with each quote a Journey "
             "keeps as evidence: the message it answered and the ones just before "
             "and after. Later steps read them with the quote."
+        ),
+    ),
+    EditableSetting(
+        GAP_MATCH_CLOSENESS_PERCENT.key,
+        "Gap Match closeness bar",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=100,
+        hint=(
+            "How close in meaning, as a percent, the User’s latest texts must "
+            "be to a gap in one of their Journeys (missing evidence, an "
+            "exploration question or a step’s goal) for the Gap Match model to "
+            "be asked whether they filled it. Higher means fewer calls."
         ),
     ),
     EditableSetting(
@@ -2266,6 +2306,22 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             ExtraPromptGroup("Features", (REPLY_FEATURES_UNAVAILABLE_NOTE.key,)),
             ExtraPromptGroup("Stickers", (STICKER_TOOL_DESCRIPTION.key,)),
         ),
+    ),
+    CoreService(
+        name="Gap Match",
+        runs_when=(
+            "After a reply · only when the User’s words come close to a gap in "
+            "a Journey the reply wasn’t on"
+        ),
+        description=(
+            "Decides whether what the User just said fills a gap in one of "
+            "their Journeys, and keeps their words with the exchange around "
+            "them as a Gap note. It never moves a step. The next Understanding "
+            "and Conversation Director are shown it."
+        ),
+        prompt_key=GAP_MATCH_PROMPT.key,
+        model_key=GAP_MATCH_MODEL.key,
+        thinking_key=GAP_MATCH_THINKING.key,
     ),
     CoreService(
         name="Post-conversation processing",

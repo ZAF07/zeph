@@ -1628,3 +1628,43 @@ eval_model_calls = Table(
     Column("casual_plan_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
+
+gap_notes = Table(
+    "gap_notes",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("journey_step_id", Uuid),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "direction_id",
+        Uuid,
+        ForeignKey("directions.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("kind", Text, nullable=False),
+    Column("gap", Text, nullable=False),
+    Column("quote", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)

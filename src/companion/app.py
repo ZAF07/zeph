@@ -43,6 +43,7 @@ from companion.core.evals.setting_overrides import SettingOverrideService
 from companion.core.features import FeatureService
 from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.formulations import FormulationKeeper
+from companion.core.gap_match import GapMatcher
 from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
@@ -304,6 +305,12 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         director=ConversationDirector(
             repositories=dependencies.repositories,
             chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
+        gap_matcher=GapMatcher(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
         casual_planner=CasualPlanner(

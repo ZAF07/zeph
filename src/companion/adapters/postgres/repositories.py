@@ -32,6 +32,7 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
@@ -7608,6 +7609,7 @@ def _build_repositories(
         understandings=PostgresUnderstandingRepository(database),
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
+        gap_notes=PostgresGapNoteRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),

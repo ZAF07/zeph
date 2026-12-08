@@ -20,6 +20,8 @@ from companion.core.formulation_rules import (
     plan_statuses,
     strength_of,
 )
+from companion.core.gap_match import describe_gap_notes_for
+from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import missing_understand_journeys, plain_name_from
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import describe_thread, read_text
@@ -65,6 +67,11 @@ MOST_OBSERVATIONS_SHOWN = 20
 MOST_LINES_PER_LIST = 5
 CLOSEST_LIFE_THREADS = 5
 CLOSEST_DAY_SUMMARIES = 5
+MOST_GAP_NOTES_SHOWN = 10
+GAP_NOTES_ON_FORMULATION = (
+    "Gap notes on this Formulation: their words in casual chat that filled its "
+    f"missing evidence or exploration questions, {WITH_CONTEXT}"
+)
 NOT_ASSESSED_REASONING = "The Formulation step gave no assessment of it."
 STATUS_WORDS = {
     FormulationStatus.HYPOTHESISED: "hypothesised, not shared yet",
@@ -787,6 +794,7 @@ def describe_formulation_call(
     personal: PersonalEvidence,
     time_zone: str | None,
     tier: Tier,
+    gap_notes: str = "",
 ) -> str:
     """Write what the Formulation model is given for one call.
 
@@ -801,12 +809,14 @@ def describe_formulation_call(
         personal: What else Zeph knows about the User.
         time_zone: The User's IANA time zone, for the days.
         tier: The User's Tier.
+        gap_notes: The Gap notes on the Formulation's Journeys, written
+            out; "" for none.
 
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
         there is none), the Pattern's other Formulations, the knowledge
         entries that may be linked, the frameworks they come from, each
-        once, and the personal evidence.
+        once, the personal evidence and any Gap notes.
     """
     work = call.work
     so_far = (
@@ -820,6 +830,7 @@ def describe_formulation_call(
         f"[{number}] {format_knowledge_entry(entry, tier, step_reads=Tier.UNDERSTAND)}"
         for number, entry in call.knowledge_by_number.items()
     )
+    gaps_section = f"\n\n{gap_notes}" if gap_notes else ""
     return (
         f"The Pattern:\n{describe_pattern(work.pattern)}\n\n"
         f"Their Observations linked to this Pattern:\n"
@@ -831,6 +842,7 @@ def describe_formulation_call(
         f"The frameworks these entries come from:\n"
         f"{describe_frameworks(list(call.knowledge_by_number.values()))}\n\n"
         f"{describe_personal_evidence(personal, time_zone)}"
+        f"{gaps_section}"
     )
 
 
@@ -1021,6 +1033,7 @@ class FormulationKeeper:
                 self._gather_personal_evidence(user_id, remembered, embedding),
                 snapshot.user.time_zone,
                 snapshot.tier,
+                self._describe_gap_notes(snapshot, work.formulation),
             ),
         )
         if answer is None:
@@ -1030,6 +1043,35 @@ class FormulationKeeper:
         self._repositories.formulations.save_changes(plan_changes(answer, call, now))
         if work.formulation is None:
             self._repositories.patterns.mark_formulation_checked([work.pattern.id], now)
+
+    def _describe_gap_notes(
+        self, snapshot: UserSnapshot, formulation: Formulation | None
+    ) -> str:
+        """Write the newest Gap notes on a Formulation's Journeys.
+
+        Args:
+            snapshot: The User whose Formulation it is.
+            formulation: The Formulation being updated; None for a first one.
+
+        Returns:
+            Up to `MOST_GAP_NOTES_SHOWN` of the newest notes, oldest first,
+            each with its context; "" for none.
+        """
+        if formulation is None:
+            return ""
+        repositories = self._repositories
+        journey_ids = [
+            journey.id
+            for journey in repositories.journeys.list_for_user(snapshot.user.id)
+            if journey.formulation_id == formulation.id
+        ]
+        notes = repositories.gap_notes.list_for_journeys(journey_ids)
+        return describe_gap_notes_for(
+            repositories,
+            snapshot.user.id,
+            GAP_NOTES_ON_FORMULATION,
+            notes[-MOST_GAP_NOTES_SHOWN:],
+        )
 
     def _find_knowledge(
         self,

@@ -140,6 +140,10 @@ const settings: AdminSettings = {
     6,
     "How many messages, both sides, are kept with each quote a Journey keeps as evidence.",
   ),
+  gap_match_closeness_percent: seeded(
+    60,
+    "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
+  ),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",
@@ -496,6 +500,27 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       journey_evidence_context_messages: 8,
+    });
+  });
+
+  it("shows and saves the Gap Match closeness bar, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const bar = await screen.findByLabelText("Gap Match closeness bar");
+    expect(bar).toHaveValue(60);
+    expect(
+      screen.getByText(
+        "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(bar);
+    await user.type(bar, "70");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      gap_match_closeness_percent: 70,
     });
   });
 

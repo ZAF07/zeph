@@ -590,6 +590,25 @@ def director_answer(
     return json.dumps({"direction": direction, "journey": journey, "reason": reason})
 
 
+def gap_match_answer(*filled: tuple[int, str, str]) -> str:
+    """Write a Gap Match answer.
+
+    Args:
+        filled: Each gap filled, as its number, the quote and the note.
+
+    Returns:
+        The answer as JSON; none filled when given nothing.
+    """
+    return json.dumps(
+        {
+            "filled": [
+                {"gap": number, "quote": quote, "note": note}
+                for number, quote, note in filled
+            ]
+        }
+    )
+
+
 def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
@@ -748,6 +767,7 @@ class ScriptedChatModel:
         formulation_prompt: str = "",
         life_map_prompt: str = "",
         journey_judging_prompt: str = "",
+        gap_match_prompt: str = "",
         journey_follow_up_prompt: str = "",
         formulation_at_once_prompt: str = "",
     ) -> None:
@@ -779,6 +799,7 @@ class ScriptedChatModel:
             formulation_prompt: The instructions that mark a Formulation
                 call.
             life_map_prompt: The instructions that mark a Life Map call.
+            gap_match_prompt: The instructions that mark a Gap Match call.
             journey_judging_prompt: The instructions that mark a Journey
                 judging call.
             journey_follow_up_prompt: The prompt that ends a Journey
@@ -802,6 +823,7 @@ class ScriptedChatModel:
         self._pattern_answers: list[str | Exception] = []
         self._life_map_answers: list[str | Exception] = []
         self._journey_judging_answers: list[str | Exception] = []
+        self._gap_match_answers: list[str | Exception] = []
         self._journey_follow_up_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
         self._formulation_at_once_answers: list[str | Exception] = []
@@ -821,6 +843,7 @@ class ScriptedChatModel:
         self.pattern_prompt = pattern_prompt
         self.life_map_prompt = life_map_prompt
         self.journey_judging_prompt = journey_judging_prompt
+        self.gap_match_prompt = gap_match_prompt
         self.journey_follow_up_prompt = journey_follow_up_prompt
         self.formulation_prompt = formulation_prompt
         self.formulation_at_once_prompt = formulation_at_once_prompt
@@ -840,6 +863,7 @@ class ScriptedChatModel:
         self.pattern_calls: list[ChatModelCall] = []
         self.life_map_calls: list[ChatModelCall] = []
         self.journey_judging_calls: list[ChatModelCall] = []
+        self.gap_match_calls: list[ChatModelCall] = []
         self.journey_follow_up_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
         self.formulation_at_once_calls: list[ChatModelCall] = []
@@ -963,6 +987,15 @@ class ScriptedChatModel:
                 Journey judging calls should get them.
         """
         self._journey_judging_answers.extend(answers)
+
+    def script_gap_match(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Gap Match calls.
+
+        Args:
+            answers: The answers, e.g. from `gap_match_answer()`, or
+                failures to raise, in order.
+        """
+        self._gap_match_answers.extend(answers)
 
     def script_journey_follow_up(self, *answers: str | Exception) -> None:
         """Queue answers for the next Journey Follow-up calls.
@@ -1141,6 +1174,14 @@ class ScriptedChatModel:
                 self._journey_judging_answers.pop(0)
                 if self._journey_judging_answers
                 else json.dumps({"journeys": []})
+            )
+        elif self.gap_match_prompt and instructions == self.gap_match_prompt:
+            self.gap_match_calls.append(call)
+            self.call_order.append("gap_match")
+            answer = (
+                self._gap_match_answers.pop(0)
+                if self._gap_match_answers
+                else gap_match_answer()
             )
         elif self.journey_follow_up_prompt and instructions.endswith(
             self.journey_follow_up_prompt

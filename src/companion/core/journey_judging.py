@@ -26,7 +26,8 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_read import is_whole_number
-from companion.core.journey_evidence import evidence_context_for
+from companion.core.gap_match import describe_gap_notes_for
+from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journey_rules import (
     STEP_NAMES,
     JourneyLimits,
@@ -84,6 +85,11 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 TIME_FORMAT = "%Y-%m-%d %H:%M"
+
+GAP_NOTES_TO_JUDGE = (
+    "Gap notes: their words in casual chat in this Conversation that filled a "
+    f"gap in one of these Journeys, {WITH_CONTEXT}"
+)
 
 
 class JourneyAnswer(StrEnum):
@@ -331,6 +337,7 @@ def describe_items_to_judge(
     messages: list[ConversationMessage],
     snapshot: UserSnapshot,
     now: datetime,
+    gap_notes: str = "",
 ) -> str:
     """Write what the judging call is given.
 
@@ -339,17 +346,22 @@ def describe_items_to_judge(
         messages: The Conversation's messages, oldest first.
         snapshot: The User.
         now: The current time.
+        gap_notes: The Gap notes kept in the Conversation on the items'
+            Journeys, written out; "" for none.
 
     Returns:
-        The time where they are, the items, then the Conversation.
+        The time where they are, the items, any Gap notes, then the
+        Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
         describe_item(number, item, time_zone) for number, item in items.items()
     )
+    gaps_section = f"{gap_notes}\n\n" if gap_notes else ""
     return (
         f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"
         f"Journey items Zeph raised:\n{item_lines}\n\n"
+        f"{gaps_section}"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
 
@@ -821,6 +833,8 @@ class JourneyJudge:
         again and steps stay as they are. A step's outcome is kept only
         when it is the User's words, word for word from their messages, and
         is kept with the exchange around it and the note on what it shows.
+        The Gap notes kept in the Conversation on the Journeys judged are
+        shown as evidence; they never make a step judged on their own.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -850,8 +864,23 @@ class JourneyJudge:
             return
         items = {number: self._with_act_details(item) for number, item in items.items()}
         now = self._clock.now()
+        judged_journey_ids = {item.journey.id for item in items.values()}
+        gap_notes = describe_gap_notes_for(
+            repositories,
+            user_id,
+            GAP_NOTES_TO_JUDGE,
+            [
+                note
+                for note in repositories.gap_notes.list_for_conversation(
+                    conversation_id
+                )
+                if note.journey_id in judged_journey_ids
+            ],
+        )
         judgements = self._ask(
-            snapshot, describe_items_to_judge(items, messages, snapshot, now), items
+            snapshot,
+            describe_items_to_judge(items, messages, snapshot, now, gap_notes),
+            items,
         )
         if judgements is None:
             logger.warning("Journey judging gave no readable answer")

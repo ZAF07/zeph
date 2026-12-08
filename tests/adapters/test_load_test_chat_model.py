@@ -23,6 +23,7 @@ from companion.core.curiosities import (
     read_curiosity_keeping_answer,
 )
 from companion.core.direction_rules import DirectionChoice, read_director_choice
+from companion.core.gap_rules import read_gap_match_answer
 from companion.core.life_threads import read_thread_keeping_answer
 from companion.core.models import ChatLine, ChatRole, Direction, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
@@ -32,6 +33,7 @@ from companion.core.platform_settings import (
     CHECK_IN_PROMPT,
     CONVERSATION_DIRECTOR_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
+    GAP_MATCH_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -100,6 +102,7 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         shape_of(settings.get(CONVERSATION_DIRECTOR_PROMPT), settings)
         == CallShape.CONVERSATION_DIRECTOR
     )
+    assert shape_of(settings.get(GAP_MATCH_PROMPT), settings) == CallShape.GAP_MATCH
     assert (
         shape_of(f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}", settings)
         == CallShape.CASUAL_PLANNER
@@ -155,6 +158,7 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
     assert read_director_choice(keeping(CONVERSATION_DIRECTOR_PROMPT), []) == (
         DirectionChoice(Direction.CASUAL, None, "Load test.")
     )
+    assert read_gap_match_answer(keeping(GAP_MATCH_PROMPT), [], []) == []
     plan = ask(chat_model, f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}")
     assert read_casual_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
     decision = read_check_in_decision(

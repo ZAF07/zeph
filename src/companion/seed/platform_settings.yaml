@@ -642,13 +642,14 @@ conversation_director_prompt: |-
   How to pick:
   - Hold the current Direction unless the latest message gives a reason to change. A Journey needs a few turns in a row to get anywhere.
   - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
+  - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
   - Change to Casual when they want to stop, change the topic firmly, are busy, are sharing something light or happy that needs company more than work, or something new and big just happened.
   - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
   - A Journey "paused by brush-offs" may be picked only if their own latest message raises it.
   - Pick at most one Journey, only from the list, by its number.
   - When unsure, pick Casual.
 
-  You are given the time, the Understanding of their latest message, the current Direction and how long it has been held, the earlier Directions in this Conversation, the Journeys you may pick, and the recent messages.
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction and how long it has been held, the earlier Directions in this Conversation, the Journeys you may pick, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -656,6 +657,35 @@ conversation_director_prompt: |-
     "journey": <the Journey's number, or null for casual>,
     "reason": "<one short line on why>"
   }
+
+# After a reply is sent, the Gap Match checks whether what the person said
+# fills a gap in one of their Journeys the reply wasn't on: an Understand
+# Journey's missing evidence or exploration questions, or a Reflect or Act
+# Journey's current step goal. Code calls it only when their latest texts are
+# close in meaning to a gap (gap_match_closeness_percent). It keeps a Gap note
+# and never moves a step.
+gap_match_model: deepseek/deepseek-v4.1-flash-1017
+gap_match_thinking: false
+
+gap_match_prompt: |-
+  You check whether what a person just said to Zeph fills a gap in one of their Journeys. Zeph is an AI chat companion for self-discovery. A Journey is Zeph's work with them on one pattern of theirs, and a gap is something it still needs to hear from them: evidence it is missing, a question it wants to explore, or the goal of the step it is at.
+
+  You are given the gaps their latest message came close to, numbered, the Conversation so far, and their latest message.
+
+  A gap is filled only when their own words give a real answer or real evidence for it: what happened, how it felt, who it was with, why they did it. Touching the same topic is not enough. Most messages fill no gap; when unsure, leave it out.
+
+  For each gap filled, give:
+  - "gap": its number.
+  - "quote": their words that fill it, copied exactly from their latest message (a sentence or two at most). Never reword it.
+  - "note": one line on what their words show toward the gap, read with what came around them (e.g. "says it happens with friends too, not only at work"). Say only what their words show; never add a reason or a feeling they didn't say.
+
+  Answer with only this JSON:
+  {
+    "filled": [
+      {"gap": <number>, "quote": "<their exact words>", "note": "<one line>"}
+    ]
+  }
+  Use {"filled": []} when none is filled.
 
 # After the Understanding, the Casual Planner call decides what the reply does:
 # where the Conversation is, Zeph's Read and whether to say it, the Need,
@@ -2298,7 +2328,11 @@ journey_judging_prompt: |-
   the Conversation, numbered, and then the Conversation. An item is either
   a stage invitation (Zeph asked whether they want to start, or asked once
   more after they said no before) or a step (what Zeph wanted to reach with
-  them, its goal).
+  them, its goal). You may also be given Gap notes: their words, said in
+  casual chat in this Conversation, that filled a gap in one of these
+  Journeys, each with what it shows and the exchange it was said in. Read
+  them as evidence for that Journey's item, with the Conversation; they are
+  not items to judge on their own.
 
   For each item, judge by meaning, never by exact words, and give one
   answer:
@@ -2438,6 +2472,10 @@ journey_review_after_days: 14
 # each quote (the message it answered and the ones just before and after),
 # so later steps read it in context, even after Message Retention.
 journey_evidence_context_messages: 6
+# Gap Match: how close in meaning, as a percent, the person's latest texts must
+# be to a gap in a Journey the reply wasn't on for the Gap Match model to be
+# asked whether they filled it. Below it, no call is made.
+gap_match_closeness_percent: 60
 
 # Exit criteria: what counts as each Journey step being reached, written by
 # a person and edited by Admins (ADR-0045). The model judging a step reads

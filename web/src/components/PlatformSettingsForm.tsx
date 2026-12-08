@@ -367,6 +367,11 @@ const fieldSections: {
         label: "Messages kept around Journey evidence",
         unit: "messages",
       },
+      {
+        key: "gap_match_closeness_percent",
+        label: "Gap Match closeness bar",
+        unit: "%",
+      },
     ],
   },
   {

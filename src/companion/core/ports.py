@@ -36,6 +36,7 @@ from companion.core.models import (
     FeatureSwitch,
     Formulation,
     FormulationChanges,
+    GapNote,
     Helpline,
     HelplineDetails,
     Journey,
@@ -1107,6 +1108,40 @@ class DirectionRepository(Protocol):
 
         Returns:
             The records.
+        """
+        ...
+
+
+class GapNoteRepository(Protocol):
+    """Stores the Gap notes the Gap Match keeps."""
+
+    def add(self, note: GapNote) -> None:
+        """Save a Gap note.
+
+        Args:
+            note: The note to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[GapNote]:
+        """List the Gap notes kept in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The notes.
+        """
+        ...
+
+    def list_for_journeys(self, journey_ids: Sequence[UUID]) -> list[GapNote]:
+        """List the Gap notes kept on some Journeys, oldest first.
+
+        Args:
+            journey_ids: The Journeys' IDs.
+
+        Returns:
+            The notes.
         """
         ...
 
@@ -3524,6 +3559,7 @@ class Repositories:
     understandings: UnderstandingRepository
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
+    gap_notes: GapNoteRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository

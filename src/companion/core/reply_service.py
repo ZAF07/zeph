@@ -1,10 +1,13 @@
+import logging
 from dataclasses import replace
+from uuid import UUID
 
 from companion.core.act_ask import AskContext, DirectAsk
 from companion.core.casual_planner import CasualPlanner
 from companion.core.conversation_director import ConversationDirector
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
+from companion.core.gap_match import GapMatcher
 from companion.core.journeys import JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import ThreadReminder
@@ -22,6 +25,8 @@ from companion.core.woven_check_ins import (
     format_woven_check_in_for_reply,
 )
 
+logger = logging.getLogger(__name__)
+
 
 class ReplyService:
     """Answers a connected User's Message, one step after another (ADR-0009).
@@ -31,7 +36,9 @@ class ReplyService:
     Recent Messages are read (every message from the last hours, across
     Conversations), which the Understanding, Director, Casual Planner and
     reply all see; then the Understanding reads what the User said, means,
-    feels and wants, deciding nothing; then the Conversation Director picks
+    feels and wants, deciding nothing (it and the Director are shown the
+    Journey gaps the User filled since their last message); then the
+    Conversation Director picks
     what the reply is for and keeps a Direction record (until the Stage
     Planners are built, every Direction is planned by the Casual Planner);
     then the Companion is reminded of the User's
@@ -51,7 +58,9 @@ class ReplyService:
     step it took is kept. When an Act Tier User asks for help directly,
     what the reply does about it (a Formulation made at once, its
     Observation, a Journey) is worked out before the reply is written and
-    kept once it is sent. A struggling
+    kept once it is sent. Once the reply is sent, the Gap Match keeps a Gap
+    note for each gap in a Journey the reply wasn't on that the User's
+    latest texts filled. A struggling
     User is offered none of their Shared Photos back unless they asked for
     one.
     Every step reads the User from the same snapshot.
@@ -75,6 +84,7 @@ class ReplyService:
         model_call_log: ModelCallLog,
         journey_steering: JourneySteering,
         direct_ask: DirectAsk,
+        gap_matcher: GapMatcher,
     ) -> None:
         """Set up the service.
 
@@ -104,6 +114,9 @@ class ReplyService:
                 and keeps the one it took.
             direct_ask: Works out what a reply does when an Act Tier User
                 asks for help, before it is written, and keeps it once sent.
+            gap_matcher: Shows the Understanding and Director the Journey
+                gaps the User filled since their last message, and keeps
+                Gap notes once each reply is sent.
         """
         self._reply_gate = reply_gate
         self._conversations = conversations
@@ -121,6 +134,7 @@ class ReplyService:
         self._model_call_log = model_call_log
         self._journey_steering = journey_steering
         self._direct_ask = direct_ask
+        self._gap_matcher = gap_matcher
 
     def handle(
         self, message: MessageToAnswer, snapshot: UserSnapshot, attempt: ReplyAttempt
@@ -154,11 +168,14 @@ class ReplyService:
             return
         saved_memory = self._memory_retrieval.read(snapshot)
         recent = self._recent_messages.read(snapshot, message.conversation_id)
+        gaps_filled = self._gap_matcher.filled_since_last_message(
+            snapshot, message.conversation_id
+        )
         understanding = self._understanding.understand(
-            snapshot, recent, saved_memory.portrait
+            snapshot, recent, saved_memory.portrait, gaps_filled
         )
         attempt.raise_if_dropped()
-        self._director.direct(snapshot, understanding, recent)
+        self._director.direct(snapshot, understanding, recent, gaps_filled)
         attempt.raise_if_dropped()
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means
@@ -270,8 +287,23 @@ class ReplyService:
         curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts
         )
-        if planned.shape is None or not plan.curiosities:
-            return
-        shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))
-        if shape != planned.shape:
-            self._model_call_log.record_casual_plan_shape(snapshot, shape)
+        if planned.shape is not None and plan.curiosities:
+            shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))
+            if shape != planned.shape:
+                self._model_call_log.record_casual_plan_shape(snapshot, shape)
+        self._match_gaps(snapshot, message.conversation_id)
+
+    def _match_gaps(self, snapshot: UserSnapshot, conversation_id: UUID) -> None:
+        """Keep Gap notes for what the User just said, once the reply is sent.
+
+        It runs on the User's line of replies, so their next Message waits
+        for it. A failure is logged, never raised, since the reply is sent.
+
+        Args:
+            snapshot: The User who was just answered.
+            conversation_id: The Conversation the reply was sent in.
+        """
+        try:
+            self._gap_matcher.match(snapshot, conversation_id)
+        except Exception:
+            logger.exception("The Gap Match failed; keeping no Gap notes")

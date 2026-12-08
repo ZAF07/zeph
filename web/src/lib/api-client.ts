@@ -780,6 +780,7 @@ export type ModelStep =
   | "safeguard"
   | "understanding"
   | "conversation_director"
+  | "gap_match"
   | "casual_planner"
   | "reply"
   | "photo"
