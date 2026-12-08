@@ -39,3 +39,11 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 - `core/journey_evidence.py`: `evidence_context_for(messages, quote, note, size)` builds it from the Conversation (it finds the User's latest message holding the quote word for word, else gives None, so it doubles as the word-for-word check); `describe_evidence(label, quote, context)` writes it for a model, or marks it "no context"; `WITH_CONTEXT` is the shared heading phrase.
 - The size is the Platform Setting `journey_evidence_context_messages` (6). The model gives the one-line note itself, as Journey judging's `note` does.
 - Recognition points are a new place to keep it: each point's quote with its `EvidenceContext`; test that Message Retention leaves it and Delete My Data and Account Deletion remove it, as issue 04 did.
+
+## Notes from issue 05 (8 Dec 2026)
+
+Built for you to extend (archive/05-understand-stage-planner-and-step-check.md):
+- `core/understand_planner.py` already plans at Recognise (the step aim and the hypothesis reach the Reply Brief). `core/step_check.py` makes **no call** when Recognise is flagged: `needs_model_call` in `core/step_check_rules.py` lists only Share and Validate, with their allowed results in `RESULTS_BY_STEP`. Add Recognise there, with results for the Recognition points.
+- A Validate "recognised" reaches Validate with the quote and context (`validate_recognised`), so Recognise is next; the Formulation stays Exploring. Setting Supported and relevant (3 points + 3 Observations), Home's recognised section and the Reflect invitation are yours.
+- Evidence: use `evidence_for` (word-for-word check, keeps the exchange and note); store it the same way.
+- The final sweep never reaches Validate (only the Step Check can); decide the same for Recognise in `left_to_the_step_check` (`core/journey_judging.py`). Only Share and Validate are kept as Journey asks today (`ASKED_STEPS` in `core/understand_planner.py`).
