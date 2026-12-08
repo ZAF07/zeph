@@ -320,14 +320,16 @@ _Avoid_: Aim (the Curiosity's kind), reason
 
 ### Conversation Director
 
-*(Agreed 8 Dec 2026, ADR-0044 and ADR-0045. Not built yet. Full decisions: `.scratch/conversation-director/GRILL.md`.)*
+*(Agreed 8 Dec 2026, ADR-0044 and ADR-0045. Being built issue by issue; built parts are marked. Full decisions: `.scratch/conversation-director/GRILL.md`.)*
 
 **Conversation Director**:
 The step after the Understanding that picks the Direction for the next reply, and only that; it holds the current Direction unless the Understanding gives it a reason to change.
+*(Built 8 Dec 2026, issue 03: one small model call after the Understanding, `conversation_director_prompt`. Code lists the Journeys it may pick (plain name, stage, step, status, ready or invited, never step details) and goes Casual without asking it when the User is struggling, the Safeguard was set off in the Conversation, or no Journey can be picked. A failed call keeps the current Direction while its Journey is still listed. Until the Stage Planners are built, every Direction is planned by the Casual Planner.)*
 _Avoid_: Router, orchestrator, mode switch
 
 **Direction**:
 What a reply is for: **Casual** (getting to know the User, filling their Life Map, keeping them company) or one Journey stage for one Journey (**Understand**, **Reflect** or **Act**).
+Each reply's Direction is kept as a **Direction record**: the Direction, its Journey, the reason, how many replies in a row it was held, the drift count and whether the Director was asked. *(Built 8 Dec 2026, issue 03.)*
 _Avoid_: Mode, track, intent
 
 **Planner**:
