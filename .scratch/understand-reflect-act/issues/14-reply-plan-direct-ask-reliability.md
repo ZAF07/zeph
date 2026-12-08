@@ -33,3 +33,5 @@ Find out why it is missed and fix it: prompt wording, what the Reply Plan is sho
 - Code pointers: `core/act_ask.py` (section, reading, `describe_earlier_act_ask`), `core/reply_plan.py`, the `### act_ask` section of `reply_plan_prompt`.
 
 ## Comments
+
+- 8 Dec 2026: Likely superseded by the Conversation Director release (`.scratch/conversation-director/`): the Direct ask moves from the Reply Plan to the Act Stage Planner. Conversation Director issue 09 checks whether this is covered and says so in its Comments. Don't work this on the old Reply Plan; close or re-file based on issue 09's finding.

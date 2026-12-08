@@ -39,3 +39,5 @@ In /run it skipped the step 3 times out of 4. Each time it was shown the step an
 ## Comments
 
 - 6 Dec 2026: issue 12 is the wider form of this (the Reply Plan passes over Journey invitations and steps when a Life Map Curiosity is due). Diagnose them together.
+
+- 8 Dec 2026: Likely superseded by the Conversation Director release (`.scratch/conversation-director/`, ADR-0044/0045): the Reply Plan is replaced by the Director and Stage Planners, and steps exit through a Step Check. Don't fix it on the old Reply Plan. After that release, re-test this repro; close as wontfix if it no longer happens, otherwise re-file against the Stage Planners.
