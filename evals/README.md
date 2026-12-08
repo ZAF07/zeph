@@ -158,13 +158,23 @@ There are fourteen:
   words asked for and none it must not (e.g. never the possible reason at
   Explore). A case makes one planner call.
 - **Step Check**: each case is a made-up Formulation whose Understand
-  Journey is at Share or Validate, and a Conversation ending with the reply
-  Zeph just sent. It is written the way the Step Check is given it, with
+  Journey is at Share or Validate, or whose Reflect Journey is at one
+  Reflect step, and a Conversation ending with the reply Zeph just sent. It is written the way the Step Check is given it, with
   the step's Exit criteria, and the real Step Check call runs alone on it.
   No judge: code reads the verdict as the reply path does and checks the
-  result (Share: reached or not; Validate: recognised, revised, rejected or
-  not reached) and, unless not reached, that its quote is found word for
-  word in one of the User's messages. A case makes one Step Check call.
+  result (Share and Reflect steps: reached or not, Origins and Links also
+  skipped; Validate: recognised, revised, rejected or not reached) and,
+  unless not reached, that its quote is found word for word in one of the
+  User's messages. A case makes one Step Check call.
+- **Reflect Stage Planner**: each case is a made-up Formulation the User
+  recognised (its possible reason and plain name) whose Reflect Journey is
+  at one step (Meaning, Origins, Costs and gains, Links or What I see now),
+  and the recent messages. It is written the way the reply path writes it
+  for the planner, and the real planner call runs alone on it with its
+  prompt, model and the Reflect stage's Moves. No judge: code checks
+  whether it flags the step for the Step Check, and that the step aim holds
+  one of the words asked for and none it must not. A case makes one planner
+  call.
 
 
 ## Where they run
@@ -347,6 +357,7 @@ time, the Judge's reason for each rule, and for a failed case what happened.
 - **Step Check**: "Judges recognised" (or the result expected) with the
   result and quote it gave, then "Quotes their own words". A failed case
   notes the Conversation and the Step Check's answer.
+- **Reflect Stage Planner**: as the Understand Stage Planner's.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 

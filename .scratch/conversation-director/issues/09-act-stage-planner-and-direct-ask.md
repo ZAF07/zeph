@@ -49,3 +49,13 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 - `EvidenceContext` (the exchange and the note) and `ExchangeMessage` in `core/models.py`. A step outcome keeps it in `journey_steps.outcome_context` (JSON, a copy, so it outlives Message Retention).
 - `core/journey_evidence.py`: `evidence_context_for(messages, quote, note, size)` builds it from the Conversation (it finds the User's latest message holding the quote word for word, else gives None, so it doubles as the word-for-word check); `describe_evidence(label, quote, context)` writes it for a model, or marks it "no context"; `WITH_CONTEXT` is the shared heading phrase.
 - The size is the Platform Setting `journey_evidence_context_messages` (6). The model gives the one-line note itself, as Journey judging's `note` does.
+
+## Notes from issue 08 (8 Dec 2026)
+
+Built for you to copy (archive/08-reflect-stage-planner.md):
+- `core/reflect_planner.py` is the second Stage Planner. The reply path picks a planner by Direction in `ReplyService._stage_planners()`; add Act there.
+- **Keeping the step:** don't write a new record. Take the step's terms from `journey_rules.step_terms_of` (agreed time come or to come, Check-in Pause, only if they raise it), show them with `journeys.step_notes`, and keep the step with `JourneySteering.record_taken`, as `ReflectStagePlanner.record_after_reply` does. Then woven Follow-ups, user-raised asks and lifted brush-off pauses keep working. To take Act steps off the Casual Planner, add Act to the Reflect check in `offered_step_of`.
+- **Weekly cap** counts a Journey once per Conversation (`zeph_asks_this_week` with each step's Journey).
+- **Step Check:** `StepCheck.check` routes a Reflect Journey to `_check_reflect`; add Act beside it. Allowed results per step are in `RESULTS_BY_STEP` (`core/step_check_rules.py`). Conversation-end judging now leaves reached and skipped steps alone.
+- **Eval:** `core/evals/reflect_planner_eval.py` reuses the Understand eval's helpers; `understand_planner_eval.journey_at` builds a Journey of any stage at a step. The Reflect planner's model call is one shared function (`ask_reflect_stage_planner_model`) used by the reply path and the Eval; do the same for Act.
+- `core/understand_planner.py` holds the shared Stage Planner parts for now (see issue 12's Comments).
