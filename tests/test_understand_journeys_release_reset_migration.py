@@ -9,7 +9,7 @@ from tests.conftest import SEED_FILE
 from tests.fakes import FakeEmbedder
 from tests.knowledge_base_helpers import publish_breath_entry
 from tests.test_curiosity_goals import store_prompts
-from tests.test_formulations_migration import add_user_with_a_pattern
+from tests.test_formulations_migration import EMBEDDING, add_user_with_a_pattern
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
@@ -116,6 +116,41 @@ def add_journey_data(engine: Engine, user_id: str, formulation_id: str) -> None:
         formulation_id=formulation_id,
         user_id=user_id,
     )
+    observation_id = str(uuid4())
+    run(
+        engine,
+        "INSERT INTO observations (id, user_id, type, description, source_excerpt, "
+        "embedding, created_at) VALUES (:id, :user_id, 'behaviour', 'Said yes.', "
+        "'I said yes like always', CAST(:embedding AS vector), now())",
+        id=observation_id,
+        user_id=user_id,
+        embedding=EMBEDDING,
+    )
+    run(
+        engine,
+        "INSERT INTO formulation_evidence (id, formulation_id, observation_id, "
+        "stance, reasoning, created_at) VALUES (gen_random_uuid(), "
+        ":formulation_id, :observation_id, 'supports', 'Their words.', now())",
+        formulation_id=formulation_id,
+        observation_id=observation_id,
+    )
+    old_understand_id = str(uuid4())
+    run(
+        engine,
+        "INSERT INTO journeys (id, user_id, stage, status, observation_id, "
+        "created_at, updated_at) VALUES (:id, :user_id, 'understand', 'active', "
+        ":observation_id, now(), now())",
+        id=old_understand_id,
+        user_id=user_id,
+        observation_id=observation_id,
+    )
+    run(
+        engine,
+        "INSERT INTO journey_steps (id, journey_id, position, stage, step, status, "
+        "goal, updated_at) VALUES (gen_random_uuid(), :journey_id, 0, 'understand', "
+        "'start_understanding', 'in_progress', 'Whether they want to.', now())",
+        journey_id=old_understand_id,
+    )
     for aim in ("share_formulation", "explore_formulation", "life_map"):
         run(
             engine,
@@ -219,6 +254,18 @@ def test_the_migration_wipes_exactly_the_journey_data_and_keeps_the_rest(
     assert (
         count(engine, "SELECT count(*) FROM journeys WHERE stage <> 'understand'") == 0
     )
+    assert (
+        count(engine, "SELECT count(*) FROM journeys WHERE formulation_id IS NULL") == 0
+    )
+    assert (
+        count(
+            engine,
+            "SELECT count(*) FROM journey_steps WHERE step = 'start_understanding'",
+        )
+        == 0
+    )
+    assert count(engine, "SELECT count(*) FROM observations") == 1
+    assert count(engine, "SELECT count(*) FROM formulation_evidence") == 1
     assert count(engine, "SELECT count(*) FROM journey_asks") == 0
     assert count(engine, "SELECT count(*) FROM journey_follow_ups") == 0
     assert count(engine, "SELECT count(*) FROM reflections") == 0

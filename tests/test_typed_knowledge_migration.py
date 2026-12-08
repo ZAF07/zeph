@@ -115,7 +115,10 @@ def test_an_existing_install_gets_typed_knowledge_and_keeps_what_it_has(
     assert set(version_after) - set(version_before) == NEW_COLUMNS
     assert all(version_after[column] is None for column in NEW_COLUMNS)
     assert {key: version_after[key] for key in version_before} == version_before
-    assert row_as_json(engine, "formulations", formulation_id) == formulation_before
+    formulation_after = row_as_json(engine, "formulations", formulation_id)
+    assert {
+        key: formulation_after[key] for key in formulation_before
+    } == formulation_before
     assert "knowledge_links" in inspect(engine).get_table_names()
     assert (
         stored_setting(engine, "reply_knowledge_intro")

@@ -2398,18 +2398,16 @@ journey_review_after_days: 14
 # rules: quotes word for word from the User's messages, and the Observation
 # floor for recognition.
 exit_criteria_explore: |-
-  Explore is reached when Zeph has enough from the User's own life to share this possible reason as a plausible idea, not a fact.
+  Explore is reached when Zeph has enough from the User's own life to share this possible reason as a plausible idea, not a fact. Code decides it with the "ready to share" rule:
+  - at least 2 Observations, things they said in their own words, support it;
+  - no Observation that goes against it is newer than its newest supporting one;
+  - its knowledge entry is still published;
+  - and the sharing limits allow it (one possible reason shared at a time, with a gap between shares).
 
-  Reached when all of these hold:
-  - Several things they said (at least the Observation floor code checks) support it, and fewer go against it.
-  - The support comes from more than one situation or moment in their life, not one story told twice.
-  - Zeph has asked about at least one of its missing pieces of evidence, or they answered one without being asked.
+  Support means what they actually said, never Zeph's guess about what they meant. A possible reason revised in Validate must meet this again before it is shared again.
 
-  Not reached when:
-  - The support is only Zeph's guess about what they meant, or rests on one message.
-  - What they said goes against it as much as it supports it.
+  Zeph never says the possible reason during Explore: it only asks about their life.
 
-  Zeph never says the possible reason during Explore. Code also applies the existing "ready to share" rule; this step is never reached by agreement alone.
 exit_criteria_share: |-
   Share is reached when the User has heard the possible reason, offered as a possibility.
 

@@ -358,7 +358,7 @@ def missing_understand_journeys(
         One new Understand Journey per Formulation that is not Set aside
         and has none, in the Formulations' order.
     """
-    with_one = {
+    formulation_ids_with_journey = {
         journey.formulation_id
         for journey in journeys
         if journey.stage == JourneyStage.UNDERSTAND
@@ -366,7 +366,7 @@ def missing_understand_journeys(
     return [
         journey
         for formulation in formulations
-        if formulation.id not in with_one
+        if formulation.id not in formulation_ids_with_journey
         and (journey := understand_journey_for(formulation, now)) is not None
     ]
 
@@ -392,31 +392,19 @@ def is_formulation_understand_journey(journey: Journey) -> bool:
 def plain_name_from(hypothesis: str) -> str:
     """Write a plain name for a Formulation from its hypothesis, with no model.
 
-    Used when the Formulation call gave none: the hypothesis's subject, with
-    any "They may" opening and the reason after "because" or a comma cut.
+    Used when the Formulation call gave none: the hypothesis's subject. The
+    reason after the first "because", "since", comma or semicolon is cut,
+    with any "They may" opening and the full stop.
 
     Args:
         hypothesis: The Formulation's hypothesis.
 
     Returns:
-        Its subject in lower case, at most a few words, with no full stop.
+        Its subject in lower case, at most `MOST_WORDS_IN_PLAIN_NAME` words.
     """
     subject = HYPOTHESIS_REASON.split(hypothesis.strip(), maxsplit=1)[0]
     subject = HYPOTHESIS_OPENING.sub("", subject).strip().rstrip(".")
     return " ".join(subject.split()[:MOST_WORDS_IN_PLAIN_NAME]).lower()
-
-
-def exit_criteria_of(step: JourneyStepName, settings: PlatformSettings) -> str:
-    """Read a step's Admin-written Exit criteria.
-
-    Args:
-        step: The step.
-        settings: The platform settings.
-
-    Returns:
-        What counts as the step being reached, in plain words.
-    """
-    return settings.get(EXIT_CRITERIA_SETTINGS[step])
 
 
 def practices_now_journey(

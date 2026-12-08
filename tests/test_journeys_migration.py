@@ -6,6 +6,7 @@ from sqlalchemy import Engine, text
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
 from tests.test_curiosity_goals import store_prompts
+from tests.test_moves_migration import upgrade_to
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
@@ -128,16 +129,17 @@ def test_existing_steps_are_neither_held_nor_waiting_after_the_follow_up_migrati
                     "'Where it shows up.', now(), now() FROM journeys"
                 )
             )
+        upgrade_to(database_url, "0145")
+        with engine.connect() as connection:
+            [step] = connection.execute(
+                text("SELECT follow_up_held, follow_up_retry_at FROM journey_steps")
+            ).all()
+            follow_ups = connection.execute(
+                text("SELECT count(*) FROM journey_follow_ups")
+            ).scalar_one()
     finally:
         migrate(database_url)
 
-    with engine.connect() as connection:
-        [step] = connection.execute(
-            text("SELECT follow_up_held, follow_up_retry_at FROM journey_steps")
-        ).all()
-        follow_ups = connection.execute(
-            text("SELECT count(*) FROM journey_follow_ups")
-        ).scalar_one()
     assert (step.follow_up_held, step.follow_up_retry_at) == (False, None)
     assert follow_ups == 0
 
