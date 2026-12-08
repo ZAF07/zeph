@@ -1167,8 +1167,8 @@
       name: "Your journey: Act stage"
       max_length: 30
       text: Act
-    - key: home.journey.step.start_understanding
-      name: "Your journey: Start understanding step"
+    - key: home.journey.step.explore
+      name: "Your journey: Explore step"
       max_length: 60
       text: looking at why, at the time you picked
     - key: home.journey.step.meaning

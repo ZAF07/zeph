@@ -1114,7 +1114,7 @@ reply_plan_prompt: |-
 
   - `case`: "no_formulation" when none of your theories shown is on their topic; "open_formulations" when one is.
   - The first time they ask, choose nothing (`understand` null, `practices_now` false, `theory` null): the reply offers them the choice, in the spirit of that case's example lines.
-  - When they answer it (an earlier Reply Plan in this Conversation shows "Offered them the choice"), always fill `act_ask` again with their choice, even when you also ask them something: that is the only way a possible reason is made, a time is kept or practices are started. `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Start understanding" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
+  - When they answer it (an earlier Reply Plan in this Conversation shows "Offered them the choice"), always fill `act_ask` again with their choice, even when you also ask them something: that is the only way a possible reason is made, a time is kept or practices are started. `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Explore" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
   - `quote`: their exact words describing what they want help with, copied character for character from one of their own texts. `about`: the same in one plain sentence about them ("They say yes to everyone, even when they don't want to."). `observation_type`: experience, behaviour, emotion, belief, value, preference or intention.
 
   Never a sales pitch, and never while they are upset: listen first.
@@ -1929,6 +1929,10 @@ formulation_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way
        to see it"). No labels, no clinical terms, no diagnosis
+     - "plain_name": a short name for it in their own terms, 2 to 6
+       words, lower case, the way they would say it about themselves
+       ("saying yes to everyone", "going quiet when upset"). No labels,
+       no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that
@@ -1953,6 +1957,7 @@ formulation_prompt: |-
     "formulation": {
       "knowledge": <number>,
       "hypothesis": "...",
+      "plain_name": "...",
       "reasoning": "...",
       "evidence": [
         {"observation": <number>,
@@ -1963,7 +1968,8 @@ formulation_prompt: |-
       "exploration_questions": ["..."]
     },
     "competing": [
-      {"knowledge": <number>, "hypothesis": "...", "reasoning": "...",
+      {"knowledge": <number>, "hypothesis": "...", "plain_name": "...",
+       "reasoning": "...",
        "evidence": [...], "missing_evidence": ["..."],
        "exploration_questions": ["..."]}
     ]
@@ -2010,6 +2016,10 @@ formulation_at_once_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way to
        see it"). No labels, no clinical terms, no diagnosis
+     - "plain_name": a short name for it in their own terms, 2 to 6
+       words, lower case, the way they would say it about themselves
+       ("saying yes to everyone", "going quiet when upset"). No labels,
+       no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that would
@@ -2029,6 +2039,7 @@ formulation_at_once_prompt: |-
     "formulation": {
       "knowledge": <number>,
       "hypothesis": "...",
+      "plain_name": "...",
       "reasoning": "...",
       "missing_evidence": ["..."],
       "exploration_questions": ["..."]
@@ -2380,6 +2391,107 @@ journey_pause_after_no_days: 30
 journey_origins_closeness_percent: 60
 # Days after a User agrees their Change Plan that Zeph follows up to review it.
 journey_review_after_days: 14
+
+# Exit criteria: what counts as each Journey step being reached, written by
+# a person and edited by Admins (ADR-0045). The model judging a step reads
+# the step's criteria and never its own idea. Code keeps only the hard
+# rules: quotes word for word from the User's messages, and the Observation
+# floor for recognition.
+exit_criteria_explore: |-
+  Explore is reached when Zeph has enough from the User's own life to share this possible reason as a plausible idea, not a fact.
+
+  Reached when all of these hold:
+  - Several things they said (at least the Observation floor code checks) support it, and fewer go against it.
+  - The support comes from more than one situation or moment in their life, not one story told twice.
+  - Zeph has asked about at least one of its missing pieces of evidence, or they answered one without being asked.
+
+  Not reached when:
+  - The support is only Zeph's guess about what they meant, or rests on one message.
+  - What they said goes against it as much as it supports it.
+
+  Zeph never says the possible reason during Explore. Code also applies the existing "ready to share" rule; this step is never reached by agreement alone.
+exit_criteria_share: |-
+  Share is reached when the User has heard the possible reason, offered as a possibility.
+
+  Reached when all of these hold:
+  - Zeph asked first whether they wanted to hear its theory, and they said yes (now, or at the time they picked).
+  - Zeph then said the possible reason plainly, as something that might fit, never as a fact or a diagnosis.
+  - They had a chance to answer it.
+
+  Not reached when:
+  - They said "not now", gave a time, said no, or brushed it off: those follow the invitation rules instead.
+  - Zeph hinted at it but never said it.
+
+  How they take it is judged in Validate, not here.
+exit_criteria_validate: |-
+  Validate is reached when the User and Zeph have checked the possible reason against their own experiences and it ends one of three ways. Judge which, from their own words:
+
+  - Recognised: they say, in their own words, that it fits, and tie it to at least one real moment of their life. A bare "yes", "that's me" or "makes sense" is not enough on its own: Validate then stays open.
+  - Revised: the why is close but some of it doesn't fit. Note what doesn't fit, in their own words, quoted word for word. Zeph will rewrite it and come back to it.
+  - Rejected: they say clearly it isn't them, and keep saying so after Zeph checked once. A single "hmm, not sure" is not a rejection.
+
+  Not reached when they are unsure, want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+exit_criteria_recognise: |-
+  Recognise is reached only when the User shows all three Recognition points, each in their own words, quoted word for word from their messages. Points can be met across Conversations.
+
+  1. Understands it: they can say what the possible reason means in their own words, not by repeating Zeph's. E.g. "so I say yes because his being annoyed feels worse than losing my weekend".
+  2. Recognises it in their own experiences: they name at least one specific moment of their own life where it happened, with who, where or when. E.g. "like last week when my manager asked me to cover the weekend".
+  3. Can connect it to specific behaviours, thoughts or emotions: they link it to something they did, thought or felt at that moment. E.g. "I said yes before he even finished", "I couldn't stand that feeling".
+
+  What does NOT count, for any point:
+  - A bare "yes", "that's me", "true", "makes sense", "100%", or agreeing with what Zeph said.
+  - Zeph's own words read back to them, or a quote that only says "exactly".
+  - A general statement with no moment of their life ("I do that a lot").
+
+  Code also needs 3 or more supporting Observations before it is recognised.
+exit_criteria_meaning: |-
+  Meaning is reached when the User has said, in their own words, where this pattern shows up in their life: at least one specific person, place or moment where they notice it.
+
+  Not reached when they only agree it happens, speak in general ("all the time"), or repeat Zeph's words. Quote them word for word.
+exit_criteria_origins: |-
+  Origins is optional and gentle. It is reached when the User has said where they think the pattern came from, in their own words: a time, a person, a place or an experience in their past, however small.
+
+  It is skipped (not reached) when they avoid it, say they'd rather not go there, or change the subject: never push. "I don't know" is not reached; Zeph may offer one route, once.
+
+  Not reached when they only agree with a route Zeph offered without adding anything of their own. Quote them word for word.
+exit_criteria_costs_and_gains: |-
+  Costs and gains is reached when the User has named, in their own words, both:
+  - at least one thing the pattern gives them (what it protects them from, or what it gets them), and
+  - at least one thing it costs them.
+
+  Not reached when only one side is named, or they only agree with costs and gains Zeph suggested. Quote them word for word.
+exit_criteria_links: |-
+  Links is reached when the User has said, in their own words, how this pattern ties to at least one other pattern they recognised: that they feed each other, come from the same place, or show up together.
+
+  Not reached when they only agree with a link Zeph suggested, or say they see no link (then it is skipped, not reached). Quote them word for word.
+exit_criteria_what_i_see_now: |-
+  What I see now is reached when the User has said, in their own words, what they now see about this pattern: a new understanding of it, of themselves, or of what they might do about it. This is kept as their Reflection.
+
+  Not reached when they only summarise what Zeph said, or say "yeah, I get it now" with nothing of their own. Quote the whole sentence or two word for word.
+exit_criteria_choose_a_change: |-
+  Choose a change is reached when the User has said, in their own words, one concrete thing they want to be different: what they'd do, think or feel instead, in a situation they named.
+
+  Not reached when it is vague ("be better"), more than one change at once with none chosen, or only agreeing with a change Zeph suggested. Quote them word for word.
+exit_criteria_pick_a_practice: |-
+  Pick a practice is reached when the User has chosen one practice from those Zeph offered, and every practice offered came from the published Knowledge shown (research-backed or established practice), never made up.
+
+  Not reached when they are still weighing options, said they'll think about it, or chose something not in the Knowledge shown.
+exit_criteria_plan: |-
+  Plan is reached when the User has agreed when, where and how often they will try the practice, specific enough to do (e.g. "Monday and Thursday evenings, at home, after dinner"), and the Follow-up times for each try.
+
+  Not reached when any of when, where or how often is missing or vague ("sometime this week").
+exit_criteria_try_and_follow_up: |-
+  Try and follow up is reached for one try when the User has said how that try went, in their own words: that they did it or didn't, and what happened or what got in the way.
+
+  Not reached when they only say "ok", "fine", or haven't tried yet. Quote them word for word.
+exit_criteria_review: |-
+  Review is reached when the User has said, in their own words, whether the practice is working, judged by meaning into one of:
+  - part of life: they do it without much effort now, and it helps;
+  - needs adjusting: it helps but something about the plan doesn't fit;
+  - not working: it doesn't help or doesn't fit their life;
+  - unsure.
+
+  Not reached when they haven't said how it is going overall. Quote them word for word.
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.

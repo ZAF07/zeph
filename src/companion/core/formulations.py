@@ -20,6 +20,7 @@ from companion.core.formulation_rules import (
     plan_statuses,
     strength_of,
 )
+from companion.core.journey_rules import missing_understand_journeys, plain_name_from
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import describe_thread, read_text
 from companion.core.memory_retrieval import format_calendar_day, format_day
@@ -96,6 +97,7 @@ class Proposal:
         knowledge: The knowledge entry it links; None if it named none.
         names_unshown_knowledge: Whether it named an entry it wasn't shown.
         hypothesis: Why the Pattern might happen; None if not given.
+        plain_name: Its short name in the User's terms; None if not given.
         reasoning: How the evidence and knowledge lead there; None if not
             given.
         missing_evidence: What isn't known yet.
@@ -107,6 +109,7 @@ class Proposal:
     knowledge: KnowledgeEntry | None
     names_unshown_knowledge: bool
     hypothesis: str | None
+    plain_name: str | None
     reasoning: str | None
     missing_evidence: tuple[str, ...]
     exploration_questions: tuple[str, ...]
@@ -268,6 +271,7 @@ def read_proposal(
         knowledge=knowledge,
         names_unshown_knowledge=named is not None and knowledge is None,
         hypothesis=read_text(entry, "hypothesis"),
+        plain_name=read_text(entry, "plain_name"),
         reasoning=read_text(entry, "reasoning"),
         missing_evidence=read_text_list(entry, "missing_evidence"),
         exploration_questions=read_text_list(entry, "exploration_questions"),
@@ -363,7 +367,8 @@ def plan_new_formulation(
         now: When it is written.
 
     Returns:
-        The new Formulation, Hypothesised; None when it links no knowledge
+        The new Formulation, Hypothesised, named by the model or else by
+        code from its hypothesis; None when it links no knowledge
         entry or one the model wasn't shown, has no hypothesis or
         reasoning, has no supporting Observation, or more Observations
         contradict it than support it.
@@ -391,6 +396,7 @@ def plan_new_formulation(
         status=FormulationStatus.HYPOTHESISED,
         created_at=now,
         updated_at=now,
+        plain_name=proposal.plain_name or plain_name_from(proposal.hypothesis),
     )
 
 
@@ -402,8 +408,8 @@ def plan_update(
 ) -> tuple[Formulation, list[FormulationEvidence]]:
     """Turn the model's update of a Formulation into changes safe to save.
 
-    The knowledge link, hypothesis and reasoning stay as they were where
-    the model gave none. Only Observations not assessed before get an
+    The knowledge link, hypothesis, plain name and reasoning stay as they
+    were where the model gave none. Only Observations not assessed before get an
     evidence link; one the model was shown and didn't assess is stored as
     unclear, so the same call isn't made again at every Conversation end.
 
@@ -430,6 +436,7 @@ def plan_update(
             else formulation.knowledge_version_id
         ),
         hypothesis=proposal.hypothesis or formulation.hypothesis,
+        plain_name=proposal.plain_name or formulation.plain_name,
         reasoning=proposal.reasoning or formulation.reasoning,
         missing_evidence=proposal.missing_evidence,
         exploration_questions=proposal.exploration_questions,
@@ -856,8 +863,9 @@ class FormulationKeeper:
     the published knowledge entries closest to the Pattern. One model call
     per Formulation then weighs competing explanations, assesses each
     Observation and updates the hypothesis, what is missing and what to
-    ask. Code refuses a link to an entry the model wasn't shown, and sets
-    every status and limit.
+    ask. Code refuses a link to an entry the model wasn't shown, sets
+    every status and limit, and makes each new Formulation's Understand
+    Journey (ADR-0045).
     """
 
     def __init__(
@@ -913,7 +921,8 @@ class FormulationKeeper:
     def _keep(self, snapshot: UserSnapshot, most_calls: int | None) -> None:
         """Make the Formulation calls asked for, then set every status.
 
-        A call that fails is logged and the others still run.
+        A call that fails is logged and the others still run. Each open
+        Formulation with no Understand Journey then gets one.
 
         Args:
             snapshot: The User whose Formulations to keep.
@@ -949,6 +958,7 @@ class FormulationKeeper:
             except Exception:
                 logger.exception("A Formulation call failed")
         self._set_statuses(snapshot)
+        self._make_understand_journeys(snapshot)
 
     def _work_on(
         self,
@@ -1127,6 +1137,21 @@ class FormulationKeeper:
         )
         if changed:
             formulations.update_statuses(changed)
+
+    def _make_understand_journeys(self, snapshot: UserSnapshot) -> None:
+        """Make the Understand Journey of each open Formulation that has none.
+
+        Args:
+            snapshot: The User whose Formulations they are.
+        """
+        user_id = snapshot.user.id
+        journeys = self._repositories.journeys
+        for journey in missing_understand_journeys(
+            self._repositories.formulations.list_for_user(user_id),
+            journeys.list_for_user(user_id),
+            self._clock.now(),
+        ):
+            journeys.save(journey)
 
     def _ask(
         self, snapshot: UserSnapshot, description: str

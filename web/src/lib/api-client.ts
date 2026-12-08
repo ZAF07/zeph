@@ -444,7 +444,10 @@ export type JourneyStage = "understand" | "reflect" | "act";
 
 /** A fixed step of a Journey. */
 export type JourneyStepName =
-  | "start_understanding"
+  | "explore"
+  | "share"
+  | "validate"
+  | "recognise"
   | "meaning"
   | "origins"
   | "costs_and_gains"

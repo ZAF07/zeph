@@ -682,6 +682,7 @@ formulations = Table(
     Column("reacted_at", DateTime(timezone=True)),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("brushed_off_at", DateTime(timezone=True)),
+    Column("plain_name", Text, nullable=False, server_default=""),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(

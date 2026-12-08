@@ -1450,6 +1450,8 @@ class Formulation:
             newest support it had then.
         brushed_off_at: When the User last brushed it off; None if they
             haven't.
+        plain_name: A short name for it in the User's own terms, e.g.
+            "saying yes to everyone"; names its Understand Journey.
     """
 
     id: UUID
@@ -1470,6 +1472,7 @@ class Formulation:
     reacted_at: datetime | None = None
     brush_offs: int = 0
     brushed_off_at: datetime | None = None
+    plain_name: str = ""
 
 
 class FormulationReaction(StrEnum):
@@ -3022,8 +3025,9 @@ class UserTierStatus:
 class JourneyStage(StrEnum):
     """A stage of a Journey: Understand, then Reflect, then Act.
 
-    An Understand Journey comes only from an Act Tier User asking for help
-    and choosing to look at why at a time they pick.
+    An Understand Journey is made with each Formulation (ADR-0045), or with
+    no Formulation when an Act Tier User asks for help and chooses to look
+    at why at a time they pick.
     """
 
     UNDERSTAND = "understand"
@@ -3048,7 +3052,10 @@ class JourneyStatus(StrEnum):
 class JourneyStepName(StrEnum):
     """A step of a Journey, fixed in code; each belongs to one stage."""
 
-    START_UNDERSTANDING = "start_understanding"
+    EXPLORE = "explore"
+    SHARE = "share"
+    VALIDATE = "validate"
+    RECOGNISE = "recognise"
     MEANING = "meaning"
     ORIGINS = "origins"
     COSTS_AND_GAINS = "costs_and_gains"

@@ -356,6 +356,20 @@ JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
     "journey_origins_closeness_percent", read_whole_number
 )
 JOURNEY_REVIEW_AFTER = Setting("journey_review_after_days", read_days)
+EXIT_CRITERIA_EXPLORE = Setting("exit_criteria_explore", read_text)
+EXIT_CRITERIA_SHARE = Setting("exit_criteria_share", read_text)
+EXIT_CRITERIA_VALIDATE = Setting("exit_criteria_validate", read_text)
+EXIT_CRITERIA_RECOGNISE = Setting("exit_criteria_recognise", read_text)
+EXIT_CRITERIA_MEANING = Setting("exit_criteria_meaning", read_text)
+EXIT_CRITERIA_ORIGINS = Setting("exit_criteria_origins", read_text)
+EXIT_CRITERIA_COSTS_AND_GAINS = Setting("exit_criteria_costs_and_gains", read_text)
+EXIT_CRITERIA_LINKS = Setting("exit_criteria_links", read_text)
+EXIT_CRITERIA_WHAT_I_SEE_NOW = Setting("exit_criteria_what_i_see_now", read_text)
+EXIT_CRITERIA_CHOOSE_A_CHANGE = Setting("exit_criteria_choose_a_change", read_text)
+EXIT_CRITERIA_PICK_A_PRACTICE = Setting("exit_criteria_pick_a_practice", read_text)
+EXIT_CRITERIA_PLAN = Setting("exit_criteria_plan", read_text)
+EXIT_CRITERIA_TRY_AND_FOLLOW_UP = Setting("exit_criteria_try_and_follow_up", read_text)
+EXIT_CRITERIA_REVIEW = Setting("exit_criteria_review", read_text)
 INVITATION_LINES_ACT_NO_FORMULATION = Setting(
     "invitation_lines_act_no_formulation", read_text_list
 )
@@ -1262,6 +1276,132 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "How many days after a User agrees their Change Plan Zeph follows up "
             "to review it: is the practice becoming part of their life, does it "
             "need adjusting, or is it not working?"
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_EXPLORE.key,
+        "Exit criteria: Understand, Explore",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Explore being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_SHARE.key,
+        "Exit criteria: Understand, Share",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Share being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_VALIDATE.key,
+        "Exit criteria: Understand, Validate",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Validate being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_RECOGNISE.key,
+        "Exit criteria: Understand, Recognise",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Recognise being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_MEANING.key,
+        "Exit criteria: Reflect, Meaning",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Meaning being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_ORIGINS.key,
+        "Exit criteria: Reflect, Origins",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Origins being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_COSTS_AND_GAINS.key,
+        "Exit criteria: Reflect, Costs and gains",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Costs and gains being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_LINKS.key,
+        "Exit criteria: Reflect, Links",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Links being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_WHAT_I_SEE_NOW.key,
+        "Exit criteria: Reflect, What I see now",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step What I see now being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_CHOOSE_A_CHANGE.key,
+        "Exit criteria: Act, Choose a change",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Choose a change being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_PICK_A_PRACTICE.key,
+        "Exit criteria: Act, Pick a practice",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Pick a practice being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_PLAN.key,
+        "Exit criteria: Act, Plan",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Plan being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_TRY_AND_FOLLOW_UP.key,
+        "Exit criteria: Act, Try and follow up",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Try and follow up being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_REVIEW.key,
+        "Exit criteria: Act, Review",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Review being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
         ),
     ),
     EditableSetting(
@@ -2208,6 +2348,37 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=JOURNEY_JUDGING_PROMPT.key,
         model_key=JOURNEY_JUDGING_MODEL.key,
         thinking_key=JOURNEY_JUDGING_THINKING.key,
+        extra_prompt_groups=(
+            ExtraPromptGroup(
+                "Exit criteria: Understand",
+                (
+                    EXIT_CRITERIA_EXPLORE.key,
+                    EXIT_CRITERIA_SHARE.key,
+                    EXIT_CRITERIA_VALIDATE.key,
+                    EXIT_CRITERIA_RECOGNISE.key,
+                ),
+            ),
+            ExtraPromptGroup(
+                "Exit criteria: Reflect",
+                (
+                    EXIT_CRITERIA_MEANING.key,
+                    EXIT_CRITERIA_ORIGINS.key,
+                    EXIT_CRITERIA_COSTS_AND_GAINS.key,
+                    EXIT_CRITERIA_LINKS.key,
+                    EXIT_CRITERIA_WHAT_I_SEE_NOW.key,
+                ),
+            ),
+            ExtraPromptGroup(
+                "Exit criteria: Act",
+                (
+                    EXIT_CRITERIA_CHOOSE_A_CHANGE.key,
+                    EXIT_CRITERIA_PICK_A_PRACTICE.key,
+                    EXIT_CRITERIA_PLAN.key,
+                    EXIT_CRITERIA_TRY_AND_FOLLOW_UP.key,
+                    EXIT_CRITERIA_REVIEW.key,
+                ),
+            ),
+        ),
     ),
     CoreService(
         name="Journey Follow-up",

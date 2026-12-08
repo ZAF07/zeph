@@ -40,9 +40,12 @@ from companion.core.formulations import (
 )
 from companion.core.journey_rules import (
     next_step,
+    plain_name_from,
     practices_now_journey,
     reach_step,
+    step_of,
     understand_journey,
+    understand_journey_for,
 )
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import read_text
@@ -482,7 +485,8 @@ def plan_formulation_at_once(
 
     Returns:
         A Formulation with no Pattern, tied to the Observation, Exploring
-        and shared now, since the User asked; None when it links no entry
+        and shared now, since the User asked, named by the model or else by
+        code from its hypothesis; None when it links no entry
         or one it wasn't shown, or has no hypothesis or reasoning.
     """
     knowledge = call.knowledge_by_number.get(read_number(entry, "knowledge") or 0)
@@ -506,6 +510,7 @@ def plan_formulation_at_once(
         created_at=now,
         updated_at=now,
         shared_at=now,
+        plain_name=read_text(entry, "plain_name") or plain_name_from(hypothesis),
     )
 
 
@@ -831,6 +836,9 @@ class DirectAsk:
     def _keep_formulation(self, formulation: Formulation, now: datetime) -> None:
         """Save a Formulation made at once, its Observation as its evidence.
 
+        It was told in the reply, so its Understand Journey starts at
+        Validate.
+
         Args:
             formulation: The Formulation, tied to its Observation.
             now: When it is saved.
@@ -843,11 +851,14 @@ class DirectAsk:
         self._repositories.formulations.save_changes(
             FormulationChanges(added=(formulation,), evidence=evidence)
         )
+        journey = understand_journey_for(formulation, now)
+        if journey is not None:
+            self._repositories.journeys.save(journey)
 
     def _end_understand_journey(
         self, journey_id: UUID, snapshot: UserSnapshot, now: datetime
     ) -> None:
-        """Reach the Understand step once they looked at why: the Journey ends.
+        """Reach Explore once they looked at why: the Journey ends.
 
         The Journey is read again, so what the reply's step taking saved
         just before is kept.
@@ -867,7 +878,8 @@ class DirectAsk:
             None,
         )
         if journey is not None:
-            store.save(reach_step(journey, journey.steps[0].id, now, None))
+            explore = step_of(journey, JourneyStepName.EXPLORE)
+            store.save(reach_step(journey, explore.id, now, None))
 
     def _start_understand_journey(
         self,

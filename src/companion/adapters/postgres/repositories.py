@@ -6747,6 +6747,7 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         reacted_at=row.reacted_at,
         brush_offs=row.brush_offs,
         brushed_off_at=row.brushed_off_at,
+        plain_name=row.plain_name,
     )
 
 
@@ -7323,6 +7324,7 @@ class PostgresFormulationRepository:
                         reasoning=formulation.reasoning,
                         missing_evidence=list(formulation.missing_evidence),
                         exploration_questions=list(formulation.exploration_questions),
+                        plain_name=formulation.plain_name,
                         updated_at=formulation.updated_at,
                     )
                 )

@@ -323,8 +323,8 @@ def test_another_time_saturday_morning_stores_a_follow_up_that_is_sent(
     [observation] = observations(world)
     assert (journey["stage"], journey["formulation_id"]) == ("understand", None)
     assert journey["observation_id"] == observation["id"]
-    [step] = rows(world, "SELECT * FROM journey_steps")
-    assert (step["step"], step["status"]) == ("start_understanding", "in_progress")
+    [step] = rows(world, "SELECT * FROM journey_steps WHERE status <> 'skipped'")
+    assert (step["step"], step["status"]) == ("explore", "in_progress")
     assert ABOUT in step["goal"]
     saturday = singapore(12, 9)
 
@@ -338,7 +338,7 @@ def test_another_time_saturday_morning_stores_a_follow_up_that_is_sent(
         },
     )
 
-    [step] = rows(world, "SELECT * FROM journey_steps")
+    [step] = rows(world, "SELECT * FROM journey_steps WHERE status <> 'skipped'")
     assert step["scheduled_at"] == saturday
     chat_channel.sent.clear()
     move_clock_to(world, saturday)
@@ -375,10 +375,32 @@ def test_saying_yes_to_the_follow_up_makes_the_formulation_from_the_kept_words(
     assert formulation["observation_id"] == observation["id"]
     assert formulation["status"] == "exploring"
     assert AT_ONCE_HYPOTHESIS in told
-    [journey] = rows(world, "SELECT * FROM journeys")
+    [journey] = rows(world, "SELECT * FROM journeys WHERE formulation_id IS NULL")
     assert journey["status"] == "ended"
-    [step] = rows(world, "SELECT * FROM journey_steps")
-    assert step["status"] == "reached"
+    [step] = rows(
+        world,
+        "SELECT * FROM journey_steps WHERE status <> 'skipped' "
+        f"AND journey_id = '{journey['id']}'",
+    )
+    assert (step["step"], step["status"]) == ("explore", "reached")
+    [understand] = rows(
+        world, "SELECT * FROM journeys WHERE formulation_id IS NOT NULL"
+    )
+    assert (understand["stage"], understand["formulation_id"]) == (
+        "understand",
+        formulation["id"],
+    )
+    steps = rows(
+        world,
+        "SELECT step, status FROM journey_steps "
+        f"WHERE journey_id = '{understand['id']}' ORDER BY position",
+    )
+    assert [(row["step"], row["status"]) for row in steps] == [
+        ("explore", "reached"),
+        ("share", "reached"),
+        ("validate", "pending"),
+        ("recognise", "pending"),
+    ]
 
 
 def test_practices_now_starts_an_act_journey_at_pick_a_practice(
@@ -557,7 +579,7 @@ def test_home_shows_an_understand_journey_with_what_they_asked_help_with(
         {
             "id": str(journey["id"]),
             "stage": "understand",
-            "next_step": "start_understanding",
+            "next_step": "explore",
             "hypothesis": ABOUT,
         }
     ]

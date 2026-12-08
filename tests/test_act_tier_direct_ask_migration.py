@@ -6,6 +6,7 @@ from sqlalchemy import Engine, text
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
 from tests.test_curiosity_goals import store_prompts
+from tests.test_moves_migration import upgrade_to
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
@@ -37,13 +38,14 @@ def test_existing_journeys_are_kept_with_no_observation(
     downgrade_to(database_url, "0146")
     try:
         add_reflect_journey(engine)
+        upgrade_to(database_url, "0147")
+        with engine.connect() as connection:
+            [journey] = connection.execute(
+                text("SELECT stage, status, observation_id FROM journeys")
+            ).all()
     finally:
         migrate(database_url)
 
-    with engine.connect() as connection:
-        [journey] = connection.execute(
-            text("SELECT stage, status, observation_id FROM journeys")
-        ).all()
     assert (journey.stage, journey.status, journey.observation_id) == (
         "reflect",
         "active",
