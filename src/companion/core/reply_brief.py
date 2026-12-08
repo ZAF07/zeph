@@ -2,10 +2,9 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from enum import StrEnum
 from uuid import UUID
 
-from companion.core.models import Move
+from companion.core.models import Direction, Move
 from companion.core.reply_tools import ReplyGuidance
 
 READ_LINE = (
@@ -13,12 +12,6 @@ READ_LINE = (
     "view, never as fact: {read}"
 )
 PAST_DAYS_HEADING = "Past days you looked up for this reply:"
-
-
-class Direction(StrEnum):
-    """What a reply is for. Only Casual is planned so far (ADR-0044)."""
-
-    CASUAL = "casual"
 
 
 @dataclass(frozen=True)

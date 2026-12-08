@@ -23,6 +23,7 @@ EVAL_TITLES = {
     EvalName.OBSERVATION: "Observation",
     EvalName.FORMULATION: "Formulation",
     EvalName.JOURNEY_JUDGING: "Journey judging",
+    EvalName.CONVERSATION_DIRECTOR: "Conversation Director",
 }
 OUTCOME_MARKS = {
     CaseOutcome.PASS: "PASS",
@@ -251,6 +252,9 @@ SCORES: dict[EvalName, Callable[[Sequence[CaseResult]], str]] = {
     EvalName.OBSERVATION: checks_score("Observation", "checks passed"),
     EvalName.FORMULATION: checks_score("Formulation", "checks and rules passed"),
     EvalName.JOURNEY_JUDGING: checks_score("Journey judging", "checks passed"),
+    EvalName.CONVERSATION_DIRECTOR: checks_score(
+        "Conversation Director", "checks passed"
+    ),
 }
 
 

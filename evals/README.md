@@ -135,6 +135,18 @@ There are eleven:
   also passes a skipped or brushed-off step) and, for What I see now, that
   one Reflection was kept word for word from the User's messages, holding
   the case's words, or none when not reached. A case makes one judging call.
+- **Conversation Director**: each case is a made-up moment in a
+  Conversation: the Understanding of the User's latest message (mood,
+  intensity, what they mean and want), the current Direction with its
+  Journey and turns held, the Journeys the Director may pick (name, stage,
+  next step, active or paused by brush-offs, ready to share, invited and
+  not started yet) and the recent messages. It is written the way the reply
+  path writes it for the Director, and the real Director call runs alone on
+  it with the Conversation Director prompt, model and thinking in the
+  Platform Settings. No judge: code reads the answer as the reply path does
+  and checks the Direction, and for a stage the Journey picked; an
+  unreadable answer, or a pick it may not make, fails. A case makes one
+  Director call.
 
 
 ## Where they run
@@ -306,6 +318,10 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   where the step ended up, then for What I see now "A Reflection is kept in
   their words" (or "No Reflection is kept") with what was kept. A failed
   case notes the Conversation.
+- **Conversation Director**: "Picks Reflect on [1] Saying yes before
+  checking" (or "Picks Casual") with what it picked and its reason, or that
+  its answer couldn't be read. A failed case notes the recent messages and
+  the Director's answer.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 

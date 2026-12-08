@@ -59,6 +59,11 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Runs the Journey judging step alone on one Reflect step Zeph took. The step is reached or not as expected, and What I see now keeps a Reflection word for word in the User’s words, or none.",
     },
+    conversation_director: {
+      label: "Conversation Director",
+      checks:
+        "Runs the Conversation Director call alone on a made-up moment: the Understanding, the current Direction, the Journeys it may pick and the recent messages. It picks the expected Direction, and the right Journey for a stage; an unreadable answer fails.",
+    },
   };
 
 /**

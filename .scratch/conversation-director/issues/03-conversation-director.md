@@ -1,6 +1,6 @@
 # 03 — Conversation Director
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: 01
 

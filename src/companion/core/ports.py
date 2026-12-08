@@ -30,6 +30,7 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
+    DirectionRecord,
     EveryoneTier,
     Feature,
     FeatureSwitch,
@@ -1083,6 +1084,29 @@ class UnderstandingRepository(Protocol):
 
         Returns:
             The Understandings.
+        """
+        ...
+
+
+class DirectionRepository(Protocol):
+    """Stores the Direction record made for each answered Message."""
+
+    def add(self, record: DirectionRecord) -> None:
+        """Save a Direction record.
+
+        Args:
+            record: The record to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
+        """List a Conversation's Direction records, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The records.
         """
         ...
 
@@ -3499,6 +3523,7 @@ class Repositories:
     moves: MoveRepository
     understandings: UnderstandingRepository
     casual_plans: CasualPlanRepository
+    directions: DirectionRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository

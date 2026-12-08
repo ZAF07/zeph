@@ -252,6 +252,9 @@ MEMORY_PROCESSING_PROMPT = Setting("memory_processing_prompt", read_text)
 UNDERSTANDING_MODEL = Setting("understanding_model", read_text)
 UNDERSTANDING_THINKING = Setting("understanding_thinking", read_on_off)
 UNDERSTANDING_PROMPT = Setting("understanding_prompt", read_text)
+CONVERSATION_DIRECTOR_MODEL = Setting("conversation_director_model", read_text)
+CONVERSATION_DIRECTOR_THINKING = Setting("conversation_director_thinking", read_on_off)
+CONVERSATION_DIRECTOR_PROMPT = Setting("conversation_director_prompt", read_text)
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
@@ -831,6 +834,29 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         UNDERSTANDING_THINKING.key,
         "Understanding thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        CONVERSATION_DIRECTOR_PROMPT.key,
+        "Conversation Director prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Conversation Director picks what the next reply is for: "
+            "Casual, or one Journey's stage. It runs after the Understanding, "
+            "only when the User has a Journey it could pick."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        CONVERSATION_DIRECTOR_MODEL.key,
+        "Conversation Director model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        CONVERSATION_DIRECTOR_THINKING.key,
+        "Conversation Director thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -2159,6 +2185,20 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=UNDERSTANDING_PROMPT.key,
         model_key=UNDERSTANDING_MODEL.key,
         thinking_key=UNDERSTANDING_THINKING.key,
+    ),
+    CoreService(
+        name="Conversation Director",
+        runs_when="Every Message with a Journey to pick · after the Understanding",
+        description=(
+            "Picks what the reply is for: Casual, or one Journey’s stage "
+            "(Understand, Reflect or Act), with a one-line reason. It sees "
+            "only a short list of Journeys, never their step details. Code "
+            "goes Casual without asking it when the User is struggling or "
+            "has no Journey to pick."
+        ),
+        prompt_key=CONVERSATION_DIRECTOR_PROMPT.key,
+        model_key=CONVERSATION_DIRECTOR_MODEL.key,
+        thinking_key=CONVERSATION_DIRECTOR_THINKING.key,
     ),
     CoreService(
         name="Casual Planner",

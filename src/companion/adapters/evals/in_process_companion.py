@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import PurePosixPath
 from typing import Any, Protocol
@@ -34,6 +34,7 @@ from companion.adapters.postgres.knowledge_base_seed import (
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
+from companion.core.conversation_director import ask_director_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
@@ -584,7 +585,7 @@ class InProcessCompanion:
         snapshot = self._conversation_end_snapshot()
         keeper = MoveOutcomeKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -647,7 +648,7 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         writer = DayMemoryWriter(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -676,7 +677,7 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         keeper = ObservationKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -700,12 +701,33 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         judge = JourneyJudge(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
         judge.judge(
             snapshot, conversation.id, conversations.list_messages(conversation.id)
+        )
+
+    def ask_conversation_director(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Conversation Director's model call alone, on a described moment.
+
+        It is made as the reply path makes it, with the Model Call Log
+        keeping full content, in its own Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the Director is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        return ask_director_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
         )
 
     def keep_formulations(self) -> None:
@@ -721,7 +743,7 @@ class InProcessCompanion:
         """
         keeper = FormulationKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             PastDayTool(self._repositories),
             self._clock,
@@ -758,16 +780,31 @@ class InProcessCompanion:
         Raises:
             EvalSetupError: If no User is connected.
         """
+        return self._snapshot_in_trace(TraceKind.CONVERSATION_END)
+
+    def _snapshot_in_trace(self, kind: TraceKind) -> UserSnapshot:
+        """Read the made-up User in a new trace of some kind.
+
+        Args:
+            kind: What the trace is for, e.g. a Message.
+
+        Returns:
+            The User, their Features and the Eval database's Platform
+            Settings, in the new trace.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
         if self._user_id is None:
             raise EvalSetupError("Connect the made-up User first")
         return UserSnapshotLoader(self._repositories, self._clock).load(
             self._user_id,
             self._repositories.platform_settings.load(),
-            start_trace(TraceKind.CONVERSATION_END),
+            start_trace(kind),
         )
 
-    def _conversation_end_chat_model(self) -> UsageRecordingChatModel:
-        """Build the chat model a Conversation-end step uses.
+    def _logged_chat_model(self) -> UsageRecordingChatModel:
+        """Build the chat model a step run alone uses.
 
         Returns:
             The counted chat model, recording usage and keeping each call's

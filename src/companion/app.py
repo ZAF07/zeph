@@ -24,6 +24,7 @@ from companion.core.check_in_kinds import CheckInKindService
 from companion.core.check_in_schedule import CheckInScheduleService
 from companion.core.check_ins import CheckInService
 from companion.core.companion_reactions import ReactionTools
+from companion.core.conversation_director import ConversationDirector
 from companion.core.conversations import ConversationService
 from companion.core.copy import CopyService
 from companion.core.curiosities import CuriosityKeeper, CuriosityRaiser
@@ -298,6 +299,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             repositories=dependencies.repositories,
             chat_model=chat_model,
             model_call_log=model_call_log,
+            clock=dependencies.clock,
+        ),
+        director=ConversationDirector(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
             clock=dependencies.clock,
         ),
         casual_planner=CasualPlanner(

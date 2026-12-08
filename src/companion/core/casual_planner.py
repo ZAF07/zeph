@@ -74,6 +74,7 @@ from companion.core.models import (
     CuriosityAim,
     CuriosityToRaise,
     CuriosityTreatment,
+    Direction,
     Directness,
     Feature,
     Formulation,
@@ -112,7 +113,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
-from companion.core.reply_brief import Direction, ReplyBrief
+from companion.core.reply_brief import ReplyBrief
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,

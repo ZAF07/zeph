@@ -53,6 +53,7 @@ from tests.fakes import (
     ScriptedChatModel,
     ToolCall,
     casual_planner_answer,
+    director_answer,
     understanding_answer,
     without_times,
 )
@@ -3219,3 +3220,119 @@ def test_a_review_case_checks_the_result_kept_on_the_change_plan(
     shown = chat_model.journey_judging_calls[0].history[0].text
     assert "[1] Step Review of Act" in shown
     assert '"part_of_life", "needs_adjusting", "not_working" or "unsure"' in shown
+
+
+HOLD_REFLECT_CASE = EvalCase(
+    key="hold-reflect-while-they-answer",
+    eval=EvalName.CONVERSATION_DIRECTOR,
+    content={
+        "mood": "open",
+        "intensity": "medium",
+        "means": "They remember saying yes kept the peace at home.",
+        "wants": "",
+        "current": "reflect",
+        "current_journey": 1,
+        "turns_held": 2,
+        "current_reason": "They are thinking about where saying yes comes from.",
+        "journeys": [
+            {
+                "name": "Saying yes before checking",
+                "stage": "reflect",
+                "step": "origins",
+                "status": "active",
+                "ready": False,
+                "invited": False,
+            },
+            {
+                "name": "Going quiet in arguments",
+                "stage": "understand",
+                "step": "share",
+                "status": "active",
+                "ready": True,
+                "invited": False,
+            },
+        ],
+        "messages": [
+            {"who": "zeph", "text": "Was saying yes the safe thing growing up?"},
+            {"who": "person", "text": "probably. my dad had a temper"},
+        ],
+        "expect": "reflect",
+        "expect_journey": 1,
+    },
+)
+
+
+def test_a_conversation_director_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, HOLD_REFLECT_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CONVERSATION_DIRECTOR)
+    chat_model.script_director(director_answer("reflect", 1, "Still answering."))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        (
+            "Picks Reflect on [1] Saying yes before checking",
+            True,
+            "Picked Reflect on [1] Saying yes before checking: Still answering.",
+        )
+    ]
+    assert chat_model.call_order == ["conversation_director"]
+    shown = chat_model.director_calls[0].history[0].text
+    assert "Mood: open (medium)." in shown
+    assert (
+        "Current Direction: Reflect on Saying yes before checking, held 2 turns"
+        in shown
+    )
+    assert "[1] Saying yes before checking: Reflect, step Origins, active." in shown
+    assert (
+        "[2] Going quiet in arguments: Understand, step Share, active, "
+        "ready to share." in shown
+    )
+    assert "Latest message:" in shown
+    assert "Person: probably. my dad had a temper" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "detail"),
+    [
+        (director_answer("casual"), "Picked Casual: Chatting."),
+        ("not json", "Its answer couldn't be read, or picked what it may not."),
+        (
+            director_answer("reflect", 2),
+            "Its answer couldn't be read, or picked what it may not.",
+        ),
+    ],
+)
+def test_a_conversation_director_case_fails_on_another_pick_or_an_unreadable_answer(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    detail: str,
+) -> None:
+    add_cases(engine, HOLD_REFLECT_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CONVERSATION_DIRECTOR)
+    chat_model.script_director(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [(check["passed"], check["detail"]) for check in result["checks"]] == [
+        (False, detail)
+    ]
+    assert result["notes"][-1] == f"It answered: {answer}"

@@ -22,6 +22,7 @@ class EvalName(StrEnum):
     OBSERVATION = "observation"
     FORMULATION = "formulation"
     JOURNEY_JUDGING = "journey_judging"
+    CONVERSATION_DIRECTOR = "conversation_director"
 
 
 EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()

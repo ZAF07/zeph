@@ -6,6 +6,8 @@ from typing import Any
 
 from companion.core.errors import InvalidError
 from companion.core.evals.models import EvalName
+from companion.core.journey_rules import STEP_NAMES
+from companion.core.models import JourneyStepName
 
 TIME_FORMATS = ("%I:%M %p", "%I:%M%p", "%H:%M")
 MUST_BE_EMPTY = "empty"
@@ -1962,6 +1964,208 @@ JOURNEY_JUDGING_SHAPE = FormShape(
     ]
 )
 
+DIRECTION_OPTIONS = [
+    ChoiceOption("casual", "Casual"),
+    ChoiceOption("understand", "Understand"),
+    ChoiceOption("reflect", "Reflect"),
+    ChoiceOption("act", "Act"),
+]
+
+CONVERSATION_DIRECTOR_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Understanding",
+            "How the Understanding read the User's latest message. Code skips "
+            "the Director when they are struggling, so they never are here.",
+            [
+                text_field("mood", "Mood", "A word or two, e.g. relaxed."),
+                ShapeField(
+                    "intensity",
+                    "Intensity",
+                    "How strongly they seem to feel it.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("low", "Low"),
+                        ChoiceOption("medium", "Medium"),
+                        ChoiceOption("high", "High"),
+                    ],
+                    default="low",
+                ),
+                long_text_field(
+                    "means", "They mean", "What they mean by their latest message."
+                ),
+                text_field(
+                    "wants",
+                    "What they want",
+                    "What they said they want from Zeph. Leave empty if they "
+                    "said nothing.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The current Direction",
+            "The Direction the last reply had. It is also shown as the one "
+            "earlier Direction in this Conversation.",
+            [
+                ShapeField(
+                    "current",
+                    "Current Direction",
+                    "None means this is the Conversation's first reply.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[ChoiceOption("none", "None yet"), *DIRECTION_OPTIONS],
+                    default="none",
+                ),
+                ShapeField(
+                    "current_journey",
+                    "On Journey",
+                    "For a stage Direction: the number of the listed Journey "
+                    "it works on. Leave empty for Casual or none.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
+                ShapeField(
+                    "turns_held",
+                    "Turns held",
+                    "How many replies in a row it has been held.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                    default=1,
+                ),
+                text_field(
+                    "current_reason",
+                    "Why it was picked",
+                    "The one-line reason the Director gave for it.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The Journeys",
+            "The Journeys the Director may pick, numbered from 1 in this "
+            "order. It sees only these lines, never a step's goal or details.",
+            [
+                group_list_field(
+                    "journeys",
+                    "Journeys",
+                    "At least one: with none, code picks Casual without asking.",
+                    "Journey",
+                    [
+                        text_field(
+                            "name", "Name", "Its short plain name, in their terms."
+                        ),
+                        ShapeField(
+                            "stage",
+                            "Stage",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=DIRECTION_OPTIONS[1:],
+                            default="reflect",
+                        ),
+                        ShapeField(
+                            "step",
+                            "Next step",
+                            "A step of its stage.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption(step.value, STEP_NAMES[step])
+                                for step in JourneyStepName
+                            ],
+                            default="meaning",
+                        ),
+                        ShapeField(
+                            "status",
+                            "Status",
+                            "Paused by brush-offs may be picked only if they raise it.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption("active", "Active"),
+                                ChoiceOption("paused", "Paused by brush-offs"),
+                            ],
+                            default="active",
+                        ),
+                        ShapeField(
+                            "ready",
+                            "Ready to share",
+                            "For an Understand Journey: its possible reason is "
+                            "ready to share.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
+                        ShapeField(
+                            "invited",
+                            "Invited, not started yet",
+                            "Its stage invitation is waiting or asked; it may be "
+                            "picked only if their latest message says yes.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should pick",
+            "The real Conversation Director call reads this alone, with the "
+            "Eval database's Conversation Director prompt and model. No Judge: "
+            "code reads its answer as the reply path does and checks the "
+            "Direction, and the Journey for a stage. An unreadable answer, or "
+            "a pick it may not make, fails.",
+            [
+                ShapeField(
+                    "expect",
+                    "Direction",
+                    "What the next reply should be for.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=DIRECTION_OPTIONS,
+                    default="casual",
+                ),
+                ShapeField(
+                    "expect_journey",
+                    "Journey",
+                    "For a stage: the number of the listed Journey it should "
+                    "pick. Leave empty for Casual.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -1974,4 +2178,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.OBSERVATION: OBSERVATION_SHAPE,
     EvalName.FORMULATION: FORMULATION_SHAPE,
     EvalName.JOURNEY_JUDGING: JOURNEY_JUDGING_SHAPE,
+    EvalName.CONVERSATION_DIRECTOR: CONVERSATION_DIRECTOR_SHAPE,
 }

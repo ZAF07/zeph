@@ -2,6 +2,7 @@ from dataclasses import replace
 
 from companion.core.act_ask import AskContext, DirectAsk
 from companion.core.casual_planner import CasualPlanner
+from companion.core.conversation_director import ConversationDirector
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
 from companion.core.journeys import JourneySteering
@@ -28,9 +29,12 @@ class ReplyService:
     The steps run in this order (ADR-0021): the ReplyGate applies the house
     rules left once the Message's texts are saved and checked, then the
     Recent Messages are read (every message from the last hours, across
-    Conversations), which the Understanding, Casual Planner and reply all see;
-    then the Understanding reads what the User said, means, feels and
-    wants, deciding nothing; then the Companion is reminded of the User's
+    Conversations), which the Understanding, Director, Casual Planner and
+    reply all see; then the Understanding reads what the User said, means,
+    feels and wants, deciding nothing; then the Conversation Director picks
+    what the reply is for and keeps a Direction record (until the Stage
+    Planners are built, every Direction is planned by the Casual Planner);
+    then the Companion is reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and
     lists the Journey next steps it may take, in order;
@@ -61,6 +65,7 @@ class ReplyService:
         curiosity_raiser: CuriosityRaiser,
         move_outcome_finder: MoveOutcomeFinder,
         understanding: UnderstandingService,
+        director: ConversationDirector,
         casual_planner: CasualPlanner,
         memory_retrieval: MemoryRetrieval,
         knowledge_retrieval: KnowledgeRetrieval,
@@ -83,6 +88,7 @@ class ReplyService:
             move_outcome_finder: Finds the User's past Move Outcomes that fit
                 each Message.
             understanding: Reads each Message before the reply is planned.
+            director: Picks what each reply is for, after the Understanding.
             casual_planner: Plans each casual reply.
             memory_retrieval: Reads the User Memory and picks out what the
                 Casual Planner chose.
@@ -105,6 +111,7 @@ class ReplyService:
         self._curiosity_raiser = curiosity_raiser
         self._move_outcome_finder = move_outcome_finder
         self._understanding = understanding
+        self._director = director
         self._casual_planner = casual_planner
         self._memory_retrieval = memory_retrieval
         self._knowledge_retrieval = knowledge_retrieval
@@ -150,6 +157,8 @@ class ReplyService:
         understanding = self._understanding.understand(
             snapshot, recent, saved_memory.portrait
         )
+        attempt.raise_if_dropped()
+        self._director.direct(snapshot, understanding, recent)
         attempt.raise_if_dropped()
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means

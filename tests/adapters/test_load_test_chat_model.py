@@ -22,13 +22,15 @@ from companion.core.curiosities import (
     NO_DUE_CURIOSITIES,
     read_curiosity_keeping_answer,
 )
+from companion.core.direction_rules import DirectionChoice, read_director_choice
 from companion.core.life_threads import read_thread_keeping_answer
-from companion.core.models import ChatLine, ChatRole, PhotoImage
+from companion.core.models import ChatLine, ChatRole, Direction, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
 from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
     CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
+    CONVERSATION_DIRECTOR_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
@@ -95,6 +97,10 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         == CallShape.UNDERSTANDING
     )
     assert (
+        shape_of(settings.get(CONVERSATION_DIRECTOR_PROMPT), settings)
+        == CallShape.CONVERSATION_DIRECTOR
+    )
+    assert (
         shape_of(f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}", settings)
         == CallShape.CASUAL_PLANNER
     )
@@ -146,6 +152,9 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
 
     assert read_risk_type(keeping(SAFEGUARD_PROMPT)) is not None
     assert read_understanding_form(keeping(UNDERSTANDING_PROMPT)) is not None
+    assert read_director_choice(keeping(CONVERSATION_DIRECTOR_PROMPT), []) == (
+        DirectionChoice(Direction.CASUAL, None, "Load test.")
+    )
     plan = ask(chat_model, f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}")
     assert read_casual_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
     decision = read_check_in_decision(

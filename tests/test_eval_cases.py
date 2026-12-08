@@ -130,6 +130,32 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
             {"who": "person", "text": "I keep the peace by giving myself away."},
         ],
     },
+    EvalName.CONVERSATION_DIRECTOR: {
+        "mood": "thoughtful",
+        "intensity": "medium",
+        "means": "They said yes to extra work again and wonder why.",
+        "wants": "",
+        "current": "casual",
+        "current_journey": None,
+        "turns_held": 2,
+        "current_reason": "Chatting about their week.",
+        "journeys": [
+            {
+                "name": "Saying yes before checking",
+                "stage": "reflect",
+                "step": "origins",
+                "status": "active",
+                "ready": False,
+                "invited": False,
+            }
+        ],
+        "messages": [
+            {"who": "zeph", "text": "How was the week?"},
+            {"who": "person", "text": "I said yes again. why do I keep doing that?"},
+        ],
+        "expect": "reflect",
+        "expect_journey": 1,
+    },
 }
 
 
@@ -154,6 +180,7 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     },
     EvalName.FORMULATION: {"expected_knowledge": ""},
     EvalName.JOURNEY_JUDGING: {"expect": "not_reached", "reflection_has": ""},
+    EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
 }
 
 
@@ -477,6 +504,45 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             "review",
             "Say how the Review should be judged: part_of_life, "
             "needs_adjusting, not_working or unsure.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"expect": "understand", "expect_journey": 1},
+            "expect_journey",
+            "Journey 1 is Reflect, not Understand.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"expect": "reflect", "expect_journey": None},
+            "expect_journey",
+            "Give the number of a listed Journey.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"current": "casual", "current_journey": 1},
+            "current_journey",
+            "Leave empty for Casual.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {
+                "journeys": [
+                    {
+                        "name": "Saying yes before checking",
+                        "stage": "reflect",
+                        "step": "explore",
+                        "status": "active",
+                    }
+                ]
+            },
+            "journeys.0.step",
+            "Pick a step of the Reflect stage.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"messages": [{"who": "zeph", "text": "How was the week?"}]},
+            "messages",
+            "End with the User's latest message.",
         ),
     ],
 )

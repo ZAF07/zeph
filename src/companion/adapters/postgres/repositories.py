@@ -50,6 +50,7 @@ from companion.adapters.postgres.tables import (
     curiosities,
     daily_usage,
     day_summaries,
+    directions,
     everyone_tier,
     feature_switches,
     formulation_evidence,
@@ -129,6 +130,8 @@ from companion.core.models import (
     CuriosityTreatment,
     DailyUsage,
     DaySummary,
+    Direction,
+    DirectionRecord,
     Directness,
     EveryoneTier,
     EvidenceStance,
@@ -2634,6 +2637,73 @@ class PostgresCasualPlanRepository:
                 select(casual_plans).where(casual_plans.c.id == casual_plan_id)
             ).one_or_none()
         return _to_casual_plan(row) if row is not None else None
+
+
+class PostgresDirectionRepository:
+    """Stores Direction records in Postgres, each with its Message."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add(self, record: DirectionRecord) -> None:
+        """Save a Direction record.
+
+        Args:
+            record: The record to save.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(directions).values(
+                    id=record.id,
+                    user_id=record.user_id,
+                    conversation_id=record.conversation_id,
+                    message_id=record.message_id,
+                    direction=record.direction.value,
+                    journey_id=record.journey_id,
+                    reason=record.reason,
+                    turns_held=record.turns_held,
+                    drift_count=record.drift_count,
+                    asked_director=record.asked_director,
+                    made_at=record.made_at,
+                )
+            )
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
+        """List a Conversation's Direction records, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The records.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(directions)
+                .where(directions.c.conversation_id == conversation_id)
+                .order_by(directions.c.position)
+            ).all()
+        return [
+            DirectionRecord(
+                id=row.id,
+                user_id=row.user_id,
+                conversation_id=row.conversation_id,
+                message_id=row.message_id,
+                direction=Direction(row.direction),
+                journey_id=row.journey_id,
+                reason=row.reason,
+                turns_held=row.turns_held,
+                drift_count=row.drift_count,
+                asked_director=row.asked_director,
+                made_at=row.made_at,
+            )
+            for row in rows
+        ]
 
 
 def _to_casual_plan(row: Row[Any]) -> CasualPlan:
@@ -7537,6 +7607,7 @@ def _build_repositories(
         moves=PostgresMoveRepository(database),
         understandings=PostgresUnderstandingRepository(database),
         casual_plans=PostgresCasualPlanRepository(database),
+        directions=PostgresDirectionRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),

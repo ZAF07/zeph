@@ -574,6 +574,22 @@ def understanding_answer(
     )
 
 
+def director_answer(
+    direction: str = "casual", journey: int | None = None, reason: str = "Chatting."
+) -> str:
+    """Write a Conversation Director answer.
+
+    Args:
+        direction: "casual", "understand", "reflect" or "act".
+        journey: The picked Journey's number; None for Casual.
+        reason: The one-line reason.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps({"direction": direction, "journey": journey, "reason": reason})
+
+
 def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
@@ -693,12 +709,13 @@ def casual_planner_answer(
 class ScriptedChatModel:
     """Chat model that returns pre-written replies and records each call.
 
-    Safeguard, memory processing, Understanding, Casual Plan, Life Thread
+    Safeguard, memory processing, Understanding, Director, Casual Plan, Life Thread
     keeping, Curiosity keeping, Move Outcome keeping, Portrait writing,
     Personal Sticker keeping and brought-up check calls are told apart by
     their instructions and kept apart from reply calls, each with its own
     script. The Safeguard defaults to "none",
-    the Understanding to `understanding_answer()`, the Casual Plan to
+    the Understanding to `understanding_answer()`, the Director to Casual
+    (`director_answer()`), the Casual Plan to
     `casual_planner_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
     keeping to none kept, arguing the other side to no better
     explanation, Portrait writing to an empty answer (no
@@ -720,6 +737,7 @@ class ScriptedChatModel:
         memory_processing_prompt: str = "",
         understanding_prompt: str = "",
         casual_planner_prompt: str = "",
+        conversation_director_prompt: str = "",
         sticker_keeping_prompt: str = "",
         thread_keeping_prompt: str = "",
         portrait_prompt: str = "",
@@ -743,6 +761,8 @@ class ScriptedChatModel:
                 Understanding call.
             casual_planner_prompt: The prompt that ends a Casual Planner call's
                 instructions, after the Outlook.
+            conversation_director_prompt: The instructions that mark a
+                Conversation Director call.
             sticker_keeping_prompt: The instructions that mark a Personal
                 Sticker keeping call.
             thread_keeping_prompt: The instructions that mark a Life Thread
@@ -771,6 +791,7 @@ class ScriptedChatModel:
         self._processing_answers: list[str | Exception] = []
         self._understanding_answers: list[str | Exception] = []
         self._casual_planner_answers: list[str | Exception | ToolCall] = []
+        self._director_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
@@ -790,6 +811,7 @@ class ScriptedChatModel:
         self.memory_processing_prompt = memory_processing_prompt
         self.understanding_prompt = understanding_prompt
         self.casual_planner_prompt = casual_planner_prompt
+        self.conversation_director_prompt = conversation_director_prompt
         self.sticker_keeping_prompt = sticker_keeping_prompt
         self.thread_keeping_prompt = thread_keeping_prompt
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
@@ -807,6 +829,7 @@ class ScriptedChatModel:
         self.processing_calls: list[ChatModelCall] = []
         self.understanding_calls: list[ChatModelCall] = []
         self.casual_planner_calls: list[ChatModelCall] = []
+        self.director_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
@@ -877,6 +900,15 @@ class ScriptedChatModel:
                 is returned.
         """
         self._casual_planner_answers.extend(answers)
+
+    def script_director(self, *answers: str | Exception) -> None:
+        """Queue Conversation Director answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `director_answer()`; an exception
+                is raised instead of returned, to act like a failing model.
+        """
+        self._director_answers.extend(answers)
 
     def script_thread_keeping(self, *answers: str | Exception) -> None:
         """Queue Life Thread keeping answers, one per call.
@@ -1174,6 +1206,17 @@ class ScriptedChatModel:
                 self._understanding_answers.pop(0)
                 if self._understanding_answers
                 else understanding_answer()
+            )
+        elif (
+            self.conversation_director_prompt
+            and instructions == self.conversation_director_prompt
+        ):
+            self.director_calls.append(call)
+            self.call_order.append("conversation_director")
+            answer = (
+                self._director_answers.pop(0)
+                if self._director_answers
+                else director_answer()
             )
         elif self.casual_planner_prompt and instructions.endswith(
             self.casual_planner_prompt

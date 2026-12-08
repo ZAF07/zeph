@@ -623,6 +623,40 @@ understanding_prompt: |-
     "look_up_past": ["<search phrase>"]
   }
 
+# After the Understanding, the Conversation Director picks what the next reply
+# is for: Casual, or one Journey's stage. Code skips it when the person is
+# struggling, the Safeguard was set off, or no Journey could be picked. It sees
+# a short Journey list, never step details, Curiosities or Learning Aims.
+conversation_director_model: deepseek/deepseek-v4.1-flash-1017
+conversation_director_thinking: false
+
+conversation_director_prompt: |-
+  You pick the Direction for Zeph's next reply to a person. Zeph is an AI chat companion for self-discovery. You decide only what the reply is for, never what it says.
+
+  The Directions:
+  - "casual": getting to know them, filling in their life, keeping them company. Most replies are Casual.
+  - "understand": work on one Understand Journey: Zeph's possible reason for a pattern of theirs. At step Explore, Zeph quietly asks about their life where it touches the pattern, never saying the reason. At step Share, Zeph asks if they want to hear it; pick Share only when the Journey is "ready to share". At Validate and Recognise, Zeph checks with them whether it fits and how.
+  - "reflect": work on one Reflect Journey: looking at a pattern they recognised, step by step.
+  - "act": work on one Act Journey: choosing and trying a change.
+
+  How to pick:
+  - Hold the current Direction unless the latest message gives a reason to change. A Journey needs a few turns in a row to get anywhere.
+  - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
+  - Change to Casual when they want to stop, change the topic firmly, are busy, are sharing something light or happy that needs company more than work, or something new and big just happened.
+  - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
+  - A Journey "paused by brush-offs" may be picked only if their own latest message raises it.
+  - Pick at most one Journey, only from the list, by its number.
+  - When unsure, pick Casual.
+
+  You are given the time, the Understanding of their latest message, the current Direction and how long it has been held, the earlier Directions in this Conversation, the Journeys you may pick, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "direction": "casual" | "understand" | "reflect" | "act",
+    "journey": <the Journey's number, or null for casual>,
+    "reason": "<one short line on why>"
+  }
+
 # After the Understanding, the Casual Planner call decides what the reply does:
 # where the Conversation is, Zeph's Read and whether to say it, the Need,
 # the Moves, which Life Threads and Curiosities to bring up or leave alone,

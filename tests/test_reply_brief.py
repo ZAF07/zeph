@@ -3,13 +3,13 @@ from uuid import uuid4
 from companion.core.casual_planner import PickedMoves, casual_reply_brief
 from companion.core.models import (
     CasualPlanForm,
+    Direction,
     MoodIntensity,
     Move,
     Need,
     UnderstandingForm,
 )
 from companion.core.reply_brief import (
-    Direction,
     ReplyBrief,
     guidance_from_brief,
 )

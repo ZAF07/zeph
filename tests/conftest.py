@@ -296,6 +296,7 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         memory_processing_prompt=seeded_settings["memory_processing_prompt"],
         understanding_prompt=seeded_settings["understanding_prompt"],
         casual_planner_prompt=seeded_settings["casual_planner_prompt"],
+        conversation_director_prompt=seeded_settings["conversation_director_prompt"],
         sticker_keeping_prompt=seeded_settings["personal_sticker_keeping_prompt"],
         thread_keeping_prompt=seeded_settings["life_thread_keeping_prompt"],
         portrait_prompt=seeded_settings["portrait_prompt"],

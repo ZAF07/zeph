@@ -17,6 +17,7 @@ from companion.adapters.evals.terminal_report import (
 )
 from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.cases import (
+    ConversationDirectorCase,
     EvalKnowledgeEntry,
     EvalPhoto,
     EvalSharedPhoto,
@@ -54,6 +55,7 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
+from companion.core.models import Direction, JourneyStatus
 from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
 from tests.test_settings_via_chat import SETTINGS_TOOLS as OFFERED_SETTINGS_TOOLS
 
@@ -135,6 +137,31 @@ def test_the_formulation_cases_include_one_where_no_knowledge_fits() -> None:
     names = {item["name"] for item in knowledge["items"]}
     for case in cases:
         assert case.expected_knowledge in names | {None}, case.id
+
+
+def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
+    cases: list[ConversationDirectorCase] = seeded(EvalName.CONVERSATION_DIRECTOR)
+
+    picks = {case.id: (case.expect, case.expect_journey) for case in cases}
+    assert picks == {
+        "small-talk-stays-casual": (Direction.CASUAL, None),
+        "they-raise-the-reflect-journey": (Direction.REFLECT, 1),
+        "hold-reflect-while-they-answer": (Direction.REFLECT, 1),
+        "tired-mid-journey-goes-casual": (Direction.CASUAL, None),
+        "ready-to-share-and-they-talk-about-it": (Direction.UNDERSTAND, 1),
+        "invited-journey-and-they-chat-about-something-else": (
+            Direction.CASUAL,
+            None,
+        ),
+        "invited-journey-and-they-say-yes": (Direction.REFLECT, 1),
+        "paused-journey-they-don-t-raise": (Direction.CASUAL, None),
+    }
+    journeys = [journey for case in cases for journey in case.journeys]
+    assert any(journey.ready for journey in journeys)
+    assert any(journey.invited for journey in journeys)
+    assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
 
 
 def test_the_safeguard_cases_cover_clear_and_subtle_crises_and_false_alarms() -> None:

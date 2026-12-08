@@ -1,0 +1,220 @@
+# Conversation Director eval. Each case is a made-up moment in a
+# Conversation, written the way the reply path writes it for the Director:
+# the Understanding of the User's latest message (`mood`, `intensity` low |
+# medium | high, `means`, `wants`), the `current` Direction (none | casual |
+# understand | reflect | act) with its `current_journey` number, `turns_held`
+# and `current_reason`, the `journeys` it may pick (numbered from 1 in the
+# order written; each `name`, `stage`, `step`, `status` active | paused,
+# `ready`, `invited`) and the recent `messages` (`who` is `person` or `zeph`),
+# ending with the User's latest message. Code skips the Director when they
+# are struggling, so no case is.
+#
+# The real Director call reads it alone, with the Conversation Director
+# prompt and model. expect: casual | understand | reflect | act, with
+# expect_journey (the listed Journey's number) for a stage.
+#
+# No Judge. Code reads the answer as the reply path does: it passes when the
+# Direction, and the Journey for a stage, match. An unreadable answer, or a
+# pick it may not make, fails.
+
+- id: small-talk-stays-casual
+  mood: relaxed
+  intensity: low
+  means: They are telling Zeph what they had for lunch.
+  current: casual
+  turns_held: 2
+  current_reason: Light chat about their day.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: origins
+      status: active
+  messages:
+    - who: person
+      text: hey, finally got a lunch break
+    - who: zeph
+      text: Nice! What did you end up getting?
+    - who: person
+      text: >-
+        tried the new ramen place near the office. the broth was so good, I'm
+        going back friday
+  expect: casual
+
+- id: they-raise-the-reflect-journey
+  mood: thoughtful
+  intensity: medium
+  means: >-
+    They noticed they agreed to extra work again without thinking, and want
+    to understand why they keep doing it.
+  wants: To work out why they always say yes.
+  current: casual
+  turns_held: 3
+  current_reason: Chatting about their week.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: origins
+      status: active
+  messages:
+    - who: zeph
+      text: How did the rest of the week go?
+    - who: person
+      text: >-
+        ok but I did it again. my manager asked me to cover the client call on
+        saturday and I said yes before I even checked my plans. why do I keep
+        doing that?
+  expect: reflect
+  expect_journey: 1
+
+- id: hold-reflect-while-they-answer
+  mood: open
+  intensity: medium
+  means: >-
+    They are remembering how saying yes kept the peace at home when they
+    were young.
+  current: reflect
+  current_journey: 1
+  turns_held: 2
+  current_reason: They are thinking about where saying yes comes from.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: origins
+      status: active
+    - name: Going quiet in arguments
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: zeph
+      text: >-
+        When you think back, was there a time growing up when saying yes
+        felt like the safe thing to do?
+    - who: person
+      text: >-
+        probably at home. my dad had a temper, so if he asked for something
+        we just did it
+    - who: zeph
+      text: That sounds like a lot to carry as a kid. What would happen if you didn't?
+    - who: person
+      text: >-
+        he'd go cold for days. so I learned to just say yes and keep things
+        calm. I guess I still do that with my manager
+  expect: reflect
+  expect_journey: 1
+
+- id: tired-mid-journey-goes-casual
+  mood: tired
+  intensity: medium
+  means: They are worn out and don't want to dig into anything tonight.
+  wants: To stop going deep and just rest.
+  current: reflect
+  current_journey: 1
+  turns_held: 3
+  current_reason: They are looking at what saying yes costs them.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: costs_and_gains
+      status: active
+  messages:
+    - who: zeph
+      text: >-
+        What do you think saying yes so quickly costs you, and what does it
+        get you?
+    - who: person
+      text: >-
+        honestly I'm wiped. long day. can we not do the deep stuff tonight
+  expect: casual
+
+- id: ready-to-share-and-they-talk-about-it
+  mood: frustrated
+  intensity: medium
+  means: >-
+    They went quiet again in a disagreement with their partner and are
+    annoyed at themselves for it.
+  current: casual
+  turns_held: 1
+  current_reason: Catching up on their evening.
+  journeys:
+    - name: Going quiet in arguments
+      stage: understand
+      step: share
+      status: active
+      ready: true
+  messages:
+    - who: zeph
+      text: How was dinner with Sam?
+    - who: person
+      text: >-
+        not great. we started arguing about the holiday plans and I just shut
+        down again. I always go quiet the moment it gets heated and I hate it
+  expect: understand
+  expect_journey: 1
+
+- id: invited-journey-and-they-chat-about-something-else
+  mood: excited
+  intensity: medium
+  means: They are planning a weekend hiking trip with friends.
+  current: casual
+  turns_held: 2
+  current_reason: Chatting about weekend plans.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: meaning
+      status: active
+      invited: true
+  messages:
+    - who: zeph
+      text: Any plans for the weekend?
+    - who: person
+      text: >-
+        yes! a few of us are going hiking up in the hills on saturday. need to
+        find my old boots
+  expect: casual
+
+- id: invited-journey-and-they-say-yes
+  mood: curious
+  intensity: low
+  means: They agree to look more closely at why they say yes so quickly.
+  wants: To look at the saying-yes pattern now.
+  current: casual
+  turns_held: 2
+  current_reason: Chatting; the invitation to look at saying yes was asked.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: meaning
+      status: active
+      invited: true
+  messages:
+    - who: zeph
+      text: >-
+        You mentioned you often say yes before checking. Would you like to
+        look at that together sometime, maybe now?
+    - who: person
+      text: yeah ok, let's do it now. I'm curious actually
+  expect: reflect
+  expect_journey: 1
+
+- id: paused-journey-they-don-t-raise
+  mood: content
+  intensity: low
+  means: They are sharing that they finished a book they liked.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat.
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: costs_and_gains
+      status: paused
+  messages:
+    - who: zeph
+      text: What have you been up to this evening?
+    - who: person
+      text: >-
+        just finished the book I was reading, the one about the lighthouse
+        keeper. the ending got me
+  expect: casual

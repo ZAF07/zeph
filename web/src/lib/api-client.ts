@@ -779,6 +779,7 @@ export type TraceKind =
 export type ModelStep =
   | "safeguard"
   | "understanding"
+  | "conversation_director"
   | "casual_planner"
   | "reply"
   | "photo"
@@ -1009,7 +1010,8 @@ export type EvalName =
   | "day_summary"
   | "observation"
   | "formulation"
-  | "journey_judging";
+  | "journey_judging"
+  | "conversation_director";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

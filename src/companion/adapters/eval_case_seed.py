@@ -19,6 +19,7 @@ CASE_FILES = {
     EvalName.OBSERVATION: "observation.yaml",
     EvalName.FORMULATION: "formulation.yaml",
     EvalName.JOURNEY_JUDGING: "journey_judging.yaml",
+    EvalName.CONVERSATION_DIRECTOR: "conversation_director.yaml",
 }
 
 

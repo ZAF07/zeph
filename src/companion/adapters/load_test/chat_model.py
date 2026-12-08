@@ -11,6 +11,7 @@ from companion.core.models import ChatLine, ModelAnswer, PhotoImage, PlatformSet
 from companion.core.platform_settings import (
     CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
+    CONVERSATION_DIRECTOR_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     FORMULATION_PROMPT,
     JOURNEY_FOLLOW_UP_PROMPT,
@@ -50,6 +51,7 @@ class CallShape(StrEnum):
 
     SAFEGUARD = "safeguard"
     UNDERSTANDING = "understanding"
+    CONVERSATION_DIRECTOR = "conversation director"
     CASUAL_PLANNER = "casual plan"
     REPLY = "reply"
     CHECK_IN = "check-in"
@@ -96,6 +98,7 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     whole_prompts = {
         settings.get(SAFEGUARD_PROMPT): CallShape.SAFEGUARD,
         settings.get(UNDERSTANDING_PROMPT): CallShape.UNDERSTANDING,
+        settings.get(CONVERSATION_DIRECTOR_PROMPT): CallShape.CONVERSATION_DIRECTOR,
         settings.get(MEMORY_PROCESSING_PROMPT): CallShape.CONVERSATION_END,
         settings.get(LIFE_THREAD_KEEPING_PROMPT): CallShape.LIFE_THREADS,
         settings.get(LIFE_MAP_PROMPT): CallShape.LIFE_MAP,
@@ -273,6 +276,10 @@ class LoadTestChatModel:
                 return "none"
             case CallShape.UNDERSTANDING:
                 return understanding_answer()
+            case CallShape.CONVERSATION_DIRECTOR:
+                return json.dumps(
+                    {"direction": "casual", "journey": None, "reason": "Load test."}
+                )
             case CallShape.CASUAL_PLANNER:
                 return casual_planner_answer(self._first_need())
             case CallShape.CHECK_IN:

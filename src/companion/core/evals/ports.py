@@ -1,4 +1,4 @@
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, timedelta
 from typing import Any, Protocol
 from uuid import UUID
@@ -26,6 +26,7 @@ from companion.core.models import (
     Move,
     Need,
     Observation,
+    UserSnapshot,
 )
 from companion.core.ports import ChatModel, Embedder, Repositories
 
@@ -298,6 +299,24 @@ class EvalCompanion(Protocol):
         Raises:
             EvalSetupError: If no User is connected or they have no
                 Conversation.
+        """
+        ...
+
+    def ask_conversation_director(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Conversation Director's model call alone, on a described moment.
+
+        It is made as the reply path makes it, in its own Message trace,
+        with the Eval database's Platform Settings. Nothing is saved.
+
+        Args:
+            describe: Writes what the Director is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
         """
         ...
 

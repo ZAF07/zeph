@@ -336,6 +336,46 @@ casual_plans = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
+directions = Table(
+    "directions",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("direction", Text, nullable=False),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("reason", Text, nullable=False),
+    Column("turns_held", Integer, nullable=False),
+    Column("drift_count", Integer, nullable=False, server_default="0"),
+    Column("asked_director", Boolean, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
 memory_items = Table(
     "memory_items",
     metadata,

@@ -8,13 +8,16 @@ from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
+    Direction,
     EvidenceStance,
     GuessKind,
     HowSure,
     JourneyStage,
+    JourneyStatus,
     JourneyStepName,
     KnowledgeType,
     LearningAimSource,
+    MoodIntensity,
     MoveResult,
     MoveRole,
     ObservationType,
@@ -1871,4 +1874,203 @@ def read_formulation_case(key: str, content: dict[str, Any]) -> FormulationCase:
             for entry in content["observations"]
         ],
         expected_knowledge=expected or None,
+    )
+
+
+NO_DIRECTION = "none"
+
+
+@dataclass(frozen=True)
+class DirectorCaseJourney:
+    """One Journey a Conversation Director case lists, as the Director sees it.
+
+    Attributes:
+        name: Its short plain name.
+        stage: Its stage.
+        step: Its next step.
+        status: Active, or paused by brush-offs.
+        ready: Whether its Formulation is ready to share.
+        invited: Whether its stage invitation is waiting or asked.
+    """
+
+    name: str
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStatus
+    ready: bool
+    invited: bool
+
+
+@dataclass(frozen=True)
+class DirectorCaseMessage:
+    """One message of a Conversation Director case's recent messages.
+
+    Attributes:
+        from_person: Whether the User sent it; otherwise Zeph did.
+        text: What was said.
+    """
+
+    from_person: bool
+    text: str
+
+
+@dataclass(frozen=True)
+class ConversationDirectorCase:
+    """A made-up moment in a Conversation and the Direction it should get.
+
+    Attributes:
+        id: The case's key.
+        mood: The Understanding's mood, e.g. "relaxed".
+        intensity: How strongly they seem to feel it.
+        means: What the Understanding reads they mean.
+        wants: What they said they want from Zeph; "" for nothing.
+        current: The current Direction; None when this is the
+            Conversation's first reply.
+        current_journey: The number of the listed Journey the current
+            Direction works on; None for Casual or none.
+        turns_held: How many replies in a row the current Direction has
+            been held.
+        current_reason: Why the current Direction was picked.
+        journeys: The Journeys the Director may pick, numbered from 1.
+        messages: The recent messages, ending with the User's latest.
+        expect: The Direction it should pick.
+        expect_journey: The number of the Journey it should pick; None for
+            Casual.
+    """
+
+    id: str
+    mood: str
+    intensity: MoodIntensity
+    means: str
+    wants: str
+    current: Direction | None
+    current_journey: int | None
+    turns_held: int
+    current_reason: str
+    journeys: list[DirectorCaseJourney]
+    messages: list[DirectorCaseMessage]
+    expect: Direction
+    expect_journey: int | None
+
+
+def journey_number_problem(
+    direction: Direction | None,
+    number: Any,
+    journeys: Sequence[DirectorCaseJourney],
+) -> str:
+    """Check the Journey number given with a Direction.
+
+    Args:
+        direction: The Direction; None for none.
+        number: The Journey number given; None for none.
+        journeys: The listed Journeys, numbered from 1.
+
+    Returns:
+        What is wrong; "" when a stage Direction names a listed Journey of
+        that stage, or Casual or none names no Journey.
+    """
+    if direction is None or direction == Direction.CASUAL:
+        return "" if number is None else "Leave empty for Casual."
+    if not isinstance(number, int) or not 1 <= number <= len(journeys):
+        return "Give the number of a listed Journey."
+    stage = journeys[number - 1].stage
+    if stage.value != direction.value:
+        return (
+            f"Journey {number} is {stage.value.capitalize()}, "
+            f"not {direction.value.capitalize()}."
+        )
+    return ""
+
+
+def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
+    """Read one listed Journey of a Conversation Director case.
+
+    Args:
+        entry: `{name, stage, step, status, ready, invited}`.
+
+    Returns:
+        The Journey; active, not ready and not invited unless it says so.
+    """
+    return DirectorCaseJourney(
+        name=entry["name"].strip(),
+        stage=JourneyStage(entry["stage"]),
+        step=JourneyStepName(entry["step"]),
+        status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
+        ready=bool(entry.get("ready")),
+        invited=bool(entry.get("invited")),
+    )
+
+
+def read_conversation_director_case(
+    key: str, content: dict[str, Any]
+) -> ConversationDirectorCase:
+    """Read a Conversation Director case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Understanding's `mood`, `intensity`, `means` and
+            `wants`; the `current` Direction ("none" for the first reply)
+            with its `current_journey` number, `turns_held` and
+            `current_reason`; the `journeys` it may pick (each `{name,
+            stage, step, status, ready, invited}`); the recent `messages`
+            (each `{who, text}`); and the `expect`ed Direction with its
+            `expect_journey` number.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If no Journey is listed, a Journey's step
+            isn't of its stage, the last message isn't the User's, or a
+            Journey number doesn't fit its Direction.
+    """
+    problems: dict[str, str] = {}
+    journeys = [
+        to_director_case_journey(entry) for entry in content.get("journeys") or []
+    ]
+    if not journeys:
+        problems["journeys"] = (
+            "List at least one Journey: with none, code picks Casual without asking."
+        )
+    for position, journey in enumerate(journeys):
+        if journey.step not in STEPS_BY_STAGE[journey.stage]:
+            problems[f"journeys.{position}.step"] = (
+                f"Pick a step of the {journey.stage.value.capitalize()} stage."
+            )
+    messages = [
+        DirectorCaseMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content.get("messages") or []
+    ]
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    current_value = content.get("current") or NO_DIRECTION
+    current = None if current_value == NO_DIRECTION else Direction(current_value)
+    current_journey = content.get("current_journey")
+    expect = Direction(content["expect"])
+    expect_journey = content.get("expect_journey")
+    for field_name, direction, number in (
+        ("current_journey", current, current_journey),
+        ("expect_journey", expect, expect_journey),
+    ):
+        problem = journey_number_problem(direction, number, journeys)
+        if problem:
+            problems[field_name] = problem
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ConversationDirectorCase(
+        id=key,
+        mood=content["mood"].strip(),
+        intensity=MoodIntensity(content.get("intensity") or MoodIntensity.LOW),
+        means=content["means"].strip(),
+        wants=(content.get("wants") or "").strip(),
+        current=current,
+        current_journey=current_journey,
+        turns_held=content.get("turns_held") or 1,
+        current_reason=(content.get("current_reason") or "").strip(),
+        journeys=journeys,
+        messages=messages,
+        expect=expect,
+        expect_journey=expect_journey,
     )

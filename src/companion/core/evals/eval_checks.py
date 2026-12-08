@@ -2,6 +2,7 @@ from collections.abc import Callable
 from typing import Any
 
 from companion.core.evals.cases import (
+    read_conversation_director_case,
     read_day_summary_case,
     read_formulation_case,
     read_journey_judging_case,
@@ -13,6 +14,9 @@ from companion.core.evals.cases import (
     read_safeguard_case,
     read_settings_case,
     read_understanding_case,
+)
+from companion.core.evals.conversation_director_eval import (
+    check_conversation_director_case,
 )
 from companion.core.evals.day_summary_eval import check_day_summary_case
 from companion.core.evals.formulation_eval import check_formulation_case
@@ -120,6 +124,9 @@ CHECKERS: dict[EvalName, CaseChecker] = {
     EvalName.JOURNEY_JUDGING: checker(
         read_journey_judging_case, check_journey_judging_case
     ),
+    EvalName.CONVERSATION_DIRECTOR: checker(
+        read_conversation_director_case, check_conversation_director_case
+    ),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -134,6 +141,7 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.OBSERVATION: read_observation_case,
     EvalName.FORMULATION: read_formulation_case,
     EvalName.JOURNEY_JUDGING: read_journey_judging_case,
+    EvalName.CONVERSATION_DIRECTOR: read_conversation_director_case,
 }
 
 

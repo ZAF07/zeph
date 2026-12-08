@@ -1,0 +1,404 @@
+"""Conversation Director rules: plain code, no model calls (ADR-0044).
+
+These functions decide which Journeys the Director may pick from, when code
+picks the Direction without asking it, how its answer is read and checked,
+what happens when it fails, and how long a Direction has been held.
+"""
+
+import json
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from companion.core.journey_rules import (
+    STEP_NAMES,
+    is_held_by_brush_offs,
+    is_paused_by_no,
+    is_paused_by_tier,
+    is_started,
+    next_step,
+)
+from companion.core.models import (
+    Direction,
+    DirectionRecord,
+    Journey,
+    JourneyStage,
+    JourneyStatus,
+    JourneyStepName,
+    Tier,
+)
+
+STRUGGLING_REASON = "They are struggling: Casual, to listen."
+SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
+NO_JOURNEY_REASON = "No Journey could be picked: Casual."
+FAILED_KEEP_REASON = "The Director's call failed: the current Direction is kept."
+FAILED_CASUAL_REASON = "The Director's call failed: Casual."
+NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
+    JourneyStage.UNDERSTAND: "What they asked help with",
+    JourneyStage.REFLECT: "A pattern of theirs",
+    JourneyStage.ACT: "A change they want to make",
+}
+STAGE_DIRECTIONS: Mapping[JourneyStage, Direction] = {
+    JourneyStage.UNDERSTAND: Direction.UNDERSTAND,
+    JourneyStage.REFLECT: Direction.REFLECT,
+    JourneyStage.ACT: Direction.ACT,
+}
+
+
+@dataclass(frozen=True)
+class ListingFacts:
+    """What code knows about a User's Journeys, beyond the Journeys themselves.
+
+    Attributes:
+        names: Each Journey's short plain name, by Journey ID.
+        ready_ids: The Journeys whose Formulation is ready to share.
+        invited_ids: The Journeys with a stage invitation waiting or asked.
+    """
+
+    names: Mapping[UUID, str]
+    ready_ids: Collection[UUID] = frozenset()
+    invited_ids: Collection[UUID] = frozenset()
+
+
+@dataclass(frozen=True)
+class ListedJourney:
+    """A Journey the Director may pick, as it is shown, with no step details.
+
+    Attributes:
+        number: The number the Director picks it by.
+        journey_id: The Journey's ID.
+        name: Its short plain name.
+        stage: Its stage.
+        step: Its next step.
+        status: Active or paused (by brush-offs).
+        ready: Whether its Formulation is ready to share.
+        invited: Whether its stage invitation is waiting or asked.
+    """
+
+    number: int
+    journey_id: UUID
+    name: str
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStatus
+    ready: bool
+    invited: bool
+
+
+@dataclass(frozen=True)
+class DirectionChoice:
+    """The Direction picked for a reply, and why.
+
+    Attributes:
+        direction: What the reply is for.
+        journey_id: The Journey a stage Direction works on; None for Casual.
+        reason: One line on why.
+    """
+
+    direction: Direction
+    journey_id: UUID | None
+    reason: str
+
+
+def journey_name(stage: JourneyStage, plain_name: str | None) -> str:
+    """Name a Journey for the Director.
+
+    Args:
+        stage: The Journey's stage.
+        plain_name: Its Formulation's plain name; None when it has no
+            Formulation.
+
+    Returns:
+        The plain name, or a stand-in for the stage when there is none.
+    """
+    return plain_name or NO_FORMULATION_NAMES[stage]
+
+
+def may_list(
+    journey: Journey,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    current_journey_id: UUID | None,
+    invited: bool,
+) -> bool:
+    """Say whether the Director may pick a Journey now.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its Journey asks for the week.
+        current_journey_id: The Journey the current Direction works on;
+            None for Casual.
+        invited: Whether its stage invitation is waiting or asked.
+
+    Returns:
+        False for a Journey ended, paused after a "no", above the Tier or
+        with no step left; for a Reflect or Act Journey not started that
+        is neither invited nor paused by brush-offs; and, with the weekly
+        cap reached, for one that is neither the current Direction's nor
+        has an agreed time come.
+    """
+    if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
+        return False
+    if is_paused_by_tier(journey, tier):
+        return False
+    step = next_step(journey)
+    if step is None:
+        return False
+    if (
+        journey.stage != JourneyStage.UNDERSTAND
+        and not is_started(journey)
+        and not invited
+        and not is_held_by_brush_offs(journey)
+    ):
+        return False
+    if not cap_reached or journey.id == current_journey_id:
+        return True
+    return step.scheduled_at is not None and step.scheduled_at <= now
+
+
+def journeys_to_list(
+    journeys: Sequence[Journey],
+    facts: ListingFacts,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    current_journey_id: UUID | None,
+) -> list[ListedJourney]:
+    """List the Journeys the Director may pick, numbered from 1.
+
+    Args:
+        journeys: The User's Journeys.
+        facts: Their names, and which are ready or invited.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its Journey asks for the week.
+        current_journey_id: The Journey the current Direction works on;
+            None for Casual.
+
+    Returns:
+        One entry per Journey code allows, in the Journeys' order.
+    """
+    allowed = [
+        journey
+        for journey in journeys
+        if may_list(
+            journey,
+            tier,
+            now,
+            cap_reached,
+            current_journey_id,
+            journey.id in facts.invited_ids,
+        )
+    ]
+    listed = []
+    for number, journey in enumerate(allowed, start=1):
+        step = next_step(journey)
+        if step is None:
+            continue
+        listed.append(
+            ListedJourney(
+                number=number,
+                journey_id=journey.id,
+                name=journey_name(journey.stage, facts.names.get(journey.id)),
+                stage=journey.stage,
+                step=step.step,
+                status=journey.status,
+                ready=journey.id in facts.ready_ids,
+                invited=journey.id in facts.invited_ids,
+            )
+        )
+    return listed
+
+
+def skip_reason(
+    struggling: bool,
+    safeguard_set_off: bool,
+    listed: Sequence[ListedJourney],
+) -> str | None:
+    """Say why code picks Casual without asking the Director, if it does.
+
+    Args:
+        struggling: Whether the Understanding found them struggling.
+        safeguard_set_off: Whether the Safeguard was set off in this
+            Conversation.
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The reason Casual is picked without a call; None when the Director
+        is asked. With no Journey to pick, Casual is the only choice, so
+        a Direction that was on a Journey now gone goes Casual too.
+    """
+    if struggling:
+        return STRUGGLING_REASON
+    if safeguard_set_off:
+        return SAFEGUARD_REASON
+    if not listed:
+        return NO_JOURNEY_REASON
+    return None
+
+
+def fallback_choice(
+    current: DirectionRecord | None, listed: Sequence[ListedJourney]
+) -> DirectionChoice:
+    """Pick the Direction when the Director's call fails or can't be read.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The current Direction while its Journey may still be picked;
+        Casual otherwise.
+    """
+    if (
+        current is not None
+        and current.direction != Direction.CASUAL
+        and any(item.journey_id == current.journey_id for item in listed)
+    ):
+        return DirectionChoice(
+            current.direction, current.journey_id, FAILED_KEEP_REASON
+        )
+    return DirectionChoice(Direction.CASUAL, None, FAILED_CASUAL_REASON)
+
+
+def read_object(answer: str) -> dict[str, Any] | None:
+    """Read the JSON object in a model's answer.
+
+    Args:
+        answer: The model's answer; text around the object is ignored.
+
+    Returns:
+        The object; None when there is none.
+    """
+    start, end = answer.find("{"), answer.rfind("}")
+    if start == -1 or end < start:
+        return None
+    try:
+        parsed = json.loads(answer[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
+def read_director_choice(
+    answer: str, listed: Sequence[ListedJourney]
+) -> DirectionChoice | None:
+    """Read and check the Director's answer.
+
+    Args:
+        answer: The model's answer, e.g. {"direction": "reflect",
+            "journey": 1, "reason": "..."}.
+        listed: The Journeys it was shown.
+
+    Returns:
+        The choice; None when it can't be read, names no known Direction,
+        or picks a stage with a Journey it wasn't shown or of another
+        stage.
+    """
+    parsed = read_object(answer)
+    if parsed is None:
+        return None
+    raw_reason = parsed.get("reason")
+    reason = raw_reason.strip() if isinstance(raw_reason, str) else ""
+    raw_direction = parsed.get("direction")
+    if raw_direction not in {direction.value for direction in Direction}:
+        return None
+    direction = Direction(raw_direction)
+    if direction == Direction.CASUAL:
+        return DirectionChoice(Direction.CASUAL, None, reason)
+    number = parsed.get("journey")
+    if isinstance(number, bool) or not isinstance(number, int):
+        return None
+    picked = next((item for item in listed if item.number == number), None)
+    if picked is None or STAGE_DIRECTIONS[picked.stage] != direction:
+        return None
+    return DirectionChoice(direction, picked.journey_id, reason)
+
+
+def turns_held(current: DirectionRecord | None, choice: DirectionChoice) -> int:
+    """Count how many replies in a row a Direction has been held.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        choice: The Direction picked for this reply.
+
+    Returns:
+        One more than the current record's count when it is the same
+        Direction on the same Journey; 1 otherwise.
+    """
+    if (
+        current is not None
+        and current.direction == choice.direction
+        and current.journey_id == choice.journey_id
+    ):
+        return current.turns_held + 1
+    return 1
+
+
+def describe_listed_journey(item: ListedJourney) -> str:
+    """Write one Journey as the Director reads it.
+
+    Args:
+        item: The listed Journey.
+
+    Returns:
+        E.g. "[1] Saying yes before checking: Reflect, step Meaning,
+        active, invited.", never the step's goal or details.
+    """
+    notes = [
+        note
+        for note, applies in (
+            ("ready to share", item.ready),
+            ("invited, not started yet", item.invited),
+        )
+        if applies
+    ]
+    status = (
+        "paused by brush-offs, only if they raise it"
+        if item.status == JourneyStatus.PAUSED
+        else item.status.value
+    )
+    return (
+        f"[{item.number}] {item.name}: {item.stage.value.capitalize()}, step "
+        f"{STEP_NAMES[item.step]}, {', '.join([status, *notes])}."
+    )
+
+
+def describe_direction_record(
+    record: DirectionRecord, names: Mapping[UUID, str]
+) -> str:
+    """Write one earlier Direction record as the Director reads it.
+
+    Args:
+        record: The record.
+        names: The Journeys' plain names, by ID.
+
+    Returns:
+        E.g. "- Reflect on Saying yes before checking (held 2 turns): ...".
+    """
+    held = "turn" if record.turns_held == 1 else "turns"
+    return (
+        f"- {name_direction(record, names)} (held {record.turns_held} {held}): "
+        f"{record.reason}"
+    )
+
+
+def name_direction(record: DirectionRecord, names: Mapping[UUID, str]) -> str:
+    """Name a record's Direction, with its Journey's plain name.
+
+    Args:
+        record: The record.
+        names: The Journeys' plain names, by ID.
+
+    Returns:
+        E.g. "Casual" or "Reflect on Saying yes first".
+    """
+    if record.direction == Direction.CASUAL:
+        return "Casual"
+    name = names.get(record.journey_id) if record.journey_id else None
+    return f"{record.direction.value.capitalize()} on {name or 'a Journey now gone'}"

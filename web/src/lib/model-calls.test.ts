@@ -15,6 +15,9 @@ import {
 describe("model call labels", () => {
   it("names steps and trace kinds in plain words", () => {
     expect(modelStepLabel("understanding")).toBe("Understanding");
+    expect(modelStepLabel("conversation_director")).toBe(
+      "Conversation Director",
+    );
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
     expect(modelStepLabel("observations")).toBe("Observations");
     expect(modelStepLabel("patterns")).toBe("Patterns");

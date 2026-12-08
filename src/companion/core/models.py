@@ -3163,6 +3163,59 @@ class Journey:
     observation_id: UUID | None = None
 
 
+class Direction(StrEnum):
+    """What a reply is for (ADR-0044).
+
+    Casual is getting to know the User, filling their Life Map and keeping
+    them company; Understand, Reflect and Act each work on one Journey of
+    that stage.
+    """
+
+    CASUAL = "casual"
+    UNDERSTAND = "understand"
+    REFLECT = "reflect"
+    ACT = "act"
+
+
+@dataclass(frozen=True)
+class DirectionRecord:
+    """The Direction the Conversation Director set for one reply.
+
+    Saved for every answered Message, whether the Director's call ran or
+    code chose without it. The next Director call sees the Conversation's
+    earlier ones.
+
+    Attributes:
+        id: Our ID for the record.
+        user_id: The User who sent the Message.
+        conversation_id: The Conversation the Message is in.
+        message_id: The Message's newest text, which it is removed with.
+        direction: What the reply is for.
+        journey_id: The Journey a stage Direction works on; None for Casual
+            or once the Journey is deleted.
+        reason: One line on why, from the Director or from code.
+        turns_held: How many replies in a row this Direction has been held,
+            this one included.
+        drift_count: How many times in a row the User drifted from a stage
+            Direction; 0 until Drift is built.
+        asked_director: Whether the Director's call ran; False when code
+            chose without it.
+        made_at: When it was made.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+    direction: Direction
+    journey_id: UUID | None
+    reason: str
+    turns_held: int
+    drift_count: int
+    asked_director: bool
+    made_at: datetime
+
+
 @dataclass(frozen=True)
 class Reflection:
     """What a User said they now see about a Pattern, in their own words.
@@ -3370,6 +3423,7 @@ class ModelStep(StrEnum):
 
     SAFEGUARD = "safeguard"
     UNDERSTANDING = "understanding"
+    CONVERSATION_DIRECTOR = "conversation_director"
     CASUAL_PLANNER = "casual_planner"
     REPLY = "reply"
     PHOTO = "photo"

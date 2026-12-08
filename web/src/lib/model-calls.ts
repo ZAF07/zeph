@@ -14,6 +14,7 @@ import type {
 export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "safeguard", label: "Safeguard" },
   { id: "understanding", label: "Understanding" },
+  { id: "conversation_director", label: "Conversation Director" },
   { id: "casual_planner", label: "Casual Planner" },
   { id: "photo", label: "Photo" },
   { id: "reply", label: "Reply" },
