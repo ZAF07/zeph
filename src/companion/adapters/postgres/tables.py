@@ -793,6 +793,7 @@ journey_steps = Table(
     Column("scheduled_at", DateTime(timezone=True)),
     Column("reached_at", DateTime(timezone=True)),
     Column("outcome", Text),
+    Column("outcome_context", JSONB(none_as_null=True)),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("follow_up_held", Boolean, nullable=False, server_default="false"),
     Column("follow_up_retry_at", DateTime(timezone=True)),

@@ -11,6 +11,7 @@ import logging
 from datetime import datetime
 
 from companion.core.act_steps import describe_plan
+from companion.core.journey_evidence import describe_evidence
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
     SendFollowUp,
@@ -86,8 +87,9 @@ def describe_follow_up(
     Returns:
         What to call them, the time where they are, when they agreed to come
         back to it, the possible reason, the step and its goal, what they
-        said at earlier steps, in their own words, then for an Act step the
-        goal, the practice they chose, the plan and their tries.
+        said at earlier steps, in their own words with its context, then for
+        an Act step the goal, the practice they chose, the plan and their
+        tries.
     """
     user = snapshot.user
     agreed = (
@@ -107,14 +109,18 @@ def describe_follow_up(
         f"Its goal: {step.goal}"
     )
     earlier = [
-        f'- {STEP_NAMES[earlier_step.step]}: "{earlier_step.outcome}"'
+        describe_evidence(
+            STEP_NAMES[earlier_step.step],
+            earlier_step.outcome,
+            earlier_step.outcome_context,
+        )
         for earlier_step in journey.steps
         if earlier_step.status == JourneyStepStatus.REACHED and earlier_step.outcome
     ]
     if earlier:
         lines.append(
-            "What they said at earlier steps, in their own words:\n"
-            + "\n".join(earlier)
+            "What they said at earlier steps, in their own words, each with "
+            "what it shows and the exchange it was said in:\n" + "\n".join(earlier)
         )
     if change_plan is not None:
         lines.append(f'Their goal, in their words: "{change_plan.goal}"')

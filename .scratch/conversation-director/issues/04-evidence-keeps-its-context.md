@@ -1,6 +1,6 @@
 # 04 — Evidence keeps its Conversation context
 
-Status: ready-for-agent
+Status: in-progress
 Track: B
 Blocked by: 02
 

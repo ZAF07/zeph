@@ -20,6 +20,8 @@ from companion.core.models import (
     ChangePlan,
     ChangePlanStatus,
     ChangePlanTry,
+    EvidenceContext,
+    ExchangeMessage,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
@@ -29,12 +31,62 @@ from companion.core.models import (
     JourneyStep,
     JourneyStepName,
     JourneyStepStatus,
+    MessageDirection,
     Reflection,
     ReviewResult,
 )
 
 if TYPE_CHECKING:
     from companion.adapters.postgres.repositories import Database
+
+
+def context_to_json(context: EvidenceContext | None) -> dict[str, Any] | None:
+    """Write a piece of evidence's context as JSON, to store.
+
+    Args:
+        context: The exchange and note; None for none.
+
+    Returns:
+        {"note": ..., "exchange": [{"direction", "text", "sent_at"}]}; None
+        for none.
+    """
+    if context is None:
+        return None
+    return {
+        "note": context.note,
+        "exchange": [
+            {
+                "direction": line.direction.value,
+                "text": line.text,
+                "sent_at": line.sent_at.isoformat(),
+            }
+            for line in context.exchange
+        ],
+    }
+
+
+def context_from_json(value: Any) -> EvidenceContext | None:
+    """Read a piece of evidence's context as stored.
+
+    Args:
+        value: The stored JSON; None for none.
+
+    Returns:
+        The exchange and note; None for none ("no context").
+    """
+    if value is None:
+        return None
+    return EvidenceContext(
+        exchange=tuple(
+            ExchangeMessage(
+                direction=MessageDirection(line["direction"]),
+                text=line["text"],
+                sent_at=datetime.fromisoformat(line["sent_at"]),
+            )
+            for line in value["exchange"]
+        ),
+        note=value["note"],
+    )
 
 
 def step_from_row(row: Any) -> JourneyStep:
@@ -57,6 +109,7 @@ def step_from_row(row: Any) -> JourneyStep:
         scheduled_at=row.scheduled_at,
         reached_at=row.reached_at,
         outcome=row.outcome,
+        outcome_context=context_from_json(row.outcome_context),
         follow_up_held=row.follow_up_held,
         follow_up_retry_at=row.follow_up_retry_at,
     )
@@ -186,6 +239,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         "scheduled_at",
         "reached_at",
         "outcome",
+        "outcome_context",
         "updated_at",
         "follow_up_held",
         "follow_up_retry_at",
@@ -202,6 +256,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
             "scheduled_at": step.scheduled_at,
             "reached_at": step.reached_at,
             "outcome": step.outcome,
+            "outcome_context": context_to_json(step.outcome_context),
             "updated_at": step.updated_at,
             "follow_up_held": step.follow_up_held,
             "follow_up_retry_at": step.follow_up_retry_at,

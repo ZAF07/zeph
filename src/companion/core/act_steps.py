@@ -23,6 +23,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
+from companion.core.journey_evidence import describe_evidence
 from companion.core.journey_rules import formulation_of
 from companion.core.knowledge_retrieval import (
     KnowledgeField,
@@ -32,6 +33,7 @@ from companion.core.knowledge_retrieval import (
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChangePlan,
+    EvidenceContext,
     Formulation,
     Journey,
     JourneyStage,
@@ -103,11 +105,17 @@ class ReflectFindings:
 
     Attributes:
         reflection: What they said they now see; "" for none.
+        reflection_context: The exchange around it and what it shows; None
+            for none ("no context").
         origins: What they said at the Origins step; "" for none.
+        origins_context: The exchange around it and what it shows; None for
+            none ("no context").
     """
 
     reflection: str = ""
+    reflection_context: EvidenceContext | None = None
     origins: str = ""
+    origins_context: EvidenceContext | None = None
 
 
 def describe_findings(findings: ReflectFindings) -> str:
@@ -117,20 +125,27 @@ def describe_findings(findings: ReflectFindings) -> str:
         findings: What they found.
 
     Returns:
-        The lines under a heading; "" when they found nothing (e.g. an Act
+        Each thing they found, with the exchange it was said in and what it
+        shows, under a heading; "" when they found nothing (e.g. an Act
         Journey with no Reflect behind it).
     """
-    lines = [
-        f'- What they now see: "{findings.reflection}"' if findings.reflection else "",
-        f'- Where they said it may have started: "{findings.origins}"'
-        if findings.origins
-        else "",
+    said = [
+        describe_evidence(label, quote, context)
+        for label, quote, context in (
+            ("What they now see", findings.reflection, findings.reflection_context),
+            (
+                "Where they said it may have started",
+                findings.origins,
+                findings.origins_context,
+            ),
+        )
+        if quote
     ]
-    said = [line for line in lines if line]
     if not said:
         return ""
-    return "What they found when they reflected on it, in their words:\n" + "\n".join(
-        said
+    return (
+        "What they found when they reflected on it, in their words, each with "
+        "what it shows and the exchange it was said in:\n" + "\n".join(said)
     )
 
 
@@ -426,8 +441,8 @@ class ActStepReader:
             formulation: The Act Journey's Formulation; None for none.
 
         Returns:
-            Their Reflection and Origins outcome; empty when there is no
-            Reflect Journey behind it.
+            Their Reflection and Origins outcome, each with its context;
+            empty when there is no Reflect Journey behind it.
         """
         if formulation is None:
             return ReflectFindings()
@@ -450,13 +465,16 @@ class ActStepReader:
             ),
             "",
         )
-        origins = next(
-            (
-                step.outcome or ""
-                for step in reflect.steps
-                if step.step == JourneyStepName.ORIGINS
-                and step.status == JourneyStepStatus.REACHED
-            ),
-            "",
+        reached = {
+            step.step: step
+            for step in reflect.steps
+            if step.status == JourneyStepStatus.REACHED
+        }
+        seeing = reached.get(JourneyStepName.WHAT_I_SEE_NOW)
+        origins = reached.get(JourneyStepName.ORIGINS)
+        return ReflectFindings(
+            reflection=reflection,
+            reflection_context=seeing.outcome_context if seeing else None,
+            origins=(origins.outcome or "") if origins else "",
+            origins_context=origins.outcome_context if origins else None,
         )
-        return ReflectFindings(reflection=reflection, origins=origins)

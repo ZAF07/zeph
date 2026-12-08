@@ -362,6 +362,11 @@ const fieldSections: {
         label: "Origins closeness bar",
         unit: "%",
       },
+      {
+        key: "journey_evidence_context_messages",
+        label: "Messages kept around Journey evidence",
+        unit: "messages",
+      },
     ],
   },
   {

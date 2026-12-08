@@ -2345,6 +2345,12 @@ journey_judging_prompt: |-
   honestly my mum too"). Never reword it or write about "they". Use null
   when nothing was reached.
 
+  With an outcome, also give "note": one line on what it shows toward the
+  step's goal, read with what Zeph asked and what came around it (e.g.
+  "names who it happens with: their manager Dave and their mum"). Say only
+  what their words show; never add a reason or a feeling they didn't say.
+  Use null when there is no outcome.
+
   The "What I see now" step is reached only when they say, in their own
   words, what they now see about this pattern in themselves. Its outcome is
   kept as their Reflection, so copy the sentence or two where they say it,
@@ -2372,7 +2378,7 @@ journey_judging_prompt: |-
        "brushed_off" | "reached" | "not_reached" | "avoided" |
        "part_of_life" | "needs_adjusting" | "not_working" | "unsure",
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null,
-       "practice": "..." | null,
+       "note": "..." | null, "practice": "..." | null,
        "plan": {"when": "...", "where": "...", "how_often": "...",
                 "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null}
     ]
@@ -2393,7 +2399,10 @@ journey_follow_up_prompt: |-
   to come back to it, the possible reason about themselves they recognised
   (none when the step is to start looking at why they do something they
   asked help with), the step you are on and its goal, and anything they said
-  at earlier steps, in their own words.
+  at earlier steps, in their own words. Each comes with a note on what it
+  shows and the exchange it was said in ("Companion" is you, "Person" is
+  them), so you know what they were answering; one marked "no context" was
+  kept before the exchange was saved, so don't guess what it answered.
 
   Write one short message, the way a friend texts:
   - Say plainly that this is the time they picked, in your own words ("you
@@ -2425,6 +2434,10 @@ journey_pause_after_no_days: 30
 journey_origins_closeness_percent: 60
 # Days after a User agrees their Change Plan that Zeph follows up to review it.
 journey_review_after_days: 14
+# Journey evidence: how many messages, both sides, are kept as a copy with
+# each quote (the message it answered and the ones just before and after),
+# so later steps read it in context, even after Message Retention.
+journey_evidence_context_messages: 6
 
 # Exit criteria: what counts as each Journey step being reached, written by
 # a person and edited by Admins (ADR-0045). The model judging a step reads

@@ -359,6 +359,9 @@ JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
     "journey_origins_closeness_percent", read_whole_number
 )
 JOURNEY_REVIEW_AFTER = Setting("journey_review_after_days", read_days)
+JOURNEY_EVIDENCE_CONTEXT_MESSAGES = Setting(
+    "journey_evidence_context_messages", read_whole_number
+)
 EXIT_CRITERIA_EXPLORE = Setting("exit_criteria_explore", read_text)
 EXIT_CRITERIA_SHARE = Setting("exit_criteria_share", read_text)
 EXIT_CRITERIA_VALIDATE = Setting("exit_criteria_validate", read_text)
@@ -1304,6 +1307,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "How many days after a User agrees their Change Plan Zeph follows up "
             "to review it: is the practice becoming part of their life, does it "
             "need adjusting, or is it not working?"
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_EVIDENCE_CONTEXT_MESSAGES.key,
+        "Messages kept around Journey evidence",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=20,
+        hint=(
+            "How many messages, both sides, are kept with each quote a Journey "
+            "keeps as evidence: the message it answered and the ones just before "
+            "and after. Later steps read them with the quote."
         ),
     ),
     EditableSetting(

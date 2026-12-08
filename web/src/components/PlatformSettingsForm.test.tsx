@@ -136,6 +136,10 @@ const settings: AdminSettings = {
   journey_pause_after_no_days: seeded(30),
   journey_follow_up_check_in_window_hours: seeded(24),
   journey_origins_closeness_percent: seeded(60),
+  journey_evidence_context_messages: seeded(
+    6,
+    "How many messages, both sides, are kept with each quote a Journey keeps as evidence.",
+  ),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",
@@ -469,6 +473,29 @@ describe("PlatformSettingsForm", () => {
         "Fancy exploring where it shows up for you?",
         "Shall we look at it together?",
       ],
+    });
+  });
+
+  it("shows and saves the messages kept around Journey evidence, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const kept = await screen.findByLabelText(
+      "Messages kept around Journey evidence",
+    );
+    expect(kept).toHaveValue(6);
+    expect(
+      screen.getByText(
+        "How many messages, both sides, are kept with each quote a Journey keeps as evidence.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(kept);
+    await user.type(kept, "8");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_evidence_context_messages: 8,
     });
   });
 

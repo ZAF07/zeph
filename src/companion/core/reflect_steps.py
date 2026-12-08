@@ -22,6 +22,7 @@ from dataclasses import dataclass, replace
 from uuid import UUID
 
 from companion.core.formulation_rules import is_recognised
+from companion.core.journey_evidence import describe_evidence
 from companion.core.journey_rules import STEP_NAMES, formulation_of
 from companion.core.knowledge_retrieval import KnowledgeField, format_knowledge_fields
 from companion.core.life_map import list_life_areas
@@ -175,11 +176,11 @@ def describe_outcomes(journey: Journey) -> str:
         journey: The Reflect Journey.
 
     Returns:
-        One line per earlier step reached with an outcome, in order; "" for
-        none.
+        Each earlier step reached with an outcome, in order, with the
+        exchange around it and the note on what it shows; "" for none.
     """
     return "\n".join(
-        f'- {STEP_NAMES[step.step]}: "{step.outcome}"'
+        describe_evidence(STEP_NAMES[step.step], step.outcome, step.outcome_context)
         for step in journey.steps
         if step.step in EARLIER_STEPS
         and step.status == JourneyStepStatus.REACHED
@@ -254,7 +255,10 @@ def describe_memory(step: JourneyStepName, memory: StepMemory, outcomes: str) ->
                 )
             )
     if step == JourneyStepName.WHAT_I_SEE_NOW and outcomes:
-        parts.append(f"What they said at the earlier steps:\n{outcomes}")
+        parts.append(
+            "What they said at the earlier steps, each with what it shows and "
+            f"the exchange it was said in:\n{outcomes}"
+        )
     return "\n".join(parts)
 
 

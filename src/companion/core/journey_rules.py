@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.models import (
+    EvidenceContext,
     Formulation,
     FormulationStatus,
     Journey,
@@ -570,7 +571,11 @@ def hold_follow_up(journey: Journey, step_id: UUID, now: datetime) -> Journey:
 
 
 def reach_step(
-    journey: Journey, step_id: UUID, now: datetime, outcome: str | None
+    journey: Journey,
+    step_id: UUID,
+    now: datetime,
+    outcome: str | None,
+    outcome_context: EvidenceContext | None = None,
 ) -> Journey:
     """Mark a step reached; the User may reach one early, before its turn.
 
@@ -583,6 +588,8 @@ def reach_step(
         step_id: The step reached.
         now: When it was reached.
         outcome: What came of it, in a short line; None for nothing said.
+        outcome_context: The exchange around the outcome and a note on what
+            it shows; None for none.
 
     Returns:
         The Journey with that step reached and its brush-offs cleared (they
@@ -601,6 +608,7 @@ def reach_step(
                 reached_at=now,
                 scheduled_at=None,
                 outcome=outcome,
+                outcome_context=outcome_context,
             )
         ),
     )
@@ -752,6 +760,7 @@ def record_try(
     review_at: datetime | None,
     now: datetime,
     how_it_went: str | None = None,
+    how_it_went_context: EvidenceContext | None = None,
 ) -> Journey:
     """Move Try and follow up on after the User said how a try went.
 
@@ -761,6 +770,8 @@ def record_try(
         review_at: When the Review is due; None for no limit.
         now: When they said it.
         how_it_went: What they said, in their words; None for nothing.
+        how_it_went_context: The exchange around what they said and a note
+            on what it shows; None for none.
 
     Returns:
         The Journey with the step scheduled at the next agreed time before
@@ -771,7 +782,7 @@ def record_try(
     later = next_try_time(times, review_at, now)
     if later is not None:
         return schedule_step(journey, trying.id, later, now)
-    return reach_step(journey, trying.id, now, how_it_went)
+    return reach_step(journey, trying.id, now, how_it_went, how_it_went_context)
 
 
 def reopen_from(journey: Journey, name: JourneyStepName, now: datetime) -> Journey:
@@ -796,6 +807,7 @@ def reopen_from(journey: Journey, name: JourneyStepName, now: datetime) -> Journ
                 scheduled_at=None,
                 reached_at=None,
                 outcome=None,
+                outcome_context=None,
                 updated_at=now,
             )
         )

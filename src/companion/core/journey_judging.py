@@ -26,6 +26,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_read import is_whole_number
+from companion.core.journey_evidence import evidence_context_for
 from companion.core.journey_rules import (
     STEP_NAMES,
     JourneyLimits,
@@ -54,6 +55,7 @@ from companion.core.models import (
     CuriosityAim,
     CuriosityChanges,
     CuriosityState,
+    EvidenceContext,
     Formulation,
     Journey,
     JourneyStage,
@@ -61,7 +63,6 @@ from companion.core.models import (
     JourneyStep,
     JourneyStepName,
     KnowledgeEntry,
-    MessageDirection,
     ModelStep,
     Reflection,
     ReviewResult,
@@ -69,6 +70,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.platform_settings import (
+    JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
     JOURNEY_JUDGING_MODEL,
     JOURNEY_JUDGING_PROMPT,
     JOURNEY_JUDGING_THINKING,
@@ -165,6 +167,9 @@ class Judgement:
         practice: The name of the practice they chose at Pick a practice;
             None for none.
         plan: The plan they agreed at the Plan step; None for none.
+        note: One line on what the outcome shows; None for none given.
+        outcome_context: The exchange around the outcome and the note, kept
+            once the outcome is found in their messages; None until then.
     """
 
     answer: JourneyAnswer
@@ -172,6 +177,8 @@ class Judgement:
     outcome: str | None = None
     practice: str | None = None
     plan: AgreedPlan | None = None
+    note: str | None = None
+    outcome_context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -416,6 +423,7 @@ def read_judgements(
             outcome=read_text(entry.get("outcome")),
             practice=read_text(entry.get("practice")),
             plan=read_plan(entry.get("plan"), time_zone),
+            note=read_text(entry.get("note")),
         )
     return judgements
 
@@ -567,11 +575,12 @@ def apply_to_step(
     """
     answer = judgement.answer if judgement else None
     outcome = judgement.outcome if judgement else None
+    context = judgement.outcome_context if judgement else None
     if answer == JourneyAnswer.REACHED and step.step == JourneyStepName.WHAT_I_SEE_NOW:
         if outcome is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
+            journey=reach_step(journey, step.id, now, outcome, context),
             reflection=Reflection(
                 id=uuid4(),
                 user_id=journey.user_id,
@@ -581,7 +590,9 @@ def apply_to_step(
             ),
         )
     if answer == JourneyAnswer.REACHED:
-        return AppliedJudgement(journey=reach_step(journey, step.id, now, outcome))
+        return AppliedJudgement(
+            journey=reach_step(journey, step.id, now, outcome, context)
+        )
     if step.step == JourneyStepName.ORIGINS and answer in (
         JourneyAnswer.AVOIDED,
         JourneyAnswer.BRUSHED_OFF,
@@ -649,13 +660,14 @@ def apply_to_act_step(
     step = item.step
     answer = judgement.answer if judgement else None
     outcome = judgement.outcome if judgement else None
+    context = judgement.outcome_context if judgement else None
     change_plan = item.change_plan
     reached = answer == JourneyAnswer.REACHED
     if step.step == JourneyStepName.CHOOSE_A_CHANGE and reached:
         if outcome is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
+            journey=reach_step(journey, step.id, now, outcome, context),
             change_plan=new_change_plan(journey.user_id, journey.id, outcome, now)
             if change_plan is None
             else replace(change_plan, goal=outcome, updated_at=now),
@@ -667,7 +679,7 @@ def apply_to_act_step(
         if practice is None or change_plan is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
+            journey=reach_step(journey, step.id, now, outcome, context),
             change_plan=with_practice(change_plan, practice, now),
         )
     if step.step == JourneyStepName.PLAN and reached:
@@ -695,6 +707,7 @@ def apply_to_act_step(
                 change_plan.review_at,
                 now,
                 outcome,
+                context,
             ),
             change_plan=with_try(change_plan, outcome or "", now),
         )
@@ -744,23 +757,30 @@ def reaction_for(judgement: Judgement | None) -> ThreadReaction:
 
 
 def keep_outcome_in_their_words(
-    judgement: Judgement, their_texts: Sequence[str]
+    judgement: Judgement,
+    messages: Sequence[ConversationMessage],
+    context_size: int,
 ) -> Judgement:
-    """Keep a step's outcome only when it is the User's own words.
+    """Keep a step's outcome only when it is the User's own words, in context.
 
     Args:
         judgement: How the judging call judged the item.
-        their_texts: What the User wrote in the Conversation.
+        messages: The Conversation's messages, oldest first.
+        context_size: The most messages kept around the outcome (Admin-set).
 
     Returns:
-        The judgement as it was when its outcome appears word for word in
-        one of their texts, or has none; otherwise the same judgement with
-        no outcome, so a step can still be reached.
+        The judgement with its outcome's context (the exchange around it and
+        the note) when the outcome appears word for word in one of their
+        messages; as it was when it has none; otherwise the same judgement
+        with no outcome, so a step can still be reached.
     """
     outcome = judgement.outcome
-    if outcome is None or any(outcome in text for text in their_texts):
+    if outcome is None:
         return judgement
-    return replace(judgement, outcome=None)
+    context = evidence_context_for(messages, outcome, judgement.note, context_size)
+    if context is None:
+        return replace(judgement, outcome=None)
+    return replace(judgement, outcome_context=context)
 
 
 class JourneyJudge:
@@ -799,7 +819,8 @@ class JourneyJudge:
         No call is made when none was raised. An unreadable answer is asked
         again once; if it is still unreadable, invitations wait to be asked
         again and steps stay as they are. A step's outcome is kept only
-        when it is the User's words, word for word from their messages.
+        when it is the User's words, word for word from their messages, and
+        is kept with the exchange around it and the note on what it shows.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -835,16 +856,12 @@ class JourneyJudge:
         if judgements is None:
             logger.warning("Journey judging gave no readable answer")
             judgements = {}
-        their_texts = [
-            message.content
-            for message in messages
-            if message.direction == MessageDirection.INCOMING
-        ]
+        context_size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
         self._apply(
             snapshot,
             items,
             {
-                number: keep_outcome_in_their_words(judgement, their_texts)
+                number: keep_outcome_in_their_words(judgement, messages, context_size)
                 for number, judgement in judgements.items()
             },
             now,

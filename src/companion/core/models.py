@@ -3090,6 +3090,39 @@ class JourneyAskRaiser(StrEnum):
 
 
 @dataclass(frozen=True)
+class ExchangeMessage:
+    """One message of the exchange kept around a piece of Journey evidence.
+
+    Attributes:
+        direction: Whether the User sent it or Zeph did.
+        text: What it said, word for word.
+        sent_at: When it was sent.
+    """
+
+    direction: MessageDirection
+    text: str
+    sent_at: datetime
+
+
+@dataclass(frozen=True)
+class EvidenceContext:
+    """The Conversation kept with a piece of Journey evidence, as a copy.
+
+    It outlives Message Retention, like a quote kept as evidence (ADR-0027),
+    and goes with Delete My Data and Account Deletion.
+
+    Attributes:
+        exchange: The messages around the quote, oldest first: the Zeph
+            message it answered and the ones just before and after, both
+            sides, up to an Admin-set number.
+        note: One line on what the quote shows; "" for none given.
+    """
+
+    exchange: tuple[ExchangeMessage, ...]
+    note: str
+
+
+@dataclass(frozen=True)
 class JourneyStep:
     """One step of a Journey: what Zeph wants to reach with the User.
 
@@ -3107,6 +3140,9 @@ class JourneyStep:
         reached_at: When it was reached; None until then.
         outcome: What the User said at this step, in their own words; None
             until it is reached. User Memory: Admins never see it.
+        outcome_context: The exchange around the outcome and a note on
+            what it shows; None when there is no outcome, or it was kept
+            before context was saved ("no context").
         follow_up_held: Whether its agreed time came during a Check-in
             Pause: the Follow-up is held and Zeph asks for a new time.
         follow_up_retry_at: When to try its Follow-up again after the chat
@@ -3123,6 +3159,7 @@ class JourneyStep:
     scheduled_at: datetime | None = None
     reached_at: datetime | None = None
     outcome: str | None = None
+    outcome_context: EvidenceContext | None = None
     follow_up_held: bool = False
     follow_up_retry_at: datetime | None = None
 
