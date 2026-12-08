@@ -184,9 +184,10 @@ def journeys_to_list(
         One entry per Journey code allows, in the Journeys' order.
     """
     allowed = [
-        journey
+        (journey, step)
         for journey in journeys
-        if may_list(
+        if (step := next_step(journey)) is not None
+        and may_list(
             journey,
             tier,
             now,
@@ -195,24 +196,19 @@ def journeys_to_list(
             journey.id in facts.invited_ids,
         )
     ]
-    listed = []
-    for number, journey in enumerate(allowed, start=1):
-        step = next_step(journey)
-        if step is None:
-            continue
-        listed.append(
-            ListedJourney(
-                number=number,
-                journey_id=journey.id,
-                name=journey_name(journey.stage, facts.names.get(journey.id)),
-                stage=journey.stage,
-                step=step.step,
-                status=journey.status,
-                ready=journey.id in facts.ready_ids,
-                invited=journey.id in facts.invited_ids,
-            )
+    return [
+        ListedJourney(
+            number=number,
+            journey_id=journey.id,
+            name=journey_name(journey.stage, facts.names.get(journey.id)),
+            stage=journey.stage,
+            step=step.step,
+            status=journey.status,
+            ready=journey.id in facts.ready_ids,
+            invited=journey.id in facts.invited_ids,
         )
-    return listed
+        for number, (journey, step) in enumerate(allowed, start=1)
+    ]
 
 
 def skip_reason(
@@ -381,11 +377,22 @@ def describe_direction_record(
     Returns:
         E.g. "- Reflect on Saying yes before checking (held 2 turns): ...".
     """
-    held = "turn" if record.turns_held == 1 else "turns"
     return (
-        f"- {name_direction(record, names)} (held {record.turns_held} {held}): "
+        f"- {name_direction(record, names)} (held {count_turns(record.turns_held)}): "
         f"{record.reason}"
     )
+
+
+def count_turns(turns: int) -> str:
+    """Write a number of turns in words.
+
+    Args:
+        turns: How many turns.
+
+    Returns:
+        E.g. "1 turn" or "3 turns".
+    """
+    return f"{turns} turn" if turns == 1 else f"{turns} turns"
 
 
 def name_direction(record: DirectionRecord, names: Mapping[UUID, str]) -> str:

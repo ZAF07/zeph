@@ -24,7 +24,7 @@ from tests.test_formulation_sharing import (
     seed_formulation,
     the_user_id,
 )
-from tests.test_journeys import World, give_tier, rows, world
+from tests.test_journeys import World, give_tier, invitations, invited, rows, world
 from tests.test_learning_aim import MONEY_AIM
 
 __all__ = ["world"]
@@ -240,3 +240,15 @@ def test_an_admin_sets_the_directors_model_and_its_step_is_logged(
     assert director["prompt_key"] == "conversation_director_prompt"
     assert director["model_key"] == "conversation_director_model"
     assert director["thinking_key"] == "conversation_director_thinking"
+
+
+def test_the_director_is_never_shown_a_waiting_curiosity(world: World) -> None:
+    invited(world)
+    [invitation] = invitations(world)
+
+    send(world.client, world.chat_model, world.clock, "work was a lot today")
+
+    shown = director_sees(world)
+    assert "invited, not started yet" in shown
+    assert invitation["question"] not in shown
+    assert invitation["question"].split(":")[0] not in shown

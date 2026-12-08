@@ -18,6 +18,7 @@ from companion.core.direction_rules import (
     DirectionChoice,
     ListedJourney,
     ListingFacts,
+    count_turns,
     describe_direction_record,
     describe_listed_journey,
     fallback_choice,
@@ -107,11 +108,9 @@ def describe_current_direction(
     """
     if current is None:
         return "Current Direction: none yet, this is the Conversation's first reply."
-    held = "turn" if current.turns_held == 1 else "turns"
     return (
         f"Current Direction: {name_direction(current, names)}, held "
-        f"{current.turns_held} {held}; "
-        f"drift count {current.drift_count}."
+        f"{count_turns(current.turns_held)}; drift count {current.drift_count}."
     )
 
 
@@ -239,18 +238,14 @@ class ConversationDirector:
             else self._list(snapshot, journeys, formulations, names, current, now)
         )
         reason = skip_reason(struggling, safeguard_set_off, listed)
-        choice = (
-            DirectionChoice(Direction.CASUAL, None, reason)
-            if reason is not None
-            else self._ask(
-                snapshot,
-                describe_for_director(
-                    snapshot, understanding, earlier, listed, names, recent
-                ),
-                listed,
+        if reason is not None:
+            choice = DirectionChoice(Direction.CASUAL, None, reason)
+        else:
+            description = describe_for_director(
+                snapshot, understanding, earlier, listed, names, recent
             )
-            or fallback_choice(current, listed)
-        )
+            asked = self._ask(snapshot, description, listed)
+            choice = asked if asked is not None else fallback_choice(current, listed)
         record = DirectionRecord(
             id=uuid4(),
             user_id=snapshot.user.id,
