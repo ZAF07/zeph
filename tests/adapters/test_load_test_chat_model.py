@@ -42,6 +42,8 @@ from companion.core.platform_settings import (
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
     SAFEGUARD_PROMPT,
+    STEP_CHECK_PROMPT,
+    UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTANDING_PROMPT,
 )
 from companion.core.post_conversation import read_processing_answer
@@ -107,6 +109,13 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         shape_of(f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}", settings)
         == CallShape.CASUAL_PLANNER
     )
+    assert (
+        shape_of(
+            f"{outlook}\n\n{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}", settings
+        )
+        == CallShape.UNDERSTAND_STAGE_PLANNER
+    )
+    assert shape_of(settings.get(STEP_CHECK_PROMPT), settings) == CallShape.STEP_CHECK
     assert (
         shape_of(f"{persona}\n\n{settings.get(CHECK_IN_PROMPT)}", settings)
         == CallShape.CHECK_IN

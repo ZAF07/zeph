@@ -782,6 +782,8 @@ export type ModelStep =
   | "conversation_director"
   | "gap_match"
   | "casual_planner"
+  | "understand_stage_planner"
+  | "step_check"
   | "reply"
   | "photo"
   | "check_in"
@@ -1012,7 +1014,9 @@ export type EvalName =
   | "observation"
   | "formulation"
   | "journey_judging"
-  | "conversation_director";
+  | "conversation_director"
+  | "understand_stage_planner"
+  | "step_check";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

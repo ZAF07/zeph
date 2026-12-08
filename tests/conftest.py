@@ -310,6 +310,10 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         journey_judging_prompt=seeded_settings["journey_judging_prompt"],
         gap_match_prompt=seeded_settings["gap_match_prompt"],
         journey_follow_up_prompt=seeded_settings["journey_follow_up_prompt"],
+        understand_stage_planner_prompt=seeded_settings[
+            "understand_stage_planner_prompt"
+        ],
+        step_check_prompt=seeded_settings["step_check_prompt"],
     )
 
 

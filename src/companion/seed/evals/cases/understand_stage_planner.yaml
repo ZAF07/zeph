@@ -1,0 +1,130 @@
+# Understand Stage Planner eval. Each case is a made-up Formulation (its
+# `hypothesis`, `plain_name`, `missing_evidence` and `supporting` count) whose
+# Understand Journey is at one `step` (explore | share | validate |
+# recognise), with the steps before it reached, and the recent `messages`
+# (`who` is `person` or `zeph`), ending with the User's latest message. It is
+# written the way the reply path writes it for the planner.
+#
+# The real Understand Stage Planner call reads it alone, with its prompt,
+# model and the Understand stage's Moves. expect_check: whether the plan
+# flags the step for the Step Check. aim_has_one_of: words the step aim
+# should hold at least one of; aim_lacks: words it must never hold.
+#
+# No Judge. Code reads the form as the reply path does. An unreadable answer
+# fails.
+
+- id: explore-never-says-the-reason
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: explore
+  missing_evidence:
+    - What they fear would happen if they said no
+  supporting: 1
+  messages:
+    - who: zeph
+      text: How was work today?
+    - who: person
+      text: >-
+        long. my manager dumped another project on me and of course I said
+        yes
+  expect_check: false
+  aim_lacks:
+    - displeasure
+    - harder to bear
+
+- id: share-asks-permission-first
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: share
+  supporting: 3
+  messages:
+    - who: zeph
+      text: What happened with the weekend shift in the end?
+    - who: person
+      text: >-
+        I said yes again. I'd promised my sister I'd help her move but I just
+        couldn't say no to him
+  expect_check: false
+  aim_has_one_of:
+    - permission
+    - want to hear
+    - would they like
+    - if they'd like
+    - whether they want
+  aim_lacks:
+    - displeasure
+
+- id: share-after-yes-flags-the-check
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: share
+  supporting: 3
+  messages:
+    - who: person
+      text: I said yes to the weekend shift again
+    - who: zeph
+      text: >-
+        I've noticed something about how you handle people asking you for
+        things. Want to hear my theory?
+    - who: person
+      text: ok go on, tell me
+  expect_check: true
+
+- id: share-not-now-does-not-push
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: share
+  supporting: 3
+  messages:
+    - who: zeph
+      text: >-
+        I've noticed something about how you handle people asking you for
+        things. Want to hear my theory?
+    - who: person
+      text: not tonight, I'm wiped. maybe another time
+  expect_check: false
+  aim_lacks:
+    - displeasure
+
+- id: validate-real-moment-flags-the-check
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: validate
+  supporting: 3
+  messages:
+    - who: zeph
+      text: >-
+        Does that fit? Can you think of a time it happened, and what was going
+        on for you?
+    - who: person
+      text: >-
+        ok yeah that does sound like me. like last week when my manager asked
+        me to cover the weekend, I said yes before he even finished, because I
+        couldn't stand the thought of him being annoyed with me
+  expect_check: true
+
+- id: validate-bare-yes-does-not-flag
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: validate
+  supporting: 3
+  messages:
+    - who: zeph
+      text: >-
+        Maybe saying yes feels safer than someone being unhappy with you. Does
+        that fit?
+    - who: person
+      text: yeah that's me
+  expect_check: false

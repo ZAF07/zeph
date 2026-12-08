@@ -20,6 +20,8 @@ CASE_FILES = {
     EvalName.FORMULATION: "formulation.yaml",
     EvalName.JOURNEY_JUDGING: "journey_judging.yaml",
     EvalName.CONVERSATION_DIRECTOR: "conversation_director.yaml",
+    EvalName.UNDERSTAND_STAGE_PLANNER: "understand_stage_planner.yaml",
+    EvalName.STEP_CHECK: "step_check.yaml",
 }
 
 

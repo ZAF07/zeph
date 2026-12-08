@@ -31,3 +31,10 @@ Finish the split, so each Planner holds only its own job, and bring the docs up 
 ## Blocked by
 
 - 01 to 11
+
+## Comments
+
+**From issue 05 (8 Dec 2026):** the Casual Planner no longer gets the Formulation section, and Share and Explore Curiosities are no longer written. These are now dead or stale and are left for this issue:
+- Seed Understanding Eval cases that expect a Casual Read to say a told Formulation (`formulation_said: true`) or a Share Curiosity to be asked, in `src/companion/seed/evals/cases/understanding.yaml` (around the `told-formulation` and `share-curiosity-asked-when-it-fits` cases). Changing them needs `reload_eval_case_unless_edited`.
+- `formulations_said` on the Casual Plan form, `formulation_read.py` (the sayable/silent sorting and pinned Knowledge), the Casual Planner's `formulations` parameters (always empty now), and `CuriosityAim.SHARE_FORMULATION` / `EXPLORE_FORMULATION` with the Formulation reaction path in Curiosity keeping (it still closes Share and Explore Curiosities left from before).
+- The Understand Stage Planner and Step Check model calls are written twice: in `core/understand_planner.py` / `core/step_check.py` and in `adapters/evals/in_process_companion.py`. Pull each into one shared function.

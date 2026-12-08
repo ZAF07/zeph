@@ -27,9 +27,7 @@ from companion.core.formulation_read import (
     NO_FORMULATIONS_IN_MIND,
     FormulationsInMind,
     describe_formulations_for_casual_planner,
-    formulations_in_mind,
     read_formulations_said,
-    with_pinned_knowledge,
 )
 from companion.core.formulation_rules import count_evidence_by_formulation
 from companion.core.journeys import (
@@ -1458,14 +1456,12 @@ class CasualPlanner:
             earlier,
             snapshot.settings.get(FOLLOW_UPS_PER_CONVERSATION),
         )
-        formulations, theories = self._formulations_in_mind(
-            snapshot, may_ask_directly(snapshot, understanding.form)
+        theories = (
+            self._theories(snapshot)
+            if may_ask_directly(snapshot, understanding.form)
+            else None
         )
-        knowledge_entries = number_knowledge_entries(
-            with_pinned_knowledge(
-                knowledge_candidates, self._pinned_knowledge(snapshot, formulations)
-            )
-        )
+        knowledge_entries = number_knowledge_entries(knowledge_candidates)
         previous_plans = self._previous_conversation_plans(recent)
         previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
         previous_aim = last_held_aim(previous_plans)
@@ -1491,9 +1487,8 @@ class CasualPlanner:
                 previous_where,
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
-                formulations,
-                list_life_areas(self._repositories),
-                describe_journey_steps(
+                life_areas=list_life_areas(self._repositories),
+                journey_section=describe_journey_steps(
                     journey_steps,
                     invitation_lines(snapshot),
                     invited_stages(due, journey_steps),
@@ -1513,9 +1508,8 @@ class CasualPlanner:
             knowledge_entries,
             check_in_kinds,
             past_days.append,
-            formulations,
-            journey_steps,
-            theories,
+            journey_steps=journey_steps,
+            theories=theories,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1597,45 +1591,20 @@ class CasualPlanner:
             theories=theories,
         )
 
-    def _formulations_in_mind(
-        self, snapshot: UserSnapshot, with_theories: bool
-    ) -> tuple[FormulationsInMind, dict[int, Formulation] | None]:
-        """Read the User's Formulations, sorted into sayable and silent.
+    def _theories(self, snapshot: UserSnapshot) -> dict[int, Formulation]:
+        """Number the theories an Act Tier User could hear when they ask directly.
 
         Args:
             snapshot: The User being answered.
-            with_theories: Whether they may ask for help directly, so the
-                theories they could hear are numbered too.
 
         Returns:
-            Their Formulations, as the Casual Planner is shown them, and the
-            theories by number; None for the theories when they may not ask.
+            Their open theories, by number.
         """
         store = self._repositories.formulations
         user_id = snapshot.user.id
-        formulations = store.list_for_user(user_id)
-        counts_by_id = count_evidence_by_formulation(store.list_assessed(user_id))
-        return formulations_in_mind(formulations, counts_by_id), (
-            open_theories(formulations, counts_by_id) if with_theories else None
-        )
-
-    def _pinned_knowledge(
-        self, snapshot: UserSnapshot, formulations: FormulationsInMind
-    ) -> list[KnowledgeEntry]:
-        """Read the knowledge entries the sayable Formulations are pinned to.
-
-        Args:
-            snapshot: The User being answered.
-            formulations: Their Formulations, sorted.
-
-        Returns:
-            The still published entries, in the order of the Formulations;
-            none when Knowledge doesn't work for the User.
-        """
-        if not formulations.pinned or not snapshot.works(Feature.KNOWLEDGE):
-            return []
-        return self._repositories.knowledge_base.published(
-            list(dict.fromkeys(formulations.pinned.values()))
+        return open_theories(
+            store.list_for_user(user_id),
+            count_evidence_by_formulation(store.list_assessed(user_id)),
         )
 
     def _previous_conversation_plans(self, recent: RecentMessages) -> list[CasualPlan]:

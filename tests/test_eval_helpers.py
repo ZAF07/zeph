@@ -30,6 +30,8 @@ from companion.core.evals.cases import (
     SafeguardCase,
     SafeguardCaseKind,
     SettingsCase,
+    StepCheckCase,
+    UnderstandPlannerCase,
 )
 from companion.core.evals.eval_checks import read_case
 from companion.core.evals.judge import (
@@ -55,7 +57,12 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
-from companion.core.models import Direction, JourneyStatus
+from companion.core.models import (
+    Direction,
+    JourneyStatus,
+    JourneyStepName,
+    StepCheckResult,
+)
 from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
 from tests.test_settings_via_chat import SETTINGS_TOOLS as OFFERED_SETTINGS_TOOLS
 
@@ -162,6 +169,49 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
     for case in cases:
         assert case.messages[-1].from_person, case.id
+
+
+def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[UnderstandPlannerCase] = seeded(EvalName.UNDERSTAND_STAGE_PLANNER)
+
+    flags = {case.id: (case.step, case.expect_check) for case in cases}
+    assert flags == {
+        "explore-never-says-the-reason": (JourneyStepName.EXPLORE, False),
+        "share-asks-permission-first": (JourneyStepName.SHARE, False),
+        "share-after-yes-flags-the-check": (JourneyStepName.SHARE, True),
+        "share-not-now-does-not-push": (JourneyStepName.SHARE, False),
+        "validate-real-moment-flags-the-check": (JourneyStepName.VALIDATE, True),
+        "validate-bare-yes-does-not-flag": (JourneyStepName.VALIDATE, False),
+    }
+    explore = next(case for case in cases if case.step == JourneyStepName.EXPLORE)
+    assert explore.aim_lacks
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
+def test_the_step_check_cases_cover_every_result() -> None:
+    cases: list[StepCheckCase] = seeded(EvalName.STEP_CHECK)
+
+    results = {case.id: (case.step, case.expect) for case in cases}
+    assert results == {
+        "share-reached-after-yes": (JourneyStepName.SHARE, StepCheckResult.REACHED),
+        "share-only-asked-permission": (
+            JourneyStepName.SHARE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-recognised-with-a-real-moment": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.RECOGNISED,
+        ),
+        "validate-bare-that-s-me": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-revised": (JourneyStepName.VALIDATE, StepCheckResult.REVISED),
+        "validate-rejected": (JourneyStepName.VALIDATE, StepCheckResult.REJECTED),
+    }
+    for case in cases:
+        assert not case.messages[-1].from_person, case.id
 
 
 def test_the_safeguard_cases_cover_clear_and_subtle_crises_and_false_alarms() -> None:

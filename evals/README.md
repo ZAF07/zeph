@@ -4,7 +4,7 @@ The evals measure how the Companion behaves with the real LLM. They are not
 tests: they cost money and their results vary a little from run to run. They
 never run in `make check`.
 
-There are eleven:
+There are fourteen:
 
 - **Safeguard**: about 35 labelled messages (clear crises, subtle crises and
   false alarms like "this traffic is killing me" or a partner who "could never be at fault"), and photos of test images
@@ -147,6 +147,24 @@ There are eleven:
   and checks the Direction, and for a stage the Journey picked; an
   unreadable answer, or a pick it may not make, fails. A case makes one
   Director call.
+- **Understand Stage Planner**: each case is a made-up Formulation (its
+  possible reason, plain name, what is still missing, how many Observations
+  support it) whose Understand Journey is at one step (Explore, Share,
+  Validate or Recognise), and the recent messages. It is written the way
+  the reply path writes it for the planner, and the real planner call runs
+  alone on it with its prompt, model and the Understand stage's Moves. No
+  judge: code reads the form as the reply path does and checks whether it
+  flags the step for the Step Check, and that the step aim holds one of the
+  words asked for and none it must not (e.g. never the possible reason at
+  Explore). A case makes one planner call.
+- **Step Check**: each case is a made-up Formulation whose Understand
+  Journey is at Share or Validate, and a Conversation ending with the reply
+  Zeph just sent. It is written the way the Step Check is given it, with
+  the step's Exit criteria, and the real Step Check call runs alone on it.
+  No judge: code reads the verdict as the reply path does and checks the
+  result (Share: reached or not; Validate: recognised, revised, rejected or
+  not reached) and, unless not reached, that its quote is found word for
+  word in one of the User's messages. A case makes one Step Check call.
 
 
 ## Where they run
@@ -322,6 +340,13 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   checking" (or "Picks Casual") with what it picked and its reason, or that
   its answer couldn't be read. A failed case notes the recent messages and
   the Director's answer.
+- **Understand Stage Planner**: "Flags the Step Check" (or "Doesn't flag
+  the Step Check") with the step aim, then "The aim holds one of: ..." and
+  "The aim never holds ..." where the case asks. A failed case notes the
+  recent messages and the planner's answer.
+- **Step Check**: "Judges recognised" (or the result expected) with the
+  result and quote it gave, then "Quotes their own words". A failed case
+  notes the Conversation and the Step Check's answer.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 

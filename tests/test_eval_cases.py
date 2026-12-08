@@ -156,6 +156,30 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
         "expect": "reflect",
         "expect_journey": 1,
     },
+    EvalName.UNDERSTAND_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "share",
+        "missing_evidence": ["What they fear would happen if they said no"],
+        "supporting": 3,
+        "messages": [
+            {"who": "zeph", "text": "Want to hear my theory?"},
+            {"who": "person", "text": "ok go on, tell me"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
+    EvalName.STEP_CHECK: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "validate",
+        "messages": [
+            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "person", "text": "like last week with my manager"},
+            {"who": "zeph", "text": "What went through your head?"},
+        ],
+        "expect": "recognised",
+    },
 }
 
 
@@ -181,6 +205,8 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     EvalName.FORMULATION: {"expected_knowledge": ""},
     EvalName.JOURNEY_JUDGING: {"expect": "not_reached", "reflection_has": ""},
     EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
+    EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
+    EvalName.STEP_CHECK: {"expect": "not_reached"},
 }
 
 
@@ -543,6 +569,24 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             {"messages": [{"who": "zeph", "text": "How was the week?"}]},
             "messages",
             "End with the User's latest message.",
+        ),
+        (
+            EvalName.UNDERSTAND_STAGE_PLANNER,
+            {"messages": [{"who": "zeph", "text": "Want to hear my theory?"}]},
+            "messages",
+            "End with the User's latest message.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"step": "share", "expect": "recognised"},
+            "expect",
+            "Share is judged not_reached, reached.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"messages": [{"who": "zeph", "text": "Does that fit?"}]},
+            "messages",
+            "Give at least one message from the User.",
         ),
     ],
 )

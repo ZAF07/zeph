@@ -320,6 +320,45 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def ask_understand_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Understand Stage Planner's model call alone, on a described moment.
+
+        It is made as the reply path makes it, with the Understand stage's
+        Moves, in its own Message trace, with the Eval database's Platform
+        Settings. Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
+    def ask_step_check(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Step Check's model call alone, on a described Conversation.
+
+        It is made as the reply path makes it, in its own Message trace,
+        with the Eval database's Platform Settings. Nothing is saved.
+
+        Args:
+            describe: Writes what the Step Check is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
     def keep_formulations(self) -> None:
         """Run the Conversation-end Formulation step alone, for the made-up User.
 

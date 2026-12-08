@@ -1452,6 +1452,12 @@ class Formulation:
             haven't.
         plain_name: A short name for it in the User's own terms, e.g.
             "saying yes to everyone"; names its Understand Journey.
+        revised_at: When a Validate Step Check last revised it, made it
+            from a revision, or None. A revised Formulation waives the gap
+            between shares until it is shared again.
+        set_aside_revised_at: When it was Set aside as revised, because a
+            new Formulation replaced it; None otherwise. It reopens only on
+            supporting evidence newer than that.
     """
 
     id: UUID
@@ -1473,6 +1479,8 @@ class Formulation:
     brush_offs: int = 0
     brushed_off_at: datetime | None = None
     plain_name: str = ""
+    revised_at: datetime | None = None
+    set_aside_revised_at: datetime | None = None
 
 
 class FormulationReaction(StrEnum):
@@ -3326,6 +3334,69 @@ class DirectionRecord:
 
 
 @dataclass(frozen=True)
+class StagePlanForm:
+    """What a Stage Planner decided for one reply on a Journey's step.
+
+    Attributes:
+        step_aim: What this reply says or asks toward the step's goal.
+        read: The Read about the Formulation to give in the reply as Zeph's
+            view; "" for none.
+        knowledge: The knowledge version IDs picked, in order.
+        lead_move: The name of the Move the reply leads with; None for none.
+        support_move: The name of the Move that supports it; None for none.
+        check_step_exit: Whether the Step Check should judge the step once
+            the reply is sent.
+    """
+
+    step_aim: str
+    read: str = ""
+    knowledge: tuple[UUID, ...] = ()
+    lead_move: str | None = None
+    support_move: str | None = None
+    check_step_exit: bool = False
+
+
+@dataclass(frozen=True)
+class StagePlan:
+    """A Stage Planner's form for one reply, kept with its Journey.
+
+    The next Stage Planner call on the same Journey sees the earlier ones,
+    across Conversations.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User answered.
+        journey_id: The Journey it works on.
+        conversation_id: The Conversation the Message is in; None once
+            Message Retention deleted it.
+        message_id: The Message's newest text; None once Message Retention
+            deleted it. The form outlives it, as Journey state.
+        step: The step it planned for.
+        form: What it decided.
+        made_at: When it was made.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    conversation_id: UUID | None
+    message_id: UUID | None
+    step: JourneyStepName
+    form: StagePlanForm
+    made_at: datetime
+
+
+class StepCheckResult(StrEnum):
+    """What a Step Check judged about a step, by its Exit criteria."""
+
+    REACHED = "reached"
+    NOT_REACHED = "not_reached"
+    RECOGNISED = "recognised"
+    REVISED = "revised"
+    REJECTED = "rejected"
+
+
+@dataclass(frozen=True)
 class Reflection:
     """What a User said they now see about a Pattern, in their own words.
 
@@ -3535,6 +3606,8 @@ class ModelStep(StrEnum):
     CONVERSATION_DIRECTOR = "conversation_director"
     CASUAL_PLANNER = "casual_planner"
     GAP_MATCH = "gap_match"
+    UNDERSTAND_STAGE_PLANNER = "understand_stage_planner"
+    STEP_CHECK = "step_check"
     REPLY = "reply"
     PHOTO = "photo"
     CHECK_IN = "check_in"

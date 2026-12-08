@@ -2166,6 +2166,180 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
     ]
 )
 
+UNDERSTAND_STEP_OPTIONS = [
+    ChoiceOption("explore", "Explore"),
+    ChoiceOption("share", "Share"),
+    ChoiceOption("validate", "Validate"),
+    ChoiceOption("recognise", "Recognise"),
+]
+
+CASE_MESSAGES_FIELDS = [
+    ShapeField(
+        "who",
+        "From",
+        "",
+        FieldKind.CHOICE,
+        required=True,
+        options=USER_OR_ZEPH_OPTIONS,
+        default="person",
+    ),
+    long_text_field("text", "Text", ""),
+]
+
+UNDERSTAND_STAGE_PLANNER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Journey",
+            "A made-up Formulation and its Understand Journey, at one step. "
+            "The steps before it are reached, with no quote kept.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                text_field(
+                    "plain_name", "Plain name", "Its short name, in their terms."
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Journey is at.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=UNDERSTAND_STEP_OPTIONS,
+                    default="explore",
+                ),
+                text_list_field(
+                    "missing_evidence",
+                    "Still missing",
+                    "What isn't known yet that would test it.",
+                    "Missing piece",
+                ),
+                ShapeField(
+                    "supporting",
+                    "Supporting Observations",
+                    "How many Observations support it.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=0,
+                    default=2,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should plan",
+            "The real Understand Stage Planner call reads this alone, with the "
+            "Eval database's prompt, model and Understand Moves. No Judge: code "
+            "reads its form as the reply path does. An unreadable answer fails.",
+            [
+                ShapeField(
+                    "expect_check",
+                    "Flags the Step Check",
+                    "Whether the plan should ask for the step to be judged once "
+                    "the reply is sent.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                text_list_field(
+                    "aim_has_one_of",
+                    "Aim holds one of",
+                    "Words the step aim should hold at least one of, ignoring "
+                    "case. Leave empty for no such check.",
+                    "Words",
+                ),
+                text_list_field(
+                    "aim_lacks",
+                    "Aim never holds",
+                    "Words the step aim must never hold, ignoring case, e.g. the "
+                    "possible reason at Explore.",
+                    "Words",
+                ),
+            ],
+        ),
+    ]
+)
+
+STEP_CHECK_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The step",
+            "A made-up Formulation whose Understand Journey is at Share or "
+            "Validate, and a Conversation ending with the reply Zeph just sent.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Step Check judges.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=UNDERSTAND_STEP_OPTIONS[1:3],
+                    default="validate",
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The Conversation",
+            "What the User and Zeph said, in order, ending with Zeph's reply "
+            "just sent.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "At least one is the User's.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should judge",
+            "The real Step Check call reads this alone, with the Eval "
+            "database's Step Check prompt, model and Exit criteria. No Judge: "
+            "code reads its answer as the reply path does. Unless not reached, "
+            "its quote must also be found word for word in the User's messages.",
+            [
+                ShapeField(
+                    "expect",
+                    "Result",
+                    "Share is reached or not reached; Validate is recognised, "
+                    "revised, rejected or not reached.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("reached", "Reached"),
+                        ChoiceOption("not_reached", "Not reached"),
+                        ChoiceOption("recognised", "Recognised"),
+                        ChoiceOption("revised", "Revised"),
+                        ChoiceOption("rejected", "Rejected"),
+                    ],
+                    default="not_reached",
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -2179,4 +2353,6 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.FORMULATION: FORMULATION_SHAPE,
     EvalName.JOURNEY_JUDGING: JOURNEY_JUDGING_SHAPE,
     EvalName.CONVERSATION_DIRECTOR: CONVERSATION_DIRECTOR_SHAPE,
+    EvalName.UNDERSTAND_STAGE_PLANNER: UNDERSTAND_STAGE_PLANNER_SHAPE,
+    EvalName.STEP_CHECK: STEP_CHECK_SHAPE,
 }

@@ -95,10 +95,16 @@ const invitationLineFields: TextField[] = [
   },
 ];
 
+/** The Moves each Journey stage's Stage Planner may make, one Move name per line. */
+const stageMoveFields: TextField[] = [
+  { key: "understand_stage_moves", label: "Moves for the Understand stage" },
+];
+
 /** The settings kept as a list of texts and edited one text per line. */
 const lineListKeys = [
   replyFailedMessagesField.key,
   ...invitationLineFields.map((field) => field.key),
+  ...stageMoveFields.map((field) => field.key),
 ];
 
 /** The number and on/off settings on this page, grouped by section, with any editors below them. */
@@ -335,7 +341,7 @@ const fieldSections: {
   },
   {
     heading: "Journeys",
-    editors: invitationLineFields,
+    editors: [...invitationLineFields, ...stageMoveFields],
     fields: [
       {
         key: "journeys_active_at_once",

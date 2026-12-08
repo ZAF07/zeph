@@ -42,7 +42,11 @@ from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
+    ChatLine,
+    ChatRole,
     KnowledgeLinkKind,
+    ModelStep,
+    Move,
     Observation,
     PhotoImage,
     TraceKind,
@@ -51,9 +55,21 @@ from companion.core.models import (
 from companion.core.move_outcomes import MoveOutcomeKeeper
 from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
-from companion.core.platform_settings import CONVERSATION_QUIET_GAP
+from companion.core.platform_settings import (
+    CONVERSATION_QUIET_GAP,
+    PERSONA_OUTLOOK,
+    STEP_CHECK_MODEL,
+    STEP_CHECK_PROMPT,
+    STEP_CHECK_THINKING,
+    UNDERSTAND_STAGE_MOVES,
+    UNDERSTAND_STAGE_PLANNER_MODEL,
+    UNDERSTAND_STAGE_PLANNER_PROMPT,
+    UNDERSTAND_STAGE_PLANNER_THINKING,
+    thinking_to_use,
+)
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
+from companion.core.understand_planner import understand_moves
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
 
@@ -728,6 +744,75 @@ class InProcessCompanion:
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         return ask_director_model(
             self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_understand_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Understand Stage Planner's model call alone, on a described moment.
+
+        It is made as the reply path makes it (the Outlook before the
+        planner's prompt, its model and thinking), with the Understand
+        stage's Moves, the Model Call Log keeping full content, in its own
+        Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        settings = snapshot.settings
+        moves = understand_moves(
+            self._repositories.moves.list_all(), settings.get(UNDERSTAND_STAGE_MOVES)
+        )
+        answer = self._logged_chat_model().generate(
+            snapshot=snapshot,
+            step=ModelStep.UNDERSTAND_STAGE_PLANNER,
+            model=settings.get(UNDERSTAND_STAGE_PLANNER_MODEL),
+            thinking=thinking_to_use(
+                settings,
+                UNDERSTAND_STAGE_PLANNER_MODEL,
+                UNDERSTAND_STAGE_PLANNER_THINKING,
+            ),
+            instructions=(
+                f"{settings.get(PERSONA_OUTLOOK)}\n\n"
+                f"{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}"
+            ),
+            history=[ChatLine(role=ChatRole.USER, text=describe(snapshot, moves))],
+        )
+        return answer, moves
+
+    def ask_step_check(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Step Check's model call alone, on a described Conversation.
+
+        It is made as the reply path makes it, with the Model Call Log
+        keeping full content, in its own Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the Step Check is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        settings = snapshot.settings
+        return self._logged_chat_model().generate(
+            snapshot=snapshot,
+            step=ModelStep.STEP_CHECK,
+            model=settings.get(STEP_CHECK_MODEL),
+            thinking=thinking_to_use(settings, STEP_CHECK_MODEL, STEP_CHECK_THINKING),
+            instructions=settings.get(STEP_CHECK_PROMPT),
+            history=[ChatLine(role=ChatRole.USER, text=describe(snapshot))],
         )
 
     def keep_formulations(self) -> None:

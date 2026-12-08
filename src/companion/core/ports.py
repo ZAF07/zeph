@@ -36,6 +36,7 @@ from companion.core.models import (
     FeatureSwitch,
     Formulation,
     FormulationChanges,
+    FormulationEvidence,
     GapNote,
     Helpline,
     HelplineDetails,
@@ -84,6 +85,7 @@ from companion.core.models import (
     SafeguardEvent,
     SafeguardEventOverview,
     SharedPhoto,
+    StagePlan,
     StickerImage,
     StoredSetting,
     SupportingObservation,
@@ -1146,6 +1148,30 @@ class GapNoteRepository(Protocol):
         ...
 
 
+class StagePlanRepository(Protocol):
+    """Stores each Stage Planner's form, with its Journey."""
+
+    def add(self, stage_plan: StagePlan) -> None:
+        """Save a Stage Planner's form.
+
+        Args:
+            stage_plan: The form to save.
+        """
+        ...
+
+    def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
+        """List a Journey's latest Stage Planner forms, oldest first.
+
+        Args:
+            journey_id: The Journey's ID.
+            limit: The most to list, the latest kept.
+
+        Returns:
+            The forms.
+        """
+        ...
+
+
 class CasualPlanRepository(Protocol):
     """Stores the Casual Plan made for each answered Message."""
 
@@ -1919,6 +1945,15 @@ class FormulationRepository(Protocol):
         Args:
             changes: The Formulations to start, write again and remove, and
                 the evidence links to add.
+        """
+        ...
+
+    def reassess_evidence(self, links: Sequence[FormulationEvidence]) -> None:
+        """Store each link's stance and reasoning, replacing one already kept.
+
+        Args:
+            links: The evidence links, each for one Formulation and one
+                Observation; one already kept for that pair is rewritten.
         """
         ...
 
@@ -3560,6 +3595,7 @@ class Repositories:
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
     gap_notes: GapNoteRepository
+    stage_plans: StagePlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository

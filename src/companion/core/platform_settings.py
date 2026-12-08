@@ -262,6 +262,15 @@ GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
+UNDERSTAND_STAGE_PLANNER_MODEL = Setting("understand_stage_planner_model", read_text)
+UNDERSTAND_STAGE_PLANNER_THINKING = Setting(
+    "understand_stage_planner_thinking", read_on_off
+)
+UNDERSTAND_STAGE_PLANNER_PROMPT = Setting("understand_stage_planner_prompt", read_text)
+UNDERSTAND_STAGE_MOVES = Setting("understand_stage_moves", read_text_list)
+STEP_CHECK_MODEL = Setting("step_check_model", read_text)
+STEP_CHECK_THINKING = Setting("step_check_thinking", read_on_off)
+STEP_CHECK_PROMPT = Setting("step_check_prompt", read_text)
 REPLY_ASK_WHY_NOTE = Setting("reply_ask_why_note", read_text)
 SHARED_PHOTOS_MEMORY_DESCRIPTION = Setting(
     "shared_photos_memory_description", read_text
@@ -913,6 +922,51 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_PROMPT.key,
+        "Understand Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Understand Stage Planner plans a reply on one Understand "
+            "Journey: the step aim, the Read about the possible reason, the Moves "
+            "and Knowledge, and whether to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_MODEL.key,
+        "Understand Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_THINKING.key,
+        "Understand Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        STEP_CHECK_PROMPT.key,
+        "Step Check prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Step Check judges a Journey step against its Exit criteria, "
+            "after a reply the Stage Planner flagged is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        STEP_CHECK_MODEL.key,
+        "Step Check model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        STEP_CHECK_THINKING.key,
+        "Step Check thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         REPLY_ASK_WHY_NOTE.key,
         "“Gently ask why” note",
         SettingKind.TEXT,
@@ -1485,6 +1539,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "What counts as the Act step Review being reached, in plain "
             "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_MOVES.key,
+        "Moves for the Understand stage",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Understand Stage Planner may make, one Move name per "
+            "line, as named on the Moves page. Other Moves are never offered on "
+            "an Understand Journey."
         ),
     ),
     EditableSetting(
@@ -2266,6 +2331,32 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         model_key=CASUAL_PLANNER_MODEL.key,
         thinking_key=CASUAL_PLANNER_THINKING.key,
         extra_prompt_keys=(SHARED_PHOTOS_MEMORY_DESCRIPTION.key,),
+    ),
+    CoreService(
+        name="Understand Stage Planner",
+        runs_when="Every Message on an Understand Journey · after the Director",
+        description=(
+            "Plans a reply on one Understand Journey (Explore, Share, Validate, "
+            "Recognise): the step aim, the Read about the possible reason, the "
+            "Moves and Knowledge. It sees the Journey's step, Exit criteria and "
+            "evidence, never Curiosities or Learning Aims, and flags when the "
+            "step should be checked."
+        ),
+        prompt_key=UNDERSTAND_STAGE_PLANNER_PROMPT.key,
+        model_key=UNDERSTAND_STAGE_PLANNER_MODEL.key,
+        thinking_key=UNDERSTAND_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Step Check",
+        runs_when="After a flagged reply is sent · before the next Message",
+        description=(
+            "Judges whether a Journey step was reached, against its Exit "
+            "criteria, with the User's own words as evidence. Code applies it, "
+            "and refuses a quote not found word for word in their messages."
+        ),
+        prompt_key=STEP_CHECK_PROMPT.key,
+        model_key=STEP_CHECK_MODEL.key,
+        thinking_key=STEP_CHECK_THINKING.key,
     ),
     CoreService(
         name="Response composition",

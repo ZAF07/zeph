@@ -22,8 +22,10 @@ from companion.core.models import (
     MoveRole,
     ObservationType,
     ReviewResult,
+    StepCheckResult,
     ThreadReaction,
 )
+from companion.core.step_check_rules import RESULTS_BY_STEP
 
 ASKED_TO_DROP = "asked_to_drop"
 NO_AIM = "none"
@@ -2073,4 +2075,161 @@ def read_conversation_director_case(
         messages=messages,
         expect=expect,
         expect_journey=expect_journey,
+    )
+
+
+def read_case_messages(content: dict[str, Any]) -> list[DirectorCaseMessage]:
+    """Read a case's messages, in order.
+
+    Args:
+        content: The case, with `messages`, each `{who, text}`.
+
+    Returns:
+        The messages; `who` "person" is the User, anything else Zeph.
+    """
+    return [
+        DirectorCaseMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content.get("messages") or []
+    ]
+
+
+def read_text_lines(value: Any) -> list[str]:
+    """Read a list of texts, leaving out empty ones.
+
+    Args:
+        value: The list given; None for none.
+
+    Returns:
+        The texts, trimmed.
+    """
+    return [text.strip() for text in value or [] if text and text.strip()]
+
+
+@dataclass(frozen=True)
+class UnderstandPlannerCase:
+    """A made-up moment on an Understand Journey and how its reply should be planned.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason.
+        plain_name: The Journey's short plain name.
+        step: The step the Journey is at.
+        missing_evidence: What is still missing about it.
+        supporting: How many Observations support it.
+        messages: The recent messages, ending with the User's latest.
+        expect_check: Whether the plan should flag the step for the Step
+            Check.
+        aim_has_one_of: Words the step aim should hold at least one of;
+            empty for no such check.
+        aim_lacks: Words the step aim must never hold.
+    """
+
+    id: str
+    hypothesis: str
+    plain_name: str
+    step: JourneyStepName
+    missing_evidence: list[str]
+    supporting: int
+    messages: list[DirectorCaseMessage]
+    expect_check: bool
+    aim_has_one_of: list[str]
+    aim_lacks: list[str]
+
+
+def read_understand_planner_case(
+    key: str, content: dict[str, Any]
+) -> UnderstandPlannerCase:
+    """Read an Understand Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis`, `plain_name`,
+            `missing_evidence` and `supporting` count; the Journey's `step`;
+            the recent `messages` (each `{who, text}`); and what the plan
+            should do: `expect_check`, `aim_has_one_of` and `aim_lacks`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the last message isn't the User's.
+    """
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems = {"messages": "End with the User's latest message."}
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return UnderstandPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=JourneyStepName(content["step"]),
+        missing_evidence=read_text_lines(content.get("missing_evidence")),
+        supporting=content.get("supporting") or 0,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
+class StepCheckCase:
+    """A made-up Conversation on an Understand step and how it should be judged.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason.
+        step: The step judged: Share or Validate.
+        messages: The Conversation, ending with Zeph's reply just sent.
+        expect: What the Step Check should judge.
+    """
+
+    id: str
+    hypothesis: str
+    step: JourneyStepName
+    messages: list[DirectorCaseMessage]
+    expect: StepCheckResult
+
+
+def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
+    """Read a Step Check case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis`, the `step` judged (share or
+            validate), the Conversation's `messages` (each `{who, text}`)
+            and the `expect`ed result.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the result isn't one the step allows, or the
+            User said nothing.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    expect = StepCheckResult(content["expect"])
+    allowed = RESULTS_BY_STEP[step]
+    if expect not in allowed:
+        problems["expect"] = (
+            f"{step.value.capitalize()} is judged "
+            + ", ".join(sorted(result.value for result in allowed))
+            + "."
+        )
+    messages = read_case_messages(content)
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Give at least one message from the User."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return StepCheckCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        step=step,
+        messages=messages,
+        expect=expect,
     )

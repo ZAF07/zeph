@@ -11,14 +11,22 @@ from companion.core.gap_match import GapMatcher
 from companion.core.journeys import JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import ThreadReminder
-from companion.core.memory_retrieval import MemoryRetrieval
+from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
 from companion.core.model_call_log import ModelCallLog
-from companion.core.models import MessageToAnswer, UserSnapshot
+from companion.core.models import (
+    Direction,
+    MessageToAnswer,
+    StagePlan,
+    Understanding,
+    UserSnapshot,
+)
 from companion.core.move_outcomes import MoveOutcomeFinder
-from companion.core.recent_messages import RecentMessagesReader
+from companion.core.recent_messages import RecentMessages, RecentMessagesReader
 from companion.core.reply_attempt import ReplyAttempt
-from companion.core.reply_gate import ReplyGate, Stopped
+from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
 from companion.core.response_composition import ResponseComposer
+from companion.core.step_check import StepCheck
+from companion.core.understand_planner import PlannedStage, UnderstandStagePlanner
 from companion.core.understanding import UnderstandingService
 from companion.core.woven_check_ins import (
     WovenCheckIns,
@@ -39,9 +47,11 @@ class ReplyService:
     feels and wants, deciding nothing (it and the Director are shown the
     Journey gaps the User filled since their last message); then the
     Conversation Director picks what the reply is for and keeps a
-    Direction record (until the Stage Planners are built, every Direction
-    is planned by the Casual Planner);
-    then the Companion is reminded of the User's
+    Direction record. An Understand Direction is planned by the Understand
+    Stage Planner, its reply composed and sent, and, when its form flagged
+    the step, the Step Check judges the step before the next Message is
+    handled; every other Direction goes on as follows. The Companion is
+    reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and
     lists the Journey next steps it may take, in order;
@@ -85,6 +95,8 @@ class ReplyService:
         journey_steering: JourneySteering,
         direct_ask: DirectAsk,
         gap_matcher: GapMatcher,
+        understand_planner: UnderstandStagePlanner,
+        step_check: StepCheck,
     ) -> None:
         """Set up the service.
 
@@ -117,6 +129,8 @@ class ReplyService:
             gap_matcher: Shows the Understanding and Director the Journey
                 gaps the User filled since their last message, and keeps
                 Gap notes once each reply is sent.
+            understand_planner: Plans each reply on an Understand Journey.
+            step_check: Judges a flagged step once its reply is sent.
         """
         self._reply_gate = reply_gate
         self._conversations = conversations
@@ -135,6 +149,8 @@ class ReplyService:
         self._journey_steering = journey_steering
         self._direct_ask = direct_ask
         self._gap_matcher = gap_matcher
+        self._understand_planner = understand_planner
+        self._step_check = step_check
 
     def handle(
         self, message: MessageToAnswer, snapshot: UserSnapshot, attempt: ReplyAttempt
@@ -175,11 +191,38 @@ class ReplyService:
             snapshot, recent, saved_memory.portrait, gaps_filled
         )
         attempt.raise_if_dropped()
-        self._director.direct(snapshot, understanding, recent, gaps_filled)
+        direction = self._director.direct(snapshot, understanding, recent, gaps_filled)
         attempt.raise_if_dropped()
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means
         )
+        if (
+            direction.direction == Direction.UNDERSTAND
+            and direction.journey_id is not None
+        ):
+            planned_stage = self._understand_planner.plan(
+                snapshot,
+                understanding,
+                recent,
+                saved_memory,
+                direction.journey_id,
+                reminded,
+                self._knowledge_retrieval.candidates(
+                    snapshot, message.conversation_id, understanding.form.means
+                ),
+            )
+            if planned_stage is not None:
+                self._reply_on_stage(
+                    message,
+                    snapshot,
+                    attempt,
+                    gate_result,
+                    recent,
+                    saved_memory,
+                    understanding,
+                    planned_stage,
+                )
+                return
         due = self._curiosity_raiser.due(
             snapshot,
             message.conversation_id,
@@ -307,3 +350,79 @@ class ReplyService:
             self._gap_matcher.match(snapshot, conversation_id)
         except Exception:
             logger.exception("The Gap Match failed; keeping no Gap notes")
+
+    def _reply_on_stage(
+        self,
+        message: MessageToAnswer,
+        snapshot: UserSnapshot,
+        attempt: ReplyAttempt,
+        gate_result: ReplyNeeded,
+        recent: RecentMessages,
+        saved_memory: SavedMemory,
+        understanding: Understanding,
+        planned: PlannedStage,
+    ) -> None:
+        """Compose and send a reply a Stage Planner planned, then check its step.
+
+        Args:
+            message: The Message being answered.
+            snapshot: The User who sent it.
+            attempt: This try at the Message.
+            gate_result: What the house rules let through.
+            recent: The Recent Messages.
+            saved_memory: The User's saved memory.
+            understanding: The Understanding of the Message.
+            planned: What the Stage Planner planned.
+
+        Raises:
+            ReplyDroppedError: If a new text dropped the try before any of
+                the reply was sent.
+        """
+        memory = self._memory_retrieval.recall(
+            snapshot, saved_memory, [], understanding.form.look_up_past
+        )
+        brief = replace(
+            planned.brief,
+            knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
+        )
+        attempt.raise_if_dropped()
+        reply = self._response_composer.compose(
+            recent,
+            snapshot,
+            brief,
+            memory=memory.text,
+            data_deletion_note=gate_result.data_deletion_note,
+        )
+        self._conversations.deliver_reply(
+            message.user_id,
+            message.conversation_id,
+            message.chat_id,
+            reply.parts,
+            snapshot.settings,
+            reply.sticker.id if reply.sticker else None,
+            None,
+            before_sending=attempt.start_sending,
+            reaction=reply.reaction,
+        )
+        self._understand_planner.record_after_reply(
+            snapshot, message.conversation_id, planned
+        )
+        self._check_step(snapshot, message.conversation_id, planned.stage_plan)
+        self._match_gaps(snapshot, message.conversation_id)
+
+    def _check_step(
+        self, snapshot: UserSnapshot, conversation_id: UUID, stage_plan: StagePlan
+    ) -> None:
+        """Run the Step Check on a sent reply's form, logging a failure.
+
+        The reply is already sent, so a failure never reaches the User.
+
+        Args:
+            snapshot: The User the reply went to.
+            conversation_id: The Conversation it was sent in.
+            stage_plan: The Stage Planner's form for the reply.
+        """
+        try:
+            self._step_check.check(snapshot, conversation_id, stage_plan)
+        except Exception:
+            logger.exception("The Step Check failed")

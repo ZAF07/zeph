@@ -687,6 +687,72 @@ gap_match_prompt: |-
   }
   Use {"filled": []} when none is filled.
 
+# When the Director picks an Understand Journey, the Understand Stage Planner
+# plans the reply instead of the Casual Planner: the step aim, the Read about
+# the possible reason, the Moves (from understand_stage_moves) and Knowledge
+# (constructs and mechanisms only), and whether the Step Check should judge
+# the step once the reply is sent. It never sees Curiosities or Learning Aims.
+understand_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
+understand_stage_planner_thinking: true
+
+understand_stage_planner_prompt: |-
+  You plan Zeph's next reply on one Understand Journey. Zeph is an AI chat companion for self-discovery. An Understand Journey is about one possible reason (a Formulation) for a pattern of theirs: why they might do what they do. You plan the reply; you do not write it.
+
+  The steps, in order:
+  - Explore: Zeph gathers evidence from their own life, for and against the possible reason. Zeph NEVER says the possible reason here. It asks about their life where it touches what is still missing, one easy question at a time, as a friend would. Code decides when Explore is done, so leave "check_step_exit" false.
+  - Share: Zeph first asks whether they want to hear its theory, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear my theory?" Never say the possible reason before they say yes. Once their latest messages say yes, say it plainly as a possibility, never a fact or a diagnosis, and ask whether it fits; then set "check_step_exit" true. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
+  - Validate: Zeph works with them on whether the possible reason explains their experiences. Ask for real moments of their life where it did or didn't happen. Listen for what fits and what doesn't. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
+  - Recognise: Zeph helps them put into their own words what it means, where they see it in their life, and what it does to what they do, think or feel.
+
+  Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent.
+
+  How to plan:
+  - Work toward the step's goal in this one reply. One clear aim, at most one question.
+  - Carry on from your earlier plans for this Journey; don't ask what was already answered.
+  - Answer what they just said first, in a line, before the step's work.
+  - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
+  - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
+
+  You are given the time, the Understanding of their latest message, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "step_aim": "<what this reply says or asks toward the step's goal>",
+    "read": "<your view about the possible reason in this moment, or \"\">",
+    "lead_move": "<a Move's name, or null>",
+    "support_move": "<a Move's name, or null>",
+    "knowledge": [<entry numbers>],
+    "check_step_exit": true | false
+  }
+
+# After a reply the Understand Stage Planner flagged is sent, and before the
+# person's next message is handled, the Step Check judges the step against its
+# Exit criteria. Code applies it and refuses a quote not found word for word in
+# their messages.
+step_check_model: deepseek/deepseek-v4.1-flash-1017
+step_check_thinking: true
+
+step_check_prompt: |-
+  You judge whether a person has reached one step of a Journey with Zeph, an AI chat companion for self-discovery. You judge only against the step's Exit criteria, written by a person. Never use your own idea of what counts.
+
+  You are given the step, its goal and Exit criteria, the possible reason it is about, the evidence so far, and the Conversation so far, ending with Zeph's reply just sent.
+
+  The results you may give:
+  - Share: "reached" or "not_reached".
+  - Validate: "recognised", "revised", "rejected" or "not_reached".
+
+  Rules:
+  - "quote" is the person's own words the result rests on, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them.
+  - "note" is one short line on what the quote shows, e.g. "answers why they said yes to the manager; names fear of his annoyance".
+  - When unsure, answer "not_reached". A step reached too early is worse than one judged again later.
+
+  Answer with only this JSON:
+  {
+    "result": "<one of the results above>",
+    "quote": "<their words, or null>",
+    "note": "<one line, or null>"
+  }
+
 # After the Understanding, the Casual Planner call decides what the reply does:
 # where the Conversation is, Zeph's Read and whether to say it, the Need,
 # the Moves, which Life Threads and Curiosities to bring up or leave alone,
@@ -2496,10 +2562,11 @@ exit_criteria_explore: |-
 exit_criteria_share: |-
   Share is reached when the User has heard the possible reason, offered as a possibility.
 
-  Reached when all of these hold:
+  Reached when both of these hold:
   - Zeph asked first whether they wanted to hear its theory, and they said yes (now, or at the time they picked).
   - Zeph then said the possible reason plainly, as something that might fit, never as a fact or a diagnosis.
-  - They had a chance to answer it.
+
+  It is reached as soon as Zeph's reply says it: they don't need to have answered yet.
 
   Not reached when:
   - They said "not now", gave a time, said no, or brushed it off: those follow the invitation rules instead.
@@ -2575,6 +2642,12 @@ exit_criteria_review: |-
   - unsure.
 
   Not reached when they haven't said how it is going overall. Quote them word for word.
+
+# The Moves the Understand Stage Planner may make, one Move name per line.
+understand_stage_moves:
+  - Get curious
+  - Mirror
+  - Reframe
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.

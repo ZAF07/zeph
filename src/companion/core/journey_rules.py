@@ -357,17 +357,29 @@ def missing_understand_journeys(
 
     Returns:
         One new Understand Journey per Formulation that is not Set aside
-        and has none, in the Formulations' order.
+        and has none, or whose Understand Journeys all ended while it is
+        back at Hypothesised (it reopened after being Set aside), in the
+        Formulations' order.
     """
-    formulation_ids_with_journey = {
+    understand = [
+        journey for journey in journeys if journey.stage == JourneyStage.UNDERSTAND
+    ]
+    with_journey = {journey.formulation_id for journey in understand}
+    with_open_journey = {
         journey.formulation_id
-        for journey in journeys
-        if journey.stage == JourneyStage.UNDERSTAND
+        for journey in understand
+        if journey.status != JourneyStatus.ENDED
     }
     return [
         journey
         for formulation in formulations
-        if formulation.id not in formulation_ids_with_journey
+        if (
+            formulation.id not in with_journey
+            or (
+                formulation.id not in with_open_journey
+                and formulation.status == FormulationStatus.HYPOTHESISED
+            )
+        )
         and (journey := understand_journey_for(formulation, now)) is not None
     ]
 
@@ -615,12 +627,14 @@ def reach_step(
     return replace(reached, brush_offs=0)
 
 
-def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+def skip_open_steps_but(
+    journey: Journey, step_id: UUID | None, now: datetime
+) -> Journey:
     """Skip every step still open except one.
 
     Args:
         journey: The Journey.
-        step_id: The step to leave as it is.
+        step_id: The step to leave as it is; None to skip every open one.
         now: When they are skipped.
 
     Returns:
@@ -638,6 +652,20 @@ def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journ
         for step in journey.steps
     )
     return replace(journey, steps=steps, updated_at=now)
+
+
+def end_journey(journey: Journey, now: datetime) -> Journey:
+    """End a Journey early: every step still open is skipped.
+
+    Args:
+        journey: The Journey.
+        now: When it ends.
+
+    Returns:
+        The Journey ended, its open steps skipped.
+    """
+    skipped = skip_open_steps_but(journey, None, now)
+    return replace(skipped, status=JourneyStatus.ENDED)
 
 
 def step_of(journey: Journey, name: JourneyStepName) -> JourneyStep:

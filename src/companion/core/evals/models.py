@@ -23,6 +23,8 @@ class EvalName(StrEnum):
     FORMULATION = "formulation"
     JOURNEY_JUDGING = "journey_judging"
     CONVERSATION_DIRECTOR = "conversation_director"
+    UNDERSTAND_STAGE_PLANNER = "understand_stage_planner"
+    STEP_CHECK = "step_check"
 
 
 EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()

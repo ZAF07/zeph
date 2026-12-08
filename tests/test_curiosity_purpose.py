@@ -196,7 +196,7 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
     assert NO_PURPOSE not in {row["question"] for row in stored_curiosities(engine)}
 
 
-def test_share_and_life_map_curiosities_are_saved_with_their_purpose_and_target(
+def test_a_life_map_curiosity_is_saved_with_its_purpose_and_target(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -208,19 +208,19 @@ def test_share_and_life_map_curiosities_are_saved_with_their_purpose_and_target(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    formulation_id = seed_formulation(engine, clock, publish_pleasing(engine, embedder))
+    seed_formulation(engine, clock, publish_pleasing(engine, embedder))
 
     end_conversation(
         client, chat_model, clock, scheduler, seeded_settings, "long day today", []
     )
 
     by_aim = {row["aim"]: row for row in all_curiosities(engine)}
-    share, life_map = by_aim["share_formulation"], by_aim["life_map"]
-    assert (share["purpose"], share["formulation_id"]) == ("journey", formulation_id)
+    assert "share_formulation" not in by_aim
+    life_map = by_aim["life_map"]
     assert (life_map["purpose"], life_map["life_area"]) == ("life_map", "work")
 
 
-def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
+def test_a_natural_chat_aim_is_not_kept_but_a_life_map_aim_is(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -232,25 +232,11 @@ def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    formulation_id = seed_formulation(
-        engine,
-        clock,
-        publish_pleasing(engine, embedder),
-        status="exploring",
-        shared_at=clock.now() - timedelta(days=3),
-    )
     chatty = {
         **MONEY_AIM,
         "aim": "keep the chat going about the match",
         "purpose": "natural_chat",
         "area": None,
-    }
-    saying_yes = {
-        **MONEY_AIM,
-        "aim": "what happens just before they say yes",
-        "purpose": "journey",
-        "area": None,
-        "formulation": 1,
     }
 
     send(client, chat_model, clock, "did you see the match", learning_aim=chatty)
@@ -261,15 +247,6 @@ def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
     end_now(chat_model, clock, scheduler, seeded_settings)
     [money] = curiosities_from_aims(engine)
     assert (money["purpose"], money["life_area"]) == ("life_map", "money")
-
-    shown = send(client, chat_model, clock, "said yes again", learning_aim=saying_yes)
-    end_now(chat_model, clock, scheduler, seeded_settings)
-    assert f"[1] (exploring) {PLEASING_HYPOTHESIS}" in shown
-    [_, journey] = curiosities_from_aims(engine)
-    assert (journey["purpose"], journey["formulation_id"]) == (
-        "journey",
-        formulation_id,
-    )
 
 
 def test_a_life_map_aim_without_an_area_is_not_kept(
@@ -328,6 +305,5 @@ def test_the_casual_planner_sees_each_due_curiositys_purpose_and_target(
     shown = casual_planner_sees(client, chat_model, "hey")
 
     assert "Purpose: Life Map (work: Work and career)." in shown
-    assert "Purpose: Journey (a possible reason not told yet)." in shown
     assert "Life areas, by key, for a Life Map learning aim's area:" in shown
     assert "- money (Money)" in shown

@@ -79,6 +79,7 @@ from companion.adapters.postgres.tables import (
     reflections,
     safeguard_events,
     shared_photos,
+    stage_plans,
     stickers,
     telegram_connections,
     understandings,
@@ -140,6 +141,7 @@ from companion.core.models import (
     FeatureSwitch,
     Formulation,
     FormulationChanges,
+    FormulationEvidence,
     FormulationStatus,
     GuessKind,
     GuessResult,
@@ -149,6 +151,7 @@ from companion.core.models import (
     HoldBackReason,
     HowSure,
     JourneyStatus,
+    JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
     LearningAim,
@@ -205,6 +208,8 @@ from companion.core.models import (
     SafeguardEventOverview,
     SaidReadUnclear,
     SharedPhoto,
+    StagePlan,
+    StagePlanForm,
     StoredSetting,
     SupportingObservation,
     TakenJourneyStep,
@@ -2705,6 +2710,94 @@ class PostgresDirectionRepository:
             )
             for row in rows
         ]
+
+
+class PostgresStagePlanRepository:
+    """Stores Stage Planners' forms in Postgres, each with its Journey and Message."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add(self, stage_plan: StagePlan) -> None:
+        """Save a Stage Planner's form.
+
+        Args:
+            stage_plan: The form to save.
+        """
+        form = stage_plan.form
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(stage_plans).values(
+                    id=stage_plan.id,
+                    user_id=stage_plan.user_id,
+                    journey_id=stage_plan.journey_id,
+                    conversation_id=stage_plan.conversation_id,
+                    message_id=stage_plan.message_id,
+                    step=stage_plan.step.value,
+                    form={
+                        "step_aim": form.step_aim,
+                        "read": form.read,
+                        "knowledge": [str(version) for version in form.knowledge],
+                        "lead_move": form.lead_move,
+                        "support_move": form.support_move,
+                        "check_step_exit": form.check_step_exit,
+                    },
+                    made_at=stage_plan.made_at,
+                )
+            )
+
+    def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
+        """List a Journey's latest Stage Planner forms, oldest first.
+
+        Args:
+            journey_id: The Journey's ID.
+            limit: The most to list, the latest kept.
+
+        Returns:
+            The forms.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(stage_plans)
+                .where(stage_plans.c.journey_id == journey_id)
+                .order_by(stage_plans.c.position.desc())
+                .limit(limit)
+            ).all()
+        return [_to_stage_plan(row) for row in reversed(rows)]
+
+
+def _to_stage_plan(row: Row[Any]) -> StagePlan:
+    """Turn a stage plan row into a StagePlan.
+
+    Args:
+        row: The database row.
+
+    Returns:
+        The Stage Planner's form.
+    """
+    form = row.form
+    return StagePlan(
+        id=row.id,
+        user_id=row.user_id,
+        journey_id=row.journey_id,
+        conversation_id=row.conversation_id,
+        message_id=row.message_id,
+        step=JourneyStepName(row.step),
+        form=StagePlanForm(
+            step_aim=form.get("step_aim", ""),
+            read=form.get("read", ""),
+            knowledge=tuple(UUID(version) for version in form.get("knowledge", [])),
+            lead_move=form.get("lead_move"),
+            support_move=form.get("support_move"),
+            check_step_exit=bool(form.get("check_step_exit", False)),
+        ),
+        made_at=row.made_at,
+    )
 
 
 def _to_casual_plan(row: Row[Any]) -> CasualPlan:
@@ -6823,6 +6916,8 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         brush_offs=row.brush_offs,
         brushed_off_at=row.brushed_off_at,
         plain_name=row.plain_name,
+        revised_at=row.revised_at,
+        set_aside_revised_at=row.set_aside_revised_at,
     )
 
 
@@ -7400,6 +7495,7 @@ class PostgresFormulationRepository:
                         missing_evidence=list(formulation.missing_evidence),
                         exploration_questions=list(formulation.exploration_questions),
                         plain_name=formulation.plain_name,
+                        revised_at=formulation.revised_at,
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7428,6 +7524,28 @@ class PostgresFormulationRepository:
                     )
                 )
 
+    def reassess_evidence(self, links: Sequence[FormulationEvidence]) -> None:
+        """Store each link's stance and reasoning, replacing one already kept.
+
+        Args:
+            links: The evidence links, each for one Formulation and one
+                Observation; one already kept for that pair is rewritten.
+        """
+        if not links:
+            return
+        values = [{**asdict(link), "stance": link.stance.value} for link in links]
+        statement = insert(formulation_evidence).values(values)
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    constraint="uq_formulation_evidence_formulation_observation",
+                    set_={
+                        "stance": statement.excluded.stance,
+                        "reasoning": statement.excluded.reasoning,
+                    },
+                )
+            )
+
     def update_statuses(self, changed: Sequence[Formulation]) -> None:
         """Store some Formulations' status, sharing and the User's reactions.
 
@@ -7447,6 +7565,8 @@ class PostgresFormulationRepository:
                         reacted_at=formulation.reacted_at,
                         brush_offs=formulation.brush_offs,
                         brushed_off_at=formulation.brushed_off_at,
+                        revised_at=formulation.revised_at,
+                        set_aside_revised_at=formulation.set_aside_revised_at,
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7610,6 +7730,7 @@ def _build_repositories(
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
+        stage_plans=PostgresStagePlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),

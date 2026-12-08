@@ -212,14 +212,20 @@ def formulation_status(
         counts: Its evidence, added up.
 
     Returns:
-        Set aside when the User rejected it, for good, or when its
-        contradicting Observations outnumber its supporting ones. A
-        Formulation set aside by evidence that is no longer outnumbered
-        reopens as Hypothesised. Else Supported and relevant when the User
-        recognised it and at least 3 Observations support it, Exploring
-        when it was shared, and Hypothesised otherwise.
+        Set aside when the User rejected it, for good; when it was Set aside
+        as revised and no supporting Observation is newer than that; or
+        when its contradicting Observations outnumber its supporting ones.
+        A Formulation set aside otherwise reopens as Hypothesised. Else
+        Supported and relevant when the User recognised it and at least 3
+        Observations support it, Exploring when it was shared, and
+        Hypothesised otherwise.
     """
     if formulation.rejected_at is not None:
+        return FormulationStatus.SET_ASIDE
+    if formulation.set_aside_revised_at is not None and (
+        counts.newest_supporting_at is None
+        or counts.newest_supporting_at <= formulation.set_aside_revised_at
+    ):
         return FormulationStatus.SET_ASIDE
     if counts.contradicting > counts.supporting:
         return FormulationStatus.SET_ASIDE
@@ -266,6 +272,7 @@ def with_status_from_evidence(
         reacted_at=None,
         brush_offs=0,
         brushed_off_at=None,
+        set_aside_revised_at=None,
         updated_at=now,
     )
 
@@ -418,8 +425,9 @@ def ready_to_share(
         at least 2 Observations support it, no contradicting Observation
         is newer than its newest supporting one, no other Formulation was
         shared within the share gap, the newest other one shared had a
-        reaction or was shared at least `next_share_after` ago, and the
-        User is exploring fewer than the most allowed at once.
+        reaction or was shared at least `next_share_after` ago (both waived
+        for a revised Formulation: the User is already engaged with it),
+        and the User is exploring fewer than the most allowed at once.
     """
     if formulation.status != FormulationStatus.HYPOTHESISED:
         return False
@@ -436,7 +444,8 @@ def ready_to_share(
     ):
         return False
     others = [other for other in users_formulations if other.id != formulation.id]
-    if any(
+    revised = formulation.revised_at is not None
+    if not revised and any(
         other.shared_at is not None and other.shared_at > now - limits.share_gap
         for other in others
     ):
@@ -444,7 +453,7 @@ def ready_to_share(
     shared_before = [
         (other.shared_at, other) for other in others if other.shared_at is not None
     ]
-    if shared_before:
+    if shared_before and not revised:
         newest_shared_at, newest_shared = max(shared_before, key=lambda pair: pair[0])
         if (
             not had_a_reaction(newest_shared)
@@ -720,4 +729,24 @@ def limits_from(settings: PlatformSettings) -> FormulationLimits:
         exploring_at_once=settings.get(FORMULATIONS_EXPLORING_AT_ONCE),
         share_gap=settings.get(FORMULATION_SHARE_GAP),
         next_share_after=settings.get(FORMULATION_NEXT_SHARE),
+    )
+
+
+def mark_shared(formulation: Formulation, now: datetime) -> Formulation | None:
+    """Mark a Formulation shared with its User, which makes it Exploring.
+
+    Args:
+        formulation: The Formulation just shared.
+        now: When it was sent.
+
+    Returns:
+        It shared and Exploring; None unless it was still Hypothesised.
+    """
+    if formulation.status != FormulationStatus.HYPOTHESISED:
+        return None
+    return replace(
+        formulation,
+        status=FormulationStatus.EXPLORING,
+        shared_at=now,
+        updated_at=now,
     )

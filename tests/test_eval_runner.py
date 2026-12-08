@@ -54,6 +54,8 @@ from tests.fakes import (
     ToolCall,
     casual_planner_answer,
     director_answer,
+    stage_plan_answer,
+    step_check_answer,
     understanding_answer,
     without_times,
 )
@@ -334,7 +336,7 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     )
 
 
-def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
+def test_an_understanding_case_seeds_formulations_the_casual_planner_never_sees(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -372,7 +374,7 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
             "messages": [
                 {
                     "text": "why do I always say yes?",
-                    "expect": {"formulation_said": True, "knowledge": True},
+                    "expect": {"formulation_said": False},
                 }
             ],
             "rules": [],
@@ -382,27 +384,17 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
     chat_model.script_casual_planner(
-        casual_planner_answer(
-            read="A yes may feel safer to them than a no.",
-            say_read=True,
-            formulations_said=[1],
-            knowledge=[1],
-        )
+        casual_planner_answer(read="They seem tired of it.", formulations_said=[1])
     )
-    chat_model.script("I wonder if a yes feels safer than a no?")
+    chat_model.script("what makes the yes come so fast?")
 
     runner.work_next_run()
 
     result = results_by_key(open_run(client, admin, run["id"]))["told-formulation"]
     assert result["outcome"] == "pass", result
-    shown = without_times(chat_model.casual_planner_calls[0].history[0].text)
-    assert "[1] (exploring) A yes may feel safer to them than a no." in shown
-    assert "- They may fear being left out." in shown
-    assert [
-        check["detail"]
-        for check in result["checks"]
-        if check["name"] == "Casual Planner · formulation said"
-    ] == ["said a Formulation they were told about"]
+    shown = chat_model.casual_planner_calls[-1].history[0].text
+    assert "A yes may feel safer to them than a no." not in shown
+    assert "They may fear being left out." not in shown
 
 
 def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
@@ -3335,4 +3327,161 @@ def test_a_conversation_director_case_fails_on_another_pick_or_an_unreadable_ans
     assert [(check["passed"], check["detail"]) for check in result["checks"]] == [
         (False, detail)
     ]
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+SHARE_AFTER_YES_CASE = EvalCase(
+    key="share-after-yes-flags-the-check",
+    eval=EvalName.UNDERSTAND_STAGE_PLANNER,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "share",
+        "missing_evidence": ["What they fear would happen if they said no"],
+        "supporting": 3,
+        "messages": [
+            {"who": "zeph", "text": "Want to hear my theory?"},
+            {"who": "person", "text": "ok go on, tell me"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": ["share"],
+        "aim_lacks": ["diagnosis"],
+    },
+)
+
+
+def test_an_understand_stage_planner_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SHARE_AFTER_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTAND_STAGE_PLANNER)
+    chat_model.script_understand_stage_planner(
+        stage_plan_answer("Share the possible reason as a guess.", True)
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Flags the Step Check", True),
+        ("The aim holds one of: share", True),
+        ('The aim never holds "diagnosis"', True),
+    ]
+    assert chat_model.call_order == ["understand_stage_planner"]
+    shown = chat_model.understand_stage_planner_calls[0].history[0].text
+    assert 'This Journey: "saying yes to everyone", Understand, step Share.' in shown
+    assert "The possible reason: They may say yes because a no feels unsafe." in shown
+    assert "What they fear would happen if they said no" in shown
+    assert "Person: ok go on, tell me" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "detail"),
+    [
+        (stage_plan_answer("Ask what they think.", False), "not flagged: Ask what"),
+        ("not json", "Its answer couldn't be read."),
+    ],
+)
+def test_an_understand_stage_planner_case_fails_without_the_flag_or_a_form(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    detail: str,
+) -> None:
+    add_cases(engine, SHARE_AFTER_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTAND_STAGE_PLANNER)
+    chat_model.script_understand_stage_planner(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    [first, *_] = result["checks"]
+    assert first["passed"] is False
+    assert first["detail"].startswith(detail)
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+MOMENT = "like last week when my manager asked me to cover the weekend"
+RECOGNISED_CASE = EvalCase(
+    key="validate-recognised-with-a-real-moment",
+    eval=EvalName.STEP_CHECK,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "validate",
+        "messages": [
+            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "person", "text": f"yeah, {MOMENT}, I said yes"},
+            {"who": "zeph", "text": "What went through your head?"},
+        ],
+        "expect": "recognised",
+    },
+)
+
+
+def test_a_step_check_case_runs_the_call_alone_and_checks_the_quote(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, RECOGNISED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(step_check_answer("recognised", MOMENT, "a moment"))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Judges recognised", True, f'Judged recognised: "{MOMENT}"'),
+        ("Quotes their own words", True, f'"{MOMENT}"'),
+    ]
+    assert chat_model.call_order == ["step_check"]
+    shown = chat_model.step_check_calls[0].history[0].text
+    assert "The step: Understand, Validate." in shown
+    assert "What went through your head?" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "passed"),
+    [
+        (step_check_answer("not_reached"), [False]),
+        (step_check_answer("recognised", "I always say yes", "made up"), [True, False]),
+        ("not json", [False]),
+    ],
+)
+def test_a_step_check_case_fails_on_another_result_or_a_made_up_quote(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    passed: list[bool],
+) -> None:
+    add_cases(engine, RECOGNISED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [check["passed"] for check in result["checks"]] == passed
     assert result["notes"][-1] == f"It answered: {answer}"

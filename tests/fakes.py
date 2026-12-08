@@ -609,6 +609,54 @@ def gap_match_answer(*filled: tuple[int, str, str]) -> str:
     )
 
 
+def stage_plan_answer(
+    step_aim: str = "Ask an easy question about their week.",
+    check_step_exit: bool = False,
+    read: str = "",
+    lead_move: str | None = None,
+    knowledge: Sequence[int] = (),
+) -> str:
+    """Write an Understand Stage Planner answer.
+
+    Args:
+        step_aim: What the reply says or asks toward the step's goal.
+        check_step_exit: Whether to ask the Step Check to judge the step.
+        read: The Read about the possible reason; "" for none.
+        lead_move: The Move to lead with; None for none.
+        knowledge: The Knowledge entry numbers picked.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "step_aim": step_aim,
+            "read": read,
+            "lead_move": lead_move,
+            "support_move": None,
+            "knowledge": list(knowledge),
+            "check_step_exit": check_step_exit,
+        }
+    )
+
+
+def step_check_answer(
+    result: str = "not_reached", quote: str | None = None, note: str | None = None
+) -> str:
+    """Write a Step Check answer.
+
+    Args:
+        result: "reached", "not_reached", "recognised", "revised" or
+            "rejected".
+        quote: The User's words it rests on; None for none.
+        note: One line on what the quote shows; None for none.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps({"result": result, "quote": quote, "note": note})
+
+
 def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
@@ -770,6 +818,8 @@ class ScriptedChatModel:
         gap_match_prompt: str = "",
         journey_follow_up_prompt: str = "",
         formulation_at_once_prompt: str = "",
+        understand_stage_planner_prompt: str = "",
+        step_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -806,6 +856,10 @@ class ScriptedChatModel:
                 Follow-up call's instructions, after the Persona.
             formulation_at_once_prompt: The instructions that mark a
                 Formulation-made-at-once call.
+            understand_stage_planner_prompt: The prompt that ends an
+                Understand Stage Planner call's instructions, after the
+                Outlook.
+            step_check_prompt: The instructions that mark a Step Check call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -813,6 +867,8 @@ class ScriptedChatModel:
         self._understanding_answers: list[str | Exception] = []
         self._casual_planner_answers: list[str | Exception | ToolCall] = []
         self._director_answers: list[str | Exception] = []
+        self._understand_stage_planner_answers: list[str | Exception] = []
+        self._step_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
@@ -847,12 +903,16 @@ class ScriptedChatModel:
         self.journey_follow_up_prompt = journey_follow_up_prompt
         self.formulation_prompt = formulation_prompt
         self.formulation_at_once_prompt = formulation_at_once_prompt
+        self.understand_stage_planner_prompt = understand_stage_planner_prompt
+        self.step_check_prompt = step_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
         self.understanding_calls: list[ChatModelCall] = []
         self.casual_planner_calls: list[ChatModelCall] = []
         self.director_calls: list[ChatModelCall] = []
+        self.understand_stage_planner_calls: list[ChatModelCall] = []
+        self.step_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
@@ -933,6 +993,24 @@ class ScriptedChatModel:
                 is raised instead of returned, to act like a failing model.
         """
         self._director_answers.extend(answers)
+
+    def script_understand_stage_planner(self, *answers: str | Exception) -> None:
+        """Queue Understand Stage Planner answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `stage_plan_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._understand_stage_planner_answers.extend(answers)
+
+    def script_step_check(self, *answers: str | Exception) -> None:
+        """Queue Step Check answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `step_check_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._step_check_answers.extend(answers)
 
     def script_thread_keeping(self, *answers: str | Exception) -> None:
         """Queue Life Thread keeping answers, one per call.
@@ -1258,6 +1336,24 @@ class ScriptedChatModel:
                 self._director_answers.pop(0)
                 if self._director_answers
                 else director_answer()
+            )
+        elif self.understand_stage_planner_prompt and instructions.endswith(
+            self.understand_stage_planner_prompt
+        ):
+            self.understand_stage_planner_calls.append(call)
+            self.call_order.append("understand_stage_planner")
+            answer = (
+                self._understand_stage_planner_answers.pop(0)
+                if self._understand_stage_planner_answers
+                else stage_plan_answer()
+            )
+        elif self.step_check_prompt and instructions == self.step_check_prompt:
+            self.step_check_calls.append(call)
+            self.call_order.append("step_check")
+            answer = (
+                self._step_check_answers.pop(0)
+                if self._step_check_answers
+                else step_check_answer()
             )
         elif self.casual_planner_prompt and instructions.endswith(
             self.casual_planner_prompt

@@ -2244,9 +2244,10 @@ class CuriosityKeeper:
         only what code writes from the Learning Aims changes. How many
         Curiosities came from the aims, and how many aims were skipped as
         brushed off, are recorded on the keeping call. Then the reactions
-        to the Formulations are recorded and the next one is shared or
-        explored (`FormulationFollowUp`). Last, the one waiting Life Map
-        Curiosity is written or brought up to date
+        to the Formulations are recorded and the Share and Explore
+        Curiosities left from before are closed (`FormulationFollowUp`).
+        Last, the one waiting Life Map Curiosity is written or brought up to
+        date
         (`plan_life_map_curiosity`).
 
         Args:
@@ -2377,7 +2378,6 @@ class CuriosityKeeper:
             snapshot,
             users_formulations,
             read_formulation_reactions(entries, brought_up),
-            context.wait_again,
         )
         self._keep_life_map_curiosity(user_id, context.now)
 

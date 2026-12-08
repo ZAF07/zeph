@@ -23,7 +23,7 @@ describe("eval case addresses", () => {
 
 describe("the Journey judging Eval", () => {
   it("is listed by name, with its article and page address", () => {
-    expect(evalOrder.at(-2)).toBe("journey_judging");
+    expect(evalOrder.at(-4)).toBe("journey_judging");
     expect(describeEvals(["journey_judging"])).toBe("Journey judging");
     expect(caseOf("journey_judging")).toBe("A Journey judging case");
     expect(toEvalName("journey_judging")).toBe("journey_judging");
@@ -31,8 +31,8 @@ describe("the Journey judging Eval", () => {
 });
 
 describe("the Conversation Director Eval", () => {
-  it("is listed last, by name, with its article and page address", () => {
-    expect(evalOrder.at(-1)).toBe("conversation_director");
+  it("is listed by name, with its article and page address", () => {
+    expect(evalOrder.at(-3)).toBe("conversation_director");
     expect(describeEvals(["conversation_director"])).toBe(
       "Conversation Director",
     );
@@ -43,9 +43,26 @@ describe("the Conversation Director Eval", () => {
   });
 });
 
+describe("the Understand Stage Planner and Step Check Evals", () => {
+  it("are listed last, by name, with their articles and page addresses", () => {
+    expect(evalOrder.slice(-2)).toEqual([
+      "understand_stage_planner",
+      "step_check",
+    ]);
+    expect(describeEvals(["understand_stage_planner", "step_check"])).toBe(
+      "Understand Stage Planner, Step Check",
+    );
+    expect(caseOf("understand_stage_planner")).toBe(
+      "An Understand Stage Planner case",
+    );
+    expect(caseOf("step_check")).toBe("A Step Check case");
+    expect(toEvalName("step_check")).toBe("step_check");
+  });
+});
+
 describe("the Observation and Formulation Evals", () => {
   it("are listed after the others, by name", () => {
-    expect(evalOrder.slice(-4, -2)).toEqual(["observation", "formulation"]);
+    expect(evalOrder.slice(-6, -4)).toEqual(["observation", "formulation"]);
     expect(describeEvals(["observation", "formulation"])).toBe(
       "Observation, Formulation",
     );

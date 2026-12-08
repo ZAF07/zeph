@@ -332,6 +332,16 @@ def add_journey(
     )
     connection.execute(
         text(
+            "INSERT INTO stage_plans (id, user_id, journey_id, conversation_id, "
+            "message_id, step, form, made_at) VALUES (gen_random_uuid(), :user_id, "
+            ":journey_id, :conversation_id, (SELECT id FROM conversation_messages "
+            "WHERE conversation_id = :conversation_id LIMIT 1), 'meaning', "
+            '\'{"step_aim": "Ask where it shows up."}\', :now)'
+        ),
+        values,
+    )
+    connection.execute(
+        text(
             "INSERT INTO change_plans (id, user_id, journey_id, goal, status, "
             "created_at, updated_at) VALUES (gen_random_uuid(), :user_id, "
             ":journey_id, 'say no more', 'active', :now, :now)"

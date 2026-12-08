@@ -1,6 +1,6 @@
 from datetime import timedelta
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from alembic import command
@@ -311,7 +311,18 @@ def test_a_new_conversation_end_waits_until_the_users_backfill_is_done(
     assert unprocessed_conversations(engine) == 0
 
 
-def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
+def understand_journey_stages(engine: Engine, formulation_id: UUID) -> list[str]:
+    """The stages of a Formulation's stored Journeys."""
+    with engine.connect() as connection:
+        return list(
+            connection.execute(
+                text("SELECT stage FROM journeys WHERE formulation_id = :id"),
+                {"id": formulation_id},
+            ).scalars()
+        )
+
+
+def test_a_formulation_gets_its_understand_journey_once_the_backfill_ends(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -332,18 +343,15 @@ def test_a_ready_formulation_gets_a_share_curiosity_once_the_backfill_ends(
 
     scheduler.tick()
 
-    assert formulation_curiosities(engine) == []
+    assert understand_journey_stages(engine, formulation_id) == []
 
     work_queue.run_held()
 
-    [share] = formulation_curiosities(engine)
-    assert share["aim"] == "share_formulation"
-    assert share["state"] == "waiting"
-    assert share["formulation_id"] == formulation_id
-    assert share["knowledge_version_id"] == version_id
+    assert understand_journey_stages(engine, formulation_id) == ["understand"]
+    assert formulation_curiosities(engine) == []
 
 
-def test_a_share_is_planned_even_when_the_last_conversation_fails_to_backfill(
+def test_formulations_are_kept_even_when_the_last_conversation_fails_to_backfill(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -376,5 +384,4 @@ def test_a_share_is_planned_even_when_the_last_conversation_fails_to_backfill(
     monkeypatch.undo()
 
     assert awaiting_backfill(engine) == 0
-    [share] = formulation_curiosities(engine)
-    assert share["formulation_id"] == formulation_id
+    assert understand_journey_stages(engine, formulation_id) == ["understand"]

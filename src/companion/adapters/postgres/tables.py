@@ -376,6 +376,42 @@ directions = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
+stage_plans = Table(
+    "stage_plans",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("step", Text, nullable=False),
+    Column("form", JSONB, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
 memory_items = Table(
     "memory_items",
     metadata,
@@ -723,6 +759,8 @@ formulations = Table(
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("brushed_off_at", DateTime(timezone=True)),
     Column("plain_name", Text, nullable=False, server_default=""),
+    Column("revised_at", DateTime(timezone=True)),
+    Column("set_aside_revised_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(

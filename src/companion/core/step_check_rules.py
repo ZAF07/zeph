@@ -1,0 +1,304 @@
+"""Step Check rules: plain code, no model calls (ADR-0045).
+
+The Step Check model judges a step against its Admin-written Exit criteria.
+These functions read its verdict, keep it only when its quote is the User's
+own words, and apply it: Explore by code's "ready to share" rule, Share once
+the possible reason was sent, and Validate as recognised, revised or
+rejected.
+"""
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
+from datetime import datetime
+from typing import Any
+
+from companion.core.formulation_rules import mark_shared
+from companion.core.journey_evidence import evidence_context_for
+from companion.core.journey_judging import read_text
+from companion.core.journey_rules import (
+    end_journey,
+    reach_step,
+    reopen_from,
+    step_of,
+    understand_journey_for,
+)
+from companion.core.models import (
+    ConversationMessage,
+    EvidenceContext,
+    Formulation,
+    FormulationStatus,
+    Journey,
+    JourneyStepName,
+    JourneyStepStatus,
+    StepCheckResult,
+)
+
+RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
+    JourneyStepName.SHARE: frozenset(
+        {StepCheckResult.REACHED, StepCheckResult.NOT_REACHED}
+    ),
+    JourneyStepName.VALIDATE: frozenset(
+        {
+            StepCheckResult.RECOGNISED,
+            StepCheckResult.REVISED,
+            StepCheckResult.REJECTED,
+            StepCheckResult.NOT_REACHED,
+        }
+    ),
+}
+
+
+@dataclass(frozen=True)
+class StepVerdict:
+    """What the Step Check model judged, read but not yet checked.
+
+    Attributes:
+        result: Whether the step was reached, and for Validate how.
+        quote: The User's words it rests on; None for none given.
+        note: One line on what the quote shows; None for none given.
+    """
+
+    result: StepCheckResult
+    quote: str | None
+    note: str | None
+
+
+@dataclass(frozen=True)
+class RevisionIntoNew:
+    """What a revision into a new Formulation changes.
+
+    Attributes:
+        old_journey: The old Formulation's Understand Journey, ended.
+        old: The old Formulation, Set aside as revised.
+        new: The new Formulation, marked revised.
+        new_journey: The new Formulation's Understand Journey, at Explore.
+    """
+
+    old_journey: Journey
+    old: Formulation
+    new: Formulation
+    new_journey: Journey
+
+
+def needs_model_call(step: JourneyStepName) -> bool:
+    """Say whether the Step Check model judges a step.
+
+    Explore is judged by code's "ready to share" rule; Recognise is not
+    judged mid-Conversation yet.
+
+    Args:
+        step: The step.
+
+    Returns:
+        True for Share and Validate.
+    """
+    return step in RESULTS_BY_STEP
+
+
+def read_step_verdict(answer: str, step: JourneyStepName) -> StepVerdict | None:
+    """Read the Step Check model's answer.
+
+    Args:
+        answer: The model's answer, JSON with "result", "quote" and "note".
+        step: The step it judged.
+
+    Returns:
+        The verdict; None when it can't be read or gives a result the step
+        doesn't allow.
+    """
+    try:
+        parsed: Any = json.loads(answer)
+    except ValueError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    try:
+        result = StepCheckResult(str(parsed.get("result")))
+    except ValueError:
+        return None
+    if result not in RESULTS_BY_STEP.get(step, frozenset()):
+        return None
+    return StepVerdict(
+        result=result,
+        quote=read_text(parsed.get("quote")),
+        note=read_text(parsed.get("note")),
+    )
+
+
+def evidence_for(
+    verdict: StepVerdict, messages: Sequence[ConversationMessage], size: int
+) -> EvidenceContext | None:
+    """Keep a verdict's quote only when it is the User's own words.
+
+    Args:
+        verdict: The verdict.
+        messages: The Conversation's messages, oldest first.
+        size: The most messages kept around the quote (Admin-set).
+
+    Returns:
+        The quote's context (the exchange around it and the note); None
+        when there is no quote or none of their messages holds it word for
+        word, so the verdict is refused.
+    """
+    return evidence_context_for(messages, verdict.quote, verdict.note, size)
+
+
+def explore_reached_if_ready(journey: Journey, ready: bool, now: datetime) -> Journey:
+    """Reach Explore once its Formulation is ready to share (code's rule).
+
+    Args:
+        journey: The Understand Journey.
+        ready: Whether its Formulation is ready to share now.
+        now: The current time.
+
+    Returns:
+        The Journey with Explore reached when it was open and the
+        Formulation is ready; as it was otherwise.
+    """
+    explore = step_of(journey, JourneyStepName.EXPLORE)
+    if not ready or explore.status in (
+        JourneyStepStatus.REACHED,
+        JourneyStepStatus.SKIPPED,
+    ):
+        return journey
+    return reach_step(journey, explore.id, now, None)
+
+
+def share_reached(
+    journey: Journey,
+    formulation: Formulation,
+    quote: str,
+    context: EvidenceContext | None,
+    now: datetime,
+) -> tuple[Journey, Formulation]:
+    """Apply Share reached: the possible reason was sent after they said yes.
+
+    Args:
+        journey: The Understand Journey.
+        formulation: Its Formulation.
+        quote: Their yes, in their own words.
+        context: The exchange around it and the note.
+        now: The current time.
+
+    Returns:
+        The Journey with Share reached, so Validate is next, and the
+        Formulation shared and Exploring (as it was if already shared).
+    """
+    share = step_of(journey, JourneyStepName.SHARE)
+    shared = mark_shared(formulation, now) or formulation
+    return reach_step(journey, share.id, now, quote, context), shared
+
+
+def validate_recognised(
+    journey: Journey, quote: str, context: EvidenceContext | None, now: datetime
+) -> Journey:
+    """Apply Validate recognised: the possible reason fits them.
+
+    Args:
+        journey: The Understand Journey.
+        quote: Their words showing it fits.
+        context: The exchange around it and the note.
+        now: The current time.
+
+    Returns:
+        The Journey with Validate reached, so Recognise is next.
+    """
+    validate = step_of(journey, JourneyStepName.VALIDATE)
+    return reach_step(journey, validate.id, now, quote, context)
+
+
+def rejected(
+    journey: Journey,
+    formulation: Formulation,
+    quote: str,
+    context: EvidenceContext | None,
+    now: datetime,
+) -> tuple[Journey, Formulation]:
+    """Apply Validate rejected: it isn't them.
+
+    Args:
+        journey: The Understand Journey.
+        formulation: Its Formulation.
+        quote: Their words saying it isn't them.
+        context: The exchange around it and the note.
+        now: The current time.
+
+    Returns:
+        The Journey with Validate reached on their words, then ended, and
+        the Formulation rejected and Set aside for good.
+    """
+    set_aside = replace(
+        formulation,
+        status=FormulationStatus.SET_ASIDE,
+        rejected_at=formulation.rejected_at or now,
+        reacted_at=now,
+        updated_at=now,
+    )
+    validate = step_of(journey, JourneyStepName.VALIDATE)
+    reached = reach_step(journey, validate.id, now, quote, context)
+    return end_journey(reached, now), set_aside
+
+
+def revised_in_place(
+    journey: Journey, rewritten: Formulation, now: datetime
+) -> tuple[Journey, Formulation]:
+    """Apply Validate revised when the same knowledge still fits.
+
+    Args:
+        journey: The Understand Journey.
+        rewritten: The Formulation as the Formulation call rewrote it.
+        now: The current time.
+
+    Returns:
+        The Journey back at Explore, and the Formulation Hypothesised and
+        no longer shared or recognised, marked revised so the gap between
+        shares is waived once it is ready again.
+    """
+    revised = replace(
+        rewritten,
+        status=FormulationStatus.HYPOTHESISED,
+        shared_at=None,
+        recognised_at=None,
+        reacted_at=None,
+        brush_offs=0,
+        brushed_off_at=None,
+        revised_at=now,
+        updated_at=now,
+    )
+    return reopen_from(journey, JourneyStepName.EXPLORE, now), revised
+
+
+def revised_into_new(
+    journey: Journey, old: Formulation, new: Formulation, now: datetime
+) -> RevisionIntoNew:
+    """Apply Validate revised when other knowledge fits: a new Formulation.
+
+    Args:
+        journey: The old Formulation's Understand Journey.
+        old: The old Formulation.
+        new: The new Formulation the Formulation call wrote.
+        now: The current time.
+
+    Returns:
+        The old Journey ended and the old Formulation Set aside as revised
+        (not rejected, so it can reopen), and the new Formulation marked
+        revised with its own Understand Journey at Explore.
+    """
+    set_aside = replace(
+        old,
+        status=FormulationStatus.SET_ASIDE,
+        set_aside_revised_at=now,
+        updated_at=now,
+    )
+    revised_new = replace(
+        new, status=FormulationStatus.HYPOTHESISED, revised_at=now, updated_at=now
+    )
+    new_journey = understand_journey_for(revised_new, now)
+    assert new_journey is not None
+    return RevisionIntoNew(
+        old_journey=end_journey(journey, now),
+        old=set_aside,
+        new=revised_new,
+        new_journey=new_journey,
+    )

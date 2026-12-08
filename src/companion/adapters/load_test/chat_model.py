@@ -26,6 +26,8 @@ from companion.core.platform_settings import (
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
     SAFEGUARD_PROMPT,
+    STEP_CHECK_PROMPT,
+    UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTANDING_PROMPT,
 )
 from companion.core.ports import ChatTool, Repositories
@@ -55,6 +57,8 @@ class CallShape(StrEnum):
     CONVERSATION_DIRECTOR = "conversation director"
     GAP_MATCH = "gap match"
     CASUAL_PLANNER = "casual plan"
+    UNDERSTAND_STAGE_PLANNER = "understand stage plan"
+    STEP_CHECK = "step check"
     REPLY = "reply"
     CHECK_IN = "check-in"
     JOURNEY_FOLLOW_UP = "journey follow-up"
@@ -102,6 +106,7 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
         settings.get(UNDERSTANDING_PROMPT): CallShape.UNDERSTANDING,
         settings.get(CONVERSATION_DIRECTOR_PROMPT): CallShape.CONVERSATION_DIRECTOR,
         settings.get(GAP_MATCH_PROMPT): CallShape.GAP_MATCH,
+        settings.get(STEP_CHECK_PROMPT): CallShape.STEP_CHECK,
         settings.get(MEMORY_PROCESSING_PROMPT): CallShape.CONVERSATION_END,
         settings.get(LIFE_THREAD_KEEPING_PROMPT): CallShape.LIFE_THREADS,
         settings.get(LIFE_MAP_PROMPT): CallShape.LIFE_MAP,
@@ -119,6 +124,9 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     }
     if instructions in whole_prompts:
         return whole_prompts[instructions]
+    stage_planner_prompt = settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)
+    if stage_planner_prompt and instructions.endswith(stage_planner_prompt):
+        return CallShape.UNDERSTAND_STAGE_PLANNER
     casual_planner_prompt = settings.get(CASUAL_PLANNER_PROMPT)
     if casual_planner_prompt and instructions.endswith(casual_planner_prompt):
         return CallShape.CASUAL_PLANNER
@@ -285,6 +293,12 @@ class LoadTestChatModel:
                 )
             case CallShape.GAP_MATCH:
                 return json.dumps({"filled": []})
+            case CallShape.UNDERSTAND_STAGE_PLANNER:
+                return json.dumps(
+                    {"step_aim": "Ask about their day.", "check_step_exit": False}
+                )
+            case CallShape.STEP_CHECK:
+                return json.dumps({"result": "not_reached"})
             case CallShape.CASUAL_PLANNER:
                 return casual_planner_answer(self._first_need())
             case CallShape.CHECK_IN:

@@ -144,6 +144,10 @@ const settings: AdminSettings = {
     60,
     "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
   ),
+  understand_stage_moves: seeded(
+    ["Get curious", "Mirror", "Reframe"],
+    "The Moves the Understand Stage Planner may make, one Move name per line.",
+  ),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",
@@ -477,6 +481,23 @@ describe("PlatformSettingsForm", () => {
         "Fancy exploring where it shows up for you?",
         "Shall we look at it together?",
       ],
+    });
+  });
+
+  it("shows and saves the Moves for the Understand stage, one per line", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const moves = await screen.findByLabelText(
+      /Moves for the Understand stage/,
+    );
+    expect(moves).toHaveValue("Get curious\nMirror\nReframe");
+
+    await user.type(moves, "{Enter}Ground");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      understand_stage_moves: ["Get curious", "Mirror", "Reframe", "Ground"],
     });
   });
 

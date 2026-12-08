@@ -41,7 +41,6 @@ from companion.core.evals.ports import (
 from companion.core.evals.runs import EvalRunService
 from companion.core.evals.setting_overrides import SettingOverrideService
 from companion.core.features import FeatureService
-from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.formulations import FormulationKeeper
 from companion.core.gap_match import GapMatcher
 from companion.core.helplines import HelplineService
@@ -93,11 +92,13 @@ from companion.core.reply_service import ReplyService
 from companion.core.response_composition import ResponseComposer
 from companion.core.safeguard import Safeguard
 from companion.core.scheduled_work import ScheduledWork
+from companion.core.step_check import StepCheck
 from companion.core.sticker_adding import StickerAdding
 from companion.core.stickers import StickerLibraryService, StickerTools
 from companion.core.telegram_connection import TelegramConnectionService
 from companion.core.tiers import TierService
 from companion.core.typing_keeper import TypingKeeper
+from companion.core.understand_planner import UnderstandStagePlanner
 from companion.core.understanding import UnderstandingService
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_data import ChatDataDeletion, UserDataService
@@ -268,6 +269,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         data_deletion=chat_data_deletion,
         usage_limiter=usage_limiter,
     )
+    formulation_keeper = FormulationKeeper(
+        repositories=dependencies.repositories,
+        chat_model=chat_model,
+        embedder=dependencies.embedder,
+        past_day_tool=PastDayTool(repositories=dependencies.repositories),
+        clock=dependencies.clock,
+    )
     reply_service = ReplyService(
         reply_gate=reply_gate,
         conversations=conversation_service,
@@ -312,6 +320,17 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
+        ),
+        understand_planner=UnderstandStagePlanner(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            clock=dependencies.clock,
+        ),
+        step_check=StepCheck(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            clock=dependencies.clock,
+            formulation_keeper=formulation_keeper,
         ),
         casual_planner=CasualPlanner(
             repositories=dependencies.repositories,
@@ -388,13 +407,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         chat_model=chat_model,
         clock=dependencies.clock,
     )
-    formulation_keeper = FormulationKeeper(
-        repositories=dependencies.repositories,
-        chat_model=chat_model,
-        embedder=dependencies.embedder,
-        past_day_tool=PastDayTool(repositories=dependencies.repositories),
-        clock=dependencies.clock,
-    )
     post_conversation = PostConversationProcessor(
         repositories=dependencies.repositories,
         user_snapshots=user_snapshots,
@@ -463,9 +475,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             user_snapshots=user_snapshots,
             post_conversation=post_conversation,
             formulation_keeper=formulation_keeper,
-            formulation_follow_up=FormulationFollowUp(
-                dependencies.repositories, dependencies.clock
-            ),
             work_queue=dependencies.work_queue,
         ),
         portrait_writer=portrait_writer,

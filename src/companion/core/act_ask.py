@@ -21,13 +21,13 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.change_plan_rules import new_change_plan
-from companion.core.formulation_curiosities import mark_shared
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     EvidenceCounts,
     counts_for,
     is_held_back,
     is_open,
+    mark_shared,
     strength_of,
 )
 from companion.core.formulations import (

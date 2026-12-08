@@ -64,6 +64,16 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Runs the Conversation Director call alone on a made-up moment: the Understanding, the current Direction, the Journeys it may pick and the recent messages. It picks the expected Direction, and the right Journey for a stage; an unreadable answer fails.",
     },
+    understand_stage_planner: {
+      label: "Understand Stage Planner",
+      checks:
+        "Runs the Understand Stage Planner call alone on a made-up Understand Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
+    },
+    step_check: {
+      label: "Step Check",
+      checks:
+        "Runs the Step Check call alone on a made-up Conversation at Share or Validate, ending with Zeph’s reply. It judges the expected result, and its quote is word for word from the User’s messages; an unreadable answer fails.",
+    },
   };
 
 /**

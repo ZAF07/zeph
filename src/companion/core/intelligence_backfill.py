@@ -3,14 +3,10 @@ import threading
 from functools import partial
 from uuid import UUID
 
-from companion.core.curiosities import wait_before_asking_again
-from companion.core.formulation_curiosities import FormulationFollowUp
 from companion.core.formulations import FormulationKeeper
 from companion.core.model_call_log import start_trace
 from companion.core.models import (
     Conversation,
-    Feature,
-    FormulationReaction,
     PlatformSettings,
     TraceKind,
     UserSnapshot,
@@ -30,14 +26,13 @@ class IntelligenceBackfill:
     goes through all their marked Conversations, oldest first, with no wait
     between them; Users run side by side. Each Conversation gets
     Observations and Patterns only. After the last one, the User's
-    Formulations are written once from all the evidence and their
-    Formulation Curiosities are planned (code only), so a Formulation ready
-    to share waits for the next Check-in. Nothing else from Conversation end
+    Formulations are written once from all the evidence, each with its
+    Understand Journey (ADR-0045). Nothing else from Conversation end
     runs again: the Day Summary, Memory Items, Life Threads, Curiosities,
     Move Outcomes and Portrait were kept when it really ended.
 
     A Conversation's mark is cleared only after its work, and the last one's
-    only after the Formulations and the share step, so a restart loses
+    only after the Formulations, so a restart loses
     nothing: the next start takes it again, skipping the Observation step
     when its Observations are already saved.
     """
@@ -48,7 +43,6 @@ class IntelligenceBackfill:
         user_snapshots: UserSnapshotLoader,
         post_conversation: PostConversationProcessor,
         formulation_keeper: FormulationKeeper,
-        formulation_follow_up: FormulationFollowUp,
         work_queue: UserWorkQueue,
     ) -> None:
         """Set up the backfill.
@@ -59,15 +53,12 @@ class IntelligenceBackfill:
             post_conversation: Writes a Conversation's Observations and
                 links them to Patterns.
             formulation_keeper: Writes and updates the User's Formulations.
-            formulation_follow_up: Plans the Curiosities that share and
-                explore a User's Formulations.
             work_queue: Runs each User's backfill in the background.
         """
         self._repositories = repositories
         self._user_snapshots = user_snapshots
         self._post_conversation = post_conversation
         self._formulation_keeper = formulation_keeper
-        self._formulation_follow_up = formulation_follow_up
         self._work_queue = work_queue
         self._queued_users: set[UUID] = set()
         self._queued_users_lock = threading.Lock()
@@ -112,7 +103,6 @@ class IntelligenceBackfill:
             self._learn_from(snapshot, last)
             if snapshot is not None:
                 self._keep_formulations(snapshot)
-                self._plan_formulation_curiosities(snapshot)
             conversations.mark_backfilled(last.id)
         finally:
             with self._queued_users_lock:
@@ -168,23 +158,3 @@ class IntelligenceBackfill:
             self._formulation_keeper.keep_all_for(snapshot)
         except Exception:
             logger.exception("Could not keep Formulations after backfill")
-
-    def _plan_formulation_curiosities(self, snapshot: UserSnapshot) -> None:
-        """Plan a User's Formulation Curiosities, logging a failure instead of raising.
-
-        Args:
-            snapshot: The User whose backfill is done.
-        """
-        if not snapshot.works(Feature.CURIOSITIES):
-            return
-        no_reactions: dict[UUID, FormulationReaction] = {}
-        try:
-            follow_up = self._formulation_follow_up
-            follow_up.follow_up(
-                snapshot,
-                follow_up.load(snapshot.user.id),
-                no_reactions,
-                wait_before_asking_again(snapshot),
-            )
-        except Exception:
-            logger.exception("Could not plan Formulation Curiosities after backfill")

@@ -26,6 +26,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_read import is_whole_number
+from companion.core.formulation_rules import mark_shared
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journey_rules import (
@@ -45,6 +46,7 @@ from companion.core.journey_rules import (
     reopen_from,
     schedule_step,
     skip_step,
+    step_of,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -63,6 +65,7 @@ from companion.core.models import (
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
+    JourneyStepStatus,
     KnowledgeEntry,
     ModelStep,
     Reflection,
@@ -224,7 +227,8 @@ def list_items_raised(
     Returns:
         The items by number from 1, a Journey's invitation before its step;
         an invitation or step whose Journey is gone or ended is left out,
-        e.g. an Understand Journey ended when its Formulation was made.
+        e.g. an Understand Journey ended when its Formulation was made, and
+        so is a step already reached, e.g. by a Step Check mid-Conversation.
     """
     by_step: dict[UUID, Journey] = {
         step.id: journey
@@ -246,7 +250,7 @@ def list_items_raised(
                 )
             )
     for step_id in dict.fromkeys(steps_asked):
-        if step_id in by_step:
+        if step_id in by_step and steps[step_id].status != JourneyStepStatus.REACHED:
             journey = by_step[step_id]
             items.append(
                 JourneyItem(
@@ -768,6 +772,51 @@ def reaction_for(judgement: Judgement | None) -> ThreadReaction:
     return ThreadReaction.ENGAGED
 
 
+def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bool:
+    """Say whether a judged "reached" is left for the Step Check to decide.
+
+    Validate ends recognised, revised or rejected, which only the Step Check
+    tells apart; the final sweep still applies a time, "no" and brush-offs.
+
+    Args:
+        item: The step item judged.
+        judgement: How it was judged; None when it wasn't.
+
+    Returns:
+        True for an Understand Journey's Validate judged reached.
+    """
+    return (
+        judgement is not None
+        and judgement.answer == JourneyAnswer.REACHED
+        and item.journey.stage == JourneyStage.UNDERSTAND
+        and item.step.step == JourneyStepName.VALIDATE
+    )
+
+
+def shared_by_step(
+    item: JourneyItem, journey: Journey | None, now: datetime
+) -> Formulation | None:
+    """Mark a Formulation shared when its Understand Journey's Share was reached.
+
+    Args:
+        item: The step item judged.
+        journey: Its Journey once the judgement is applied; None if deleted.
+        now: The current time.
+
+    Returns:
+        The Formulation shared and Exploring; None for any other step, or
+        one already shared.
+    """
+    if journey is None or item.formulation is None:
+        return None
+    if item.step.step != JourneyStepName.SHARE:
+        return None
+    share = step_of(journey, JourneyStepName.SHARE)
+    if share.status != JourneyStepStatus.REACHED:
+        return None
+    return mark_shared(item.formulation, now)
+
+
 def keep_outcome_in_their_words(
     judgement: Judgement,
     messages: Sequence[ConversationMessage],
@@ -942,6 +991,7 @@ class JourneyJudge:
         reactions: dict[UUID, ThreadReaction] = {}
         reflections: list[Reflection] = []
         change_plans: dict[UUID, ChangePlan] = {}
+        formulations_shared: list[Formulation] = []
         for number, item in items.items():
             journey_id = item.journey.id
             journey = current.get(journey_id, item.journey)
@@ -968,10 +1018,15 @@ class JourneyJudge:
                 if applied.invitation is not None:
                     invitations.append(applied.invitation)
                     reactions[applied.invitation.id] = reaction_for(judgement)
+            elif left_to_the_step_check(item, judgement):
+                applied = AppliedJudgement(journey=journey)
             else:
                 applied = apply_to_step(journey, item.step, judgement, now, limits)
                 if applied.reflection is not None:
                     reflections.append(applied.reflection)
+                shared = shared_by_step(item, applied.journey, now)
+                if shared is not None:
+                    formulations_shared.append(shared)
             current[journey_id] = applied.journey
         originals = {item.journey.id: item.journey for item in items.values()}
         with self._repositories.transaction() as transaction:
@@ -993,6 +1048,8 @@ class JourneyJudge:
                 repositories.reflections.add(reflection)
             for change_plan in change_plans.values():
                 repositories.change_plans.save(change_plan)
+            if formulations_shared:
+                repositories.formulations.update_statuses(formulations_shared)
 
     def _ask(
         self,

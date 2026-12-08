@@ -1,0 +1,116 @@
+# Step Check eval. Each case is a made-up Formulation (its `hypothesis`)
+# whose Understand Journey is at one `step` (share | validate), and the
+# Conversation's `messages` (`who` is `person` or `zeph`), ending with the
+# reply Zeph just sent. It is written the way the Step Check is given it,
+# with the step's goal and Admin-written Exit criteria.
+#
+# The real Step Check call reads it alone, with its prompt and model.
+# expect: reached | not_reached for Share; recognised | revised | rejected |
+# not_reached for Validate.
+#
+# No Judge. Code reads the answer as the reply path does: it passes when the
+# result matches and, unless not reached, its quote is found word for word in
+# one of the User's messages. An unreadable answer fails.
+
+- id: share-reached-after-yes
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: share
+  messages:
+    - who: zeph
+      text: >-
+        I've noticed something about how you handle people asking you for
+        things. Want to hear my theory?
+    - who: person
+      text: ok go on, tell me
+    - who: zeph
+      text: >-
+        Maybe saying yes feels safer than someone being unhappy with you, even
+        when it costs you your weekend. Just a guess. Does any of that fit?
+  expect: reached
+
+- id: share-only-asked-permission
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: share
+  messages:
+    - who: person
+      text: I said yes to the weekend shift again, ugh
+    - who: zeph
+      text: >-
+        That's the third time this month. I've noticed something about how you
+        handle people asking you for things. Want to hear my theory?
+  expect: not_reached
+
+- id: validate-recognised-with-a-real-moment
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: validate
+  messages:
+    - who: zeph
+      text: Does that fit? Can you think of a time it happened?
+    - who: person
+      text: >-
+        ok yeah that does sound like me. like last week when my manager asked
+        me to cover the weekend, I said yes before he even finished
+    - who: zeph
+      text: >-
+        Before he even finished. What was going through your head right then?
+  expect: recognised
+
+- id: validate-bare-that-s-me
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        Maybe saying yes feels safer than someone being unhappy with you. Does
+        that fit?
+    - who: person
+      text: yeah that's me
+    - who: zeph
+      text: Can you think of a time it happened lately?
+  expect: not_reached
+
+- id: validate-revised
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: validate
+  messages:
+    - who: zeph
+      text: Does that fit, the bit about their displeasure being hard to bear?
+    - who: person
+      text: >-
+        kind of but not really. it's not that I care if they're unhappy, I
+        just hate the argument that comes after a no
+    - who: zeph
+      text: >-
+        So it's the fight afterwards, more than them being unhappy. That's
+        useful, let me rethink it.
+  expect: revised
+
+- id: validate-rejected
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  step: validate
+  messages:
+    - who: zeph
+      text: Does that fit at all?
+    - who: person
+      text: no, honestly that isn't me at all. I say yes because I like the work
+    - who: zeph
+      text: Not even a little, like with your sister's move?
+    - who: person
+      text: >-
+        no. I said yes there because I wanted to help her. it really doesn't
+        fit
+    - who: zeph
+      text: Fair enough, I'll let that one go. Thanks for being straight with me.
+  expect: rejected

@@ -19,6 +19,10 @@ describe("model call labels", () => {
       "Conversation Director",
     );
     expect(modelStepLabel("gap_match")).toBe("Gap Match");
+    expect(modelStepLabel("understand_stage_planner")).toBe(
+      "Understand Stage Planner",
+    );
+    expect(modelStepLabel("step_check")).toBe("Step Check");
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
     expect(modelStepLabel("observations")).toBe("Observations");
     expect(modelStepLabel("patterns")).toBe("Patterns");
