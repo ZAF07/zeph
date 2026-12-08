@@ -94,6 +94,9 @@ def test_the_worked_example_is_recognised_mid_conversation_and_summed_up_next(
     }
     [recognised] = home(world)["recognised"]
     assert recognised["hypothesis"] == PLEASING_HYPOTHESIS
+    judged = world.chat_model.step_check_calls[-1].history[0].text
+    assert "What counts for each Recognition point" in judged
+    assert world.seeded_settings["exit_criteria_recognise"] in judged
 
     directors = len(world.chat_model.director_calls)
     planners = len(world.chat_model.understand_stage_planner_calls)

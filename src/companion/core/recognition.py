@@ -13,7 +13,7 @@ from uuid import UUID, uuid4
 
 from companion.core.formulation_rules import count_evidence_by_formulation, counts_for
 from companion.core.journey_rules import next_step
-from companion.core.journeys import JourneyInviter
+from companion.core.journeys import JourneyInviter, formulations_by_id
 from companion.core.models import (
     EvidenceContext,
     Feature,
@@ -88,9 +88,11 @@ class Recognition:
                 for point, quote, context in kept
             ]
         )
-        self.settle(snapshot, formulation.id)
+        self.recognise_if_points_met(snapshot, formulation.id)
 
-    def settle(self, snapshot: UserSnapshot, formulation_id: UUID) -> None:
+    def recognise_if_points_met(
+        self, snapshot: UserSnapshot, formulation_id: UUID
+    ) -> None:
         """Recognise a Formulation whose points are all met, and reach Recognise.
 
         When it becomes Supported and relevant, Recognise is reached (the
@@ -103,13 +105,8 @@ class Recognition:
         """
         user_id = snapshot.user.id
         store = self._repositories.formulations
-        formulation = next(
-            (
-                item
-                for item in store.list_for_user(user_id)
-                if item.id == formulation_id
-            ),
-            None,
+        formulation = formulations_by_id(self._repositories, user_id).get(
+            formulation_id
         )
         if formulation is None:
             return
@@ -144,8 +141,8 @@ class Recognition:
         ):
             self._journey_inviter.invite(snapshot)
 
-    def settle_all(self, snapshot: UserSnapshot) -> None:
-        """Settle every Understand Journey whose next step is Recognise.
+    def recognise_all_at_recognise(self, snapshot: UserSnapshot) -> None:
+        """Recognise every Formulation whose Understand Journey is at Recognise.
 
         Run at Conversation end, after the Formulations' statuses are worked
         out again, so one that new Observations made Supported and relevant
@@ -156,7 +153,7 @@ class Recognition:
         """
         for journey in self._repositories.journeys.list_for_user(snapshot.user.id):
             if is_at_recognise(journey) and journey.formulation_id is not None:
-                self.settle(snapshot, journey.formulation_id)
+                self.recognise_if_points_met(snapshot, journey.formulation_id)
 
     def _understand_journey(
         self, user_id: UUID, formulation_id: UUID

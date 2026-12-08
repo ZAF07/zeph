@@ -80,7 +80,7 @@ def describe_for_step_check(
     step: JourneyStepName,
     formulation: Formulation,
     messages: list[ConversationMessage],
-    points: Sequence[RecognitionPointMet] = (),
+    points: Sequence[RecognitionPointMet],
 ) -> str:
     """Write what the Step Check is given.
 
@@ -96,12 +96,19 @@ def describe_for_step_check(
     Returns:
         The step, its goal and Exit criteria, the possible reason, the
         evidence so far, at Validate and Recognise the Recognition points
-        met and missing, and the Conversation.
+        met and missing (at Validate with Recognise's Exit criteria, which
+        define them), and the Conversation.
     """
     transcript = to_transcript_lines(messages, snapshot.user.time_zone)
     points_section = (
         f"{describe_points(points, formulation)}\n\n" if step in POINT_STEPS else ""
     )
+    if step == JourneyStepName.VALIDATE:
+        points_section = (
+            f"What counts for each Recognition point (Recognise's Exit criteria):\n"
+            f"{snapshot.settings.get(EXIT_CRITERIA_SETTINGS[JourneyStepName.RECOGNISE])}"
+            f"\n\n{points_section}"
+        )
     return (
         f"The step: Understand, {STEP_NAMES[step]}.\n"
         f"Its goal: {STEP_GOALS[step]}\n"
@@ -182,9 +189,9 @@ class StepCheck:
         """Check the Recognition points once more as a Conversation ends.
 
         Each Understand Journey planned in the Conversation whose next step
-        is Recognise is judged at Recognise, then every Journey at Recognise
-        is settled, so one that new Observations made Supported and
-        relevant has Recognise reached too.
+        is Recognise is judged at Recognise, then every Formulation at
+        Recognise is recognised if its points are met, so one that new
+        Observations made Supported and relevant has Recognise reached too.
 
         Args:
             snapshot: The User whose Conversation ended.
@@ -216,7 +223,7 @@ class StepCheck:
                     formulation,
                     JourneyStepName.RECOGNISE,
                 )
-        self._recognition.settle_all(snapshot)
+        self._recognition.recognise_all_at_recognise(snapshot)
 
     def _judge(
         self,
@@ -250,30 +257,21 @@ class StepCheck:
         )
         if verdict is None:
             return
-        size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
-        if step == JourneyStepName.RECOGNISE:
+        context_messages = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
+        if verdict.result != StepCheckResult.NOT_REACHED:
+            context = evidence_for(verdict, messages, context_messages)
+            if context is None:
+                logger.warning(
+                    "Refused a Step Check whose quote isn't in the User's messages"
+                )
+                return
+            self._apply(snapshot, journey, formulation, verdict, context)
+        if verdict.points:
             self._recognition.keep_points(
                 snapshot,
                 formulation,
                 conversation_id,
-                checked_points(verdict.points, messages, size),
-            )
-            return
-        if verdict.result == StepCheckResult.NOT_REACHED:
-            return
-        context = evidence_for(verdict, messages, size)
-        if context is None:
-            logger.warning(
-                "Refused a Step Check whose quote isn't in the User's messages"
-            )
-            return
-        self._apply(snapshot, journey, formulation, verdict, context)
-        if verdict.result == StepCheckResult.RECOGNISED:
-            self._recognition.keep_points(
-                snapshot,
-                formulation,
-                conversation_id,
-                checked_points(verdict.points, messages, size),
+                checked_points(verdict.points, messages, context_messages),
             )
 
     def _apply(

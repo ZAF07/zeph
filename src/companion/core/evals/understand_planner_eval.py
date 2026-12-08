@@ -208,6 +208,7 @@ def describe_planner_case(
         moves,
         [],
         RecentMessages(conversation_id=conversation_id, messages=messages),
+        "",
     )
 
 
@@ -324,6 +325,7 @@ def describe_step_check_case(
         case.step,
         formulation,
         messages,
+        [],
     )
 
 

@@ -744,11 +744,7 @@ step_check_prompt: |-
   - Validate: "recognised", "revised", "rejected" or "not_reached". Never "reached": when it fits them, answer "recognised".
   - Recognise: always "not_reached"; the points below decide it.
 
-  Recognition points, at Validate (only with "recognised") and at Recognise: the three things the person must show, each in their own words, as the Recognise Exit criteria define them. You are told which are met already; list only the ones met in this Conversation, each with its own quote:
-  - "understands": they say what the possible reason means in their own words.
-  - "recognises": they name a specific moment of their own life where it happened.
-  - "connects": they link it to something they did, thought or felt.
-  A bare "yes", "that's me", "makes sense" or agreeing with Zeph meets none of them. List a point only when you are sure; leave the list empty otherwise.
+  Recognition points, at Validate (only with "recognised") and at Recognise: the three things the person must show, each in their own words. Judge them only by the Recognise Exit criteria you are given, never your own idea: "understands" is point 1, "recognises" point 2 and "connects" point 3. You are told which are met already; list only the ones met in this Conversation, each with its own quote. List a point only when you are sure; leave the list empty otherwise.
 
   Rules:
   - Each "quote" (the result's and each point's) is the person's own words, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them.

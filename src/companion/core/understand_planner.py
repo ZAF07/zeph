@@ -248,7 +248,7 @@ def describe_for_understand_planner(
     moves: Sequence[Move],
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
-    points_section: str = "",
+    points_section: str,
 ) -> str:
     """Write what the Understand Stage Planner is given.
 
