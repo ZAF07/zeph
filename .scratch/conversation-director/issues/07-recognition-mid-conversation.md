@@ -1,6 +1,6 @@
 # 07 — Recognition mid-Conversation
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: 05
 
@@ -47,3 +47,16 @@ Built for you to extend (archive/05-understand-stage-planner-and-step-check.md):
 - A Validate "recognised" reaches Validate with the quote and context (`validate_recognised`), so Recognise is next; the Formulation stays Exploring. Setting Supported and relevant (3 points + 3 Observations), Home's recognised section and the Reflect invitation are yours.
 - Evidence: use `evidence_for` (word-for-word check, keeps the exchange and note); store it the same way.
 - The final sweep never reaches Validate (only the Step Check can); decide the same for Recognise in `left_to_the_step_check` (`core/journey_judging.py`). Only Share and Validate are kept as Journey asks today (`ASKED_STEPS` in `core/understand_planner.py`).
+
+## Comments
+
+### Plan (8 Dec 2026)
+
+- **Recognition points** get their own table, `recognition_points`: Formulation, point (understands, recognises, connects), quote, a copy of its context (issue 04's shape), the Conversation (set to null when it goes) and when it was met. It goes with its Formulation and User. A point counts only when it was met since the Formulation was last shared, so a Formulation revised or reopened has to be recognised again.
+- **Step Check** also judges the points: at Validate when it gives "recognised", and at Recognise (where `needs_model_call` now includes Recognise and the points alone decide). Code keeps each point only when its quote is word for word in the User's messages.
+- **Recognised:** when all 3 points are met, code sets `recognised_at`, and the existing status rule then gives Supported and relevant once there are 3 or more supporting Observations. When it becomes Supported and relevant, code reaches Recognise (the Journey ends) and, for Reflect or Act Tier Users, the existing `JourneyInviter` makes the Reflect Journey and its invitation at once.
+- **The bare "yes, that's me" reaction** judged at Conversation end no longer sets `recognised_at`, so it never counts toward Supported and relevant. Home's recognised section lists only Supported and relevant Formulations.
+- **The summary reply:** a new `formulations.recognition_summed_up_at`. While a Supported and relevant Formulation has none, the Director makes no call and picks its Understand Journey (unless the User is struggling or the Safeguard was set off). The Understand Stage Planner then writes the summary Brief by code, with no model call. It sums the Formulation up in their words (the points' quotes), says it's on their Dashboard and, when a Reflect invitation is waiting, offers it. After sending, the summary is marked done and the invitation is marked raised in the Conversation, so Conversation-end judging applies their answer as today.
+- **Planner input** at Validate and Recognise lists the points met so far and the ones still missing. The prompt asks toward the missing ones.
+- **Final sweep:** at Conversation end, before the invitation step, the Step Check is run at Recognise for each Understand Journey planned in this Conversation whose next step is Recognise. Then any Understand Journey at Recognise whose Formulation is now Supported and relevant (for example after new Observations) has Recognise reached, and its summary is given at the next reply.
+- **Migration 0155:** the new table and column, `recognised_at` cleared where it came from a bare yes, and the Step Check and Understand Stage Planner prompts reloaded with `reload_prompt_unless_edited`.

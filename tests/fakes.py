@@ -641,7 +641,10 @@ def stage_plan_answer(
 
 
 def step_check_answer(
-    result: str = "not_reached", quote: str | None = None, note: str | None = None
+    result: str = "not_reached",
+    quote: str | None = None,
+    note: str | None = None,
+    points: Sequence[tuple[str, str]] = (),
 ) -> str:
     """Write a Step Check answer.
 
@@ -650,11 +653,22 @@ def step_check_answer(
             "rejected".
         quote: The User's words it rests on; None for none.
         note: One line on what the quote shows; None for none.
+        points: Each Recognition point met, as its name and the quote.
 
     Returns:
         The answer as JSON.
     """
-    return json.dumps({"result": result, "quote": quote, "note": note})
+    return json.dumps(
+        {
+            "result": result,
+            "quote": quote,
+            "note": note,
+            "points": [
+                {"point": point, "quote": point_quote, "note": f"shows {point}"}
+                for point, point_quote in points
+            ],
+        }
+    )
 
 
 def casual_planner_answer(

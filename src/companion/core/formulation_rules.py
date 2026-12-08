@@ -179,15 +179,16 @@ def strength_of(counts: EvidenceCounts) -> int:
 
 
 def is_recognised(formulation: Formulation) -> bool:
-    """Say whether the User recognised a Formulation and hasn't rejected it.
+    """Say whether a Formulation is recognised: Supported and relevant.
 
     Args:
         formulation: The Formulation.
 
     Returns:
-        True when it is recognised and not rejected.
+        True when all three Recognition points are met and 3 or more
+        Observations support it.
     """
-    return formulation.recognised_at is not None and formulation.rejected_at is None
+    return formulation.status == FormulationStatus.SUPPORTED_AND_RELEVANT
 
 
 def is_open(formulation: Formulation) -> bool:
@@ -216,8 +217,8 @@ def formulation_status(
         as revised and no supporting Observation is newer than that; or
         when its contradicting Observations outnumber its supporting ones.
         A Formulation set aside otherwise reopens as Hypothesised. Else
-        Supported and relevant when the User recognised it and at least 3
-        Observations support it, Exploring when it was shared, and
+        Supported and relevant when the User met all three Recognition
+        points and at least 3 Observations support it, Exploring when it was shared, and
         Hypothesised otherwise.
     """
     if formulation.rejected_at is not None:
@@ -557,9 +558,10 @@ def apply_reaction(
         now: The current time.
 
     Returns:
-        It with the reaction recorded: recognised sets `recognised_at`,
-        rejected sets `rejected_at` (Set aside for good) and unsure only
-        `reacted_at`, which the other two set too. A brush-off is not a
+        It with the reaction recorded: rejected sets `rejected_at` (Set
+        aside for good), and every reaction sets `reacted_at`. A bare
+        "recognised" never sets `recognised_at`: only the three Recognition
+        points do (ADR-0045). A brush-off is not a
         reaction: it counts one more brush-off since the newest support,
         starting again from one when support came after the last one.
     """
@@ -573,8 +575,6 @@ def apply_reaction(
             formulation, brush_offs=brush_offs, brushed_off_at=now, updated_at=now
         )
     reacted = replace(formulation, reacted_at=now, updated_at=now)
-    if reaction == FormulationReaction.RECOGNISED:
-        return replace(reacted, recognised_at=formulation.recognised_at or now)
     if reaction == FormulationReaction.REJECTED:
         return replace(reacted, rejected_at=formulation.rejected_at or now)
     return reacted

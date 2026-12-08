@@ -80,6 +80,7 @@ from companion.core.models import (
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
+    RecognitionPointMet,
     Reflection,
     RiskType,
     SafeguardEvent,
@@ -1148,6 +1149,29 @@ class GapNoteRepository(Protocol):
         ...
 
 
+class RecognitionPointRepository(Protocol):
+    """Stores the Recognition points Users met, each with its context."""
+
+    def add(self, points: Sequence[RecognitionPointMet]) -> None:
+        """Save Recognition points met.
+
+        Args:
+            points: The points to save.
+        """
+        ...
+
+    def list_for_formulation(self, formulation_id: UUID) -> list[RecognitionPointMet]:
+        """List the Recognition points kept for a Formulation, oldest first.
+
+        Args:
+            formulation_id: The Formulation's ID.
+
+        Returns:
+            The points.
+        """
+        ...
+
+
 class StagePlanRepository(Protocol):
     """Stores each Stage Planner's form, with its Journey."""
 
@@ -1165,6 +1189,17 @@ class StagePlanRepository(Protocol):
         Args:
             journey_id: The Journey's ID.
             limit: The most to list, the latest kept.
+
+        Returns:
+            The forms.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[StagePlan]:
+        """List the Stage Planner forms made in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
 
         Returns:
             The forms.
@@ -3595,6 +3630,7 @@ class Repositories:
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
     gap_notes: GapNoteRepository
+    recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository

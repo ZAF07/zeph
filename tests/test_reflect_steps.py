@@ -361,7 +361,7 @@ def add_other_formulation(world: World) -> None:
         world.engine,
         world.clock,
         version_id,
-        status="exploring",
+        status="supported_and_relevant",
         hypothesis=OTHER_HYPOTHESIS,
         recognised_at=world.clock.now() - timedelta(days=2),
     )

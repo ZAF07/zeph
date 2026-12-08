@@ -15,6 +15,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
+    SUMMARY_REASON,
     DirectionChoice,
     ListedJourney,
     ListingFacts,
@@ -60,6 +61,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.recognition_rules import summary_due_journey
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
@@ -220,8 +222,11 @@ class ConversationDirector:
     ) -> DirectionRecord:
         """Pick and save the Direction for the reply to the newest Message.
 
-        A Journey gap their words filled since their last message is shown
-        to the Director as a reason to change to that Journey's stage.
+        While a recognised Formulation is owed its summary, code picks its
+        Understand Journey with no call (unless they are struggling or the
+        Safeguard was set off), so the reply sums it up. A Journey gap
+        their words filled since their last message is shown to the
+        Director as a reason to change to that Journey's stage.
 
         Args:
             snapshot: The User being answered.
@@ -244,13 +249,21 @@ class ConversationDirector:
             formulations_by_id(self._repositories, snapshot.user.id) if journeys else {}
         )
         names = journey_names(journeys, formulations)
+        owed_summary = (
+            None
+            if struggling or safeguard_set_off
+            else summary_due_journey(journeys, formulations)
+        )
         listed = (
             []
-            if struggling or safeguard_set_off or not journeys
+            if struggling or safeguard_set_off or not journeys or owed_summary
             else self._list(snapshot, journeys, formulations, names, current, now)
         )
         reason = skip_reason(struggling, safeguard_set_off, listed)
-        if reason is not None:
+        if owed_summary is not None:
+            reason = SUMMARY_REASON
+            choice = DirectionChoice(Direction.UNDERSTAND, owed_summary.id, reason)
+        elif reason is not None:
             choice = DirectionChoice(Direction.CASUAL, None, reason)
         else:
             description = describe_for_director(

@@ -704,6 +704,8 @@ understand_stage_planner_prompt: |-
   - Validate: Zeph works with them on whether the possible reason explains their experiences. Ask for real moments of their life where it did or didn't happen. Listen for what fits and what doesn't. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
   - Recognise: Zeph helps them put into their own words what it means, where they see it in their life, and what it does to what they do, think or feel.
 
+  Recognition points: at Validate and Recognise you are told which of the three points they have met and which are still missing (understands it; recognises it in their own experiences; connects it to specific behaviours, thoughts or emotions). Ask toward one missing point at a time, with an open question that lets them say it in their own words; never put the words in their mouth or ask them to just agree. A bare "yes, that's me" meets none. Set "check_step_exit" true once their latest messages show a missing point in their own words, so it can be judged.
+
   Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent.
 
   How to plan:
@@ -713,7 +715,7 @@ understand_stage_planner_prompt: |-
   - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
   - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
 
-  You are given the time, the Understanding of their latest message, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  You are given the time, the Understanding of their latest message, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -735,14 +737,21 @@ step_check_thinking: true
 step_check_prompt: |-
   You judge whether a person has reached one step of a Journey with Zeph, an AI chat companion for self-discovery. You judge only against the step's Exit criteria, written by a person. Never use your own idea of what counts.
 
-  You are given the step, its goal and Exit criteria, the possible reason it is about, the evidence so far, and the Conversation so far, ending with Zeph's reply just sent.
+  You are given the step, its goal and Exit criteria, the possible reason it is about, the evidence so far, the Recognition points met already, and the Conversation so far, ending with Zeph's reply just sent.
 
   The results you may give:
   - Share: "reached" or "not_reached".
-  - Validate: "recognised", "revised", "rejected" or "not_reached".
+  - Validate: "recognised", "revised", "rejected" or "not_reached". Never "reached": when it fits them, answer "recognised".
+  - Recognise: always "not_reached"; the points below decide it.
+
+  Recognition points, at Validate (only with "recognised") and at Recognise: the three things the person must show, each in their own words, as the Recognise Exit criteria define them. You are told which are met already; list only the ones met in this Conversation, each with its own quote:
+  - "understands": they say what the possible reason means in their own words.
+  - "recognises": they name a specific moment of their own life where it happened.
+  - "connects": they link it to something they did, thought or felt.
+  A bare "yes", "that's me", "makes sense" or agreeing with Zeph meets none of them. List a point only when you are sure; leave the list empty otherwise.
 
   Rules:
-  - "quote" is the person's own words the result rests on, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them.
+  - Each "quote" (the result's and each point's) is the person's own words, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them.
   - "note" is one short line on what the quote shows, e.g. "answers why they said yes to the manager; names fear of his annoyance".
   - When unsure, answer "not_reached". A step reached too early is worse than one judged again later.
 
@@ -750,7 +759,10 @@ step_check_prompt: |-
   {
     "result": "<one of the results above>",
     "quote": "<their words, or null>",
-    "note": "<one line, or null>"
+    "note": "<one line, or null>",
+    "points": [
+      {"point": "understands" | "recognises" | "connects", "quote": "<their words>", "note": "<one line>"}
+    ]
   }
 
 # After the Understanding, the Casual Planner call decides what the reply does:

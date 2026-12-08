@@ -87,6 +87,7 @@ from companion.core.ports import (
 from companion.core.post_conversation import PostConversationProcessor
 from companion.core.reactions import ReactionKeeper
 from companion.core.recent_messages import RecentMessagesReader
+from companion.core.recognition import Recognition
 from companion.core.reply_gate import ReplyGate
 from companion.core.reply_service import ReplyService
 from companion.core.response_composition import ResponseComposer
@@ -276,6 +277,21 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         past_day_tool=PastDayTool(repositories=dependencies.repositories),
         clock=dependencies.clock,
     )
+    journey_inviter = JourneyInviter(
+        repositories=dependencies.repositories,
+        clock=dependencies.clock,
+    )
+    step_check = StepCheck(
+        repositories=dependencies.repositories,
+        chat_model=chat_model,
+        clock=dependencies.clock,
+        formulation_keeper=formulation_keeper,
+        recognition=Recognition(
+            repositories=dependencies.repositories,
+            clock=dependencies.clock,
+            journey_inviter=journey_inviter,
+        ),
+    )
     reply_service = ReplyService(
         reply_gate=reply_gate,
         conversations=conversation_service,
@@ -326,12 +342,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             clock=dependencies.clock,
         ),
-        step_check=StepCheck(
-            repositories=dependencies.repositories,
-            chat_model=chat_model,
-            clock=dependencies.clock,
-            formulation_keeper=formulation_keeper,
-        ),
+        step_check=step_check,
         casual_planner=CasualPlanner(
             repositories=dependencies.repositories,
             chat_model=chat_model,
@@ -453,10 +464,8 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
-        journey_inviter=JourneyInviter(
-            repositories=dependencies.repositories,
-            clock=dependencies.clock,
-        ),
+        journey_inviter=journey_inviter,
+        step_check=step_check,
         move_outcome_keeper=MoveOutcomeKeeper(
             repositories=dependencies.repositories,
             chat_model=chat_model,

@@ -761,6 +761,7 @@ formulations = Table(
     Column("plain_name", Text, nullable=False, server_default=""),
     Column("revised_at", DateTime(timezone=True)),
     Column("set_aside_revised_at", DateTime(timezone=True)),
+    Column("recognition_summed_up_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(
@@ -1705,4 +1706,35 @@ gap_notes = Table(
     Column("quote", Text, nullable=False),
     Column("context", JSONB, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
+recognition_points = Table(
+    "recognition_points",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("point", Text, nullable=False),
+    Column("quote", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("met_at", DateTime(timezone=True), nullable=False),
 )

@@ -1440,7 +1440,9 @@ class Formulation:
         created_at: When it was first written.
         updated_at: When it last changed.
         shared_at: When it was shared with the User; None if not yet.
-        recognised_at: When the User said it fits; None if they haven't.
+        recognised_at: When the User met all three Recognition points
+            since it was last shared; None if they haven't. With 3 or more
+            supporting Observations it is Supported and relevant.
         rejected_at: When the User said it doesn't fit; None if they
             haven't. A rejected Formulation is never reopened.
         reacted_at: When the User last recognised it, rejected it or said
@@ -1458,6 +1460,8 @@ class Formulation:
         set_aside_revised_at: When it was Set aside as revised, because a
             new Formulation replaced it; None otherwise. It reopens only on
             supporting evidence newer than that.
+        recognition_summed_up_at: When Zeph summed it up in chat after it
+            was recognised; None if not yet.
     """
 
     id: UUID
@@ -1481,6 +1485,7 @@ class Formulation:
     plain_name: str = ""
     revised_at: datetime | None = None
     set_aside_revised_at: datetime | None = None
+    recognition_summed_up_at: datetime | None = None
 
 
 class FormulationReaction(StrEnum):
@@ -3394,6 +3399,44 @@ class StepCheckResult(StrEnum):
     RECOGNISED = "recognised"
     REVISED = "revised"
     REJECTED = "rejected"
+
+
+class RecognitionPoint(StrEnum):
+    """One of the three things a User shows before a Formulation is recognised."""
+
+    UNDERSTANDS = "understands"
+    RECOGNISES = "recognises"
+    CONNECTS = "connects"
+
+
+@dataclass(frozen=True)
+class RecognitionPointMet:
+    """A Recognition point the User met, in their own words.
+
+    The context is a copy, so it outlives Message Retention; it goes with
+    its Formulation, Delete My Data and Account Deletion.
+
+    Attributes:
+        id: Its ID.
+        user_id: The User who met it.
+        formulation_id: The Formulation it is about.
+        conversation_id: The Conversation it was said in; None once that
+            is gone.
+        point: Which point it is.
+        quote: The User's words, word for word.
+        context: The exchange around the quote and the note on what it
+            shows.
+        met_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    formulation_id: UUID
+    conversation_id: UUID | None
+    point: RecognitionPoint
+    quote: str
+    context: EvidenceContext
+    met_at: datetime
 
 
 @dataclass(frozen=True)

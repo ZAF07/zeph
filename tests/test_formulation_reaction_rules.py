@@ -53,19 +53,18 @@ def react(
     return changed[0] if changed else reacted
 
 
-def test_recognised_with_three_supporting_is_supported_and_relevant() -> None:
+def test_a_bare_recognised_reaction_never_makes_it_supported() -> None:
     after = react(shared(), RECOGNISED, supporting=3)
 
-    assert after.status == SUPPORTED
-    assert after.recognised_at == NOW
+    assert after.status == EXPLORING
+    assert after.recognised_at is None
     assert after.reacted_at == NOW
 
 
-def test_recognised_with_fewer_than_three_supporting_stays_exploring() -> None:
-    after = react(shared(), RECOGNISED, supporting=2)
+def test_recognised_points_with_three_supporting_are_supported_and_relevant() -> None:
+    after = react(replace(shared(), recognised_at=NOW), RECOGNISED, supporting=3)
 
-    assert after.status == EXPLORING
-    assert after.recognised_at == NOW
+    assert after.status == SUPPORTED
 
 
 def test_a_rejected_formulation_is_set_aside_for_good() -> None:

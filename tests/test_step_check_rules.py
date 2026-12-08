@@ -20,10 +20,13 @@ from companion.core.models import (
     JourneyStepStatus,
     MessageDirection,
     MessageKind,
+    RecognitionPoint,
     StepCheckResult,
 )
 from companion.core.step_check_rules import (
+    PointVerdict,
     StepVerdict,
+    checked_points,
     evidence_for,
     explore_reached_if_ready,
     needs_model_call,
@@ -84,11 +87,11 @@ def journey_at(step: JourneyStepName) -> Journey:
     return journey
 
 
-def test_only_share_and_validate_need_the_step_check_model() -> None:
+def test_share_validate_and_recognise_need_the_step_check_model() -> None:
     assert needs_model_call(JourneyStepName.SHARE)
     assert needs_model_call(JourneyStepName.VALIDATE)
+    assert needs_model_call(JourneyStepName.RECOGNISE)
     assert not needs_model_call(JourneyStepName.EXPLORE)
-    assert not needs_model_call(JourneyStepName.RECOGNISE)
 
 
 def test_a_verdict_is_read_only_with_a_result_the_step_allows() -> None:
@@ -270,3 +273,62 @@ def test_a_reopened_formulation_gets_a_new_journey_but_a_recognised_one_does_not
     [made] = missing_understand_journeys([reopened, recognised], ended, NOW)
 
     assert made.formulation_id == reopened.id
+
+
+def test_recognise_is_judged_by_a_model_call_and_its_points_are_read() -> None:
+    answer = json.dumps(
+        {
+            "result": "reached",
+            "quote": None,
+            "note": None,
+            "points": [
+                {"point": "recognises", "quote": FITS, "note": "a real moment"},
+                {"point": "guesses", "quote": FITS, "note": "unknown point"},
+                {"point": "connects", "quote": "", "note": "no quote"},
+                "not a point",
+            ],
+        }
+    )
+
+    verdict = read_step_verdict(answer, JourneyStepName.RECOGNISE)
+
+    assert needs_model_call(JourneyStepName.RECOGNISE)
+    assert verdict is not None
+    assert verdict.result == StepCheckResult.NOT_REACHED
+    assert verdict.points == (
+        PointVerdict(RecognitionPoint.RECOGNISES, FITS, "a real moment"),
+    )
+
+
+def test_points_are_read_only_with_a_validate_recognised() -> None:
+    def answer(result: str) -> str:
+        return json.dumps(
+            {
+                "result": result,
+                "quote": FITS,
+                "note": "fits",
+                "points": [{"point": "recognises", "quote": FITS, "note": "n"}],
+            }
+        )
+
+    recognised = read_step_verdict(answer("recognised"), JourneyStepName.VALIDATE)
+    rejected_one = read_step_verdict(answer("rejected"), JourneyStepName.VALIDATE)
+
+    assert recognised is not None and len(recognised.points) == 1
+    assert rejected_one is not None and rejected_one.points == ()
+
+
+def test_a_points_quote_is_kept_only_when_it_is_their_own_words() -> None:
+    kept = checked_points(
+        (
+            PointVerdict(RecognitionPoint.RECOGNISES, FITS, "a real moment"),
+            PointVerdict(RecognitionPoint.UNDERSTANDS, "does that sound", "Zeph's"),
+            PointVerdict(RecognitionPoint.CONNECTS, "never said this", "made up"),
+        ),
+        MESSAGES,
+        6,
+    )
+
+    assert [(point, context.note) for point, _, context in kept] == [
+        (RecognitionPoint.RECOGNISES, "a real moment")
+    ]

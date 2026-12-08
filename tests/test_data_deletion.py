@@ -260,7 +260,7 @@ def add_journey(
     connection: Connection, user_id: str, formulation_id: UUID, clock: FakeClock
 ) -> None:
     """Give a User a Journey with a step raised once and followed up, a
-    Gap note, a Reflection, and a stage they declined."""
+    Gap note, a Recognition point, a Reflection, and a stage they declined."""
     journey_id, step_id = uuid4(), uuid4()
     conversation_id = connection.execute(
         text("SELECT id FROM conversations WHERE user_id = :user_id LIMIT 1"),
@@ -329,6 +329,15 @@ def add_journey(
             "too', CAST(:context AS jsonb), :now)"
         ),
         values | {"context": '{"note": "friends too", "exchange": []}'},
+    )
+    connection.execute(
+        text(
+            "INSERT INTO recognition_points (id, user_id, formulation_id, "
+            "conversation_id, point, quote, context, met_at) VALUES "
+            "(gen_random_uuid(), :user_id, :formulation_id, :conversation_id, "
+            "'recognises', 'with my mates too', CAST(:context AS jsonb), :now)"
+        ),
+        values | {"context": '{"note": "a real moment", "exchange": []}'},
     )
     connection.execute(
         text(

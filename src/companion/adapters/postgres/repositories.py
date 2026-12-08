@@ -39,6 +39,9 @@ from companion.adapters.postgres.journeys import (
     PostgresReflectionRepository,
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
+from companion.adapters.postgres.recognition_points import (
+    PostgresRecognitionPointRepository,
+)
 from companion.adapters.postgres.tables import (
     casual_plans,
     change_plans,
@@ -2769,6 +2772,23 @@ class PostgresStagePlanRepository:
                 .limit(limit)
             ).all()
         return [_to_stage_plan(row) for row in reversed(rows)]
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[StagePlan]:
+        """List the Stage Planner forms made in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The forms.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(stage_plans)
+                .where(stage_plans.c.conversation_id == conversation_id)
+                .order_by(stage_plans.c.position)
+            ).all()
+        return [_to_stage_plan(row) for row in rows]
 
 
 def _to_stage_plan(row: Row[Any]) -> StagePlan:
@@ -6918,6 +6938,7 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         plain_name=row.plain_name,
         revised_at=row.revised_at,
         set_aside_revised_at=row.set_aside_revised_at,
+        recognition_summed_up_at=row.recognition_summed_up_at,
     )
 
 
@@ -7567,6 +7588,7 @@ class PostgresFormulationRepository:
                         brushed_off_at=formulation.brushed_off_at,
                         revised_at=formulation.revised_at,
                         set_aside_revised_at=formulation.set_aside_revised_at,
+                        recognition_summed_up_at=(formulation.recognition_summed_up_at),
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7730,6 +7752,7 @@ def _build_repositories(
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
+        recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),

@@ -4,7 +4,8 @@ The Step Check model judges a step against its Admin-written Exit criteria.
 These functions read its verdict, keep it only when its quote is the User's
 own words, and apply it: Explore by code's "ready to share" rule, Share once
 the possible reason was sent, and Validate as recognised, revised or
-rejected.
+rejected. At Validate recognised and at Recognise it also reads the
+Recognition points met, each with its own quote.
 """
 
 import json
@@ -31,6 +32,7 @@ from companion.core.models import (
     Journey,
     JourneyStepName,
     JourneyStepStatus,
+    RecognitionPoint,
     StepCheckResult,
 )
 
@@ -46,7 +48,23 @@ RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
             StepCheckResult.NOT_REACHED,
         }
     ),
+    JourneyStepName.RECOGNISE: frozenset({StepCheckResult.NOT_REACHED}),
 }
+
+
+@dataclass(frozen=True)
+class PointVerdict:
+    """A Recognition point the Step Check model judged met, not yet checked.
+
+    Attributes:
+        point: Which point.
+        quote: The User's words showing it.
+        note: One line on what the quote shows; None for none given.
+    """
+
+    point: RecognitionPoint
+    quote: str
+    note: str | None
 
 
 @dataclass(frozen=True)
@@ -57,11 +75,14 @@ class StepVerdict:
         result: Whether the step was reached, and for Validate how.
         quote: The User's words it rests on; None for none given.
         note: One line on what the quote shows; None for none given.
+        points: The Recognition points it judged met in this
+            Conversation; read only at Validate recognised and at Recognise.
     """
 
     result: StepCheckResult
     quote: str | None
     note: str | None
+    points: tuple[PointVerdict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -84,14 +105,13 @@ class RevisionIntoNew:
 def needs_model_call(step: JourneyStepName) -> bool:
     """Say whether the Step Check model judges a step.
 
-    Explore is judged by code's "ready to share" rule; Recognise is not
-    judged mid-Conversation yet.
+    Explore is judged by code's "ready to share" rule.
 
     Args:
         step: The step.
 
     Returns:
-        True for Share and Validate.
+        True for Share, Validate and Recognise.
     """
     return step in RESULTS_BY_STEP
 
@@ -99,12 +119,17 @@ def needs_model_call(step: JourneyStepName) -> bool:
 def read_step_verdict(answer: str, step: JourneyStepName) -> StepVerdict | None:
     """Read the Step Check model's answer.
 
+    At Recognise the result isn't read: the points alone decide it, so it
+    is always "not reached".
+
     Args:
-        answer: The model's answer, JSON with "result", "quote" and "note".
+        answer: The model's answer, JSON with "result", "quote", "note" and
+            "points".
         step: The step it judged.
 
     Returns:
-        The verdict; None when it can't be read or gives a result the step
+        The verdict, with the points read at Validate recognised and at
+        Recognise; None when it can't be read or gives a result the step
         doesn't allow.
     """
     try:
@@ -113,17 +138,72 @@ def read_step_verdict(answer: str, step: JourneyStepName) -> StepVerdict | None:
         return None
     if not isinstance(parsed, dict):
         return None
-    try:
-        result = StepCheckResult(str(parsed.get("result")))
-    except ValueError:
-        return None
+    if step == JourneyStepName.RECOGNISE:
+        result = StepCheckResult.NOT_REACHED
+    else:
+        try:
+            result = StepCheckResult(str(parsed.get("result")))
+        except ValueError:
+            return None
     if result not in RESULTS_BY_STEP.get(step, frozenset()):
         return None
+    reads_points = (
+        step == JourneyStepName.RECOGNISE or result == StepCheckResult.RECOGNISED
+    )
     return StepVerdict(
         result=result,
         quote=read_text(parsed.get("quote")),
         note=read_text(parsed.get("note")),
+        points=read_points(parsed.get("points")) if reads_points else (),
     )
+
+
+def read_points(value: object) -> tuple[PointVerdict, ...]:
+    """Read the Recognition points the Step Check model judged met.
+
+    Args:
+        value: The answer's "points" list.
+
+    Returns:
+        Each point with a known name and a quote; others are skipped.
+    """
+    if not isinstance(value, list):
+        return ()
+    known = {point.value: point for point in RecognitionPoint}
+    points: list[PointVerdict] = []
+    for entry in value:
+        if not isinstance(entry, dict):
+            continue
+        point = known.get(str(entry.get("point")))
+        quote = read_text(entry.get("quote"))
+        if point is None or quote is None:
+            continue
+        points.append(PointVerdict(point, quote, read_text(entry.get("note"))))
+    return tuple(points)
+
+
+def checked_points(
+    points: Sequence[PointVerdict],
+    messages: Sequence[ConversationMessage],
+    size: int,
+) -> list[tuple[RecognitionPoint, str, EvidenceContext]]:
+    """Keep the Recognition points whose quote is the User's own words.
+
+    Args:
+        points: The points the model judged met.
+        messages: The Conversation's messages, oldest first.
+        size: The most messages kept around each quote (Admin-set).
+
+    Returns:
+        Each point kept, with its quote and context; a point whose quote
+        none of their messages holds word for word is refused.
+    """
+    kept: list[tuple[RecognitionPoint, str, EvidenceContext]] = []
+    for point in points:
+        context = evidence_context_for(messages, point.quote, point.note, size)
+        if context is not None:
+            kept.append((point.point, point.quote, context))
+    return kept
 
 
 def evidence_for(

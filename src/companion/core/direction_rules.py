@@ -34,6 +34,7 @@ STRUGGLING_REASON = "They are struggling: Casual, to listen."
 SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
 NO_JOURNEY_REASON = "No Journey could be picked: Casual."
 FAILED_KEEP_REASON = "The Director's call failed: the current Direction is kept."
+SUMMARY_REASON = "They just recognised a possible reason: Understand, to sum it up."
 FAILED_CASUAL_REASON = "The Director's call failed: Casual."
 NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.UNDERSTAND: "What they asked help with",

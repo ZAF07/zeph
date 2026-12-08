@@ -3,13 +3,17 @@
 A Stage Planner never marks its own work. When it flags "check step exit",
 this runs after the reply is sent and before the User's next Message is
 handled (on their line of replies). Explore is judged by code's "ready to
-share" rule, with no model call. Share and Validate are judged by one model
-call against the step's Admin-written Exit criteria, and code applies the
-verdict only when its quote is the User's own words, word for word, keeping
-it with the exchange around it and a note.
+share" rule, with no model call. Share, Validate and Recognise are judged by
+one model call against the step's Admin-written Exit criteria, and code
+applies the verdict only when its quote is the User's own words, word for
+word, keeping it with the exchange around it and a note. At Validate
+recognised and at Recognise the Recognition points met are kept the same
+way, and recognition decides whether the Formulation is recognised. At
+Conversation end it runs once more as the final sweep, at Recognise.
 """
 
 import logging
+from collections.abc import Sequence
 from uuid import UUID
 
 from companion.core.formulations import FormulationKeeper
@@ -31,6 +35,7 @@ from companion.core.models import (
     Journey,
     JourneyStepName,
     ModelStep,
+    RecognitionPointMet,
     StagePlan,
     StepCheckResult,
     UserSnapshot,
@@ -43,8 +48,11 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
+from companion.core.recognition import Recognition, is_at_recognise
+from companion.core.recognition_rules import describe_points
 from companion.core.step_check_rules import (
     StepVerdict,
+    checked_points,
     evidence_for,
     needs_model_call,
     read_step_verdict,
@@ -56,6 +64,7 @@ from companion.core.step_check_rules import (
 )
 from companion.core.transcripts import to_transcript_lines
 from companion.core.understand_planner import (
+    POINT_STEPS,
     describe_steps_so_far,
     open_understand_journey,
     reach_explore_if_ready,
@@ -71,6 +80,7 @@ def describe_for_step_check(
     step: JourneyStepName,
     formulation: Formulation,
     messages: list[ConversationMessage],
+    points: Sequence[RecognitionPointMet] = (),
 ) -> str:
     """Write what the Step Check is given.
 
@@ -81,12 +91,17 @@ def describe_for_step_check(
         formulation: The Journey's Formulation.
         messages: The Conversation's messages, oldest first, ending with the
             reply just sent.
+        points: The Recognition points kept for the Formulation.
 
     Returns:
         The step, its goal and Exit criteria, the possible reason, the
-        evidence so far and the Conversation.
+        evidence so far, at Validate and Recognise the Recognition points
+        met and missing, and the Conversation.
     """
     transcript = to_transcript_lines(messages, snapshot.user.time_zone)
+    points_section = (
+        f"{describe_points(points, formulation)}\n\n" if step in POINT_STEPS else ""
+    )
     return (
         f"The step: Understand, {STEP_NAMES[step]}.\n"
         f"Its goal: {STEP_GOALS[step]}\n"
@@ -95,6 +110,7 @@ def describe_for_step_check(
         f"The possible reason it is about: {formulation.hypothesis}\n\n"
         f"What they said at earlier steps, in their own words, {WITH_CONTEXT}:\n"
         f"{describe_steps_so_far(journey)}\n\n"
+        f"{points_section}"
         f"The Conversation so far, ending with Zeph's reply just sent:\n"
         f"{transcript}"
     )
@@ -109,6 +125,7 @@ class StepCheck:
         chat_model: UsageRecordingChatModel,
         clock: Clock,
         formulation_keeper: FormulationKeeper,
+        recognition: Recognition,
     ) -> None:
         """Set up the Step Check.
 
@@ -118,11 +135,14 @@ class StepCheck:
             chat_model: Judges the step and records the tokens used.
             clock: Tells the current time.
             formulation_keeper: Rewrites a Formulation the User revised.
+            recognition: Keeps the Recognition points met and recognises a
+                Formulation.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
         self._formulation_keeper = formulation_keeper
+        self._recognition = recognition
 
     def check(
         self, snapshot: UserSnapshot, conversation_id: UUID, stage_plan: StagePlan
@@ -155,29 +175,106 @@ class StepCheck:
                 self._repositories, snapshot, journey, formulation, self._clock.now()
             )
             return
-        if not needs_model_call(step.step):
-            return
+        if needs_model_call(step.step):
+            self._judge(snapshot, conversation_id, journey, formulation, step.step)
+
+    def final_sweep(self, snapshot: UserSnapshot, conversation_id: UUID) -> None:
+        """Check the Recognition points once more as a Conversation ends.
+
+        Each Understand Journey planned in the Conversation whose next step
+        is Recognise is judged at Recognise, then every Journey at Recognise
+        is settled, so one that new Observations made Supported and
+        relevant has Recognise reached too.
+
+        Args:
+            snapshot: The User whose Conversation ended.
+            conversation_id: The ended Conversation.
+        """
+        planned = {
+            plan.journey_id
+            for plan in self._repositories.stage_plans.list_for_conversation(
+                conversation_id
+            )
+        }
+        journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
+        formulations = formulations_by_id(self._repositories, snapshot.user.id)
+        for journey in journeys:
+            formulation = (
+                formulations.get(journey.formulation_id)
+                if journey.formulation_id is not None
+                else None
+            )
+            if (
+                journey.id in planned
+                and formulation is not None
+                and is_at_recognise(journey)
+            ):
+                self._judge(
+                    snapshot,
+                    conversation_id,
+                    journey,
+                    formulation,
+                    JourneyStepName.RECOGNISE,
+                )
+        self._recognition.settle_all(snapshot)
+
+    def _judge(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        journey: Journey,
+        formulation: Formulation,
+        step: JourneyStepName,
+    ) -> None:
+        """Ask the model to judge a step, then apply what code keeps of it.
+
+        Args:
+            snapshot: The User.
+            conversation_id: The Conversation judged.
+            journey: The Understand Journey.
+            formulation: Its Formulation.
+            step: The step to judge.
+        """
         messages = self._repositories.conversations.list_messages(conversation_id)
+        points = (
+            self._repositories.recognition_points.list_for_formulation(formulation.id)
+            if step in POINT_STEPS
+            else []
+        )
         verdict = self._ask(
             snapshot,
             describe_for_step_check(
-                snapshot, journey, step.step, formulation, messages
+                snapshot, journey, step, formulation, messages, points
             ),
-            step.step,
+            step,
         )
-        if verdict is None or verdict.result == StepCheckResult.NOT_REACHED:
+        if verdict is None:
             return
-        context = evidence_for(
-            verdict,
-            messages,
-            snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES),
-        )
+        size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
+        if step == JourneyStepName.RECOGNISE:
+            self._recognition.keep_points(
+                snapshot,
+                formulation,
+                conversation_id,
+                checked_points(verdict.points, messages, size),
+            )
+            return
+        if verdict.result == StepCheckResult.NOT_REACHED:
+            return
+        context = evidence_for(verdict, messages, size)
         if context is None:
             logger.warning(
                 "Refused a Step Check whose quote isn't in the User's messages"
             )
             return
         self._apply(snapshot, journey, formulation, verdict, context)
+        if verdict.result == StepCheckResult.RECOGNISED:
+            self._recognition.keep_points(
+                snapshot,
+                formulation,
+                conversation_id,
+                checked_points(verdict.points, messages, size),
+            )
 
     def _apply(
         self,

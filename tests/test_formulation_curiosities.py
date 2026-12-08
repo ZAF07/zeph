@@ -31,7 +31,6 @@ from tests.test_formulation_rules import (
     LIMITS,
     NOW,
     SET_ASIDE,
-    SUPPORTED,
     USER_ID,
     counts,
     formulation,
@@ -188,8 +187,8 @@ def test_planned_reactions_save_the_reaction_and_the_new_status() -> None:
     )
 
     assert changed.id == recognised.id
-    assert changed.status == SUPPORTED
-    assert changed.recognised_at == NOW
+    assert (changed.status, changed.reacted_at) == (EXPLORING, NOW)
+    assert changed.recognised_at is None
 
 
 def test_only_sayable_formulations_can_be_named_in_a_said_read() -> None:
