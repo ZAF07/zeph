@@ -2808,7 +2808,7 @@ class CheckIn:
             than sent as a message of its own; its message is then None.
         learning_aim_casual_plan_id: The Casual Plan whose unfinished
             Learning Aim its message opened with; None if it carried none or
-            that Casual Planner was deleted since.
+            that Casual Plan was deleted since.
     """
 
     id: UUID

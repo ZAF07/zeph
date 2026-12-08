@@ -89,7 +89,7 @@ A Check-in that comes due while a Conversation is open is not sent on its own. I
 
 1. `may_weave_check_in` (code): opted in, onboarded, the Understanding doesn't find them struggling, and either a Check in Now waits or they are due with the Feature on and not paused. Quiet Hours don't matter here.
 2. `kinds_to_weave_in` offers only Kinds without fixed behaviour.
-3. The Casual Planner weighs it with everything else and answers a Kind and a note, or none (`woven_check_in_from_plan` in `src/companion/core/casual_plan.py`).
+3. The Casual Planner weighs it with everything else and answers a Kind and a note, or none (`woven_check_in_from_plan` in `src/companion/core/casual_planner.py`).
 4. `WovenCheckIns.save` saves it and moves the Due Time on, before the reply is written.
 5. The Reply gets it as an optional extra, last in its priority order (`format_woven_check_in_for_reply`).
 6. `was_brought_up`: a yes/no call on `check_in_model` without thinking (unless that model always thinks), with `BROUGHT_UP_CHECK_PROMPT`. Left out, unclear or a failed reply means `take_back`, so it stays due.

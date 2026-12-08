@@ -1412,7 +1412,7 @@ curiosity_check_ins_per_week: 1
 
 # Knowledge. Published knowledge entries are matched to each User message by
 # meaning and by the words they share, and at most this many, best match
-# first, are shown to the Casual Plan to choose from.
+# first, are shown to the Casual Planner to choose from.
 knowledge_entries_per_reply: 3
 
 # How close in meaning (cosine similarity, as a percent) a knowledge entry

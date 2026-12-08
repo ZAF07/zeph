@@ -41,7 +41,7 @@ MODEL_CALL_TABLES = ("model_calls", "eval_model_calls")
 
 
 @dataclass(frozen=True)
-class Names:
+class PlannerNames:
     """The names the Reply Plan's things have on one side of the migration."""
 
     table: str
@@ -51,14 +51,14 @@ class Names:
     setting_keys: tuple[str, str, str]
 
 
-REPLY_PLAN = Names(
+REPLY_PLAN = PlannerNames(
     table="reply_plans",
     check_in_column="learning_aim_reply_plan_id",
     shape_column="reply_plan_shape",
     step="reply_plan",
     setting_keys=("reply_plan_prompt", "reply_plan_model", "reply_plan_thinking"),
 )
-CASUAL_PLANNER = Names(
+CASUAL_PLANNER = PlannerNames(
     table="casual_plans",
     check_in_column="learning_aim_casual_plan_id",
     shape_column="casual_plan_shape",
@@ -106,7 +106,7 @@ def rename_by_prefix(old: str, new: str) -> None:
     op.execute(RENAME_BY_PREFIX.format(old=old, new=new))
 
 
-def rename_everything(old: Names, new: Names) -> None:
+def rename_planner_names(old: PlannerNames, new: PlannerNames) -> None:
     """Rename the table, columns, Model Call Log steps and setting keys.
 
     Args:
@@ -148,11 +148,11 @@ def rename_everything(old: Names, new: Names) -> None:
 
 def upgrade() -> None:
     """Rename the Reply Plan to the Casual Planner; reload its prompt if unedited."""
-    rename_everything(REPLY_PLAN, CASUAL_PLANNER)
+    rename_planner_names(REPLY_PLAN, CASUAL_PLANNER)
     for key, previous_seed_hash in PREVIOUS_SEED_HASHES.items():
         reload_prompt_unless_edited(op.get_bind(), key, previous_seed_hash)
 
 
 def downgrade() -> None:
     """Rename the Casual Planner back to the Reply Plan."""
-    rename_everything(CASUAL_PLANNER, REPLY_PLAN)
+    rename_planner_names(CASUAL_PLANNER, REPLY_PLAN)

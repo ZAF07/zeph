@@ -1656,7 +1656,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a Move Outcome must be to the User’s last few texts "
-            "for the Casual Plan to see it. Real matches score about 75–85; "
+            "for the Casual Planner to see it. Real matches score about 75–85; "
             "unrelated ones up to about 62."
         ),
     ),
@@ -1935,7 +1935,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a knowledge entry must be to the User’s message "
-            "for the Casual Plan to be shown it; ones sharing two words with it are "
+            "for the Casual Planner to be shown it; ones sharing two words with it are "
             "shown too. Fitting entries score about 65–80, unrelated ones about 50."
         ),
     ),

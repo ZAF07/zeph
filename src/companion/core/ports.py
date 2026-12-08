@@ -1088,7 +1088,7 @@ class UnderstandingRepository(Protocol):
 
 
 class CasualPlanRepository(Protocol):
-    """Stores the Casual Planner made for each answered Message."""
+    """Stores the Casual Plan made for each answered Message."""
 
     def add(self, casual_plan: CasualPlan) -> None:
         """Save a Casual Plan.

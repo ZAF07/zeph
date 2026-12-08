@@ -126,7 +126,7 @@ from companion.core.woven_check_ins import WovenCheckIn
 logger = logging.getLogger(__name__)
 
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
-NO_CASUAL_PLAN = "The Casual Planner couldn't be made."
+NO_CASUAL_PLAN = "The Casual Plan couldn't be made."
 
 
 @dataclass(frozen=True)
@@ -445,7 +445,7 @@ def describe_message_for_casual_planner(
         check_in_kinds: The Check-in Kinds it may weave in when a Check-in
             is due; empty when none is.
         last_conversation_where: Where the previous Conversation among the
-            Recent Messages was when its last Casual Planner was made; "" if
+            Recent Messages was when its last Casual Plan was made; "" if
             none.
         previous_conversation_aim: The last Learning Aim of the previous
             Conversation among the Recent Messages; None for none.

@@ -28,7 +28,7 @@ class ReplyService:
     The steps run in this order (ADR-0021): the ReplyGate applies the house
     rules left once the Message's texts are saved and checked, then the
     Recent Messages are read (every message from the last hours, across
-    Conversations), which the Understanding, Casual Plan and reply all see;
+    Conversations), which the Understanding, Casual Planner and reply all see;
     then the Understanding reads what the User said, means, feels and
     wants, deciding nothing; then the Companion is reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
