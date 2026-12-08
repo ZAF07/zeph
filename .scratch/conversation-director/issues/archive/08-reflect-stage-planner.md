@@ -126,4 +126,4 @@ Gap Match is built (archive/06-gap-match.md, `core/gap_match.py`, `core/gap_rule
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: 7d4eba5f (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: e38a89c2 "Reflect Stage Planner and Reflect Step Check (conversation-director issue 08)", 3cbaef07 "Rebase onto issue 07: migration renumbered to 0156 (reloads issue 07's Step Check prompt), mood_lines shared, issue 07's 0155 fixtures kept", 7d4eba5f "Issue 08 done: evidence, archive, CONTEXT and message pipeline built notes, Eval README, handover note on issue 09".
