@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from companion.core.gap_rules import (
+    MOST_SENTENCES_COMPARED,
     FilledGap,
     describe_gap_notes,
     describe_gaps_to_match,
@@ -14,6 +15,7 @@ from companion.core.gap_rules import (
     notes_since_last_message,
     open_gaps,
     read_gap_match_answer,
+    sentences_to_compare,
 )
 from companion.core.journey_rules import apply_no, new_journey, start_step
 from companion.core.models import (
@@ -296,3 +298,26 @@ def test_a_journey_label_names_its_stage_and_plain_name() -> None:
     journey = journey_for(formulation(), JourneyStage.REFLECT)
 
     assert journey_label(journey, {journey.id: "Saying yes"}) == "Reflect on Saying yes"
+
+
+def test_the_latest_texts_are_compared_sentence_by_sentence() -> None:
+    latest = [
+        message(MessageDirection.INCOMING, "weights. my boss dumped more on me!", 1),
+        message(MessageDirection.INCOMING, "if i said no he'd be angry\nugh", 2),
+    ]
+
+    assert sentences_to_compare(latest) == [
+        "weights.",
+        "my boss dumped more on me!",
+        "if i said no he'd be angry",
+        "ugh",
+    ]
+
+
+def test_only_the_last_sentences_are_compared_in_a_long_message() -> None:
+    long_text = " ".join(f"Sentence {number}." for number in range(30))
+
+    compared = sentences_to_compare([message(MessageDirection.INCOMING, long_text, 1)])
+
+    assert len(compared) == MOST_SENTENCES_COMPARED
+    assert compared[-1] == "Sentence 29."

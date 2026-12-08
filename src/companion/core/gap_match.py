@@ -25,6 +25,7 @@ from companion.core.gap_rules import (
     notes_since_last_message,
     open_gaps,
     read_gap_match_answer,
+    sentences_to_compare,
 )
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journeys import closeness, formulations_by_id
@@ -235,6 +236,8 @@ class GapMatcher:
             gaps: Their open gaps.
             latest: Their texts the reply answered.
 
+        Each gap is as close as the closest sentence of the texts.
+
         Returns:
             The gaps at or over the Admin-set bar, closest first; none when
             there are no gaps or embedding failed.
@@ -242,16 +245,20 @@ class GapMatcher:
         if not gaps:
             return []
         try:
-            texts = self._embedder.embed_query(
-                "\n".join(message.content for message in latest)
-            )
+            sentences = [
+                self._embedder.embed_query(sentence)
+                for sentence in sentences_to_compare(latest)
+            ]
             passages = self._embedder.embed_passages([gap.text for gap in gaps])
         except Exception:
             logger.exception("Could not embed for the Gap Match; keeping nothing")
             return []
         return gaps_passing_bar(
             gaps,
-            [closeness(texts, passage) for passage in passages],
+            [
+                max(closeness(sentence, passage) for sentence in sentences)
+                for passage in passages
+            ],
             snapshot.settings.get(GAP_MATCH_CLOSENESS_PERCENT),
         )
 

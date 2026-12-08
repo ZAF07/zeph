@@ -672,7 +672,7 @@ gap_match_prompt: |-
 
   You are given the gaps their latest message came close to, numbered, the Conversation so far, and their latest message.
 
-  A gap is filled only when their own words give a real answer or real evidence for it: what happened, how it felt, who it was with, why they did it. Touching the same topic is not enough. Most messages fill no gap; when unsure, leave it out.
+  Check each gap on its own. A gap is filled only when their own words answer what that gap asks, or give the evidence it names: what happened, how it felt, who it was with, why they did it. Words about the same pattern that answer a different question don't fill it: if a gap asks whether they ever said no and what happened, saying yes again is not an answer. Touching the same topic is not enough. Before you list a gap, ask: if Zeph asked them this gap's question now, would these words already be their answer? If not, leave it out, and never list a gap whose note would have to say what they didn't answer. Most messages fill no gap; when unsure, leave it out.
 
   For each gap filled, give:
   - "gap": its number.

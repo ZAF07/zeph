@@ -7,6 +7,7 @@ and check its answer (a quote must be word for word from the User's latest
 texts), and write Gap notes for the steps that read them.
 """
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from uuid import UUID
@@ -26,6 +27,8 @@ from companion.core.models import (
     MessageDirection,
 )
 
+MOST_SENTENCES_COMPARED = 12
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+|\n+")
 GAP_KIND_NAMES: Mapping[GapKind, str] = {
     GapKind.MISSING_EVIDENCE: "missing evidence",
     GapKind.EXPLORATION_QUESTION: "exploration question",
@@ -158,6 +161,28 @@ def latest_user_texts(
     return [message for message in messages[start:end] if message.content.strip()]
 
 
+def sentences_to_compare(latest: Sequence[ConversationMessage]) -> list[str]:
+    """Split the User's latest texts into the sentences compared with gaps.
+
+    One sentence that fills a gap gets lost when a long Message is
+    compared as a whole, so each sentence is compared on its own.
+
+    Args:
+        latest: The User's texts the reply answered, oldest first.
+
+    Returns:
+        Their sentences in order, split at a full stop, "!" or "?" before a
+        space, or a line break; only the last `MOST_SENTENCES_COMPARED`.
+    """
+    sentences = [
+        sentence.strip()
+        for message in latest
+        for sentence in SENTENCE_BREAK.split(message.content)
+        if sentence.strip()
+    ]
+    return sentences[-MOST_SENTENCES_COMPARED:]
+
+
 def gaps_passing_bar(
     gaps: Sequence[JourneyGap], closeness: Sequence[float], bar_percent: int
 ) -> list[JourneyGap]:
@@ -165,8 +190,8 @@ def gaps_passing_bar(
 
     Args:
         gaps: The gaps.
-        closeness: Each gap's closeness to the texts, from 0 to 1, in the
-            same order.
+        closeness: Each gap's closeness to the closest of the texts'
+            sentences, from 0 to 1, in the same order.
         bar_percent: The Admin-set closeness bar, in percent.
 
     Returns:

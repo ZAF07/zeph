@@ -41,8 +41,9 @@ def test_the_migration_reloads_the_prompts_where_unedited(
 
     for key in RELOADED:
         assert stored_setting(engine, key) == seeded_settings[key]
-    assert "Journey gaps their words filled" in (
-        seeded_settings["conversation_director_prompt"]
+    assert (
+        "Journey gaps their words filled"
+        in (seeded_settings["conversation_director_prompt"])
     )
     assert "Gap notes" in seeded_settings["journey_judging_prompt"]
 
