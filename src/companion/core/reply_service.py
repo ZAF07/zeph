@@ -38,9 +38,9 @@ class ReplyService:
     reply all see; then the Understanding reads what the User said, means,
     feels and wants, deciding nothing (it and the Director are shown the
     Journey gaps the User filled since their last message); then the
-    Conversation Director picks
-    what the reply is for and keeps a Direction record (until the Stage
-    Planners are built, every Direction is planned by the Casual Planner);
+    Conversation Director picks what the reply is for and keeps a
+    Direction record (until the Stage Planners are built, every Direction
+    is planned by the Casual Planner);
     then the Companion is reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and

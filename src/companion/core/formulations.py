@@ -20,7 +20,7 @@ from companion.core.formulation_rules import (
     plan_statuses,
     strength_of,
 )
-from companion.core.gap_match import describe_gap_notes_for
+from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import missing_understand_journeys, plain_name_from
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings

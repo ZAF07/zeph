@@ -57,6 +57,8 @@ flowchart TD
     RC --> P[6. Casual Plan<br/>model, thinks: Read, Need, Moves, what to use]
     P --> RP[7. Reply<br/>model, strict priority order]
     RP --> TG[Sent to Telegram]
+    TG --> GM[8. Gap Match<br/>code compares by meaning first;<br/>model only when a gap is close]
+    GM -. Gap notes shown to the next .-> U
     TG -. quiet gap ends the Conversation .-> E1
 
     subgraph END[Conversation end, in order]
@@ -118,7 +120,7 @@ Rule of thumb: each model call does **one job**. Rules that aren't judgment call
   - **No call** (`skip_reason`), Casual with a code-written reason: the User is struggling; the Safeguard was set off in this Conversation (a Safeguard Event since it started); or no Journey is listed. The last covers "no Journey and already Casual", and also a Journey Direction whose Journey can no longer be picked, since Casual is then the only choice.
   - **Output** (`read_director_choice`): `{"direction", "journey", "reason"}`. A stage must name a listed Journey of that stage, by number. A failed call, an unreadable answer or a pick it may not make keeps the current Direction while its Journey is still listed, and goes Casual otherwise.
   - **Record:** `directions` holds the Direction, the Journey (set to null if the Journey is deleted), the reason, turns held (one more than the last record when the Direction and Journey are the same), the drift count and whether the Director was asked. It goes with its Message, Conversation and User.
-  - **Not yet:** the record doesn't change the reply. A stage Direction is still planned by the Casual Planner with its Journey section, until the Stage Planners (issues 05, 08, 09). No direction line is added to the reply's instructions yet, so the reply prompt is unchanged. The Direct ask, Follow-ups, Gap notes and Drift come in issues 06, 09 and 10.
+  - **Not yet:** the record doesn't change the reply. A stage Direction is still planned by the Casual Planner with its Journey section, until the Stage Planners (issues 05, 08, 09). No direction line is added to the reply's instructions yet, so the reply prompt is unchanged. The Direct ask, Follow-ups and Drift come in issues 09 and 10. *Gap notes: built 8 Dec 2026 (issue 06, step 8 below): the Gap notes kept since the User's last message are a section of the Director's input, "Journey gaps their words filled since their last message", and its prompt says a filled gap is a reason to change to that Journey's stage.*
 
 ### 5. Recall
 
@@ -195,6 +197,20 @@ Rule of thumb: each model call does **one job**. Rules that aren't judgment call
 - *Built (25 Nov 2026, pattern-pipeline issue 27): the settings claim check. Before a reply is sent, if it called none of the settings tools it was offered, a small yes/no call on the Check-in model without thinking (`CLAIM_CHECK_PROMPT` in `core/chat_settings.py`, step "Settings claim check" in the Model Call Log) reads it with the settings those tools can change. If it tells the User a setting was changed, the reply is written once more, shown its draft and told that nothing was changed, to call the tool now if they asked for the change, and otherwise not to say or promise one (`UNBACKED_CLAIM_NOTE`). If the second one still says so with no tool called, nothing of it is sent and the User gets the reply-failed message. A failed check lets the reply go. It works through `ReplyOffer.correction`, which any tool provider can set. Cost: one small call on every reply that calls no settings tool.*
 
 - *Built (25 Nov 2026, pattern-pipeline issue 27): a tool call written as text never reaches a User. Both chat model adapters (OpenRouter and DeepSeek) catch a reply that holds tool-call markup, e.g. `<tool_call>` or `<function=change_directness>`, when tools were offered (`holds_tool_call_markup` in `adapters/chat_tools.py`). The model is asked again, once per answer; markup still there is taken out (`without_tool_call_markup`). A reply left empty fails like any empty reply, so the User gets the reply-failed message.*
+
+### 8. Gap Match
+
+- **What:** after each reply is sent, checks whether what the User just said fills a gap in one of their Journeys that the reply wasn't working on, and keeps a **Gap note** when it does. It never moves a step or a status.
+- **Why:** casual chat feeds the Journeys (ADR-0044, GRILL Q4). The User often answers what a Journey still needs without being asked; the next turn can then switch to that stage and pick it up from their words.
+- **How:** code first compares by meaning; only a close gap reaches the model, so most messages make no call.
+- *Built 8 Dec 2026 (conversation-director issue 06): `GapMatcher` in `core/gap_match.py`, rules in `core/gap_rules.py`, prompt `gap_match_prompt` (model `gap_match_model`, thinking `gap_match_thinking`, off by default), Model Call Log step `gap_match` ("Gap Match"), notes in `gap_notes` (migration 0153).*
+  - **When:** at the end of `ReplyService.handle`, after the reply is delivered and its records kept, on the User's line of replies, so their next Message waits for it. A failure is logged and never sent to the User.
+  - **Gaps** (`open_gaps`): for an Understand Journey, each of its Formulation's missing evidence and exploration questions; for Reflect and Act, the current step's goal (no "what's still missing" is stored for those steps yet). Left out: the Journey of this reply's Direction, Journeys ended or paused after a "no", and an Understand Journey with no Formulation.
+  - **Closeness bar:** each sentence of the User's latest texts (the ones this reply answered; at most the last 12 sentences) is embedded on its own, and a gap counts as close as its closest sentence. Gaps at or over `gap_match_closeness_percent` (60, on Platform settings → Journeys) go to the call, closest first. With none, no call. Comparing the whole Message at once was tried in the /run check and lost the one sentence that filled a gap (0.58 for a long Message; its sentence alone 0.65; small talk about 0.50).
+  - **The call** is given the gaps, numbered, the Conversation's last 20 messages and their latest message. It answers `{"filled": [{"gap", "quote", "note"}]}`. The prompt checks each gap on its own: words must answer what that gap asks, not just touch the topic. Code keeps a filled gap only when the quote is word for word in their latest texts, and not already kept for the same Journey and gap.
+  - **The Gap note** keeps the Journey, its step, the Conversation, the Direction record of the reply it came after, the gap's kind and text, the quote and its context (`EvidenceContext`, as step outcomes keep it: the exchange around the quote, `journey_evidence_context_messages` messages, and the note). A copy, so it outlives Message Retention; it goes with its User, Journey and Conversation, so Delete My Data and Account Deletion remove it.
+  - **Next turn:** the notes tied to the Conversation's latest Direction record (the ones kept since the User's last message) are a section of the Understanding's and the Director's input, each with its Journey, gap, quote, note and exchange. Shown once.
+  - **At Conversation end:** the Observation step is shown the Conversation's Gap notes after the Conversation; a Formulation being updated is shown the newest 10 on its Journeys; Journey judging is shown those on the Journeys it judges. A Gap note never makes judging judge a step Zeph didn't raise, since a "brushed_off" there would pause a step nobody asked about.
 
 ## When a Conversation ends
 

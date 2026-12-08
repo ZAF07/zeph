@@ -26,7 +26,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_read import is_whole_number
-from companion.core.gap_match import describe_gap_notes_for
+from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journey_rules import (
     STEP_NAMES,

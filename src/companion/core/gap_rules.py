@@ -206,6 +206,19 @@ def gaps_passing_bar(
     return [gaps[index] for _, index in sorted(passing, key=lambda item: -item[0])]
 
 
+def stage_label(stage: JourneyStage, name: str) -> str:
+    """Name a Journey with its stage.
+
+    Args:
+        stage: The Journey's stage.
+        name: Its plain name.
+
+    Returns:
+        E.g. "Reflect on Saying yes first".
+    """
+    return f"{stage.value.capitalize()} on {name}"
+
+
 def describe_gap(gap: JourneyGap) -> str:
     """Write one gap with its Journey.
 
@@ -217,7 +230,7 @@ def describe_gap(gap: JourneyGap) -> str:
         happens with friends too"'.
     """
     return (
-        f"{gap.stage.value.capitalize()} on {gap.journey_name}, "
+        f"{stage_label(gap.stage, gap.journey_name)}, "
         f'{GAP_KIND_NAMES[gap.kind]}: "{gap.text}"'
     )
 
@@ -326,9 +339,8 @@ def journey_label(journey: Journey, names: Mapping[UUID, str]) -> str:
     Returns:
         E.g. "Reflect on Saying yes first".
     """
-    return (
-        f"{journey.stage.value.capitalize()} on "
-        f"{journey_name(journey.stage, names.get(journey.id))}"
+    return stage_label(
+        journey.stage, journey_name(journey.stage, names.get(journey.id))
     )
 
 

@@ -13,13 +13,12 @@ import logging
 from collections.abc import Sequence
 from uuid import UUID, uuid4
 
+from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.gap_rules import (
     FilledGap,
-    describe_gap_notes,
     describe_gaps_to_match,
     gaps_passing_bar,
     is_new_note,
-    journey_labels,
     journey_plain_names,
     latest_user_texts,
     notes_since_last_message,
@@ -33,6 +32,7 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
+    DirectionRecord,
     GapNote,
     JourneyGap,
     ModelStep,
@@ -83,31 +83,6 @@ def describe_for_gap_match(
         f"The Conversation so far:\n"
         f"{to_transcript_lines(list(messages[-MESSAGES_SHOWN:]), time_zone)}\n\n"
         f"Their latest message:\n{latest_text}"
-    )
-
-
-def describe_gap_notes_for(
-    repositories: Repositories, user_id: UUID, heading: str, notes: Sequence[GapNote]
-) -> str:
-    """Write a User's Gap notes for a model, each named by its Journey.
-
-    Args:
-        repositories: Where Journeys and Formulations are stored.
-        user_id: The User's ID.
-        heading: The section's heading, without a colon.
-        notes: The notes, oldest first.
-
-    Returns:
-        The heading and each note with its context; "" when there are none,
-        and then nothing is read.
-    """
-    if not notes:
-        return ""
-    journeys = repositories.journeys.list_for_user(user_id)
-    return describe_gap_notes(
-        heading,
-        notes,
-        journey_labels(journeys, formulations_by_id(repositories, user_id)),
     )
 
 
@@ -176,27 +151,53 @@ class GapMatcher:
             passing,
             latest,
         )
-        kept = repositories.gap_notes.list_for_conversation(conversation_id)
-        size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
+        return self._keep_notes(snapshot, filled, messages, current)
+
+    def _keep_notes(
+        self,
+        snapshot: UserSnapshot,
+        filled: Sequence[FilledGap],
+        messages: Sequence[ConversationMessage],
+        current: DirectionRecord | None,
+    ) -> list[GapNote]:
+        """Save a Gap note for each filled gap not kept already.
+
+        Args:
+            snapshot: The User who was just answered.
+            filled: The gaps the call found filled, checked.
+            messages: The Conversation's messages, oldest first.
+            current: The Direction record of the reply; None for none.
+
+        Returns:
+            The notes saved; a quote with no message of theirs holding it,
+            or one kept already for the same gap, is left out.
+        """
+        if not filled:
+            return []
+        conversation_id = messages[-1].conversation_id
+        kept = self._repositories.gap_notes.list_for_conversation(conversation_id)
+        context_size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
         notes: list[GapNote] = []
-        for item in filled:
-            context = evidence_context_for(messages, item.quote, item.note, size)
-            if context is None or not is_new_note(item, [*kept, *notes]):
+        for filled_gap in filled:
+            context = evidence_context_for(
+                list(messages), filled_gap.quote, filled_gap.note, context_size
+            )
+            if context is None or not is_new_note(filled_gap, [*kept, *notes]):
                 continue
             note = GapNote(
                 id=uuid4(),
-                user_id=user_id,
-                journey_id=item.gap.journey_id,
-                journey_step_id=item.gap.journey_step_id,
+                user_id=snapshot.user.id,
+                journey_id=filled_gap.gap.journey_id,
+                journey_step_id=filled_gap.gap.journey_step_id,
                 conversation_id=conversation_id,
                 direction_id=current.id if current is not None else None,
-                kind=item.gap.kind,
-                gap=item.gap.text,
-                quote=item.quote,
+                kind=filled_gap.gap.kind,
+                gap=filled_gap.gap.text,
+                quote=filled_gap.quote,
                 context=context,
                 made_at=self._clock.now(),
             )
-            repositories.gap_notes.add(note)
+            self._repositories.gap_notes.add(note)
             notes.append(note)
         return notes
 
@@ -231,12 +232,12 @@ class GapMatcher:
     ) -> list[JourneyGap]:
         """Keep the gaps close enough in meaning to the User's latest texts.
 
+        Each gap is as close as the closest sentence of the texts.
+
         Args:
             snapshot: The User who was just answered.
             gaps: Their open gaps.
             latest: Their texts the reply answered.
-
-        Each gap is as close as the closest sentence of the texts.
 
         Returns:
             The gaps at or over the Admin-set bar, closest first; none when

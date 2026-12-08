@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.gap_match import describe_gap_notes_for
+from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.life_threads import incoming_messages, read_text
 from companion.core.models import (
