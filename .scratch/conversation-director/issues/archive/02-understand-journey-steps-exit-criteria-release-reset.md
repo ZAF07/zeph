@@ -67,4 +67,4 @@ None - can start immediately.
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <filled in after merge>
+- Commit: 9ab8cce0 (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: 758fd893 "Understand Journey steps, Exit criteria, plain names and the release reset (conversation-director issue 02)", 693d0397 "Code review fixes: Explore criteria match ready-to-share, migration test covers kept links", d880945b "Plain names never say I, you or they", 9ab8cce0 "Issue 02: completed and archived with running-app evidence".
