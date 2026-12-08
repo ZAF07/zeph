@@ -1,6 +1,6 @@
 # 07 — Recognition mid-Conversation
 
-Status: in-progress
+Status: completed
 Track: A
 Blocked by: 05
 
@@ -22,11 +22,11 @@ The end of the Understand stage: a Formulation is recognised only when the User 
 
 ## Acceptance criteria
 
-- [ ] Seam 2: all 3 points + 3 Observations recognises; 2 points, or 3 points with 2 Observations, doesn't (tests).
-- [ ] Seam 1: the GRILL worked example (manager and weekend) recognises mid-Conversation, and the next reply in the same Conversation is the summary; Home lists it.
-- [ ] A bare "yes, that's me" meets no point (test).
-- [ ] The Reflect invitation is made for Reflect and Act Tiers, and nothing is made for the Understand Tier (tests).
-- [ ] `/run`: a real Conversation reaches recognition mid-Conversation; the summary is sent, and the Formulation shows on Home in the browser.
+- [x] Seam 2: all 3 points + 3 Observations recognises; 2 points, or 3 points with 2 Observations, doesn't (tests).
+- [x] Seam 1: the GRILL worked example (manager and weekend) recognises mid-Conversation, and the next reply in the same Conversation is the summary; Home lists it.
+- [x] A bare "yes, that's me" meets no point (test).
+- [x] The Reflect invitation is made for Reflect and Act Tiers, and nothing is made for the Understand Tier (tests).
+- [x] `/run`: a real Conversation reaches recognition mid-Conversation; the summary is sent, and the Formulation shows on Home in the browser.
 
 ## Blocked by
 
@@ -97,3 +97,12 @@ Built for you to extend (archive/05-understand-stage-planner-and-step-check.md):
   - **Browser (Admin, Home):** "What you've recognised" lists the hypothesis, "Recognised 8 Dec". No page errors.
   - **Repeated after the code-review fixes** (Step Check prompt now points at Recognise's Exit criteria, shown to it at Validate). Formulation reset to Validate in the worktree database, backend rebuilt, prompt reloaded. "you know that theory about me saying yes? ok yeah that does sound like me. like last week…" → planner flagged → Step Check **recognised** with the 3 points (understands: "honestly just that he'd be annoyed with me, and I couldn't stand that feeling…", recognises: "like last week when my manager asked me to cover the weekend…", connects: "the second I picture him annoyed I just fold"). Formulation Supported and relevant, Journey ended, invitation made. The next message ("not really. honestly it's just that…") got the summary with no Director call: "…his annoyance is the thing you can't stand, so you'd rather lose the weekend… It's on your Home page whenever you want to look at it again — and if you ever do want to poke at what it means, I'm here for that. No rush." Summary marked; invitation raised.
   - Seen, not from this change: one reply in the run copied a "[8 Dec 2026 10:28]" timestamp into its text.
+
+- **Checks (final, 8 Dec 2026):** `ruff check`, `ruff format --check` and `mypy src` (345 files) clean; full `uv run pytest` 3098 passed. No Dashboard code changed, so the web checks were not needed.
+
+**Owner to-do:** the Step Check and Understand Stage Planner prompts were reloaded (migration 0155); if either was edited on Admin → Prompts & models, the backend log says "Kept the stored …" and the new text needs merging by hand. The three Recognition points are defined by the Recognise Exit criteria on the same page.
+
+## Completion
+
+- Completed: 2026-12-08
+- Commit: <to be filled in after merge>
