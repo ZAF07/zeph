@@ -119,4 +119,4 @@ The step after the Understanding that picks the **Direction** for each reply.
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: 386f3fc2 (merged to main; work in 9c81605c, 1d5ac62f, 386f3fc2)
