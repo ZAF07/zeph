@@ -1929,10 +1929,10 @@ formulation_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way
        to see it"). No labels, no clinical terms, no diagnosis
-     - "plain_name": a short name for it in their own terms, 2 to 6
-       words, lower case, the way they would say it about themselves
-       ("saying yes to everyone", "going quiet when upset"). No labels,
-       no clinical terms, no "why"
+     - "plain_name": a short name for it in their own everyday terms, 2
+       to 6 words, lower case, starting with what they do ("saying yes
+       to everyone", "going quiet when upset"). Never "I", "you" or
+       "they", no labels, no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that
@@ -2016,10 +2016,10 @@ formulation_at_once_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way to
        see it"). No labels, no clinical terms, no diagnosis
-     - "plain_name": a short name for it in their own terms, 2 to 6
-       words, lower case, the way they would say it about themselves
-       ("saying yes to everyone", "going quiet when upset"). No labels,
-       no clinical terms, no "why"
+     - "plain_name": a short name for it in their own everyday terms, 2
+       to 6 words, lower case, starting with what they do ("saying yes
+       to everyone", "going quiet when upset"). Never "I", "you" or
+       "they", no labels, no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that would
