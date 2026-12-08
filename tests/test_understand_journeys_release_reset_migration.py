@@ -11,7 +11,7 @@ from tests.knowledge_base_helpers import publish_breath_entry
 from tests.test_curiosity_goals import store_prompts
 from tests.test_formulations_migration import EMBEDDING, add_user_with_a_pattern
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 SEED_PROMPTS_BEFORE_0149 = Path(__file__).parent / "seed_prompts_before_0149"
 RELOADED = ("formulation_prompt", "formulation_at_once_prompt", "reply_plan_prompt")
@@ -296,10 +296,13 @@ def test_the_migration_reloads_the_prompts_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED:
-        assert stored_setting(engine, key) == seeded_settings[key]
+        assert (
+            stored_setting(engine, key_after_rename(key))
+            == seeded_settings[key_after_rename(key)]
+        )
     assert '"plain_name"' in seeded_settings["formulation_prompt"]
     assert '"plain_name"' in seeded_settings["formulation_at_once_prompt"]
-    assert "Understand, step Explore" in seeded_settings["reply_plan_prompt"]
+    assert "Understand, step Explore" in seeded_settings["casual_planner_prompt"]
 
 
 def test_the_migration_keeps_prompts_an_admin_edited(
@@ -313,7 +316,7 @@ def test_the_migration_keeps_prompts_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED:
-        assert stored_setting(engine, key) == f"Our own {key}."
+        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_an_admin_edit_to_exit_criteria_survives_reseeding(

@@ -20,7 +20,7 @@ Agreed in the 19 Nov 2026 review. Each is explained in the step below it applies
 4. **One home per thing learned:** fact → Memory Item, story → Life Thread, recurring across stories → Pattern. *Changed 4 Dec 2026 (intelligence-engine issue 01, ADR-0038): the Portrait no longer reads Patterns.*
 5. **Nothing old is forgotten:** Threads are found by meaning however old; Summaries are thorough enough to stand in for deleted messages.
 6. **A Message is everything before the pause:** a longer wait, and Zeph starts over if a text lands before any of the reply has gone out.
-7. **Small one-job steps** (ADR-0021): Understanding (reads, decides nothing) → Recall (code, wide) → Casual Plan (Read, Need, Moves, what to use, whether a Check-in fits) → Reply. No fast path.
+7. **Small one-job steps** (ADR-0021): Understanding (reads, decides nothing) → Recall (code, wide) → Casual Planner (Read, Need, Moves, what to use, whether a Check-in fits) → Reply Brief (code turns the plan into the one shape the Response Composer reads) → Reply. No fast path. *Changed 8 Dec 2026 (conversation-director issue 01, ADR-0044): the Reply Plan was renamed the Casual Planner, and the Composer reads only a Reply Brief.*
 8. **Recall is wide, the reply is focused:** anything that comes to mind stays in mind for the Conversation; the Casual Planner picks what the reply uses. *Changed 4 Dec 2026 (intelligence-engine issue 01, ADR-0038): Patterns no longer come to mind.*
 9. **Said / read / unclear:** the Understanding keeps the User's words apart from Zeph's guesses.
 10. **Check-ins are an option, never an order:** weighed in the Casual Planner; the separate Woven-in Check-in model goes.

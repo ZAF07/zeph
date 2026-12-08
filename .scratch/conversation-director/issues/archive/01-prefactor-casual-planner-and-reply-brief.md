@@ -36,7 +36,7 @@ None - can start immediately.
   - Admin label "Casual Planner".
 
   What it saves for each reply is a **Casual Plan**: `CasualPlanForm` and `CasualPlan`, stored in table `casual_plans`, with its shape in `casual_plan_shape`.
-- **Migration 0149** renames:
+- **Migration 0150** renames:
   - the table, with its indexes, constraints and sequence;
   - `check_ins.learning_aim_casual_plan_id`;
   - the shape column and the `reply_plan` step in `model_calls` and `eval_model_calls`;
@@ -76,7 +76,7 @@ None - can start immediately.
 
   Also clean: ruff, ruff format, mypy (346 files), and the web lint, format, typecheck and vitest runs (930 passed).
 - **Criterion 4.** `/run` on the worktree stack, with the main stack's data copied in by `make db-copy` and the chat channel set to `load_test`:
-  - **Migration 0149 on real data:** 28 saved plans and 28 log calls were renamed. The unedited prompt was reloaded, with no "Kept the stored" warning.
+  - **Migration 0150 (then numbered 0149) on real data:** 28 saved plans and 28 log calls were renamed. The unedited prompt was reloaded, with no "Kept the stored" warning.
   - **Casual message** ("just got back from a long walk by the river"): the calls ran Safeguard → Understanding → `casual_planner` → Reply, with no errors. The Casual Plan was saved (Just chatting, Get curious). Zeph replied: "Is that river walk a regular thing for you, or was today a one-off?" The reply call's instructions carried the Brief's guidance ("What they need from you right now: Just chatting. … Lead with: Get curious. …").
   - **Journey message:** I seeded a Reflect Journey at "meaning" and the Reflect Tier with SQL. The Casual Plan took `journey_step`, raised by the User. The `journey_asks` row was saved, the step stayed in progress, and the reply worked on the meaning step ("the yes happens before you check your own load…").
   - **Dashboard, as an Admin:** the Model Call Log lists "Safeguard → Understanding → Casual Planner → Reply". The trace page has a "Casual Planner" card, and Prompts & models has a "Casual Planner" section.
@@ -84,6 +84,10 @@ None - can start immediately.
 - **`/code-review`:**
   - Standards found doc paths still naming the old file and some "Plan" where "Planner" was meant. Both are fixed, and the migration's helpers were renamed.
   - Spec found no defects.
+- **Rebase onto issue 02**, which merged first with its own migration 0149:
+  - My migration became **0150**. It reloads the prompt against issue 02's seed (hash `ebf0fb98…`, snapshot in `tests/seed_prompts_before_0150/`).
+  - Issue 02's new migration test now checks the renamed key through `key_after_rename`.
+  - The full `uv run pytest` after the rebase: **2920 passed**. ruff, ruff format and mypy are clean.
 - **Not run:** the design pixel test. The text "Casual Planner" changed the same way in `AdminModelCallTrace.html` and `AdminPrompts.html` and in their fixtures.
 
 ## Completion

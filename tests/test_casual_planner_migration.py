@@ -9,8 +9,8 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0149 = Path(__file__).parent / "seed_prompts_before_0149"
-OLD_SEED_PROMPT = (SEED_PROMPTS_BEFORE_0149 / "reply_plan_prompt.txt").read_text()
+SEED_PROMPTS_BEFORE_0150 = Path(__file__).parent / "seed_prompts_before_0150"
+OLD_SEED_PROMPT = (SEED_PROMPTS_BEFORE_0150 / "reply_plan_prompt.txt").read_text()
 
 
 def add_reply_plan_call(engine: Engine) -> None:
@@ -44,7 +44,7 @@ def stored_keys(engine: Engine) -> set[str]:
 def test_an_admins_edited_prompt_and_model_move_to_the_casual_planner(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0148")
+    downgrade_to(database_url, "0149")
     try:
         store_prompts(
             engine,
@@ -69,7 +69,7 @@ def test_an_admins_edited_prompt_and_model_move_to_the_casual_planner(
 def test_an_unedited_prompt_is_reloaded_with_the_new_wording(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0148")
+    downgrade_to(database_url, "0149")
     try:
         store_prompts(engine, {"reply_plan_prompt": OLD_SEED_PROMPT})
     finally:
@@ -84,7 +84,7 @@ def test_an_unedited_prompt_is_reloaded_with_the_new_wording(
 def test_past_model_calls_show_the_casual_planner_step_with_their_shape(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0148")
+    downgrade_to(database_url, "0149")
     try:
         add_reply_plan_call(engine)
     finally:

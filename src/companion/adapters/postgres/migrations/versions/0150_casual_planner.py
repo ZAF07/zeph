@@ -10,8 +10,8 @@ keys with whatever value is stored, so an Admin's edit is kept, and so do the
 keys in Eval runs' settings and variants. The prompt is then reloaded, for
 its new wording, where no Admin edited it.
 
-Revision ID: 0149
-Revises: 0148
+Revision ID: 0150
+Revises: 0149
 Create Date: 2026-12-08
 """
 
@@ -23,14 +23,14 @@ from sqlalchemy import text
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0149"
-down_revision: str | None = "0148"
+revision: str = "0150"
+down_revision: str | None = "0149"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 PREVIOUS_SEED_HASHES = {
     "casual_planner_prompt": (
-        "bc3b87b93169595fa808e54e05aafadc23ff182d436b9147963dcf1e7ba31997"
+        "ebf0fb98087f7a08a36113aef9521c316dc7d3960b6b0fdb188347b35c1ade55"
     ),
 }
 SETTING_KEY_COLUMNS = (
