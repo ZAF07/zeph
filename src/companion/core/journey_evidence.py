@@ -6,7 +6,7 @@ read what was said in context, never a bare quote. The context is a copy,
 so it outlives Message Retention.
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from companion.core.models import (
     ConversationMessage,
@@ -16,6 +16,7 @@ from companion.core.models import (
 )
 
 NO_CONTEXT = "(no context: kept before the exchange around it was saved)"
+WITH_CONTEXT = "each with what it shows and the exchange it was said in"
 SPEAKERS = {
     MessageDirection.INCOMING: "Person",
     MessageDirection.OUTGOING: "Companion",
@@ -27,10 +28,11 @@ def exchange_around(
 ) -> tuple[ExchangeMessage, ...]:
     """Pick the messages around a quote, as a copy.
 
-    The exchange is the Zeph message the quote answered through to the
-    User's message with the quote; when that is more than the size, the
-    messages closest to the quote. Then the messages just after and just
-    before are added in turn until it reaches the size.
+    The exchange always holds the User's message with the quote and the
+    Zeph message it answered, with the messages between them. When those
+    are more than the size, the ones in between nearest the quote are kept.
+    Otherwise the messages just after and just before are added in turn
+    until it reaches the size.
 
     Args:
         messages: The Conversation's messages, oldest first.
@@ -41,38 +43,81 @@ def exchange_around(
         The messages, oldest first, from the latest of the User's messages
         holding the quote; none when no message of theirs holds it.
     """
-    quoted_at = next(
-        (
-            index
-            for index in range(len(messages) - 1, -1, -1)
-            if messages[index].direction == MessageDirection.INCOMING
-            and quote in messages[index].content
+    quoted_at = latest_index(
+        messages,
+        lambda message: (
+            message.direction == MessageDirection.INCOMING and quote in message.content
         ),
-        None,
+        before=len(messages),
     )
     if quoted_at is None or size < 1:
         return ()
-    answered_at = next(
-        (
-            index
-            for index in range(quoted_at - 1, -1, -1)
-            if messages[index].direction == MessageDirection.OUTGOING
-        ),
-        quoted_at,
+    answered_at = latest_index(
+        messages,
+        lambda message: message.direction == MessageDirection.OUTGOING,
+        before=quoted_at,
     )
-    start = max(answered_at, quoted_at - size + 1)
-    end = quoted_at
-    while end - start + 1 < size and (start > 0 or end < len(messages) - 1):
-        if end < len(messages) - 1:
-            end += 1
-        if end - start + 1 < size and start > 0:
-            start -= 1
+    if answered_at is None:
+        answered_at = quoted_at
+    if size == 1:
+        kept = [quoted_at]
+    elif quoted_at - answered_at + 1 > size:
+        kept = [answered_at, *range(quoted_at - size + 2, quoted_at + 1)]
+    else:
+        kept = widen(answered_at, quoted_at, size, len(messages))
     return tuple(
         ExchangeMessage(
-            direction=message.direction, text=message.content, sent_at=message.sent_at
+            direction=messages[index].direction,
+            text=messages[index].content,
+            sent_at=messages[index].sent_at,
         )
-        for message in messages[start : end + 1]
+        for index in kept
     )
+
+
+def latest_index(
+    messages: Sequence[ConversationMessage],
+    matches: Callable[[ConversationMessage], bool],
+    before: int,
+) -> int | None:
+    """Find the latest message before a position that matches.
+
+    Args:
+        messages: The messages, oldest first.
+        matches: Says whether a message is the one wanted.
+        before: The position to look before.
+
+    Returns:
+        Its position; None when none matches.
+    """
+    return next(
+        (index for index in range(before - 1, -1, -1) if matches(messages[index])),
+        None,
+    )
+
+
+def widen(first: int, last: int, size: int, count: int) -> list[int]:
+    """Widen a run of message positions to the size, one after, one before.
+
+    Args:
+        first: The run's first position.
+        last: The run's last position.
+        size: The most positions to end with.
+        count: How many messages there are.
+
+    Returns:
+        The positions in order, at most the size, never past either end.
+    """
+    while last - first + 1 < size:
+        can_go_after = last < count - 1
+        can_go_before = first > 0
+        if not can_go_after and not can_go_before:
+            break
+        if can_go_after:
+            last += 1
+        if can_go_before and last - first + 1 < size:
+            first -= 1
+    return list(range(first, last + 1))
 
 
 def evidence_context_for(

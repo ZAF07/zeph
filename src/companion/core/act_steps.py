@@ -23,7 +23,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
-from companion.core.journey_evidence import describe_evidence
+from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_rules import formulation_of
 from companion.core.knowledge_retrieval import (
     KnowledgeField,
@@ -144,8 +144,8 @@ def describe_findings(findings: ReflectFindings) -> str:
     if not said:
         return ""
     return (
-        "What they found when they reflected on it, in their words, each with "
-        "what it shows and the exchange it was said in:\n" + "\n".join(said)
+        "What they found when they reflected on it, in their words, "
+        f"{WITH_CONTEXT}:\n" + "\n".join(said)
     )
 
 
@@ -470,11 +470,13 @@ class ActStepReader:
             for step in reflect.steps
             if step.status == JourneyStepStatus.REACHED
         }
-        seeing = reached.get(JourneyStepName.WHAT_I_SEE_NOW)
+        what_i_see_now_step = reached.get(JourneyStepName.WHAT_I_SEE_NOW)
         origins = reached.get(JourneyStepName.ORIGINS)
         return ReflectFindings(
             reflection=reflection,
-            reflection_context=seeing.outcome_context if seeing else None,
+            reflection_context=(
+                what_i_see_now_step.outcome_context if what_i_see_now_step else None
+            ),
             origins=(origins.outcome or "") if origins else "",
             origins_context=origins.outcome_context if origins else None,
         )

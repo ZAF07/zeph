@@ -112,7 +112,7 @@ def test_with_no_zeph_message_before_it_the_exchange_starts_at_the_quote() -> No
     ]
 
 
-def test_messages_between_the_question_and_the_quote_are_trimmed_to_size() -> None:
+def test_trimmed_to_the_size_the_question_answered_is_always_kept() -> None:
     messages = conversation(
         (ZEPH, "who do you find it hardest to say no to?"),
         (THEM, "hmm"),
@@ -120,7 +120,12 @@ def test_messages_between_the_question_and_the_quote_are_trimmed_to_size() -> No
         (THEM, QUOTE),
     )
 
-    assert texts(exchange_around(messages, QUOTE, 2)) == ["let me think", QUOTE]
+    assert texts(exchange_around(messages, QUOTE, 3)) == [
+        "who do you find it hardest to say no to?",
+        "let me think",
+        QUOTE,
+    ]
+    assert texts(exchange_around(messages, QUOTE, 1)) == [QUOTE]
 
 
 def test_the_latest_message_of_theirs_with_the_quote_is_the_one_used() -> None:

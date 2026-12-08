@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from uuid import UUID
 
 from companion.core.formulation_rules import is_recognised
-from companion.core.journey_evidence import describe_evidence
+from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_rules import STEP_NAMES, formulation_of
 from companion.core.knowledge_retrieval import KnowledgeField, format_knowledge_fields
 from companion.core.life_map import list_life_areas
@@ -256,8 +256,7 @@ def describe_memory(step: JourneyStepName, memory: StepMemory, outcomes: str) ->
             )
     if step == JourneyStepName.WHAT_I_SEE_NOW and outcomes:
         parts.append(
-            "What they said at the earlier steps, each with what it shows and "
-            f"the exchange it was said in:\n{outcomes}"
+            f"What they said at the earlier steps, {WITH_CONTEXT}:\n{outcomes}"
         )
     return "\n".join(parts)
 

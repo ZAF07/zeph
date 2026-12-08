@@ -11,7 +11,7 @@ import logging
 from datetime import datetime
 
 from companion.core.act_steps import describe_plan
-from companion.core.journey_evidence import describe_evidence
+from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
     SendFollowUp,
@@ -119,8 +119,8 @@ def describe_follow_up(
     ]
     if earlier:
         lines.append(
-            "What they said at earlier steps, in their own words, each with "
-            "what it shows and the exchange it was said in:\n" + "\n".join(earlier)
+            f"What they said at earlier steps, in their own words, {WITH_CONTEXT}:\n"
+            + "\n".join(earlier)
         )
     if change_plan is not None:
         lines.append(f'Their goal, in their words: "{change_plan.goal}"')

@@ -30,3 +30,15 @@ Every piece of Journey evidence is kept with the Conversation around it, so late
 ## Blocked by
 
 - 02
+
+## Comments
+
+### Decisions (8 Dec 2026)
+
+- **Where it lives:** `journey_steps.outcome_context` (JSON: `note` and `exchange`, each line its direction, text and time), migration 0150. A copy on the step, so Message Retention can't touch it, and it goes with the step on Delete My Data and Account Deletion. `EvidenceContext` / `ExchangeMessage` in `core/models.py` and `core/journey_evidence.py` are the shared shape issues 05 to 07 reuse for Step Check evidence, Gap notes and Recognition points.
+- **The exchange:** the User's latest message holding the quote and the Zeph message it answered, with the ones in between, always kept (when those are more than the size, the in-between ones nearest the quote stay). Then one after, one before, in turn, up to "Messages kept around Journey evidence" (`journey_evidence_context_messages`, 6, Admin-set 1 to 20, on the Platform Settings page's Journeys group).
+- **The note:** the judging call now gives `note` with an outcome (prompt reloaded where unedited). A missing note keeps the evidence with no note line, rather than losing the outcome.
+- **No context:** an outcome with no saved context is shown `"quote" (no context: kept before the exchange around it was saved)`. The Follow-up prompt is told what that means; the Reflect and Act step text is self-explaining. (The 0149 reset wiped Journeys, so no such outcome exists in prod today; the mark is for safety.)
+- **Shown with context:** the Follow-up message's earlier steps, What I see now's earlier steps, and Pick a practice's Reflection and Origins. Journey judging is shown no earlier evidence today, and Formulation calls read Observations, not Journey evidence, so both are unchanged.
+- **Left out (code review, spec axis):** the Change Plan's goal and tries are still shown as plain quotes, and tries before the last keep no context. They are Change Plan records (shown on Home), not step outcomes; giving them context means changing `change_plans`, which this issue doesn't ask for. Worth a look in issue 09 (Act Stage Planner).
+- **Left out (code review, standards axis):** bundling quote + context into one `Evidence` type. Wait until issues 05 to 07 add their evidence, then decide on the real uses.
