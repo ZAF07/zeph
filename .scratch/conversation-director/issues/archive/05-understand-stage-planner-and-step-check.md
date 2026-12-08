@@ -140,4 +140,4 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: 84f9dde3 (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: d69eaca8 "Understand Stage Planner and Step Check (conversation-director issue 05)", dd4ba124 "Rebase onto issue 06: migration renumbered to 0154, Gap Match runs after a stage reply too, its test sends on the Understand path", 84f9dde3 "Issue 05 done: evidence, archive, handover note on issue 07".
